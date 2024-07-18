@@ -5,7 +5,7 @@
 
 <div class="box">
     <h3>Referral Agreement for Approval</h3>
-    <p>{{ $referredByName }} has sent you a referral agreement to review and sign off.</p>
+    <p>{{ $requestedByName }} has sent you a referral agreement to review and sign off.</p>
     <p>
         Please review the agreement with <strong>{{ $referralHubName }}</strong> available at the link below.
     </p>

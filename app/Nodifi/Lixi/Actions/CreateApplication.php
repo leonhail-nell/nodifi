@@ -19,12 +19,12 @@ class CreateApplication extends LixiAction
             $application->tnf = ($this->applicationTarget()?->isAssister() && $this->isReferral()) ? true : null;
 
             if ($referralHub = $this->getReferralHub()) {
-                $principals = $referralHub->group->principals();
+                $groupAppManagers = $referralHub->group->groupAppManagers();
 
                 throw_if(
-                    $principals->isEmpty(),
+                    $groupAppManagers->isEmpty(),
                     ValidationException::withMessages([
-                        'Referral hub owners should be the principal of the group, but no principals exist. Unable to associate this referral.',
+                        'Referral hub owners should be the a group app manager of the group, but no group app managers exist. Unable to associate this referral.',
                     ]),
                 );
 
@@ -33,7 +33,7 @@ class CreateApplication extends LixiAction
                 // Attach the referring user
                 $application->referredBy()->associate(User::findOrFail($this->request->input('users.id')));
 
-                $application->owner()->associate($principals->first());
+                $application->owner()->associate($groupAppManagers->first());
 
                 $application->save();
 

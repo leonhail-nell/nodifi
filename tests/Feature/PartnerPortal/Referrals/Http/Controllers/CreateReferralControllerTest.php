@@ -26,7 +26,7 @@ beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
     $this->principal = User::factory()
-        ->principal()
+        ->referralAgreementExecutor()
         ->groupAppManager()
         ->withDefaultGroup()
         ->create();
@@ -182,7 +182,7 @@ describe(CreateReferralController::class, function () {
         ]);
 
         $principal = User::factory()
-            ->principal()
+            ->referralAgreementExecutor()
             ->groupAppManager()
             ->withDefaultGroup()
             ->create();
@@ -385,7 +385,7 @@ describe(CreateReferralController::class, function () {
             );
     });
 
-    it('throws a runtime error if the selected hub does not have a principal user', function () {
+    it('throws a runtime error if the selected hub does not have a group app manager', function () {
         withoutExceptionHandling();
 
         $noPrincipal = ReferralHub::factory()
@@ -409,5 +409,5 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         );
-    })->throws(RuntimeException::class, 'Referral hub does not have a group with principals.');
+    })->throws(RuntimeException::class, 'Referral hub does not have any group app managers.');
 });

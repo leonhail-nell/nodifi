@@ -30,8 +30,8 @@ class CreateReferralController extends Controller
         $referralHub = ReferralHub::find($request->input('referralHubId'));
 
         throw_if(
-            is_null($referralHub?->group) || $referralHub->group->principals()->isEmpty(),
-            new RuntimeException('Referral hub does not have a group with principals.')
+            is_null($referralHub?->group) || $referralHub->group->groupAppManagers()->isEmpty(),
+            new RuntimeException('Referral hub does not have any group app managers.')
         );
 
         throw_if(

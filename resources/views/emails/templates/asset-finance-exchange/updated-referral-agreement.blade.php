@@ -5,7 +5,7 @@
 
 <div class="box">
     <h3>Referral Agreement Updated</h3>
-    <p>Hi {{ $referredByName }}</p>
+    <p>Hi {{ $requestedByName }}</p>
     <p>This email is being sent to inform <strong>{{ $referralHubName }}</strong> has sent you an updated referral agreement.</p>
     <p>
         Your existing agreement is no longer active and you will be unable to submit new referrals to {{ $referralHubName }} until the new agreement has been approved.

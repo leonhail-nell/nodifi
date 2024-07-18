@@ -31,7 +31,7 @@ beforeEach(function () {
         ->for($this->referralHub, 'referredTo')
         ->for($this->group)
         ->for($this->actor, 'referredBy')
-        ->for($this->group->principals()->first(), 'owner')
+        ->for($this->group->referralAgreementExecutors()->first(), 'owner')
         ->create();
 
     $this->application->leads()->save(
@@ -150,7 +150,7 @@ describe(GetReferralController::class, function () {
         $application = Application::factory()
             ->for($this->group)
             ->for($this->actor, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
+            ->for($this->group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         getJson(

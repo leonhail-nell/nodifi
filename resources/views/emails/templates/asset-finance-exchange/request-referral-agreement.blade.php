@@ -5,7 +5,7 @@
 
 <div class="box">
     <h3>Referral Agreement Request</h3>
-    <p>{{ $referredByName }} would like you to create a referral agreement with <strong>{{ $referralHubName }}</strong>.</p>
+    <p>{{ $requestedByName }} would like you to create a referral agreement with <strong>{{ $referralHubName }}</strong>.</p>
     <p>
         Please sign into MyCRM to view the asset finance exchange marketplace.
     </p>

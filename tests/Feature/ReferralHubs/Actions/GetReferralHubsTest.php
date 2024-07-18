@@ -15,25 +15,24 @@ uses(TenantedTestCase::class);
 
 describe(GetReferralHubs::class, function () {
     beforeEach(function () {
-        $this->user = User::factory()->withDefaultGroup(['enterprise_id' => 'loanmarket'])->create();
+        $this->user = User::factory()
+            ->withDefaultGroup()
+            ->create();
     });
 
     it('throws if no default group', function () {
         app(GetReferralHubs::class)->__invoke(
-            User::factory()->principal()->create([
+            User::factory()->create([
                 'default_group_id' => null,
             ]),
         );
     })->throws(UserException::class);
 
-    it('throws if no enterprise id on default group', function () {
-        app(GetReferralHubs::class)->__invoke(
-            User::factory()->principal()->withDefaultGroup()->create(),
-        );
-    })->throws(UserException::class);
-
-    it('get all', function () {
-        ReferralHub::factory()->open()->withEnterpriseIds('loanmarket')->createMany(3);
+    it('get all if user has no enterprise id', function () {
+        ReferralHub::factory()
+            ->open()
+            ->withEnterpriseIds('loanmarket')
+            ->createMany(3);
 
         expect(app(GetReferralHubs::class)->__invoke($this->user))
             ->toBeInstanceOf(Paginator::class)
@@ -42,13 +41,11 @@ describe(GetReferralHubs::class, function () {
 
     it('get by loan type', function () {
         ReferralHub::factory()
-            ->withEnterpriseIds('loanmarket')
             ->open()
             ->withLoanType(ReferralHubLoanType::ConsumerAsset)
             ->createMany(3);
 
         ReferralHub::factory()
-            ->withEnterpriseIds('loanmarket')
             ->open()
             ->withLoanType(ReferralHubLoanType::CommercialAsset)
             ->create();
@@ -69,12 +66,10 @@ describe(GetReferralHubs::class, function () {
 
     it('can get by state', function () {
         ReferralHub::factory()
-            ->withEnterpriseIds('loanmarket')
             ->open()
             ->create(['states' => [AuState::SA]]);
 
         ReferralHub::factory()
-            ->withEnterpriseIds('loanmarket')
             ->open()
             ->create(['states' => [AuState::VIC]]);
 
@@ -89,12 +84,10 @@ describe(GetReferralHubs::class, function () {
 
     it('will return all hubs if state not passed', function () {
         ReferralHub::factory()
-            ->withEnterpriseIds('loanmarket')
             ->open()
             ->create(['states' => [AuState::SA]]);
 
         ReferralHub::factory()
-            ->withEnterpriseIds('loanmarket')
             ->open()
             ->create(['states' => [AuState::VIC]]);
 

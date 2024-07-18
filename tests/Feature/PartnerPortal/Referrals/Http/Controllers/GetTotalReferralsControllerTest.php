@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Group;
-use App\Models\Application\Lead;
 use App\Models\Application\ReferralHub;
 use App\PartnerPortal\Referrals\Enums\Interval;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
@@ -21,35 +20,38 @@ beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
     $this->referralHub = ReferralHub::factory()
-        ->for($this->group = $this->actor->defaultGroup)
         ->create();
 
-    $application = Application::factory()
+    $this->referralHubOwner = User::factory()
+        ->groupAppManager()
+        ->create([
+            'default_group_id' => $this->referralHub->group_id,
+        ]);
+
+    Application::factory()
         ->submitted()
-        ->for($this->group)
+        ->withReferral()
         ->for($this->referralHub, 'referredTo')
+        ->for($this->referralHub->group)
         ->for($this->actor, 'referredBy')
-        ->for($this->group->principals()->first(), 'owner')
+        ->for($this->referralHubOwner, 'owner')
         ->create();
 
-    $application->leads()->save(
-        Lead::factory()->tickNFlick()->make()
-    );
-
-    $otherUser = User::factory()->active()->create();
-    $otherUser->defaultGroup()->associate($this->actor->defaultGroup)->save();
+    $this->otherUser = User::factory()
+        ->active()
+        ->hasAttached($this->actor->defaultGroup)
+        ->create([
+            'default_group_id' => $this->actor->defaultGroup->id,
+        ]);
 
     $this->application2 = Application::factory()
         ->draft()
+        ->withReferral()
         ->for($this->referralHub, 'referredTo')
-        ->for($this->group)
-        ->for($otherUser, 'referredBy')
-        ->for($this->group->principals()->first(), 'owner')
+        ->for($this->otherUser->defaultGroup)
+        ->for($this->otherUser, 'referredBy')
+        ->for($this->otherUser, 'owner')
         ->create();
-
-    $this->application2->leads()->save(
-        Lead::factory()->tickNFlick()->make()
-    );
 });
 
 describe(GetTotalReferralsController::class, function () {
@@ -60,16 +62,17 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('will return zero if user has no created referrals', function () {
-        $otherUser = User::factory()
+        $this->anotherNewUser = User::factory()
             ->active()
-            ->for($this->group, 'defaultGroup')
-            ->create();
+            ->create([
+                'default_group_id' => $this->actor->defaultGroup->id,
+            ]);
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.total', [
                 'interval' => Interval::ThisFinancialYear->value,
             ]),
-            headers: $this->authenticateAs($otherUser)
+            headers: $this->authenticateAs($this->anotherNewUser)
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
                 ->submitted->toBe(0)
@@ -95,31 +98,19 @@ describe(GetTotalReferralsController::class, function () {
     it('will not allow the group app manager to view the number of referrals not within the same group', function () {
         $user = User::factory()
             ->groupAppManager()
-            ->principal()
+            ->referralAgreementExecutor()
             ->active()
+            ->withDefaultGroup()
             ->create();
 
-        $group = Group::factory()->create();
-
-        $group->users()->saveMany([
-            $user,
-            ...User::factory(3)->create([
-                'default_group_id' => $group->id,
-            ]),
-        ]);
-
-        ReferralHub::factory()->for($group)->create();
-
-        $application = Application::factory()
+        Application::factory()
             ->settled()
-            ->for($group)
+            ->withReferral()
+            ->for($this->referralHub->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($user, 'referredBy')
-            ->for($group->principals()->first(), 'owner')
+            ->for($this->referralHubOwner, 'owner')
             ->create();
-
-        $application->leads()->save(
-            Lead::factory()->tickNFlick()->make()
-        );
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.total', [
@@ -150,41 +141,17 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('allows user to see their own number of referrals', function () {
-        $application = Application::factory()
-            ->submitted()
-            ->for($this->referralHub, 'referredTo')
-            ->for($this->group)
-            ->for($this->actor, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->create();
-
-        $application->leads()->save(
-            Lead::factory()->tickNFlick()->make()
-        );
-
-        $application2 = Application::factory()
-            ->settled()
-            ->for($this->referralHub, 'referredTo')
-            ->for($this->group)
-            ->for($this->actor, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->create();
-
-        $application2->leads()->save(
-            Lead::factory()->tickNFlick()->make()
-        );
-
         getJson(
             uri: route('api.v2.partner-portal.referrals.total', [
                 'interval' => Interval::ThisFinancialYear->value,
             ]),
-            headers: $this->authenticateAs($this->actor)
+            headers: $this->authenticateAs($this->otherUser)
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(3)
-                ->active->toBe(2)
-                ->settled->toBe(1)
+                ->submitted->toBe(1)
+                ->active->toBe(1)
+                ->settled->toBe(0)
             );
     });
 
@@ -193,61 +160,51 @@ describe(GetTotalReferralsController::class, function () {
 
         Application::factory()
             ->submitted()
-            ->for($this->group)
+            ->withReferral()
             ->for($this->referralHub, 'referredTo')
             ->for($groupAppManager, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->createMany(3);
-
-        Application::factory()
-            ->settled()
-            ->for($this->group)
-            ->for($this->referralHub, 'referredTo')
-            ->for($groupAppManager, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
+            ->for($this->referralHub->group)
+            ->for($this->referralHubOwner, 'owner')
             ->createMany(5);
-
-        Application::factory()
-            ->withLoan()
-            ->draft()
-            ->for($this->group)
-            ->for($this->referralHub, 'referredTo')
-            ->for($groupAppManager, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->createMany(6);
-
-        Application::factory()
-            ->withLoan()
-            ->draft()
-            ->for($this->group)
-            ->for($this->referralHub, 'referredTo')
-            ->for($this->actor, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->createMany(2);
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.total', [
                 'interval' => Interval::ThisFinancialYear->value,
                 'showOwnReferrals' => true,
             ]),
-            headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
+            headers: $this->authenticateAs($groupAppManager)
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(14)
-                ->active->toBe(9)
-                ->settled->toBe(5)
+                ->submitted->toBe(5)
+                ->active->toBe(5)
+                ->settled->toBe(0)
             );
     });
 
     it('can filter by referral hub', function () {
-        $this->application2->group()->associate($group = Group::factory()->create())->save();
-        $referralHubId = ReferralHub::factory()->for($group)->create();
+        $referralHub = ReferralHub::factory()
+            ->create();
+
+        $referralHubOwner = User::factory()
+            ->groupAppManager()
+            ->create([
+                'default_group_id' => $this->referralHub->group_id,
+            ]);
+
+        Application::factory()
+            ->submitted()
+            ->withReferral()
+            ->for($referralHub, 'referredTo')
+            ->for($this->actor, 'referredBy')
+            ->for($referralHubOwner, 'owner')
+            ->for($referralHub->group)
+            ->create();
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.total', [
                 'interval' => Interval::ThisFinancialYear->value,
-                'referralHub' => $referralHubId,
+                'referralHub' => $referralHub,
             ]),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
         )
@@ -262,7 +219,7 @@ describe(GetTotalReferralsController::class, function () {
     it('returns this financial year number of referrals by default', function () {
         $user = User::factory()
             ->groupAppManager()
-            ->principal()
+            ->referralAgreementExecutor()
             ->active()
             ->create();
 
@@ -284,7 +241,7 @@ describe(GetTotalReferralsController::class, function () {
             ->for($group)
             ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
-            ->for($group->principals()->first(), 'owner')
+            ->for($group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         Application::factory([
@@ -294,7 +251,7 @@ describe(GetTotalReferralsController::class, function () {
             ->for($group)
             ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
-            ->for($group->principals()->first(), 'owner')
+            ->for($group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         getJson(
@@ -313,7 +270,7 @@ describe(GetTotalReferralsController::class, function () {
 
     it('returns number of referrals last financial year', function () {
         $user = User::factory()
-            ->principal()
+            ->referralAgreementExecutor()
             ->groupAppManager()
             ->active()
             ->create();
@@ -336,7 +293,7 @@ describe(GetTotalReferralsController::class, function () {
             ->for($group)
             ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
-            ->for($group->principals()->first(), 'owner')
+            ->for($group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         getJson(
@@ -355,7 +312,7 @@ describe(GetTotalReferralsController::class, function () {
 
     it('returns number of referrals for this month', function () {
         $user = User::factory()
-            ->principal()
+            ->referralAgreementExecutor()
             ->groupAppManager()
             ->active()
             ->create();
@@ -379,7 +336,7 @@ describe(GetTotalReferralsController::class, function () {
             ->for($group)
             ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
-            ->for($group->principals()->first(), 'owner')
+            ->for($group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         getJson(

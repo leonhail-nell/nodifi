@@ -243,7 +243,7 @@ class Group extends Model implements LodataReadonly
     /**
      * @return \Illuminate\Support\Collection<\Illuminate\Mail\Mailables\Address>
      */
-    public function principalEmailAddresses(): Collection
+    public function referralAgreementExecutorEmailAddresses(): Collection
     {
         return $this
             ->users
@@ -255,11 +255,21 @@ class Group extends Model implements LodataReadonly
     /**
      * @return \Illuminate\Support\Collection<\App\User>
      */
-    public function principals(): Collection
+    public function referralAgreementExecutors(): Collection
     {
         return $this
             ->users
             ->filter->canExecuteReferralHubAgreement();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\User>
+     */
+    public function groupAppManagers(): Collection
+    {
+        return $this
+            ->users
+            ->filter->hasRole(RoleName::GroupAppManager->value);
     }
 
     public function scopeEnterprise(Builder $query): void

@@ -21,7 +21,7 @@ class UpdatedReferralHubAgreement extends ReferralHubMailable
         return new Content(
             view: 'emails.templates.asset-finance-exchange.updated-referral-agreement',
             with: [
-                'referredByName' => $this->referredBy->first_name,
+                'requestedByName' => $this->requestedBy->first_name,
                 'referralHubName' => $this->referralHub->name,
                 'urlRedirect' => $this->resolveRedirectUrl("/marketplace/{$this->referralHub->id}/agreement"),
             ],

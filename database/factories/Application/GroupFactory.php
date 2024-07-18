@@ -56,10 +56,10 @@ class GroupFactory extends Factory
         ]);
     }
 
-    public function withPrincipal()
+    public function withReferralAgreementExecutor()
     {
         return $this->afterCreating(fn (Group $group) => $group->users()->save(
-            User::factory()->principal()->create()
+            User::factory()->referralAgreementExecutor()->create()
         ));
     }
 

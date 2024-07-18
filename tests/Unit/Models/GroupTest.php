@@ -43,41 +43,60 @@ it('uses the slug when specified', function () {
     expect($group)->slug->toBe('some-testing');
 });
 
-it('can find all principal email addresses', function () {
+it('can find all referral agreement executor email addresses', function () {
     $group = Group::factory()->create();
 
-    $principal = User::factory()->principal()->create([
+    $executor = User::factory()->referralAgreementExecutor()->create([
         'default_group_id' => $group->id,
     ]);
 
     $group->users()->saveMany([
-        $principal,
+        $executor,
         ...User::factory(3)->create([
             'default_group_id' => $group->id,
         ]),
     ]);
 
-    expect($group->principalEmailAddresses())
+    expect($group->referralAgreementExecutorEmailAddresses())
         ->toHaveCount(1)
-        ->first()->address->toBe($principal->email)
-        ->first()->name->toBe($principal->name);
+        ->first()->address->toBe($executor->email)
+        ->first()->name->toBe($executor->name);
 });
 
-it('can find all the principals', function () {
+it('can find all the referral agreement executors', function () {
     $group = Group::factory()->create();
 
-    $principal = User::factory()->principal()->create([
+    $executor = User::factory()->referralAgreementExecutor()->create([
         'default_group_id' => $group->id,
     ]);
 
     $group->users()->saveMany([
-        $principal,
+        $executor,
         ...User::factory(3)->create([
             'default_group_id' => $group->id,
         ]),
     ]);
 
-    expect($group->principals())
+    expect($group->referralAgreementExecutors())
         ->toHaveCount(1)
-        ->first()->id->toBe($principal->id);
+        ->first()->id->toBe($executor->id);
+});
+
+it('can find all the group app managers', function () {
+    $group = Group::factory()->create();
+
+    $groupAppManager = User::factory()->groupAppManager()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    $group->users()->saveMany([
+        $groupAppManager,
+        ...User::factory(3)->create([
+            'default_group_id' => $group->id,
+        ]),
+    ]);
+
+    expect($group->groupAppManagers())
+        ->toHaveCount(1)
+        ->first()->id->toBe($groupAppManager->id);
 });

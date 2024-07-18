@@ -25,17 +25,12 @@ class GetReferralHubs
             UserException::hasNoDefaultGroup($user)
         );
 
-        throw_if(
-            is_null($user->defaultGroup->enterprise_id),
-            UserException::hasNoEnterpriseId($user)
-        );
-
         return ReferralHub::orderBy('created_at', 'desc')
             // By default, only show referral hubs that are open to receiving referrals
             ->acceptingReferrals()
             // Only show referral hubs that are in your "strategic partner group" for example MoneyQuest brokers
             // should only see the MoneyQuest referral hub.
-            ->forEnterpriseId($user->defaultGroup)
+            ->when($user->defaultGroup->enterprise_id, fn (Builder $query) => $query->forEnterpriseId($user->defaultGroup))
             ->when($loanType, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanType))
             ->when($state, fn (Builder $query) => $query->whereJsonContains('states', $state))
             ->when($hasAgreement, fn (Builder $query) => $query->withAgreementWithGroup($user->defaultGroup))

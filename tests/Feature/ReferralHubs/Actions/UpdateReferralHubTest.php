@@ -24,7 +24,7 @@ describe(UpdateReferralHub::class, function () {
 
         $user = User::factory()
             ->groupAppManager()
-            ->principal()
+            ->referralAgreementExecutor()
             ->create([
                 'default_group_id' => $referralHub->group_id,
             ]);
@@ -48,7 +48,7 @@ describe(UpdateReferralHub::class, function () {
 
         $user = User::factory()
             ->groupAppManager()
-            ->principal()
+            ->referralAgreementExecutor()
             ->create([
                 'default_group_id' => $referralHub->group_id,
             ]);

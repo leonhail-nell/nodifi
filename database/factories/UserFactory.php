@@ -141,7 +141,7 @@ class UserFactory extends Factory
         });
     }
 
-    public function principal()
+    public function referralAgreementExecutor()
     {
         return $this->afterCreating(function (User $user) {
             $user->userSetting()->update([

@@ -75,7 +75,7 @@ class TickFlickData extends Data
                 : $referralHub->group->id,
             ownerId: $referralHub->trigger_assister_submission
                 ? $currentUser->id
-                : $referralHub->group->principals()->first()->id,
+                : $referralHub->group->groupAppManagers()->first()->id,
             referredToId: $referralHub->id,
             referredById: $currentUser->id,
             isForBusinessPurposes: $isForBusiness,

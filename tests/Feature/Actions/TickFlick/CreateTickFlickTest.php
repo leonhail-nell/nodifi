@@ -15,6 +15,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
+use App\User;
 use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
@@ -23,12 +24,6 @@ uses(TenantedTestCase::class)
 
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
-
-    $this->referralHub = ReferralHub::factory()
-        ->for($this->actor->defaultGroup)
-        ->create();
-
-    $this->referralHub->group->users->first()->userSetting->update(['can_execute_referral_hub_agreement' => true]);
 
     $this->action = app(CreateTickFlick::class);
 });
@@ -64,7 +59,8 @@ describe(CreateTickFlick::class, function () {
         expect($application)
             ->group->id->toBe($this->actor->groups->first()->id)
             ->owner->id->toBe($this->actor->id)
-            ->referredBy->toBeNull();
+            ->referredBy->toBeNull()
+            ->referredTo->toBeNull();
 
         expect($lead)
             ->application_id->toBe($application->id)
@@ -84,15 +80,25 @@ describe(CreateTickFlick::class, function () {
         Event::assertDispatched(LeadCreated::class);
     });
 
-    it('creates application and lead with correct data for new referral request', function () {
+    it('creates application and lead when sending to a referral hub who does not support assister submissions', function () {
         Event::fake([
             ApplicationCreated::class,
             LeadCreated::class,
         ]);
 
+        $referralHub = ReferralHub::factory()
+            ->create();
+
+        $referralHubOwner = User::factory()
+            ->groupAppManager()
+            ->hasAttached($referralHub->group)
+            ->create([
+                'default_group_id' => $referralHub->group_id,
+            ]);
+
         $payload = TickFlickData::fromCreateReferralRequest(
             CreateReferralRequest::create('/', 'POST', [
-                'referralHubId' => $this->referralHub->id,
+                'referralHubId' => $referralHub->id,
                 'isForBusiness' => true,
                 'loanAmount' => 25_000,
                 'loanPurpose' => Purchase::primeMover()->value,
@@ -105,19 +111,19 @@ describe(CreateTickFlick::class, function () {
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
             ])->setUserResolver(fn () => $this->actor),
-            $this->referralHub
+            $referralHub
         );
 
         $this->action->__invoke($payload);
 
         $application = Application::with('leads')->first();
         $lead = $application->leads->first();
-        $group = $this->referralHub->group;
 
         expect($application)
-            ->group->id->toBe($group->id)
-            ->owner->id->toBe($group->principals()->first()->id)
-            ->referredBy->id->toBe($this->actor->id);
+            ->group->id->toBe($referralHub->group->id)
+            ->owner->id->toBe($referralHubOwner->id)
+            ->referredBy->id->toBe($this->actor->id)
+            ->referredTo->id->toBe($referralHub->id);
 
         expect($lead)
             ->application_id->toBe($application->id)
@@ -141,15 +147,21 @@ describe(CreateTickFlick::class, function () {
         Event::assertDispatched(LeadCreated::class);
     });
 
-    it('creates a co-pilot application when receiving the correct new referral request', function () {
+    it('creates a co-pilot application when receiving the correct new referral request for a supported referral hub', function () {
         Event::fake([
             ApplicationCreated::class,
             LeadCreated::class,
         ]);
 
+        $referralHub = ReferralHub::factory()
+            ->create([
+                'supports_co_pilot' => true,
+                'trigger_assister_submission' => true,
+            ]);
+
         $payload = TickFlickData::fromCreateReferralRequest(
             CreateReferralRequest::create('/', 'POST', [
-                'referralHubId' => $this->referralHub->id,
+                'referralHubId' => $referralHub->id,
                 'isForBusiness' => true,
                 'loanAmount' => 25_000,
                 'loanPurpose' => Purchase::primeMover()->value,
@@ -163,25 +175,88 @@ describe(CreateTickFlick::class, function () {
                 'hasClientsConsent' => true,
                 'referralType' => ReferralType::CoPilot->value,
             ])->setUserResolver(fn () => $this->actor),
-            $this->referralHub
+            $referralHub
         );
 
         $this->action->__invoke($payload);
 
         $application = Application::with('leads')->first();
         $lead = $application->leads->first();
-        $group = $this->referralHub->group;
 
         expect($application)
-            ->group->id->toBe($group->id)
-            ->owner->id->toBe($group->principals()->first()->id)
-            ->referredBy->id->toBe($this->actor->id);
+            ->group->id->toBe($this->actor->defaultGroup->id)
+            ->owner->id->toBe($this->actor->id)
+            ->referredBy->id->toBe($this->actor->id)
+            ->referredTo->id->toBe($referralHub->id);
 
         expect($lead)
             ->application_id->toBe($application->id)
             ->application_type->toBe(ApplicationType::commercialCompany())
             ->loan_type->toBe(LoanType::assetFinance()->value)
             ->form->toBe(Form::afxCoPilot())
+            ->form_version->toBe(1)
+            ->finance_for_business_purposes->toBe('Yes')
+            ->person_1_first_name->toBe('John')
+            ->person_1_last_name->toBe('Doe')
+            ->person_1_email->toBe('john@doe.com')
+            ->person_1_mobile->toBe('0412345678')
+            ->person_1_other_phone->toBe('0882345678')
+            ->purchase_1_purchase_price->toBe(25_000.0)
+            ->purchase_1_kind->toBe(Purchase::primeMover()->value)
+            ->notes->toBe('This is a test note')
+            ->employer_name->toBe('')
+            ->client_permission_given->toBe(true);
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    });
+
+    it('creates an application when receiving the correct new referral request for assister submission supported referral hub', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        $referralHub = ReferralHub::factory()
+            ->create([
+                'trigger_assister_submission' => true,
+            ]);
+
+        $payload = TickFlickData::fromCreateReferralRequest(
+            CreateReferralRequest::create('/', 'POST', [
+                'referralHubId' => $referralHub->id,
+                'isForBusiness' => true,
+                'loanAmount' => 25_000,
+                'loanPurpose' => Purchase::primeMover()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'employerName' => null,
+                'hasClientsConsent' => true,
+                'referralType' => ReferralType::TickFlick->value,
+            ])->setUserResolver(fn () => $this->actor),
+            $referralHub
+        );
+
+        $this->action->__invoke($payload);
+
+        $application = Application::with('leads')->first();
+        $lead = $application->leads->first();
+
+        expect($application)
+            ->group->id->toBe($this->actor->defaultGroup->id)
+            ->owner->id->toBe($this->actor->id)
+            ->referredBy->id->toBe($this->actor->id)
+            ->referredTo->id->toBe($referralHub->id);
+
+        expect($lead)
+            ->application_id->toBe($application->id)
+            ->application_type->toBe(ApplicationType::commercialCompany())
+            ->loan_type->toBe(LoanType::assetFinance()->value)
+            ->form->toBe(Form::afxTickFlick())
             ->form_version->toBe(1)
             ->finance_for_business_purposes->toBe('Yes')
             ->person_1_first_name->toBe('John')

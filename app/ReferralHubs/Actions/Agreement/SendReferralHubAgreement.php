@@ -19,9 +19,7 @@ class SendReferralHubAgreement
             UserException::hasNoDefaultGroup($user)
         );
 
-        foreach ($user->defaultGroup->principalEmailAddresses() as $recipient) {
-            Mail::to($recipient)
-                ->queue(new SendReferralHubAgreementMailable($referralHub, $user));
-        }
+        Mail::to($user->defaultGroup->referralAgreementExecutorEmailAddresses())
+            ->queue(new SendReferralHubAgreementMailable($referralHub, $user->defaultGroup, requestedBy: $user));
     }
 }

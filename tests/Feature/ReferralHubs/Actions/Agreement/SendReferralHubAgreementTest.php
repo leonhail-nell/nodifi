@@ -16,9 +16,13 @@ beforeEach(function () {
     $group = Group::factory()->create();
 
     $group->users()->saveMany([
-        $this->user = User::factory()->principal()->create([
+        $this->executor = User::factory()->referralAgreementExecutor()->create([
             'default_group_id' => $group->id,
         ]),
+    ]);
+
+    $this->user = User::factory()->create([
+        'default_group_id' => $group->id,
     ]);
 
     $this->hub = ReferralHub::factory()->open()->create();
@@ -27,7 +31,7 @@ beforeEach(function () {
 describe(SendReferralHubAgreement::class, function () {
     it('throws if no default group', function () {
         app(SendReferralHubAgreement::class)->__invoke(
-            User::factory()->principal()->create([
+            User::factory()->referralAgreementExecutor()->create([
                 'default_group_id' => null,
             ]),
             $this->hub,
@@ -37,7 +41,7 @@ describe(SendReferralHubAgreement::class, function () {
     it('will queue mail to the principals in the group', function () {
         Mail::fake();
 
-        $this->user->defaultGroup()->update(['crm' => null]);
+        $this->executor->defaultGroup()->update(['crm' => null]);
 
         app(SendReferralHubAgreement::class)->__invoke($this->user, $this->hub);
 
@@ -45,12 +49,12 @@ describe(SendReferralHubAgreement::class, function () {
             SendReferralHubAgreementMailable::class,
             function (SendReferralHubAgreementMailable $mailable) {
                 expect($mailable)
-                    ->referredBy->toBe($this->user)
+                    ->requestedBy->toBe($this->user)
                     ->referralHub->toBe($this->hub)
                     ->hasSubject('Referral Agreement for Approval | Asset Finance Exchange')
                     ->and($mailable)->assertSeeInHtml('View Agreement');
 
-                return $mailable->hasTo($this->user->email, $this->user->name);
+                return $mailable->hasTo($this->executor->email, $this->executor->name);
             }
         );
     });
@@ -64,13 +68,13 @@ describe(SendReferralHubAgreement::class, function () {
             SendReferralHubAgreementMailable::class,
             function (SendReferralHubAgreementMailable $mailable) {
                 expect($mailable)
-                    ->referredBy->toBe($this->user)
+                    ->requestedBy->toBe($this->user)
                     ->referralHub->toBe($this->hub)
                     ->hasSubject('Referral Agreement Request | Asset Finance Exchange')
                     ->and($mailable)->assertSeeInHtml('Please sign into MyCRM to view the asset finance exchange marketplace.')
                     ->and($mailable)->assertSeeInHtml('Go To MyCRM');
 
-                return $mailable->hasTo($this->user->email, $this->user->name);
+                return $mailable->hasTo($this->executor->email, $this->executor->name);
             }
         );
     });

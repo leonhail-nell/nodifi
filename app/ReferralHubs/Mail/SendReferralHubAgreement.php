@@ -22,7 +22,7 @@ class SendReferralHubAgreement extends ReferralHubMailable
         return new Content(
             view: $this->getView(),
             with: [
-                'referredByName' => $this->referredBy->name,
+                'requestedByName' => $this->requestedBy->name,
                 'referralHubName' => $this->referralHub->name,
                 'urlRedirect' => $this->resolveRedirectUrl("/marketplace/{$this->referralHub->id}/agreement"),
             ],
@@ -31,7 +31,7 @@ class SendReferralHubAgreement extends ReferralHubMailable
 
     private function getView(): string
     {
-        return match ($this->referredBy->defaultGroup->crm) {
+        return match ($this->group->crm) {
             Crm::MyCRM => 'emails.templates.asset-finance-exchange.request-referral-agreement',
             default => 'emails.templates.asset-finance-exchange.approve-referral-agreement',
         };
@@ -39,7 +39,7 @@ class SendReferralHubAgreement extends ReferralHubMailable
 
     private function getSubject(): string
     {
-        return match ($this->referredBy->defaultGroup->crm) {
+        return match ($this->group->crm) {
             Crm::MyCRM => 'Referral Agreement Request | Asset Finance Exchange',
             default => 'Referral Agreement for Approval | Asset Finance Exchange',
         };

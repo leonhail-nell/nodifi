@@ -22,7 +22,7 @@ beforeEach(function () {
     ]);
 
     $group->users()->saveMany([
-        $this->user = User::factory()->principal()->create([
+        $this->user = User::factory()->referralAgreementExecutor()->create([
             'default_group_id' => $group->id,
         ]),
     ]);
@@ -33,16 +33,14 @@ beforeEach(function () {
 });
 
 describe(ExecuteReferralHubAgreement::class, function () {
-    it('fails authorization when not a principal', function () {
-        ReferralHub::factory()->create();
-
+    it('fails authorization when not able to execute agreements', function () {
         expect(app(ExecuteReferralHubAgreement::class)
             ->__invoke(User::factory()->create(), $this->hub));
     })->throws(AuthorizationException::class);
 
     it('throws if no default group', function () {
         app(ExecuteReferralHubAgreement::class)->__invoke(
-            User::factory()->principal()->create([
+            User::factory()->referralAgreementExecutor()->create([
                 'default_group_id' => null,
             ]),
             $this->hub,

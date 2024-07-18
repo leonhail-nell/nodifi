@@ -12,49 +12,69 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
+beforeEach(function () {
+    $this->action = app(ListReferrals::class);
+    $this->actor = $this->resolveActor('group_app_manager');
+    $this->group = $this->actor->defaultGroup;
+
+    $this->referralHub = ReferralHub::factory()
+        ->create();
+
+    $this->referralHubOwner = User::factory()
+        ->groupAppManager()
+        ->create([
+            'default_group_id' => $this->referralHub->group_id,
+        ]);
+
+    Application::factory()
+        ->for($this->referralHub, 'referredTo')
+        ->for($this->user = $this->resolveActor('user'), 'referredBy')
+        ->for($this->referralHub->group)
+        ->for($this->referralHubOwner, 'owner')
+        ->withReferral()
+        ->createMany(10);
+
+    $this->user2 = User::factory()
+        ->active()
+        ->hasAttached($this->group)
+        ->create([
+            'default_group_id' => $this->group->id,
+        ]);
+
+    $this->referralHub2 = ReferralHub::factory()
+        ->create();
+
+    $this->referralHubOwner2 = User::factory()
+        ->groupAppManager()
+        ->create([
+            'default_group_id' => $this->referralHub2->group_id,
+        ]);
+
+    Application::factory()
+        ->for($this->referralHub2, 'referredTo')
+        ->for($this->user2, 'referredBy')
+        ->for($this->referralHubOwner2, 'owner')
+        ->for($this->referralHub2->group)
+        ->withReferral()
+        ->createMany(35);
+
+    $this->user3 = User::factory()
+        ->active()
+        ->hasAttached($this->group)
+        ->create([
+            'default_group_id' => $this->group->id,
+        ]);
+
+    Application::factory()
+        ->for($this->referralHub, 'referredTo')
+        ->for($this->user3, 'referredBy')
+        ->for($this->user3, 'owner')
+        ->for($this->group)
+        ->withReferral()
+        ->createMany(5);
+});
+
 describe(ListReferrals::class, function () {
-    beforeEach(function () {
-        $this->action = app(ListReferrals::class);
-        $this->actor = $this->resolveActor('group_app_manager');
-
-        $this->referralHub = ReferralHub::factory()
-            ->for($this->group = $this->actor->defaultGroup)
-            ->create();
-
-        $this->principal = User::factory()
-            ->withDefaultGroup()
-            ->groupAppManager()
-            ->create();
-
-        $this->referralHub2 = ReferralHub::factory()
-            ->for($this->group2 = $this->principal->defaultGroup)
-            ->create();
-
-        Application::factory()
-            ->for($this->referralHub, 'referredTo')
-            ->for($this->user = $this->resolveActor('user'), 'referredBy')
-            ->for($this->group)
-            ->for($this->group->principals()->first(), 'owner')
-            ->withReferral()
-            ->createMany(10);
-
-        Application::factory()
-            ->for($this->referralHub2, 'referredTo')
-            ->for($this->user2 = User::factory()->active()->for($this->group, 'defaultGroup')->hasAttached($this->group)->create(), 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
-            ->withReferral()
-            ->createMany(35);
-
-        Application::factory()
-            ->for($this->referralHub, 'referredTo')
-            ->for($this->user3 = User::factory()->active()->for($this->group, 'defaultGroup')->hasAttached($this->group)->create(), 'referredBy')
-            ->for($this->principal, 'owner')
-            ->for($this->group2)
-            ->withReferral()
-            ->createMany(5);
-    });
-
     it('should return a paginator of referrals for all users within group', function () {
         $referrals = $this->action->__invoke(
             user: $this->actor,
@@ -190,11 +210,10 @@ describe(ListReferrals::class, function () {
         );
 
         expect($referrals)
-            ->ray()
-            ->items()->{0}->group->id->toBe($this->referralHub->group->id)
-            ->total()->toBe(45)
+            ->items()->{0}->referred_to_id->toBe($this->referralHub->id)
+            ->total()->toBe(15)
             ->currentPage()->toBe(1)
-            ->lastPage()->toBe(5);
+            ->lastPage()->toBe(2);
 
         $referrals = $this->action->__invoke(
             user: $this->actor,
@@ -204,10 +223,10 @@ describe(ListReferrals::class, function () {
         );
 
         expect($referrals)
-            ->items()->{0}->group->id->toBe($this->referralHub2->group->id)
-            ->total()->toBe(5)
+            ->items()->{0}->referred_to_id->toBe($this->referralHub2->id)
+            ->total()->toBe(35)
             ->currentPage()->toBe(1)
-            ->lastPage()->toBe(1);
+            ->lastPage()->toBe(4);
     });
 
     it('will filter the referrals by application status', function () {
@@ -227,8 +246,8 @@ describe(ListReferrals::class, function () {
         Application::factory()
             ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
             ->approved()
             ->withReferral()
             ->createMany(10);
@@ -252,8 +271,8 @@ describe(ListReferrals::class, function () {
 
         Application::factory()
             ->for($this->user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
             ->withReferral()
             ->createMany(5);
 
@@ -276,8 +295,8 @@ describe(ListReferrals::class, function () {
         Application::factory()
             ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
             ->withReferral()
             ->createMany(5);
 
@@ -299,8 +318,8 @@ describe(ListReferrals::class, function () {
 
         Application::factory()
             ->for($this->user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
             ->withReferral()
             ->createMany(5);
 
@@ -309,8 +328,8 @@ describe(ListReferrals::class, function () {
         Application::factory()
             ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
             ->withReferral()
             ->createMany(5);
 
@@ -319,8 +338,8 @@ describe(ListReferrals::class, function () {
         Application::factory()
             ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
             ->withReferral()
             ->createMany(5);
 
@@ -342,8 +361,8 @@ describe(ListReferrals::class, function () {
         Application::factory()
             ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
             ->withReferral([
                 'person_1_first_name' => 'John',
                 'person_1_last_name' => 'Doe',
@@ -353,8 +372,8 @@ describe(ListReferrals::class, function () {
         Application::factory()
             ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
-            ->for($this->group)
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
             ->withReferral([
                 'person_1_first_name' => 'Jane',
                 'person_1_last_name' => 'Doe',

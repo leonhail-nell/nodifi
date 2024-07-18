@@ -25,9 +25,9 @@ class ListReferrals
         ?string $name = null,
         ?User $userFilter = null,
     ): Paginator {
-        return Application::with(['owner', 'referredBy'])
+        return Application::with(['owner', 'referredTo', 'referredBy'])
             ->referrals($user)
-            ->when($referralHub, fn (Builder $query) => $query->where('group_id', $referralHub?->group->id))
+            ->when($referralHub, fn (Builder $query) => $query->where('referred_to_id', $referralHub->id))
             ->when($userFilter, fn (Builder $query) => $query->where('referred_by_id', $userFilter->id))
             ->when($status, fn (Builder $query) => $query->where('status', $status))
             ->when($name, fn (Builder $query) => $query->whereNameLike($name))

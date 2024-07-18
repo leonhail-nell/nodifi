@@ -33,7 +33,7 @@ beforeEach(function () {
         ->for($this->group)
         ->for($this->referralHub, 'referredTo')
         ->for($this->actor, 'referredBy')
-        ->for($this->group->principals()->first(), 'owner')
+        ->for($this->group->referralAgreementExecutors()->first(), 'owner')
         ->create();
 
     $this->application1->leads()->save(
@@ -47,7 +47,7 @@ beforeEach(function () {
         ->for($this->group)
         ->for($this->referralHub, 'referredTo')
         ->for($this->otherUser, 'referredBy')
-        ->for($this->group->principals()->first(), 'owner')
+        ->for($this->group->referralAgreementExecutors()->first(), 'owner')
         ->create();
 
     $this->application2->leads()->save(
@@ -95,7 +95,7 @@ describe(ListReferralsController::class, function () {
 
     it('will not allow the group app manager to view the list of referrals not within the same group', function () {
         $user = User::factory()
-            ->principal()
+            ->referralAgreementExecutor()
             ->groupAppManager()
             ->active()
             ->create();
@@ -114,7 +114,7 @@ describe(ListReferralsController::class, function () {
         $application = Application::factory()
             ->for($group)
             ->for($user, 'referredBy')
-            ->for($group->principals()->first(), 'owner')
+            ->for($group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         $application->leads()->save(
@@ -207,7 +207,7 @@ describe(ListReferralsController::class, function () {
             ->for($this->group)
             ->for($this->referralHub, 'referredTo')
             ->for($user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
+            ->for($this->group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         $application1->leads()->save(
@@ -220,7 +220,7 @@ describe(ListReferralsController::class, function () {
             ->for($this->group)
             ->for($this->referralHub, 'referredTo')
             ->for($user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
+            ->for($this->group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         $application2->leads()->save(
@@ -233,7 +233,7 @@ describe(ListReferralsController::class, function () {
             ->for($this->group)
             ->for($this->referralHub, 'referredTo')
             ->for($user, 'referredBy')
-            ->for($this->group->principals()->first(), 'owner')
+            ->for($this->group->referralAgreementExecutors()->first(), 'owner')
             ->create();
 
         $application3->leads()->save(

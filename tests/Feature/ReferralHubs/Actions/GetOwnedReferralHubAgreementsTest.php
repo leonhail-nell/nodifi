@@ -23,7 +23,7 @@ describe(GetOwnedReferralHubAgreements::class, function () {
 
     it('throws if no default group', function () {
         app(GetOwnedReferralHubAgreements::class)->__invoke(
-            User::factory()->principal()->create([
+            User::factory()->referralAgreementExecutor()->create([
                 'default_group_id' => null,
             ])
         );
@@ -31,7 +31,7 @@ describe(GetOwnedReferralHubAgreements::class, function () {
 
     it('can get a list of agreements for an owned hub', function () {
         $hubGroup = Group::factory()->create();
-        $groupAppManager = User::factory()->principal()->create([
+        $groupAppManager = User::factory()->referralAgreementExecutor()->create([
             'default_group_id' => $hubGroup->id,
         ]);
 

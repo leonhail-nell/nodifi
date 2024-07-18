@@ -796,10 +796,10 @@ it('assigns a referral hub referral to that hub', function () {
     ]);
 
     $referralHubGroup = Group::factory()->create();
-    $principal = User::factory()->principal()->create([
+    $groupAppManager = User::factory()->groupAppManager()->create([
         'default_group_id' => $referralHubGroup->id,
     ]);
-    $referralHubGroup->users()->attach($principal);
+    $referralHubGroup->users()->attach($groupAppManager);
     $hub = ReferralHub::factory()->create([
         'group_id' => $referralHubGroup->id,
     ]);
@@ -831,7 +831,7 @@ it('assigns a referral hub referral to that hub', function () {
 
     expect($application)->not->toBeNull()
         ->group->id->toBe($referralHubGroup->id)
-        ->owner->id->toBe($principal->id)
+        ->owner->id->toBe($groupAppManager->id)
         ->referred_by_id->toBe($submittingUser->id);
 });
 
