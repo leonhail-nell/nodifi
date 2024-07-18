@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "754ad6e757760e144cab9ec3bf57a4c4",
+    "content-hash": "172df4420d0260b9037f8680a6d1d454",
     "packages": [
         {
             "name": "archtechx/enums",
@@ -3866,17 +3866,17 @@
         },
         {
             "name": "laravel/nova",
-            "version": "4.32.9",
+            "version": "4.32.16",
             "source": {
                 "type": "git",
                 "url": "git@github.com:laravel/nova.git",
-                "reference": "a9272d00cddbdcfeeb4a51244c4274aec9c5aeeb"
+                "reference": "026c1d3a2184ecf1fd8b0a141400fe6a40cbf895"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://nova.laravel.com/dist/laravel/nova/laravel-nova-a9272d00cddbdcfeeb4a51244c4274aec9c5aeeb-zip-c906a8.zip",
-                "reference": "a9272d00cddbdcfeeb4a51244c4274aec9c5aeeb",
-                "shasum": "ac4a4c3256a77bfb2695ccd4dc53b76d67dea553"
+                "url": "https://nova.laravel.com/dist/laravel/nova/laravel-nova-026c1d3a2184ecf1fd8b0a141400fe6a40cbf895-zip-a8fba1.zip",
+                "reference": "026c1d3a2184ecf1fd8b0a141400fe6a40cbf895",
+                "shasum": "e972c18f539d0c3a495fa0ea980ec45bcc167cd1"
             },
             "require": {
                 "brick/money": "^0.5.0|^0.6.0|^0.7.0|^0.8.0",
@@ -3895,12 +3895,12 @@
                 "symfony/process": "^5.4|^6.0"
             },
             "require-dev": {
+                "larastan/larastan": "^1.0.1|^2.5.1",
                 "laravel/nova-dusk-suite": "8.4.x-dev|9.4.x-dev|10.4.x-dev",
                 "laravel/pint": "^1.6",
                 "laravel/scout": "^9.8|^10.0",
                 "mockery/mockery": "^1.4.4",
-                "nunomaduro/larastan": "^1.0.1|^2.5.1",
-                "orchestra/testbench-dusk": "^6.24|^7.21|^8.0",
+                "orchestra/testbench-dusk": "^6.44|^7.40|^8.22",
                 "phpunit/phpunit": "^9.6|^10.1",
                 "predis/predis": "^1.1.9|^2.0"
             },
@@ -3986,9 +3986,9 @@
                 "laravel"
             ],
             "support": {
-                "source": "https://github.com/laravel/nova/tree/v4.32.9"
+                "source": "https://github.com/laravel/nova/tree/v4.32.16"
             },
-            "time": "2023-12-06T21:28:31+00:00"
+            "time": "2024-03-05T18:37:46+00:00"
         },
         {
             "name": "laravel/passport",

@@ -32,6 +32,7 @@ class ReferralHub extends Model
         'phone' => 'string',
         'email' => 'string',
         'description' => 'string',
+        'enterprise_ids' => 'array',
     ];
 
     protected $guarded = [];
@@ -75,6 +76,13 @@ class ReferralHub extends Model
     public function scopeAcceptingReferrals(Builder $query): void
     {
         $query->where('available', true);
+    }
+
+    public function scopeForEnterpriseId(Builder $query, Group $group): void
+    {
+        $query->when($group->enterprise_id,
+            fn (Builder $query) => $query->whereJsonContains('enterprise_ids', $group->enterprise_id)
+        );
     }
 
     public function scopeWithAgreementWithGroup(Builder $query, Group $group): void

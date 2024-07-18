@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Data\Groups\GroupSettingsData;
+use App\Enums\AuState;
 use App\Enums\Crm;
 use App\Lodata\LodataReadonly;
 use App\Models\Model;
@@ -67,6 +68,8 @@ class Group extends Model implements LodataReadonly
         'settings',
         'mycrm_id',
         'sms_from_name',
+        'enterprise_id',
+        'state',
     ];
 
     protected $hidden = [
@@ -96,6 +99,8 @@ class Group extends Model implements LodataReadonly
         'mycrm_id' => 'string',
         'sms_from_name' => 'string',
         'original_tenant_id' => 'string',
+        'enterprise_id' => 'string',
+        'state' => AuState::class,
     ];
 
     /*
@@ -242,7 +247,7 @@ class Group extends Model implements LodataReadonly
     {
         return $this
             ->users
-            ->filter->isPrincipalInGroup()
+            ->filter->canExecuteReferralHubAgreement()
             ->map(fn (User $user) => new MailAddress($user->email, $user->name))
             ->collect();
     }
@@ -254,6 +259,11 @@ class Group extends Model implements LodataReadonly
     {
         return $this
             ->users
-            ->filter->isPrincipalInGroup();
+            ->filter->canExecuteReferralHubAgreement();
+    }
+
+    public function scopeEnterprise(Builder $query): void
+    {
+        $query->whereColumn('enterprise_id', '=', 'mycrm_id');
     }
 }

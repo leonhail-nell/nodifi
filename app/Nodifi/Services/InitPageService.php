@@ -126,6 +126,7 @@ class InitPageService extends Service
                     'created_at',
                     'updated_at',
                     'can_use_application_forms',
+                    'can_execute_referral_hub_agreement',
                 ],
             ],
             [
@@ -137,6 +138,7 @@ class InitPageService extends Service
                     'original_tenant_id',
                     'created_at',
                     'updated_at',
+                    'enterprise_id',
                 ],
             ],
             [
@@ -147,6 +149,7 @@ class InitPageService extends Service
                     'original_tenant_id',
                     'created_at',
                     'updated_at',
+                    'enterprise_id',
                 ],
             ],
             [

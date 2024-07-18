@@ -21,7 +21,7 @@ describe(ToggleOwnedReferralHubAvailability::class, function () {
     it('can toggle the availability of the referral hub', function () {
         $hub = ReferralHub::factory()->open()->create();
 
-        $user = User::factory()->groupAppManager()->create([
+        $user = User::factory()->principal()->create([
             'default_group_id' => $hub->group_id,
         ]);
 

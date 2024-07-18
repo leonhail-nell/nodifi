@@ -28,6 +28,8 @@ beforeEach(function () {
         ->for($this->actor->defaultGroup)
         ->create();
 
+    $this->referralHub->group->users->first()->userSetting->update(['can_execute_referral_hub_agreement' => true]);
+
     $this->action = app(CreateTickFlick::class);
 });
 

@@ -55,4 +55,11 @@ class ReferralHubFactory extends Factory
             'loan_types' => [$loanType],
         ]);
     }
+
+    public function withEnterpriseIds(string ...$enterpriseIds): self
+    {
+        return $this->state(fn () => [
+            'enterprise_ids' => $enterpriseIds,
+        ]);
+    }
 }

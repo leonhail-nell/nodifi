@@ -4,7 +4,9 @@ namespace Database\Factories\Application;
 
 use App\Data\Groups\GroupSettingsData;
 use App\Enums\Crm;
+use App\Models\Application\Group;
 use App\Models\Application\Theme;
+use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class GroupFactory extends Factory
@@ -52,6 +54,13 @@ class GroupFactory extends Factory
                 'shouldCreateEngagement' => false,
             ]),
         ]);
+    }
+
+    public function withPrincipal()
+    {
+        return $this->afterCreating(fn (Group $group) => $group->users()->save(
+            User::factory()->principal()->create()
+        ));
     }
 
     public function nodifiCrm()

@@ -27,7 +27,7 @@ class TenantData extends Data
     {
         return new self(
             $tenant->id,
-            $tenant->name,
+            $tenant->name ?: 'app',
             Str::of($tenant->domains->pluck('domain')->first() ?: '')->before('.'),
             getNodifiCloudUrl(),
             ThemeData::from($tenant),

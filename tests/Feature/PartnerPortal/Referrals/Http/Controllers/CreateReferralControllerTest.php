@@ -25,8 +25,14 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
+    $this->principal = User::factory()
+        ->principal()
+        ->groupAppManager()
+        ->withDefaultGroup()
+        ->create();
+
     $this->referralHub = ReferralHub::factory()
-        ->for($this->group = $this->actor->defaultGroup)
+        ->for($this->principal->defaultGroup)
         ->create();
 });
 
@@ -176,6 +182,7 @@ describe(CreateReferralController::class, function () {
         ]);
 
         $principal = User::factory()
+            ->principal()
             ->groupAppManager()
             ->withDefaultGroup()
             ->create();

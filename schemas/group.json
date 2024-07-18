@@ -74,7 +74,19 @@
 				    "string",
 				    "null"
 				  ]
-        		}
+        		},
+				"enterprise_id": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"state": {
+					"type": [
+						"string",
+						"null"
+					]
+				}
 			}
 		},
 		"relationships": {

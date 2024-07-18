@@ -94,8 +94,14 @@ describe(ListReferralsController::class, function () {
     });
 
     it('will not allow the group app manager to view the list of referrals not within the same group', function () {
-        $user = User::factory()->groupAppManager()->active()->create();
+        $user = User::factory()
+            ->principal()
+            ->groupAppManager()
+            ->active()
+            ->create();
+
         $group = Group::factory()->create();
+
         $group->users()->saveMany([
             $user,
             ...User::factory(3)->create([

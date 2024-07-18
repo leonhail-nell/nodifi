@@ -96,6 +96,8 @@ dataset('userSettingFieldDataProvider', function () {
     yield 'can_select_app_inspector null' => [['can_select_app_inspector' => null]];
     yield 'can_select_credit_papers active' => [['can_select_credit_papers' => 1]];
     yield 'can_select_credit_papers in-active' => [['can_select_credit_papers' => 0]];
+    yield 'can_execute_referral_hub_agreement active' => [['can_execute_referral_hub_agreement' => 1]];
+    yield 'can_execute_referral_hub_agreement in-active' => [['can_execute_referral_hub_agreement' => 0]];
     yield 'asset_broker active' => [['asset_broker' => 1]];
     yield 'asset_broker in-active' => [['asset_broker' => 0]];
 });

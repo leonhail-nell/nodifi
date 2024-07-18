@@ -46,7 +46,7 @@ it('uses the slug when specified', function () {
 it('can find all principal email addresses', function () {
     $group = Group::factory()->create();
 
-    $principal = User::factory()->groupAppManager()->create([
+    $principal = User::factory()->principal()->create([
         'default_group_id' => $group->id,
     ]);
 
@@ -66,7 +66,7 @@ it('can find all principal email addresses', function () {
 it('can find all the principals', function () {
     $group = Group::factory()->create();
 
-    $principal = User::factory()->groupAppManager()->create([
+    $principal = User::factory()->principal()->create([
         'default_group_id' => $group->id,
     ]);
 

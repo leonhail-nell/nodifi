@@ -93,8 +93,14 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('will not allow the group app manager to view the number of referrals not within the same group', function () {
-        $user = User::factory()->groupAppManager()->active()->create();
+        $user = User::factory()
+            ->groupAppManager()
+            ->principal()
+            ->active()
+            ->create();
+
         $group = Group::factory()->create();
+
         $group->users()->saveMany([
             $user,
             ...User::factory(3)->create([
@@ -254,8 +260,14 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns this financial year number of referrals by default', function () {
-        $user = User::factory()->groupAppManager()->active()->create();
+        $user = User::factory()
+            ->groupAppManager()
+            ->principal()
+            ->active()
+            ->create();
+
         $group = Group::factory()->create();
+
         $group->users()->saveMany([
             $user,
             ...User::factory(3)->create([
@@ -300,8 +312,14 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns number of referrals last financial year', function () {
-        $user = User::factory()->groupAppManager()->active()->create();
+        $user = User::factory()
+            ->principal()
+            ->groupAppManager()
+            ->active()
+            ->create();
+
         $group = Group::factory()->create();
+
         $group->users()->saveMany([
             $user,
             ...User::factory(3)->create([
@@ -336,8 +354,14 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns number of referrals for this month', function () {
-        $user = User::factory()->groupAppManager()->active()->create();
+        $user = User::factory()
+            ->principal()
+            ->groupAppManager()
+            ->active()
+            ->create();
+
         $group = Group::factory()->create();
+
         $group->users()->saveMany([
             $user,
             ...User::factory(3)->create([

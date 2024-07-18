@@ -6,15 +6,16 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Models\Application\Group;
 use App\Nova\Resource;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\ID;
-use Laravel\Nova\Fields\MultiSelect;
+use Laravel\Nova\Fields\Image;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Trix;
-use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Outl1ne\MultiselectField\Multiselect;
 
 class ReferralHub extends Resource
 {
@@ -52,42 +53,24 @@ class ReferralHub extends Resource
                 ->readonly(),
 
             BelongsTo::make('Group')
-                ->required(),
+                ->required()
+                ->searchable(),
 
             Text::make('Name')
                 ->required(),
 
-            URL::make('Logo Path')
-                ->nullable()
-                ->displayUsing(fn () => $this->resource->logo_path),
-
-            Text::make('Loan Types')
-                ->readonly()
-                ->filterable(fn ($request, $query, $value, $attribute) => $query->where($attribute, 'LIKE', "%{$value}%"))
-                ->showOnIndex()
-                ->showOnDetail()
-                ->hideWhenUpdating()
-                ->hideWhenCreating(),
+            Image::make('Logo', 'logo_path')
+                ->nullable(),
 
             MultiSelect::make('Loan Types')
                 ->required()
-                ->onlyOnForms()
-                ->options(array_flip(ReferralHubLoanType::options()))
-                ->displayUsingLabels(),
+                ->options(array_combine(ReferralHubLoanType::values(), ReferralHubLoanType::values()))
+                ->saveAsJSON(),
 
-            Text::make('States')
-                ->readonly()
-                ->filterable(fn ($request, $query, $value, $attribute) => $query->where($attribute, 'LIKE', "%{$value}%"))
-                ->showOnIndex()
-                ->showOnDetail()
-                ->hideWhenUpdating()
-                ->hideWhenCreating(),
-
-            MultiSelect::make('States')
+            Multiselect::make('States')
                 ->required()
-                ->onlyOnForms()
                 ->options(array_flip(AuState::options()))
-                ->displayUsingLabels(),
+                ->saveAsJSON(),
 
             Trix::make('Description')
                 ->required(),
@@ -102,6 +85,10 @@ class ReferralHub extends Resource
             Boolean::make('Trigger Assister Submission')
                 ->default(false)
                 ->required(),
+
+            Multiselect::make('Enterprise', 'enterprise_ids')
+                ->nullable()
+                ->options(Group::enterprise()->pluck('name', 'enterprise_id')),
         ];
     }
 

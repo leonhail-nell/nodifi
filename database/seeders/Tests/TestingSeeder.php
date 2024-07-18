@@ -97,7 +97,7 @@ class TestingSeeder extends Seeder
             ['id' => 2, 'type' => 'tenant_app_manager', 'roles' => ['2-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
             ['id' => 3, 'type' => 'app_viewer', 'roles' => ['2-2', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
             ['id' => 4, 'type' => 'user_manager', 'roles' => ['2-3', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['id' => 5, 'type' => 'group_app_manager', 'roles' => ['4-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['id' => 5, 'type' => 'group_app_manager', 'roles' => ['4-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1, 'can_execute_referral_hub_agreement' => 1]],
             ['id' => 6, 'type' => 'group_app_support', 'roles' => ['4-4', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
             ['id' => 7, 'type' => 'group_user_manager', 'roles' => ['4-3', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
             ['id' => 8, 'type' => 'user', 'roles' => ['5-1'], 'settings' => ['bid' => 1, 'b2b' => 1]],

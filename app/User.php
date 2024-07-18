@@ -13,7 +13,6 @@ use App\Models\Application\Group;
 use App\Models\Application\KycLookup;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
-use App\Nodifi\Enum\RoleName;
 use App\Observers\UserObserver;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
@@ -464,9 +463,9 @@ class User extends Authenticatable implements LodataReadonly
         $query->whereHas('groups', fn ($q) => $q->where('groups.id', $groupId));
     }
 
-    public function isPrincipalInGroup(): bool
+    public function canExecuteReferralHubAgreement(): bool
     {
-        return $this->hasRole(RoleName::GroupAppManager);
+        return $this->userSetting->can_execute_referral_hub_agreement;
     }
 
     public function isTwoFactorEnabled(): bool

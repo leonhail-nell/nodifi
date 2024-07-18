@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
 use App\ReferralHubs\Actions\GetReferralHubs;
 use App\User;
@@ -13,28 +14,48 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 describe(GetReferralHubs::class, function () {
-    it('get all', function () {
-        ReferralHub::factory()->open()->createMany(3);
+    beforeEach(function () {
+        $this->user = User::factory()->withDefaultGroup(['enterprise_id' => 'loanmarket'])->create();
+    });
 
-        expect(app(GetReferralHubs::class)->__invoke(User::factory()->withDefaultGroup()->create()))
+    it('throws if no default group', function () {
+        app(GetReferralHubs::class)->__invoke(
+            User::factory()->principal()->create([
+                'default_group_id' => null,
+            ]),
+        );
+    })->throws(UserException::class);
+
+    it('throws if no enterprise id on default group', function () {
+        app(GetReferralHubs::class)->__invoke(
+            User::factory()->principal()->withDefaultGroup()->create(),
+        );
+    })->throws(UserException::class);
+
+    it('get all', function () {
+        ReferralHub::factory()->open()->withEnterpriseIds('loanmarket')->createMany(3);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
             ->toBeInstanceOf(Paginator::class)
             ->toHaveCount(3);
     });
 
     it('get by loan type', function () {
         ReferralHub::factory()
+            ->withEnterpriseIds('loanmarket')
             ->open()
             ->withLoanType(ReferralHubLoanType::ConsumerAsset)
             ->createMany(3);
 
         ReferralHub::factory()
+            ->withEnterpriseIds('loanmarket')
             ->open()
             ->withLoanType(ReferralHubLoanType::CommercialAsset)
             ->create();
 
         $referralHubs = collect(
             app(GetReferralHubs::class)->__invoke(
-                user: User::factory()->withDefaultGroup()->create(),
+                user: $this->user,
                 loanType: ReferralHubLoanType::CommercialAsset
             )->items()
         );
@@ -48,15 +69,17 @@ describe(GetReferralHubs::class, function () {
 
     it('can get by state', function () {
         ReferralHub::factory()
+            ->withEnterpriseIds('loanmarket')
             ->open()
             ->create(['states' => [AuState::SA]]);
 
         ReferralHub::factory()
+            ->withEnterpriseIds('loanmarket')
             ->open()
             ->create(['states' => [AuState::VIC]]);
 
         expect(app(GetReferralHubs::class)->__invoke(
-            user: User::factory()->withDefaultGroup()->create(),
+            user: $this->user,
             state: AuState::VIC
         ))->toHaveCount(1)
             ->first()
@@ -66,16 +89,40 @@ describe(GetReferralHubs::class, function () {
 
     it('will return all hubs if state not passed', function () {
         ReferralHub::factory()
+            ->withEnterpriseIds('loanmarket')
             ->open()
             ->create(['states' => [AuState::SA]]);
 
         ReferralHub::factory()
+            ->withEnterpriseIds('loanmarket')
             ->open()
             ->create(['states' => [AuState::VIC]]);
 
         expect(app(GetReferralHubs::class)->__invoke(
-            user: User::factory()->withDefaultGroup()->create(),
+            user: $this->user,
             state: null
         ))->toHaveCount(2);
+    });
+
+    it('will only show referral hubs in the same strategic partner group as me', function () {
+        ReferralHub::factory()
+            ->open()
+            ->create();
+
+        ReferralHub::factory()
+            ->withEnterpriseIds('my-new-market')
+            ->open()
+            ->create();
+
+        $user = tap(User::factory()->withDefaultGroup()->create(),
+            fn (User $user) => $user->defaultGroup->update([
+                'enterprise_id' => 'my-new-market',
+            ])
+        );
+
+        expect(app(GetReferralHubs::class)->__invoke(
+            user: $user,
+        ))->toHaveCount(1)
+            ->first()->enterprise_ids->toContain('my-new-market');
     });
 });

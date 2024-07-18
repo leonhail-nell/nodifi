@@ -4,6 +4,7 @@ namespace App\JsonApi\V1\UserSettings;
 
 use App\JsonApi\V1\BaseSchema;
 use App\Models\Application\UserSetting;
+use Illuminate\Support\Arr;
 
 class Schema extends BaseSchema
 {
@@ -11,9 +12,10 @@ class Schema extends BaseSchema
 
     public function getAttributes($resource)
     {
-        return tap(parent::getAttributes($resource), function (&$arr) {
-            unset($arr['can-use-application-forms']);
-        });
+        return Arr::except(parent::getAttributes($resource), [
+            'can-use-application-forms',
+            'can-execute-referral-hub-agreement',
+        ]);
     }
 
     public function getSelfSubLink($resource)

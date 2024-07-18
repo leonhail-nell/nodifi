@@ -6,6 +6,7 @@ namespace App\Enums\ReferralHubs;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Options;
+use ArchTech\Enums\Values;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -14,6 +15,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 enum ReferralHubLoanType: string
 {
     use Options;
+    use Values;
 
     case BusinessFunding = 'Business Funding';
 

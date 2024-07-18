@@ -140,4 +140,14 @@ class UserFactory extends Factory
             });
         });
     }
+
+    public function principal()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->userSetting()->update([
+                'can_execute_referral_hub_agreement' => 1,
+            ]);
+            $user->refresh();
+        });
+    }
 }

@@ -14,6 +14,7 @@ class Schema extends BaseSchema
         return Arr::except(parent::getAttributes($resource), [
             'original-tenant-id',
             'sms-from-name',
+            'enterprise-id',
         ]);
     }
 

@@ -13,4 +13,9 @@ final class UserException extends RuntimeException
     {
         return new self("User `{$user->id}` has no default group.");
     }
+
+    public static function hasNoEnterpriseId(User $user): self
+    {
+        return new self("User `{$user->id}` has no linked enterprise.");
+    }
 }

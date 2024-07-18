@@ -21,9 +21,13 @@ describe(UpdateReferralHub::class, function () {
 
     it('can update existing referral hub', function () {
         $referralHub = ReferralHub::factory()->create();
-        $user = User::factory()->groupAppManager()->create([
-            'default_group_id' => $referralHub->group_id,
-        ]);
+
+        $user = User::factory()
+            ->groupAppManager()
+            ->principal()
+            ->create([
+                'default_group_id' => $referralHub->group_id,
+            ]);
 
         expect(app(UpdateReferralHub::class)
             ->__invoke(
@@ -41,9 +45,13 @@ describe(UpdateReferralHub::class, function () {
 
     it('can update existing referral hub with null values', function () {
         $referralHub = ReferralHub::factory()->create();
-        $user = User::factory()->groupAppManager()->create([
-            'default_group_id' => $referralHub->group_id,
-        ]);
+
+        $user = User::factory()
+            ->groupAppManager()
+            ->principal()
+            ->create([
+                'default_group_id' => $referralHub->group_id,
+            ]);
 
         expect(app(UpdateReferralHub::class)
             ->__invoke(

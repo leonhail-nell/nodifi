@@ -17,15 +17,19 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
-    $group = Group::factory()->create();
+    $group = Group::factory()->create([
+        'enterprise_id' => 'loanmarket',
+    ]);
 
     $group->users()->saveMany([
-        $this->user = User::factory()->groupAppManager()->create([
+        $this->user = User::factory()->principal()->create([
             'default_group_id' => $group->id,
         ]),
     ]);
 
-    $this->hub = ReferralHub::factory()->open()->create();
+    $this->hub = ReferralHub::factory()->open()->create([
+        'enterprise_ids' => ['loanmarket'],
+    ]);
 });
 
 describe(ExecuteReferralHubAgreement::class, function () {
@@ -38,7 +42,7 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
     it('throws if no default group', function () {
         app(ExecuteReferralHubAgreement::class)->__invoke(
-            User::factory()->groupAppManager()->create([
+            User::factory()->principal()->create([
                 'default_group_id' => null,
             ]),
             $this->hub,

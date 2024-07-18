@@ -21,7 +21,7 @@ describe(GetOwnedReferralHub::class, function () {
     it('can get the owned referral hub', function () {
         $hub = ReferralHub::factory()->create();
 
-        $user = User::factory()->groupAppManager()->create([
+        $user = User::factory()->principal()->create([
             'default_group_id' => $hub->group_id,
         ]);
 

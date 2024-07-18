@@ -16,7 +16,7 @@ beforeEach(function () {
     $group = Group::factory()->create();
 
     $group->users()->saveMany([
-        $this->user = User::factory()->groupAppManager()->create([
+        $this->user = User::factory()->principal()->create([
             'default_group_id' => $group->id,
         ]),
     ]);
@@ -27,7 +27,7 @@ beforeEach(function () {
 describe(SendReferralHubAgreement::class, function () {
     it('throws if no default group', function () {
         app(SendReferralHubAgreement::class)->__invoke(
-            User::factory()->groupAppManager()->create([
+            User::factory()->principal()->create([
                 'default_group_id' => null,
             ]),
             $this->hub,

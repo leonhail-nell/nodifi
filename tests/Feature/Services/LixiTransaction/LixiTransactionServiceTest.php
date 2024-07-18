@@ -796,7 +796,7 @@ it('assigns a referral hub referral to that hub', function () {
     ]);
 
     $referralHubGroup = Group::factory()->create();
-    $principal = User::factory()->groupAppManager()->create([
+    $principal = User::factory()->principal()->create([
         'default_group_id' => $referralHubGroup->id,
     ]);
     $referralHubGroup->users()->attach($principal);

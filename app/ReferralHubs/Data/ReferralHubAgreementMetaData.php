@@ -30,8 +30,8 @@ class ReferralHubAgreementMetaData extends Data
         ?ReferralHubAgreement $agreement = null,
     ): self {
         return new self(
-            canExecute: $user->isPrincipalInGroup(),
-            canSend: ! $user->isPrincipalInGroup(),
+            canExecute: $user->canExecuteReferralHubAgreement(),
+            canSend: ! $user->canExecuteReferralHubAgreement(),
             hub: ReferralHubData::fromReferralHub($referralHub, $user),
             terms: ReferralHubAgreementTermsData::fromReferralHubAgreementTerms(
                 $agreement->terms ?? ReferralHubAgreementTerms::mostRecent()->firstOrFail()

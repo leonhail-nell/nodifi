@@ -11,9 +11,9 @@ use Laravel\Nova\Fields\BooleanGroup;
 use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
-use Laravel\Nova\Fields\MultiSelect;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Outl1ne\MultiselectField\Multiselect;
 
 class Lender extends Resource
 {
@@ -51,15 +51,15 @@ class Lender extends Resource
             Text::make('Name')
                 ->sortable()
                 ->rules('required', 'max:255'),
-            MultiSelect::make('Applicant Types')->options([
+            Multiselect::make('Applicant Types')->options([
                 'Consumer' => 'Consumer',
                 'Commercial' => 'Commercial',
             ]),
-            MultiSelect::make('Loan Types')->options([
+            Multiselect::make('Loan Types')->options([
                 'Secured' => 'Secured',
                 'Unsecured' => 'Unsecured',
             ]),
-            MultiSelect::make('LMG Vertical')->options([
+            Multiselect::make('LMG Vertical')->options([
                 'LMG Asset Finance' => 'LMG Asset Finance',
                 'LMG Commercial' => 'LMG Commercial',
             ]),

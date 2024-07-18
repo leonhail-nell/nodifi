@@ -13,6 +13,14 @@ use function Pest\Laravel\getJson;
 uses(TenantedTestCase::class);
 
 describe(GetReferralHubsController::class, function () {
+    beforeEach(function () {
+        $this->actor = $this->resolveActor('user');
+
+        $this->actor->defaultGroup->update([
+            'enterprise_id' => 'loanmarket',
+        ]);
+    });
+
     it('authenticates the endpoint', function () {
         getJson(route('api.v2.referral-hubs.index'))->assertUnauthorized();
     });
@@ -20,15 +28,17 @@ describe(GetReferralHubsController::class, function () {
     it('returns open referral hubs by default', function () {
         ReferralHub::factory()
             ->open()
+            ->withEnterpriseIds('loanmarket')
             ->createMany(3);
 
         ReferralHub::factory()
             ->closed()
+            ->withEnterpriseIds('loanmarket')
             ->create();
 
         getJson(
             uri: route('api.v2.referral-hubs.index'),
-            headers: $this->authenticateAs($this->resolveActor('user')),
+            headers: $this->authenticateAs($this->actor),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(3)
             );
@@ -38,16 +48,18 @@ describe(GetReferralHubsController::class, function () {
         ReferralHub::factory()
             ->open()
             ->withLoanType(ReferralHubLoanType::CommercialAsset)
+            ->withEnterpriseIds('loanmarket')
             ->createMany(3);
 
         ReferralHub::factory()
             ->open()
             ->withLoanType(ReferralHubLoanType::ConsumerAsset)
+            ->withEnterpriseIds('loanmarket')
             ->create();
 
         getJson(
             uri: route('api.v2.referral-hubs.index', ['loan_type' => ReferralHubLoanType::ConsumerAsset]),
-            headers: $this->authenticateAs($this->resolveActor('user')),
+            headers: $this->authenticateAs($this->actor),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });
@@ -55,10 +67,12 @@ describe(GetReferralHubsController::class, function () {
     it('can filter by state', function () {
         ReferralHub::factory()
             ->open()
+            ->withEnterpriseIds('loanmarket')
             ->createMany(3);
 
         ReferralHub::factory()
             ->open()
+            ->withEnterpriseIds('loanmarket')
             ->create([
                 'states' => [AuState::SA],
             ]);
@@ -67,7 +81,7 @@ describe(GetReferralHubsController::class, function () {
             uri: route('api.v2.referral-hubs.index', [
                 'state' => AuState::SA,
             ]),
-            headers: $this->authenticateAs($this->resolveActor('user')),
+            headers: $this->authenticateAs($this->actor),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });
@@ -75,15 +89,17 @@ describe(GetReferralHubsController::class, function () {
     it('will return whether the referral hub supports co-pilot applications', function () {
         ReferralHub::factory()
             ->open()
+            ->withEnterpriseIds('loanmarket')
             ->create(['supports_co_pilot' => true]);
 
         ReferralHub::factory()
             ->open()
+            ->withEnterpriseIds('loanmarket')
             ->create(['supports_co_pilot' => false]);
 
         getJson(
             uri: route('api.v2.referral-hubs.index'),
-            headers: $this->authenticateAs($this->resolveActor('user')),
+            headers: $this->authenticateAs($this->actor),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))
                 ->toHaveCount(2)
@@ -92,5 +108,27 @@ describe(GetReferralHubsController::class, function () {
                 ->and($response->json('data.1'))
                 ->supportsCoPilot->toBeFalse()
             );
+    });
+
+    it('will filter referral hubs in the same strategic partner group as me', function () {
+        ReferralHub::factory()
+            ->open()
+            ->withEnterpriseIds('loanmarket')
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->open()
+            ->withEnterpriseIds('othermarket')
+            ->create();
+
+        $this->resolveActor('user')->defaultGroup->update([
+            'enterprise_id' => 'othermarket',
+        ]);
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index'),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });
 });
