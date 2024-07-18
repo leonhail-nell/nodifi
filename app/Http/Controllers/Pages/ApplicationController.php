@@ -315,7 +315,7 @@ class ApplicationController extends Controller
             'people.kind',
         ]);
 
-        if ($application->lead && $application->lead->expanded === 0) {
+        if ($application->lead && ($application->lead->expanded === 0 || is_null($application->lead->expanded))) {
             $application->lead->update(['should_expand' => 1]);
             $application->refresh();
             $application->lead->refresh();
