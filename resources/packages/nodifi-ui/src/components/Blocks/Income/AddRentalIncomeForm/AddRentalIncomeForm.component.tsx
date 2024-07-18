@@ -16,7 +16,7 @@ import {
   IndividualIncomeOverviewFormSchemaType,
   IndividualIncomeRentalAssetDetailsFormSchemaType,
 } from '@/schemas';
-import { NodifiEnumKindsLiability, NodifiEnumKindsPart, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
+import { NodifiEnumKindsLiability, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { Add } from '@mui/icons-material';
 import { Box, Button, Stack, ToggleButton, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
@@ -64,11 +64,6 @@ export const AddRentalIncomeForm = ({ applicants }: AddRentalIncomeFormProps) =>
 
   const twoApplicants = applicants && applicants.length === 2;
 
-  const hasNonBorrowingSpouse = useMemo(
-    () => applicants.some((applicant) => applicant.kind.id === NodifiEnumKindsPart.NonBorrowingSpouse),
-    [applicants]
-  );
-
   const addLiabilityButtons = useMemo(
     () => [
       {
@@ -112,7 +107,7 @@ export const AddRentalIncomeForm = ({ applicants }: AddRentalIncomeFormProps) =>
 
       {twoApplicants && (
         <AddRentalIncomeFormSplitIncome
-          showSplitIncomeSection={twoApplicants && hasNonBorrowingSpouse}
+          showSplitIncomeSection={twoApplicants}
           applicantOneName="Primary Applicant"
           applicantTwoName="Secondary Applicant"
         />

@@ -2,16 +2,14 @@ import { t } from 'i18next';
 import { z } from 'zod';
 
 export const assetsAndLiabilitiesAssetAndLiabilityFormSchema = z.object({
-  assignTo: z.array(z.string()).min(1, { message: t('common.required', { ns: 'fields', field: 'Assigned to' }) }),
-  assetDetails: z.object({
-    kind: z.string(),
-    assetValue: z.string(),
-    description: z.string(),
-    yearOfManufacture: z.string().nullable(),
-    make: z.string(),
-    model: z.string(),
-  }),
-  liabilityDetails: z
+  assignedTo: z.array(z.string()).min(1, { message: t('common.required', { ns: 'fields', field: 'Assigned to' }) }),
+  kind: z.string(),
+  value: z.string(),
+  description: z.string(),
+  year: z.string().nullable(),
+  make: z.string(),
+  model: z.string(),
+  liability: z
     .object({
       kind: z.string(),
       description: z.string(),

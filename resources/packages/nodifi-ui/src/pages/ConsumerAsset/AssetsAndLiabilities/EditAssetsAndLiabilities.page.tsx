@@ -22,6 +22,7 @@ export const EditAssetsAndLiabilities = () => {
   const navigate = useNavigate();
   const isAssetFetching = Boolean(useIsFetching({ queryKey: ['useAsset'] }));
   const isLiabilityFetching = Boolean(useIsFetching({ queryKey: ['useLiability'] }));
+  const isAssetWithLiabilityFetching = Boolean(useIsFetching({ queryKey: ['useAssetWithLiability'] }));
 
   if (!kind) {
     throw new Error('Kind is required');
@@ -35,7 +36,7 @@ export const EditAssetsAndLiabilities = () => {
         <PageTitle title={'Edit Record'} subtitle={subtitleMap(kind)} />
       </PageHeader>
 
-      <PageContent pb={0} isLoading={isAssetFetching || isLiabilityFetching}>
+      <PageContent pb={0} isLoading={isAssetFetching || isLiabilityFetching || isAssetWithLiabilityFetching}>
         {isSuccess && kind ? <ComponentMapper kind={kind} applicants={applicants} /> : <PageLoader isLoading />}
       </PageContent>
     </PageContainer>
@@ -63,7 +64,7 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
       return <EditAssetForm kind={kind} applicants={applicants} />;
     case NodifiEnumKindsAsset.PropertyOwnerOccupied: // could change
     case NodifiEnumKindsAsset.PropertyInvestment: // could change
-    case NodifiEnumKindsAsset.VehicleMotor:
+    case NodifiEnumKindsAsset.MotorVehicle:
     case NodifiEnumKindsAsset.Boat:
     case NodifiEnumKindsAsset.CamperTrailer:
     case NodifiEnumKindsAsset.Caravan:
@@ -88,8 +89,7 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
     case NodifiEnumKindsAsset.Bus:
     case NodifiEnumKindsAsset.Crane:
     case NodifiEnumKindsLiability.NovatedLease:
-      <EditAssetAndLiabilitiesForm kind={kind} applicants={applicants} />;
-      break;
+      return <EditAssetAndLiabilitiesForm kind={kind} applicants={applicants} />;
     case NodifiEnumKindsLiability.CreditCard:
     case NodifiEnumKindsLiability.FuelCard:
     case NodifiEnumKindsLiability.LineOfCreditUnsecured:
@@ -105,6 +105,6 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
     case NodifiEnumKindsLiability.OtherLiability:
       return <EditLiabilityForm kind={kind} applicants={applicants} />;
     default:
-      throw new Error('No mapping defined for this form type');
+      throw new Error(`No mapping defined kind: ${kind}`);
   }
 });

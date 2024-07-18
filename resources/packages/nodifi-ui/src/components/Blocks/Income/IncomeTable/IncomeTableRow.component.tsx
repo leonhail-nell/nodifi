@@ -8,23 +8,6 @@ import { ExpandMoreOutlined } from '@mui/icons-material';
 import { IconButton, Stack, TableCell, Typography } from '@mui/material';
 import { memo, useState } from 'react';
 
-// TODO: Remove type when we have backend types
-export type IncomeTableRowData = {
-  id: number;
-  incomeType: string;
-  jobTitle: string;
-  jobHours: string;
-  companyName: string;
-  comments: string;
-  address: string;
-  situation: TypeOfNodifiEnumValuesIncomeSituation;
-  kind: string;
-  startDate: string;
-  endDate: string;
-  time: string;
-  netMonthly: string;
-};
-
 const IncomeTypeContent = memo(({ data }: { data: App.ApplicationForms.Incomes.Data.Responses.IncomeData }) => {
   switch (data.kind?.id) {
     case NodifiEnumKindsIncome.PAYGEmployment:

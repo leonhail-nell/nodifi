@@ -1,18 +1,20 @@
 import { AssetAndLiabilityForm, PageActions } from '@/components';
+import { useCreateAssetWithLiability } from '@/hooks';
+import { useNotifications } from '@/providers';
 import {
   AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
   assetsAndLiabilitiesAssetAndLiabilityFormSchema,
 } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export type AddAssetAndLiabilityFormProps = {
   kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  liability?: string; // Todo: use type during Add asset and liability integration -> Extract<TypeOfNodifiEnumKindsLiability, '13-9' | '13-10' | '13-11'>;
+  liability?: string;
   household?: boolean;
 };
 
@@ -22,23 +24,76 @@ export const AddAssetAndLiabilitiesForm = ({
   liability,
   household = false,
 }: AddAssetAndLiabilityFormProps) => {
-  const [liabilityKind, setLiabilityKind] = useState(liability);
   const navigate = useNavigate();
+  const { application } = useParams();
+  const { mutate: createAssetWithLiability } = useCreateAssetWithLiability();
+  const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),
     defaultValues: {
-      assignTo: [],
-      assetDetails: {
-        kind,
-        assetValue: '',
-        description: '',
-        yearOfManufacture: null,
-        make: '',
-        model: '',
+      assignedTo: [],
+      kind,
+      value: '',
+      description: '',
+      year: null,
+      make: '',
+      model: '',
+      liability: liability
+        ? {
+            kind: liability,
+            description: '',
+            amountOwing: '',
+            creditLimit: '',
+            amountFinanced: '',
+            financialInstitution: null,
+            otherInstitution: '',
+            toBePaidOut: null,
+            paymentAmount: '',
+            paymentFrequency: null,
+          }
+        : null,
+    },
+    mode: 'onBlur',
+  });
+  const { setValue, handleSubmit, watch } = methods;
+
+  const liabilityWatcher = watch('liability');
+
+  const handleSave = useCallback(() => {
+    if (!application) return;
+
+    handleSubmit(
+      (data) => {
+        createAssetWithLiability(
+          {
+            application,
+            data,
+          },
+          {
+            onSuccess: () => navigate('../'),
+            onError: () =>
+              addNotification({
+                title: 'Failed to add asset',
+                severity: 'error',
+              }),
+          }
+        );
       },
-      liabilityDetails: {
-        kind: '',
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [addNotification, application, createAssetWithLiability, handleSubmit, navigate]);
+
+  const handleRemoveLiability = useCallback(() => {
+    setValue('liability', null);
+  }, [setValue]);
+
+  const handleAddLiability = useCallback(
+    (kind?: string) => {
+      if (!kind) return;
+
+      setValue('liability', {
+        kind,
         description: '',
         amountOwing: '',
         creditLimit: '',
@@ -48,23 +103,15 @@ export const AddAssetAndLiabilitiesForm = ({
         toBePaidOut: null,
         paymentAmount: '',
         paymentFrequency: null,
-      },
+      });
     },
-    mode: 'onBlur',
-  });
-  const { setValue, handleSubmit } = methods;
-
-  const handleSave = useCallback(() => {
-    handleSubmit(
-      (data) => console.log('Success!', data),
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [handleSubmit]);
+    [setValue]
+  );
 
   useEffect(() => {
     if (household) {
       setValue(
-        'assignTo',
+        'assignedTo',
         applicants.map((applicant) => applicant.entity.id)
       );
     }
@@ -77,9 +124,9 @@ export const AddAssetAndLiabilitiesForm = ({
           kind={kind}
           applicants={applicants}
           household={household}
-          liability={liabilityKind}
-          onClickAddLiability={(liabilityKind) => setLiabilityKind(liabilityKind)}
-          onClickRemoveLiability={() => setLiabilityKind(undefined)}
+          liability={liabilityWatcher?.kind}
+          onClickAddLiability={handleAddLiability}
+          onClickRemoveLiability={handleRemoveLiability}
         />
       </FormProvider>
 

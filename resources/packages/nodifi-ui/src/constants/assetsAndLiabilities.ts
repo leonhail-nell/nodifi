@@ -182,7 +182,7 @@ export const subtitleMap = (kind?: string) => {
         t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
         t(NodifiEnumKindsAsset.ToolsOfTrade, { ns: 'kinds' }),
       ].join(' - ');
-    case NodifiEnumKindsAsset.VehicleMotor:
+    case NodifiEnumKindsAsset.MotorVehicle:
     case NodifiEnumKindsLiability.CarLoan:
       return t(NodifiEnumKindsAsset.VehicleMotor, { ns: 'kinds' });
     case NodifiEnumKindsAsset.Boat:
@@ -529,9 +529,9 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
         id: 'vehicle-motor',
         label: 'Vehicle - Motor',
         value: {
-          kind: NodifiEnumKindsAsset.VehicleMotor,
+          kind: NodifiEnumKindsAsset.MotorVehicle,
           type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-          subtitle: subtitleMap(NodifiEnumKindsAsset.VehicleMotor),
+          subtitle: subtitleMap(NodifiEnumKindsAsset.MotorVehicle),
         },
       },
       {
@@ -863,7 +863,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             id: 'novated-lease',
             label: 'Novated Lease',
             value: {
-              kind: NodifiEnumKindsLiability.NovatedLease,
+              kind: NodifiEnumKindsAsset.MotorVehicle,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
               liability: NodifiEnumKindsLiability.NovatedLease,
               subtitle: subtitleMap(NodifiEnumKindsLiability.NovatedLease),
@@ -1153,7 +1153,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             id: 'car-loan',
             label: 'Car Loan',
             value: {
-              kind: NodifiEnumKindsLiability.CarLoan,
+              kind: NodifiEnumKindsAsset.MotorVehicle,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
               liability: NodifiEnumKindsLiability.CarLoan,
               subtitle: subtitleMap(NodifiEnumKindsLiability.CarLoan),
@@ -1347,12 +1347,12 @@ export type TypeOfAssetsAndLiabilitiesTableSections =
 export const AssetsAndLiabilitiesTableColumnConfig = {
   Details: {
     name: 'Details',
-    width: 275,
+    width: 265,
     align: 'left',
   },
   Owners: {
     name: 'Owners',
-    width: 100,
+    width: 110,
     align: 'left',
   },
   AssetValue: {

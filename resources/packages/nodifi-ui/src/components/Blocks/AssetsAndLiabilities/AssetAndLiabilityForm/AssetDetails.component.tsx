@@ -24,11 +24,9 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
         <FieldWrapper
           label={'Asset Value'}
           fieldId={'assetValue'}
-          error={!!errors.assetDetails?.assetValue}
-          errorMessage={errors.assetDetails?.assetValue?.message}
-          renderField={(error, id) => (
-            <CurrencyField id={id} control={control} error={error} name={'assetDetails.assetValue'} />
-          )}
+          error={!!errors.value}
+          errorMessage={errors.value?.message}
+          renderField={(error, id) => <CurrencyField id={id} control={control} error={error} name={'value'} />}
         />
 
         {itemExists([NodifiEnumKindsAsset.OtherVehicle], kind) && (
@@ -36,14 +34,10 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
             <FieldWrapper
               label={'Description'}
               fieldId={'description'}
-              error={!!errors.assetDetails?.description}
-              errorMessage={errors.assetDetails?.description?.message}
+              error={!!errors.description}
+              errorMessage={errors.description?.message}
               renderField={(error, id) => (
-                <TextField
-                  id={id}
-                  error={error}
-                  {...register('assetDetails.description', { shouldUnregister: true })}
-                />
+                <TextField id={id} error={error} {...register('description', { shouldUnregister: true })} />
               )}
             />
           </LayoutGridItem>
@@ -64,12 +58,10 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
         ) && (
           <FieldWrapper
             label={'Year of Manufacture'}
-            fieldId={'yearOfManufacture'}
-            error={!!errors.assetDetails?.yearOfManufacture}
-            errorMessage={errors.assetDetails?.yearOfManufacture?.message}
-            renderField={(error, id) => (
-              <YearField id={id} error={error} control={control} name={'assetDetails.yearOfManufacture'} />
-            )}
+            fieldId={'year'}
+            error={!!errors.year}
+            errorMessage={errors.year?.message}
+            renderField={(error, id) => <YearField id={id} error={error} control={control} name={'year'} />}
           />
         )}
 
@@ -89,9 +81,9 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
           <FieldWrapper
             label={'Make'}
             fieldId={'make'}
-            error={!!errors.assetDetails?.make}
-            errorMessage={errors.assetDetails?.make?.message}
-            renderField={(error, id) => <TextField id={id} error={error} {...register('assetDetails.make')} />}
+            error={!!errors.make}
+            errorMessage={errors.make?.message}
+            renderField={(error, id) => <TextField id={id} error={error} {...register('make')} />}
           />
         )}
 
@@ -111,9 +103,9 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
           <FieldWrapper
             label={'Model'}
             fieldId={'model'}
-            error={!!errors.assetDetails?.model}
-            errorMessage={errors.assetDetails?.model?.message}
-            renderField={(error, id) => <TextField id={id} error={error} {...register('assetDetails.model')} />}
+            error={!!errors.model}
+            errorMessage={errors.model?.message}
+            renderField={(error, id) => <TextField id={id} error={error} {...register('model')} />}
           />
         )}
       </LayoutGrid>

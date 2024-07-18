@@ -1,13 +1,15 @@
-import { AssetAndLiabilityForm, PageActions } from '@/components';
+import { AssetAndLiabilityForm, DeleteDialog, PageActions } from '@/components';
+import { useAssetWithLiability, useDeleteAsset, useUpdateAssetWithLiability } from '@/hooks';
+import { useNotifications } from '@/providers';
 import {
   AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
   assetsAndLiabilitiesAssetAndLiabilityFormSchema,
 } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export type EditAssetAndLiabilitiesFormProps = {
   kind: string;
@@ -16,21 +18,54 @@ export type EditAssetAndLiabilitiesFormProps = {
 
 export const EditAssetAndLiabilitiesForm = ({ kind, applicants }: EditAssetAndLiabilitiesFormProps) => {
   const navigate = useNavigate();
+  const { application, asset } = useParams();
+  const { data, isSuccess } = useAssetWithLiability(application, asset, { useErrorBoundary: true });
+  const { mutate: updateAsset } = useUpdateAssetWithLiability();
+  const { addNotification } = useNotifications();
+  const [open, setOpen] = useState(false);
+  const { mutate: deleteAsset } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),
     defaultValues: {
-      assignTo: [],
-      assetDetails: {
+      assignedTo: [],
+      kind,
+      value: '',
+      description: '',
+      year: null,
+      make: '',
+      model: '',
+      liability: null,
+    },
+    mode: 'onBlur',
+    ...(isSuccess && { values: data }),
+  });
+  const { handleSubmit, watch, setValue } = methods;
+
+  const liability = watch('liability');
+
+  const handleDelete = useCallback(() => {
+    if (!application || !asset) return;
+
+    deleteAsset(
+      { application, asset },
+      {
+        onSuccess: () => navigate('../../..'),
+        onError: () => addNotification({ title: 'Failed to delete asset' }),
+      }
+    );
+  }, [addNotification, application, asset, deleteAsset, navigate]);
+
+  const handleRemoveLiability = useCallback(() => {
+    setValue('liability', null);
+  }, [setValue]);
+
+  const handleAddLiability = useCallback(
+    (kind?: string) => {
+      if (!kind) return;
+
+      setValue('liability', {
         kind,
-        assetValue: '',
-        description: '',
-        yearOfManufacture: null,
-        make: '',
-        model: '',
-      },
-      liabilityDetails: {
-        kind: '',
         description: '',
         amountOwing: '',
         creditLimit: '',
@@ -40,26 +75,52 @@ export const EditAssetAndLiabilitiesForm = ({ kind, applicants }: EditAssetAndLi
         toBePaidOut: null,
         paymentAmount: '',
         paymentFrequency: null,
-      },
+      });
     },
-    mode: 'onBlur',
-  });
-  const { handleSubmit, watch } = methods;
-
-  const liability = watch('liabilityDetails');
+    [setValue]
+  );
 
   const handleSave = useCallback(() => {
+    if (!application || !asset) return;
+
     handleSubmit(
-      (data) => console.log('Success!', data),
+      (data) => {
+        updateAsset(
+          { application, asset, data },
+          {
+            onSuccess: () => navigate('../../..'),
+            onError: () =>
+              addNotification({
+                title: 'Failed to add asset',
+                severity: 'error',
+              }),
+          }
+        );
+      },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [handleSubmit]);
+  }, [addNotification, application, asset, handleSubmit, navigate, updateAsset]);
 
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <AssetAndLiabilityForm kind={kind} applicants={applicants} liability={liability?.kind} />
+        <AssetAndLiabilityForm
+          kind={kind}
+          applicants={applicants}
+          liability={liability?.kind}
+          onClickAddLiability={handleAddLiability}
+          onClickRemoveLiability={handleRemoveLiability}
+        />
       </FormProvider>
+
+      <DeleteDialog
+        open={open}
+        title={'Delete Asset?'}
+        description="Are you sure you want to delete this asset from the application?"
+        onDelete={handleDelete}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+      />
 
       <PageActions
         primaryAction={{
@@ -69,6 +130,14 @@ export const EditAssetAndLiabilitiesForm = ({ kind, applicants }: EditAssetAndLi
         secondaryAction={{
           text: 'Cancel',
           onClick: () => navigate('../../..'),
+        }}
+        tertiaryAction={{
+          text: 'Delete',
+          buttonProps: {
+            variant: 'text',
+            color: 'error',
+          },
+          onClick: () => setOpen(true),
         }}
       />
     </Stack>

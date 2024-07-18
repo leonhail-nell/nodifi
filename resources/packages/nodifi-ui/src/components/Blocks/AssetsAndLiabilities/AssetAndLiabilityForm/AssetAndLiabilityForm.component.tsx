@@ -13,7 +13,7 @@ export type AssetAndLiabilityFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   onClickAddLiability?: (liabilityKind?: string) => void;
   onClickRemoveLiability?: () => void;
-  liability?: string; // TODO: Using during AssetAndLiability integration -> Extract<TypeOfNodifiEnumKindsLiability, '13-9' | '13-10' | '13-11'> | null;
+  liability?: string;
   household?: boolean;
 };
 
@@ -33,7 +33,7 @@ export const AssetAndLiabilityForm = ({
 
   const addLiabilityButtons = useMemo(
     () =>
-      kind === NodifiEnumKindsAsset.VehicleMotor ||
+      kind === NodifiEnumKindsAsset.MotorVehicle ||
       kind === NodifiEnumKindsLiability.NovatedLease ||
       kind === NodifiEnumKindsLiability.CarLoan
         ? [
@@ -62,10 +62,10 @@ export const AssetAndLiabilityForm = ({
           <FieldWrapper
             label="Assigned to"
             fieldId="assignedTo"
-            error={!!errors.assignTo}
-            errorMessage={errors.assignTo?.message}
+            error={!!errors.assignedTo}
+            errorMessage={errors.assignedTo?.message}
             renderField={() => (
-              <CheckButtonField control={control} name={'assignTo'}>
+              <CheckButtonField control={control} name={'assignedTo'}>
                 {applicants.map((applicant) => (
                   <CheckButton
                     fullWidth

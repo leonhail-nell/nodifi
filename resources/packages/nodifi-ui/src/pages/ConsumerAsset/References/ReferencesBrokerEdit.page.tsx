@@ -126,7 +126,7 @@ export const ReferencesBrokerEdit = () => {
 
         <PageActions
           primaryAction={{ text: 'Save', onClick: handleSave }}
-          secondaryAction={{ text: 'Back', onClick: () => navigate('../') }}
+          secondaryAction={{ text: 'Cancel', onClick: () => navigate('../') }}
           tertiaryAction={{
             text: 'Delete',
             onClick: open,

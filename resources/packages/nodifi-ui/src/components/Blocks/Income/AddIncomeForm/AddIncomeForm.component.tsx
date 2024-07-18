@@ -3,13 +3,12 @@ import { NodifiEnumKindsIncome } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Stack } from '@mui/material';
 
-type IncomeFormProps = {
+type AddIncomeFormProps = {
   kind: string;
   applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  isApplicantAndHasNonBorrowingSpouse?: boolean;
 };
 
-export const AddIncomeForm = ({ kind }: IncomeFormProps) => {
+export const AddIncomeForm = ({ kind }: AddIncomeFormProps) => {
   return (
     <Stack spacing={2}>
       <IndividualIncomeOverview kind={kind} />

@@ -19,7 +19,7 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
     watch,
   } = useFormContext<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>();
 
-  const financialInstitution = watch('liabilityDetails.financialInstitution');
+  const financialInstitution = watch('liability.financialInstitution');
 
   return (
     <>
@@ -35,14 +35,14 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
         <FieldWrapper
           label={'Amount Owing'}
           fieldId={'amountOwing'}
-          error={!!errors.liabilityDetails?.amountOwing}
-          errorMessage={errors.liabilityDetails?.amountOwing?.message}
+          error={!!errors.liability?.amountOwing}
+          errorMessage={errors.liability?.amountOwing?.message}
           renderField={(error) => (
             <CurrencyField
               id={'amountOwing'}
               control={control}
               error={error}
-              name={'liabilityDetails.amountOwing'}
+              name={'liability.amountOwing'}
               shouldUnregister
             />
           )}
@@ -51,14 +51,14 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
         <FieldWrapper
           label={'Amount Financed'}
           fieldId={'amountFinanced'}
-          error={!!errors.liabilityDetails?.amountFinanced}
-          errorMessage={errors.liabilityDetails?.amountFinanced?.message}
+          error={!!errors.liability?.amountFinanced}
+          errorMessage={errors.liability?.amountFinanced?.message}
           renderField={(error) => (
             <CurrencyField
               id={'amountFinanced'}
               control={control}
               error={error}
-              name={'liabilityDetails.amountFinanced'}
+              name={'liability.amountFinanced'}
               shouldUnregister
             />
           )}
@@ -67,13 +67,13 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
         <FieldWrapper
           label={'Financial Institution'}
           fieldId={'financialInstitution'}
-          error={!!errors.liabilityDetails?.financialInstitution}
-          errorMessage={errors.liabilityDetails?.financialInstitution?.message}
+          error={!!errors.liability?.financialInstitution}
+          errorMessage={errors.liability?.financialInstitution?.message}
           renderField={(error) => (
             <Controller
               shouldUnregister
               control={control}
-              name={'liabilityDetails.financialInstitution'}
+              name={'liability.financialInstitution'}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'financialInstitution'}
@@ -94,12 +94,12 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
           <FieldWrapper
             label={'Other Institution'}
             fieldId={'otherInstitution'}
-            error={!!errors.liabilityDetails?.otherInstitution}
-            errorMessage={errors.liabilityDetails?.otherInstitution?.message}
+            error={!!errors.liability?.otherInstitution}
+            errorMessage={errors.liability?.otherInstitution?.message}
             renderField={() => (
               <TextField
                 id={'otherInstitution'}
-                {...register('liabilityDetails.otherInstitution', { shouldUnregister: true })}
+                {...register('liability.otherInstitution', { shouldUnregister: true })}
               />
             )}
           />
@@ -108,12 +108,12 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
         <FieldWrapper
           fieldId={'toBePaidOut'}
           label={'To Be Paid Out?'}
-          error={!!errors.liabilityDetails?.toBePaidOut}
-          errorMessage={errors.liabilityDetails?.toBePaidOut?.message}
+          error={!!errors.liability?.toBePaidOut}
+          errorMessage={errors.liability?.toBePaidOut?.message}
           renderField={() => (
             <ToggleButtonField
               id={'toBePaidOut'}
-              name={'liabilityDetails.toBePaidOut'}
+              name={'liability.toBePaidOut'}
               control={control}
               shouldUnregister
               exclusive
@@ -128,14 +128,14 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
         <FieldWrapper
           label={'Payment Amount'}
           fieldId={'paymentAmount'}
-          error={!!errors.liabilityDetails?.paymentAmount}
-          errorMessage={errors.liabilityDetails?.paymentAmount?.message}
+          error={!!errors.liability?.paymentAmount}
+          errorMessage={errors.liability?.paymentAmount?.message}
           renderField={(error) => (
             <CurrencyField
               id={'paymentAmount'}
               control={control}
               error={error}
-              name={'liabilityDetails.paymentAmount'}
+              name={'liability.paymentAmount'}
               shouldUnregister
             />
           )}
@@ -144,13 +144,13 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
         <FieldWrapper
           label={'Payment Frequency'}
           fieldId={'paymentFrequency'}
-          error={!!errors.liabilityDetails?.paymentFrequency}
-          errorMessage={errors.liabilityDetails?.paymentFrequency?.message}
+          error={!!errors.liability?.paymentFrequency}
+          errorMessage={errors.liability?.paymentFrequency?.message}
           renderField={(error) => (
             <Controller
               shouldUnregister
               control={control}
-              name={'liabilityDetails.paymentFrequency'}
+              name={'liability.paymentFrequency'}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'paymentFrequency'}
