@@ -40,6 +40,7 @@ use App\Http\Controllers\Pages\EquifaxController;
 use App\Http\Controllers\Pages\FinancialScorecardController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
+use App\Http\Controllers\Pages\IndexPageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\MarketplaceController;
 use App\Http\Controllers\Pages\NodifiToolsController;
@@ -116,9 +117,9 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     )->group(function () {
         // Inertia page routes.
         Route::name('inertia.')->group(function () {
+            Route::get('/', IndexPageController::class)->name('index');
             // Dashboards.
             Route::get('/home', HomePageController::class)->name('home');
-            Route::redirect('/', '/home')->name('index');
             Route::get('/contacts', ContactPageController::class)->name('contacts');
 
             // Applications.
