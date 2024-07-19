@@ -12,6 +12,7 @@ class TerminateReferralHubAgreement extends ReferralHubMailable
     public function envelope(): Envelope
     {
         return new Envelope(
+            from: $this->getFromAddress(),
             subject: 'Referral Agreement Terminated | Asset Finance Exchange',
         );
     }

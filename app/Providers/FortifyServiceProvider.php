@@ -96,6 +96,7 @@ class FortifyServiceProvider extends ServiceProvider
             ResetPassword::toMailUsing(function ($user, string $token) {
                 return (new MailMessage)
                     ->subject('Reset Password')
+                    ->from(config('mail.from.afx.address'), config('mail.from.afx.name'))
                     ->view('emails.templates.asset-finance-exchange.reset-password', [
                         'body' => [
                             'name' => $user->name,

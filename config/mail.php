@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     'enabled' => env('MAIL_ENABLED', 'true'),
 
     /*
@@ -118,6 +117,11 @@ return [
     */
 
     'from' => [
+        'afx' => [
+            'address' => env('MAIL_FROM_AFX_ADDRESS', 'noreply@assetfinance.exchange'),
+            'name' => env('MAIL_FROM_AFX_NAME', 'Asset Finance Exchange'),
+        ],
+
         'anchor' => [
             'address' => env('MAIL_FROM_ADDRESS', 'anchor@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Anchor Nodifi'),
@@ -200,5 +204,4 @@ return [
             resource_path('views/vendor/mail'),
         ],
     ],
-
 ];

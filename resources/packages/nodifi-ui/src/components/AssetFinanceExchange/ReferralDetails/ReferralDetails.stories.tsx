@@ -3,7 +3,7 @@ import { NodifiEnumValuesApplicationStage, NodifiEnumValuesApplicationStatus } f
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Components/AssetFinanceExchange/Referral Details',
+  title: 'Components/Asset Finance Exchange/Referral Details',
   component: ReferralDetails,
   decorators: [],
   tags: ['autodocs', 'afx'],

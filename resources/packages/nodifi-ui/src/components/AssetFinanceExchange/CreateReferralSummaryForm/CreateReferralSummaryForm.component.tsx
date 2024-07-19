@@ -55,13 +55,12 @@ export const CreateReferralSummaryForm = ({
           {referralHubsList.map((referralHub) => (
             <ReferralPartnerCard
               key={referralHub.id}
-              referralHubId={referralHub.id}
-              name={referralHub.name}
-              logo={referralHub.logoPath || ''}
-              loanTypes={referralHub.loanTypes}
+              referralHub={referralHub}
               selected={selectedReferralHub?.id}
               onSelect={(selected) =>
-                selected && setValue('createReferralFormSummary.referralHubId', selected, { shouldValidate: true })
+                referralHub.available &&
+                selected &&
+                setValue('createReferralFormSummary.referralHubId', selected, { shouldValidate: true })
               }
             />
           ))}

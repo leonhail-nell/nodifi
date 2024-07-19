@@ -10,6 +10,7 @@ use App\Models\Application\ReferralHub;
 use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Queue\SerializesModels;
 
 abstract class ReferralHubMailable extends Mailable
@@ -30,5 +31,10 @@ abstract class ReferralHubMailable extends Mailable
         }
 
         return sprintf('%s%s', config('app.afx_domains')[0], $urlPath);
+    }
+
+    protected function getFromAddress(): Address
+    {
+        return new Address(config('mail.from.afx.address'), config('mail.from.afx.name'));
     }
 }

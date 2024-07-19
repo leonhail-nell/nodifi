@@ -13,6 +13,7 @@ class SendReferralHubAgreement extends ReferralHubMailable
     public function envelope(): Envelope
     {
         return new Envelope(
+            from: $this->getFromAddress(),
             subject: $this->getSubject(),
         );
     }

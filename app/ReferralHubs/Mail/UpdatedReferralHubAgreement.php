@@ -12,6 +12,7 @@ class UpdatedReferralHubAgreement extends ReferralHubMailable
     public function envelope(): Envelope
     {
         return new Envelope(
+            from: $this->getFromAddress(),
             subject: 'Referral Agreement for Sign Off | Asset Finance Exchange',
         );
     }
