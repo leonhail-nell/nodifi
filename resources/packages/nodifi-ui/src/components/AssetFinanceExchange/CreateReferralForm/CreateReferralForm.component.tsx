@@ -37,7 +37,7 @@ export const CreateReferralForm = () => {
   const { loanPurpose, isNovatedLease, isForBusiness } = watch('createReferralForm');
 
   const disableNovatedLeaseField = useMemo(
-    () => !(isForBusiness && loanPurpose === NodifiEnumKindsPurchase.MotorVehicle),
+    () => isForBusiness || loanPurpose !== NodifiEnumKindsPurchase.MotorVehicle,
     [isForBusiness, loanPurpose]
   );
   const loanPurposeOptions = useMemo(
@@ -60,13 +60,7 @@ export const CreateReferralForm = () => {
             error={!!errors?.createReferralForm?.loanAmount}
             errorMessage={errors?.createReferralForm?.loanAmount?.message}
             renderField={(error) => (
-              <CurrencyField
-                id="loanAmount"
-                name="createReferralForm.loanAmount"
-                control={control}
-                error={error}
-                decimalScale={2}
-              />
+              <CurrencyField id="loanAmount" name="createReferralForm.loanAmount" control={control} error={error} />
             )}
           />
 
@@ -84,7 +78,7 @@ export const CreateReferralForm = () => {
                 onChange={(_, value) => {
                   trigger('createReferralForm.isForBusiness');
 
-                  if (!value) {
+                  if (value) {
                     setValue('createReferralForm.isNovatedLease', false);
                   }
                 }}

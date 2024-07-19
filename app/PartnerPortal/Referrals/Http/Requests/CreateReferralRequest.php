@@ -50,10 +50,15 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
             ],
             'isNovatedLease' => [
                 'boolean',
-                Rule::requiredIf(
-                    fn () => $isForBusiness
-                        && $this->input('loanType') === Purchase::motorVehicle()->value
-                ),
+                function ($attribute, bool $value, $fail) use ($isForBusiness) {
+                    if ($value && $this->input('loanPurpose') !== Purchase::motorVehicle()->value) {
+                        $fail('Novated lease is only available for motor vehicle loans.');
+                    }
+
+                    if ($value && $isForBusiness) {
+                        $fail('Novated lease is not available for business loans.');
+                    }
+                },
             ],
             'employerName' => [
                 'string',

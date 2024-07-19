@@ -140,7 +140,7 @@ describe(CreateReferralController::class, function () {
             route('api.v2.partner-portal.referrals.store'),
             [
                 'referralHubId' => $this->referralHub->id,
-                'isForBusiness' => true,
+                'isForBusiness' => false,
                 'loanAmount' => 12_000,
                 'loanPurpose' => Purchase::motorVehicle()->value,
                 'isNovatedLease' => true,
@@ -168,7 +168,7 @@ describe(CreateReferralController::class, function () {
                 ->referralType->toBe(ReferralType::TickFlick->value)
                 ->security->toBe(Purchase::motorVehicle()->label)
                 ->employerName->toBe('Test Employer')
-                ->isForBusiness->toBeTrue()
+                ->isForBusiness->toBeFalse()
             );
 
         Event::assertDispatched(ApplicationCreated::class);
@@ -281,7 +281,7 @@ describe(CreateReferralController::class, function () {
             route('api.v2.partner-portal.referrals.store'),
             [
                 'referralHubId' => $this->referralHub->id,
-                'isForBusiness' => true,
+                'isForBusiness' => false,
                 'loanAmount' => 12_000,
                 'loanPurpose' => Purchase::motorVehicle()->value,
                 'isNovatedLease' => true,
@@ -323,7 +323,7 @@ describe(CreateReferralController::class, function () {
     it('expects an employer name when the referral is for a novated lease', function () {
         postJson(
             route('api.v2.partner-portal.referrals.store'),
-            ['isForBusiness' => true, 'loanPurpose' => Purchase::motorVehicle()->value, 'isNovatedLease' => true],
+            ['isForBusiness' => false, 'loanPurpose' => Purchase::motorVehicle()->value, 'isNovatedLease' => true],
             $this->authenticateAs($this->actor)
         )
             ->assertBadRequest()
@@ -336,6 +336,56 @@ describe(CreateReferralController::class, function () {
                 'mobileNumber',
                 'email',
                 'hasClientsConsent',
+            );
+    });
+
+    it('prevents submitting a novated lease if the referral is for business use', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'loanAmount' => 12_000,
+                'employerName' => 'Test Employer',
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'isForBusiness' => true,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'isNovatedLease' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'isNovatedLease',
+            );
+    });
+
+    it('prevents submitting a novated lease if the referral is not for a motor vehicle', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'loanAmount' => 12_000,
+                'employerName' => 'Test Employer',
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+                'isForBusiness' => false,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
+                'isNovatedLease' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'isNovatedLease',
             );
     });
 
