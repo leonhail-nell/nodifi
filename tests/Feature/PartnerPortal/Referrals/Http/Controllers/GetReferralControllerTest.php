@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Enums\ReferralType;
 use App\Models\Application\Application;
-use App\Models\Application\Lead;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -24,23 +23,29 @@ beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
     $this->referralHub = ReferralHub::factory()
-        ->for($this->group = $this->actor->defaultGroup)
         ->create();
+
+    $this->principal = User::factory()
+        ->referralAgreementExecutor()
+        ->groupAppManager()
+        ->hasAttached($this->referralHub->group)
+        ->create([
+            'default_group_id' => $this->referralHub->group->id,
+        ]);
 
     $this->application = Application::factory()
         ->for($this->referralHub, 'referredTo')
-        ->for($this->group)
+        ->for($this->referralHub->group)
         ->for($this->actor, 'referredBy')
-        ->for($this->group->referralAgreementExecutors()->first(), 'owner')
-        ->create();
-
-    $this->application->leads()->save(
-        $this->lead = Lead::factory()->tickNFlick()->make([
+        ->for($this->principal, 'owner')
+        ->withReferral([
             'notes' => 'This is a test note',
             'employer_name' => 'Joey Joe Joe',
             'client_permission_given' => true,
         ])
-    );
+        ->create();
+
+    $this->lead = $this->application->leads->first();
 });
 
 describe(GetReferralController::class, function () {
@@ -54,8 +59,10 @@ describe(GetReferralController::class, function () {
     it('prevents the user seeing a referral they have not created within the same group', function () {
         $colleague = User::factory()
             ->active()
-            ->for($this->group, 'defaultGroup')
-            ->create();
+            ->hasAttached($this->actor->defaultGroup)
+            ->create([
+                'default_group_id' => $this->actor->defaultGroup->id,
+            ]);
 
         getJson(
             route('api.v2.partner-portal.referrals.show', [
@@ -144,13 +151,50 @@ describe(GetReferralController::class, function () {
             );
     });
 
-    it('will return a not found if the submission user and group does not have a referral hub', function () {
-        $this->referralHub->delete();
-
+    it('will allow the user to view referrals saved using the old owner/group assignment process', function () {
         $application = Application::factory()
-            ->for($this->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($this->actor, 'referredBy')
-            ->for($this->group->referralAgreementExecutors()->first(), 'owner')
+            ->for($this->actor, 'owner')
+            ->for($this->actor->defaultGroup)
+            ->withReferral([
+                'notes' => 'This is a test note',
+                'employer_name' => 'Joey Joe Joe',
+                'client_permission_given' => true,
+            ])
+            ->create();
+
+        $lead = $application->leads->first();
+
+        getJson(
+            route('api.v2.partner-portal.referrals.show', [
+                'application' => $application,
+            ]),
+            $this->authenticateAs($this->actor)
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->applicationGuid->toBe($application->guid)
+                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->proposedLoanAmount->currency->toBe(Money::make($lead->purchase_1_purchase_price)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->stage->toBe(ApplicationStage::active()->value)
+                ->notes->toBe('This is a test note')
+                ->employerName->toBe('Joey Joe Joe')
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->isForBusiness->toBeFalse()
+                ->createdAt->toBe($this->application->created_at->format(DATE_ATOM))
+            );
+    });
+
+    it('will return a not found if the submission referredTo does not have a referral hub', function () {
+        $application = Application::factory()
+            ->for($this->referralHub->group)
+            ->for($this->actor, 'referredBy')
+            ->for($this->principal, 'owner')
             ->create();
 
         getJson(

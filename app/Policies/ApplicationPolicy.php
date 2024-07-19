@@ -27,11 +27,17 @@ class ApplicationPolicy
 
     public function view(User $user, Application $application): bool
     {
+        $groupIds = [$application->group_id];
+
+        if (filled($application->referredBy)) {
+            $groupIds[] = $application->referredBy->default_group_id;
+        }
+
         if ($user->hasRole([
             RoleName::GroupAppManager,
             RoleName::GroupAppSupport,
             RoleName::GroupAppViewer,
-        ]) && $user->groups->contains('id', $application->group_id)) {
+        ]) && $user->groups->whereIn('id', $groupIds)->isNotEmpty()) {
             return true;
         }
 

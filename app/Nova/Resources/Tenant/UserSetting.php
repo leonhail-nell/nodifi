@@ -69,6 +69,7 @@ class UserSetting extends Resource
             Boolean::make('Can Select Integrations', 'can_select_integrations')->help('Does this user have access to integrations?'),
             Boolean::make('Asset Broker', 'asset_broker')->help('Is the user an asset broker?'),
             Boolean::make('Show on Websites', 'show_on_website')->help('Should this user to be displayed on broker websites?'),
+            Boolean::make('Can Execute Referral Hub Agreements', 'can_execute_referral_hub_agreement')->help('Does this user have access to approve referral hub agreements?'),
         ];
     }
 
