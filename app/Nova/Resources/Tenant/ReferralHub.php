@@ -8,6 +8,7 @@ use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Group;
 use App\Nova\Resource;
+use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\ID;
@@ -60,9 +61,14 @@ class ReferralHub extends Resource
                 ->required(),
 
             Image::make('Logo', 'logo_path')
-                ->nullable(),
+                ->nullable()
+                ->storeAs(function (Request $request) {
+                    return $request->file('logo_path')->storePublicly();
+                })
+                ->thumbnail(fn ($value) => filled($value) ? tenant_asset($value) : null)
+                ->preview(fn ($value) => filled($value) ? tenant_asset($value) : null),
 
-            MultiSelect::make('Loan Types')
+            Multiselect::make('Loan Types')
                 ->required()
                 ->options(array_combine(ReferralHubLoanType::values(), ReferralHubLoanType::values()))
                 ->saveAsJSON(),
