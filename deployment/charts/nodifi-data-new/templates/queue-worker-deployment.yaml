@@ -24,6 +24,8 @@ spec:
       annotations:
         ad.datadoghq.com/istio-init.exclude: "true"
         ad.datadoghq.com/istio-proxy.exclude: "true"
+        proxy.istio.io/config: |
+          terminationDrainDuration: 30s
     spec:
       imagePullSecrets:
         - name: "ghcr"
