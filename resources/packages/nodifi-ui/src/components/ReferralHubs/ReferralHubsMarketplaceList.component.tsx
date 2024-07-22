@@ -1,6 +1,7 @@
 import { KeyValue, LayoutGrid } from '@/components';
 import { useGetReferralHubs } from '@/hooks';
 import { Box, Card, CardProps, Chip, Stack, Typography, alpha, styled } from '@mui/material';
+import { marked } from 'marked';
 import { Link } from 'react-router-dom';
 
 interface ReferralHubNavigationCardProps {
@@ -66,9 +67,12 @@ export const ReferralHubNavigationCard = ({
           <Typography variant={'small'} color={(theme) => theme.palette.text.secondary}>
             {loanTypes.join(', ')}
           </Typography>
-          <Typography variant={'small'} color={(theme) => theme.palette.text.primary}>
-            {description}
-          </Typography>
+          <Typography
+            variant={'small'}
+            color={(theme) => theme.palette.text.primary}
+            dangerouslySetInnerHTML={{ __html: marked.parse(description) }}
+            sx={{ whiteSpace: 'break-spaces' }}
+          />
         </Stack>
       </Stack>
     </StyledCard>
