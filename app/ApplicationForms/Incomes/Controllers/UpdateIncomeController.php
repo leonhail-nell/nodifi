@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Pipeline;
 class UpdateIncomeController
 {
     #[Operation('Update Income')]
-    #[Tag(ApiGroup::Incomes->value)]
+    #[Tag(ApiGroup::ApplicationFormsIncomes->value)]
     #[Request(SaveIncomeRequest::class)]
     #[Response(IncomeFormData::class)]
     public function __invoke(

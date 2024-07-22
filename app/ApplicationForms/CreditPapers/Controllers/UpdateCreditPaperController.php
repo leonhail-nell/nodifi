@@ -19,7 +19,7 @@ use App\OpenApi\Attributes\Tag;
 class UpdateCreditPaperController
 {
     #[Operation(name: 'Update Credit Paper')]
-    #[Tag(ApiGroup::CreditPapers->value)]
+    #[Tag(ApiGroup::ApplicationFormsCreditPapers->value)]
     #[Request(UpdateCreditPaperRequest::class)]
     #[Response(CreditPaperData::class)]
     public function __invoke(

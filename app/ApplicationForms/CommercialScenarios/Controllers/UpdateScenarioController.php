@@ -18,7 +18,7 @@ use App\OpenApi\Attributes\Tag;
 class UpdateScenarioController
 {
     #[Operation('Update Commercial Scenario')]
-    #[Tag(ApiGroup::CommercialScenarios->value)]
+    #[Tag(ApiGroup::ApplicationFormsCommercialScenarios->value)]
     #[Request(UpdateScenarioRequest::class)]
     #[Response(CommercialScenarioData::class)]
     public function __invoke(

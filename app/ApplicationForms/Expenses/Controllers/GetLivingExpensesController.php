@@ -14,7 +14,7 @@ use App\OpenApi\Attributes\Tag;
 class GetLivingExpensesController
 {
     #[Operation('Get Living Expenses')]
-    #[Tag(ApiGroup::Expenses->value)]
+    #[Tag(ApiGroup::ApplicationFormsExpenses->value)]
     #[Response(LivingExpenseData::class)]
     public function __invoke(
         Application $application,

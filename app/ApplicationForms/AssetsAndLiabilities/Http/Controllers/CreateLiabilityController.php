@@ -21,7 +21,7 @@ use Illuminate\Http\Response;
 class CreateLiabilityController
 {
     #[Operation('Create Liability')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[Request(SaveLiabilityRequest::class)]
     #[OpenApiResponse(LiabilityFormData::class, status: Response::HTTP_CREATED)]
     public function __invoke(

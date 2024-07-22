@@ -17,7 +17,7 @@ class GetApplicantsController
         name: 'Get Applicants',
         description: 'Returns people who are directly attached to the application loan.'
     )]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Response(NodeData::class, isCollection: true)]
     public function __invoke(
         Application $application,

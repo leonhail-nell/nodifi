@@ -14,7 +14,7 @@ use App\OpenApi\Attributes\Tag;
 class GetOrphanedPeopleController
 {
     #[Operation('Get Orphaned People')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[OpenApiResponse(PersonData::class)]
     public function __invoke(
         Application $application,

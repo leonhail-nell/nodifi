@@ -14,7 +14,7 @@ use App\OpenApi\Attributes\Tag;
 class GetReferencesController
 {
     #[Operation('Get References')]
-    #[Tag(ApiGroup::References->value)]
+    #[Tag(ApiGroup::ApplicationFormsReferences->value)]
     #[Response(ReferenceData::class, isCollection: true)]
     public function __invoke(Application $application)
     {

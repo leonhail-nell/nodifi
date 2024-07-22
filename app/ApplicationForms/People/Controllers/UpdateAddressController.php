@@ -21,7 +21,7 @@ use Illuminate\Http\Response as HttpResponse;
 class UpdateAddressController extends Controller
 {
     #[Operation('Update Address')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Request(UpdateAddressRequest::class)]
     #[Response(OccupancyData::class)]
     public function __invoke(

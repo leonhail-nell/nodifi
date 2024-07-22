@@ -16,7 +16,7 @@ use Illuminate\Http\Request;
 class UpdateRoleTreeController
 {
     #[Operation('Update Role Tree')]
-    #[Tag(ApiGroup::RoleTree->value)]
+    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
     #[Attributes\Request([
         'consolidatedGroupName' => 'My Consolidated Group',
     ])]

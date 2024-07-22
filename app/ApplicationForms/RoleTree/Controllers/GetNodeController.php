@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class GetNodeController extends Controller
 {
     #[Operation('Get Node')]
-    #[Tag(ApiGroup::RoleTree->value)]
+    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
     #[Response(NodeData::class)]
     public function __invoke(Application $application, Part $part)
     {

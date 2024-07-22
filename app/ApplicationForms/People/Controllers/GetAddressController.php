@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class GetAddressController extends Controller
 {
     #[Operation('Get Address')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Response(OccupancyData::class)]
     public function __invoke(Application $application, Occupancy $occupancy)
     {

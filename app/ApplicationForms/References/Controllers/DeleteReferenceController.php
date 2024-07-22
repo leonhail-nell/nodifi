@@ -15,7 +15,7 @@ use Illuminate\Http\Response as HttpResponse;
 class DeleteReferenceController
 {
     #[Operation('Delete Reference')]
-    #[Tag(ApiGroup::References->value)]
+    #[Tag(ApiGroup::ApplicationFormsReferences->value)]
     #[Response(status: HttpResponse::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, Reference $reference)
     {

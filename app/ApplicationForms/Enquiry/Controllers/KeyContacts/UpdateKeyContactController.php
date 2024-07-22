@@ -19,7 +19,7 @@ use App\OpenApi\Attributes\Tag;
 class UpdateKeyContactController extends Controller
 {
     #[Operation('Update Key Contact')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Request(UpdateKeyContactRequest::class)]
     #[Response(KeyContactData::class)]
     public function __invoke(

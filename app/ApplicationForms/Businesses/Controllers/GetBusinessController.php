@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetBusinessController
 {
     #[Operation('Get Business')]
-    #[Tag(ApiGroup::Businesses->value)]
+    #[Tag(ApiGroup::ApplicationFormsBusinesses->value)]
     #[Response(BusinessData::class)]
     public function __invoke(
         Application $application,

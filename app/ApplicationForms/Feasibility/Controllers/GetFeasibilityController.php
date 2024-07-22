@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetFeasibilityController extends Controller
 {
     #[Operation('Get Feasibility')]
-    #[Tag(ApiGroup::Feasibility->value)]
+    #[Tag(ApiGroup::ApplicationFormsFeasibility->value)]
     #[Response(FeasibilityData::class)]
     public function __invoke(Application $application)
     {

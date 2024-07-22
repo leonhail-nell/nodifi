@@ -22,7 +22,7 @@ class UpdateAccommodationExpenseController
     use FiltersExpenses;
 
     #[Operation('Update Accommodation Expense')]
-    #[Tag(ApiGroup::Expenses->value)]
+    #[Tag(ApiGroup::ApplicationFormsExpenses->value)]
     #[Request(UpdateAccommodationExpenseRequest::class)]
     #[Response(ExpenseData::class)]
     public function __invoke(

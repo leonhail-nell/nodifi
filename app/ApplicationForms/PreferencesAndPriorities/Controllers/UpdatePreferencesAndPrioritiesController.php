@@ -18,7 +18,7 @@ use App\OpenApi\Attributes\Tag;
 class UpdatePreferencesAndPrioritiesController
 {
     #[Operation('Update Preferences & Priorities')]
-    #[Tag(ApiGroup::PreferencesAndPriorities->value)]
+    #[Tag(ApiGroup::ApplicationFormsPreferencesAndPriorities->value)]
     #[Request(UpdatePreferencesAndPrioritiesRequest::class)]
     #[Response(PreferencesAndPrioritiesData::class)]
     public function __invoke(

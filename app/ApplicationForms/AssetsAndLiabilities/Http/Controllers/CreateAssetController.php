@@ -19,7 +19,7 @@ use Illuminate\Http\Response;
 class CreateAssetController
 {
     #[Operation('Create Asset')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[OpenApiResponse(AssetFormData::class, status: Response::HTTP_CREATED)]
     #[Request(SaveAssetRequest::class)]
     public function __invoke(

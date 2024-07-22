@@ -8,31 +8,39 @@ enum ApiGroup: string
 {
     case AccountSettings = 'Account Settings';
 
-    case AssetsAndLiabilities = 'ApplicationForms - Assets and Liabilities';
+    case ApplicationFormsApplications = 'Application Forms - Applications';
 
-    case Businesses = 'Application Forms - Businesses';
+    case ApplicationFormsAssetsAndLiabilities = 'Application Forms - Assets and Liabilities';
 
-    case Calculations = 'Application Forms - Calculators';
+    case ApplicationFormsBusinesses = 'Application Forms - Businesses';
 
-    case CommercialScenarios = 'Application Forms - Commercial Scenarios';
+    case ApplicationFormsCalculations = 'Application Forms - Calculations';
 
-    case CreditPapers = 'Application Forms - Credit Papers';
+    case ApplicationFormsCommercialScenarios = 'Application Forms - Commercial Scenarios';
 
-    case Enquiry = 'Application Forms - Enquiry';
+    case ApplicationFormsCreditPapers = 'Application Forms - Credit Papers';
 
-    case Expenses = 'Application Forms - Expenses';
+    case ApplicationFormsEnquiry = 'Application Forms - Enquiry';
 
-    case Feasibility = 'Application Forms - Feasibility';
+    case ApplicationFormsExpenses = 'Application Forms - Expenses';
 
-    case Incomes = 'Application Forms - Incomes';
+    case ApplicationFormsFeasibility = 'Application Forms - Feasibility';
+
+    case ApplicationFormsIncomes = 'Application Forms - Incomes';
+
+    case ApplicationFormsPeople = 'Application Forms - People';
+
+    case ApplicationFormsPreferencesAndPriorities = 'Application Forms - Preferences and Priorities';
+
+    case ApplicationFormsReferences = 'Application Forms - References';
+
+    case ApplicationFormsRoleTree = 'Application Forms - Role Tree';
+
+    case Equifax = 'Equifax';
 
     case PartnerPortalReferrals = 'Partner Portal - Referrals';
 
-    case People = 'Application Forms - People';
-
-    case PreferencesAndPriorities = 'Application Forms - Preferences and Priorities';
-
-    case References = 'Application Forms - References';
+    case Quotes = 'Quotes';
 
     case ReferralHubs = 'Referral Hubs';
 
@@ -40,5 +48,5 @@ enum ApiGroup: string
 
     case ReferralHubsOwned = 'Referral Hubs - Owned';
 
-    case RoleTree = 'Application Forms - Role Tree';
+    case Tools = 'Tools';
 }

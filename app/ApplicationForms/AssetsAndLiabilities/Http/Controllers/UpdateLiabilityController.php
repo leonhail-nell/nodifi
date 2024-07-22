@@ -21,7 +21,7 @@ use App\OpenApi\Attributes\Tag;
 class UpdateLiabilityController
 {
     #[Operation('Update Liability')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[Request(SaveLiabilityRequest::class)]
     #[OpenApiResponse(LiabilityFormData::class)]
     public function __invoke(

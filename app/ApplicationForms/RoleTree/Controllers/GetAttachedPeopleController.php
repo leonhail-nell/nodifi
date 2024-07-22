@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetAttachedPeopleController
 {
     #[Operation('Get People Attached the Role Tree')]
-    #[Tag(ApiGroup::RoleTree->value)]
+    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
     #[Response(PersonData::class, isCollection: true)]
     public function __invoke(Application $application)
     {

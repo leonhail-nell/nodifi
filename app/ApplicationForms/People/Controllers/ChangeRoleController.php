@@ -24,7 +24,7 @@ class ChangeRoleController
         name: 'Change Role',
         description: "Change the person's role in the application."
     )]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Request(ChangeRoleRequest::class)]
     #[Response(PersonData::class)]
     public function __invoke(

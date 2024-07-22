@@ -16,7 +16,7 @@ use Illuminate\Http\Response;
 class DeleteScenarioEntityController
 {
     #[Operation('Delete Commercial Scenario Entity')]
-    #[Tag(ApiGroup::CommercialScenarios->value)]
+    #[Tag(ApiGroup::ApplicationFormsCommercialScenarios->value)]
     #[OpenApiResponse(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(
         Application $application,

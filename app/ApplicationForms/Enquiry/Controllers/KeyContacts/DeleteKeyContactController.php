@@ -17,7 +17,7 @@ use Illuminate\Http\Response as HttpResponse;
 class DeleteKeyContactController extends Controller
 {
     #[Operation('Delete Key Contact')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Response(status: HttpResponse::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, Person $person)
     {

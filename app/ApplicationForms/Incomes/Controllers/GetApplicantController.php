@@ -16,7 +16,7 @@ use Illuminate\Validation\ValidationException;
 class GetApplicantController
 {
     #[Operation('Get Applicant with Incomes')]
-    #[Tag(ApiGroup::Incomes->value)]
+    #[Tag(ApiGroup::ApplicationFormsIncomes->value)]
     #[Response(ApplicantData::class)]
     public function __invoke(
         Application $application,

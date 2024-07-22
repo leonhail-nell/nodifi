@@ -19,7 +19,7 @@ use Illuminate\Validation\ValidationException;
 class CopyAddressController
 {
     #[Operation('Copy Address')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Request(CopyAddressRequest::class)]
     public function __invoke(
         CopyAddressRequest $request,

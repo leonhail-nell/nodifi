@@ -22,7 +22,7 @@ use Illuminate\Http\Response as HttpResponse;
 class UpdatePersonController extends Controller
 {
     #[Operation('Update Person')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Request(UpdatePersonRequest::class)]
     #[Response(PersonData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(UpdatePersonRequest $request, Application $application, Person $person)

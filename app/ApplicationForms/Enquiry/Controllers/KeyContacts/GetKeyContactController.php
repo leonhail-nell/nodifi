@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class GetKeyContactController extends Controller
 {
     #[Operation('Get Key Contact')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Response(KeyContactData::class)]
     public function __invoke(Application $application, Person $person)
     {

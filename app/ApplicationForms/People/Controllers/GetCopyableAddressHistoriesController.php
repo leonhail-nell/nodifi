@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetCopyableAddressHistoriesController
 {
     #[Operation('Get Copyable Address Histories')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Response(PersonData::class)]
     public function __invoke(
         Application $application,

@@ -19,7 +19,7 @@ use Illuminate\Validation\ValidationException;
 class RemoveNodeFromRoleTreeController extends Controller
 {
     #[Operation('Remove Node From Role Tree')]
-    #[Tag(ApiGroup::RoleTree->value)]
+    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
     #[Response(status: HttpResponse::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, Part $part)
     {

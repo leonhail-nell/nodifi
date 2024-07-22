@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetAssetController
 {
     #[Operation('Get Asset Form Data')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[Response(AssetFormData::class)]
     public function __invoke(
         Application $application,

@@ -14,6 +14,7 @@ use App\Actions\Users\GetAccessibleUsers;
 use App\Data\Quotes\QuoteSettingData;
 use App\Data\Quotes\QuoteSettingDetailedData;
 use App\Data\Quotes\ResultData;
+use App\Enums\ApiGroup;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
@@ -44,7 +45,7 @@ use Illuminate\Support\Facades\Date;
 class QuotesController extends Controller
 {
     #[Operation('Read Quotes')]
-    #[Tag('Quotes')]
+    #[Tag(ApiGroup::Quotes->value)]
     #[Request(ListQuotesRequest::class)]
     #[Response(QuoteSettingData::class, isPaginated: true)]
     public function index(ListQuotesRequest $request, ListQuotes $listQuotes)
@@ -55,7 +56,7 @@ class QuotesController extends Controller
     }
 
     #[Operation('Run Quote')]
-    #[Tag('Quotes')]
+    #[Tag(ApiGroup::Quotes->value)]
     #[Request(RunQuoteRequest::class)]
     #[Response([
         'results' => [ResultData::class],
@@ -69,7 +70,7 @@ class QuotesController extends Controller
     }
 
     #[Operation('Create Quote')]
-    #[Tag('Quotes')]
+    #[Tag(ApiGroup::Quotes->value)]
     #[Request(RunQuoteRequest::class)]
     #[Response(QuoteSettingData::class, status: HttpResponse::HTTP_CREATED)]
     public function store(RunQuoteRequest $request, CreateQuoteSetting $createQuoteSetting)
@@ -78,7 +79,7 @@ class QuotesController extends Controller
     }
 
     #[Operation('Read Quote')]
-    #[Tag('Quotes')]
+    #[Tag(ApiGroup::Quotes->value)]
     #[Response(QuoteSettingDetailedData::class)]
     public function show(QuoteSetting $quoteSetting, QuoteController $proxy)
     {
@@ -92,7 +93,7 @@ class QuotesController extends Controller
     }
 
     #[Operation('Update Quote')]
-    #[Tag('Quotes')]
+    #[Tag(ApiGroup::Quotes->value)]
     #[Request(EditQuoteRequest::class)]
     #[Response(QuoteSettingDetailedData::class)]
     public function edit(QuoteSetting $quoteSetting, EditQuoteRequest $request, EditQuote $editQuote, QuoteController $proxy)
@@ -146,7 +147,7 @@ class QuotesController extends Controller
     }
 
     #[Operation('Generate PDF')]
-    #[Tag('Quotes')]
+    #[Tag(ApiGroup::Quotes->value)]
     #[Response([
         'file-url' => 'https://nodifi.cloud/path/to/pdf',
     ])]
@@ -158,7 +159,7 @@ class QuotesController extends Controller
     }
 
     #[Operation('Delete Quote')]
-    #[Tag('Quotes')]
+    #[Tag(ApiGroup::Quotes->value)]
     #[Response(description: 'Returns an empty 200 response on success.')]
     public function destroy(QuoteSetting $quoteSetting, DeleteQuote $deleteQuote)
     {

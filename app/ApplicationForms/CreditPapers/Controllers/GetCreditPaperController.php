@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class GetCreditPaperController
 {
     #[Operation('Get Credit Paper')]
-    #[Tag(ApiGroup::CreditPapers->value)]
+    #[Tag(ApiGroup::ApplicationFormsCreditPapers->value)]
     #[Response(CreditPaperData::class)]
     public function __invoke(
         Application $application,

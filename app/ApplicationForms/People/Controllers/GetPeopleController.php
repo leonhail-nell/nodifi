@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetPeopleController extends Controller
 {
     #[Operation('Get People for Application')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Response(PersonData::class, isCollection: true)]
     public function __invoke(Application $application)
     {

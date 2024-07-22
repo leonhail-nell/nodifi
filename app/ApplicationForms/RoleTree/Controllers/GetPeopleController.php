@@ -17,7 +17,7 @@ use App\OpenApi\Attributes\Tag;
 class GetPeopleController
 {
     #[Operation('Get Attachable People')]
-    #[Tag(ApiGroup::RoleTree->value)]
+    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
     #[Request(GetPeopleRequest::class)]
     #[Response(PersonEntityData::class)]
     public function __invoke(

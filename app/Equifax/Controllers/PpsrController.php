@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Controllers;
 
+use App\Enums\ApiGroup;
 use App\Equifax\Data\EquifaxReportData;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\SearchMethod;
@@ -24,7 +25,7 @@ use App\OpenApi\Attributes\Tag;
 class PpsrController extends Controller
 {
     #[Operation('Submit Ppsr')]
-    #[Tag('Equifax')]
+    #[Tag(ApiGroup::Equifax->value)]
     #[Request(PpsrFormRequest::class)]
     #[Response(EquifaxReportData::class)]
     public function __invoke(

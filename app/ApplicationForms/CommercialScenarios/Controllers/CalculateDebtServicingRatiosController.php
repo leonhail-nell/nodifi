@@ -22,7 +22,7 @@ use App\OpenApi\Attributes\Tag;
 class CalculateDebtServicingRatiosController extends Controller
 {
     #[Operation('Get Debt Servicing Ratio Calculations')]
-    #[Tag(ApiGroup::CommercialScenarios->value)]
+    #[Tag(ApiGroup::ApplicationFormsCommercialScenarios->value)]
     #[Request(DebtServicingRatioRequest::class)]
     #[Response(DebtServicingRatioOutput::class)]
     public function __invoke(

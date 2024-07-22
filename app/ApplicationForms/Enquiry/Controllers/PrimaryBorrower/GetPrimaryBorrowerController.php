@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class GetPrimaryBorrowerController extends Controller
 {
     #[Operation('Get Primary Borrower')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Response(BusinessData::class)]
     public function __invoke(Application $application, Business $business)
     {

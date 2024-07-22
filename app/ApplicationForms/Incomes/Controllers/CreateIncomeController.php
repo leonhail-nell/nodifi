@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\Pipeline;
 class CreateIncomeController
 {
     #[Operation('Create Income')]
-    #[Tag(ApiGroup::Incomes->value)]
+    #[Tag(ApiGroup::ApplicationFormsIncomes->value)]
     #[Request(SaveIncomeRequest::class)]
     #[Response(IncomeFormData::class)]
     public function __invoke(

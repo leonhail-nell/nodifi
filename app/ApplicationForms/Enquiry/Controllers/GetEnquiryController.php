@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetEnquiryController extends Controller
 {
     #[Operation('Get Enquiry Step')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Response(EnquiryData::class)]
     public function __invoke(Application $application)
     {

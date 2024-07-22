@@ -14,7 +14,7 @@ use App\OpenApi\Attributes\Tag;
 class GetAssetsAndLiabilitiesController
 {
     #[Operation('Get Assets and Liabilities')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[Response(IndexData::class)]
     public function __invoke(
         Application $application,

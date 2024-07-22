@@ -19,7 +19,7 @@ use App\OpenApi\Attributes\Tag;
 class UpdateAssetController
 {
     #[Operation('Update Asset')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[OpenApiResponse(AssetFormData::class)]
     #[Request(SaveAssetRequest::class)]
     public function __invoke(

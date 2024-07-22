@@ -14,7 +14,7 @@ use App\OpenApi\Attributes\Tag;
 class GetPeopleController
 {
     #[Operation('Get Attachable People for Key Contacts')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Response(PersonData::class, isCollection: true)]
     public function __invoke(
         Application $application,

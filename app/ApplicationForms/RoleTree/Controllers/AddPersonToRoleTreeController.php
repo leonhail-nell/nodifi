@@ -20,7 +20,7 @@ use Illuminate\Http\Response as HttpResponse;
 class AddPersonToRoleTreeController extends RoleTreeController
 {
     #[Operation('Add Person to Role Tree')]
-    #[Tag(ApiGroup::RoleTree->value)]
+    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
     #[Response(NodeData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(
         AddPersonToRoleTreeRequest $request,

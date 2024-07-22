@@ -8,6 +8,7 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Requests\PropertyDevelopmentFundingWorksheetRequest;
 use App\Documents\Documents;
 use App\Documents\PropertyDevelopmentFundingWorksheet;
+use App\Enums\ApiGroup;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -17,7 +18,7 @@ use Illuminate\Support\Facades\Auth;
 class DownloadPropertyDevelopmentFundingWorksheetController
 {
     #[Operation('Download Property Development Funding Worksheet')]
-    #[Tag('Calculators')]
+    #[Tag(ApiGroup::Tools->value)]
     #[Request(PropertyDevelopmentFundingWorksheetRequest::class)]
     #[Response(
         description: 'A download response containing the PDF.',

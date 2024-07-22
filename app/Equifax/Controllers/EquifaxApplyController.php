@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Controllers;
 
+use App\Enums\ApiGroup;
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Data\EquifaxReportData;
 use App\Equifax\Enums\FormRequest\PermissionType;
@@ -21,7 +22,7 @@ use App\OpenApi\Attributes\Tag;
 class EquifaxApplyController extends Controller
 {
     #[Operation('Submit an Equifax Apply')]
-    #[Tag('Equifax')]
+    #[Tag(ApiGroup::Equifax->value)]
     #[Request(EquifaxApplyFormRequest::class)]
     #[Response(EquifaxReportData::class)]
     public function __invoke(

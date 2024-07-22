@@ -16,7 +16,7 @@ use Illuminate\Http\Response;
 class DeleteLiabilityController
 {
     #[Operation('Delete Liability')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[OpenApiResponse(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(
         Application $application,

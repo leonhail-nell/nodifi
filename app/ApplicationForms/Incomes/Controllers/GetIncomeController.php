@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class GetIncomeController
 {
     #[Operation('Get Income')]
-    #[Tag(ApiGroup::Incomes->value)]
+    #[Tag(ApiGroup::ApplicationFormsIncomes->value)]
     #[Response(IncomeFormData::class)]
     public function __invoke(
         Application $application,

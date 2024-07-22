@@ -24,7 +24,7 @@ class CalculatorController
      * @return \Spatie\LaravelData\PaginatedDataCollection<\App\Calculators\Calculator>
      */
     #[Attributes\Operation('Get Application Calculators')]
-    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Tag(ApiGroup::ApplicationFormsCalculations->value)]
     #[Attributes\Response(CalculatorData::class, isCollection: true, isPaginated: true)]
     public function index(
         Request $request,
@@ -36,7 +36,7 @@ class CalculatorController
     }
 
     #[Attributes\Operation('Get Application Calculator')]
-    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Tag(ApiGroup::ApplicationFormsCalculations->value)]
     #[Attributes\Response(CalculatorData::class)]
     public function show(
         Models\Application\Application $application,
@@ -46,7 +46,7 @@ class CalculatorController
     }
 
     #[Attributes\Operation('Create Application Calculator')]
-    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Tag(ApiGroup::ApplicationFormsCalculations->value)]
     #[Attributes\Response(CalculatorData::class)]
     #[Attributes\Request(StoreCalculatorRequest::class)]
     public function store(
@@ -60,7 +60,7 @@ class CalculatorController
     }
 
     #[Attributes\Operation('Update Application Calculator')]
-    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Tag(ApiGroup::ApplicationFormsCalculations->value)]
     #[Attributes\Response(CalculatorData::class)]
     #[Attributes\Request(UpdateCalculatorRequest::class)]
     public function update(
@@ -75,7 +75,7 @@ class CalculatorController
     }
 
     #[Attributes\Operation('Delete Application Calculator')]
-    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Tag(ApiGroup::ApplicationFormsCalculations->value)]
     #[Attributes\Response(status: Response::HTTP_NO_CONTENT)]
     public function destroy(
         DeleteCalculatorRequest $request,

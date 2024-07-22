@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetOwnerOccupiedPropertyController
 {
     #[Operation('Get Owner Occupied Property')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[Response(OwnerOccupiedPropertyFormData::class)]
     public function __invoke(
         Application $application,

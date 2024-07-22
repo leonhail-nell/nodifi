@@ -19,7 +19,7 @@ use App\OpenApi\Attributes\Tag;
 class CreateReferenceController
 {
     #[Operation('Create Reference')]
-    #[Tag(ApiGroup::References->value)]
+    #[Tag(ApiGroup::ApplicationFormsReferences->value)]
     #[Response(ReferenceData::class)]
     public function __invoke(
         UpdateReferenceRequest $request,

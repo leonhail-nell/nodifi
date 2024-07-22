@@ -22,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 class CreatePersonController
 {
     #[Operation('Create Person')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Request(CreatePersonRequest::class)]
     #[Response(PersonData::class)]
     public function __invoke(

@@ -17,7 +17,7 @@ use Illuminate\Http\Response;
 class CreateCreditPaperController
 {
     #[Operation('Create Credit Paper')]
-    #[Tag(ApiGroup::CreditPapers->value)]
+    #[Tag(ApiGroup::ApplicationFormsCreditPapers->value)]
     #[OpenApiResponse(CreditPaperData::class, Response::HTTP_CREATED)]
     public function __invoke(
         Request $request,

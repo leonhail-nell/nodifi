@@ -14,7 +14,7 @@ use App\OpenApi\Attributes\Tag;
 class GetScenariosController
 {
     #[Operation('Get Commercial Scenarios')]
-    #[Tag(ApiGroup::CommercialScenarios->value)]
+    #[Tag(ApiGroup::ApplicationFormsCommercialScenarios->value)]
     #[Response(CommercialScenarioData::class, isCollection: true)]
     public function __invoke(Application $application)
     {

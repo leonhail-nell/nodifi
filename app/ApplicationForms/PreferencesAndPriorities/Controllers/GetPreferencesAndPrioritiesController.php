@@ -14,7 +14,7 @@ use App\OpenApi\Attributes\Tag;
 class GetPreferencesAndPrioritiesController
 {
     #[Operation('Get Preferences and Priorities')]
-    #[Tag(ApiGroup::PreferencesAndPriorities->value)]
+    #[Tag(ApiGroup::ApplicationFormsPreferencesAndPriorities->value)]
     #[Response(PreferencesAndPrioritiesData::class)]
     public function __invoke(Application $application)
     {

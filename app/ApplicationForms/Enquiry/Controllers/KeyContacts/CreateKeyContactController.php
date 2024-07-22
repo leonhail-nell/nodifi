@@ -19,7 +19,7 @@ use Illuminate\Http\Response as HttpResponse;
 class CreateKeyContactController extends Controller
 {
     #[Operation('Update Key Contact')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Request(UpdateKeyContactRequest::class)]
     #[Response(KeyContactData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(

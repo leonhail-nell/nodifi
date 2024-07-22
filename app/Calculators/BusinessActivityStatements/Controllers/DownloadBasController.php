@@ -8,6 +8,7 @@ use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\BusinessActivityStatements\Requests\BasCalculatorRequest;
 use App\Documents\BusinessActivityStatement;
 use App\Documents\Documents;
+use App\Enums\ApiGroup;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -16,7 +17,7 @@ use App\OpenApi\Attributes\Tag;
 class DownloadBasController
 {
     #[Operation('Download BAS')]
-    #[Tag('Calculators')]
+    #[Tag(ApiGroup::Tools->value)]
     #[Request(BasCalculatorRequest::class)]
     #[Response(
         description: 'A download response containing the PDF.',

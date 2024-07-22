@@ -19,7 +19,7 @@ use App\OpenApi\Attributes\Tag;
 class UpdateLivingExpenseController
 {
     #[Operation('Update Living Expense')]
-    #[Tag(ApiGroup::Expenses->value)]
+    #[Tag(ApiGroup::ApplicationFormsExpenses->value)]
     #[Request(UpdateLivingExpenseRequest::class)]
     #[Response(LivingExpenseData::class)]
     public function __invoke(

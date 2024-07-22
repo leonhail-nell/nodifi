@@ -23,7 +23,7 @@ use Illuminate\Http\Response;
 class UpdateOwnerOccupiedPropertyController
 {
     #[Operation('Update Owner Occupied Property')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[Request(SaveOwnerOccupiedPropertyRequest::class)]
     #[OpenApiResponse(OwnerOccupiedPropertyFormData::class, status: Response::HTTP_CREATED)]
     public function __invoke(

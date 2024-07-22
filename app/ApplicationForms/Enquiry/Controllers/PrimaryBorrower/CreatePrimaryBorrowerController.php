@@ -20,7 +20,7 @@ use Illuminate\Http\Response as HttpResponse;
 class CreatePrimaryBorrowerController extends Controller
 {
     #[Operation('Create Primary Borrower')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Request(CreatePrimaryBorrowerRequest::class)]
     #[Response(BusinessData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(

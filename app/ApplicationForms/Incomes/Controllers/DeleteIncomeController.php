@@ -16,7 +16,7 @@ use Illuminate\Http\Response;
 class DeleteIncomeController
 {
     #[Operation('Delete Income')]
-    #[Tag(ApiGroup::Incomes->value)]
+    #[Tag(ApiGroup::ApplicationFormsIncomes->value)]
     #[OpenApiResponse(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(
         Application $application,

@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class GetCommercialLendersController extends Controller
 {
     #[Operation('Get Commercial Lenders')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Response(CommercialLenderData::class, isCollection: true)]
     public function __invoke()
     {

@@ -19,7 +19,7 @@ use Illuminate\Validation\ValidationException;
 class CopyAddressHistoryController
 {
     #[Operation('Copy Address History')]
-    #[Tag(ApiGroup::People->value)]
+    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Request(CopyAddressHistoryRequest::class)]
     public function __invoke(
         SaveOccupancyForPerson $saveOccupancy,

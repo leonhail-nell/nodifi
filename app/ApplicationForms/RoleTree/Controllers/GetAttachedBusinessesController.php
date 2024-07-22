@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetAttachedBusinessesController
 {
     #[Operation('Get Businesses Attached the Role Tree')]
-    #[Tag(ApiGroup::RoleTree->value)]
+    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
     #[Response(BusinessData::class, isCollection: true)]
     public function __invoke(Application $application)
     {

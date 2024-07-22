@@ -17,7 +17,7 @@ use Illuminate\Http\Response;
 class DuplicateScenarioController
 {
     #[Operation('Duplicate Commercial Scenario')]
-    #[Tag(ApiGroup::CommercialScenarios->value)]
+    #[Tag(ApiGroup::ApplicationFormsCommercialScenarios->value)]
     #[OpenApiResponse(CommercialScenarioData::class, status: Response::HTTP_CREATED)]
     public function __invoke(
         Application $application,

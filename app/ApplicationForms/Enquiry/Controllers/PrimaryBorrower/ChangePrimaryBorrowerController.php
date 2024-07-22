@@ -19,7 +19,7 @@ use App\OpenApi\Attributes\Tag;
 class ChangePrimaryBorrowerController extends Controller
 {
     #[Operation('Change Primary Borrower')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Response(BusinessData::class)]
     public function __invoke(Application $application, Business $business)
     {

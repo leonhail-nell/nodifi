@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class GetScenarioEntityController
 {
     #[Operation('Get Commercial Scenario Entity')]
-    #[Tag(ApiGroup::CommercialScenarios->value)]
+    #[Tag(ApiGroup::ApplicationFormsCommercialScenarios->value)]
     #[Response(CommercialScenarioEntityData::class)]
     public function __invoke(
         Application $application,

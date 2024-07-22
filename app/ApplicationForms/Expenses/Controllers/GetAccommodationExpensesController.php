@@ -17,7 +17,7 @@ class GetAccommodationExpensesController
     use FiltersExpenses;
 
     #[Operation('Get Accommodation Expenses')]
-    #[Tag(ApiGroup::Expenses->value)]
+    #[Tag(ApiGroup::ApplicationFormsExpenses->value)]
     #[Response(ExpenseData::class, isCollection: true)]
     public function __invoke(
         Application $application,

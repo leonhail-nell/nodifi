@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Controllers;
 
+use App\Enums\ApiGroup;
 use App\Equifax\Data\EquifaxReportData;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Requests\ListEquifaxReportsRequest;
@@ -15,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 class ListEquifaxReportsController
 {
     #[Operation('List Equifax Reports')]
-    #[Tag('Equifax Report')]
+    #[Tag(ApiGroup::Equifax->value)]
     #[Request(ListEquifaxReportsRequest::class)]
     #[Response(EquifaxReportData::class, isCollection: true, isPaginated: true)]
     public function __invoke(ListEquifaxReportsRequest $request)

@@ -17,7 +17,7 @@ use Illuminate\Validation\ValidationException;
 class UpdateSpvController
 {
     #[Operation('Update SPV')]
-    #[Tag(ApiGroup::RoleTree->value)]
+    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
     #[Response(NodeData::class)]
     public function __invoke(
         UpdateSpvRequest $request,

@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetCommercialEntitiesController extends Controller
 {
     #[Operation('Get Commercial Entities')]
-    #[Tag(ApiGroup::Enquiry->value)]
+    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
     #[Response(BusinessData::class, isCollection: true)]
     public function __invoke(Application $application)
     {

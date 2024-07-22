@@ -18,7 +18,7 @@ class RemovePersonController
         name: 'Remove Person',
         description: 'Removes the person from the application by disconnecting it from the loan in the part tree.'
     )]
-    #[Attributes\Tag(ApiGroup::People->value)]
+    #[Attributes\Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Attributes\Response(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(
         Application $application,

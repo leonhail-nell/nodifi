@@ -8,6 +8,7 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Output;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\PropertyDevelopmentFundingWorksheet;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Requests\PropertyDevelopmentFundingWorksheetRequest;
+use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
@@ -17,7 +18,7 @@ use App\OpenApi\Attributes\Tag;
 class CalculatePropertyDevelopmentFundingWorksheetController extends Controller
 {
     #[Operation('Get Property Development Funding Worksheet')]
-    #[Tag('Calculators')]
+    #[Tag(ApiGroup::Tools->value)]
     #[Request(PropertyDevelopmentFundingWorksheetRequest::class)]
     #[Response(Output::class)]
     public function __invoke(

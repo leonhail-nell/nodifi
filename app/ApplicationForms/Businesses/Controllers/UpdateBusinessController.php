@@ -21,7 +21,7 @@ use App\OpenApi\Attributes\Tag;
 class UpdateBusinessController
 {
     #[Operation('Update Business')]
-    #[Tag(ApiGroup::Businesses->value)]
+    #[Tag(ApiGroup::ApplicationFormsBusinesses->value)]
     #[Request(UpdateBusinessRequest::class)]
     #[Response(BusinessData::class)]
     public function __invoke(

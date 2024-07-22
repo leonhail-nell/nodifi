@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Tag;
 class GetLiabilityController
 {
     #[Operation('Get Liability')]
-    #[Tag(ApiGroup::AssetsAndLiabilities->value)]
+    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
     #[Response(LiabilityFormData::class)]
     public function __invoke(
         Application $application,

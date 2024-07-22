@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api\Application;
 
 use App\Actions\Applications\CreateApplicationTemplate;
 use App\Data\Applications\ApplicationData;
+use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
 use App\Models\Application\Application;
@@ -19,7 +20,7 @@ use App\User;
 class CreateApplicationController extends Controller
 {
     #[Operation('Create Application')]
-    #[Tag('Applications')]
+    #[Tag(ApiGroup::ApplicationFormsApplications->value)]
     #[Request(CreateApplicationTemplateRequest::class)]
     #[Response(ApplicationData::class)]
     public function __invoke(

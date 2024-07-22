@@ -15,7 +15,7 @@ use Illuminate\Http\Response;
 class DeleteCreditPaperController
 {
     #[Operation('Delete Credit Paper')]
-    #[Tag(ApiGroup::CreditPapers->value)]
+    #[Tag(ApiGroup::ApplicationFormsCreditPapers->value)]
     #[OpenApiResponse(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(
         Application $application,
