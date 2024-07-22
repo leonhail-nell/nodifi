@@ -92,11 +92,6 @@ Route::middleware([
 
     require __DIR__.'/api-v2.php';
 
-    Route::middleware(['internal.only'])->group(function () {
-        Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
-        Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
-    });
-
     // Signed routes
     Route::get('/kyc/{lookup}/reports/pdf', SimpleKycPdfReport::class)
         ->name('kyc.reports.pdf.show');

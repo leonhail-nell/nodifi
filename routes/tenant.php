@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\ApplicationLendersController;
 use App\Http\Controllers\Api\ApplicationStatusController;
 use App\Http\Controllers\Api\NodifiServicesController;
+use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Auth\ConfirmTwoFactorAndLogInController;
 use App\Http\Controllers\Auth\SetupTwoFactorAuthenticationController;
@@ -108,6 +109,11 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     Route::get('/data-request', DataRequestController::class)->name('data-request');
     Route::get('/terms-of-use', TermsOfUseController::class)->name('terms-of-use');
     Route::get('/privacy-policy', PrivacyPolicyController::class)->name('privacy-policy');
+
+    Route::middleware(['auth', 'role:admin'])->group(function () {
+        Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
+        Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
+    });
 
     Route::middleware(
         PreventAccessFromCentralDomains::class,

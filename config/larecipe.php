@@ -17,7 +17,7 @@ return [
         'route' => '/docs',
         'path' => '/resources/docs',
         'landing' => 'setup',
-        'middleware' => ['web', 'internal.only'],
+        'middleware' => ['web'],
     ],
 
     /*
@@ -55,7 +55,7 @@ return [
     */
 
     'settings' => [
-        'auth' => false,
+        'auth' => true,
         'ga_id' => '',
         'middleware' => [
             'web',
