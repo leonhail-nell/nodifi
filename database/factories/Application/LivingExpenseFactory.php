@@ -14,7 +14,7 @@ class LivingExpenseFactory extends Factory
     public function definition(): array
     {
         return [
-            'type' => $this->faker->randomElement(LivingExpenseType::cases()),
+            'type' => $this->faker->unique()->randomElement(LivingExpenseType::cases()),
             'amount' => $this->faker->randomFloat(2, 0, 10000),
             'frequency' => Frequency::from(
                 $this->faker->randomElement(Frequency::toValues())

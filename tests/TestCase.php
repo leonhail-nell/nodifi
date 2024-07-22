@@ -4,6 +4,7 @@ namespace Tests;
 
 use App\Nodifi\Facades\NodifiData;
 use App\User;
+use Faker\Generator;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
@@ -20,6 +21,9 @@ abstract class TestCase extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // Resets unique values in factories between each test.
+        app(Generator::class)->unique(reset: true);
 
         MockConfig::setFixturePath('tests/fixtures/saloon');
     }
