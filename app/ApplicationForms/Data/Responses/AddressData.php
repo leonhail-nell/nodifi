@@ -39,8 +39,8 @@ class AddressData extends Data
             state: State::tryFrom($address->state),
             country: Country::tryFrom($address->country),
             fullAddress: $address->fullAddress(),
-            addressLine1: $address->addressLine1,
-            addressLine2: $address->addressLine2,
+            addressLine1: $address->address_line_1,
+            addressLine2: $address->address_line_2,
         );
     }
 }

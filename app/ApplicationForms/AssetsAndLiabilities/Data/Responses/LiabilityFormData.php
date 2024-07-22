@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\AssetsAndLiabilities\Data\Responses;
 
-use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
 use App\Data\Data;
 use App\Enums\YesNo;
 use App\Models\Application\Liability;
@@ -31,23 +30,6 @@ final class LiabilityFormData extends Data
         /** @var array<string> $assignedTo */
         public array $assignedTo,
     ) {}
-
-    public static function fromRequest(SaveLiabilityRequest $request): self
-    {
-        return new self(
-            kind: Kinds\Liability::from($request->input('kind')),
-            description: $request->input('description') ?: '',
-            amountOwing: Money::makeWhen($request->input('amountOwing')),
-            amountFinanced: Money::makeWhen($request->input('amountFinanced')),
-            creditLimit: Money::makeWhen($request->input('creditLimit')),
-            financialInstitution: FinancialInstitution::whenFilled($request->input('financialInstitution')),
-            otherInstitution: $request->input('otherInstitution') ?: '',
-            toBePaidOut: $request->input('toBePaidOut') ?: false,
-            paymentAmount: Money::makeWhen($request->input('paymentAmount')),
-            paymentFrequency: Frequency::whenFilled($request->input('paymentFrequency')),
-            assignedTo: $request->collect('assignedTo')->all(),
-        );
-    }
 
     public static function fromLiability(Liability $liability): self
     {

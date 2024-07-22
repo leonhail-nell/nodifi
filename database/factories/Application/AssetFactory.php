@@ -2,9 +2,18 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\YesNo;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Values\FinancialInstitution;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AssetFactory extends Factory
@@ -89,5 +98,58 @@ class AssetFactory extends Factory
                 $asset->setAttribute($attribute, null);
             }
         });
+    }
+
+    public function ownerOccupiedPropertyWithFinancials()
+    {
+        return $this
+            ->state([
+                'kind_id' => (string) Kinds\Asset::ownerOccupied(),
+                'asset_value' => 450_000,
+            ])
+            ->afterCreating(function (Asset $asset) {
+                FinancialObject::from($asset)
+                    ->addLiability(
+                        liability: Liability::factory()->create([
+                            'kind_id' => (string) Kinds\Liability::mortgageOwnerOccupied(),
+                            'amount_owing' => 400_000,
+                            'amount_financed' => 420_000,
+                            'financial_institution' => (string) FinancialInstitution::other(),
+                            'other_institution' => 'Bank of Haydn',
+                            'to_be_paid_out' => YesNo::No->value,
+                        ]),
+                        attachedExpense: Expense::factory()->create([
+                            'kind_id' => (string) Kinds\Expense::mortgageOwnerOccupied(),
+                            'payment_amount' => 2_412,
+                            'payment_frequency' => (string) Frequency::monthly(),
+                        ]),
+                    )
+                    ->addLiability(
+                        liability: Liability::factory()->create([
+                            'kind_id' => (string) Kinds\Liability::mortgageOwnerOccupied(),
+                            'amount_owing' => 47_456,
+                            'amount_financed' => 50_000,
+                            'financial_institution' => (string) FinancialInstitution::CBA(),
+                            'other_institution' => null,
+                            'to_be_paid_out' => YesNo::Yes->value,
+                        ]),
+                        attachedExpense: Expense::factory()->create([
+                            'kind_id' => (string) Kinds\Expense::mortgageOwnerOccupied(),
+                            'payment_amount' => 230,
+                            'payment_frequency' => (string) Frequency::monthly(),
+                        ]),
+                    )
+                    ->attachAddress(Address::factory()->business()->create())
+                    ->attachParties([
+                        Person::factory()->create([
+                            'first_name' => 'John',
+                            'last_name' => 'Smith',
+                        ]),
+                        Person::factory()->create([
+                            'first_name' => 'Jane',
+                            'last_name' => 'Smith',
+                        ]),
+                    ]);
+            });
     }
 }

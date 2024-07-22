@@ -8,6 +8,8 @@ use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Liability;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
@@ -260,12 +262,13 @@ class Ruleset
         ];
     }
 
-    public static function liability(string $prefix = ''): array
+    public static function liability(string $prefix = '', ?Application $application = null): array
     {
         return [
-            "{$prefix}kind" => [
-                $prefix ? 'required_with:'.trim($prefix, '.') : 'required',
-                new AcceptedEnum(Kinds\Liability::class),
+            "{$prefix}id" => [
+                'string',
+                'sometimes',
+                Rule::exists(Liability::class, 'id')->where('application_id', $application?->id),
             ],
             "{$prefix}description" => [
                 'nullable',
@@ -308,6 +311,22 @@ class Ruleset
             "{$prefix}paymentFrequency" => [
                 'nullable',
                 new AcceptedEnum(Frequency::class),
+            ],
+        ];
+    }
+
+    public static function assignedToPeople(?string $prefix = null, ?Application $application = null): array
+    {
+        return [
+            "{$prefix}assignedTo" => [
+                'required',
+                'array',
+                'min:1',
+                'max:2',
+            ],
+            "{$prefix}assignedTo.*" => [
+                'string',
+                Rule::exists(Person::class, 'id')->where('application_id', $application?->id),
             ],
         ];
     }

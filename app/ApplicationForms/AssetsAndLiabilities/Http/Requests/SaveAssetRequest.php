@@ -12,10 +12,11 @@ use App\ApplicationForms\Data\Models\UpdateLiabilityData;
 use App\ApplicationForms\Rules\Ruleset;
 use App\Models\Application\Asset;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
+use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class SaveAssetRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -24,21 +25,16 @@ class SaveAssetRequest extends FormRequest implements HasOpenApiSchema
     public function rules()
     {
         return [
-            ...Ruleset::asset(),
-            ...Ruleset::liability('liability.'),
             'liability' => [
                 'nullable',
             ],
-            'assignedTo' => [
-                'required',
-                'array',
-                'min:1',
-                'max:2',
+            'liability.kind' => [
+                'required_with:liability',
+                new AcceptedEnum(Kinds\Liability::class),
             ],
-            'assignedTo.*' => [
-                'string',
-                Rule::exists(Person::class, 'id')->where('application_id', $this->route('application')?->id),
-            ],
+            ...Ruleset::asset(),
+            ...Ruleset::liability('liability.'),
+            ...Ruleset::assignedToPeople(application: $this->route('application')),
         ];
     }
 

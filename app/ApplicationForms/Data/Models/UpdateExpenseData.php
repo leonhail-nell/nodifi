@@ -6,11 +6,14 @@ namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveAssetRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveOwnerOccupiedPropertyRequest;
 use App\ApplicationForms\Expenses\Requests\UpdateAccommodationExpenseRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\Data\Data;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Optional;
 
 final class UpdateExpenseData extends Data
@@ -67,6 +70,28 @@ final class UpdateExpenseData extends Data
                 fn ($value) => Money::make($value)->toFloat()
             ),
             'payment_frequency' => $request->optional('liability.paymentFrequency'),
+        ]);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Data\Models\UpdateLiabilityData> $request
+     */
+    public static function fromSaveOwnerOccupiedPropertyRequest(SaveOwnerOccupiedPropertyRequest $request): Collection
+    {
+        return $request->collect('liabilities')->map(fn ($_, $index) => self::defaultOptional([
+            'payment_amount' => $request->optional(
+                "liabilities.{$index}.paymentAmount",
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            'payment_frequency' => $request->optional("liabilities.{$index}.paymentFrequency"),
+        ]));
+    }
+
+    public function withKind(Kinds\Expense $kind): self
+    {
+        return self::defaultOptional([
+            'kind_id' => (string) $kind,
+            ...$this->toArray(),
         ]);
     }
 }

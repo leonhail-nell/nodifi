@@ -6,10 +6,13 @@ namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveAssetRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveOwnerOccupiedPropertyRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\Data\Data;
 use App\Enums\YesNo;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Optional;
 
 final class UpdateLiabilityData extends Data
@@ -91,5 +94,36 @@ final class UpdateLiabilityData extends Data
                 fn ($value) => YesNo::fromBooleanValue(filter_var($value, FILTER_VALIDATE_BOOLEAN))->value
             ),
         );
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Data\Models\UpdateLiabilityData> $request
+     */
+    public static function fromSaveOwnerOccupiedPropertyRequest(SaveOwnerOccupiedPropertyRequest $request): Collection
+    {
+        return $request->collect('liabilities')->map(fn ($_, $index) => self::defaultOptional([
+            'financial_institution' => $request->optional("liabilities.{$index}.financialInstitution"),
+            'other_institution' => $request->optional("liabilities.{$index}.otherInstitution"),
+            'amount_owing' => $request->optional(
+                "liabilities.{$index}.amountOwing",
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            'amount_financed' => $request->optional(
+                "liabilities.{$index}.amountFinanced",
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            'to_be_paid_out' => $request->optional(
+                "liabilities.{$index}.toBePaidOut",
+                fn ($value) => YesNo::fromBooleanValue(filter_var($value, FILTER_VALIDATE_BOOLEAN))->value
+            ),
+        ]));
+    }
+
+    public function withKind(Kinds\Liability $kind): self
+    {
+        return self::defaultOptional([
+            'kind_id' => (string) $kind,
+            ...$this->toArray(),
+        ]);
     }
 }

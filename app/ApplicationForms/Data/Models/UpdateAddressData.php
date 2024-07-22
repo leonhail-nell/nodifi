@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveOwnerOccupiedPropertyRequest;
 use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
 use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
@@ -33,7 +34,8 @@ class UpdateAddressData extends Data
         |UpdatePrimaryBorrowerRequest
         |CreatePrimaryBorrowerRequest
         |UpdateAddressRequest
-        |AddSpvToRoleTreeRequest $request,
+        |AddSpvToRoleTreeRequest
+        |SaveOwnerOccupiedPropertyRequest $request,
     ): self {
         return new static(
             street_number: $request->optional('address.streetNumber'),

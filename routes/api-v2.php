@@ -3,6 +3,7 @@
 use App\AccountSettings\Integrations\Controllers as AccountSettings;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\OwnerOccupiedAsset;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
 use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
@@ -82,8 +83,8 @@ use App\ReferralHubs\Controllers\GetOwnedReferralHubAgreementsController;
 use App\ReferralHubs\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubsController;
-use App\ReferralHubs\Controllers\UpdateReferralHubController;
 use App\ReferralHubs\Controllers\ToggleOwnedReferralHubAvailabilityController;
+use App\ReferralHubs\Controllers\UpdateReferralHubController;
 use App\SMS\Controllers\GetAvailableRecipientsController;
 use App\SMS\Controllers\GetSmsMessagesController;
 use App\SMS\Controllers\GetTemplatesController;
@@ -143,6 +144,12 @@ Route::middleware([
                     Route::get('/assets/{asset:id}', AssetsAndLiabilities\GetAssetController::class)->name('assets.show');
                     Route::patch('/assets/{asset:id}', AssetsAndLiabilities\UpdateAssetController::class)->name('assets.update');
                     Route::delete('/assets/{asset:id}', AssetsAndLiabilities\DeleteAssetController::class)->name('assets.destroy');
+
+                    Route::middleware(OwnerOccupiedAsset::class)->prefix('owner-occupied-properties')->group(function () {
+                        Route::post('/', AssetsAndLiabilities\CreateOwnerOccupiedPropertyController::class)->name('owner-occupied-properties.store');
+                        Route::get('{asset:id}', AssetsAndLiabilities\GetOwnerOccupiedPropertyController::class)->name('owner-occupied-properties.show');
+                        Route::patch('{asset:id}', AssetsAndLiabilities\UpdateOwnerOccupiedPropertyController::class)->name('owner-occupied-properties.update');
+                    });
                 });
 
                 Route::prefix('businesses')->name('businesses.')->group(function () {
@@ -380,7 +387,7 @@ Route::middleware([
         });
 
         Route::prefix('referral-hubs')->name('referral-hubs.')->group(function () {
-            Route::prefix('/owned')->name('owned.')->group(function () {          
+            Route::prefix('/owned')->name('owned.')->group(function () {
                 Route::get('/', GetOwnedReferralHubController::class)->name('show');
                 Route::get('/agreements', GetOwnedReferralHubAgreementsController::class)->name('agreements');
                 Route::get('/agreements/{referralHubAgreement}', GetOwnedReferralHubAgreementController::class)->name('agreements.show');
