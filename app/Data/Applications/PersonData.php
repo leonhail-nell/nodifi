@@ -66,8 +66,7 @@ class PersonData extends Data
         public MoneyData $totalRevenue,
         public MoneyData $totalDepreciation,
         public MoneyData $totalProfitBeforeTax,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

@@ -14,7 +14,7 @@ use App\Models\Salesforce\Relationship;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 
-class CreditGuideAndQuote implements Document, CanGeneratePdf
+class CreditGuideAndQuote implements CanGeneratePdf, Document
 {
     use DefaultPdfGenerator;
 
@@ -23,8 +23,7 @@ class CreditGuideAndQuote implements Document, CanGeneratePdf
         private Person|Business $applicant,
         private Relationship $user,
         private Partner $partner,
-    ) {
-    }
+    ) {}
 
     public function pdfTemplate(): string
     {

@@ -108,7 +108,7 @@ class UpdateLivingExpenses
         ]);
     }
 
-    private function sumExpenses(Expense $expense, array $types = null): float
+    private function sumExpenses(Expense $expense, ?array $types = null): float
     {
         $filter = blank($types)
             ? fn () => true

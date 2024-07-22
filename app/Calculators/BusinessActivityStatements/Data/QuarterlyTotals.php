@@ -30,6 +30,5 @@ class QuarterlyTotals extends Data
         public Money $salariesAndWages,
         public Money $totalExpensesExGst,
         public Money $basProfit,
-    ) {
-    }
+    ) {}
 }

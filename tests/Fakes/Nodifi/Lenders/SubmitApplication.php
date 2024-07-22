@@ -50,7 +50,5 @@ class SubmitApplication extends BaseApi
         ];
     }
 
-    protected function setPayload()
-    {
-    }
+    protected function setPayload() {}
 }

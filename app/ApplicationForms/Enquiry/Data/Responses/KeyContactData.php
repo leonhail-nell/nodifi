@@ -15,8 +15,7 @@ class KeyContactData extends Data
         public string $id,
         public PersonalDetailsData $personalDetails,
         public string $commercialRole,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

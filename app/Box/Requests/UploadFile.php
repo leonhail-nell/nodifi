@@ -21,9 +21,7 @@ class UploadFile extends BoxRequest implements HasBody
 
     protected Method $method = Method::POST;
 
-    public function __construct(private string $fileName, private string $content, private int $folderId)
-    {
-    }
+    public function __construct(private string $fileName, private string $content, private int $folderId) {}
 
     public function resolveEndpoint(): string
     {

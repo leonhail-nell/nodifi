@@ -15,6 +15,5 @@ class DebtServicingRatios extends Data
         public DataCollection $years,
         #[DataCollectionOf(ProposedCommitment::class)]
         public DataCollection $proposedCommitments,
-    ) {
-    }
+    ) {}
 }

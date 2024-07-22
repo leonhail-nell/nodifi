@@ -23,8 +23,7 @@ class UpdateCommercialEnquiryData extends Data
         public Optional|string|null $other_bank,
         public ConductRating|Optional|null $financial_conduct,
         public ConductRating|Optional|null $ato_conduct,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdateEnquiryRequest(UpdateEnquiryRequest $request): self
     {

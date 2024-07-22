@@ -10,6 +10,4 @@ use Spatie\Enum\Enum;
  * @method static bool isNew(int|string $value = null)
  * @method static bool isUsed(int|string $value = null)
  */
-class VehicleCondition extends Enum
-{
-}
+class VehicleCondition extends Enum {}

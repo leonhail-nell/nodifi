@@ -15,8 +15,7 @@ class ComparisonRate
         private Money $monthlyPayment,
         private Money $loanAmount,
         private float $balloon = 0,
-    ) {
-    }
+    ) {}
 
     public function toFloat(): float
     {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Equifax\Enums\Product;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)

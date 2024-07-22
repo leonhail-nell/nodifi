@@ -9,9 +9,7 @@ use App\Models\Application\Group;
 
 class UpdateGroupLogo
 {
-    public function __construct(private DeleteGroupLogo $deleteGroupLogo)
-    {
-    }
+    public function __construct(private DeleteGroupLogo $deleteGroupLogo) {}
 
     public function __invoke(UpdateGroupLogoRequest $request, Group $group): string|false
     {

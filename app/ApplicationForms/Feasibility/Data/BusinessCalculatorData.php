@@ -19,8 +19,7 @@ class BusinessCalculatorData extends Data
         public BusinessData $business,
         #[DataCollectionOf(CalculatorData::class)]
         public DataCollection $calculators,
-    ) {
-    }
+    ) {}
 
     public static function fromBusiness(Business $business): self
     {

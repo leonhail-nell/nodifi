@@ -19,7 +19,7 @@ use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Traits\Body\HasJsonBody;
 
-class RunQuoteRequest extends LenderQuoteRequest implements ShouldTraceRequest, HasBody
+class RunQuoteRequest extends LenderQuoteRequest implements HasBody, ShouldTraceRequest
 {
     use HasJsonBody;
 

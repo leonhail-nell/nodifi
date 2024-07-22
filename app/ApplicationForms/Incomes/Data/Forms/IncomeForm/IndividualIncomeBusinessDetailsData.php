@@ -22,8 +22,7 @@ class IndividualIncomeBusinessDetailsData extends Data
         public ?bool $gstRegistered,
         public ?CarbonInterface $gstDateRegistered,
         public AddressData $address,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

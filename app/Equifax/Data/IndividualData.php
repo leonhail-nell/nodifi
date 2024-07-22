@@ -32,6 +32,5 @@ class IndividualData extends Data
         public CarbonImmutable $dateOfBirth,
         #[WithoutValidation]
         public Optional|EmploymentData $employment,
-    ) {
-    }
+    ) {}
 }

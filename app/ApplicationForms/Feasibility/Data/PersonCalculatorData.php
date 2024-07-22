@@ -19,8 +19,7 @@ class PersonCalculatorData extends Data
         public PersonEntityData $person,
         #[DataCollectionOf(CalculatorData::class)]
         public DataCollection $calculators,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

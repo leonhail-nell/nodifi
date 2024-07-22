@@ -25,14 +25,13 @@ class CreateOrUpdateKeyContact
         private SaveAddressForOccupancy $saveAddress,
         private SaveOccupancyForPerson $saveOccupancy,
         private SavePersonForApplication $savePerson,
-    ) {
-    }
+    ) {}
 
     public function __invoke(
         UpdateKeyContactRequest $request,
         Application $application,
-        Person $person = null,
-        Occupancy $occupancy = null,
+        ?Person $person = null,
+        ?Occupancy $occupancy = null,
     ): Person {
         throw_unless(
             is_null($person) || $person->application?->is($application),

@@ -15,8 +15,7 @@ class ProofOfAgeData extends Data
     public function __construct(
         public string $number,
         public ?State $state,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

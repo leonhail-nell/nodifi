@@ -13,8 +13,7 @@ class PpsrRegistrationData extends Data
     public function __construct(
         public string $registrationNumber,
         public string $restrictionDetail,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Equifax\Ppsr\Data\Responses\RestrictionDetailData>

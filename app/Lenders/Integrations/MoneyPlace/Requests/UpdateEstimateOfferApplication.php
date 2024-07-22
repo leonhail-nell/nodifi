@@ -15,7 +15,7 @@ use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Traits\Body\HasJsonBody;
 
-final class UpdateEstimateOfferApplication extends LenderRequest implements ShouldTraceRequest, HasBody
+final class UpdateEstimateOfferApplication extends LenderRequest implements HasBody, ShouldTraceRequest
 {
     use HasJsonBody;
 

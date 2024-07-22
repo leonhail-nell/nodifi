@@ -14,8 +14,7 @@ class CertificateAuthenticator implements Authenticator
      */
     public function __construct(
         private string $certificate,
-    ) {
-    }
+    ) {}
 
     public function set(PendingRequest $request): void
     {

@@ -21,8 +21,7 @@ class IndividualIncomeDetailsData extends Data
         public ?NoIncomeReason $noIncomeReason,
         public string $additionalComments,
         public string $otherBenefitDescription,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

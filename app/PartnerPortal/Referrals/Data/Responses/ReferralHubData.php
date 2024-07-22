@@ -19,8 +19,7 @@ class ReferralHubData extends Data
         public string $id,
         public string $name,
         public Collection $loanTypes,
-    ) {
-    }
+    ) {}
 
     public static function fromReferralHub(ReferralHub $referralHub): self
     {

@@ -25,8 +25,7 @@ class LiabilityData extends Data
         public string $otherInstitution,
         public bool $toBePaidOut,
         public MoneyData $monthlyExpense,
-    ) {
-    }
+    ) {}
 
     public static function fromLiability(Liability $liability): LiabilityData
     {

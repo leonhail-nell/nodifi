@@ -20,8 +20,7 @@ class SearchCriteriaData extends Data
         public string $customersRequestMessageId,
         public array $customersUserDefinedFields,
         public BaseSearchCriteriaData $searchCriteria,
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrFormRequest(PpsrFormRequest $request): self
     {

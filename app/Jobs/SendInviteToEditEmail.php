@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Log;
 
 class SendInviteToEditEmail implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, EmailData, TagsJobs;
+    use Dispatchable, EmailData, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     const DEFAULT_TEMPLATE_PATH = 'emails.templates.users.applicant.invite-to-edit';
 

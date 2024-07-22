@@ -12,6 +12,5 @@ final class PurchaseData extends Data
         public ?string $make,
         public ?string $model,
         public ?string $variant,
-    ) {
-    }
+    ) {}
 }

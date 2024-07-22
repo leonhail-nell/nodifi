@@ -14,6 +14,5 @@ class AssetLiabilityValue extends Data
     public function __construct(
         public ?Money $amount,
         public ?string $description = '',
-    ) {
-    }
+    ) {}
 }

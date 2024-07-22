@@ -15,6 +15,5 @@ class Authentication
     public function __construct(
         public string $name = 'OAuth2',
         public array $scopes = [],
-    ) {
-    }
+    ) {}
 }

@@ -6,6 +6,7 @@ use App\Models\Application\ReferralHub;
 use App\ReferralHubs\Controllers\ToggleOwnedReferralHubAvailabilityController;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);

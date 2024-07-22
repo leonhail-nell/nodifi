@@ -13,6 +13,5 @@ class AbnListData extends Data
         public ?AbnNameData $mainName,
         public ?AbnNameData $businessName,
         public AbnAddressData $mainBusinessPhysicalAddress,
-    ) {
-    }
+    ) {}
 }

@@ -15,8 +15,7 @@ class BehaviouralData extends ScoreTypeData
     public function __construct(
         #[WithoutValidation]
         public BehaviouralScoreData $behavioural,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {

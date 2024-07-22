@@ -13,7 +13,7 @@ class SaveBusinessForApplication
     public function __invoke(
         Application $application,
         UpdateBusinessData $businessData,
-        Business $business = null,
+        ?Business $business = null,
     ): Business {
         $business = is_null($business)
             ? Business::create($businessData->toArray())

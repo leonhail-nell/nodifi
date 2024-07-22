@@ -28,8 +28,7 @@ class PreferencesData extends Data
         public ?bool $additionalPayments,
         public string $preferredLender,
         public string $lenderReason,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

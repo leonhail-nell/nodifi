@@ -9,13 +9,12 @@ use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 
-class BusinessActivityStatement implements Document, CanGeneratePdf
+class BusinessActivityStatement implements CanGeneratePdf, Document
 {
     public function __construct(
         private BasCalculatorInput $input,
         private ?string $logoPath,
-    ) {
-    }
+    ) {}
 
     public function name(): string
     {

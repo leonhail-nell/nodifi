@@ -74,7 +74,7 @@ class DownloadDocumentRequest extends FormRequest
         ];
     }
 
-    public function document(Application $application = null, $preview = false): BrokerageAndOriginationFeeInvoice
+    public function document(?Application $application = null, $preview = false): BrokerageAndOriginationFeeInvoice
     {
         return new BrokerageAndOriginationFeeInvoice(
             application: $application ?: Application::firstWhere('guid', $this->applicationGuid),

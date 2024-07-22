@@ -40,7 +40,7 @@ it('can create a credit proposal disclosure for a person', function () {
         ])
         ->assertCreated();
 
-    $this->assertDatabaseHas(Models\CreditProposalDisclosure::class, [
+    $this->assertDatabaseHas(CreditProposalDisclosure::class, [
         'application_id' => $application->id,
         'status' => CreditProposalDisclosureStatus::Current->name,
         'client_lender_preference' => 'Testing',
@@ -54,7 +54,7 @@ it('can create a credit proposal disclosure for a person', function () {
         'lender_name' => 'This is the lender',
     ]);
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 1);
 });
 
 it('ensures user has access to create disclosure', function (string $user, int $expected) {
@@ -102,7 +102,7 @@ it('allows group app manager with access', function () {
         ])
         ->assertCreated();
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 1);
 });
 
 it('disallows regular group user', function () {
@@ -128,7 +128,7 @@ it('disallows regular group user', function () {
         ])
         ->assertForbidden();
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 0);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 0);
 });
 
 it('allows application owner to create credit proposal disclosure', function () {
@@ -154,7 +154,7 @@ it('allows application owner to create credit proposal disclosure', function () 
         ])
         ->assertCreated();
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 1);
 });
 
 it('allows creation of cpdd with very long input', function () {
@@ -180,7 +180,7 @@ it('allows creation of cpdd with very long input', function () {
         ])
         ->assertCreated();
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 1);
 });
 
 it('allows application user to create credit proposal disclosure', function () {
@@ -205,7 +205,7 @@ it('allows application user to create credit proposal disclosure', function () {
         ])
         ->assertCreated();
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 1);
 });
 
 test('a user cannot create credit proposal disclosure for another application', function () {
@@ -229,7 +229,7 @@ test('a user cannot create credit proposal disclosure for another application', 
         ])
         ->assertForbidden();
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 0);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 0);
 });
 
 it('does not duplicate a current credit disclosure', function () {
@@ -240,7 +240,7 @@ it('does not duplicate a current credit disclosure', function () {
         ->create();
 
     $application->creditProposalDisclosures()->save(
-        Models\CreditProposalDisclosure::factory([
+        CreditProposalDisclosure::factory([
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
             'priorities' => 'first, second, and third',
@@ -268,7 +268,7 @@ it('does not duplicate a current credit disclosure', function () {
         ])
         ->assertOk();
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 1);
 });
 
 it('voids existing and creates new credit proposal disclosure if details change', function (array $changes) {
@@ -308,9 +308,9 @@ it('voids existing and creates new credit proposal disclosure if details change'
         )
         ->assertOk();
 
-    $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
+    $this->assertDatabaseCount(CreditProposalDisclosure::class, 1);
 
-    $this->assertDatabaseHas(Models\CreditProposalDisclosure::class, [
+    $this->assertDatabaseHas(CreditProposalDisclosure::class, [
         'status' => CreditProposalDisclosureStatus::Current->name,
         ...$changed,
     ]);

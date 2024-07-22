@@ -15,8 +15,7 @@ class GroupWidgetData extends Data
         public ?int $originationFee,
         public ?float $customerDiscountRate,
         public Target $target,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $parameters): GroupWidgetData
     {

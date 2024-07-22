@@ -28,8 +28,7 @@ class DownscopeTokenRequest extends Request implements HasBody
         private string $token = '',
         private string $folderId = '',
         private array $scopes = [],
-    ) {
-    }
+    ) {}
 
     public function resolveEndpoint(): string
     {

@@ -16,8 +16,7 @@ class FlatFeeData extends Data
         public readonly Money $minimumNaf,
         public readonly Money $feePaid,
         public readonly ?Money $maximumNaf = null,
-    ) {
-    }
+    ) {}
 
     public static function fromFlatFee(Persisted\FlatFeeData $fee): static
     {

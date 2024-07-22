@@ -15,8 +15,7 @@ class AddressComponent extends Data
         public string $shortText,
         public array $types,
         public string $languageCode,
-    ) {
-    }
+    ) {}
 
     public function hasType(string $type): bool
     {

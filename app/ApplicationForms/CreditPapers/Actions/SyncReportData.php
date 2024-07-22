@@ -44,7 +44,7 @@ class SyncReportData
         }
 
         $creditPaper->update([
-            'report_data' => new Data\CreditPaperReportData(
+            'report_data' => new CreditPaperReportData(
                 introduction: $creditPaper->report_data->introduction,
                 businessBackground: $creditPaper->report_data->businessBackground,
                 managementExperience: $creditPaper->report_data->managementExperience,

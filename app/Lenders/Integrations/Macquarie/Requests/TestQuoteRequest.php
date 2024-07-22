@@ -26,8 +26,7 @@ class TestQuoteRequest extends Request implements HasBody
     public function __construct(
         protected Macquarie $credentials,
         protected string $accessToken,
-    ) {
-    }
+    ) {}
 
     public function defaultHeaders(): array
     {

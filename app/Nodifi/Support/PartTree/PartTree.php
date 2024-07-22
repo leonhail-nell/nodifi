@@ -24,8 +24,7 @@ final readonly class PartTree
 
     public function __construct(
         public readonly Application $application,
-    ) {
-    }
+    ) {}
 
     /**
      * Checks if this part tree requires a consolidated group.

@@ -30,6 +30,4 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool is11(int|string $value = null)
  * @method static bool is12(int|string $value = null)
  */
-class MmMonth extends Enum
-{
-}
+class MmMonth extends Enum {}

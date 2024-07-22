@@ -13,8 +13,7 @@ class AssetLiability extends Data
     public function __construct(
         public AssetLiabilityValue $asset,
         public AssetLiabilityValue $liability,
-    ) {
-    }
+    ) {}
 
     public function isEmptyRow(): bool
     {

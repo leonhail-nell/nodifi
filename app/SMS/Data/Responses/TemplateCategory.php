@@ -17,6 +17,5 @@ class TemplateCategory extends Data
         public string $name,
         #[DataCollectionOf(Template::class)]
         public DataCollection $templates,
-    ) {
-    }
+    ) {}
 }

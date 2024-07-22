@@ -13,6 +13,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
  * @method static bool isLenderSubmissionFailed(int|string $value = null)
  */
 #[TypeScript]
-class LenderSubmissionStatus extends Value
-{
-}
+class LenderSubmissionStatus extends Value {}

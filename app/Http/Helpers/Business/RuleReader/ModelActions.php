@@ -91,7 +91,7 @@ class ModelActions
 
     private function isAssoc(array $arr)
     {
-        if ([] === $arr) {
+        if ($arr === []) {
             return false;
         }
 
@@ -144,7 +144,7 @@ class ModelActions
                     return data_get($this->actor->$relationship, $relationshipField) == $value;
                 }
 
-                return $this->actor->$field == $value;
+                return $value == $this->actor->$field;
                 break;
         }
     }

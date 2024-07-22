@@ -14,8 +14,7 @@ class IndividualCostTotal extends Data
     public function __construct(
         public Money $bankFunding,
         public Money $perUnit,
-    ) {
-    }
+    ) {}
 
     public static function fromIndividualCost(IndividualCost $cost, int $propertiesTotal): self
     {

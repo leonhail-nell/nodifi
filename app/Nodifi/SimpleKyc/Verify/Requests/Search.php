@@ -20,8 +20,7 @@ class Search extends Request
 
     public function __construct(
         private string $searchTerm,
-    ) {
-    }
+    ) {}
 
     public function resolveEndpoint(): string
     {

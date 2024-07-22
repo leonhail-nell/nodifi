@@ -11,8 +11,7 @@ readonly class ExampleValue
 {
     public function __construct(
         private Property $property,
-    ) {
-    }
+    ) {}
 
     public function value(): mixed
     {

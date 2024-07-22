@@ -15,10 +15,9 @@ class GenerateEmbedCode
 {
     public function __construct(
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
-    public function __invoke(User $user, Group $group, Tenant $tenant = null)
+    public function __invoke(User $user, Group $group, ?Tenant $tenant = null)
     {
         $secret = Secrets::make(
             $this->resolveTenant($tenant)->id,

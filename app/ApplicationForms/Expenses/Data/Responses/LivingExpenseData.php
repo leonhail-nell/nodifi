@@ -52,8 +52,7 @@ class LivingExpenseData extends Data
         public Money $petCare,
         public Money $familyMaintenance,
         public Money $otherGeneralLiving,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

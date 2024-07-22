@@ -22,8 +22,7 @@ class CheckSimpleKycApplicationStatus implements ShouldQueue
 
     public function __construct(
         public readonly KycLookup $kycLookup,
-    ) {
-    }
+    ) {}
 
     public function handle(Client $client)
     {

@@ -59,13 +59,13 @@ use Visanduma\NovaTwoFactor\ProtectWith2FA;
 #[ObservedBy(UserObserver::class)]
 class User extends Authenticatable implements LodataReadonly
 {
-    use HasFactory;
     use HasApiTokens;
+    use HasFactory;
+    use HasFeatures;
     use HasSnowflakes;
     use Notifiable;
     use ProtectWith2FA;
     use TwoFactorAuthenticatable;
-    use HasFeatures;
 
     // default `type`
     const TYPE = 'users';

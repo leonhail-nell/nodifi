@@ -23,8 +23,8 @@ use Illuminate\Support\Str;
 #[ObservedBy(PurchaseObserver::class)]
 class Purchase extends Model
 {
-    use ExternallyIdentifiable;
     use CastsEnums;
+    use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
 

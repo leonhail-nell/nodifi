@@ -12,6 +12,5 @@ class BalanceSheet extends Data
         public ?BalanceSheetReview $creditorTermsOfTrade = null,
         public ?BalanceSheetReview $debitorTermsOfTrade = null,
         public ?BalanceSheetReview $inventoryTurnover = null,
-    ) {
-    }
+    ) {}
 }

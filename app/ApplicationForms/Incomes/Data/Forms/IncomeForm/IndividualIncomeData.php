@@ -21,8 +21,7 @@ class IndividualIncomeData extends Data
         public ?bool $onProbation,
         public ?EmploymentJobStatus $employmentStatus,
         public string $jobTitle,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

@@ -16,8 +16,7 @@ class PdfData extends Data
         public string $binaryId,
         public string $enquiryId,
         public string $enquiryTime,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $result)
     {

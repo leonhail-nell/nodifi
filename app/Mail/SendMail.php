@@ -13,8 +13,7 @@ class SendMail extends Mailable
     public function __construct(
         public $data,
         public ?array $emailConfig = [],
-    ) {
-    }
+    ) {}
 
     public function build()
     {

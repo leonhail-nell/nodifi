@@ -14,7 +14,7 @@ class SavePersonForApplication
     public function __invoke(
         Application $application,
         UpdatePersonData $personData,
-        Person $person = null,
+        ?Person $person = null,
     ): Person {
         $person = is_null($person)
             ? Person::create($personData->toArray())

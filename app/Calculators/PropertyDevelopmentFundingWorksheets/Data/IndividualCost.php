@@ -14,6 +14,5 @@ class IndividualCost extends Data
     public function __construct(
         public Money $totalCost,
         public Money $contributions,
-    ) {
-    }
+    ) {}
 }

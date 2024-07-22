@@ -99,7 +99,7 @@ it('can persist a lender field as null', function () {
         'lender' => null,
     ]);
 
-    $this->assertInstanceOf(Lenderincome::class, $income->lender);
+    $this->assertInstanceOf(LenderIncome::class, $income->lender);
     $this->assertNull($income->lender->money3->industry);
     $this->assertNull($income->lender->money3->occupation);
 });

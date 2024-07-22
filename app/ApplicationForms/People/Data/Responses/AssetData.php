@@ -14,8 +14,7 @@ class AssetData extends Data
 {
     public function __construct(
         public Money $assetValue,
-    ) {
-    }
+    ) {}
 
     public static function fromAsset(Asset $asset)
     {

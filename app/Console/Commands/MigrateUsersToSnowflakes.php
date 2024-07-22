@@ -8,6 +8,7 @@ use App\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Laravel\Prompts\Progress;
+
 use function Laravel\Prompts\info;
 use function Laravel\Prompts\progress;
 

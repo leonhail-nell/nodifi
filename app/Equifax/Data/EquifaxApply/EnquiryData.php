@@ -22,8 +22,7 @@ class EnquiryData extends Data
         public IndividualData $individual,
         #[WithoutValidation]
         public BaseEnquiryData $enquiry,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(EquifaxApplyFormRequest $request): static
     {

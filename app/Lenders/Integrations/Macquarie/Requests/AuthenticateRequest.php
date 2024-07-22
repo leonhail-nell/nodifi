@@ -17,8 +17,8 @@ use Saloon\Traits\Request\HasConnector;
 
 final class AuthenticateRequest extends Request implements HasBody
 {
-    use HasJsonBody;
     use HasConnector;
+    use HasJsonBody;
 
     protected ?string $connector = MacquarieConnector::class;
 

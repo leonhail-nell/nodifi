@@ -16,8 +16,7 @@ class ScorecardIdData extends Data
     public function __construct(
         /** @var \App\Equifax\Enums\ScoreCardId[] */
         public array $scorecardId,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {

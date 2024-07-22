@@ -25,8 +25,8 @@ use Tests\TenantedTestCase;
  */
 class CreateCommercialTrustCompanyTrusteeApplicationTest extends TenantedTestCase
 {
-    use InvokesActions;
     use AssertsApplications;
+    use InvokesActions;
 
     private CreateApplicationTemplateRequest $request;
 

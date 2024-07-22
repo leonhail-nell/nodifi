@@ -14,10 +14,9 @@ class Address extends Data
         public string $state,
         public string $country,
         public string $postcode,
-    ) {
-    }
+    ) {}
 
-    public static function fromAddress(Models\Address $address = null): ?self
+    public static function fromAddress(?Models\Address $address = null): ?self
     {
         if (! $address) {
             return null;

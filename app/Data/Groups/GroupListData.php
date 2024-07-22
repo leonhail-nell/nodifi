@@ -15,8 +15,7 @@ class GroupListData extends Data
         public readonly string $id,
         public readonly string $name,
         public readonly string $slug,
-    ) {
-    }
+    ) {}
 
     public static function fromGroup(Group $group): self
     {

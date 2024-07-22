@@ -12,6 +12,5 @@ class Applicant extends Data
         public string $name,
         public ApplicantType $applicantType,
         public ?int $identifier = null,
-    ) {
-    }
+    ) {}
 }

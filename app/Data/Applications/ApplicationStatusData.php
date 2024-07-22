@@ -14,8 +14,7 @@ class ApplicationStatusData extends Data
     public function __construct(
         public ApplicationStatus $status,
         public array $stages,
-    ) {
-    }
+    ) {}
 
     public static function fromStatus(string $status): self
     {

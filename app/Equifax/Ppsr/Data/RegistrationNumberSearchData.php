@@ -15,8 +15,7 @@ class RegistrationNumberSearchData extends Data
         public SearchCriteriaData $searchByRegistrationNumberRequestType,
         #[MapOutputName('veda:searchCertificateRequired')]
         public string $searchCertificateRequired = 'true',
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrFormRequest(PpsrFormRequest $request): self
     {

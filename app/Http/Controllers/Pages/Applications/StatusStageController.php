@@ -14,9 +14,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 
 class StatusStageController extends Controller
 {
-    public function __construct(private StatusStage $statusStage)
-    {
-    }
+    public function __construct(private StatusStage $statusStage) {}
 
     public function __invoke(
         Application $application,

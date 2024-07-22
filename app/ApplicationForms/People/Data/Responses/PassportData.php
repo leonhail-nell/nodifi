@@ -18,8 +18,7 @@ class PassportData extends Data
         public ?Country $countryOfIssue,
         public ?DateTimeImmutable $issueDate,
         public ?DateTimeImmutable $expiryDate,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

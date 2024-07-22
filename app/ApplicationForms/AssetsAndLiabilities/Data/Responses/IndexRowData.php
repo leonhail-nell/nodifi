@@ -29,8 +29,7 @@ class IndexRowData extends Data
         public Money $owing,
         public Money $monthlyExpense,
         public bool $toBePaidOut,
-    ) {
-    }
+    ) {}
 
     public static function fromFinancialObject(FinancialObject $financialObject): self
     {

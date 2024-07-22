@@ -62,7 +62,7 @@ class Box
     public function uploadFromStorage(
         string $path,
         int $destinationFolderId,
-        string $disk = null,
+        ?string $disk = null,
         ?string $destinationFilename = null,
     ): ?File {
         return rescue(

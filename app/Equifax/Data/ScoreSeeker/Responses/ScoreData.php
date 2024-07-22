@@ -19,8 +19,7 @@ class ScoreData extends Data
         public InterfaceScoreCard $scoreCardId,
         public string $riskOdd,
         public string $score,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Equifax\Data\ScoreSeeker\Responses\ScoreData>

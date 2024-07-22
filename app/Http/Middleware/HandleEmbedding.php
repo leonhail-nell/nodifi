@@ -24,8 +24,7 @@ class HandleEmbedding
         private Repository $config,
         private Guard $auth,
         private Request $request,
-    ) {
-    }
+    ) {}
 
     public function handle(Request $request, Closure $next): Response
     {

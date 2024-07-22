@@ -42,9 +42,6 @@ enum ConsentAndReport: string
         ];
     }
 
-    /**
-     * @return \App\Equifax\Enums\ConsentAndReport
-     */
     public static function fromCollection(Collection $collection): self
     {
         return match (true) {

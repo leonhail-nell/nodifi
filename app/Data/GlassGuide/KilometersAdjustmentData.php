@@ -14,8 +14,7 @@ class KilometersAdjustmentData extends Data
     public function __construct(
         public int $adjustmentAmount,
         public int $adjustedActual,
-    ) {
-    }
+    ) {}
 
     public static function fromXml(SimpleXMLElement $element)
     {

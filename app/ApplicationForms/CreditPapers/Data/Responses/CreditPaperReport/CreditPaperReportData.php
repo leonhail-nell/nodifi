@@ -29,8 +29,7 @@ class CreditPaperReportData extends Data
         public DataCollection $businessFeasibilities,
         #[DataCollectionOf(FeasibilityData::class)]
         public DataCollection $personFeasibilities,
-    ) {
-    }
+    ) {}
 
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {

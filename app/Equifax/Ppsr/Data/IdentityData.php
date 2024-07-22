@@ -17,6 +17,5 @@ class IdentityData extends Data
         public string $businessUnitCode,
         public string $securityCode,
         public int $version = 1,
-    ) {
-    }
+    ) {}
 }

@@ -26,6 +26,7 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)

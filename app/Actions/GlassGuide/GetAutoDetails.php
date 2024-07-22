@@ -16,8 +16,7 @@ class GetAutoDetails
         private Client $client,
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \App\Data\GlassGuide\AutoDetailsData[] Car variants from Glass's Guide.

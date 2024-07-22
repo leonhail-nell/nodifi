@@ -14,6 +14,5 @@ class TotalReferralsData extends Data
         public int $submitted,
         public int $active,
         public int $settled,
-    ) {
-    }
+    ) {}
 }

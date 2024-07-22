@@ -19,9 +19,7 @@ class CreateLevinFileNoteJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    public function __construct(public readonly PrivacyDisclosure $privacyDisclosure)
-    {
-    }
+    public function __construct(public readonly PrivacyDisclosure $privacyDisclosure) {}
 
     public function handle(
     ) {

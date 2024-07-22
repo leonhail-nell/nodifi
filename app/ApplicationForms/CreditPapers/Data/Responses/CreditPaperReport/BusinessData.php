@@ -18,8 +18,7 @@ class BusinessData extends Data
         public bool $details,
         public bool $financialScorecard,
         public bool $financialAnalysis,
-    ) {
-    }
+    ) {}
 
     public static function fromBusinessAndCreditPaperData(
         Business $business,

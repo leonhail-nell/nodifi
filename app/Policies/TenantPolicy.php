@@ -2,6 +2,4 @@
 
 namespace App\Policies;
 
-class TenantPolicy extends BasePolicy
-{
-}
+class TenantPolicy extends BasePolicy {}

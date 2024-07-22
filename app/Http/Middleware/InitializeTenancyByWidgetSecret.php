@@ -21,8 +21,7 @@ class InitializeTenancyByWidgetSecret
 {
     public function __construct(
         private Tenancy $tenancy,
-    ) {
-    }
+    ) {}
 
     public function handle(Request $request, Closure $next): Response
     {

@@ -8,7 +8,6 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('nova_twofa', function (Blueprint $table) {
-        });
+        Schema::table('nova_twofa', function (Blueprint $table) {});
     }
 };

@@ -15,9 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class AuthToken
 {
-    public function __construct(protected Parser $parser)
-    {
-    }
+    public function __construct(protected Parser $parser) {}
 
     /**
      * @return mixed

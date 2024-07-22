@@ -17,8 +17,7 @@ class GetAutoDetailsSpecification
         private Client $client,
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \App\Data\GlassGuide\AutoDetailsSpecificationData|null Car data.

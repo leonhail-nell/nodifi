@@ -13,7 +13,7 @@ use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Traits\Body\HasMultipartBody;
 
-final class SubmitDocumentRequest extends FinanceOneRequest implements ShouldTraceRequest, HasBody
+final class SubmitDocumentRequest extends FinanceOneRequest implements HasBody, ShouldTraceRequest
 {
     use HasMultipartBody;
 

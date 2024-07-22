@@ -18,8 +18,7 @@ class LiabilityData extends Data
         public string $otherInstitution,
         public Money $amountOwing,
         public Money $amountFinanced,
-    ) {
-    }
+    ) {}
 
     public static function fromLiability(Liability $liability): self
     {

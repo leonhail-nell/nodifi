@@ -27,7 +27,7 @@ abstract class Service
     private const PARAM_PREFIX = 'run-';
 
     /**
-     * @var  \Illuminate\Http\Request
+     * @var \Illuminate\Http\Request
      *
      * * Gets set in NodifiServices middleware
      */
@@ -114,7 +114,7 @@ abstract class Service
     }
 
     // * get your service data through this function
-    protected function data(string $key = null)
+    protected function data(?string $key = null)
     {
         return Arr::get($this->data, $key);
     }

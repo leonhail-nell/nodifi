@@ -15,8 +15,7 @@ class LivingExpense
         public Frequency $frequency,
         public Money $amount,
         public LivingExpenseType $type,
-    ) {
-    }
+    ) {}
 
     public static function fromLivingExpense(Models\LivingExpense $livingExpense)
     {

@@ -14,8 +14,7 @@ class ReferralHubAgreementTermsData extends Data
     public function __construct(
         public readonly string $name,
         public readonly string $content,
-    ) {
-    }
+    ) {}
 
     public static function fromReferralHubAgreementTerms(
         ReferralHubAgreementTerms $terms,

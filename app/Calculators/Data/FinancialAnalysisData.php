@@ -24,8 +24,7 @@ class FinancialAnalysisData extends Data
         public BusinessValueData $businessValue,
         public string $industryAnalysis,
         public string $observations,
-    ) {
-    }
+    ) {}
 
     public static function fromFinancialAnalysis(FinancialAnalysis $analysis): static
     {

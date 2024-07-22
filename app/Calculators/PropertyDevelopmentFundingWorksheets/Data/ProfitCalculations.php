@@ -23,6 +23,5 @@ class ProfitCalculations extends Data
         public float $debtCover,
         public float $loanToDevelopmentCostRatio,
         public float $lvr,
-    ) {
-    }
+    ) {}
 }

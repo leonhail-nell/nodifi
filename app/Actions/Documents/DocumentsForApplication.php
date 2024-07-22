@@ -18,7 +18,7 @@ class DocumentsForApplication
     /**
      * @return Illuminate\Support\Collection<array-key, App\Enums\Document>
      */
-    public function __invoke(Application $application, User $user = null): Collection
+    public function __invoke(Application $application, ?User $user = null): Collection
     {
         $user = $user ?? Auth::user();
 

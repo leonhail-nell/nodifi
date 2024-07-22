@@ -30,8 +30,7 @@ final class LiabilityFormData extends Data
         public ?Frequency $paymentFrequency,
         /** @var array<string> $assignedTo */
         public array $assignedTo,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveLiabilityRequest $request): self
     {

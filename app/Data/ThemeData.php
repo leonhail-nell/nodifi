@@ -18,8 +18,7 @@ class ThemeData extends Data
         public string $tertiaryColour = '#EA9B7B',
         public string $sidebarColour = '#E8E8E8',
         public string $sidebarTextColour = '#000000',
-    ) {
-    }
+    ) {}
 
     public static function fromTenant(Tenant $tenant): ThemeData
     {

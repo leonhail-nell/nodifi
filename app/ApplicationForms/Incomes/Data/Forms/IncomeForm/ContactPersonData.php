@@ -12,6 +12,5 @@ class ContactPersonData extends Data
         public string $name,
         public string $landline,
         public string $directMobile,
-    ) {
-    }
+    ) {}
 }

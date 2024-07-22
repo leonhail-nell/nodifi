@@ -13,8 +13,7 @@ class CreateCreditPaper
 {
     public function __construct(
         private SyncReportData $syncReportData,
-    ) {
-    }
+    ) {}
 
     public function __invoke(
         Application $application,

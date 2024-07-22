@@ -9,14 +9,13 @@ use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 
-class StatementOfPosition implements Document, CanGeneratePdf
+class StatementOfPosition implements CanGeneratePdf, Document
 {
     public function __construct(
         private string $name,
         private ?string $logoPath,
         private Input $input,
-    ) {
-    }
+    ) {}
 
     public function name(): string
     {

@@ -116,14 +116,14 @@ class SforceBaseClient
     /**
      * Connect method to www.salesforce.com.
      *
-     * @param  string  $wsdl Salesforce.com Partner WSDL
-     * @param  object  $proxy (optional) proxy settings with properties host, port,
-     *                       login and password
-     * @param  array  $soap_options (optional) Additional options to send to the
-     *                       SoapClient constructor. @see
-     *                       http://php.net/manual/en/soapclient.soapclient.php
+     * @param  string  $wsdl  Salesforce.com Partner WSDL
+     * @param  object  $proxy  (optional) proxy settings with properties host, port,
+     *                         login and password
+     * @param  array  $soap_options  (optional) Additional options to send to the
+     *                               SoapClient constructor. @see
+     *                               http://php.net/manual/en/soapclient.soapclient.php
      */
-    public function createConnection(string $wsdl, object $proxy = null, array $soap_options = [])
+    public function createConnection(string $wsdl, ?object $proxy = null, array $soap_options = [])
     {
         // use correct version comparison
         if (version_compare(PHP_VERSION, '5.3', '<')) {
@@ -167,8 +167,8 @@ class SforceBaseClient
     /**
      * Login to Salesforce.com and starts a client session.
      *
-     * @param  string  $username Username
-     * @param  string  $password Password
+     * @param  string  $username  Username
+     * @param  string  $password  Password
      */
     public function login(string $username, string $password): LoginResult
     {
@@ -227,7 +227,7 @@ class SforceBaseClient
     /**
      * Set the endpoint.
      *
-     * @param  string  $location Location
+     * @param  string  $location  Location
      */
     public function setEndpoint(string $location)
     {
@@ -632,7 +632,7 @@ class SforceBaseClient
     /**
      * Converts a Lead into an Account, Contact, or (optionally) an Opportunity.
      *
-     * @param  array  $leadConverts Array of LeadConvert
+     * @param  array  $leadConverts  Array of LeadConvert
      */
     public function convertLead(array $leadConverts): LeadConvertResult
     {
@@ -663,7 +663,7 @@ class SforceBaseClient
     /**
      * Deletes one or more new individual objects to your organization's data.
      *
-     * @param  array  $ids Array of fields
+     * @param  array  $ids  Array of fields
      */
     public function delete(array $ids): DeleteResult
     {
@@ -677,7 +677,7 @@ class SforceBaseClient
     /**
      * Deletes one or more new individual objects to your organization's data.
      *
-     * @param  array  $ids Array of fields
+     * @param  array  $ids  Array of fields
      */
     public function undelete(array $ids): DeleteResult
     {
@@ -691,7 +691,7 @@ class SforceBaseClient
     /**
      * Deletes one or more new individual objects to your organization's data.
      *
-     * @param  array  $ids Array of fields
+     * @param  array  $ids  Array of fields
      */
     public function emptyRecycleBin(array $ids): DeleteResult
     {
@@ -763,7 +763,7 @@ class SforceBaseClient
      *
      * @param string Type   Object Type
      */
-    public function describeLayout($type, array $recordTypeIds = null): DescribeLayoutResult
+    public function describeLayout($type, ?array $recordTypeIds = null): DescribeLayoutResult
     {
         $this->setHeaders('describeLayout');
         $arg = new stdClass();
@@ -779,7 +779,7 @@ class SforceBaseClient
      * Describes metadata (field list and object properties) for the specified
      * object.
      *
-     * @param  string  $type Object type
+     * @param  string  $type  Object type
      */
     public function describeSObject(string $type): DescribsSObjectResult
     {
@@ -794,7 +794,7 @@ class SforceBaseClient
      * An array-based version of describeSObject; describes metadata (field list
      * and object properties) for the specified object or array of objects.
      *
-     * @param  array  $arrayOfTypes Array of object types.
+     * @param  array  $arrayOfTypes  Array of object types.
      */
     public function describeSObjects(array $arrayOfTypes): DescribsSObjectResult
     {
@@ -819,7 +819,7 @@ class SforceBaseClient
      * To enable data categories groups you must enable Answers or Knowledge Articles module in
      * admin panel, after adding category group and assign it to Answers or Knowledge Articles.
      *
-     * @param  string  $sObjectType sObject Type
+     * @param  string  $sObjectType  sObject Type
      */
     public function describeDataCategoryGroups(string $sObjectType): DescribeDataCategoryGroupResult
     {
@@ -834,7 +834,7 @@ class SforceBaseClient
      * Retrieves available category groups along with their data category structure for objects specified in the request.
      *
      * @param  DataCategoryGroupSobjectTypePair  $pairs
-     * @param  bool  $topCategoriesOnly Object Type
+     * @param  bool  $topCategoriesOnly  Object Type
      */
     public function describeDataCategoryGroupStructures(array $pairs, bool $topCategoriesOnly): DescribeLayoutResult
     {
@@ -851,9 +851,9 @@ class SforceBaseClient
      * Retrieves the list of individual objects that have been deleted within the
      * given timespan for the specified object.
      *
-     * @param  string  $type Ojbect type
-     * @param  string  $startDate Start date
-     * @param  string  $endDate End Date
+     * @param  string  $type  Ojbect type
+     * @param  string  $startDate  Start date
+     * @param  string  $endDate  End Date
      */
     public function getDeleted(string $type, string $startDate, string $endDate): GetDeletedResult
     {
@@ -870,9 +870,9 @@ class SforceBaseClient
      * Retrieves the list of individual objects that have been updated (added or
      * changed) within the given timespan for the specified object.
      *
-     * @param  string  $type Ojbect type
-     * @param  string  $startDate Start date
-     * @param  string  $endDate End Date
+     * @param  string  $type  Ojbect type
+     * @param  string  $startDate  Start date
+     * @param  string  $endDate  End Date
      */
     public function getUpdated(string $type, string $startDate, string $endDate): GetUpdatedResult
     {
@@ -889,8 +889,8 @@ class SforceBaseClient
      * Executes a query against the specified object and returns data that matches
      * the specified criteria.
      *
-     * @param  string  $query Query String
-     * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
+     * @param  string  $query  Query String
+     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
      */
     public function query(string $query): QueryResult
     {
@@ -907,8 +907,8 @@ class SforceBaseClient
     /**
      * Retrieves the next batch of objects from a query.
      *
-     * @param  string  $queryLocator Represents the server-side cursor that tracks the current processing location in the query result set.
-     * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
+     * @param  string  $queryLocator  Represents the server-side cursor that tracks the current processing location in the query result set.
+     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
      */
     public function queryMore(string $queryLocator): QueryResult
     {
@@ -925,10 +925,10 @@ class SforceBaseClient
     /**
      * Retrieves data from specified objects, whether or not they have been deleted.
      *
-     * @param  string  $query Query String
-     * @param  QueryOptions  $queryOptions Batch size limit.  OPTIONAL
+     * @param  string  $query  Query String
+     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
      */
-    public function queryAll(string $query, QueryOptions $queryOptions = null): QueryResult
+    public function queryAll(string $query, ?QueryOptions $queryOptions = null): QueryResult
     {
         $this->setHeaders('queryAll');
         $raw = $this->sforce->queryAll([
@@ -943,9 +943,9 @@ class SforceBaseClient
     /**
      * Retrieves one or more objects based on the specified object IDs.
      *
-     * @param  string  $fieldList One or more fields separated by commas.
-     * @param  string  $sObjectType Object from which to retrieve data.
-     * @param  array  $ids Array of one or more IDs of the objects to retrieve.
+     * @param  string  $fieldList  One or more fields separated by commas.
+     * @param  string  $sObjectType  Object from which to retrieve data.
+     * @param  array  $ids  Array of one or more IDs of the objects to retrieve.
      * @return sObject[]
      */
     public function retrieve(string $fieldList, string $sObjectType, array $ids): array
@@ -962,7 +962,7 @@ class SforceBaseClient
     /**
      * Executes a text search in your organization's data.
      *
-     * @param  string  $searchString Search string that specifies the text expression to search for.
+     * @param  string  $searchString  Search string that specifies the text expression to search for.
      */
     public function search(string $searchString): SearchResult
     {
@@ -993,8 +993,8 @@ class SforceBaseClient
     /**
      * Sets the specified user's password to the specified value.
      *
-     * @param  string  $userId ID of the User.
-     * @param  string  $password New password
+     * @param  string  $userId  ID of the User.
+     * @param  string  $password  New password
      */
     public function setPassword(string $userId, string $password)
     {
@@ -1009,7 +1009,7 @@ class SforceBaseClient
     /**
      * Changes a user's password to a system-generated value.
      *
-     * @param  string  $userId Id of the User
+     * @param  string  $userId  Id of the User
      */
     public function resetPassword(string $userId): password
     {

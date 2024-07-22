@@ -19,8 +19,7 @@ class Input extends CalculatorInput
         public DataCollection $leases,
         public ?string $name = '',
         public ?string $description = '',
-    ) {
-    }
+    ) {}
 
     public static function fromWaleCalculatorRequest(WaleCalculatorRequest $request): self
     {

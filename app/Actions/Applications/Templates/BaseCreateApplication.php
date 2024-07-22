@@ -50,7 +50,7 @@ abstract class BaseCreateApplication
         Kinds\Loan $kind,
         bool $forBusinessPurposes,
         LoanType $loanType,
-    ): Loan|null {
+    ): ?Loan {
         return $application->loan()->save(Loan::make()->forceFill([
             'kind_id' => (string) $kind,
             'finance_for_business_purposes' => YesNo::fromBooleanValue($forBusinessPurposes),
@@ -61,7 +61,7 @@ abstract class BaseCreateApplication
     protected function attachPerson(
         Models\Application $application,
         Kinds\Person $person,
-    ): Models\Person|null {
+    ): ?Models\Person {
         return tap(Models\Person::make([
             'kind_id' => (string) $person,
         ])->application()->associate($application))->save() ?: null;
@@ -70,7 +70,7 @@ abstract class BaseCreateApplication
     protected function attachBusiness(
         Models\Application $application,
         Kinds\Business $kind,
-    ): Models\Business|null {
+    ): ?Models\Business {
         return tap(Models\Business::make([
             'kind_id' => (string) $kind,
         ])->application()->associate($application))->save() ?: null;

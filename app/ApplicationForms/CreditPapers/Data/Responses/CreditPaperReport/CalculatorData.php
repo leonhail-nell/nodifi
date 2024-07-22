@@ -19,8 +19,7 @@ class CalculatorData extends Data
         public string $description,
         public DateTimeImmutable $createdAt,
         public bool $enabled,
-    ) {
-    }
+    ) {}
 
     public static function fromCalculatorAndCreditPaperData(
         Calculator $calculator,

@@ -25,8 +25,7 @@ class ReferralFeeData extends Data
         public readonly string $description,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\Responses\ReferralFees\FlatFeeData|\App\ReferralHubs\Data\Responses\ReferralFees\PercentageFeeData> $fees */
         public readonly Collection $fees,
-    ) {
-    }
+    ) {}
 
     public static function fromReferralHub(ReferralHub $referralHub): Collection
     {

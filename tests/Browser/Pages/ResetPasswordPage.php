@@ -9,9 +9,7 @@ use Laravel\Dusk\Page;
 
 class ResetPasswordPage extends Page
 {
-    public function __construct(private string $token)
-    {
-    }
+    public function __construct(private string $token) {}
 
     public function url(): string
     {

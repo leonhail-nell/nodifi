@@ -18,8 +18,7 @@ class PersonData extends Data
         public string $name,
         public string $phone,
         public string $email,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

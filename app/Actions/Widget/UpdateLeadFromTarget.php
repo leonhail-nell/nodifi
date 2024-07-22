@@ -16,8 +16,7 @@ class UpdateLeadFromTarget
 {
     public function __construct(
         private InviteApplicant $inviteApplicantAction,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Lead $lead, Target $target): void
     {

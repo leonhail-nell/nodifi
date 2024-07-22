@@ -13,36 +13,29 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class InviteApplicantTest extends TenantedTestCase
-{
-    /**
-     * @test
-     */
-    public function it_invites_an_applicant(): void
-    {
-        Mail::fake();
-        SmsSender::fake();
-        Event::fake([TriggeredService::class, Invited::class]);
+uses(TenantedTestCase::class)
+    ->group('Applications');
 
-        $application = $this->app->get(InviteApplicant::class)->__invoke(
-            Application::factory()->guest()->create(),
-            'applicant@email.com'
-        );
+it('invites an applicant', function () {
+    Mail::fake();
+    SmsSender::fake();
+    Event::fake([TriggeredService::class, Invited::class]);
 
-        Event::assertDispatched(Invited::class,
-            fn (Invited $e) => $e->application->is($application)
-                && $e->user->is(User::firstWhere('email', 'applicant@email.com'))
-        );
+    $application = $this->app->get(InviteApplicant::class)->__invoke(
+        Application::factory()->guest()->create(),
+        'applicant@email.com'
+    );
 
-        Mail::assertSent(SendMail::class, function ($mail) use ($application) {
-            return $mail
-                ->assertSeeInHtml('Please click the button below to get started. The link will expire in 48 hours.')
-                ->assertSeeInHtml($application->guid);
-        });
+    Event::assertDispatched(Invited::class,
+        fn (Invited $e) => $e->application->is($application)
+            && $e->user->is(User::firstWhere('email', 'applicant@email.com'))
+    );
 
-        SmsSender::assertNothingSent();
-    }
-}
+    Mail::assertSent(SendMail::class, function ($mail) use ($application) {
+        return $mail
+            ->assertSeeInHtml('Please click the button below to get started. The link will expire in 48 hours.')
+            ->assertSeeInHtml($application->guid);
+    });
+
+    SmsSender::assertNothingSent();
+});

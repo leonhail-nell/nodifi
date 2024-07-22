@@ -27,8 +27,7 @@ abstract class CreateAssetFinanceEngagementRequest extends Request implements Ha
         protected string $applicationId,
         protected string $applicationGuid,
         protected ?string $userId = null,
-    ) {
-    }
+    ) {}
 
     abstract public static function fromApplication(Application $application): static;
 

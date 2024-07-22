@@ -17,8 +17,7 @@ class NoFileBodyData extends BodyData
         public EnquiryHeaderData $enquiryHeader,
         #[WithoutValidation]
         public EnquiryData $enquiryData,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(EquifaxApplyFormRequest $request): static
     {

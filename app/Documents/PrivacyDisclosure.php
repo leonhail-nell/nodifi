@@ -12,7 +12,7 @@ use App\Models\Application\Person;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 
-class PrivacyDisclosure implements Document, CanGeneratePdf
+class PrivacyDisclosure implements CanGeneratePdf, Document
 {
     use DefaultPdfGenerator;
 
@@ -23,8 +23,7 @@ class PrivacyDisclosure implements Document, CanGeneratePdf
         private string $partnerAbn,
         private string $partnerFullAddress,
         private string $partnerPhone,
-    ) {
-    }
+    ) {}
 
     public function pdfTemplate(): string
     {

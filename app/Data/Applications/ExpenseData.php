@@ -26,8 +26,7 @@ class ExpenseData extends Data
         public bool $toBePaidOut,
         public MoneyData $amountFinanced,
         public MoneyData $amountOwing,
-    ) {
-    }
+    ) {}
 
     public static function fromExpense(Expense $expense): ExpenseData
     {

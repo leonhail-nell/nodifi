@@ -37,8 +37,7 @@ class TickFlickData extends Data
         public ?string $referredById = null,
         public ?Purchase $purchase = null,
         public ?Money $loanAmount = null,
-    ) {
-    }
+    ) {}
 
     public static function fromCreateTickFlickRequest(CreateTickFlickRequest $request): self
     {

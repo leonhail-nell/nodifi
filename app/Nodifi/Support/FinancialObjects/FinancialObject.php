@@ -29,8 +29,7 @@ final readonly class FinancialObject
         public Collection $liabilities = new Collection,
         public Collection $expenses = new Collection,
         public ?Income $income = null,
-    ) {
-    }
+    ) {}
 
     public static function empty(): self
     {

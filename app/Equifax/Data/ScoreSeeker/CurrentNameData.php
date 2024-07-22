@@ -9,6 +9,4 @@ use App\Equifax\Data\ScoreSeeker\Mapper\ScoreSeekerCaseMapper;
 use Spatie\LaravelData\Attributes\MapOutputName;
 
 #[MapOutputName(ScoreSeekerCaseMapper::class)]
-class CurrentNameData extends BaseCurrentNameData
-{
-}
+class CurrentNameData extends BaseCurrentNameData {}

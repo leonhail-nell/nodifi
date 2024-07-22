@@ -7,6 +7,7 @@ namespace App\Console\Commands;
 use App\Models\Application\Group;
 use Illuminate\Database\Eloquent\Builder;
 use Laravel\Prompts\Progress;
+
 use function Laravel\Prompts\info;
 use function Laravel\Prompts\progress;
 

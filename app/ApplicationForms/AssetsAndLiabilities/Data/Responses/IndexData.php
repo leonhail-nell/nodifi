@@ -15,8 +15,7 @@ class IndexData extends Data
         public IndexApplicantData $household,
         public IndexApplicantData $primary,
         public ?IndexApplicantData $secondary,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

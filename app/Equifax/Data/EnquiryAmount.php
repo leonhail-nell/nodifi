@@ -14,8 +14,7 @@ class EnquiryAmount extends Data
     public function __construct(
         #[Hidden]
         public Money $enquiryAmount,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

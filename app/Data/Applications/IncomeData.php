@@ -58,8 +58,7 @@ class IncomeData extends Data
         public readonly ?MoneyData $depreciation,
         public readonly ?MoneyData $profitBeforeTaxAnnual,
         public readonly ?int $primaryIncomeSplit,
-    ) {
-    }
+    ) {}
 
     public static function fromIncome(Income $income): IncomeData
     {

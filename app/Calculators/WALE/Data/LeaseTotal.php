@@ -17,8 +17,7 @@ class LeaseTotal extends Data
         public float $areaPercentage,
         public float $annualRentPercentage,
         public float $remainingTermMonths,
-    ) {
-    }
+    ) {}
 
     public static function fromLease(Lease $leaseData, BigDecimal $totalArea, Money $totalRent): self
     {

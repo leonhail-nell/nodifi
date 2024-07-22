@@ -19,8 +19,7 @@ class BusinessAndFacilityDetailsData extends Data
         public bool $applicationHasConsolidatedGroup,
         #[DataCollectionOf(BusinessData::class)]
         public DataCollection $availableBusinesses,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

@@ -10,8 +10,7 @@ class WithdrawApplicationPage extends Page
 {
     public function __construct(
         private Application $application,
-    ) {
-    }
+    ) {}
 
     public function url(): string
     {

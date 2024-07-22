@@ -15,8 +15,7 @@ class Login extends Request
     public function __construct(
         private string $username,
         private string $password,
-    ) {
-    }
+    ) {}
 
     public function resolveEndpoint(): string
     {

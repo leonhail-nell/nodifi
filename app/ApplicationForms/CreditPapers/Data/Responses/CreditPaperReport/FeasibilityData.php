@@ -20,8 +20,7 @@ class FeasibilityData extends Data
         public string $name,
         #[DataCollectionOf(CalculatorData::class)]
         public DataCollection $calculators,
-    ) {
-    }
+    ) {}
 
     public static function fromBusinessAndCreditPaperData(
         Business $business,

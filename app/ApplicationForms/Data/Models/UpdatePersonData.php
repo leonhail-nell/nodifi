@@ -59,8 +59,7 @@ class UpdatePersonData extends Data
         public Optional|string|null $previous_bankrupt,
         public BankruptcyStatus|Optional|null $bankruptcy_status,
         public Optional|string|null $commercial_role,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdatePersonRequest(UpdatePersonRequest $request): self
     {
@@ -158,7 +157,7 @@ class UpdatePersonData extends Data
                     $bankruptcyClaimed === BankruptcyClaimed::Current && ! $part9 => BankruptcyStatus::CurrentlyBankrupt,
                     default => throw new RuntimeException('Unknown bankruptcy status: '.$bankruptcyClaimed)
                 }
-                : Optional::create(),
+            : Optional::create(),
             commercial_role: Optional::create()
         );
     }

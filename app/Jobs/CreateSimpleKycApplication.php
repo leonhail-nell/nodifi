@@ -22,8 +22,7 @@ class CreateSimpleKycApplication implements ShouldQueue
 
     public function __construct(
         public KycLookup $kycLookup,
-    ) {
-    }
+    ) {}
 
     public function handle(Client $client)
     {

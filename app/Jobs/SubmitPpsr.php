@@ -28,8 +28,7 @@ class SubmitPpsr implements ShouldQueue
     public function __construct(
         public EquifaxReport $report,
         public PpsrSoapRequest $request,
-    ) {
-    }
+    ) {}
 
     public function handle()
     {

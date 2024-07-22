@@ -16,8 +16,7 @@ readonly class Content
         public string $header,
         public string $text,
         public string $subheading = '',
-    ) {
-    }
+    ) {}
 
     public static function fromNodeData(NodeData $nodeData): self
     {

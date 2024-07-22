@@ -11,6 +11,7 @@ use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\HasPayloads;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\postJson;
 use function Pest\Laravel\withoutExceptionHandling;
 

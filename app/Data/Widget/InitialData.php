@@ -20,8 +20,7 @@ class InitialData extends Data
         public UserData $user,
         public GroupData $group,
         public TenantData $tenant,
-    ) {
-    }
+    ) {}
 
     public static function fromModels(User $user, Group $group, Tenant $tenant)
     {

@@ -9,6 +9,4 @@ use App\Equifax\Data\EquifaxApply\Mapper\EquifaxApplyCaseMapper;
 use Spatie\LaravelData\Attributes\MapOutputName;
 
 #[MapOutputName(EquifaxApplyCaseMapper::class)]
-class CurrentNameData extends BaseCurrentNameData
-{
-}
+class CurrentNameData extends BaseCurrentNameData {}

@@ -14,8 +14,7 @@ class GetReport extends Request
         private string $applicationId,
         private string $hash,
         private ReportType $type,
-    ) {
-    }
+    ) {}
 
     public function resolveEndpoint(): string
     {

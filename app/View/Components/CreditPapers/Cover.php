@@ -19,8 +19,7 @@ class Cover extends Component
         private CreditPaper $creditPaper,
         private PartTree $partTree,
         private string $backgroundColour = '',
-    ) {
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {

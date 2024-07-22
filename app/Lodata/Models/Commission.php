@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Lodata\Models;
 
-use App\Lodata\Enums;
 use App\Lodata\Enums\Type as LodataEnumsType;
 use App\Models\Application\Commission as NodifiCommission;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
@@ -32,7 +31,7 @@ use Illuminate\Support\Str;
     LodataString(name: 'description', source: 'description'),
     LodataString(name: 'supplier_name', source: 'supplier_name'),
     LodataString(name: 'supplier_reference', source: 'supplier_reference'),
-    LodataEnum(name: 'type', enum: Enums\Type::class),
+    LodataEnum(name: 'type', enum: LodataEnumsType::class),
     LodataDouble(name: 'expected_value_ex_gst', source: 'expected_value_ex_gst', computed: true),
     LodataDateTimeOffset(name: 'date_paid', source: 'date_paid'),
     LodataDouble(name: 'paid_value_inc_gst', source: 'paid_value_inc_gst', computed: true),

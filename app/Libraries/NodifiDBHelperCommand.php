@@ -19,7 +19,7 @@ class NodifiDBHelperCommand
 
     private $config = [];
 
-    public function __construct(string $driver = null)
+    public function __construct(?string $driver = null)
     {
         $this->driver = $driver ?? env('DB_CONNECTION');
     }

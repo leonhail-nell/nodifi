@@ -6,6 +6,4 @@ namespace App\Calculators\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-abstract class CalculatorInputRequest extends FormRequest
-{
-}
+abstract class CalculatorInputRequest extends FormRequest {}

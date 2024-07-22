@@ -31,8 +31,7 @@ class UpdateBusinessData extends Data
         public AnzsicCode|Optional|null $anzsic_code,
         public CarbonImmutable|Optional|null $date_registered_abn,
         public CarbonImmutable|Optional|null $date_registered_gst,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdateBusinessRequest(
         UpdateBusinessRequest

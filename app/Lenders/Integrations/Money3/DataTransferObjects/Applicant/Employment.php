@@ -136,7 +136,7 @@ final class Employment extends DataTransferObject
             'addressSuburb' => $income->address?->suburb,
             'addressState' => State::tryFrom($income->address?->state),
             'addressPostcode' => $income->address?->postcode,
-            'seIndustryType' => Industrytype::tryFrom($income->lender->money3->industry),
+            'seIndustryType' => IndustryType::tryFrom($income->lender->money3->industry),
             'seTradingName' => $income->businesses->first->isPrimaryBusiness()?->registered_business_name,
             'seServiceYear' => $income->businesses->first->isPrimaryBusiness()?->yearsActive,
             'seServiceMonth' => $income->businesses->first->isPrimaryBusiness()?->monthsActivce,

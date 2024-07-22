@@ -23,9 +23,7 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
 {
     use RunsQuotesFromWidget;
 
-    public function __construct(protected Secrets $secrets)
-    {
-    }
+    public function __construct(protected Secrets $secrets) {}
 
     public function rules(): array
     {

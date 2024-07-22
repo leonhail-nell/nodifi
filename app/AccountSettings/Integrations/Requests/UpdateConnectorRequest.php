@@ -12,8 +12,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateConnectorRequest extends FormRequest implements HasOpenApiSchema
 {
-    use TestsCredentials;
     use ResolvesOpenApiSchema;
+    use TestsCredentials;
 
     public function authorize(): bool
     {

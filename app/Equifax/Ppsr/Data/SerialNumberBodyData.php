@@ -13,8 +13,7 @@ class SerialNumberBodyData extends BodyData
 {
     public function __construct(
         public SerialNumberSearchData $serialNumberSearchRequest,
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrFormRequest(PpsrFormRequest $request): self
     {

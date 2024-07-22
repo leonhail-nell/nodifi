@@ -19,8 +19,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class LivingExpense extends Model
 {
-    use HasSnowflakes;
     use HasFactory;
+    use HasSnowflakes;
 
     protected $casts = [
         'id' => 'string',

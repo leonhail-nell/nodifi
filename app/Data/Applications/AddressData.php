@@ -21,8 +21,7 @@ class AddressData extends Data
         public string $postcode,
         public string $country,
         public string $full,
-    ) {
-    }
+    ) {}
 
     public static function fromAddress(Address $address): AddressData
     {

@@ -27,8 +27,7 @@ class RoleData extends Data
         public ?string $secondaryDetail,
         #[DataCollectionOf(RoleData::class)]
         public DataCollection $children,
-    ) {
-    }
+    ) {}
 
     public static function fromPart(Part $part): RoleData
     {

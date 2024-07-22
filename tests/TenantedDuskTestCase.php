@@ -16,9 +16,9 @@ use Tests\Concerns\ResolvesTestingActors;
 
 abstract class TenantedDuskTestCase extends DuskTestCase
 {
-    use HasPayloads;
-    use CreatesTenants;
     use CleansUpTenants;
+    use CreatesTenants;
+    use HasPayloads;
     use ResolvesTestingActors;
 
     protected function setUp(): void

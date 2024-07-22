@@ -22,6 +22,7 @@ use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
 
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)

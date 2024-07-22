@@ -16,8 +16,7 @@ class EquifaxApplyWithFileData extends Data
     public function __construct(
         #[WithoutValidation]
         public BodyData $request,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(EquifaxApplyFormRequest $request): static
     {

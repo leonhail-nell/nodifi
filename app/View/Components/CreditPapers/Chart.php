@@ -15,8 +15,7 @@ class Chart extends Component
         private Collection $data,
         private Collection $labels,
         private bool $formatAsPercentage = false,
-    ) {
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {

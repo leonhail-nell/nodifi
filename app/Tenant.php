@@ -9,8 +9,8 @@ use Stancl\Tenancy\Database\Concerns\HasDomains;
 use Stancl\Tenancy\Database\Models\Tenant as BaseTenant;
 
 /**
- * @property  string|null  $name
- * @property  string|null  $tenant_key
+ * @property string|null $name
+ * @property string|null $tenant_key
  */
 class Tenant extends BaseTenant implements TenantWithDatabase
 {

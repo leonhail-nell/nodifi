@@ -12,7 +12,7 @@ use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitQuoteRequest extends LenderRequest implements ShouldTraceRequest, HasBody
+final class SubmitQuoteRequest extends LenderRequest implements HasBody, ShouldTraceRequest
 {
     use HasJsonBody;
 

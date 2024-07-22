@@ -16,6 +16,5 @@ class BasCalculatorOutput extends Data
         #[DataCollectionOf(QuarterlyTotals::class)]
         public DataCollection $quarterlyTotals,
         public Totals $totals,
-    ) {
-    }
+    ) {}
 }

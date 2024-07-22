@@ -27,8 +27,7 @@ class ServicingExercise extends Data
         public array $years,
         #[DataCollectionOf(ServicingExerciseData::class)]
         public DataCollection $data,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\AvailableServicing>  $availableServicings

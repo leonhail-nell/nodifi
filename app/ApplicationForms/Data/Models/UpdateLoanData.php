@@ -18,8 +18,7 @@ class UpdateLoanData extends Data
         public Optional|int|null $requested_term_months,
         public Optional|float|null $budgeted_payment_amount,
         public Optional|string|null $requested_payment_frequency,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdatePreferencesAndPrioritiesRequest(
         UpdatePreferencesAndPrioritiesRequest $request,

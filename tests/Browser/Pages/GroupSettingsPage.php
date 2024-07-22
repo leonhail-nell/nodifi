@@ -9,9 +9,7 @@ use Laravel\Dusk\Page;
 
 class GroupSettingsPage extends Page
 {
-    public function __construct(private int $group)
-    {
-    }
+    public function __construct(private int $group) {}
 
     public function url(): string
     {

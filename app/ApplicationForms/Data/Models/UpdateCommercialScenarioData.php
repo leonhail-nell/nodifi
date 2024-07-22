@@ -22,8 +22,7 @@ class UpdateCommercialScenarioData extends Data
         public Optional|string $proposed_pricing,
         public Optional|string $recommendations,
         public Optional|string $debt_servicing_method,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(UpdateScenarioRequest $request): self
     {

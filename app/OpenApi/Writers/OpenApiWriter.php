@@ -18,8 +18,7 @@ class OpenApiWriter
         private OperationsWriter $operationsWriter,
         private SchemasWriter $schemasWriter,
         private TagsWriter $tagsWriter,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\OpenApi\Values\RouteMetadata>  $routes

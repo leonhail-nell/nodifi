@@ -18,8 +18,7 @@ class DriversLicenceData extends Data
         public ?DateTimeImmutable $expiryDate,
         public ?State $state,
         public string $cardNumber,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

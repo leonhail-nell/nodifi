@@ -206,6 +206,4 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool is98(int|string $value = null)
  * @method static bool is99(int|string $value = null)
  */
-class YyYear extends Enum
-{
-}
+class YyYear extends Enum {}

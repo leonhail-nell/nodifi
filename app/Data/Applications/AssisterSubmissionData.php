@@ -21,8 +21,7 @@ class AssisterSubmissionData extends Data
         public AssisterData $assister,
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
-    ) {
-    }
+    ) {}
 
     public static function fromAssisterSubmission(AssisterSubmission $assisterSubmission): self
     {

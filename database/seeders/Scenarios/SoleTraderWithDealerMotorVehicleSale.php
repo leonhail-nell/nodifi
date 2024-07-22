@@ -175,7 +175,7 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
                         Models\Expense::factory([
                             'kind_id' => Kinds\Expense::mortgageOwnerOccupied(),
                             'payment_amount' => 2_400,
-                            'payment_frequency' => Values\Frequency::monthly(),
+                            'payment_frequency' => Frequency::monthly(),
                             'financial_institution' => Values\FinancialInstitution::ANZ(),
                         ])
                             ->hasAttached($person)
@@ -199,7 +199,7 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
                 Models\Expense::factory([
                     'kind_id' => Kinds\Expense::unsecuredPersonalLoan(),
                     'payment_amount' => 300,
-                    'payment_frequency' => Values\Frequency::monthly(),
+                    'payment_frequency' => Frequency::monthly(),
                     'financial_institution' => Values\FinancialInstitution::NAB(),
                 ])
             )

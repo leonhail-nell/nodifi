@@ -7,9 +7,7 @@ use Illuminate\Http\JsonResponse;
 
 class BoxController extends Controller
 {
-    public function __construct(private Box $box)
-    {
-    }
+    public function __construct(private Box $box) {}
 
     public function token(): JsonResponse
     {

@@ -11,6 +11,7 @@ use Firebase\JWT\JWT;
 use GuzzleHttp\Psr7\Response;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class, MocksGuzzle::class)

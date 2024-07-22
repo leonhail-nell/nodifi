@@ -15,6 +15,5 @@ class AddressesData extends Data
         #[WithoutValidation]
         #[DataCollectionOf(AddressData::class)]
         public DataCollection $address,
-    ) {
-    }
+    ) {}
 }

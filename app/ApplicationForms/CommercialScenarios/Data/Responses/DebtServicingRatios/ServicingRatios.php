@@ -18,8 +18,7 @@ class ServicingRatios extends Data
         public array $years,
         #[DataCollectionOf(ServicingRatioData::class)]
         public DataCollection $data,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ExistingServicingRatios>  $existingServicingRatios

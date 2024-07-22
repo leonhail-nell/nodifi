@@ -14,8 +14,7 @@ class ModelData extends Data
     public function __construct(
         public string $code,
         public string $name,
-    ) {
-    }
+    ) {}
 
     public static function fromXml(SimpleXMLElement $element): static
     {

@@ -18,8 +18,7 @@ class GroupSettingsData extends Data implements Castable
         public GroupWidgetData $widget,
         public bool $shouldCreateEngagement,
         public bool $canUseEquifax,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $parameters): GroupSettingsData
     {

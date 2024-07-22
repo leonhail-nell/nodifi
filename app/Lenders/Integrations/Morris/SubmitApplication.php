@@ -121,13 +121,9 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
         ];
     }
 
-    protected function setApiUrl(): void
-    {
-    }
+    protected function setApiUrl(): void {}
 
-    protected function loadRelatedEnums(): void
-    {
-    }
+    protected function loadRelatedEnums(): void {}
 
     protected function filename(): string
     {

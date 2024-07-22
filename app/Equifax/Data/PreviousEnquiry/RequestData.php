@@ -15,8 +15,7 @@ class RequestData extends Data
         public ?string $enquiryId,
         #[MapOutputName('prev:contentType')]
         public string $contentType = 'application/pdf',
-    ) {
-    }
+    ) {}
 
     public static function fromModel(EquifaxReport $equifax): self
     {

@@ -22,14 +22,14 @@ interface Client
      * Set the credentials used to make the request to Simple KYC. The owner
      * of the credentials will be billed for the request.
      *
-     * @param  \App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc  $credentials The credentials object, likely obtained from a `Connector` in the Nodifi platform.
+     * @param  \App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc  $credentials  The credentials object, likely obtained from a `Connector` in the Nodifi platform.
      */
     public function setCredentials(SimpleKyc $credentials): self;
 
     /**
      * Searches the Simple KYC business database and returns relevant matches.
      *
-     * @param  string  $searchTerm a partial ABN, ACN, or Company Name.
+     * @param  string  $searchTerm  a partial ABN, ACN, or Company Name.
      *
      * @throws \App\Nodifi\SimpleKyc\Exceptions\LoginFailedException When the client fails to authenticate.
      * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException When the request fails.
@@ -39,8 +39,8 @@ interface Client
     /**
      * Creates an application for business data with Simple KYC.
      *
-     * @param  string  $abn A valid ABN.
-     * @param  string  $acn A valid ACN.
+     * @param  string  $abn  A valid ABN.
+     * @param  string  $acn  A valid ACN.
      *
      * @throws \App\Nodifi\SimpleKyc\Exceptions\LoginFailedException When the client fails to authenticate.
      * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException When the request fails.
@@ -55,7 +55,7 @@ interface Client
     /**
      * Retrieves an application for business data with Simple KYC.
      *
-     * @param  string  $applicationId The ID of an application created using `createApplication()`.
+     * @param  string  $applicationId  The ID of an application created using `createApplication()`.
      *
      * @throws \App\Nodifi\SimpleKyc\Exceptions\LoginFailedException When the client fails to authenticate.
      * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException When the request fails.
@@ -65,7 +65,7 @@ interface Client
     /**
      * Retrieves all available reports for the given application from Simple KYC.
      *
-     * @param  string  $applicationId The ID of an application created using `createApplication()`.
+     * @param  string  $applicationId  The ID of an application created using `createApplication()`.
      *
      * @throws \App\Nodifi\SimpleKyc\Exceptions\LoginFailedException When the client fails to authenticate.
      * @throws \App\Nodifi\SimpleKyc\Exceptions\SimpleKycClientException When the request fails.

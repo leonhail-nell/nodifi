@@ -121,13 +121,10 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource index request.
      *
-     * @param  string  $type
-     *      the domain record type.
-     * @param  Request  $request
-     *      the inbound request.
+     * @param  string  $type  the domain record type.
+     * @param  Request  $request  the inbound request.
      *
-     * @throws AuthenticationException|AuthorizationException
-     *      if the request is not authorized.
+     * @throws AuthenticationException|AuthorizationException if the request is not authorized.
      */
     public function index($type, $request): void
     {
@@ -139,13 +136,10 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource create request.
      *
-     * @param  string  $type
-     *      the domain record type.
-     * @param  Request  $request
-     *      the inbound request.
+     * @param  string  $type  the domain record type.
+     * @param  Request  $request  the inbound request.
      *
-     * @throws AuthenticationException|AuthorizationException
-     *      if the request is not authorized.
+     * @throws AuthenticationException|AuthorizationException if the request is not authorized.
      */
     public function create($type, $request): void
     {
@@ -157,13 +151,10 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource read request.
      *
-     * @param  object  $record
-     *      the domain record.
-     * @param  Request  $request
-     *      the inbound request.
+     * @param  object  $record  the domain record.
+     * @param  Request  $request  the inbound request.
      *
-     * @throws AuthenticationException|AuthorizationException
-     *      if the request is not authorized.
+     * @throws AuthenticationException|AuthorizationException if the request is not authorized.
      */
     public function read($record, $request): void
     {
@@ -175,13 +166,10 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource update request.
      *
-     * @param  object  $record
-     *      the domain record.
-     * @param  Request  $request
-     *      the inbound request.
+     * @param  object  $record  the domain record.
+     * @param  Request  $request  the inbound request.
      *
-     * @throws AuthenticationException|AuthorizationException
-     *      if the request is not authorized.
+     * @throws AuthenticationException|AuthorizationException if the request is not authorized.
      */
     public function update($record, $request): void
     {
@@ -193,13 +181,10 @@ class BaseAuthorizer extends AbstractAuthorizer
     /**
      * Authorize a resource read request.
      *
-     * @param  object  $record
-     *      the domain record.
-     * @param  Request  $request
-     *      the inbound request.
+     * @param  object  $record  the domain record.
+     * @param  Request  $request  the inbound request.
      *
-     * @throws AuthenticationException|AuthorizationException
-     *      if the request is not authorized.
+     * @throws AuthenticationException|AuthorizationException if the request is not authorized.
      */
     public function delete($record, $request): void
     {

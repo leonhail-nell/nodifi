@@ -12,8 +12,7 @@ class CalculatorData extends Data
     public function __construct(
         public string $id,
         public bool $enabled = true,
-    ) {
-    }
+    ) {}
 
     public function fromCalculator(Calculator $calculator): self
     {

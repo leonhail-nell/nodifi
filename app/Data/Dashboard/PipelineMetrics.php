@@ -15,6 +15,5 @@ class PipelineMetrics extends Data
         public Metric $committed,
         public Metric $review,
         public Metric $submitted,
-    ) {
-    }
+    ) {}
 }

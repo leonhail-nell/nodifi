@@ -58,8 +58,7 @@ class PurchaseData extends Data
         public ?FuelType $fuelType,
         public ?Transmission $transmission,
         public string $serialNumber,
-    ) {
-    }
+    ) {}
 
     public static function fromPurchase(Purchase $purchase): PurchaseData
     {

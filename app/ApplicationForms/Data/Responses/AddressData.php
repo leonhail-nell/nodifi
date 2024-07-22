@@ -25,8 +25,7 @@ class AddressData extends Data
         public string $fullAddress,
         public string $addressLine1,
         public string $addressLine2,
-    ) {
-    }
+    ) {}
 
     public static function fromAddress(Address $address): self
     {

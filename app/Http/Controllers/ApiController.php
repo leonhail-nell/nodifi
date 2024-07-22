@@ -10,9 +10,7 @@ class ApiController extends Controller
 {
     protected $jsonApi;
 
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     protected function mapInputToModelFields(Model $model, $input)
     {

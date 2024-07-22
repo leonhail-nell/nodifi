@@ -407,12 +407,11 @@ class InitDataService extends Service
         return $flow;
     }
 
-    /**
-     * @param  string  $entityType
-     * @param  string|int  $entityId
-     */
-    private function runInitStatuses(string $flowSlug, string $entityType = null, $entityId = null): void
-    {
+    private function runInitStatuses(
+        string $flowSlug,
+        ?string $entityType = null,
+        string|int|null $entityId = null,
+    ): void {
         $initStatuses = new InitStatusesService([]);
         $initStatuses->setParams($flowSlug, $this->application, $entityType, $entityId);
         $initStatuses->runService();

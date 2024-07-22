@@ -2,6 +2,4 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
-class Frequency
-{
-}
+class Frequency {}

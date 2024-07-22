@@ -18,8 +18,7 @@ class PartyData extends Data
         public string $id,
         public KindData $kind,
         public string $name,
-    ) {
-    }
+    ) {}
 
     public static function fromBusiness(Business $business): static
     {

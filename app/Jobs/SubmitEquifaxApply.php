@@ -24,8 +24,7 @@ class SubmitEquifaxApply implements ShouldQueue
     public function __construct(
         public EquifaxReport $report,
         public EquifaxApplyData $data,
-    ) {
-    }
+    ) {}
 
     public function handle()
     {

@@ -59,8 +59,7 @@ class IncomeData extends Data
         public ?Money $revenue,
         public ?Money $depreciation,
         public ?Money $annualProfitBeforeTax,
-    ) {
-    }
+    ) {}
 
     public static function fromIncome(Income $income): self
     {

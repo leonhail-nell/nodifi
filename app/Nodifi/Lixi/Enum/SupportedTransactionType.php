@@ -8,6 +8,4 @@ use App\Nodifi\Lixi\Enum;
  * @method static self CAL()
  * @method static bool isCAL(int|string $value = null)
  */
-class SupportedTransactionType extends Enum
-{
-}
+class SupportedTransactionType extends Enum {}

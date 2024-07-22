@@ -13,8 +13,7 @@ class SalesforceCanvasController extends Controller
 {
     public function __construct(
         protected Request $request,
-    ) {
-    }
+    ) {}
 
     public function __invoke(): RedirectResponse
     {

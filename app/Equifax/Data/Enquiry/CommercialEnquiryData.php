@@ -17,8 +17,7 @@ class CommercialEnquiryData extends EnquiryData
     public function __construct(
         public CommercialAccountTypeCode $accountTypeCode,
         public EnquiryAmount $enquiryAmount,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

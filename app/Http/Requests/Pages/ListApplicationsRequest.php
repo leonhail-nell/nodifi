@@ -13,15 +13,13 @@ use App\Http\Requests\Contracts\HasSorting;
 use App\Rules\UserAccessible;
 use Illuminate\Foundation\Http\FormRequest;
 
-abstract class ListApplicationsRequest extends FormRequest implements HasPagination, HasSorting, HasApplicationFilters
+abstract class ListApplicationsRequest extends FormRequest implements HasApplicationFilters, HasPagination, HasSorting
 {
+    use FiltersApplications;
     use Paginatable;
     use Sortable;
-    use FiltersApplications;
 
-    public function __construct(private UserAccessible $userAccessible)
-    {
-    }
+    public function __construct(private UserAccessible $userAccessible) {}
 
     public function rules(): array
     {

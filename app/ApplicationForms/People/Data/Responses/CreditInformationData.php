@@ -24,8 +24,7 @@ class CreditInformationData extends Data
         public bool $bankruptcyPart9,
         public ?DateTimeImmutable $bankruptcyDeclaredDate,
         public ?DateTimeImmutable $bankruptcyDischargedDate,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

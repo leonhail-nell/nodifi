@@ -18,8 +18,7 @@ class InertiaError implements Responsable
 
     public function __construct(
         private Response $response,
-    ) {
-    }
+    ) {}
 
     public function toResponse($request)
     {

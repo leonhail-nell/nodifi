@@ -16,11 +16,9 @@ use App\User;
  */
 abstract class FamResourcePolicy
 {
-    public function __construct(protected ApplicationPolicy $applicationPolicy)
-    {
-    }
+    public function __construct(protected ApplicationPolicy $applicationPolicy) {}
 
-    public function before(User $user, string $ability): bool|null
+    public function before(User $user, string $ability): ?bool
     {
         return $this->applicationPolicy->before($user, $ability);
     }

@@ -14,6 +14,4 @@ use Spatie\Enum\Enum;
  * @method static bool isMinimum(int|string $value = null)
  * @method static bool isBehind(int|string $value = null)
  */
-class PersonalLoanPayment extends Enum
-{
-}
+class PersonalLoanPayment extends Enum {}

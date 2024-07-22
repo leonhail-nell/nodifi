@@ -27,8 +27,7 @@ class Input extends CalculatorInput
         public DataCollection $vehicle,
         #[DataCollectionOf(AssetLiability::class)]
         public DataCollection $other,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(StatementOfPositionRequest $request): self
     {

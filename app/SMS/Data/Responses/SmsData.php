@@ -20,8 +20,7 @@ class SmsData extends Data
         #[DataCollectionOf(SmsMessageData::class)]
         public DataCollection $messages,
         public string $smsSender,
-    ) {
-    }
+    ) {}
 
     /**
      * @param \Illuminate\Support\Collection<array-key, \App\Models\Application\SmsMessage>

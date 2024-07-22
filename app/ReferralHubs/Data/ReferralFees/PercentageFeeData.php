@@ -12,6 +12,5 @@ class PercentageFeeData extends Data
     public function __construct(
         public readonly float $amount,
         public readonly ?Money $maximum = null,
-    ) {
-    }
+    ) {}
 }

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Lenders\Integrations\Westpac\Enum as WestpacEnum;
+use App\Lenders\Integrations\Westpac\Enum;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Kinds as NodifiKind;
-use App\Nodifi\Enum\Values as NodifiValue;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values;
 use Tests\TestCase;
 
 uses(TestCase::class)
@@ -15,8 +15,8 @@ it('correctly maps to westpac', function (callable $nodifi, ?string $enum, ?Unit
     expect($enum::fromNodifi($nodifi()))->toBe($expected);
 })->with('enumMappingProvider');
 
-it('maps title from person', function (array $person, WestpacEnum\PersonName\Title $title) {
-    expect(WestpacEnum\PersonName\Title::fromPerson(Person::make($person)))->toBe($title);
+it('maps title from person', function (array $person, Enum\PersonName\Title $title) {
+    expect(Enum\PersonName\Title::fromPerson(Person::make($person)))->toBe($title);
 })->with('personTitleProvider');
 
 dataset('enumMappingProvider', function () {
@@ -24,65 +24,65 @@ dataset('enumMappingProvider', function () {
     // ApplicantRole
     //
     yield 'ApplicantRole - Applicant' => [
-        fn () => NodifiKind\Part::applicant(),
-        WestpacEnum\ApplicantRole::class,
-        WestpacEnum\ApplicantRole::Borrower,
+        fn () => Kinds\Part::applicant(),
+        Enum\ApplicantRole::class,
+        Enum\ApplicantRole::Borrower,
     ];
     yield 'ApplicantRole - Beneficial Owner' => [
-        fn () => NodifiKind\Part::beneficialOwner(),
-        WestpacEnum\ApplicantRole::class,
-        WestpacEnum\ApplicantRole::BeneficialOwner,
+        fn () => Kinds\Part::beneficialOwner(),
+        Enum\ApplicantRole::class,
+        Enum\ApplicantRole::BeneficialOwner,
     ];
     yield 'ApplicantRole - Director' => [
-        fn () => NodifiKind\Part::director(),
-        WestpacEnum\ApplicantRole::class,
-        WestpacEnum\ApplicantRole::Director,
+        fn () => Kinds\Part::director(),
+        Enum\ApplicantRole::class,
+        Enum\ApplicantRole::Director,
     ];
     yield 'ApplicantRole - Guarantor' => [
-        fn () => NodifiKind\Part::guarantor(),
-        WestpacEnum\ApplicantRole::class,
-        WestpacEnum\ApplicantRole::Guarantor,
+        fn () => Kinds\Part::guarantor(),
+        Enum\ApplicantRole::class,
+        Enum\ApplicantRole::Guarantor,
     ];
     yield 'ApplicantRole - Partner' => [
-        fn () => NodifiKind\Part::partner(),
-        WestpacEnum\ApplicantRole::class,
-        WestpacEnum\ApplicantRole::Guarantor,
+        fn () => Kinds\Part::partner(),
+        Enum\ApplicantRole::class,
+        Enum\ApplicantRole::Guarantor,
     ];
     yield 'ApplicantRole - Trustee' => [
-        fn () => NodifiKind\Part::trustee(),
-        WestpacEnum\ApplicantRole::class,
-        WestpacEnum\ApplicantRole::Trustee,
+        fn () => Kinds\Part::trustee(),
+        Enum\ApplicantRole::class,
+        Enum\ApplicantRole::Trustee,
     ];
 
     // Not mapped
     yield 'ApplicantRole - Non-Borrowing Spouse' => [
-        fn () => NodifiKind\Part::nonBorrowingSpouse(),
-        WestpacEnum\ApplicantRole::class,
+        fn () => Kinds\Part::nonBorrowingSpouse(),
+        Enum\ApplicantRole::class,
         null,
     ];
     yield 'ApplicantRole - Purchaser - Sourcing' => [
-        fn () => NodifiKind\Part::purchaserSourcing(),
-        WestpacEnum\ApplicantRole::class,
+        fn () => Kinds\Part::purchaserSourcing(),
+        Enum\ApplicantRole::class,
         null,
     ];
     yield 'ApplicantRole - Reference - Accountant' => [
-        fn () => NodifiKind\Part::referenceAccountant(),
-        WestpacEnum\ApplicantRole::class,
+        fn () => Kinds\Part::referenceAccountant(),
+        Enum\ApplicantRole::class,
         null,
     ];
     yield 'ApplicantRole - Reference - Business' => [
-        fn () => NodifiKind\Part::referenceBusiness(),
-        WestpacEnum\ApplicantRole::class,
+        fn () => Kinds\Part::referenceBusiness(),
+        Enum\ApplicantRole::class,
         null,
     ];
     yield 'ApplicantRole - Reference - Landlord' => [
-        fn () => NodifiKind\Part::referenceLandlord(),
-        WestpacEnum\ApplicantRole::class,
+        fn () => Kinds\Part::referenceLandlord(),
+        Enum\ApplicantRole::class,
         null,
     ];
     yield 'ApplicantRole - Reference - Personal' => [
-        fn () => NodifiKind\Part::referencePersonal(),
-        WestpacEnum\ApplicantRole::class,
+        fn () => Kinds\Part::referencePersonal(),
+        Enum\ApplicantRole::class,
         null,
     ];
 
@@ -90,52 +90,52 @@ dataset('enumMappingProvider', function () {
     // Sex
     //
     yield 'Sex - Male' => [
-        fn () => NodifiValue\Gender::male(),
-        WestpacEnum\Sex::class,
-        WestpacEnum\Sex::Male,
+        fn () => Values\Gender::male(),
+        Enum\Sex::class,
+        Enum\Sex::Male,
     ];
     yield 'Sex - Female' => [
-        fn () => NodifiValue\Gender::female(),
-        WestpacEnum\Sex::class,
-        WestpacEnum\Sex::Female,
+        fn () => Values\Gender::female(),
+        Enum\Sex::class,
+        Enum\Sex::Female,
     ];
 
     //
     // MaritalStatus
     //
     yield 'MaritalStatus - Married' => [
-        fn () => NodifiValue\MaritalStatus::married(),
-        WestpacEnum\MaritalStatus\MaritalStatusName::class,
-        WestpacEnum\MaritalStatus\MaritalStatusName::Married,
+        fn () => Values\MaritalStatus::married(),
+        Enum\MaritalStatus\MaritalStatusName::class,
+        Enum\MaritalStatus\MaritalStatusName::Married,
     ];
     yield 'MaritalStatus - Single' => [
-        fn () => NodifiValue\MaritalStatus::single(),
-        WestpacEnum\MaritalStatus\MaritalStatusName::class,
-        WestpacEnum\MaritalStatus\MaritalStatusName::Single,
+        fn () => Values\MaritalStatus::single(),
+        Enum\MaritalStatus\MaritalStatusName::class,
+        Enum\MaritalStatus\MaritalStatusName::Single,
     ];
     yield 'MaritalStatus - DeFacto' => [
-        fn () => NodifiValue\MaritalStatus::deFacto(),
-        WestpacEnum\MaritalStatus\MaritalStatusName::class,
-        WestpacEnum\MaritalStatus\MaritalStatusName::DeFacto,
+        fn () => Values\MaritalStatus::deFacto(),
+        Enum\MaritalStatus\MaritalStatusName::class,
+        Enum\MaritalStatus\MaritalStatusName::DeFacto,
     ];
     yield 'MaritalStatus - Separated' => [
-        fn () => NodifiValue\MaritalStatus::separated(),
-        WestpacEnum\MaritalStatus\MaritalStatusName::class,
-        WestpacEnum\MaritalStatus\MaritalStatusName::Separated,
+        fn () => Values\MaritalStatus::separated(),
+        Enum\MaritalStatus\MaritalStatusName::class,
+        Enum\MaritalStatus\MaritalStatusName::Separated,
     ];
     yield 'MaritalStatus - Divorced' => [
-        fn () => NodifiValue\MaritalStatus::divorced(),
-        WestpacEnum\MaritalStatus\MaritalStatusName::class,
-        WestpacEnum\MaritalStatus\MaritalStatusName::Divorced,
+        fn () => Values\MaritalStatus::divorced(),
+        Enum\MaritalStatus\MaritalStatusName::class,
+        Enum\MaritalStatus\MaritalStatusName::Divorced,
     ];
     yield 'MaritalStatus - Widowed' => [
-        fn () => NodifiValue\MaritalStatus::widowed(),
-        WestpacEnum\MaritalStatus\MaritalStatusName::class,
-        WestpacEnum\MaritalStatus\MaritalStatusName::Widowed,
+        fn () => Values\MaritalStatus::widowed(),
+        Enum\MaritalStatus\MaritalStatusName::class,
+        Enum\MaritalStatus\MaritalStatusName::Widowed,
     ];
     yield 'MaritalStatus - Other' => [
-        fn () => NodifiValue\MaritalStatus::other(),
-        WestpacEnum\MaritalStatus\MaritalStatusName::class,
+        fn () => Values\MaritalStatus::other(),
+        Enum\MaritalStatus\MaritalStatusName::class,
         null,
     ];
 
@@ -143,271 +143,271 @@ dataset('enumMappingProvider', function () {
     // (Australian) state
     //
     yield 'ACT' => [
-        fn () => NodifiValue\State::australianCapitalTerritory(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::ACT,
+        fn () => Values\State::australianCapitalTerritory(),
+        Enum\State::class,
+        Enum\State::ACT,
     ];
     yield 'NSW' => [
-        fn () => NodifiValue\State::newSouthWales(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::NSW,
+        fn () => Values\State::newSouthWales(),
+        Enum\State::class,
+        Enum\State::NSW,
     ];
     yield 'NT' => [
-        fn () => NodifiValue\State::northernTerritory(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::NT,
+        fn () => Values\State::northernTerritory(),
+        Enum\State::class,
+        Enum\State::NT,
     ];
     yield 'QLD' => [
-        fn () => NodifiValue\State::queensland(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::QLD,
+        fn () => Values\State::queensland(),
+        Enum\State::class,
+        Enum\State::QLD,
     ];
     yield 'SA' => [
-        fn () => NodifiValue\State::southAustralia(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::SA,
+        fn () => Values\State::southAustralia(),
+        Enum\State::class,
+        Enum\State::SA,
     ];
     yield 'TAS' => [
-        fn () => NodifiValue\State::tasmania(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::TAS,
+        fn () => Values\State::tasmania(),
+        Enum\State::class,
+        Enum\State::TAS,
     ];
     yield 'VIC' => [
-        fn () => NodifiValue\State::victoria(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::VIC,
+        fn () => Values\State::victoria(),
+        Enum\State::class,
+        Enum\State::VIC,
     ];
     yield 'WA' => [
-        fn () => NodifiValue\State::westernAustralia(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::WA,
+        fn () => Values\State::westernAustralia(),
+        Enum\State::class,
+        Enum\State::WA,
     ];
     yield 'Outside Australia' => [
-        fn () => NodifiValue\State::outsideAustralia(),
-        WestpacEnum\State::class,
-        WestpacEnum\State::Other,
+        fn () => Values\State::outsideAustralia(),
+        Enum\State::class,
+        Enum\State::Other,
     ];
 
     //
     // (Purchase)Condition
     //
     yield 'New' => [
-        fn () => NodifiValue\Condition::new(),
-        WestpacEnum\Condition::class,
-        WestpacEnum\Condition::New,
+        fn () => Values\Condition::new(),
+        Enum\Condition::class,
+        Enum\Condition::New,
     ];
     yield 'Used' => [
-        fn () => NodifiValue\Condition::used(),
-        WestpacEnum\Condition::class,
-        WestpacEnum\Condition::Used,
+        fn () => Values\Condition::used(),
+        Enum\Condition::class,
+        Enum\Condition::Used,
     ];
     yield 'Demo' => [
-        fn () => NodifiValue\Condition::demo(),
-        WestpacEnum\Condition::class,
-        WestpacEnum\Condition::Demo,
+        fn () => Values\Condition::demo(),
+        Enum\Condition::class,
+        Enum\Condition::Demo,
     ];
 
     //
     // SaleType
     //
     yield 'Dealer' => [
-        fn () => NodifiValue\SaleType::dealer(),
-        WestpacEnum\SupplierType::class,
-        WestpacEnum\SupplierType::LicensedDealer,
+        fn () => Values\SaleType::dealer(),
+        Enum\SupplierType::class,
+        Enum\SupplierType::LicensedDealer,
     ];
     yield 'Private Sale' => [
-        fn () => NodifiValue\SaleType::privateSale(),
-        WestpacEnum\SupplierType::class,
-        WestpacEnum\SupplierType::PrivateSale,
+        fn () => Values\SaleType::privateSale(),
+        Enum\SupplierType::class,
+        Enum\SupplierType::PrivateSale,
     ];
     yield 'Refinance' => [
-        fn () => NodifiValue\SaleType::refinance(),
-        WestpacEnum\SupplierType::class,
-        WestpacEnum\SupplierType::Refinance,
+        fn () => Values\SaleType::refinance(),
+        Enum\SupplierType::class,
+        Enum\SupplierType::Refinance,
     ];
     yield 'Sale & Buyback' => [
-        fn () => NodifiValue\SaleType::saleBuyback(),
-        WestpacEnum\SupplierType::class,
-        WestpacEnum\SupplierType::SaleHireLeaseBack,
+        fn () => Values\SaleType::saleBuyback(),
+        Enum\SupplierType::class,
+        Enum\SupplierType::SaleHireLeaseBack,
     ];
     yield 'Pre-Approval' => [
-        fn () => NodifiValue\SaleType::preApproval(),
-        WestpacEnum\SupplierType::class,
-        WestpacEnum\SupplierType::OtherUnknown,
+        fn () => Values\SaleType::preApproval(),
+        Enum\SupplierType::class,
+        Enum\SupplierType::OtherUnknown,
     ];
     yield 'Purchase' => [
-        fn () => NodifiValue\SaleType::purchase(),
-        WestpacEnum\SupplierType::class,
-        WestpacEnum\SupplierType::OtherUnknown,
+        fn () => Values\SaleType::purchase(),
+        Enum\SupplierType::class,
+        Enum\SupplierType::OtherUnknown,
     ];
     yield 'Top up' => [
-        fn () => NodifiValue\SaleType::topup(),
-        WestpacEnum\SupplierType::class,
-        WestpacEnum\SupplierType::OtherUnknown,
+        fn () => Values\SaleType::topup(),
+        Enum\SupplierType::class,
+        Enum\SupplierType::OtherUnknown,
     ];
     yield 'Variation' => [
-        fn () => NodifiValue\SaleType::variation(),
-        WestpacEnum\SupplierType::class,
-        WestpacEnum\SupplierType::OtherUnknown,
+        fn () => Values\SaleType::variation(),
+        Enum\SupplierType::class,
+        Enum\SupplierType::OtherUnknown,
     ];
 
     //
     // LenderName
     //
     yield 'ANZ' => [
-        fn () => NodifiValue\FinancialInstitution::ANZ(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::ANZ,
+        fn () => Values\FinancialInstitution::ANZ(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::ANZ,
     ];
     yield 'Bank of Melbourne' => [
-        fn () => NodifiValue\FinancialInstitution::bankOfMelbourne(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::BankOfMelbourne,
+        fn () => Values\FinancialInstitution::bankOfMelbourne(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::BankOfMelbourne,
     ];
     yield 'Bank of Queensland' => [
-        fn () => NodifiValue\FinancialInstitution::bankOfQueensland(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::BankOfQueensland,
+        fn () => Values\FinancialInstitution::bankOfQueensland(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::BankOfQueensland,
     ];
     yield 'Bank of South Australia' => [
-        fn () => NodifiValue\FinancialInstitution::bankOfSouthAustralia(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::BankSA,
+        fn () => Values\FinancialInstitution::bankOfSouthAustralia(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::BankSA,
     ];
     yield 'Macquarie' => [
-        fn () => NodifiValue\FinancialInstitution::macquarie(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::MacquarieBank,
+        fn () => Values\FinancialInstitution::macquarie(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::MacquarieBank,
     ];
     yield 'NAB' => [
-        fn () => NodifiValue\FinancialInstitution::NAB(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::NationalAustraliaBank,
+        fn () => Values\FinancialInstitution::NAB(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::NationalAustraliaBank,
     ];
     yield 'Other' => [
-        fn () => NodifiValue\FinancialInstitution::other(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::Other,
+        fn () => Values\FinancialInstitution::other(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::Other,
     ];
     yield 'St. George' => [
-        fn () => NodifiValue\FinancialInstitution::stGeorge(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::StGeorgeBank,
+        fn () => Values\FinancialInstitution::stGeorge(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::StGeorgeBank,
     ];
     yield 'Suncorp Metway' => [
-        fn () => NodifiValue\FinancialInstitution::suncorpMetway(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::SuncorpBank,
+        fn () => Values\FinancialInstitution::suncorpMetway(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::SuncorpBank,
     ];
     yield 'Westpac' => [
-        fn () => NodifiValue\FinancialInstitution::westpac(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::Westpac,
+        fn () => Values\FinancialInstitution::westpac(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::Westpac,
     ];
     yield 'Adelaide Bank' => [
-        fn () => NodifiValue\FinancialInstitution::adelaidebank(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::BendigoAdelaideBank,
+        fn () => Values\FinancialInstitution::adelaidebank(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::BendigoAdelaideBank,
     ];
 
     // Everything else will be Other
     yield 'Afterpay' => [
-        fn () => NodifiValue\FinancialInstitution::afterpay(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::Other,
+        fn () => Values\FinancialInstitution::afterpay(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::Other,
     ];
     yield 'Latitude' => [
-        fn () => NodifiValue\FinancialInstitution::latitude(),
-        WestpacEnum\Lender\LenderName::class,
-        WestpacEnum\Lender\LenderName::Other,
+        fn () => Values\FinancialInstitution::latitude(),
+        Enum\Lender\LenderName::class,
+        Enum\Lender\LenderName::Other,
     ];
 
     //
     // ResidentialStatus
     //
     yield 'Boarder' => [
-        fn () => NodifiValue\ResidentialSituation::boarder(),
-        WestpacEnum\Address\ResidentialStatus::class,
-        WestpacEnum\Address\ResidentialStatus::Rent,
+        fn () => Values\ResidentialSituation::boarder(),
+        Enum\Address\ResidentialStatus::class,
+        Enum\Address\ResidentialStatus::Rent,
     ];
     yield 'Employer Provided' => [
-        fn () => NodifiValue\ResidentialSituation::employerProvided(),
-        WestpacEnum\Address\ResidentialStatus::class,
-        WestpacEnum\Address\ResidentialStatus::Other,
+        fn () => Values\ResidentialSituation::employerProvided(),
+        Enum\Address\ResidentialStatus::class,
+        Enum\Address\ResidentialStatus::Other,
     ];
     yield 'Living with parents' => [
-        fn () => NodifiValue\ResidentialSituation::livingWithParents(),
-        WestpacEnum\Address\ResidentialStatus::class,
-        WestpacEnum\Address\ResidentialStatus::LivesWithParents,
+        fn () => Values\ResidentialSituation::livingWithParents(),
+        Enum\Address\ResidentialStatus::class,
+        Enum\Address\ResidentialStatus::LivesWithParents,
     ];
     yield 'Mortgage - Owner Occupied' => [
-        fn () => NodifiValue\ResidentialSituation::mortgageOwnerOccupied(),
-        WestpacEnum\Address\ResidentialStatus::class,
-        WestpacEnum\Address\ResidentialStatus::Mortgage,
+        fn () => Values\ResidentialSituation::mortgageOwnerOccupied(),
+        Enum\Address\ResidentialStatus::class,
+        Enum\Address\ResidentialStatus::Mortgage,
     ];
     yield 'Own Outright' => [
-        fn () => NodifiValue\ResidentialSituation::ownOutright(),
-        WestpacEnum\Address\ResidentialStatus::class,
-        WestpacEnum\Address\ResidentialStatus::OwnsOutright,
+        fn () => Values\ResidentialSituation::ownOutright(),
+        Enum\Address\ResidentialStatus::class,
+        Enum\Address\ResidentialStatus::OwnsOutright,
     ];
     yield 'Renter - Agent' => [
-        fn () => NodifiValue\ResidentialSituation::renterAgent(),
-        WestpacEnum\Address\ResidentialStatus::class,
-        WestpacEnum\Address\ResidentialStatus::Rent,
+        fn () => Values\ResidentialSituation::renterAgent(),
+        Enum\Address\ResidentialStatus::class,
+        Enum\Address\ResidentialStatus::Rent,
     ];
     yield 'Renter - Private' => [
-        fn () => NodifiValue\ResidentialSituation::renterPrivate(),
-        WestpacEnum\Address\ResidentialStatus::class,
-        WestpacEnum\Address\ResidentialStatus::Rent,
+        fn () => Values\ResidentialSituation::renterPrivate(),
+        Enum\Address\ResidentialStatus::class,
+        Enum\Address\ResidentialStatus::Rent,
     ];
 
     //
     // EmploymentType
     //
     yield 'Full-Time' => [
-        fn () => NodifiValue\EmploymentJobStatus::fullTime(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::FullTime,
+        fn () => Values\EmploymentJobStatus::fullTime(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::FullTime,
     ];
     yield 'Part-Time' => [
-        fn () => NodifiValue\EmploymentJobStatus::partTime(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::PartTime,
+        fn () => Values\EmploymentJobStatus::partTime(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::PartTime,
     ];
     yield 'Casual' => [
-        fn () => NodifiValue\EmploymentJobStatus::casual(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::Temporary,
+        fn () => Values\EmploymentJobStatus::casual(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::Temporary,
     ];
     yield 'Contract' => [
-        fn () => NodifiValue\EmploymentJobStatus::contract(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::Contractor,
+        fn () => Values\EmploymentJobStatus::contract(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::Contractor,
     ];
     yield 'Self-Employed - Sole-Trader' => [
-        fn () => NodifiValue\EmploymentJobStatus::selfEmployedSoleTrader(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::SelfEmployed,
+        fn () => Values\EmploymentJobStatus::selfEmployedSoleTrader(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::SelfEmployed,
     ];
     yield 'Self-Employed - Company' => [
-        fn () => NodifiValue\EmploymentJobStatus::selfEmployedCompany(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::SelfEmployed,
+        fn () => Values\EmploymentJobStatus::selfEmployedCompany(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::SelfEmployed,
     ];
     yield 'Self-Employed - Other' => [
-        fn () => NodifiValue\EmploymentJobStatus::selfEmployedOther(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::SelfEmployed,
+        fn () => Values\EmploymentJobStatus::selfEmployedOther(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::SelfEmployed,
     ];
     yield 'Not Gainfully Employed' => [
-        fn () => NodifiValue\EmploymentJobStatus::notGainFullyEmployed(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::Unemployed,
+        fn () => Values\EmploymentJobStatus::notGainFullyEmployed(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::Unemployed,
     ];
     yield 'Other Income' => [
-        fn () => NodifiValue\EmploymentJobStatus::otherIncome(),
-        WestpacEnum\EmploymentType::class,
-        WestpacEnum\EmploymentType::Other,
+        fn () => Values\EmploymentJobStatus::otherIncome(),
+        Enum\EmploymentType::class,
+        Enum\EmploymentType::Other,
     ];
 });
 
@@ -417,27 +417,27 @@ dataset('personTitleProvider', function () {
             'gender' => 'Male',
             'marital_status' => 'Single',
         ],
-        WestpacEnum\PersonName\Title::Mr,
+        Enum\PersonName\Title::Mr,
     ];
     yield 'Male - Married' => [
         [
             'gender' => 'Male',
             'marital_status' => 'Married',
         ],
-        WestpacEnum\PersonName\Title::Mr,
+        Enum\PersonName\Title::Mr,
     ];
     yield 'Female - Unmarried' => [
         [
             'gender' => 'Female',
             'marital_status' => 'Single',
         ],
-        WestpacEnum\PersonName\Title::Ms,
+        Enum\PersonName\Title::Ms,
     ];
     yield 'Female - Married' => [
         [
             'gender' => 'Female',
             'marital_status' => 'Married',
         ],
-        WestpacEnum\PersonName\Title::Mrs,
+        Enum\PersonName\Title::Mrs,
     ];
 });

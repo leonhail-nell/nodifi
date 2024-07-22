@@ -17,8 +17,7 @@ class CustomerData extends Data
         public string $name,
         public ?AddressData $address,
         public string $abn = '',
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

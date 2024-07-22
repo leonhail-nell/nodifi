@@ -15,8 +15,7 @@ class GetYears
         private Client $client,
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     /**
      * @return string[] The years available to Glass's Guide.

@@ -18,6 +18,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class AppLoanType extends Value
-{
-}
+class AppLoanType extends Value {}

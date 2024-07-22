@@ -488,7 +488,7 @@ class CredentialsTest extends TenantedTestCase
 
         yield 'Simple KYC' => [
             ConnectorType::SIMPLE_KYC,
-            SimpleKYC::class,
+            SimpleKyc::class,
             [
                 'username' => 'the username',
                 'password' => '12345abc#!',

@@ -56,13 +56,13 @@ use Illuminate\Support\Str;
 ]
 class Business extends Model implements FamResource
 {
-    use CastsEnums;
+    use AttachesToPartTree;
     use CalculatesAge;
+    use CalculatesAge;
+    use CastsEnums;
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
-    use CalculatesAge;
-    use AttachesToPartTree;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'business_id';

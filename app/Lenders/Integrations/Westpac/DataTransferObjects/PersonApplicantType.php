@@ -6,7 +6,6 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\Enum;
-use App\Models\Application as Models;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -129,7 +128,7 @@ final class PersonApplicantType extends DataTransferObject
         ]));
     }
 
-    public static function fromPerson(Models\Person $person): self
+    public static function fromPerson(Person $person): self
     {
         $employment = $person->currentIncome();
 
@@ -181,7 +180,7 @@ final class PersonApplicantType extends DataTransferObject
 
     private static function resolvePartnershipReference(Person $person): ?string
     {
-        $business = $person->parentParts?->filter(function (Models\Part $part) {
+        $business = $person->parentParts?->filter(function (Part $part) {
             return Kinds\Part::tryFrom($part->kind_id)?->equals(Kinds\Part::partner());
         })->first()?->parent;
 

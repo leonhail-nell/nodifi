@@ -14,8 +14,7 @@ class PreferencesAndPrioritiesData extends Data
     public function __construct(
         public PreferencesData $preferences,
         public PrioritiesData $priorities,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

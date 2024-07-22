@@ -28,6 +28,4 @@ use App\Nodifi\Enum\Values\Lookups\Lookup;
  * @method static bool isTravel(int|string $value = null)
  * @method static bool isWeddingExpenses(int|string $value = null)
  */
-class LoanPurpose extends Lookup
-{
-}
+class LoanPurpose extends Lookup {}

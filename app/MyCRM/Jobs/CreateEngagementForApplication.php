@@ -27,8 +27,7 @@ class CreateEngagementForApplication implements ShouldQueue
 
     public function __construct(
         public Lead $lead,
-    ) {
-    }
+    ) {}
 
     public function handle(Client $salesforce)
     {

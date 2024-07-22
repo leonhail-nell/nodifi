@@ -24,8 +24,7 @@ class UserConnectorsData extends Data implements HasOpenApiSchema
         public DataCollection $connectorTypes,
         #[DataCollectionOf(Connector::class)]
         public DataCollection $userConnectors,
-    ) {
-    }
+    ) {}
 
     public static function fromUserConnectors(Collection $connectorTypes, Collection $connectors): static
     {

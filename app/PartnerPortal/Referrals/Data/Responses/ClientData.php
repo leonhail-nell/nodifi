@@ -19,8 +19,7 @@ class ClientData extends Data
         public string $email,
         public string $middleName,
         public string $fullName,
-    ) {
-    }
+    ) {}
 
     public static function fromLead(Lead $lead): self
     {

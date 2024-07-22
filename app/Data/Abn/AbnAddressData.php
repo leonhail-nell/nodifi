@@ -11,6 +11,5 @@ class AbnAddressData extends Data
     public function __construct(
         public string $stateCode,
         public string $postcode,
-    ) {
-    }
+    ) {}
 }

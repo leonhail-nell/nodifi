@@ -16,8 +16,7 @@ class LeadPerson extends Data
         public ?string $phone = null,
         public ?string $email = null,
         public ?string $middleName = null,
-    ) {
-    }
+    ) {}
 
     public static function fromLead(Lead $lead): static
     {

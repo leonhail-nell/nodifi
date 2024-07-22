@@ -12,6 +12,4 @@ use Spatie\Enum\Enum;
  * @method static bool isUnsecured(int|string $value = null)
  * @method static bool isSecured(int|string $value = null)
  */
-class Product extends Enum
-{
-}
+class Product extends Enum {}

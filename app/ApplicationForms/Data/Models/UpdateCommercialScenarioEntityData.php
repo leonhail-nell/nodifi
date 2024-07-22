@@ -25,8 +25,7 @@ class UpdateCommercialScenarioEntityData extends Data
         public Optional|DataCollection $facilities,
         #[DataCollectionOf(SecurityData::class)]
         public Optional|DataCollection $securities,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdateScenarioEntityRequest(UpdateScenarioEntityRequest $request)
     {

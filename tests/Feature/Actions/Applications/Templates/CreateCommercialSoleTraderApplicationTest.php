@@ -24,8 +24,8 @@ use Tests\TenantedTestCase;
  */
 class CreateCommercialSoleTraderApplicationTest extends TenantedTestCase
 {
-    use InvokesActions;
     use AssertsApplications;
+    use InvokesActions;
 
     private CreateApplicationTemplateRequest $request;
 

@@ -13,9 +13,7 @@ class ListItemsInFolderRequest extends BoxRequest
 
     protected Method $method = Method::GET;
 
-    public function __construct(protected int $folderId)
-    {
-    }
+    public function __construct(protected int $folderId) {}
 
     public function resolveEndpoint(): string
     {

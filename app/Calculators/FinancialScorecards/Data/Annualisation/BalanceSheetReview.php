@@ -11,6 +11,5 @@ class BalanceSheetReview extends Data
     public function __construct(
         public ?string $days = '',
         public ?string $comments = '',
-    ) {
-    }
+    ) {}
 }

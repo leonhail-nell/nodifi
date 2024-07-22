@@ -11,7 +11,7 @@ use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
 use App\Nodifi\Enum\Kinds\Purchase;
 
-enum SubFinancedGoodType: string implements Nodifiable, HasLabel, SubFinancedGoodTypeContract
+enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoodTypeContract
 {
     use Labellable;
     use MapsToLender;

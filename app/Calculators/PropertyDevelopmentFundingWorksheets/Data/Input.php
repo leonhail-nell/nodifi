@@ -23,8 +23,7 @@ class Input extends CalculatorInput
         #[DataCollectionOf(PropertyData::class)]
         public DataCollection $properties,
         public DevelopmentCosts $developmentCosts,
-    ) {
-    }
+    ) {}
 
     public static function fromPropertyDevelopmentFundingWorksheetRequest(PropertyDevelopmentFundingWorksheetRequest $request): self
     {

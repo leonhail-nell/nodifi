@@ -12,6 +12,5 @@ class AbnNameData extends Data
         public string $organisationName,
         public string $score,
         public string $isCurrentIndicator,
-    ) {
-    }
+    ) {}
 }

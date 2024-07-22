@@ -28,8 +28,10 @@ class RationalMoney extends AbstractMoney
         };
     }
 
-    public function dividedBy(RationalMoney|Money|BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): RationalMoney
-    {
+    public function dividedBy(
+        RationalMoney|Money|BigNumber|int|float|string $that,
+        RoundingMode $roundingMode = RoundingMode::HALF_EVEN,
+    ): RationalMoney {
         if ($that instanceof RationalMoney || $that instanceof Money) {
             $that = $that->getAmount();
         }
@@ -47,8 +49,10 @@ class RationalMoney extends AbstractMoney
         return $this->money;
     }
 
-    public function multipliedBy(Money|BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): RationalMoney
-    {
+    public function multipliedBy(
+        Money|BigNumber|int|float|string $that,
+        RoundingMode $roundingMode = RoundingMode::HALF_EVEN,
+    ): RationalMoney {
         if ($that instanceof Money) {
             $that = $that->getAmount();
         }
@@ -56,7 +60,7 @@ class RationalMoney extends AbstractMoney
         return new static($this->money->multipliedBy($that, $roundingMode));
     }
 
-    public function toMoney(int $roundingMode = RoundingMode::HALF_EVEN): Money
+    public function toMoney(RoundingMode $roundingMode = RoundingMode::HALF_EVEN): Money
     {
         return Money::make(
             $this->getAmount(),

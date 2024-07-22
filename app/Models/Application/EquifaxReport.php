@@ -78,7 +78,7 @@ class EquifaxReport extends Model
     {
         return Attribute::make(
             get: fn ($value) => is_null($value) ? $value : Money::make($value / 100),
-            set: fn (Money|null $value) => is_null($value) ? $value : $value->getMinorAmount()->toInt(),
+            set: fn (?Money $value) => is_null($value) ? $value : $value->getMinorAmount()->toInt(),
         );
     }
 }

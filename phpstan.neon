@@ -25,7 +25,6 @@ parameters:
         - database/
         - tests/
 
-    checkMissingIterableValueType: false
     noModelMake: false
 
     ergebnis:

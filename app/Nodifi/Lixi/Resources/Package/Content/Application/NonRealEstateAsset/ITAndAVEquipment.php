@@ -49,7 +49,7 @@ class ITAndAVEquipment extends LixiDataTransferObject implements AssetDescriptor
 
     public ?string $serialNumber;
 
-    public ?ItAndAVEquipmentType $type;
+    public ?ITAndAVEquipmentType $type;
 
     public ?int $usageAtStart;
 
@@ -67,7 +67,7 @@ class ITAndAVEquipment extends LixiDataTransferObject implements AssetDescriptor
             'condition' => Condition::tryFrom(data_get($parameters, 'condition')),
             'excessUsageCalculationMethod' => ExcessUsageCalculationMethod::tryFrom(data_get($parameters, 'excessUsageCalculationMethod')),
             'goodToBeUsedLocation' => GoodToBeUsedLocation::tryFrom(data_get($parameters, 'goodToBeUsedLocation')),
-            'type' => ItAndAVEquipmentType::tryFrom(data_get($parameters, 'type')),
+            'type' => ITAndAVEquipmentType::tryFrom(data_get($parameters, 'type')),
             'usageUnitOfMeasurement' => UsageUnitOfMeasurement::tryFrom(data_get($parameters, 'usageUnitOfMeasurement')),
         ]));
     }

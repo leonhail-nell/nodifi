@@ -17,7 +17,7 @@ final readonly class Abn implements Stringable
 
     public readonly string $value;
 
-    public function __construct(string|null $value)
+    public function __construct(?string $value)
     {
         $this->value = Str::of($value)->toAbn()->toString();
 

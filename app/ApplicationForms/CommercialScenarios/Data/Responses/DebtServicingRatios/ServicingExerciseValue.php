@@ -14,6 +14,5 @@ class ServicingExerciseValue extends Data
     public function __construct(
         public string $year,
         public Money $data,
-    ) {
-    }
+    ) {}
 }

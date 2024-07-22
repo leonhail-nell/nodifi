@@ -18,8 +18,7 @@ class BehaviouralScoreData extends Data
         public ScorecardIdData $requestedScores,
         #[WithoutValidation]
         public FileAccessData $fileAccess,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {

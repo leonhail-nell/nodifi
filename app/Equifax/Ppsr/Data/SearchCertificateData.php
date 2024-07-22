@@ -14,8 +14,7 @@ class SearchCertificateData extends Data
 {
     public function __construct(
         public RequestSearchCertificateData $requestSearchCertificateRequestType,
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrDetailModel(PpsrDetail $ppsrDetail): self
     {

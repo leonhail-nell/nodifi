@@ -21,8 +21,7 @@ class ReferralHubAgreementMetaData extends Data
         public readonly ReferralHubData $hub,
         public readonly ReferralHubAgreementTermsData $terms,
         public readonly ReferralHubAgreementData|Optional $agreement,
-    ) {
-    }
+    ) {}
 
     public static function fromReferralHubAgreement(
         User $user,

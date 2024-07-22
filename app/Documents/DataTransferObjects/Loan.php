@@ -26,8 +26,7 @@ readonly class Loan
         public string $requestedPaymentFrequency,
         public string $saleType,
         public int $budgetedPaymentAmount,
-    ) {
-    }
+    ) {}
 
     public static function fromLoan(Models\Loan $loan)
     {

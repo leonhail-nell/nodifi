@@ -16,7 +16,7 @@ use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitQuoteRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
+final class SubmitQuoteRequest extends AuthenticatedLenderRequest implements HasBody, ShouldTraceRequest
 {
     use HasJsonBody;
 

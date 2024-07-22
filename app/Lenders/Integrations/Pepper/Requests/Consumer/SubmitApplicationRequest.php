@@ -15,7 +15,7 @@ use Saloon\Enums\Method;
 use Saloon\Http\Auth\BasicAuthenticator;
 use Saloon\Traits\Body\HasJsonBody;
 
-final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest, HasBody
+final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements HasBody, ShouldTraceRequest
 {
     use HasJsonBody;
 

@@ -16,6 +16,5 @@ class PropertyData extends Data
         public string $typeOfProperty,
         public string $units,
         public Money $unitValue,
-    ) {
-    }
+    ) {}
 }

@@ -37,8 +37,7 @@ class BusinessData extends Data implements HasOpenApiSchema
         public MoneyData $totalRevenue,
         public MoneyData $totalDepreciation,
         public MoneyData $totalProfitBeforeTax,
-    ) {
-    }
+    ) {}
 
     public static function fromBusiness(Business $business): self
     {

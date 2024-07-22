@@ -17,7 +17,7 @@ trait MakeWhenFilled
      * @throws ValueError
      * @throws TypeError
      */
-    public static function whenFilled(string|int|null $value): static|null
+    public static function whenFilled(string|int|null $value): ?static
     {
         return filled($value) ? static::from($value) : null;
     }

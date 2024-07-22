@@ -43,10 +43,10 @@ class AssignmentRuleHeader
     /**
      * Constructor.  Only one param can be set.
      *
-     * @param  int  $id AssignmentRuleId
-     * @param  bool  $flag UseDefaultRule flag
+     * @param  int  $id  AssignmentRuleId
+     * @param  bool  $flag  UseDefaultRule flag
      */
-    public function __construct(int $id = null, bool $flag = null)
+    public function __construct(?int $id = null, ?bool $flag = null)
     {
         if ($id != null) {
             $this->assignmentRuleId = $id;

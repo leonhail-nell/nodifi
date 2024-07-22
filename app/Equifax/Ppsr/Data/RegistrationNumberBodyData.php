@@ -13,8 +13,7 @@ class RegistrationNumberBodyData extends BodyData
 {
     public function __construct(
         public RegistrationNumberSearchData $registrationNumberSearchRequest,
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrFormRequest(PpsrFormRequest $request): self
     {

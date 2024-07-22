@@ -14,8 +14,7 @@ class IndexOwnerData extends Data
     public function __construct(
         public string $id,
         public string $name,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

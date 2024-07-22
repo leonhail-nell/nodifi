@@ -15,16 +15,14 @@ class BaseValidators extends AbstractValidators
     /**
      * The include paths a client is allowed to request.
      *
-     * @var string[]|null
-     *      the allowed paths, an empty array for none allowed, or null to allow all paths.
+     * @var string[]|null the allowed paths, an empty array for none allowed, or null to allow all paths.
      */
     protected $allowedIncludePaths = [];
 
     /**
      * The sort field names a client is allowed send.
      *
-     * @var string[]|null
-     *      the allowed fields, an empty array for none allowed, or null to allow all fields.
+     * @var string[]|null the allowed fields, an empty array for none allowed, or null to allow all fields.
      */
     protected $allowedSortParameters = null;
 
@@ -33,8 +31,7 @@ class BaseValidators extends AbstractValidators
     /**
      * The filters a client is allowed send.
      *
-     * @var string[]|null
-     *      the allowed filters, an empty array for none allowed, or null to allow all.
+     * @var string[]|null the allowed filters, an empty array for none allowed, or null to allow all.
      */
     protected $allowedFilteringParameters = null;
 
@@ -50,8 +47,7 @@ class BaseValidators extends AbstractValidators
     /**
      * Get resource validation rules.
      *
-     * @param  mixed|null  $record
-     *      the record being updated, or null if creating a resource.
+     * @param  mixed|null  $record  the record being updated, or null if creating a resource.
      * @return mixed
      */
     protected function rules($record = null): array

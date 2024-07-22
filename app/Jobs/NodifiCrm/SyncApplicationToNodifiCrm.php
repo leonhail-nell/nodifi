@@ -18,9 +18,7 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    public function __construct(public Application $application)
-    {
-    }
+    public function __construct(public Application $application) {}
 
     public function handle(Client $salesforce): void
     {

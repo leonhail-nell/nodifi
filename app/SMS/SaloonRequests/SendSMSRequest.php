@@ -27,8 +27,7 @@ class SendSMSRequest extends Request implements HasBody
         private readonly string $to,
         private readonly string $message,
         private readonly string $smsSender,
-    ) {
-    }
+    ) {}
 
     public function defaultHeaders(): array
     {

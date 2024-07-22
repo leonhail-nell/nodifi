@@ -16,8 +16,7 @@ class FeasibilityData extends Data
         public string $id,
         #[DataCollectionOf(CalculatorData::class)]
         public DataCollection $calculators,
-    ) {
-    }
+    ) {}
 
     public function calculatorsForModel(Business|Person $model): DataCollection
     {

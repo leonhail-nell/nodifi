@@ -22,8 +22,7 @@ final class GetPartners extends Request
     public function __construct(
         private readonly string $partnerCompanyId,
         private readonly string $email,
-    ) {
-    }
+    ) {}
 
     public function defaultHeaders(): array
     {

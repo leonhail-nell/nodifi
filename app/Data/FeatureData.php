@@ -15,8 +15,7 @@ class FeatureData extends Data
         public bool $serviceabilityCalculator,
         public bool $fillApplication,
         public bool $loginWithMyCrm,
-    ) {
-    }
+    ) {}
 
     public static function fromConfig(): self
     {

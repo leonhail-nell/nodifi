@@ -29,8 +29,7 @@ final class Secrets
         private string $tenantId,
         private int $groupId,
         private int $userId,
-    ) {
-    }
+    ) {}
 
     public static function fromEncrypted(string $encrypted): self
     {

@@ -15,9 +15,7 @@ class CancelSignRequest extends BoxRequest
 
     protected Method $method = Method::POST;
 
-    public function __construct(private string $signRequestId)
-    {
-    }
+    public function __construct(private string $signRequestId) {}
 
     public function resolveEndpoint(): string
     {

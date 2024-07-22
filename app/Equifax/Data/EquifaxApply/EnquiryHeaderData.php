@@ -24,8 +24,7 @@ class EnquiryHeaderData extends Data
         public DataLevel $productDataLevelCode,
         #[WithoutValidation]
         public ScorecardIdData $requestedScores,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

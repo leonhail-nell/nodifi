@@ -27,8 +27,7 @@ class SmsMagicStatusData extends Data
         public ?string $id,
         public ?string $status,
         public ?string $deliveredOn,
-    ) {
-    }
+    ) {}
 
     public static function fromSmsMagicStatus(array $smsMagicStatus): self
     {

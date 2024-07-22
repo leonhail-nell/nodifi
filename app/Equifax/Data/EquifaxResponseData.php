@@ -6,6 +6,4 @@ namespace App\Equifax\Data;
 
 use App\Data\Data;
 
-abstract class EquifaxResponseData extends Data
-{
-}
+abstract class EquifaxResponseData extends Data {}

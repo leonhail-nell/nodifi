@@ -29,8 +29,7 @@ class ConnectorType extends Data implements HasOpenApiSchema
         public array $fields,
         #[TypeScriptType('string[]')]
         public array $features,
-    ) {
-    }
+    ) {}
 
     public static function fromConnectorType(ConnectorTypeModel $connectorType): self
     {

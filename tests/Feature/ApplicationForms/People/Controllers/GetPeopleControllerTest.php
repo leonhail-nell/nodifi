@@ -8,6 +8,7 @@ use App\ApplicationForms\People\Data\Responses\PersonData;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)

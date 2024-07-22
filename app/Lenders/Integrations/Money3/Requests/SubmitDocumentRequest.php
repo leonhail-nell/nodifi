@@ -16,7 +16,7 @@ use Saloon\Data\MultipartValue;
 use Saloon\Enums\Method;
 use Saloon\Traits\Body\HasMultipartBody;
 
-final class SubmitDocumentRequest extends LenderRequest implements ShouldTraceRequest, HasBody
+final class SubmitDocumentRequest extends LenderRequest implements HasBody, ShouldTraceRequest
 {
     use HasMultipartBody;
 

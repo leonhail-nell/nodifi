@@ -22,8 +22,7 @@ class SumOfExpenses
      */
     public function __construct(
         private Collection $expenses,
-    ) {
-    }
+    ) {}
 
     public function monthlyAccommodationExpenses()
     {

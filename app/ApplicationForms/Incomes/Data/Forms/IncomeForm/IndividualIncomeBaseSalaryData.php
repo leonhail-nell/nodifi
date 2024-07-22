@@ -20,8 +20,7 @@ class IndividualIncomeBaseSalaryData extends Data
         public ?Frequency $incomePeriod,
         public ?Money $grossAnnualIncome,
         public ?Money $netMonthlyAmount,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

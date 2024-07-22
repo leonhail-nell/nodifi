@@ -344,6 +344,4 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isZMW(int|string $value = null)
  * @method static bool isZWL(int|string $value = null)
  */
-class CurrencyCode extends Enum
-{
-}
+class CurrencyCode extends Enum {}

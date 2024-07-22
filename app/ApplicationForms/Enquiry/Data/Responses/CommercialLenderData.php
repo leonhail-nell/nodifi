@@ -15,8 +15,7 @@ class CommercialLenderData extends Data
     public function __construct(
         public string $label,
         public string $value,
-    ) {
-    }
+    ) {}
 
     public static function fromOtherLender(string $otherLender): self
     {

@@ -17,8 +17,7 @@ class PersonData extends Data
         public bool $addressHistory = true,
         public bool $assetsAndLiabilities = true,
         public bool $generalExpenses = true,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

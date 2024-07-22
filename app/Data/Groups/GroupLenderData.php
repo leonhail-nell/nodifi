@@ -14,8 +14,7 @@ class GroupLenderData extends Data
     public function __construct(
         #[LiteralTypeScriptType('Array<string>')]
         public array $topSix,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(?array $parameters): GroupLenderData
     {

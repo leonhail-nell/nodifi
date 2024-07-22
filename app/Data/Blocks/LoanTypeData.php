@@ -12,8 +12,7 @@ class LoanTypeData extends Data
 {
     public function __construct(
         public LoanType $loanType,
-    ) {
-    }
+    ) {}
 
     public static function fromLoan(Loan $loan): LoanTypeData
     {

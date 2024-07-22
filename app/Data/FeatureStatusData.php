@@ -11,6 +11,5 @@ class FeatureStatusData extends Data
 {
     public function __construct(
         public bool $enabled,
-    ) {
-    }
+    ) {}
 }

@@ -14,8 +14,7 @@ class FinancialAnalysis extends Component
 {
     public function __construct(
         private Application\FinancialAnalysis $financialAnalysis,
-    ) {
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {

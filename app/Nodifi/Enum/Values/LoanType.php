@@ -21,6 +21,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class LoanType extends Value
-{
-}
+class LoanType extends Value {}

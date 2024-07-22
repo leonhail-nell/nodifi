@@ -71,7 +71,7 @@ class LenderContact extends Resource
                 'QLD' => 'QLD',
                 'ACT' => 'ACT',
                 'NT' => 'NT',
-            ])->hide()->rules('sometimes')->dependsOn('type', function (Multiselect $field, NovaRequest $request, FormData $formData) {
+            ])->hide()->rules('sometimes')->dependsOn('type', function (MultiSelect $field, NovaRequest $request, FormData $formData) {
                 if ($formData->get('type') == 'Individual') {
                     $field->show();
                 }

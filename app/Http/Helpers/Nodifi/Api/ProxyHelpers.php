@@ -365,8 +365,7 @@ class ProxyHelpers
 
     public static function getLatestPreviousIncome($incomes)
     {
-        $latest_previous_income = $incomes->where('income_situation', 'Previous')->sortByDesc(function ($obj) {
-        })->first();
+        $latest_previous_income = $incomes->where('income_situation', 'Previous')->sortByDesc(function ($obj) {})->first();
 
         if (! empty($latest_previous_income)) {
             return $latest_previous_income;

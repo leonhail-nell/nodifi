@@ -20,8 +20,7 @@ class PpsrAttachmentData extends Data
         public string $fileSize,
         public string $fileName,
         public string $description,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Equifax\Ppsr\Data\Responses\PpsrAttachmentData>

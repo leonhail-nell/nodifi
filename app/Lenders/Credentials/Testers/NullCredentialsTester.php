@@ -6,9 +6,7 @@ namespace App\Lenders\Credentials\Testers;
 
 class NullCredentialsTester extends CredentialsTester
 {
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     public function test(): bool
     {

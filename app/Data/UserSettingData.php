@@ -36,8 +36,7 @@ class UserSettingData extends Data
         public readonly bool $canSelectCreditPapers,
         public readonly bool $assetBroker,
         public readonly bool $internal,
-    ) {
-    }
+    ) {}
 
     public static function fromUserSetting(UserSetting $userSetting): UserSettingData
     {

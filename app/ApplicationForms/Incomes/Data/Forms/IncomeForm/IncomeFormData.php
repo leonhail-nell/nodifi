@@ -28,8 +28,7 @@ class IncomeFormData extends Data
         public IncomeSplitData $incomeSplit,
         public AddressData $propertyAddress,
         public IndividualIncomeRentalAssetDetailsData $individualIncomeRentalAssetDetails,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

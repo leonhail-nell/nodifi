@@ -36,8 +36,7 @@ class MigrateTenantGroup implements ShouldQueue
         protected Collection $skippableUsers = new Collection([
             'developer',
         ]),
-    ) {
-    }
+    ) {}
 
     public function handle(): void
     {

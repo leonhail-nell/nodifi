@@ -30,8 +30,7 @@ class QuoteSettingData extends Data implements HasOpenApiSchema
         public DataCollection $results,
         public DateTimeImmutable $createdAt,
         public DateTimeImmutable $updatedAt,
-    ) {
-    }
+    ) {}
 
     public static function fromQuoteSetting(QuoteSetting $quoteSetting): self
     {

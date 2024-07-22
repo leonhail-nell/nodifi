@@ -12,8 +12,7 @@ class ConsumerAccountType extends AccountType
 {
     public function __construct(
         public ?ConsumerAccountTypeCode $code,
-    ) {
-    }
+    ) {}
 
     public static function fromString(string $string): self
     {

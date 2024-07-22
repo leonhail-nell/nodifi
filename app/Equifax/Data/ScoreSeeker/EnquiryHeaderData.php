@@ -20,8 +20,7 @@ class EnquiryHeaderData extends Data
         public string $operatorId,
         public PermissionTypeCode $permissionTypeCode,
         public DataLevel $productDataLevelCode = DataLevel::Comprehensive,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

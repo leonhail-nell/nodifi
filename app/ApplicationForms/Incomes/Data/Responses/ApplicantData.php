@@ -30,8 +30,7 @@ class ApplicantData extends Data
         public readonly DataCollection $currentIncomes,
         #[DataCollectionOf(IncomeData::class)]
         public readonly DataCollection $previousIncomes,
-    ) {
-    }
+    ) {}
 
     public static function fromPersonPart(Part $part): self
     {

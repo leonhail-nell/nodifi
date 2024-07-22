@@ -27,8 +27,7 @@ class UserFeatureData
         public bool $equifax,
         public bool $integrations,
         public bool $internalUserFeatures,
-    ) {
-    }
+    ) {}
 
     public static function fromUser(User $user): self
     {

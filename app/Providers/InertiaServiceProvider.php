@@ -40,7 +40,6 @@ class InertiaServiceProvider extends ServiceProvider
     private function addTestingMacros()
     {
         TestResponse::macro('assertInertiaHasPagination', function (string $prop) {
-            // @phpstan-ignore-next-line
             return $this
                 ->assertInertia(fn (AssertableInertia $page) => $page
                     ->has($prop, fn (AssertableInertia $scenarios) => $scenarios
@@ -74,7 +73,6 @@ class InertiaServiceProvider extends ServiceProvider
         });
 
         TestResponse::macro('assertInertiaHasNotification', function (NotificationType $type) {
-            // @phpstan-ignore-next-line
             return $this->assertInertia(fn (AssertableInertia $page) => $page
                 ->whereNot('notification', null)
                 ->has('notification', fn (AssertableInertia $notification) => $notification
@@ -86,7 +84,6 @@ class InertiaServiceProvider extends ServiceProvider
         });
 
         TestResponse::macro('assertInertiaHasErrors', function (...$fields) {
-            // @phpstan-ignore-next-line
             return $this->assertInertia(fn (AssertableInertia $page) => $page
                 ->has('errors', fn (AssertableInertia $errors) => $errors
                     ->hasAll($fields)

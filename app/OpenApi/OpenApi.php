@@ -10,7 +10,7 @@ use App\OpenApi\Values\Schema;
 class OpenApi
 {
     /**
-     * @param Closure(\App\OpenApi\Builders\PropertiesBuilder $builder): void $callback
+     * @param  Closure(\App\OpenApi\Builders\PropertiesBuilder $builder): void  $callback
      */
     public static function schema(string $name, callable $callback): Schema
     {

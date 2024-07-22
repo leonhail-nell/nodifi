@@ -13,7 +13,7 @@ uses(TestCase::class);
  */
 it('correctly maps nodifi business to MyCRM entity party type', function (
     callable $kind,
-    EntityPartyType $partyType = null,
+    ?EntityPartyType $partyType = null,
 ) {
     expect($kind()?->toMyCRM())->toBe($partyType);
 })->with([

@@ -13,9 +13,7 @@ abstract class Model
 
     protected static string $table;
 
-    protected function __construct(protected array $attributes)
-    {
-    }
+    protected function __construct(protected array $attributes) {}
 
     public static function find(string $id): ?static
     {

@@ -16,8 +16,7 @@ class RecipientData extends Data
         public ?string $id,
         public ?string $name,
         public string $mobilePhone,
-    ) {
-    }
+    ) {}
 
     public static function fromCreateSmsRequest(CreateSmsMessageRequest $request): self
     {

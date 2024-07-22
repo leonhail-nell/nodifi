@@ -19,8 +19,7 @@ class BusinessEntityData extends Data
         public string $name,
         public string $abn,
         public string $acn,
-    ) {
-    }
+    ) {}
 
     public static function fromBusiness(Business $business): self
     {

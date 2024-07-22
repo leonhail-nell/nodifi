@@ -17,8 +17,7 @@ class IndividualSubtotal extends Data
         public Money $contributions,
         public Money $bankFunding,
         public Money $perUnit,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\PropertyDevelopmentFundingWorksheets\Data\IndividualCost>  $costs

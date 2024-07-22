@@ -21,8 +21,7 @@ class ScenarioData extends Data
         public bool $financeForBusinessPurposes,
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

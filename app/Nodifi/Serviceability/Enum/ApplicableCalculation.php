@@ -12,6 +12,4 @@ use Spatie\Enum\Enum;
  * @method static bool isNBS(int|string $value = null)
  * @method static bool isPrimary(int|string $value = null)
  */
-class ApplicableCalculation extends Enum
-{
-}
+class ApplicableCalculation extends Enum {}

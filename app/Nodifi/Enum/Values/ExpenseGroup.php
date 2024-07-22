@@ -12,6 +12,4 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isOtherLoans(int|string $value = null)
  * @method static bool isOtherExpense(int|string $value = null)
  */
-class ExpenseGroup extends Value
-{
-}
+class ExpenseGroup extends Value {}

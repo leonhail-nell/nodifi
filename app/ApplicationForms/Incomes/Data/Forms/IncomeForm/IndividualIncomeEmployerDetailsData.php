@@ -19,8 +19,7 @@ class IndividualIncomeEmployerDetailsData extends Data
         public string $natureOfBusiness,
         public AddressData $address,
         public ContactPersonData $contactPerson,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

@@ -13,7 +13,7 @@ class SaveAddressForBusiness
     public function __invoke(
         Business $business,
         UpdateAddressData $addressData,
-        Address $address = null,
+        ?Address $address = null,
     ): Address {
         $address = is_null($address)
             ? Address::create($addressData->toArray())

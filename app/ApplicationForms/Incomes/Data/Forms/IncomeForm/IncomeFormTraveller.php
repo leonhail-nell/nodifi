@@ -11,8 +11,7 @@ final readonly class IncomeFormTraveller
     public function __construct(
         public Income $income,
         public IncomeFormData $data,
-    ) {
-    }
+    ) {}
 
     public function refresh(): self
     {

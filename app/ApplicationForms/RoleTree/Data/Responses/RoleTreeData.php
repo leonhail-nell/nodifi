@@ -21,8 +21,7 @@ class RoleTreeData extends Data
         public string $financialScorecardId,
         #[DataCollectionOf(NodeData::class)]
         public DataCollection $structures,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

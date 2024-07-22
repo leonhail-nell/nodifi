@@ -20,9 +20,7 @@ abstract class Validator implements ValidatorInterface
 
     abstract public function validate($resource, $rule): bool;
 
-    public function validateRequest(RequestResource $resource, ValidationRule $rule): void
-    {
-    }
+    public function validateRequest(RequestResource $resource, ValidationRule $rule): void {}
 
     public function passed(): bool
     {

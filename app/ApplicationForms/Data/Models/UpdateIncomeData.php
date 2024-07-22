@@ -14,8 +14,7 @@ class UpdateIncomeData extends Data
         public Optional|string|null $kind_id,
         public Optional|string|null $start_date,
         public Optional|string|null $employment_job_status,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdatePersonRequest(UpdatePersonRequest $request): self
     {

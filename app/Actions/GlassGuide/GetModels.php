@@ -16,8 +16,7 @@ class GetModels
         private Client $client,
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \App\Data\GlassGuide\ModelData[] Car models from Glass's Guide.

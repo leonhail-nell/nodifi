@@ -11,16 +11,14 @@ use App\Http\Requests\Contracts\HasSorting;
 use App\Rules\UserAccessible;
 use Illuminate\Foundation\Http\FormRequest;
 
-class ListSubmissionsRequest extends FormRequest implements HasSorting, HasApplicationFilters
+class ListSubmissionsRequest extends FormRequest implements HasApplicationFilters, HasSorting
 {
-    use Sortable;
     use FiltersApplications;
+    use Sortable;
 
     protected $redirectRoute = 'inertia.applications.submissions';
 
-    public function __construct(private UserAccessible $userAccessible)
-    {
-    }
+    public function __construct(private UserAccessible $userAccessible) {}
 
     public function rules(): array
     {

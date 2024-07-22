@@ -8,7 +8,5 @@ use Illuminate\Http\Request;
 
 class BoxSignWebhookController
 {
-    public function __invoke(Request $request)
-    {
-    }
+    public function __invoke(Request $request) {}
 }

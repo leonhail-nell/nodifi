@@ -15,8 +15,7 @@ class LeadData extends Data
         public LeadPerson $person,
         public LeadPurchase $purchase,
         public ?string $notes = null,
-    ) {
-    }
+    ) {}
 
     public static function fromLead(Lead $lead): static
     {

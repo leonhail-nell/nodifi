@@ -16,8 +16,7 @@ class ProductData extends Data
         public Product $title,
         public string $description,
         public ?Money $price,
-    ) {
-    }
+    ) {}
 
     public static function fromProduct(Product $product): self
     {

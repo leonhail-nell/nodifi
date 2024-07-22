@@ -17,8 +17,7 @@ class GroupThemeData extends Data
         public ?string $logoPath,
         public ?string $sidebarColour,
         public ?string $sidebarTextColour,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(array $parameters): GroupThemeData
     {

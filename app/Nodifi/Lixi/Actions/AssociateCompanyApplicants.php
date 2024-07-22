@@ -4,7 +4,6 @@ namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Business;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
@@ -31,7 +30,7 @@ class AssociateCompanyApplicants extends LixiAction
                 /** @var \App\Models\Application\Part */
                 $part = $business->parentParts()->forceCreate([
                     'application_id' => $this->getApplication()->id,
-                    'kind_id' => Kinds\Part::applicant()->value,
+                    'kind_id' => Part::applicant()->value,
                     'priority' => ++$index,
                 ]);
 

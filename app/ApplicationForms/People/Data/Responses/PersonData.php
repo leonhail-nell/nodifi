@@ -19,8 +19,7 @@ class PersonData extends Data
         public CitizenshipInformationData $citizenshipInformation,
         public IdInformationData $idInformation,
         public CreditInformationData $creditInformation,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

@@ -18,13 +18,12 @@ class CreateOrUpdatePrimaryBorrower
 {
     public function __construct(
         private SaveAddressForBusiness $saveAddressForBusiness,
-    ) {
-    }
+    ) {}
 
     public function __invoke(
         UpdatePrimaryBorrowerRequest|CreatePrimaryBorrowerRequest $request,
         Application $application,
-        Business $business = null,
+        ?Business $business = null,
     ): Business {
         throw_unless(
             is_null($business) || $business->application?->is($application),

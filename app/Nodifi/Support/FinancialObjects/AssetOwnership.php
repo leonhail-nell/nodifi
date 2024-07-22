@@ -19,8 +19,7 @@ final class AssetOwnership
 
     public function __construct(
         private Asset $asset,
-    ) {
-    }
+    ) {}
 
     public function isOwnedOutright(): bool
     {

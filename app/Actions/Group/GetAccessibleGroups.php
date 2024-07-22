@@ -13,7 +13,7 @@ class GetAccessibleGroups
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Groups\GroupListData>
      */
-    public function __invoke(User $user, int $userFilter = null, string $nameFilter = null)
+    public function __invoke(User $user, ?int $userFilter = null, ?string $nameFilter = null)
     {
         $query = Group::query()
             ->accessible($user)

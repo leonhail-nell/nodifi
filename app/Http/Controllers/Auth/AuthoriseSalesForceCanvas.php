@@ -43,8 +43,7 @@ class AuthoriseSalesForceCanvas extends Controller
     public function __construct(
         protected Request $request,
         protected Tenancy $tenancy,
-    ) {
-    }
+    ) {}
 
     public function __invoke(): RedirectResponse
     {

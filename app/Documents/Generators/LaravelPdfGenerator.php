@@ -21,8 +21,7 @@ class LaravelPdfGenerator implements PdfGeneratorInterface
     public function __construct(
         private PdfBuilder $pdfBuilder,
         private Factory $view,
-    ) {
-    }
+    ) {}
 
     public function generate(Document&CanGeneratePdf $document): string
     {

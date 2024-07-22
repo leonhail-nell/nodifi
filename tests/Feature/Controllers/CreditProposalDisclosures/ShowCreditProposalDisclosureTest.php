@@ -25,7 +25,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
-            ->has(Models\CreditProposalDisclosure::factory([
+            ->has(CreditProposalDisclosure::factory([
                 'lender_id' => Models\Lender::where('slug', LenderSlug::Pepper)->value('id'),
                 'tmd_client_fit' => false,
                 'tmd_client_recommendation_reason' => "This is a test of the computer's navigational systems.",
@@ -57,7 +57,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
-            ->has(Models\CreditProposalDisclosure::factory([
+            ->has(CreditProposalDisclosure::factory([
                 'referral_payment' => false,
                 'referral_partner_name' => "Sam's Loans",
                 'referral_fee_estimate' => 125,
@@ -78,7 +78,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
-            ->has(Models\CreditProposalDisclosure::factory()->void())
+            ->has(CreditProposalDisclosure::factory()->void())
             ->create();
 
         Passport::actingAs($this->resolveActor('admin'));
@@ -99,7 +99,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
-            ->has(Models\CreditProposalDisclosure::factory()->current())
+            ->has(CreditProposalDisclosure::factory()->current())
             ->create();
 
         Passport::actingAs($this->resolveActor($user));
@@ -118,7 +118,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
-            ->has(Models\CreditProposalDisclosure::factory()->current())
+            ->has(CreditProposalDisclosure::factory()->current())
             ->create([
                 'group_id' => $actor->groups->first()->id,
             ]);
@@ -135,7 +135,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
-            ->has(Models\CreditProposalDisclosure::factory()->current())
+            ->has(CreditProposalDisclosure::factory()->current())
             ->create([
                 'group_id' => $actor->groups->first()->id,
             ]);
@@ -152,7 +152,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
-            ->has(Models\CreditProposalDisclosure::factory()->current())
+            ->has(CreditProposalDisclosure::factory()->current())
             ->create([
                 'owner_user_id' => $actor->id,
             ]);
@@ -169,7 +169,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
-            ->has(Models\CreditProposalDisclosure::factory()->current())
+            ->has(CreditProposalDisclosure::factory()->current())
             ->create([
                 'owner_user_id' => $actor->id,
             ]);

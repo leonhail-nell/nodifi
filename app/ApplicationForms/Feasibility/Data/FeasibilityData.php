@@ -20,8 +20,7 @@ class FeasibilityData extends Data
         public DataCollection $businesses,
         #[DataCollectionOf(PersonCalculatorData::class)]
         public DataCollection $people,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

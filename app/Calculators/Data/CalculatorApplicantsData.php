@@ -19,8 +19,7 @@ class CalculatorApplicantsData extends Data
         public CalculatorType $type,
         #[DataCollectionOf(PartyData::class)]
         public DataCollection $availableApplicants,
-    ) {
-    }
+    ) {}
 
     public static function fromApplicationCalculator(PartTree $tree, CalculatorType $calculatorType): static
     {

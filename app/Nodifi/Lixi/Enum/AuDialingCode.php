@@ -26,6 +26,4 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool is180(int|string $value = null)
  * @method static bool is1800(int|string $value = null)
  */
-class AuDialingCode extends Enum
-{
-}
+class AuDialingCode extends Enum {}

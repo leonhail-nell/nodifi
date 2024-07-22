@@ -20,8 +20,7 @@ class SmsListData extends Data
         public string $smsSender,
         #[DataCollectionOf(SmsData::class)]
         public PaginatedDataCollection $messages,
-    ) {
-    }
+    ) {}
 
     /**
      * @param \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Models\Application\SmsMessage>

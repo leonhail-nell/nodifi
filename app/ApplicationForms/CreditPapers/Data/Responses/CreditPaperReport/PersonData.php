@@ -21,8 +21,7 @@ class PersonData extends Data
         public bool $addressHistory,
         public bool $assetsAndLiabilities,
         public bool $generalExpenses,
-    ) {
-    }
+    ) {}
 
     public static function fromPersonAndCreditPaperData(
         Person $person,

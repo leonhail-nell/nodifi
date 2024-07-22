@@ -14,8 +14,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Connector extends Model
 {
     use HasFactory;
-    use SoftDeletes;
     use HasSnowflakes;
+    use SoftDeletes;
 
     protected $fillable = [
         'settings',

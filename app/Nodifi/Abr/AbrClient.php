@@ -17,8 +17,7 @@ class AbrClient
 {
     public function __construct(
         private readonly AbrConnector $connector,
-    ) {
-    }
+    ) {}
 
     public function searchByName(string $searchTerm): mixed
     {

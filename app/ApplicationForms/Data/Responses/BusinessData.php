@@ -29,8 +29,7 @@ class BusinessData extends Data
         public string $businessNotes,
         public ?AddressData $address,
         public string $financialScorecardId,
-    ) {
-    }
+    ) {}
 
     public static function fromBusiness(Business $business): self
     {

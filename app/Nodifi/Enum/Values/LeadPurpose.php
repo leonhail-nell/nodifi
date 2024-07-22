@@ -52,6 +52,4 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isOther(int|string $value = null)
  * @method static bool isManualClone(int|string $value = null)
  */
-class LeadPurpose extends Value
-{
-}
+class LeadPurpose extends Value {}

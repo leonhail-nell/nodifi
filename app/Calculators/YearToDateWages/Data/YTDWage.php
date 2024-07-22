@@ -21,8 +21,7 @@ class YTDWage extends Data
         public Type $type,
         public Money $income,
         public ?CarbonInterface $midYearStartDate,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(YTDWageCalculatorRequest $request): self
     {

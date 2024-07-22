@@ -13,8 +13,7 @@ class VariantData extends Data
 {
     public function __construct(
         public string $name,
-    ) {
-    }
+    ) {}
 
     public static function fromXml(SimpleXMLElement $element): static
     {

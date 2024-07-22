@@ -13,6 +13,5 @@ class Variations extends Data
         public ?string $cogs = '',
         public ?string $overheads = '',
         public ?string $sales = '',
-    ) {
-    }
+    ) {}
 }

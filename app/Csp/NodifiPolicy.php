@@ -10,9 +10,7 @@ use Spatie\Csp\Policies\Policy;
 
 class NodifiPolicy extends Policy
 {
-    public function __construct(private Repository $config)
-    {
-    }
+    public function __construct(private Repository $config) {}
 
     public function configure()
     {

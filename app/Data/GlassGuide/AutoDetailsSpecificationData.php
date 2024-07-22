@@ -102,8 +102,7 @@ class AutoDetailsSpecificationData extends Data
         public int $averageKilometersFor = 0,
         public int $averageKilometersThen = 0,
         public int $calculatedKilometers = 0,
-    ) {
-    }
+    ) {}
 
     public static function fromXml(SimpleXMLElement $element): static
     {

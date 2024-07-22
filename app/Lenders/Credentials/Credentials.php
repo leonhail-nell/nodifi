@@ -46,7 +46,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
      *
      * @internal
      *
-     * @var  array<string, mixed>
+     * @var array<string, mixed>
      */
     private array $credentials;
 

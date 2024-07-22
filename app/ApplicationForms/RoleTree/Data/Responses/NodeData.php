@@ -29,8 +29,7 @@ class NodeData extends Data
         #[DataCollectionOf(NodeData::class)]
         public DataCollection $children,
         public PartMetaData $meta,
-    ) {
-    }
+    ) {}
 
     public static function fromPart(Part $part): self
     {

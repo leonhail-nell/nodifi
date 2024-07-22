@@ -14,8 +14,7 @@ class BusinessData extends Data
         public bool $details = true,
         public bool $financialScorecard = true,
         public bool $financialAnalysis = true,
-    ) {
-    }
+    ) {}
 
     public static function fromBusiness(Business $business): self
     {

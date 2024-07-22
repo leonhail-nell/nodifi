@@ -16,6 +16,4 @@ use Spatie\Enum\Enum;
  * @method static bool isBehind(int|string $value = null)
  * @method static bool isCompletely(int|string $value = null)
  */
-class CreditCardPayment extends Enum
-{
-}
+class CreditCardPayment extends Enum {}

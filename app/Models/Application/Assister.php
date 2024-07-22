@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Assister extends Model
 {
-    use HasFactory;
     use CastsEnums;
+    use HasFactory;
 
     protected const FOREIGN_KEY_NAME = 'assister_id';
 

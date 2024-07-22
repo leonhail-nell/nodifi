@@ -35,7 +35,7 @@ trait AuthenticatesApiUsers
      * @param  \Laravel\Passport\Client  $client  If no client provided, a new one will be created
      * @return array<string, string>
      */
-    public function authenticateAsGuest(Client $client = null, ?Scope $scope = null): array
+    public function authenticateAsGuest(?Client $client = null, ?Scope $scope = null): array
     {
         $client ??= $this->createClient();
 

@@ -14,6 +14,5 @@ class Output extends Data
         public PropertyTotal $propertyTotal,
         public DevelopmentCostsTotal $developmentCostsTotal,
         public ProfitCalculations $profitCalculations,
-    ) {
-    }
+    ) {}
 }

@@ -13,8 +13,7 @@ class SecurityData extends Data
     public function __construct(
         public string $key,
         public string $description = '',
-    ) {
-    }
+    ) {}
 
     public function withKey(string $key): self
     {

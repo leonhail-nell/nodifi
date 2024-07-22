@@ -72,8 +72,8 @@ class AppServiceProvider extends ServiceProvider
             return URL::signedRoute($name, $parameters, $expiration, $absolute);
         });
 
-        Request::macro('optional', function (string $key, callable $mappingFn = null, $default = null) {
-            /** @var \Illuminate\Http\Request $this */
+        /** @var \Illuminate\Http\Request $this */
+        Request::macro('optional', function (string $key, ?callable $mappingFn = null, $default = null) {
             if ($this->has($key) && is_null($this->input($key))) {
                 return $default;
             }

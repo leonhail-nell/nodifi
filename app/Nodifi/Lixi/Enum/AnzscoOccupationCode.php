@@ -2970,6 +2970,4 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool is899923(int|string $value = null)
  * @method static bool is899999(int|string $value = null)
  */
-class AnzscoOccupationCode extends Enum
-{
-}
+class AnzscoOccupationCode extends Enum {}

@@ -14,8 +14,7 @@ class FileAccessData extends Data
 {
     public function __construct(
         public ?string $fileAccessClientReference,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {

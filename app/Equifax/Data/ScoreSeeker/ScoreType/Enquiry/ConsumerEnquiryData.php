@@ -19,8 +19,7 @@ class ConsumerEnquiryData extends EnquiryData
         public ConsumerAccountTypeCode $accountTypeCode,
         public EnquiryAmount $enquiryAmount,
         public Optional|string $enquiryClientReference,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

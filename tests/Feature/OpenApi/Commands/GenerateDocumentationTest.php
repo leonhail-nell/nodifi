@@ -272,9 +272,7 @@ enum DummyEnum
  * @method static self foo()
  * @method static self bar()
  */
-class DummySpatieEnum extends SpatieEnum
-{
-}
+class DummySpatieEnum extends SpatieEnum {}
 
 class DummyData extends Data implements HasOpenApiSchema
 {
@@ -299,14 +297,13 @@ class DummyResolvedData extends Data implements HasOpenApiSchema
         public DummyData $dataValue,
         public DummyData|bool $unionValue,
         public ?DummyData $nullableData,
-        public string|null $nullableString,
+        public ?string $nullableString,
         public DummyEnum $enumValue,
         public DummySpatieEnum $spatieEnum,
         #[DataCollectionOf(DummyData::class)]
         public DataCollection $dataCollection,
         public array $arrayValue,
-    ) {
-    }
+    ) {}
 
     public static function openApiSchema(): Schema
     {

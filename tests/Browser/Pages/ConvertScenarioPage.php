@@ -10,9 +10,7 @@ use Laravel\Dusk\Page;
 
 class ConvertScenarioPage extends Page
 {
-    public function __construct(private Application $scenario)
-    {
-    }
+    public function __construct(private Application $scenario) {}
 
     public function url(): string
     {

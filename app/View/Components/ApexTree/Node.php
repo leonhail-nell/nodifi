@@ -13,8 +13,7 @@ readonly class Node
         public Content $content,
         /** @var array<array-key, Node> $children */
         public ?array $children = null,
-    ) {
-    }
+    ) {}
 
     public static function fromNodeData(NodeData $nodeData): self
     {

@@ -15,6 +15,5 @@ class AnnualisationCommentary extends Data
     public function __construct(
         public ?Variations $variations = null,
         public ?BalanceSheet $balanceSheet = null,
-    ) {
-    }
+    ) {}
 }

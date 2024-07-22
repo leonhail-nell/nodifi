@@ -321,13 +321,13 @@ class LeadDataList
     private function getLeadSource()
     {
         if ($this->app->leads()->form(Form::priceMyCar())->exists()) {
-            return FORM::priceMyCar()->value;
+            return Form::priceMyCar()->value;
         }
         if ($this->app->leads()->form(Form::leadify())->exists()) {
-            return FORM::leadify()->value;
+            return Form::leadify()->value;
         }
         if ($this->app->leads()->form(Form::carBuyers())->exists()) {
-            return FORM::carBuyers()->value;
+            return Form::carBuyers()->value;
         }
     }
 }

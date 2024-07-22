@@ -18,8 +18,7 @@ class TotalIncomesData extends Data
         public ?MoneyData $totalPrimaryIncome,
         public ?MoneyData $totalSecondaryIncome,
         public MoneyData $totalIncome,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(
         Person $person,

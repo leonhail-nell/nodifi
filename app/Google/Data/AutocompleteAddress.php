@@ -25,8 +25,7 @@ class AutocompleteAddress extends Data
         public ?string $country,
         public ?string $countryCode,
         public ?string $fullAddress,
-    ) {
-    }
+    ) {}
 
     public static function fromPlace(Place $place): self
     {

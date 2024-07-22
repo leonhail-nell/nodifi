@@ -27,14 +27,13 @@ class CreateOrUpdateAddressDetails
         private SaveExpenseForOccupancy $saveExpense,
         private SaveLiabilityForOccupancy $saveLiability,
         private SaveOccupancyForPerson $saveOccupancy,
-    ) {
-    }
+    ) {}
 
     public function __invoke(
         UpdateAddressRequest $request,
         Application $application,
         Person $person,
-        Occupancy $occupancy = null,
+        ?Occupancy $occupancy = null,
     ): Occupancy {
         $occupancy = $this->saveOccupancy->__invoke(
             occupancy: $occupancy,

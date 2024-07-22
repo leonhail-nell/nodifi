@@ -26,6 +26,5 @@ class FiscalQuarter extends Data
         public Money $gstOnPurchases,
         public Money $adjustments,
         public Money $salariesAndWages,
-    ) {
-    }
+    ) {}
 }

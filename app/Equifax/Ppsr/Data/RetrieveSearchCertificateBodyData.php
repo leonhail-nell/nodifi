@@ -13,8 +13,7 @@ class RetrieveSearchCertificateBodyData extends BodyData
 {
     public function __construct(
         public RetrieveSearchCertificateData $retrieveSearchCertificateRequest,
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrDetailModel(PpsrDetail $ppsrDetail): self
     {

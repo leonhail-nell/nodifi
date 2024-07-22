@@ -50,8 +50,7 @@ class LoanData extends Data
         public MoneyData $ppsrFee,
         public MoneyData $totalBankFees,
         public string $personalLoanReason,
-    ) {
-    }
+    ) {}
 
     public static function fromLoan(Loan $loan): self
     {

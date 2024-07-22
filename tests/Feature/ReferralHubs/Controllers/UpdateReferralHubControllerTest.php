@@ -6,6 +6,7 @@ use App\Models\Application\ReferralHub;
 use App\ReferralHubs\Controllers\UpdateReferralHubController;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\patchJson;
 
 uses(TenantedTestCase::class);

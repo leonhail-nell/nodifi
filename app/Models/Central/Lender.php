@@ -135,7 +135,7 @@ class Lender extends Model
             ]);
     }
 
-    public function scopeForClassification(Builder $query, array|string $classifications = null): void
+    public function scopeForClassification(Builder $query, array|string|null $classifications = null): void
     {
         $classifications = Arr::wrap($classifications);
 
@@ -146,7 +146,7 @@ class Lender extends Model
             });
     }
 
-    public function scopeForIndustry(Builder $query, array|string $industries = null): void
+    public function scopeForIndustry(Builder $query, array|string|null $industries = null): void
     {
         $industries = Arr::wrap($industries);
 
@@ -157,7 +157,7 @@ class Lender extends Model
             });
     }
 
-    public function scopeForApplicantType(Builder $query, array|string $applicantTypes = null): void
+    public function scopeForApplicantType(Builder $query, array|string|null $applicantTypes = null): void
     {
         $applicantTypes = Arr::wrap($applicantTypes);
 
@@ -168,7 +168,7 @@ class Lender extends Model
             });
     }
 
-    public function scopeForLoanType(Builder $query, array|string $loanTypes = null): void
+    public function scopeForLoanType(Builder $query, array|string|null $loanTypes = null): void
     {
         $loanTypes = Arr::wrap($loanTypes);
 

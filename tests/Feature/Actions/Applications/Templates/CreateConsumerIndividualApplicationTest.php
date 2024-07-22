@@ -24,8 +24,8 @@ use Tests\TenantedTestCase;
  */
 class CreateConsumerIndividualApplicationTest extends TenantedTestCase
 {
-    use InvokesActions;
     use AssertsApplications;
+    use InvokesActions;
 
     private CreateApplicationTemplateRequest $request;
 

@@ -10,6 +10,4 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isConsumerUnsecured(int|string $value = null)
  * @method static bool isCommercialAsset(int|string $value = null)
  */
-class LoanProduct extends Value
-{
-}
+class LoanProduct extends Value {}

@@ -14,8 +14,7 @@ class Employer extends Data
         public PersonData $contact,
         public ?Abn $abn,
         public ?Address $address,
-    ) {
-    }
+    ) {}
 
     public static function fromPaygEmployment(Employment $employment): self
     {

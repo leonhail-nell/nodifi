@@ -9,6 +9,7 @@ use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController
 use App\User;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);

@@ -20,8 +20,7 @@ class SaveAssetWithLiability
     public function __construct(
         private SaveAsset $saveAsset,
         private SaveLiability $saveLiability,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>  $people

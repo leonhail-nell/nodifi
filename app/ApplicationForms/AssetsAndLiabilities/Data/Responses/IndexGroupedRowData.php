@@ -19,8 +19,7 @@ class IndexGroupedRowData extends Data
         public Money $monthlyExpense,
         /** @var \App\ApplicationForms\AssetsAndLiabilities\Data\Responses\IndexRowData[] */
         public array $rows,
-    ) {
-    }
+    ) {}
 
     public static function fromFinancialObjects(FinancialObject ...$financialObjects): self
     {

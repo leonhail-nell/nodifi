@@ -19,8 +19,7 @@ class UpdateOccupancyData extends Data
         public Optional|string|null $residential_situation,
         public CarbonInterface|Optional|null $start_date,
         public CarbonInterface|Optional|null $end_date,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdateAddressRequest(CopyAddressRequest|UpdateAddressRequest $request): self
     {

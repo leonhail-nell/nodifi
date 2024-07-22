@@ -19,8 +19,7 @@ class PropertyTotal extends Data
         public DataCollection $grossValues,
         public int $totalProperties,
         public Money $grossRealisableValue,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData>  $properties

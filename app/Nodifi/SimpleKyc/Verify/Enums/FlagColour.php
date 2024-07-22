@@ -12,6 +12,4 @@ use Spatie\Enum\Enum;
  * @method static self Orange()
  * @method static self Red()
  */
-class FlagColour extends Enum
-{
-}
+class FlagColour extends Enum {}

@@ -14,8 +14,7 @@ class PersonData extends Data
         public string $name,
         public string $mobile,
         public string $phone,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Models\Person $person): self
     {

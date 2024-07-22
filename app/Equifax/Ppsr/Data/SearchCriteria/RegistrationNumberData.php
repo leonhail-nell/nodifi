@@ -13,8 +13,7 @@ class RegistrationNumberData extends SearchCriteriaData
 {
     public function __construct(
         public string $registrationNumber,
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrFormRequest(PpsrFormRequest $request): self
     {

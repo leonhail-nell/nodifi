@@ -12,6 +12,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class Person extends Kind
-{
-}
+class Person extends Kind {}

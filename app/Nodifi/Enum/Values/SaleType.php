@@ -26,6 +26,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class SaleType extends Value
-{
-}
+class SaleType extends Value {}

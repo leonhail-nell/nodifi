@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+
 use function Laravel\Prompts\intro;
 use function Laravel\Prompts\outro;
 

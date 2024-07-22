@@ -13,6 +13,5 @@ class EmploymentData extends Data
 {
     public function __construct(
         public EmployerData $employer,
-    ) {
-    }
+    ) {}
 }

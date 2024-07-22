@@ -29,8 +29,7 @@ class AssetData extends Data
         public MoneyData $amountFinanced,
         public MoneyData $amountOwing,
         public MoneyData $monthlyExpense,
-    ) {
-    }
+    ) {}
 
     public static function fromAsset(Asset $asset): self
     {

@@ -16,9 +16,7 @@ abstract class TestCredentialsRequest extends Request
 {
     use HasConnector;
 
-    public function __construct(protected Credentials $credentials)
-    {
-    }
+    public function __construct(protected Credentials $credentials) {}
 
     public function boot(PendingRequest $pendingRequest): void
     {

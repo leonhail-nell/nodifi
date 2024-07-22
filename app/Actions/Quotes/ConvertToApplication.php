@@ -19,9 +19,7 @@ use Illuminate\Http\Response;
 
 class ConvertToApplication
 {
-    public function __construct(private Request $request)
-    {
-    }
+    public function __construct(private Request $request) {}
 
     /**
      * @throws \Symfony\Component\HttpKernel\Exception\HttpException With a bad request HTTP status when the selected lender is not available in the quote.

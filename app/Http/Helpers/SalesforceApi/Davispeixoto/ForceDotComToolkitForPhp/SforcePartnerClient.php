@@ -49,7 +49,7 @@ class SforcePartnerClient extends SforceBaseClient
     /**
      * Adds one or more new individual objects to your organization's data.
      *
-     * @param  array  $sObjects Array of one or more sObjects (up to 200) to create.
+     * @param  array  $sObjects  Array of one or more sObjects (up to 200) to create.
      */
     public function create(array $sObjects): SaveResult
     {
@@ -70,7 +70,7 @@ class SforcePartnerClient extends SforceBaseClient
      * @param  string  $type
      * @return mixed
      */
-    public function merge(stdclass $mergeRequest)
+    public function merge(stdClass $mergeRequest)
     {
         if (isset($mergeRequest->masterRecord)) {
             if (isset($mergeRequest->masterRecord->fields)) {
@@ -146,8 +146,8 @@ class SforcePartnerClient extends SforceBaseClient
      * that you use upsert instead of create because upsert is idempotent.
      * Available in the API version 7.0 and later.
      *
-     * @param  string  $ext_Id External Id
-     * @param  array  $sObjects Array of sObjects
+     * @param  string  $ext_Id  External Id
+     * @param  array  $sObjects  Array of sObjects
      */
     public function upsert(string $ext_Id, array $sObjects): UpsertResult
     {

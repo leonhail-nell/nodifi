@@ -17,8 +17,7 @@ final readonly class FinancialObjectMapping
         public Asset|Income|Expense|Liability|null $fromEntity,
         public Collection $toEntities = new Collection,
         private bool $throwUnlessValid = false,
-    ) {
-    }
+    ) {}
 
     public static function from(Asset|Income|Expense|Liability|null $entity): self
     {

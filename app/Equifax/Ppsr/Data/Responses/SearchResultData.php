@@ -21,8 +21,7 @@ class SearchResultData extends Data
         public ?string $searchCertificateFileName,
         #[DataCollectionOf(PpsrRegistrationData::class)]
         public DataCollection $registrations,
-    ) {
-    }
+    ) {}
 
     public static function fromString(string $xml): self
     {

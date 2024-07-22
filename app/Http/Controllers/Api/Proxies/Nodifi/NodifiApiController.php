@@ -50,7 +50,7 @@ abstract class NodifiApiController extends Controller
         return $this->handle($request);
     }
 
-    public function init(Request $request = null)
+    public function init(?Request $request = null)
     {
         /*
          * Note:

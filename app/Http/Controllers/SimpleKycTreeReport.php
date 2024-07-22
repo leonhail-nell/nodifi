@@ -16,8 +16,7 @@ class SimpleKycTreeReport
 
     public function __construct(
         private Client $client,
-    ) {
-    }
+    ) {}
 
     public function __invoke(ShowSimpleKycTreeReportRequest $request, KycLookup $lookup)
     {

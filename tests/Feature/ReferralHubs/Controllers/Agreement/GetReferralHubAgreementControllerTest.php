@@ -12,6 +12,7 @@ use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);

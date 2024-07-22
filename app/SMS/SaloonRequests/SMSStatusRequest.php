@@ -28,8 +28,7 @@ class SMSStatusRequest extends Request implements HasBody
 
     public function __construct(
         private readonly string $id,
-    ) {
-    }
+    ) {}
 
     public function defaultHeaders(): array
     {

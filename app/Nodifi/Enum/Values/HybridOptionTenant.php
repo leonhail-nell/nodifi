@@ -18,6 +18,4 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isNodifi(int|string $value = null)
  * @method static bool isApp(int|string $value = null)
  */
-class HybridOptionTenant extends Value
-{
-}
+class HybridOptionTenant extends Value {}

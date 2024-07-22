@@ -631,7 +631,7 @@ trait AppPDF
         if (! empty($role->kind)) {
             $fields = self::getFields();
 
-            if ($role instanceof \App\Models\Application\Person) {
+            if ($role instanceof Person) {
                 $labels = array_keys($fields['Application PDF']['Detailed Information']);
 
                 $val = null;
@@ -699,7 +699,7 @@ trait AppPDF
     {
         $addressArr = null;
 
-        if ($role instanceof \App\Models\Application\Person) {
+        if ($role instanceof Person) {
             $occupancies = $role->occupancies()
                 ->orderBy('start_date', 'desc')->get();
 

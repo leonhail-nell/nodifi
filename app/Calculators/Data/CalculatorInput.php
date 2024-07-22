@@ -20,7 +20,7 @@ abstract class CalculatorInput extends Data
     public static function fromCalculatorInputRequest(
         ?array $input,
         CalculatorType $type,
-    ): static|null {
+    ): ?static {
         if (is_null($input)) {
             return null;
         }

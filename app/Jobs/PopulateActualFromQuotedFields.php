@@ -18,8 +18,7 @@ class PopulateActualFromQuotedFields implements ShouldQueue
 
     public function __construct(
         public Loan $loan,
-    ) {
-    }
+    ) {}
 
     public function handle()
     {

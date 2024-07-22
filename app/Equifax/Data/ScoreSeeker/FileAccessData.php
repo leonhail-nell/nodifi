@@ -15,6 +15,5 @@ class FileAccessData extends Data
     public function __construct(
         #[MapInputName('fileNumber')]
         public ?string $fileAccessClientReference = null,
-    ) {
-    }
+    ) {}
 }

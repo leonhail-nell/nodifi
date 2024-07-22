@@ -18,7 +18,7 @@ it('correctly maps the commercial application', function (string $applicationTyp
 
     expect($submitApplication)->toMatchSnapshot();
     expect($submitApplication)->toHaveKey('applicants');
-    expect($submitApplication['privacy_disclosure'])->toBe((string) Yesno::yes());
+    expect($submitApplication['privacy_disclosure'])->toBe((string) YesNo::yes());
     expect($submitApplication['decision_disclosure'])->toBe((string) YesNo::yes());
 })->with([
     'Commercial_Company' => ['Commercial - Company'],

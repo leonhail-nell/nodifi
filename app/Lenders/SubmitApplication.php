@@ -106,13 +106,9 @@ abstract class SubmitApplication extends BaseApi
         return $response;
     }
 
-    protected function setRequest()
-    {
-    }
+    protected function setRequest() {}
 
-    protected function setPayload()
-    {
-    }
+    protected function setPayload() {}
 
     protected function failed(string $reason, array $context = []): void
     {

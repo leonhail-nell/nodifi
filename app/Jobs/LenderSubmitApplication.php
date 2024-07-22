@@ -22,8 +22,7 @@ class LenderSubmitApplication implements ShouldQueue
         public string $lenderClass,
         public ?User $authenticatedUser,
         public ?LenderSubmission $lenderSubmission,
-    ) {
-    }
+    ) {}
 
     public function handle(): void
     {

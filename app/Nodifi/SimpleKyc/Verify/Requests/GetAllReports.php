@@ -11,8 +11,7 @@ class GetAllReports extends Request
 {
     public function __construct(
         private string $applicationId,
-    ) {
-    }
+    ) {}
 
     public function resolveEndpoint(): string
     {

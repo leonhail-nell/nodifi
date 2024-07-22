@@ -8,9 +8,7 @@ use App\Lenders\Credentials\Credentials;
 
 abstract class CredentialsTester
 {
-    public function __construct(protected Credentials $credentials)
-    {
-    }
+    public function __construct(protected Credentials $credentials) {}
 
     abstract public function test(): bool;
 }

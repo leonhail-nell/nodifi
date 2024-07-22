@@ -12,7 +12,7 @@ use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class GetReferralHubsRequest extends FormRequest implements HasPagination, HasOpenApiSchema
+class GetReferralHubsRequest extends FormRequest implements HasOpenApiSchema, HasPagination
 {
     use Paginatable;
     use ResolvesOpenApiParameters;

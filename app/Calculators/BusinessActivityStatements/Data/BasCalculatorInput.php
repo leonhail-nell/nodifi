@@ -18,8 +18,7 @@ class BasCalculatorInput extends CalculatorInput
         public DataCollection $fiscalQuarters,
         public ?string $name = '',
         public ?string $description = '',
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(BasCalculatorRequest $request): self
     {

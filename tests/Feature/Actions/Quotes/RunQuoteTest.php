@@ -38,8 +38,8 @@ use Tests\TenantedTestCase;
  */
 class RunQuoteTest extends TenantedTestCase
 {
-    use MocksGuzzle;
     use MatchesSnapshots;
+    use MocksGuzzle;
 
     protected function setUp(): void
     {
@@ -122,9 +122,7 @@ class MockCanRunQuotes implements CanRunQuotes
 {
     use Makeable;
 
-    public function __construct(private array $params)
-    {
-    }
+    public function __construct(private array $params) {}
 
     public function quoteUser(): User
     {

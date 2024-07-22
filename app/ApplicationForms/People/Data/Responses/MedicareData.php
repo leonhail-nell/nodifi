@@ -18,8 +18,7 @@ class MedicareData extends Data
         public ?DateTimeImmutable $expiryDate,
         public string $cardPosition,
         public ?MedicareColourOfCard $cardType,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

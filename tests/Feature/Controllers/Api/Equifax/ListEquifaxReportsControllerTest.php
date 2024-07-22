@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)

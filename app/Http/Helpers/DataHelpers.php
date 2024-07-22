@@ -327,7 +327,7 @@ class DataHelpers
 
     public static function arrayIsAssociative(array $arr)
     {
-        if ([] === $arr) {
+        if ($arr === []) {
             return false;
         }
 

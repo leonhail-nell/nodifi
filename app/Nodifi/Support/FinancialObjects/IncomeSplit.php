@@ -18,8 +18,7 @@ final class IncomeSplit
 
     public function __construct(
         private Income $income,
-    ) {
-    }
+    ) {}
 
     public function split(int $percentage): self
     {

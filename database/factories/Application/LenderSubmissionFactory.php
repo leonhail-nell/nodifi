@@ -27,7 +27,7 @@ class LenderSubmissionFactory extends Factory
         ];
     }
 
-    public function withApplication(Application $application = null)
+    public function withApplication(?Application $application = null)
     {
         return $this->state(fn () => [
             'application_id' => $application ?: Application::factory(),

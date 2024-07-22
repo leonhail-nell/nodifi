@@ -23,7 +23,5 @@ class FakeMappingService extends MappingService
             });
     }
 
-    protected function runService()
-    {
-    }
+    protected function runService() {}
 }

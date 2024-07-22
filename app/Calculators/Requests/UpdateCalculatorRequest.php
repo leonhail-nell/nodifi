@@ -56,7 +56,7 @@ class UpdateCalculatorRequest extends FormRequest implements HasOpenApiSchema
                     'nullable',
                 ]),
             ],
-            'parties.*.id' => Rule::forEach(function (string|null $value, string $attribute, array $data) {
+            'parties.*.id' => Rule::forEach(function (?string $value, string $attribute, array $data) {
                 $position = Str::of($attribute)->beforeLast('.');
 
                 return [

@@ -14,6 +14,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class PaymentTerm extends Value
-{
-}
+class PaymentTerm extends Value {}

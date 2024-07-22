@@ -11,7 +11,6 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 final class SubmitApplication extends DataTransferObject
 {
-    /** @var \App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitApplication\uploadedDocuments string|null */
     public ?string $uploadedDocuments;
 
     public ProductType $productTypeId;

@@ -32,8 +32,7 @@ class EnquiryData extends Data
         public ?DataCollection $otherLenders,
         public ?ConductRating $financialConduct,
         public ?ConductRating $atoConduct,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application)
     {

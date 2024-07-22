@@ -15,6 +15,5 @@ class ProposedScenarioData extends Data
         public ?string $id,
         public bool $servicing,
         public bool $commentary,
-    ) {
-    }
+    ) {}
 }

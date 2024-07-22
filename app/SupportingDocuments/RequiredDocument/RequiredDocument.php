@@ -19,8 +19,7 @@ abstract class RequiredDocument implements Arrayable
         public readonly Application|Asset|Person $owner,
         public readonly ?Collection $documents = new Collection,
         public readonly ?Person $primaryPerson = new Person,
-    ) {
-    }
+    ) {}
 
     abstract public function category(): string;
 

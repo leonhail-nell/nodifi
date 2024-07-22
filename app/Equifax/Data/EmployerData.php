@@ -15,8 +15,7 @@ class EmployerData extends Data
         #[Hidden]
         public EmploymentType $type,
         public ?string $name = null,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

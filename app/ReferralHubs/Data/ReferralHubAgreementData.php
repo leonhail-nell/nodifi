@@ -28,8 +28,7 @@ class ReferralHubAgreementData extends Data
         public readonly CarbonInterface|Optional $terminatedAt,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees> $fees */
         public readonly Collection $fees,
-    ) {
-    }
+    ) {}
 
     public static function fromReferralHubAgreement(ReferralHubAgreement $agreement): static
     {

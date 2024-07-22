@@ -20,8 +20,7 @@ class Place extends Data
         public string $formattedAddress,
         #[DataCollectionOf(AddressComponent::class)]
         public DataCollection $addressComponents,
-    ) {
-    }
+    ) {}
 
     public function component(string $type): ?AddressComponent
     {

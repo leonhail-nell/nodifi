@@ -18,8 +18,7 @@ class CreateApplication extends Request
         private string $acn,
         private ApplicationResponseType $responseType = ApplicationResponseType::Verbose,
         private ?string $pcn = null,
-    ) {
-    }
+    ) {}
 
     public function resolveEndpoint(): string
     {

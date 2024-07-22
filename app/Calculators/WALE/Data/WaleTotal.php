@@ -13,6 +13,5 @@ class WaleTotal extends Data
     public function __construct(
         public float $totalYearsByIncome,
         public float $totalYearsByArea,
-    ) {
-    }
+    ) {}
 }

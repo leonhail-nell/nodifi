@@ -240,7 +240,7 @@ abstract class SalesforcePush
         ])->save();
     }
 
-    public function failed(string $reason = null, string $salesforceObj = 'Lead'): void
+    public function failed(?string $reason = null, string $salesforceObj = 'Lead'): void
     {
         if (in_array($salesforceObj, ['Lead', 'Opportunity'])) {
             $this->application->update([

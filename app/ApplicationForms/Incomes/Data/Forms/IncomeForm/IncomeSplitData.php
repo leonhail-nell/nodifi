@@ -18,8 +18,7 @@ class IncomeSplitData extends Data
         public ?bool $splitRentalIncome,
         public IncomeSplitApplicantData $primaryPerson,
         public IncomeSplitApplicantData $secondaryPerson,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

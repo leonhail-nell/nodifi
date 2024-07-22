@@ -14,8 +14,7 @@ class UserListData extends Data
         public string $name,
         public string $username,
         public string $email,
-    ) {
-    }
+    ) {}
 
     public static function fromUser(User $user): UserListData
     {

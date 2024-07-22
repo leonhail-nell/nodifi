@@ -11,8 +11,7 @@ class TextData extends Data
     public function __construct(
         public string $text = '',
         public bool $enabled = true,
-    ) {
-    }
+    ) {}
 
     public static function rules(): array
     {

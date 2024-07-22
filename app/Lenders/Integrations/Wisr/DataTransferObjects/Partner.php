@@ -15,8 +15,7 @@ readonly class Partner implements Arrayable
         public bool $isSuspended,
         public string $partnerCompanyId,
         public string $bdm,
-    ) {
-    }
+    ) {}
 
     public function toArray(): array
     {

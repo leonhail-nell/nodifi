@@ -26,16 +26,16 @@ class StateMethod
     use ApplicationTargetMethod;
     use B2bEnableSubmitMethod;
     use B2bEnableSubmitWithoutQuoteStepMethod;
+    use DoesApplicantHaveAccountantReferenceMethod;
+    use DoesApplicantHaveCreditCardOrPersonalLoanMethod;
     use EvaluateConditionsMethod;
     use includeIndicativeQuoteForB2BCommercialMethod;
     use includeIndicativeQuoteForB2BConsumerMethod;
     use includePreferenceAndPrioritiesForB2BConsumerMethod;
     use includeReferencesForB2BConsumerBidMethod;
     use IsApplicationLoanTypeSecuredMethod;
-    use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
-    use DoesApplicantHaveAccountantReferenceMethod;
-    use DoesApplicantHaveCreditCardOrPersonalLoanMethod;
     use IsApplicationTypeCommercialMethod;
+    use IsApplicationTypeConsumerIndividualNonBorrowingSpouseMethod;
     use IsApplicationTypeConsumerMethod;
     use IsDebtConsolidationMethod;
 

@@ -76,12 +76,6 @@ jobs:
           cp .env.example .env
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
-      - name: Pint Cache
-        uses: actions/cache@v3
-        with:
-          path: pint.cache
-          key: ${{ runner.os }}-pint-${{ hashFiles('**/composer.lock') }}
-          restore-keys: ${{ runner.os }}-pint-
       - name: Run Pint
         run: |
           composer check-style

@@ -57,8 +57,8 @@ it('should have expanded attribute to one when lead expand service is ran', func
         ]);
 });
 
-it('should validate lead required fields', function (string $databaseField, string $payloadField, string $applicationType = null) {
-    /** @var \App\Models\Application\Lead $lead */
+/** @var \App\Models\Application\Lead $lead */
+it('should validate lead required fields', function (string $databaseField, string $payloadField, ?string $applicationType = null) {
     $lead = Lead::factory()->create(array_merge([
         'application_type' => ApplicationType::consumerIndividual()->value,
         'loan_type' => LoanType::assetFinance()->value,

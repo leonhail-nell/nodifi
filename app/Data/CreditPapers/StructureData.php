@@ -13,6 +13,5 @@ class StructureData extends Data
         public bool $annualisedDataComments = true,
         public bool $financialAnalysis = true,
         public bool $treeStructure = true,
-    ) {
-    }
+    ) {}
 }

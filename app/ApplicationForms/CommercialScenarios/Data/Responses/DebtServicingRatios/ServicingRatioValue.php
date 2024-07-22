@@ -13,6 +13,5 @@ class ServicingRatioValue extends Data
     public function __construct(
         public string $year,
         public string $data,
-    ) {
-    }
+    ) {}
 }

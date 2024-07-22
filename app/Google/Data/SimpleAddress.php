@@ -21,8 +21,7 @@ class SimpleAddress extends Data
         #[MapInputName('place_id')]
         public string $placeId,
         public string $description,
-    ) {
-    }
+    ) {}
 
     public static function openApiSchema(): Schema
     {

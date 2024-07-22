@@ -20,9 +20,7 @@ class AutocompleteRequest extends Request
 
     protected Method $method = Method::GET;
 
-    public function __construct(protected string $addressFragment)
-    {
-    }
+    public function __construct(protected string $addressFragment) {}
 
     public function resolveEndpoint(): string
     {

@@ -15,6 +15,5 @@ class NotificationData extends Data
         public NotificationType $type,
         public string $title,
         public string $message,
-    ) {
-    }
+    ) {}
 }

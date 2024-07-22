@@ -12,6 +12,4 @@ use Spatie\Enum\Enum;
  * @method static bool isDirty(int|string $value = null)
  * @method static bool isValid(int|string $value = null)
  */
-class FlowStepValue extends Enum
-{
-}
+class FlowStepValue extends Enum {}

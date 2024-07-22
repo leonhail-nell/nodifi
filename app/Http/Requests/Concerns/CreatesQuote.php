@@ -255,7 +255,7 @@ trait CreatesQuote
         return $this->input('template') === true ? 1 : 0;
     }
 
-    private function getBrokerageMethod(?string $method): BrokerageMethod|null
+    private function getBrokerageMethod(?string $method): ?BrokerageMethod
     {
         return match ($method) {
             'preferredRate' => null,

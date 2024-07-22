@@ -17,8 +17,8 @@ use Illuminate\Validation\Rule;
 class AddConnectorRequest extends FormRequest implements HasOpenApiSchema
 {
     use AuthorizesAfterValidation;
-    use TestsCredentials;
     use ResolvesOpenApiSchema;
+    use TestsCredentials;
 
     public function authorizeValidated()
     {

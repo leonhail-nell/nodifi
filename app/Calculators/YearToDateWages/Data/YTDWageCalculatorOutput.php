@@ -15,6 +15,5 @@ class YTDWageCalculatorOutput extends Data
         public Money $amountPerCycle,
         public Money $annualisedAmount,
         public Money $ytdMonthly,
-    ) {
-    }
+    ) {}
 }

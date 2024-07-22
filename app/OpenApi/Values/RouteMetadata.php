@@ -29,8 +29,7 @@ readonly class RouteMetadata
         public Collection $responses,
         public ?Tag $tag = null,
         public ?Authentication $authentication = null,
-    ) {
-    }
+    ) {}
 
     public static function fromRoute(Route $route)
     {

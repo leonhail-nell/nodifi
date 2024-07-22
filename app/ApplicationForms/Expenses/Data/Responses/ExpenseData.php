@@ -28,8 +28,7 @@ class ExpenseData extends Data
         public Money $amount,
         public Frequency $frequency,
         public Money $monthlyAmount,
-    ) {
-    }
+    ) {}
 
     public static function fromExpense(Expense $expense): self
     {

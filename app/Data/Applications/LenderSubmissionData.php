@@ -24,8 +24,7 @@ class LenderSubmissionData extends Data
         public LenderData $lender,
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
-    ) {
-    }
+    ) {}
 
     public static function fromLenderSubmission(LenderSubmission $lenderSubmission): self
     {

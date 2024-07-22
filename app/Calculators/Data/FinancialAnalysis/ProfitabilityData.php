@@ -25,8 +25,7 @@ class ProfitabilityData extends Data
         public string $comments,
         #[DataCollectionOf(Profitability::class)]
         public DataCollection $data,
-    ) {
-    }
+    ) {}
 
     public static function fromFinancialAnalysis(
         FinancialAnalysis $analysis,

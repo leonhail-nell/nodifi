@@ -11,8 +11,7 @@ class PreviousEnquiryResponse extends Data
 {
     public function __construct(
         public PdfData $data,
-    ) {
-    }
+    ) {}
 
     public static function fromString(string $xml): self
     {

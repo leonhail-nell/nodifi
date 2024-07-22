@@ -13,6 +13,5 @@ abstract class SearchRequest extends Request
 
     public function __construct(
         protected readonly string $searchTerm,
-    ) {
-    }
+    ) {}
 }

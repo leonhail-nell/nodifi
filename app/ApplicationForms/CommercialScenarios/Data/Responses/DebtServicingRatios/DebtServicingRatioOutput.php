@@ -25,8 +25,7 @@ class DebtServicingRatioOutput extends Data
         public DataCollection $commitments,
         public ServicingExercise $surplusOrDeficit,
         public ServicingRatios $proposedServicingRatios,
-    ) {
-    }
+    ) {}
 
     public static function fromDebtServicingRatios(DebtServicingRatios $debtServicingRatio): self
     {

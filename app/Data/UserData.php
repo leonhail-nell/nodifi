@@ -23,8 +23,7 @@ class UserData extends Data
         public UserSettingData $userSettings,
         public ?GroupData $defaultGroup,
         public UserFeatureData $features,
-    ) {
-    }
+    ) {}
 
     public static function fromUser(User $user): UserData
     {

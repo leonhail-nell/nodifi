@@ -51,9 +51,9 @@ class SforceEnterpriseClient extends SforceBaseClient
     /**
      * Adds one or more new individual objects to your organization's data.
      *
-     * @param  array  $sObjects Array of one or more sObjects (up to 200) to create.
-     * @param  AssignmentRuleHeader  $assignment_header is optional.  Defaults to NULL
-     * @param  MruHeader  $mru_header is optional.  Defaults to NULL
+     * @param  array  $sObjects  Array of one or more sObjects (up to 200) to create.
+     * @param  AssignmentRuleHeader  $assignment_header  is optional.  Defaults to NULL
+     * @param  MruHeader  $mru_header  is optional.  Defaults to NULL
      */
     public function create(array $sObjects, $type): SaveResult
     {
@@ -83,10 +83,10 @@ class SforceEnterpriseClient extends SforceBaseClient
      * Updates one or more new individual objects to your organization's data.
      *
      * @param array sObjects    Array of sObjects
-     * @param  AssignmentRuleHeader  $assignment_header is optional.  Defaults to NULL
-     * @param  MruHeader  $mru_header is optional.  Defaults to NULL
+     * @param  AssignmentRuleHeader  $assignment_header  is optional.  Defaults to NULL
+     * @param  MruHeader  $mru_header  is optional.  Defaults to NULL
      */
-    public function update($sObjects, $type, AssignmentRuleHeader $assignment_header = null, MruHeader $mru_header = null): UpdateResult
+    public function update($sObjects, $type, ?AssignmentRuleHeader $assignment_header = null, ?MruHeader $mru_header = null): UpdateResult
     {
         $arg = new stdClass;
         $arg->sObjects = [];
@@ -117,9 +117,9 @@ class SforceEnterpriseClient extends SforceBaseClient
      * that you use upsert instead of create because upsert is idempotent.
      * Available in the API version 7.0 and later.
      *
-     * @param  string  $ext_Id External Id
-     * @param  array  $sObjects Array of sObjects
-     * @param  string  $type The type of objects being upserted.
+     * @param  string  $ext_Id  External Id
+     * @param  array  $sObjects  Array of sObjects
+     * @param  string  $type  The type of objects being upserted.
      */
     public function upsert(string $ext_Id, array $sObjects, string $type = 'Contact'): UpsertResult
     {
@@ -151,7 +151,7 @@ class SforceEnterpriseClient extends SforceBaseClient
     /**
      * Merge records.
      */
-    public function merge(stdclass $mergeRequest, string $type): unknown
+    public function merge(stdClass $mergeRequest, string $type): unknown
     {
         $mergeRequest->masterRecord = new SoapVar($mergeRequest->masterRecord, SOAP_ENC_OBJECT, $type,
             $this->namespace);

@@ -15,8 +15,7 @@ class ReferralHubOwnedAgreementData extends Data
         public readonly ReferralHubData $hub,
         public readonly ReferralHubAgreementTermsData $terms,
         public readonly ReferralHubAgreementData $agreement,
-    ) {
-    }
+    ) {}
 
     public static function fromReferralHubAgreement(
         ReferralHubAgreement $agreement,

@@ -17,10 +17,10 @@ use App\Rules\UserAccessible;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class ListReferralsRequest extends FormRequest implements HasPagination, HasApplicationFilters, HasOpenApiSchema
+class ListReferralsRequest extends FormRequest implements HasApplicationFilters, HasOpenApiSchema, HasPagination
 {
-    use Paginatable;
     use FiltersApplications;
+    use Paginatable;
     use ResolvesOpenApiParameters;
 
     public function rules(): array

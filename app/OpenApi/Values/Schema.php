@@ -12,8 +12,7 @@ readonly class Schema
     public function __construct(
         private Collection $properties,
         private string $name = '',
-    ) {
-    }
+    ) {}
 
     public function getName(): string
     {

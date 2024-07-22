@@ -16,8 +16,7 @@ class ExpenseData extends Data
     public function __construct(
         public Money $paymentAmount,
         public ?Frequency $paymentFrequency,
-    ) {
-    }
+    ) {}
 
     public static function fromExpense(Expense $expense): self
     {

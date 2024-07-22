@@ -22,8 +22,7 @@ class WhatIfScoreData extends Data
         public ScorecardIdData $requestedScores,
         #[WithoutValidation]
         public EnquiryData $enquiry,
-    ) {
-    }
+    ) {}
 
     public static function fromArray(ScoreSeekerFormRequest $request): self
     {

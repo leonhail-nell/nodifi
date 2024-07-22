@@ -19,8 +19,7 @@ class CitizenshipInformationData extends Data
         public ?Country $secondaryCountryOfCitizenship,
         public ?DateTimeImmutable $visaExpiryDate,
         public ?Visa $visaType,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person)
     {

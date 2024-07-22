@@ -24,7 +24,7 @@ use RuntimeException;
 /**
  * @mixin \Brick\Money\Money
  *
- * @method static \App\Nodifi\Money\Money make(\App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null $amount, $roundingMode = RoundingMode::HALF_EVEN)
+ * @method static \App\Nodifi\Money\Money make(\App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null $amount, \Brick\Math\RoundingMode $roundingMode = RoundingMode::HALF_EVEN)
  */
 class Money extends AbstractMoney implements HasOpenApiSchema
 {
@@ -35,10 +35,12 @@ class Money extends AbstractMoney implements HasOpenApiSchema
     private BaseMoney $money;
 
     /**
-     * @param  \App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null  $amount
+     * @param  \App\Nodifi\Money\Money|\Brick\Money\Money|array{amount: string, currency: string}|int|float|null  $amount
      */
-    public function __construct($amount, $roundingMode = RoundingMode::HALF_EVEN)
-    {
+    public function __construct(
+        Money|BaseMoney|array|string|int|float|null $amount,
+        RoundingMode $roundingMode = RoundingMode::HALF_EVEN,
+    ) {
         $amount = BigNumber::of(match (true) {
             is_null($amount) => 0,
             $amount instanceof AbstractMoney => $amount->getAmount(),
@@ -49,11 +51,10 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         $this->money = BaseMoney::of($amount, Currency::of('AUD'), roundingMode: $roundingMode);
     }
 
-    /**
-     * @param  \App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null  $amount
-     */
-    public static function makeWhen($amount, $roundingMode = RoundingMode::HALF_EVEN): ?self
-    {
+    public static function makeWhen(
+        Money|BaseMoney|string|int|float|null $amount,
+        RoundingMode $roundingMode = RoundingMode::HALF_EVEN,
+    ): ?self {
         return filled($amount) ? self::make($amount, $roundingMode) : null;
     }
 
@@ -68,8 +69,10 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         }, $this->getAmount()));
     }
 
-    public function dividedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): Money
-    {
+    public function dividedBy(
+        BigNumber|int|float|string $that,
+        RoundingMode $roundingMode = RoundingMode::HALF_EVEN,
+    ): Money {
         return static::make($this->money->dividedBy($that, $roundingMode));
     }
 
@@ -83,13 +86,17 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         return $this->money;
     }
 
-    public function minus(AbstractMoney|BigNumber|int|float|string $that, int $roundingMode = RoundingMode::UNNECESSARY): Money
-    {
+    public function minus(
+        AbstractMoney|BigNumber|int|float|string $that,
+        RoundingMode $roundingMode = RoundingMode::UNNECESSARY,
+    ): Money {
         return static::make($this->money->minus($that, $roundingMode));
     }
 
-    public function multipliedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): Money
-    {
+    public function multipliedBy(
+        BigNumber|int|float|string $that,
+        RoundingMode $roundingMode = RoundingMode::HALF_EVEN,
+    ): Money {
         return static::make($this->money->multipliedBy($that, $roundingMode));
     }
 
@@ -108,8 +115,12 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         )->getAmount()->__toString();
     }
 
-    public function percentageOf(Money $divisor, int $scale = 2, int $roundingMode = RoundingMode::HALF_UP, bool $throwZeroException = false): BigDecimal
-    {
+    public function percentageOf(
+        Money $divisor,
+        int $scale = 2,
+        RoundingMode $roundingMode = RoundingMode::HALF_UP,
+        bool $throwZeroException = false,
+    ): BigDecimal {
         if ($this->money->getCurrency() !== $divisor->getCurrency()) {
             throw new InvalidArgumentException('Currencies must be identical');
         }

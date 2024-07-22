@@ -22,8 +22,7 @@ class FacilityData extends Data
         public string $lender = '',
         /** @var string[] */
         public array $securedBy = [],
-    ) {
-    }
+    ) {}
 
     public function proposedRepaymentInYears(): Money
     {

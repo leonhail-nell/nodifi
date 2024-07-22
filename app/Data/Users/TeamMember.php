@@ -22,8 +22,7 @@ class TeamMember extends Data
         public string $phone,
         public string $address,
         public string $photo,
-    ) {
-    }
+    ) {}
 
     public static function fromUser(User $user)
     {

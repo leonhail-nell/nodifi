@@ -18,9 +18,7 @@ class MoveDocumentToPartnerFolder implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    public function __construct(private readonly Person $person, private readonly SignRequest $request)
-    {
-    }
+    public function __construct(private readonly Person $person, private readonly SignRequest $request) {}
 
     public function handle(Box $box)
     {

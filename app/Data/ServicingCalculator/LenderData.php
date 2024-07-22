@@ -17,8 +17,7 @@ class LenderData extends Data
         public string $logo,
         public bool $serviceable,
         public MoneyData $surplus,
-    ) {
-    }
+    ) {}
 
     public static function fromServiceabilityResult(Calculator $result): self
     {

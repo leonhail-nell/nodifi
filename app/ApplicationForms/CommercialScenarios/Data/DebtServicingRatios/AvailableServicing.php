@@ -18,8 +18,7 @@ class AvailableServicing extends Data
         public Money $depreciation,
         public Money $interest,
         public Money $ownersSalaryAdjustments,
-    ) {
-    }
+    ) {}
 
     public static function fromScorecardAndYear(Scorecard $scorecard, string $year): self
     {

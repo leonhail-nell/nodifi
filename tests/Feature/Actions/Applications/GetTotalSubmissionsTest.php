@@ -14,9 +14,7 @@ use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Http\Request;
 use Tests\TenantedTestCase;
 
-class GetTotalSubmissionsTestRequest extends ListApplicationsRequest
-{
-}
+class GetTotalSubmissionsTestRequest extends ListApplicationsRequest {}
 
 /**
  * @group Applications

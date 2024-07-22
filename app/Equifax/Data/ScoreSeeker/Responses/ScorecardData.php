@@ -19,8 +19,7 @@ class ScorecardData extends Data
 
         #[DataCollectionOf(ScoreData::class)]
         public DataCollection $scores,
-    ) {
-    }
+    ) {}
 
     public static function fromString(string $xml): self
     {

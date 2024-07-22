@@ -23,9 +23,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    public function __construct(public Lead $lead)
-    {
-    }
+    public function __construct(public Lead $lead) {}
 
     public function handle(Client $salesforce): void
     {

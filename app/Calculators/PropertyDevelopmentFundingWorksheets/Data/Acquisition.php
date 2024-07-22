@@ -15,6 +15,5 @@ class Acquisition extends Data
         public IndividualCost $acquisitionCosts,
         public IndividualCost $approvalCosts,
         public IndividualCost $otherCosts,
-    ) {
-    }
+    ) {}
 }

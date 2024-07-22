@@ -41,7 +41,7 @@ abstract class TestCase extends BaseTestCase
         });
     }
 
-    public function assertSignedRoute(string $actual, string $name = null, array $parameters = []): self
+    public function assertSignedRoute(string $actual, ?string $name = null, array $parameters = []): self
     {
         $request = Request::create($actual);
 

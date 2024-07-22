@@ -24,8 +24,7 @@ class SubmitPreviousEnquiry implements ShouldQueue
 
     public function __construct(
         public EquifaxReport $equifaxReport,
-    ) {
-    }
+    ) {}
 
     public function handle()
     {

@@ -20,8 +20,7 @@ class EntityStructures extends Component
     public function __construct(
         private CreditPaper $creditPaper,
         private PartTree $partTree,
-    ) {
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {

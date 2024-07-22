@@ -25,8 +25,7 @@ class TokenObserver
         private TwoFactorAuthenticationProvider $provider,
         private EnableTwoFactorAuthentication $enableTwoFactorAuthentication,
         private ConfirmTwoFactor $confirmTwoFactor,
-    ) {
-    }
+    ) {}
 
     public function created(Token $token)
     {

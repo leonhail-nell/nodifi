@@ -11,7 +11,7 @@ use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
 use App\Nodifi\Support\PartTree\PartTree;
 
-class CreditPaperDocument implements Document, CanGeneratePdf
+class CreditPaperDocument implements CanGeneratePdf, Document
 {
     const DEFAULT_COLOUR = '#327E73';
 

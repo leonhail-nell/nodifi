@@ -26,8 +26,7 @@ class ServicingExerciseData extends Data
         public string $label,
         #[DataCollectionOf(ServicingExerciseValue::class)]
         public DataCollection $values,
-    ) {
-    }
+    ) {}
 
     /**
      * @param \Illuminate\Support\Collection<array-key, \App\Nodifi\Money\Money>

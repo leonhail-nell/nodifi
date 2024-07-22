@@ -19,8 +19,7 @@ class Connector extends Data implements HasOpenApiSchema
         public string $id,
         public string $ownerUserId,
         public ConnectorType $type,
-    ) {
-    }
+    ) {}
 
     public static function fromConnector(ConnectorModel $connector): self
     {

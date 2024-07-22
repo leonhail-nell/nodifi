@@ -10,6 +10,4 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isACL(int|string $value = null)
  * @method static bool isCRN(int|string $value = null)
  */
-class LicenceType extends Enum
-{
-}
+class LicenceType extends Enum {}

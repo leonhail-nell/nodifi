@@ -4,6 +4,4 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAss
 
 use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class FundsDisbursement extends LixiDataTransferObject
-{
-}
+class FundsDisbursement extends LixiDataTransferObject {}

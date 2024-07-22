@@ -12,6 +12,4 @@ use Spatie\Enum\Enum;
  * @method static bool isBroker(int|string $value = null)
  * @method static bool isDirect(int|string $value = null)
  */
-class Channel extends Enum
-{
-}
+class Channel extends Enum {}

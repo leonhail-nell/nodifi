@@ -14,8 +14,7 @@ class IncomeSplitApplicantData extends Data
     public function __construct(
         public ?Money $amount,
         public ?int $percentage,
-    ) {
-    }
+    ) {}
 
     public static function rules()
     {

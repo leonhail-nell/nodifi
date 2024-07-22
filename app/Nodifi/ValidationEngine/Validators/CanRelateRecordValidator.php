@@ -105,7 +105,7 @@ class CanRelateRecordValidator extends Validator
 
         if ($groups && $user->canRead('group', $resource)) {
             foreach ($this->recordIds as $userKey => $userId) {
-                $groupUser = \App\User::where('id', $userId)->first()->groups()->pluck('id')->toArray();
+                $groupUser = User::where('id', $userId)->first()->groups()->pluck('id')->toArray();
                 if ($groupUser) {
                     foreach ($groupUser as $groupKey => $groupId) {
                         if (! in_array($groupId, $groups)) {

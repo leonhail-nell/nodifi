@@ -17,8 +17,7 @@ class SnappyGenerator implements PdfGeneratorInterface
     public function __construct(
         private PdfWrapper $snappyPdf,
         private Factory $view,
-    ) {
-    }
+    ) {}
 
     public function generate(Document&CanGeneratePdf $document): string
     {

@@ -16,8 +16,7 @@ class IdInformationData extends Data
         public MedicareData $medicare,
         public PassportData $passport,
         public ProofOfAgeData $proofOfAge,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

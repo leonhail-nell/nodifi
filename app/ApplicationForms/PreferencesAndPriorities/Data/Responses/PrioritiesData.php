@@ -15,8 +15,7 @@ class PrioritiesData extends Data
         /** @var array<\App\Enums\ConsumerAsset\CustomerPriority> */
         public array $customerPriorities,
         public string $otherCustomerPriorities,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

@@ -14,6 +14,5 @@ class AppMetrics extends Data
         public Metric $applications,
         public Metric $settlements,
         public Metric $conversions,
-    ) {
-    }
+    ) {}
 }

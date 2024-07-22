@@ -15,8 +15,7 @@ class ReferrerData extends Data
         public string $id,
         public string $name,
         public string $email,
-    ) {
-    }
+    ) {}
 
     public static function fromUser(User $user): self
     {

@@ -35,8 +35,7 @@ class PropertyBuilder
     public function __construct(
         private string $name,
         private PropertyType $propertyType,
-    ) {
-    }
+    ) {}
 
     public function schema(Schema|string $schema): self
     {

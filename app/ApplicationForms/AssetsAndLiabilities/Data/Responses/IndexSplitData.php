@@ -19,8 +19,7 @@ class IndexSplitData extends Data
         public Money $owing,
         public Money $monthlyExpense,
         public bool $toBePaidOut,
-    ) {
-    }
+    ) {}
 
     public static function fromLiability(Liability $liability): self
     {

@@ -74,33 +74,33 @@ beforeEach(function () {
     $spv1Part = AddApplicationPart::make($this->application)
         ->add($this->spv1 = Business::factory()->trust()->create())
         ->toLoan()
-        ->as(kinds\Part::specialPurposeVehicle())
+        ->as(Kinds\Part::specialPurposeVehicle())
         ->save();
 
     $partnerIndividualSpvPart = AddApplicationPart::make($this->application)
         ->add($partnerIndividual)
         ->to($this->spv1)
-        ->as(kinds\Part::trustee())
+        ->as(Kinds\Part::trustee())
         ->save();
 
     // Special purpose vehicle 2.
     $spv2Part = AddApplicationPart::make($this->application)
         ->add($spv2 = Business::factory()->trust()->create())
         ->toLoan()
-        ->as(kinds\Part::specialPurposeVehicle())
+        ->as(Kinds\Part::specialPurposeVehicle())
         ->save();
 
     $partnerTrustSpvPart = AddApplicationPart::make($this->application)
         ->add($this->partnerTrust2)
         ->to($spv2)
-        ->as(kinds\Part::partner())
+        ->as(Kinds\Part::partner())
         ->save();
 
     // Key contact.
     $keyContactPart = AddApplicationPart::make($this->application)
         ->add($this->keyContact = Person::factory()->create())
         ->toLoan()
-        ->as(kinds\Part::keyContact())
+        ->as(Kinds\Part::keyContact())
         ->save();
 });
 

@@ -16,8 +16,7 @@ class MoneyData extends Data
     public function __construct(
         public string $value,
         public string $currency,
-    ) {
-    }
+    ) {}
 
     public static function fromValue(Money|int|float|null $value): MoneyData
     {

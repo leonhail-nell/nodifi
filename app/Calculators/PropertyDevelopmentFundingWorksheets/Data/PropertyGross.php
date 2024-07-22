@@ -14,8 +14,7 @@ class PropertyGross extends Data
     public function __construct(
         public int $index,
         public Money $grossValue,
-    ) {
-    }
+    ) {}
 
     public static function fromPropertyData(PropertyData $property): self
     {

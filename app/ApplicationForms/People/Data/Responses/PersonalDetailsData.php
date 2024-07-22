@@ -29,8 +29,7 @@ class PersonalDetailsData extends Data
         public ?KindData $employmentType,
         public ?DateTimeImmutable $employmentStartDate,
         public ?EmploymentJobStatus $employmentJobStatus,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

@@ -17,8 +17,7 @@ class FileBodyData extends BodyData
         public EnquiryHeaderData $enquiryHeader,
         #[WithoutValidation]
         public BureauReferenceData $enquiryData,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(EquifaxApplyFormRequest $request): static
     {

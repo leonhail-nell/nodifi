@@ -16,8 +16,7 @@ class Introduction extends Component
 
     public function __construct(
         private CreditPaper $creditPaper,
-    ) {
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {

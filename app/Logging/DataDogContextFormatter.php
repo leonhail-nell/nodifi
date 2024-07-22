@@ -5,14 +5,14 @@ namespace App\Logging;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Log\Logger;
 use Illuminate\Support\Arr;
+
 use function DDTrace\current_context; // @phpstan-ignore-line
 
 class DataDogContextFormatter
 {
     public function __construct(
         protected Application $application,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Logger $logger)
     {

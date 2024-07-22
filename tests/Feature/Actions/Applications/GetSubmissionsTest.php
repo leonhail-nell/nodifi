@@ -17,9 +17,7 @@ use Illuminate\Http\Request;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-class GetSubmissionsTestRequest extends ListApplicationsRequest
-{
-}
+class GetSubmissionsTestRequest extends ListApplicationsRequest {}
 
 /**
  * @group Applications

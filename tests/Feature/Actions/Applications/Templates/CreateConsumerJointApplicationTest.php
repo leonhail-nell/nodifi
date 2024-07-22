@@ -24,8 +24,8 @@ use Tests\TenantedTestCase;
  */
 class CreateConsumerJointApplicationTest extends TenantedTestCase
 {
-    use InvokesActions;
     use AssertsApplications;
+    use InvokesActions;
 
     private CreateConsumerJointApplication $action;
 

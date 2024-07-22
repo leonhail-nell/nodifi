@@ -51,8 +51,7 @@ class ApplicationData extends Data
         public MoneyData $totalMonthlyIncome,
         public MoneyData $totalMonthlySurplus,
         public string $notes,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

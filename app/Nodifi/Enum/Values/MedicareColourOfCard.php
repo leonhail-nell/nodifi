@@ -16,6 +16,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class MedicareColourOfCard extends Value
-{
-}
+class MedicareColourOfCard extends Value {}

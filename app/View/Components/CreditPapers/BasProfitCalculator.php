@@ -18,8 +18,7 @@ class BasProfitCalculator extends Component
         private ?string $calculatorName = null,
         private ?string $calculatorId = null,
         private ?string $logoPath = null,
-    ) {
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {

@@ -16,6 +16,5 @@ class Lease extends Data
         public ?string $address = '',
         public ?string $lettableArea = '',
         public ?string $remainingTerm = '',
-    ) {
-    }
+    ) {}
 }

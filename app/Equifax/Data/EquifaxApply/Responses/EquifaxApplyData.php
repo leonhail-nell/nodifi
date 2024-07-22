@@ -14,8 +14,7 @@ class EquifaxApplyData extends Data
 {
     public function __construct(
         public ?string $equifaxId,
-    ) {
-    }
+    ) {}
 
     public static function fromEquifaxApply(string $xml): static
     {

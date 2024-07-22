@@ -21,8 +21,7 @@ class SmsMessageData extends Data
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
         public CarbonInterface $deliveredAt,
         public SmsStatus $status,
-    ) {
-    }
+    ) {}
 
     public static function fromSmsMessage(SmsMessage $sms): self
     {

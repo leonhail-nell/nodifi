@@ -11,7 +11,7 @@ use App\User;
 
 class ApplicationPolicy
 {
-    public function before(User $user, string $ability): bool|null
+    public function before(User $user, string $ability): ?bool
     {
         if ($user->hasRole([RoleName::Admin, RoleName::TenantAppManager])) {
             return true;

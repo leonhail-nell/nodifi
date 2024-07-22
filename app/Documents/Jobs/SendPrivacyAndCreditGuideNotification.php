@@ -21,9 +21,7 @@ class SendPrivacyAndCreditGuideNotification implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    public function __construct(public readonly Models\PrivacyDisclosure $privacyDisclosure)
-    {
-    }
+    public function __construct(public readonly Models\PrivacyDisclosure $privacyDisclosure) {}
 
     public function handle(SMS $sms)
     {

@@ -47,15 +47,9 @@ abstract class RunQuote extends BaseApi
         return $response->dto()->toArray();
     }
 
-    protected function setRequest()
-    {
-    }
+    protected function setRequest() {}
 
-    protected function setPayload()
-    {
-    }
+    protected function setPayload() {}
 
-    protected function failed(string $reason, array $context = []): void
-    {
-    }
+    protected function failed(string $reason, array $context = []): void {}
 }

@@ -28,8 +28,7 @@ class CashFlowData extends Data
         public DataCollection $cashFlowData,
         #[DataCollectionOf(FinancialAnalysisCashRatio::class)]
         public DataCollection $cashRatioData,
-    ) {
-    }
+    ) {}
 
     public static function fromFinancialAnalysis(
         FinancialAnalysis $analysis,

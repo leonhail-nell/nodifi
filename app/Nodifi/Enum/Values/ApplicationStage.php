@@ -120,6 +120,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class ApplicationStage extends Value
-{
-}
+class ApplicationStage extends Value {}

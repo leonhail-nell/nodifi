@@ -16,8 +16,7 @@ class RequestSearchCertificateData extends Data
         public string $customersRequestMessageId,
         public array $customersUserDefinedFields,
         public string $searchNumber,
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrDetailModel(PpsrDetail $ppsrDetail): self
     {

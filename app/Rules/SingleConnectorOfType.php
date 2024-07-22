@@ -12,8 +12,7 @@ class SingleConnectorOfType implements ValidationRule
 {
     public function __construct(
         protected Request $request,
-    ) {
-    }
+    ) {}
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

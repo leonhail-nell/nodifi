@@ -17,8 +17,7 @@ class LeadPurchase extends Data
         public ?string $make = null,
         public ?string $model = null,
         public ?string $variant = null,
-    ) {
-    }
+    ) {}
 
     public static function fromLead(Lead $lead): static
     {

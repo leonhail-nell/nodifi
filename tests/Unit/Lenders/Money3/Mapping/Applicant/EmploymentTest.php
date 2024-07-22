@@ -152,9 +152,6 @@ it('correctly maps occupation enum', function (
     expect((string) $employment->occupation)->toBe($expected);
 })->with('occupationProvider');
 
-dataset('employerNameProvider', function () {
-});
-
 dataset('occupationProvider', function () {
     yield 'Security Guard: Armed' => [
         fn () => Occupation::securityGuardArmed(),

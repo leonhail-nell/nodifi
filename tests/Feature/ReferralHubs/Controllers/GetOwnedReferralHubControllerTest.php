@@ -11,6 +11,7 @@ use App\ReferralHubs\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);

@@ -15,7 +15,7 @@ class SaveOccupancyForPerson
         Person $person,
         Application $application,
         UpdateOccupancyData $occupancyData,
-        Occupancy $occupancy = null,
+        ?Occupancy $occupancy = null,
     ): Occupancy {
         $occupancy ??= Occupancy::create();
         $occupancy->person()->associate($person)

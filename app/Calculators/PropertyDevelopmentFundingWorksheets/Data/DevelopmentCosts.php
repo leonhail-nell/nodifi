@@ -15,6 +15,5 @@ class DevelopmentCosts extends Data
         public Development $development,
         public IndividualCost $gst,
         public IndividualCost $capitalisedInterest,
-    ) {
-    }
+    ) {}
 }

@@ -17,8 +17,7 @@ class GetKilometersAdjustment
         private Client $client,
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \App\Data\GlassGuide\KilometersAdjustmentData|null Kilometers adjustment data.

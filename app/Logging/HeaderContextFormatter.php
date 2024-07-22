@@ -9,8 +9,7 @@ class HeaderContextFormatter
 {
     public function __construct(
         protected Request $request,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Logger $logger)
     {

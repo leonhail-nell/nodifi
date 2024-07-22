@@ -23,8 +23,7 @@ class WsSecurityHeaders extends DataTransferObject
 
     public function __construct(
         public readonly PasswordDigest $digest,
-    ) {
-    }
+    ) {}
 
     public static function fromCredentials(string $username, string $password, ?callable $generator = null): self
     {

@@ -25,8 +25,7 @@ class PpsrObtainSearchCertificate implements ShouldQueue
 
     public function __construct(
         public PpsrDetail $ppsrDetail,
-    ) {
-    }
+    ) {}
 
     public function handle()
     {

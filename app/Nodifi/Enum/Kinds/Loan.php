@@ -20,6 +20,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class Loan extends Kind
-{
-}
+class Loan extends Kind {}

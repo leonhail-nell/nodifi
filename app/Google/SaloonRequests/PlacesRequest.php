@@ -22,9 +22,7 @@ class PlacesRequest extends Request
 
     protected Method $method = Method::GET;
 
-    public function __construct(protected string $placeId)
-    {
-    }
+    public function __construct(protected string $placeId) {}
 
     public function resolveEndpoint(): string
     {

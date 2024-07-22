@@ -15,8 +15,7 @@ class PercentageFeeData extends Data
     public function __construct(
         public readonly float $amount,
         public readonly ?Money $maximum = null,
-    ) {
-    }
+    ) {}
 
     public static function fromPercentageFee(Persisted\PercentageFeeData $fee): static
     {

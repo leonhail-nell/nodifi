@@ -16,8 +16,7 @@ class GetVariants
         private Client $client,
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \App\Data\GlassGuide\VariantData[] Car variants from Glass's Guide.

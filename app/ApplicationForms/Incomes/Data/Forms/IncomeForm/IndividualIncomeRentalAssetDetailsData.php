@@ -22,8 +22,7 @@ class IndividualIncomeRentalAssetDetailsData extends Data
         public ?bool $ownedOutright,
         /** @var array<\App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData> $liabilityDetails */
         public array $liabilityDetails,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

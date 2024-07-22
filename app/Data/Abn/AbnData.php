@@ -11,6 +11,5 @@ class AbnData extends Data
     public function __construct(
         public string $identifierValue,
         public string $identifierStatus,
-    ) {
-    }
+    ) {}
 }

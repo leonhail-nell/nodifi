@@ -78,7 +78,7 @@ class CreateOrUpdateReference
         });
     }
 
-    private function isBusiness(?RelationShip $relationship)
+    private function isBusiness(?Relationship $relationship)
     {
         return in_array($relationship, [
             Relationship::landlordReAgent(),

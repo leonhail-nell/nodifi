@@ -11,9 +11,7 @@ class UserAccessible implements ValidationRule
 {
     private const MESSAGE = 'The user is not accessible.';
 
-    public function __construct(private Request $request)
-    {
-    }
+    public function __construct(private Request $request) {}
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

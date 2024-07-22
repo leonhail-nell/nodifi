@@ -20,8 +20,7 @@ class UpdateBidData extends Data
         public Optional|string $why_this_lender,
         public Optional|Collection $customer_priorities,
         public Optional|string $other_priorities,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdatePreferencesAndPrioritiesRequest(
         UpdatePreferencesAndPrioritiesRequest $request,

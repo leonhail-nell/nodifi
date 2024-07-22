@@ -15,8 +15,7 @@ class GetAutocomplete
     public function __construct(
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key,\App\Google\Data\SimpleAddress>

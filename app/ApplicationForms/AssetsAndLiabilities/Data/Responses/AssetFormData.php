@@ -27,8 +27,7 @@ final class AssetFormData extends Data
         /** @var array<string> $assignedTo */
         public array $assignedTo,
         public ?LiabilityFormData $liability = null,
-    ) {
-    }
+    ) {}
 
     public static function fromAsset(Asset $asset): self
     {

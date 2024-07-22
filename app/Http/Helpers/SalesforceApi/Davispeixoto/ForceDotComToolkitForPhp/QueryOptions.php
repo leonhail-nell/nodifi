@@ -39,7 +39,7 @@ class QueryOptions
     /**
      * Constructor.
      *
-     * @param  int  $limit Batch size
+     * @param  int  $limit  Batch size
      */
     public function __construct(int $limit)
     {

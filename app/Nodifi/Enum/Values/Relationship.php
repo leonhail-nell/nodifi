@@ -24,6 +24,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class Relationship extends Value
-{
-}
+class Relationship extends Value {}

@@ -14,6 +14,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 use SplFileInfo;
+
 use function Laravel\Prompts\search;
 use function Laravel\Prompts\select;
 

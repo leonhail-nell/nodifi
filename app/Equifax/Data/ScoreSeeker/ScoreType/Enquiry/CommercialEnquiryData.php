@@ -19,8 +19,7 @@ class CommercialEnquiryData extends EnquiryData
         public CommercialAccountTypeCode $accountTypeCode,
         public EnquiryAmount $enquiryAmount,
         public Optional|string $enquiryClientReference,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

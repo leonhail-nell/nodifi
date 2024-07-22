@@ -31,8 +31,7 @@ class CreateApplicationTemplate
         private CreateCommercialTrustCompanyTrusteeApplication $createCommercialTrustCompanyTrusteeApplication,
         private CreateCommercialTrustIndividualTrusteeApplication $createCommercialTrustIndividualTrusteeApplication,
         private CreateCommercialLendingApplication $createCommercialLendingApplication,
-    ) {
-    }
+    ) {}
 
     public function __invoke(
         CreateApplicationTemplateRequest $request,

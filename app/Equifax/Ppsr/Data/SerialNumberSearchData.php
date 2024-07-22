@@ -18,8 +18,7 @@ class SerialNumberSearchData extends Data
         #[MapOutputName('data:SearchBySerialNumberRequestType')]
         public SearchCriteriaData $searchBySerialNumberRequestType,
         public string $searchCertificateRequired = 'true',
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrFormRequest(PpsrFormRequest $request): self
     {

@@ -16,9 +16,9 @@ final class CompanyApplicantType extends DataTransferObject
 {
     public ?int $applicantIndex;
 
-    public ?Enum\ApplicantRole $applicantRole;
+    public ?ApplicantRole $applicantRole;
 
-    public ?Enum\ApplicantType $applicantType;
+    public ?ApplicantType $applicantType;
 
     public ?string $applicationType;
 

@@ -101,7 +101,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
         Models\Reference::create([
             'application_id' => $this->application->id,
             'kind_id' => (string) Kinds\Reference::accountant(),
-            'address_id' => Models\Address::create([
+            'address_id' => Address::create([
                 'application_id' => $this->application->id,
                 'street_number' => 'L1/277',
                 'street_name' => 'Accounting',
@@ -156,7 +156,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             ],
         ]);
 
-        $this->businessAddress = $trust->addresses()->save(Models\Address::make([
+        $this->businessAddress = $trust->addresses()->save(Address::make([
             'application_id' => $this->application->id,
             'street_number' => '26',
             'street_name' => 'Nodifi',
@@ -548,7 +548,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             Models\Income::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Income::rentalIncome(),
-                'address_id' => Models\Address::create([
+                'address_id' => Address::create([
                     'application_id' => $this->application->id,
                     'street_number' => '22',
                     'street_name' => 'Investment',
@@ -576,7 +576,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
             Models\Income::make([
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Income::rentalIncome(),
-                'address_id' => Models\Address::create([
+                'address_id' => Address::create([
                     'application_id' => $this->application->id,
                     'street_number' => '220',
                     'street_name' => 'Investment',
@@ -610,7 +610,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
         $director->occupancies()->saveMany([
             Models\Occupancy::make([
                 'application_id' => $this->application->id,
-                'address_id' => Models\Address::create([
+                'address_id' => Address::create([
                     'application_id' => $this->application->id,
                     'street_number' => '26',
                     'street_name' => 'Occupancy',
@@ -627,7 +627,7 @@ class TrustApplicantWithPrivateMotorVehicle extends SubmissionScenarioSeeder
 
             Models\Occupancy::make([
                 'application_id' => $this->application->id,
-                'address_id' => Models\Address::create([
+                'address_id' => Address::create([
                     'application_id' => $this->application->id,
                     'street_number' => '878',
                     'street_name' => 'Occupancy',

@@ -15,8 +15,7 @@ class AssetLiabilityTotal extends Data
     public function __construct(
         public Money $assetTotal,
         public Money $liabilityTotal,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\StatementsOfPosition\Data\AssetLiability>  $assetLiabilities

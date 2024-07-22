@@ -16,6 +16,5 @@ class Output extends Data
         #[DataCollectionOf(LeaseTotal::class)]
         public DataCollection $leaseTotals,
         public WaleTotal $waleTotal,
-    ) {
-    }
+    ) {}
 }

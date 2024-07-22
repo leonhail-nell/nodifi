@@ -58,6 +58,3 @@ it('will set the employment type to self employed by default', function () {
 
     expect((string) Employment::fromPerson($person)->toArray()['employment_type'])->toBe((string) EmploymentType::selfEmployedContractor());
 });
-
-dataset('jobStatusProvider', function () {
-});

@@ -22,9 +22,7 @@ use DateTimeInterface;
 
 class EditQuote
 {
-    public function __construct(private GetAccessibleUsers $getAccessibleUsers)
-    {
-    }
+    public function __construct(private GetAccessibleUsers $getAccessibleUsers) {}
 
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>

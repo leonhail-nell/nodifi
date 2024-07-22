@@ -21,8 +21,7 @@ final class UpdateAssetData extends Data
         public Optional|string|null $year_of_manufacture,
         public Optional|string|null $make,
         public Optional|string|null $model,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
     {

@@ -2,6 +2,4 @@
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
 
-class BusinessIncomeYearToDate extends BusinessIncome
-{
-}
+class BusinessIncomeYearToDate extends BusinessIncome {}

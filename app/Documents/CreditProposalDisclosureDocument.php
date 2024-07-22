@@ -14,7 +14,7 @@ use App\Models\Salesforce\Relationship;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
 
-class CreditProposalDisclosureDocument implements Document, CanGeneratePdf
+class CreditProposalDisclosureDocument implements CanGeneratePdf, Document
 {
     use DefaultPdfGenerator;
 

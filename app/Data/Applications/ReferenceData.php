@@ -22,8 +22,7 @@ class ReferenceData extends Data
         public string $address,
         public string $phone,
         public string $email,
-    ) {
-    }
+    ) {}
 
     public static function fromReference(Reference $reference): ReferenceData
     {

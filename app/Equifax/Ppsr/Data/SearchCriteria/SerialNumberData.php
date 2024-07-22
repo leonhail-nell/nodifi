@@ -19,8 +19,7 @@ class SerialNumberData extends SearchCriteriaData
         public string $includeRemoved,
         public string $serialNumber,
         public SerialNumberType $serialNumberType,
-    ) {
-    }
+    ) {}
 
     public static function fromPpsrFormRequest(PpsrFormRequest $request): self
     {

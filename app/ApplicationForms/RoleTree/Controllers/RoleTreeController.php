@@ -29,13 +29,12 @@ abstract class RoleTreeController
         private SaveOccupancyForPerson $saveOccupancy,
         private SaveAddressForBusiness $saveAddressForBusiness,
         private SaveAddressForOccupancy $saveAddressForOccupancy,
-    ) {
-    }
+    ) {}
 
     protected function savePersonFromRequest(
         Application $application,
         AddPersonToRoleTreeRequest $request,
-        Person $person = null,
+        ?Person $person = null,
     ): Person {
         $person = $this->savePerson->__invoke(
             $application,
@@ -63,7 +62,7 @@ abstract class RoleTreeController
     protected function saveBusinessFromRequest(
         Application $application,
         AddBusinessToRoleTreeRequest|AddSpvToRoleTreeRequest $request,
-        Business $business = null,
+        ?Business $business = null,
     ): Business {
         $business = $this->saveBusiness->__invoke(
             $application,

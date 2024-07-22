@@ -19,8 +19,7 @@ final class UpdateExpenseData extends Data
         public Optional|string $kind_id,
         public Optional|float|null $payment_amount,
         public Optional|string|null $payment_frequency,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
     {

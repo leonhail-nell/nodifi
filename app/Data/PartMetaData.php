@@ -12,6 +12,5 @@ class PartMetaData extends Data
     public function __construct(
         public string $purpose = '',
         public string $consolidatedGroupName = '',
-    ) {
-    }
+    ) {}
 }

@@ -16,8 +16,7 @@ class GetManufacturers
         private Client $client,
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \App\Data\GlassGuide\ManufacturerData[] Car manufacturers from Glass's Guide.

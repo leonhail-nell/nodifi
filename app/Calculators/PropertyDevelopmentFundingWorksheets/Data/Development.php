@@ -22,6 +22,5 @@ class Development extends Data
         public IndividualCost $sellingCosts,
         public IndividualCost $financingCosts,
         public IndividualCost $openSpaceFees,
-    ) {
-    }
+    ) {}
 }

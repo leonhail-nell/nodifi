@@ -9,13 +9,12 @@ use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 
-class WeightedAverageLeaseExpiry implements Document, CanGeneratePdf
+class WeightedAverageLeaseExpiry implements CanGeneratePdf, Document
 {
     public function __construct(
         private ?string $logoPath,
         private Input $input,
-    ) {
-    }
+    ) {}
 
     public function name(): string
     {

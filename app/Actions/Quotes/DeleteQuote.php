@@ -9,9 +9,7 @@ use App\Models\Application\QuoteSetting;
 
 class DeleteQuote
 {
-    public function __construct(private GetAccessibleUsers $getAccessibleUsers)
-    {
-    }
+    public function __construct(private GetAccessibleUsers $getAccessibleUsers) {}
 
     public function __invoke(QuoteSetting $quote): void
     {

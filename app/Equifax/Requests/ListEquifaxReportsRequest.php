@@ -13,7 +13,7 @@ use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class ListEquifaxReportsRequest extends FormRequest implements HasPagination, HasOpenApiSchema
+class ListEquifaxReportsRequest extends FormRequest implements HasOpenApiSchema, HasPagination
 {
     use Paginatable;
     use ResolvesOpenApiParameters;

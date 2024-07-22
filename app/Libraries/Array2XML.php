@@ -33,7 +33,7 @@ class Array2XML
     private static $encoding = 'UTF-8';
 
     /**
-     * @var DomDocument|null
+     * @var DOMDocument|null
      */
     private static $xml = null;
 
@@ -44,7 +44,7 @@ class Array2XML
      *
      * @throws Exception
      */
-    public static function createXML(string $node_name, array $arr = [], array $docType = []): DomDocument
+    public static function createXML(string $node_name, array $arr = [], array $docType = []): DOMDocument
     {
         $xml = self::getXMLRoot();
 
@@ -71,7 +71,7 @@ class Array2XML
      */
     public static function init(string $version = '1.0', string $encoding = 'utf-8', bool $standalone = false, bool $format_output = true)
     {
-        self::$xml = new DomDocument();
+        self::$xml = new DOMDocument();
         // self::$xml->xmlStandalone = $standalone;
         self::$xml->formatOutput = true;
         // self::$encoding = $encoding;
@@ -140,11 +140,13 @@ class Array2XML
             if (array_key_exists('@value', $arr)) {
                 $node->appendChild($xml->createTextNode(self::bool2str($arr['@value'])));
                 unset($arr['@value']);    //remove the key from the array once done.
+
                 //return from recursion, as a note with value cannot have child nodes.
                 return $node;
             } elseif (array_key_exists('@cdata', $arr)) {
                 $node->appendChild($xml->createCDATASection(self::bool2str($arr['@cdata'])));
                 unset($arr['@cdata']);    //remove the key from the array once done.
+
                 //return from recursion, as a note with cdata cannot have child nodes.
                 return $node;
             }
@@ -189,7 +191,7 @@ class Array2XML
     /**
      * Get the root XML node, if there isn't one, create it.
      */
-    private static function getXMLRoot(): ?DomDocument
+    private static function getXMLRoot(): ?DOMDocument
     {
         if (empty(self::$xml)) {
             self::init();

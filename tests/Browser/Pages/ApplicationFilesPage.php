@@ -10,9 +10,7 @@ use Laravel\Dusk\Page;
 
 class ApplicationFilesPage extends Page
 {
-    public function __construct(private Application $application)
-    {
-    }
+    public function __construct(private Application $application) {}
 
     public function url(): string
     {

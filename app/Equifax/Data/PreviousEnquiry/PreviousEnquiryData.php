@@ -13,8 +13,7 @@ class PreviousEnquiryData extends Data
     public function __construct(
         #[MapOutputName('prev:request')]
         public RequestData $request,
-    ) {
-    }
+    ) {}
 
     public static function fromModel(EquifaxReport $equifax): self
     {

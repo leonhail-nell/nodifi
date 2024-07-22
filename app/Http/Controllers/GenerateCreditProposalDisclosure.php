@@ -11,9 +11,10 @@ use App\Models\Application\Application;
 
 class GenerateCreditProposalDisclosure
 {
-    public function __construct(private CreditProposalDisclosure $creditProposalDisclosure, private Documents $documents)
-    {
-    }
+    public function __construct(
+        private CreditProposalDisclosure $creditProposalDisclosure,
+        private Documents $documents,
+    ) {}
 
     public function __invoke(GenerateCreditProposalDisclosureRequest $request, Application $application)
     {

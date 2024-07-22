@@ -21,9 +21,7 @@ class CreateFolder extends BoxRequest implements HasBody
 
     protected Method $method = Method::POST;
 
-    public function __construct(private string $name, private int $parentFolderId)
-    {
-    }
+    public function __construct(private string $name, private int $parentFolderId) {}
 
     public function resolveEndpoint(): string
     {

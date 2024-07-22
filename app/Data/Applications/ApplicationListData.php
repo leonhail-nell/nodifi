@@ -41,8 +41,7 @@ class ApplicationListData extends Data
         public ?DateTimeImmutable $submittedToAssisterAt,
         public ?DateTimeImmutable $submittedToLenderAt,
         public ?DateTimeImmutable $settledAt,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

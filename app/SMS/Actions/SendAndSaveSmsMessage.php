@@ -17,8 +17,7 @@ class SendAndSaveSmsMessage
 {
     public function __construct(
         private SMS $sms,
-    ) {
-    }
+    ) {}
 
     public function __invoke(
         Application $application,

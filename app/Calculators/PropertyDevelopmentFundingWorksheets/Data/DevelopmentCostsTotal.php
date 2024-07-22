@@ -31,6 +31,5 @@ class DevelopmentCostsTotal extends Data
         public IndividualCostTotal $gst,
         public IndividualCostTotal $capitalisedInterest,
         public IndividualSubtotal $totalDevelopmentCostsSubtotal,
-    ) {
-    }
+    ) {}
 }

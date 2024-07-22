@@ -16,8 +16,7 @@ class DependantsData extends Data
         public ?int $numberOfDependants,
         /** @var string[] $ageOfDependants */
         public array $ageOfDependants,
-    ) {
-    }
+    ) {}
 
     public static function fromPerson(Person $person): self
     {

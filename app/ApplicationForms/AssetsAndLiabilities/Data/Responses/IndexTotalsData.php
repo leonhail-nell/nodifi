@@ -19,8 +19,7 @@ class IndexTotalsData extends Data
         public Money $borrowed,
         public Money $owing,
         public Money $monthlyExpense,
-    ) {
-    }
+    ) {}
 
     public static function fromHousehold(
         Person $primaryPerson,

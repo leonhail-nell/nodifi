@@ -11,6 +11,7 @@ use App\ReferralHubs\Controllers\GetOwnedReferralHubAgreementController;
 use App\User;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);

@@ -15,7 +15,7 @@ class KycLookupPolicy
 {
     use HandlesAuthorization;
 
-    public function before(User $user, string $ability): bool|null
+    public function before(User $user, string $ability): ?bool
     {
         if ($user->hasRole(RoleName::Admin)) {
             return true;

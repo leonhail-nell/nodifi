@@ -32,8 +32,7 @@ class CommercialScenarioData extends Data
         public DataCollection $debtServicingBusinesses,
         #[DataCollectionOf(CommercialScenarioEntityData::class)]
         public DataCollection $entities,
-    ) {
-    }
+    ) {}
 
     public static function fromCommercialScenario(CommercialScenario $commercialScenario)
     {

@@ -25,8 +25,7 @@ class CreditPaperData extends Data
         public ?DateTimeImmutable $generatedAt,
         public DateTimeImmutable $createdAt,
         public DateTimeImmutable $updatedAt,
-    ) {
-    }
+    ) {}
 
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {

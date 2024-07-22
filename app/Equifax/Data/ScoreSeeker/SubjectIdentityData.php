@@ -28,8 +28,7 @@ class SubjectIdentityData extends Data
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d')]
         public CarbonInterface $dateOfBirth,
         public EmploymentData $employment,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

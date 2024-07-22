@@ -11,8 +11,7 @@ abstract class BaseSchema extends SchemaProvider
     protected $resourceType = '';
 
     /**
-     * @param $resource
-     *      the domain record being serialized.
+     * @param  $resource  the domain record being serialized.
      * @return string
      */
     public function getId($resource)
@@ -21,8 +20,7 @@ abstract class BaseSchema extends SchemaProvider
     }
 
     /**
-     * @param $resource
-     *      the domain record being serialized.
+     * @param  $resource  the domain record being serialized.
      * @return array
      */
     public function getAttributes($resource)

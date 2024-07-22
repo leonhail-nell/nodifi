@@ -14,8 +14,7 @@ class RequestBodyWriter
 
     public function __construct(
         private SchemaWriter $schemaWriter,
-    ) {
-    }
+    ) {}
 
     public function __invoke(RouteMetadata $route): array
     {

@@ -15,8 +15,7 @@ class GetAddressDetails
     public function __construct(
         private CacheRepository $cache,
         private ConfigRepository $config,
-    ) {
-    }
+    ) {}
 
     public function __invoke(string $placeId): Place
     {

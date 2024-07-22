@@ -30,8 +30,7 @@ class ScoreSeekerData extends EquifaxResponseData
         public ScorecardData $scorecard,
         public string $fullName,
         public string $currentAddress,
-    ) {
-    }
+    ) {}
 
     public static function fromModel(EquifaxReport $equifax): self
     {

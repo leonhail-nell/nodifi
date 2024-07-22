@@ -23,8 +23,7 @@ class ServicingRatioData extends Data
         public string $label,
         #[DataCollectionOf(ServicingRatioValue::class)]
         public DataCollection $values,
-    ) {
-    }
+    ) {}
 
     /**
      * @param \Illuminate\Support\Collection<array-key, string>

@@ -20,8 +20,7 @@ class FailedEquifaxData extends EquifaxResponseData
         public ScoreSeekerError $title,
         public string $message,
         public int $code,
-    ) {
-    }
+    ) {}
 
     public static function fromModel(EquifaxReport $equifax): self
     {

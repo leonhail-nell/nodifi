@@ -12,8 +12,7 @@ class SmsMagicSendData extends Data
         public string $id,
         public string $status,
         public string $message,
-    ) {
-    }
+    ) {}
 
     public static function fromSmsMagicSendResponse(array $response): self
     {

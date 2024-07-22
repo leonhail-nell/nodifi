@@ -14,8 +14,7 @@ class ApexTree extends Component
 {
     public function __construct(
         private readonly Node $data,
-    ) {
-    }
+    ) {}
 
     public function render(): View|Closure|string
     {

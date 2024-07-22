@@ -9,13 +9,11 @@ use App\Documents\Contracts\Document;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Date;
 
-class TaxInvoiceRequest implements Document, CanGeneratePdf
+class TaxInvoiceRequest implements CanGeneratePdf, Document
 {
     use DefaultPdfGenerator;
 
-    public function __construct(private Application $application)
-    {
-    }
+    public function __construct(private Application $application) {}
 
     public function name(): string
     {

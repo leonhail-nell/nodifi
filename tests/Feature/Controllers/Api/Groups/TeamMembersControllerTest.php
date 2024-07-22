@@ -7,6 +7,7 @@ namespace Tests\Feature\Controllers\Api\Groups;
 use App\Enums\ClientApi\Scope;
 use App\User;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)

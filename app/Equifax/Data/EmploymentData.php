@@ -12,6 +12,5 @@ class EmploymentData extends Data
     public function __construct(
         #[WithoutValidation]
         public EmployerData $employer,
-    ) {
-    }
+    ) {}
 }

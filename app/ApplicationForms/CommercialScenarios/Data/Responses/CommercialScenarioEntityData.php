@@ -28,8 +28,7 @@ class CommercialScenarioEntityData extends Data
         public DataCollection $facilities,
         #[DataCollectionOf(SecurityData::class)]
         public DataCollection $securities,
-    ) {
-    }
+    ) {}
 
     public static function fromCommercialScenarioEntity(CommercialScenarioEntity $commercialScenarioEntity): self
     {

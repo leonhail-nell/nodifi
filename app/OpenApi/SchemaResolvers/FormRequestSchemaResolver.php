@@ -125,9 +125,15 @@ class FormRequestSchemaResolver
             ->merge($nestedProperties);
     }
 
-    private function resolvePropertyFromRules(string $name, NestedRules|array $rules, bool $required = null, bool $collection = false): ?Property
-    {
-        $required = is_null($required) ? $this->rulesContains($rules, ['required']) : $required || $this->rulesContains($rules, ['required']);
+    private function resolvePropertyFromRules(
+        string $name,
+        NestedRules|array $rules,
+        ?bool $required = null,
+        bool $collection = false,
+    ): ?Property {
+        $required = is_null($required)
+            ? $this->rulesContains($rules, ['required'])
+            : $required || $this->rulesContains($rules, ['required']);
 
         return match (true) {
             $this->isNestedRule($name) => $this->resolveNestedRule($name, $rules),

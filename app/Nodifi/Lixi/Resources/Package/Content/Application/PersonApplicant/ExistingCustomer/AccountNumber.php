@@ -4,6 +4,4 @@ namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\
 
 use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class AccountNumber extends LixiDataTransferObject
-{
-}
+class AccountNumber extends LixiDataTransferObject {}

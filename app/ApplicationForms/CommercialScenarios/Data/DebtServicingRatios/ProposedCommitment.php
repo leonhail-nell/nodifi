@@ -16,8 +16,7 @@ class ProposedCommitment extends Data
         public string $name,
         #[DataCollectionOf(FacilityData::class)]
         public DataCollection $facilities,
-    ) {
-    }
+    ) {}
 
     public static function fromCommercialScenarioEntity(CommercialScenarioEntity $commercialScenarioEntity): self
     {

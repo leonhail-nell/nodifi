@@ -57,17 +57,14 @@ class TestData extends Data
         public int $bar,
         public TestSpatieEnum $testSpatieEnum,
         public TestBackedEnum $testBackedEnum,
-    ) {
-    }
+    ) {}
 }
 
 /**
  * @method static self foo()
  * @method static self bar()
  */
-class TestSpatieEnum extends Enum
-{
-}
+class TestSpatieEnum extends Enum {}
 
 enum TestEnum
 {

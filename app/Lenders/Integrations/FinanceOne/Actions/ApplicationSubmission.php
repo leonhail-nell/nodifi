@@ -18,8 +18,7 @@ abstract class ApplicationSubmission extends Action
     public function __construct(
         protected Container $app,
         protected Repository $config,
-    ) {
-    }
+    ) {}
 
     abstract public function execute(): void;
 

@@ -19,8 +19,7 @@ class FullAddress extends Data implements Stringable
         public ?string $state = null,
         public ?string $postcode = null,
         public ?string $country = null,
-    ) {
-    }
+    ) {}
 
     public static function fromAddressModel(Models\Address $address)
     {

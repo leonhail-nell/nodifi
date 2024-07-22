@@ -32,8 +32,7 @@ class ReferralHubData extends Data
         public readonly Collection $fees,
         public readonly ?string $email,
         public readonly ?string $phone,
-    ) {
-    }
+    ) {}
 
     public static function fromReferralHub(ReferralHub $referralHub, ?User $user = null): static
     {

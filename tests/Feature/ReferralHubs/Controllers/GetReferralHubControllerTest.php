@@ -6,6 +6,7 @@ use App\Models\Application\ReferralHub;
 use App\ReferralHubs\Controllers\GetReferralHubController;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
+
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);

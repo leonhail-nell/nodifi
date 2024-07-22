@@ -24,8 +24,7 @@ class FundingAndServicingData extends Data
         public string $comments,
         #[DataCollectionOf(ServicingRatios::class)]
         public DataCollection $data,
-    ) {
-    }
+    ) {}
 
     public static function fromFinancialAnalysis(
         FinancialAnalysis $analysis,

@@ -12,16 +12,16 @@ use Illuminate\Http\Request;
  * @property-write  \Illuminate\Support\Collection  $famResources
  * @property-write  \App\User  $user
  *
- * @method  $this  setApplication(\App\Models\Application\Application $application)
- * @method  $this  setLixiPackage(\App\Nodifi\Lixi\LixiPackage $package)
- * @method  $this  setUser(\App\User $user)
- * @method  $this  setFamResource(string $lixiId, int $famId)
- * @method  \App\Models\Application\Application getApplication()
- * @method  ?string  getFamResource(?string $key)
- * @method  \App\Nodifi\Lixi\LixiPackage  getPackage()
- * @method  \App\User  getUser()
- * @method  \App\Models\Application\ReferralHub|null getReferralHub()
- * @method  bool  hasFamResource(?string $key)
+ * @method $this setApplication(\App\Models\Application\Application $application)
+ * @method $this setLixiPackage(\App\Nodifi\Lixi\LixiPackage $package)
+ * @method $this setUser(\App\User $user)
+ * @method $this setFamResource(string $lixiId, int $famId)
+ * @method \App\Models\Application\Application getApplication()
+ * @method ?string getFamResource(?string $key)
+ * @method \App\Nodifi\Lixi\LixiPackage getPackage()
+ * @method \App\User getUser()
+ * @method \App\Models\Application\ReferralHub|null getReferralHub()
+ * @method bool hasFamResource(?string $key)
  */
 abstract class LixiAction extends Action
 {
@@ -29,8 +29,7 @@ abstract class LixiAction extends Action
 
     public function __construct(
         protected Request $request,
-    ) {
-    }
+    ) {}
 
     public function __invoke(LixiTraveler $traveler, callable $next)
     {

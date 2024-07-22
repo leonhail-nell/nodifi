@@ -15,8 +15,7 @@ class ScorecardIdData extends Data
         /** @var \App\Equifax\Enums\EquifaxApplyScorecardId[] */
         #[MapOutputName('ved:scorecard-id')]
         public array $scorecardId,
-    ) {
-    }
+    ) {}
 
     public static function prepareForPipeline(Collection $properties): Collection
     {

@@ -25,8 +25,7 @@ class UpdateAddressData extends Data
         public Optional|string|null $state,
         public Optional|string|null $postcode,
         public Optional|string|null $country,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdateAddressRequest(
         UpdateBusinessRequest

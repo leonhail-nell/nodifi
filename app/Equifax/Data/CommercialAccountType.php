@@ -10,8 +10,7 @@ class CommercialAccountType extends AccountType
 {
     public function __construct(
         public ?CommercialAccountTypeCode $code,
-    ) {
-    }
+    ) {}
 
     public static function fromString(string $string): self
     {

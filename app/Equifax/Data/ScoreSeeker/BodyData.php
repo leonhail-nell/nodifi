@@ -24,8 +24,7 @@ class BodyData extends Data
         public ScoreTypeData $scoreType,
         #[WithoutValidation]
         public SubjectIdentityData $subjectIdentity,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {

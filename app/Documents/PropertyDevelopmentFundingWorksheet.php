@@ -9,13 +9,12 @@ use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 
-class PropertyDevelopmentFundingWorksheet implements Document, CanGeneratePdf
+class PropertyDevelopmentFundingWorksheet implements CanGeneratePdf, Document
 {
     public function __construct(
         private Input $input,
         private ?string $logoPath,
-    ) {
-    }
+    ) {}
 
     public function name(): string
     {

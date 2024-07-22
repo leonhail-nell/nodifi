@@ -14,8 +14,7 @@ class ProposedScenarioData extends Data
         public ?string $id = null,
         public bool $servicing = true,
         public bool $commentary = true,
-    ) {
-    }
+    ) {}
 
     public function forScenario(?CommercialScenario $scenario): self
     {

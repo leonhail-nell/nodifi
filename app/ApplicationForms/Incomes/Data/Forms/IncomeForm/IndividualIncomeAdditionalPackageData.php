@@ -18,8 +18,7 @@ class IndividualIncomeAdditionalPackageData extends Data
         public ?Money $bonus,
         public ?Money $commission,
         public ?Money $workAllowance,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(SaveIncomeRequest $request): self
     {

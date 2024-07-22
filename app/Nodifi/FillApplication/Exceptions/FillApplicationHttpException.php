@@ -38,7 +38,7 @@ class FillApplicationHttpException extends HttpException
         );
     }
 
-    public static function failed(Throwable $previous = null): static
+    public static function failed(?Throwable $previous = null): static
     {
         return new static(
             statusCode: Response::HTTP_BAD_REQUEST,
@@ -57,7 +57,7 @@ class FillApplicationHttpException extends HttpException
         );
     }
 
-    public static function failedLogin(Throwable $previous = null): static
+    public static function failedLogin(?Throwable $previous = null): static
     {
         return new static(
             statusCode: Response::HTTP_BAD_REQUEST,

@@ -6,6 +6,4 @@ namespace App\Http\Requests\Pages\Applications;
 
 use App\Http\Requests\Pages\ListApplicationsRequest;
 
-class ListViaApiRequest extends ListApplicationsRequest
-{
-}
+class ListViaApiRequest extends ListApplicationsRequest {}

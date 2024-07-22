@@ -4,6 +4,7 @@ namespace App\Console\Commands\Concerns;
 
 use App\Tenant;
 use Stancl\Tenancy\Facades\Tenancy;
+
 use function Laravel\Prompts\select;
 
 trait InteractsWithTenants

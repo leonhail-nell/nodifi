@@ -7,6 +7,4 @@ namespace App\Policies;
 /**
  * @extends \App\Policies\FamResourcePolicy<\App\Models\Application\PersonPolicy>
  */
-final class PersonPolicy extends FamResourcePolicy
-{
-}
+final class PersonPolicy extends FamResourcePolicy {}

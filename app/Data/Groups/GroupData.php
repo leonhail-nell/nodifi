@@ -42,8 +42,7 @@ class GroupData extends Data
         public readonly DataCollection $topSixLenders,
         public readonly ?GroupWidgetData $widget,
         public readonly bool $canUseEquifax,
-    ) {
-    }
+    ) {}
 
     public static function fromGroup(Group $group): GroupData
     {

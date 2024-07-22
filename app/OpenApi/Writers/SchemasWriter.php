@@ -11,8 +11,7 @@ class SchemasWriter
 {
     public function __construct(
         private SchemaWriter $schemaWriter,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\OpenApi\Data\RouteData>  $routes

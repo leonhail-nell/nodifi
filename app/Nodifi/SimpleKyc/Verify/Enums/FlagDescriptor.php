@@ -41,6 +41,4 @@ use Spatie\Enum\Enum;
  * @method static self foreignEntityBOFlag()
  * @method static self foreignIndividualBOFlag()
  */
-class FlagDescriptor extends Enum
-{
-}
+class FlagDescriptor extends Enum {}

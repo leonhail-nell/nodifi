@@ -16,8 +16,7 @@ class PpsrDetailData extends EquifaxResponseData
     public function __construct(
         #[DataCollectionOf(PpsrAttachmentData::class)]
         public DataCollection $ppsrAttachments,
-    ) {
-    }
+    ) {}
 
     public static function fromModel(EquifaxReport $equifax): self
     {

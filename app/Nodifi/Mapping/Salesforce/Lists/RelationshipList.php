@@ -126,6 +126,7 @@ class RelationshipList
     {
         $key = array_search($account, array_column($this->role_list, 'id'));
         $role = $this->role_list[$key];
+
         // $account = $role['Account__c'];
         return $role;
     }

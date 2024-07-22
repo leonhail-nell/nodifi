@@ -36,8 +36,7 @@ class CalculatorData extends Data implements HasOpenApiSchema
         #[DataCollectionOf(PartyData::class)]
         public ?DataCollection $parties = null,
         public string $description = '',
-    ) {
-    }
+    ) {}
 
     public static function fromModel(Models\Application\Calculator $calculator): self
     {

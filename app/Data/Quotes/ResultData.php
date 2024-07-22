@@ -38,8 +38,7 @@ class ResultData extends Data implements HasOpenApiSchema
         public Money $balloon,
         public Money $commission,
         public Money $totalCommission,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>

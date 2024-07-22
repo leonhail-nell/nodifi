@@ -17,6 +17,5 @@ class ContactData extends Data
         public string $role,
         public string $email,
         public ?string $phone,
-    ) {
-    }
+    ) {}
 }

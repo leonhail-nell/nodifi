@@ -17,8 +17,7 @@ class LenderData extends Data
         public string $slug,
         public string $businessName,
         public ?AddressData $address,
-    ) {
-    }
+    ) {}
 
     public static function fromLender(Lender $lender): self
     {

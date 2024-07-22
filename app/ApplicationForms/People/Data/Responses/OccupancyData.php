@@ -29,8 +29,7 @@ class OccupancyData extends Data
         public ?ResidentialSituation $situation,
         public ?DateTimeImmutable $startDate,
         public ?DateTimeImmutable $endDate,
-    ) {
-    }
+    ) {}
 
     public static function fromOccupancy(Occupancy $occupancy): self
     {

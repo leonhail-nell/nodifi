@@ -34,8 +34,7 @@ class TotalExpensesData extends Data
         public MoneyData $totalHouseholdExpenses,
         public MoneyData $totalFinancialExpenses,
         public MoneyData $totalMonthlyExpense,
-    ) {
-    }
+    ) {}
 
     /**
      * @param \Illuminate\Support\Collection<array-key>, \App\Models\Application\Expenses> $expenses

@@ -11,8 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AssisterSubmission extends Model
 {
     use HasFactory;
-    use PatchesJsonAttribute;
     use HasSnowflakes;
+    use PatchesJsonAttribute;
 
     const EVENTS = [
         'submitted' => 'run.assisterSubmit',

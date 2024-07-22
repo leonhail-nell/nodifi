@@ -23,8 +23,7 @@ final class UpdateLiabilityData extends Data
         public Optional|float|null $amount_financed,
         public Optional|float|null $credit_limit,
         public Optional|string|null $to_be_paid_out,
-    ) {
-    }
+    ) {}
 
     public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
     {

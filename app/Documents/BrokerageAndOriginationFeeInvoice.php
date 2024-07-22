@@ -18,7 +18,7 @@ use App\Nodifi\Money\Money;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Storage;
 
-class BrokerageAndOriginationFeeInvoice implements Document, CanGeneratePdf
+class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
 {
     use DefaultPdfGenerator;
 

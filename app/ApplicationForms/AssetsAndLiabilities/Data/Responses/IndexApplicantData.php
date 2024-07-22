@@ -29,8 +29,7 @@ class IndexApplicantData extends Data
         public IndexGroupedRowData $otherLiabilities,
         public IndexGroupedRowData $homeContents,
         public ?KindData $kind = null,
-    ) {
-    }
+    ) {}
 
     public static function fromHousehold(
         Person $primaryPerson,

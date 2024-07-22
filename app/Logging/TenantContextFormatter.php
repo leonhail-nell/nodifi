@@ -12,8 +12,7 @@ class TenantContextFormatter
     public function __construct(
         protected Request $request,
         protected Tenancy $tenancy,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Logger $logger)
     {

@@ -24,8 +24,7 @@ class SubmitScoreSeeker implements ShouldQueue
     public function __construct(
         public EquifaxReport $report,
         public ScoreSeekerData $data,
-    ) {
-    }
+    ) {}
 
     public function handle()
     {

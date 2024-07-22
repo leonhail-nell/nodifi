@@ -29,8 +29,7 @@ class LiabilityDetailsData extends Data
         public ?bool $toBePaidOut,
         public ?Money $paymentAmount,
         public ?Frequency $paymentFrequency,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \Illuminate\Support\Collection<array-key, App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData>

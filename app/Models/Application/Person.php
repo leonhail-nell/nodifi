@@ -65,13 +65,13 @@ use Illuminate\Support\Str;
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
 #[ObservedBy(PersonObserver::class)]
-class Person extends Model implements Nameable, FamResource
+class Person extends Model implements FamResource, Nameable
 {
+    use AttachesToPartTree;
     use CastsEnums;
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
-    use AttachesToPartTree;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'people_id';

@@ -20,8 +20,7 @@ readonly class Property
         public ?Schema $schema = null,
         public float|int|string|null $minimum = null,
         public float|int|string|null $maximum = null,
-    ) {
-    }
+    ) {}
 
     public function example(): mixed
     {

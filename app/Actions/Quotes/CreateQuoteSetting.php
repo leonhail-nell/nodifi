@@ -14,8 +14,7 @@ class CreateQuoteSetting
 {
     public function __construct(
         private readonly QuoteController $proxy,
-    ) {
-    }
+    ) {}
 
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>

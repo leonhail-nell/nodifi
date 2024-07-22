@@ -40,8 +40,7 @@ class GlassGuideClient implements Client
         private string $baseUrl,
         private string $username,
         private string $password,
-    ) {
-    }
+    ) {}
 
     public function getYears(): array
     {

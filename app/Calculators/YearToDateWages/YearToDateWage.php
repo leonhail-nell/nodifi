@@ -12,8 +12,7 @@ class YearToDateWage
 {
     public function __construct(
         protected YTDWage $wage,
-    ) {
-    }
+    ) {}
 
     public function amountPerCycle(): Money
     {

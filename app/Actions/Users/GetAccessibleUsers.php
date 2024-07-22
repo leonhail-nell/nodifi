@@ -12,7 +12,7 @@ class GetAccessibleUsers
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\UserListData>
      */
-    public function __invoke(User $user, string $nameFilter = null, ?int $groupId = null)
+    public function __invoke(User $user, ?string $nameFilter = null, ?int $groupId = null)
     {
         $query = User::query()
             ->active()

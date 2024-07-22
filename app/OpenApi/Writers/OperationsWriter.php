@@ -14,8 +14,7 @@ class OperationsWriter
         private ParametersWriter $parametersWriter,
         private RequestBodyWriter $requestBodyWriter,
         private ResponsesWriter $responsesWriter,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\OpenApi\Values\RouteMetadata>  $routes

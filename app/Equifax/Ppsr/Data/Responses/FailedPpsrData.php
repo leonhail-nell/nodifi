@@ -20,8 +20,7 @@ class FailedPpsrData extends EquifaxResponseData
         public PpsrError $title,
         public string $message,
         public int $code,
-    ) {
-    }
+    ) {}
 
     public static function fromModel(EquifaxReport $equifax): self
     {

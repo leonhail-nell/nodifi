@@ -36,8 +36,7 @@ class ReferralData extends Data
         public ?Money $proposedLoanAmount,
         public ?ApplicationStatus $status,
         public ?ApplicationStage $stage,
-    ) {
-    }
+    ) {}
 
     public static function fromApplication(Application $application): self
     {

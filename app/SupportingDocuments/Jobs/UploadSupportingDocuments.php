@@ -31,8 +31,7 @@ class UploadSupportingDocuments implements ShouldQueue
 
     public function __construct(
         public Application $application,
-    ) {
-    }
+    ) {}
 
     public function __invoke(Box $box)
     {

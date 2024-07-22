@@ -19,8 +19,7 @@ class SimpleKycPdfReport
 
     public function __construct(
         private Client $client,
-    ) {
-    }
+    ) {}
 
     public function __invoke(ShowSimpleKycPdfReportRequest $request, KycLookup $lookup)
     {

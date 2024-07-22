@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Prompts\Progress;
+
 use function Laravel\Prompts\info;
 use function Laravel\Prompts\progress;
 

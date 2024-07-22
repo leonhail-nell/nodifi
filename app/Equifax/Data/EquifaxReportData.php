@@ -41,8 +41,7 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
         public CarbonImmutable $createdAt,
         public ?EquifaxResponseData $success = null,
         public ?EquifaxResponseData $failure = null,
-    ) {
-    }
+    ) {}
 
     public static function fromModel(Models\EquifaxReport $equifax): self
     {
@@ -71,7 +70,7 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
         );
     }
 
-    private static function success($equifax): Data|null
+    private static function success($equifax): ?Data
     {
         if ($equifax->status !== Status::Complete) {
             return null;

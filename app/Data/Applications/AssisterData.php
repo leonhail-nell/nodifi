@@ -15,8 +15,7 @@ class AssisterData extends Data
     public function __construct(
         public string $name,
         public Values\Assister $slug,
-    ) {
-    }
+    ) {}
 
     public static function fromAssister(Assister $assister): self
     {

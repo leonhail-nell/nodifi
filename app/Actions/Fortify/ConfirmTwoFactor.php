@@ -12,8 +12,7 @@ class ConfirmTwoFactor
 {
     public function __construct(
         private TwoFactorAuthenticationProvider $twoFactorAuthenticationProvider,
-    ) {
-    }
+    ) {}
 
     public function __invoke(User $user, ?string $code)
     {

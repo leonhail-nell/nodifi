@@ -79,7 +79,7 @@ it('correctly maps sole trader contact details', function () {
         $this->assertValidUlid($address->nonStdAddress->UniqueID);
         expect($address->nonStdAddress->nonStdAddressDetail)->toBe('Level 19, Unit 1, 123 Washington Drive');
         expect($address->townCity)->toBe('Netley');
-        expect($address->state)->toBe(Enum\State::SA);
+        expect($address->state)->toBe(State::SA);
         expect($address->postcode)->toBe('5000');
         expect($address->country)->toBe(Enum\Country::AU);
         $this->assertValidUlid($address->startAndEndDates->UniqueID);

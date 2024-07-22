@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Tests\Feature\Middleware;
+
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\User;
 use Illuminate\Support\Facades\Crypt;

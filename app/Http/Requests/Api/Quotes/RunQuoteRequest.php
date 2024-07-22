@@ -30,8 +30,8 @@ use Illuminate\Validation\Rules\Enum;
 
 class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSchema
 {
-    use ResolvesOpenApiSchema;
     use CreatesQuote;
+    use ResolvesOpenApiSchema;
 
     public function rules(): array
     {

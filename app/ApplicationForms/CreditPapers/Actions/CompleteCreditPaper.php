@@ -13,8 +13,7 @@ readonly class CompleteCreditPaper
     public function __construct(
         private Documents $documents,
         private SyncReportData $syncReportData,
-    ) {
-    }
+    ) {}
 
     public function __invoke(
         CreditPaper $creditPaper,
