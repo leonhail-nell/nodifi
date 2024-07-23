@@ -9,6 +9,7 @@ export interface LayoutGridProps extends GridProps {
     sm?: boolean | GridSize;
     md?: boolean | GridSize;
     lg?: boolean | GridSize;
+    xl?: boolean | GridSize;
   };
 }
 

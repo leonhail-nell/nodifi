@@ -36,14 +36,14 @@ export const ThemeProvider = ({ children, afx }: ThemeProps) => {
 
   const paletteOverrides = useMemo(
     () =>
-      hasColorData
+      hasColorData && !afx
         ? {
             primary: getColorSwatches(getColor('primaryColour')),
             secondary: getColorSwatches(getColor('secondaryColour')),
             tertiary: getColorSwatches(getColor('tertiaryColour')),
           }
         : {},
-    [getColor, hasColorData]
+    [getColor, hasColorData, afx]
   );
 
   const themeOptions: ThemeOptions = useMemo(

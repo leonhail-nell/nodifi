@@ -27,6 +27,21 @@ class GroupsTableSeeder extends GroupSeeder
                 'slug' => 'agile-finance-co',
                 'themes' => [1],
             ],
+            [
+                'name' => 'Magnolia Lane',
+                'slug' => 'magnolia-lane',
+                'themes' => [1],
+            ],
+            [
+                'name' => 'ECarz',
+                'slug' => 'ecarz',
+                'themes' => [1],
+            ],
+            [
+                'name' => 'Aim Finance',
+                'slug' => 'aim-finance',
+                'themes' => [1],
+            ],
         ];
     }
 }

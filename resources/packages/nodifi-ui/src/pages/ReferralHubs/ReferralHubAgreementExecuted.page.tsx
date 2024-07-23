@@ -9,7 +9,7 @@ export const ReferralHubAgreementExecuted = () => {
 
   const navigate = useNavigate();
 
-  if (!isFetching) {
+  if (isFetching) {
     return <PageLoader isLoading />;
   }
 

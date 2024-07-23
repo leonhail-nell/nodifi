@@ -59,7 +59,7 @@ export const ReferralHubNavigationCard = ({
             />
           )}
           <Typography variant={'body2'}>{name}</Typography>
-          <LayoutGrid spacing={1} breakPoints={{ xs: 12, sm: 6 }}>
+          <LayoutGrid spacing={1} breakPoints={{ xs: 12, md: 6 }} width={'100%'}>
             {fees.map((fee, index) => (
               <KeyValue key={`fee-${index}`} keyText={fee.loanType} valueText={fee.description} />
             ))}
@@ -83,7 +83,7 @@ export const ReferralHubsMarketplaceList = () => {
   const { items, isSuccess } = useGetReferralHubs({ perPage: 6 });
 
   return (
-    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
       {isSuccess &&
         items.map((referralHub) => (
           <Link key={`referralHub-${referralHub.id}`} to={`${referralHub.id}`}>

@@ -60,7 +60,13 @@ export const CreateReferralForm = () => {
             error={!!errors?.createReferralForm?.loanAmount}
             errorMessage={errors?.createReferralForm?.loanAmount?.message}
             renderField={(error) => (
-              <CurrencyField id="loanAmount" name="createReferralForm.loanAmount" control={control} error={error} />
+              <CurrencyField
+                id="loanAmount"
+                name="createReferralForm.loanAmount"
+                control={control}
+                error={error}
+                placeholder={'0'}
+              />
             )}
           />
 

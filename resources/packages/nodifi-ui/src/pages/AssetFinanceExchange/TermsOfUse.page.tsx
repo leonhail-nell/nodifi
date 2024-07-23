@@ -1,11 +1,8 @@
 import { Logo, NavigationBack, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
 import { Typography } from '@mui/material';
 import { ReactElement } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 export const TermsOfUse = (): ReactElement => {
-  const navigate = useNavigate();
-
   return (
     <PageContainer size={'sm'}>
       <PageHeader spacing={3}>
@@ -15,7 +12,7 @@ export const TermsOfUse = (): ReactElement => {
           display={'flex'}
           maxWidth={246}
         />
-        <NavigationBack label="Back to Login" buttonProps={{ onClick: () => navigate(-1) }} />
+        <NavigationBack label="Back to Login" buttonProps={{ href: '/login' }} />
         <PageTitle title={'Terms and Conditions of Use'} />
       </PageHeader>
       <PageContent spacing={2}>

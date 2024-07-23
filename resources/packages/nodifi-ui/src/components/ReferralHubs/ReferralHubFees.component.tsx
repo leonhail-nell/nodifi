@@ -11,14 +11,14 @@ const isFlatFeeData = (
 
 export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.ReferralFees.ReferralFeeData[] }) => {
   return (
-    <LayoutGrid spacing={4} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+    <LayoutGrid spacing={4} breakPoints={{ xs: 12, sm: 6, xl: 4 }} width={'100%'}>
       {fees?.map((fee) => (
         <Stack spacing={1}>
           <Typography variant={'h6'}>{fee.loanType}</Typography>
           <Divider />
 
           {fee.feeType === 'flat-fee' && (
-            <Typography variant={'h6'} color={'text.secondary'} sx={{ fontWeight: 400 }}>
+            <Typography color={'text.secondary'} sx={{ fontWeight: 400 }}>
               Tiered fee based on Net Amount Financed
             </Typography>
           )}
@@ -26,7 +26,7 @@ export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.Referra
           <Stack spacing={1}>
             {fee.fees.map((tier) =>
               isFlatFeeData(tier) ? (
-                <LayoutGrid breakPoints={{ xs: 6 }}>
+                <LayoutGrid breakPoints={{ xs: 6 }} spacing={4} width={'100%'}>
                   <Typography variant={'body2'}>
                     {tier.minimumNaf.currency} - {tier.maximumNaf?.currency}
                   </Typography>
