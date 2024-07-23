@@ -25,11 +25,7 @@ export const createReferralFormSchema = z
       .refine(isValidAustralianPhoneNumber, { message: t('string.mobileNumber', { ns: 'fields' }) })
       .or(z.literal('')),
     email: z.string().email(),
-    hasClientsConsent: z
-      .boolean({ message: t('common.required', { ns: 'fields', field: 'Confirming the client has consented' }) })
-      .refine((val) => val, {
-        message: t('common.required', { ns: 'fields', field: 'Confirming the client has consented' }),
-      }),
+    hasClientsConsent: z.boolean().refine((val) => val, { message: t('string.required', { ns: 'fields' }) }),
   })
   .superRefine(({ isNovatedLease, employerName }, ctx) => {
     if (isNovatedLease && !employerName) {

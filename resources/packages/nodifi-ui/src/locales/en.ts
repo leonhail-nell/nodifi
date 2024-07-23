@@ -172,6 +172,7 @@ export default {
       acn: 'ACN number must be 9 digits',
     },
     string: {
+      required: 'Required',
       phone: 'Invalid phone number',
       mobileNumber: 'Invalid mobile number',
     },

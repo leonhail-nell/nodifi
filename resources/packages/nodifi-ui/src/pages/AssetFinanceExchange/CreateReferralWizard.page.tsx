@@ -64,7 +64,8 @@ export const CreateReferralWizard = () => {
 
   const { handleSubmit, trigger, watch, setError } = methods;
 
-  const { referralHubId } = watch('createReferralFormSummary');
+  const { isForBusiness } = watch('createReferralForm');
+  const { referralHubId, referralType } = watch('createReferralFormSummary');
 
   const selectedReferralHub = useMemo(
     () => referralHubs.find((referralHub) => referralHub.id === referralHubId),
@@ -132,6 +133,13 @@ export const CreateReferralWizard = () => {
     }
   }, [handleSubmitWizard, stepper, trigger]);
 
+  const disableSubmitButton = useMemo(() => {
+    return (
+      stepper.isLast &&
+      (!selectedReferralHub || (selectedReferralHub?.supportsCoPilot && isForBusiness && !referralType))
+    );
+  }, [isForBusiness, referralType, selectedReferralHub, stepper.isLast]);
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
@@ -155,6 +163,7 @@ export const CreateReferralWizard = () => {
           text: stepper.isLast ? 'Submit Referral' : 'Next',
           onClick: handleNextStep,
           buttonProps: {
+            disabled: disableSubmitButton,
             loading: false,
             endIcon: stepper.isFirst && <ChevronRight />,
             startIcon: stepper.isLast && <Send />,

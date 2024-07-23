@@ -66,7 +66,7 @@ export const CreateReferralForm = () => {
                 control={control}
                 error={error}
                 placeholder={'0'}
-                max={MAX_LOAN_AMOUNT}
+                maxValue={MAX_LOAN_AMOUNT}
               />
             )}
           />

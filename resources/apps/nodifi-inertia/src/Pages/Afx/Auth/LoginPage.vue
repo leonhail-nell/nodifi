@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Login, PageContent, Sidebar } from '@/Components/Afx';
+import { Login, PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
 import { useQuery } from '@/Composables';
 import { PlainLayout } from '@/Layouts';
 import { Head, router, useForm } from '@inertiajs/vue3';
@@ -53,6 +53,8 @@ const submit = () => {
           @forgot-password-clicked="router.visit(route('password.request'))"
         />
       </PageContent>
+
+      <PageFooterTerms />
     </div>
   </div>
 </template>

@@ -27,9 +27,10 @@ import routes from '../routes.json';
 
 // Use relative paths due to tenancy.
 routes.url = '';
+const appName = window.location.href.includes('assetfinance') ? 'Asset Finance Exchange' : 'Nodifi';
 
 createInertiaApp({
-  title: (title: string) => (title ? `${title} - Nodifi` : `Nodifi`),
+  title: (title: string) => (title ? `${title} - ${appName}` : `${appName}`),
   resolve: (name) => {
     const pages = import.meta.glob('./Pages/**/*.vue', { eager: true });
     const page = pages[`./Pages/${name}.vue`] as DefineComponent;

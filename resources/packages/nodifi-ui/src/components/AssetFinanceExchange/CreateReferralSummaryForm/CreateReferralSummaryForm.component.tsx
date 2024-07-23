@@ -41,7 +41,7 @@ export const CreateReferralSummaryForm = ({
           <KeyValue keyText="Mobile Number" valueText={mobileNumber} />
           <KeyValue keyText="Email" valueText={email} />
           <KeyValue keyText="Preferred Loan Amount" valueText={formatCurrency(loanAmount, 0)} />
-          {isForBusiness && <KeyValue keyText="For greater than 50% business use" valueText={'Yes'} />}
+          <KeyValue keyText="For greater than 50% business use" valueText={isForBusiness ? 'Yes' : 'No'} />
           <KeyValue
             keyText="Loan Purpose"
             valueText={loanPurpose ? t(`kinds:${loanPurpose}`) : NodifiEnumValuesLoanType.Unsecured}

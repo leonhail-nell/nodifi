@@ -56,7 +56,7 @@ class LoginTest extends TenantedDuskTestCase
                 ->doForgotPasswordForm('asdf')
                 ->assertSee('The email must be a valid email address.')
                 ->doForgotPasswordForm()
-                ->assertSee('We have e-mailed your password reset link!');
+                ->assertSee('If an account exists, a password reset email will be sent with instructions to reset your password.');
 
             $this->assertEquals(1, PasswordReset::count());
 
