@@ -3,6 +3,7 @@
 use App\Enums\MyCRM\Engagement\EntityPartyType;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
+use App\MyCRM\Connector\MyCRMConnector;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
 use App\Nodifi\CalculationEngine;
@@ -95,16 +96,15 @@ describe('Create entity applicant engagement', function () {
             CreateEntityAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_company_engagement'),
         ]);
 
-        $request = CreateEntityAssetFinanceEngagement::make(
-            userId: '2435409',
-            applicationTitle: 'This is a test engagement',
-            applicationId: '882774021928599552',
-            applicationGuid: 'a7058e15-674b-439f-ad34-c675c622fd6a',
-            entityName: 'Collier Mills',
-            entityPartyType: EntityPartyType::Company,
-        );
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
 
-        $response = $request->send();
+        $response = MyCRMConnector::onBehalfOfUser('2435409')
+            ->engagement()
+            ->createEntity($application);
 
         expect($response)->ok()->toBeTrue();
 
@@ -120,16 +120,15 @@ describe('Create entity applicant engagement', function () {
             CreateEntityAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_trust_engagement'),
         ]);
 
-        $request = CreateEntityAssetFinanceEngagement::make(
-            userId: '2435409',
-            applicationTitle: 'This is a trust engagement',
-            applicationId: '882832184190124032',
-            applicationGuid: '88abbbcb-f40f-4375-8e0e-c93f03ca0955',
-            entityName: 'Collier Mills',
-            entityPartyType: EntityPartyType::Trust,
-        );
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withTrustLead()->withTrustApplicant()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
 
-        $response = $request->send();
+        $response = MyCRMConnector::onBehalfOfUser('2435409')
+            ->engagement()
+            ->createEntity($application);
 
         expect($response)->ok()->toBeTrue();
 
@@ -145,16 +144,15 @@ describe('Create entity applicant engagement', function () {
             CreateEntityAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_partner_engagement'),
         ]);
 
-        $request = CreateEntityAssetFinanceEngagement::make(
-            userId: '2435409',
-            applicationTitle: 'This is a partnership engagement',
-            applicationId: '882832186572488704',
-            applicationGuid: '8c743a8b-d9c5-4535-a901-4ccd0ad34272',
-            entityName: 'Collier Mills',
-            entityPartyType: EntityPartyType::Unknown,
-        );
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withPartnershipLead()->withPartnershipApplicant()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
 
-        $response = $request->send();
+        $response = MyCRMConnector::onBehalfOfUser('2435409')
+            ->engagement()
+            ->createEntity($application);
 
         expect($response)->ok()->toBeTrue();
 

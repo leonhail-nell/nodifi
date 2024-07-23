@@ -4,15 +4,26 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Connector;
 
+use App\MyCRM\Resources\CreditLicenseResource;
+use App\MyCRM\Resources\EngagementResource;
 use Saloon\Contracts\PendingRequest;
 use Saloon\Helpers\OAuth2\OAuthConfig;
 use Saloon\Http\Connector;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Traits\OAuth2\ClientCredentialsGrant;
+use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 
-class NodifiConnector extends Connector
+class MyCRMConnector extends Connector
 {
+    use AlwaysThrowOnErrors;
     use ClientCredentialsGrant;
+
+    protected function __construct(private string $userId) {}
+
+    public static function onBehalfOfUser(string $userId): self
+    {
+        return new self($userId);
+    }
 
     public function boot(PendingRequest $pendingRequest): void
     {
@@ -30,6 +41,13 @@ class NodifiConnector extends Connector
         return config('services.mycrm.nodifi.url');
     }
 
+    public function defaultHeaders(): array
+    {
+        return [
+            'X-On-Behalf-Of-User-Id' => $this->userId,
+        ];
+    }
+
     protected function defaultOauthConfig(): OAuthConfig
     {
         return OAuthConfig::make()
@@ -37,5 +55,15 @@ class NodifiConnector extends Connector
             ->setClientSecret(config('services.mycrm.nodifi.client_secret'))
             ->setDefaultScopes(['nodifi.integrations.api'])
             ->setTokenEndpoint(config('services.mycrm.auth.url'));
+    }
+
+    public function creditLicense(): CreditLicenseResource
+    {
+        return new CreditLicenseResource($this);
+    }
+
+    public function engagement(): EngagementResource
+    {
+        return new EngagementResource($this);
     }
 }

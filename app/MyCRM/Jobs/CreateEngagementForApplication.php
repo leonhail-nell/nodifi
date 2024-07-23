@@ -7,8 +7,7 @@ namespace App\MyCRM\Jobs;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
-use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
-use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
+use App\MyCRM\Connector\MyCRMConnector;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -59,9 +58,13 @@ class CreateEngagementForApplication implements ShouldQueue
      */
     private function createAssetFinanceEngagement(): string
     {
-        $response = $this->resolveEngagementRequest()::fromApplication($this->application)->asUser(
-            $this->fetchContactReference()
-        )->send();
+        $connector = MyCRMConnector::onBehalfOfUser($this->fetchContactReference());
+
+        $response = match (true) {
+            $this->application->isConsumer() => $connector->engagement()->createIndividual($this->application),
+            $this->application->isCommercial() => $connector->engagement()->createEntity($this->application),
+            default => throw new RuntimeException("Unable to determine asset finance engagement type for {$this->application->guid}")
+        };
 
         throw_if(
             $response->failed(),
@@ -74,20 +77,6 @@ class CreateEngagementForApplication implements ShouldQueue
         );
 
         return (string) $id;
-    }
-
-    /**
-     * @return class-string<\App\MyCRM\Requests\CreateAssetFinanceEngagementRequest>
-     *
-     * @throws \RuntimeException
-     */
-    private function resolveEngagementRequest(): string
-    {
-        return match (true) {
-            $this->application->isConsumer() => CreateIndividualAssetFinanceEngagement::class,
-            $this->application->isCommercial() => CreateEntityAssetFinanceEngagement::class,
-            default => throw new RuntimeException("Unable to determine asset finance engagement type for {$this->application->guid}")
-        };
     }
 
     /**

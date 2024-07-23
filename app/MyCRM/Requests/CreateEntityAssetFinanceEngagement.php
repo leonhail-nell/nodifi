@@ -17,13 +17,11 @@ class CreateEntityAssetFinanceEngagement extends CreateAssetFinanceEngagementReq
         string $applicationGuid,
         private string $entityName,
         private EntityPartyType $entityPartyType,
-        ?string $userId = null,
     ) {
         parent::__construct(
             applicationTitle: $applicationTitle,
             applicationId: $applicationId,
             applicationGuid: $applicationGuid,
-            userId: $userId,
         );
     }
 

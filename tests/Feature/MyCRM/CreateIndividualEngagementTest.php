@@ -2,6 +2,7 @@
 
 use App\Models\Application as Models;
 use App\Models\Application\Group;
+use App\MyCRM\Connector\MyCRMConnector;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use App\User;
@@ -55,22 +56,15 @@ describe('Create individual applicant engagement', function () {
             CreateIndividualAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
         ]);
 
-        $request = CreateIndividualAssetFinanceEngagement::make(
-            userId: '2435409',
-            applicationTitle: 'This is a test engagement',
-            applicationId: '880325726262411264',
-            applicationGuid: '8e30e935-8789-43f7-8620-52e4d7bf79d7',
-            email: 'sam@samgreenwood.me',
-            gender: 'Male',
-            firstName: 'Sam',
-            lastName: 'Greenwood',
-            mobilePhone: '0423350768',
-            preferredName: 'Sam',
-            dateOfBirth: '1990-10-30',
-            applicantTitle: 'Mr'
-        );
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withIndividualLead()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
 
-        $response = $request->send();
+        $response = MyCRMConnector::onBehalfOfUser('2435409')
+            ->engagement()
+            ->createIndividual($application);
 
         expect($response)->ok()->toBeTrue();
 

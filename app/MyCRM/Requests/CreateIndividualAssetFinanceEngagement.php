@@ -21,13 +21,11 @@ class CreateIndividualAssetFinanceEngagement extends CreateAssetFinanceEngagemen
         private string $dateOfBirth,
         private string $email,
         private string $gender,
-        ?string $userId = null,
     ) {
         parent::__construct(
             applicationTitle: $applicationTitle,
             applicationId: $applicationId,
-            applicationGuid: $applicationGuid,
-            userId: $userId
+            applicationGuid: $applicationGuid
         );
     }
 
