@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
+use App\Nodifi\Enum\Values\SaleType;
 use App\Traits\AppPDF;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
@@ -155,4 +158,35 @@ it('correctly computes expenses based on frequency', function () {
         ]);
 
     expect($appPDFResult[1])->toBe('$2,743');
+});
+
+it('correctly pull out loan actual fields data', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->consumerIndividual()->create();
+    $application->loan->update([
+        'kind_id' => (string) LoanKind::individual(),
+        'loan_type' => (string) LoanType::assetFinance(),
+        'actual_required_loan_amount' => '45000',
+        'actual_term_months' => '60',
+        'sale_type' => (string) SaleType::dealer(),
+        'actual_payment_frequency' => 'Monthly',
+        'actual_payment_terms' => 'In Arrears',
+        'budgeted_payment_amount' => '12345',
+        'actual_balloon' => '10000',
+    ]);
+
+    $appPDFResult = self::getLoanData($application);
+
+    expect($appPDFResult)
+        ->toEqualCanonicalizing([
+            'Kind' => 'Individual',
+            'Loan Type' => 'Asset Finance',
+            'Required Loan Amount' => '$45,000',
+            'Requested Loan Term' => '60 Months',
+            'Vendor Type' => 'Dealer',
+            'Requested Payment Frequency' => 'Monthly',
+            'Payment Terms' => 'In Arrears',
+            'Budget Payment Amount' => '$12,345',
+            'Balloon' => '$10,000',
+        ]);
 });

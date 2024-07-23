@@ -445,57 +445,17 @@ trait AppPDF
 
     public static function getLoanData($application)
     {
-        if ($application->loan()->exists()) {
-            $loan = $application->loan()->first();
-
-            // $fields = self::getFields();
-
-            //     foreach ($fields['Application PDF']['Loan'] as $key => $field) {
-            //         $val = $loan->$key;
-
-            //         switch ($key) {
-            //             case 'reference_type' :
-            //                 $val = Helpers::getKindName('Reference', $loan->kind->id);
-            //             break;
-            //             case 'reference_address' :
-            //                 $val = self::getAddress($loan->address);
-            //             break;
-            //         }
-
-            //         if ($field['type'] == 'date') {
-            //             $val = self::formatDate($loan->$key);
-            //         } else if ($field['type'] == 'money') {
-            //             $val = self::formatMoney($loan->$key);
-            //         }
-
-            //         $data[$field['label']] = $val;
-            //     }
-
-            //     $loanArr[] = $data;
-
-            if ($loan->kind()->exists()) {
-                $kind_id = $loan->kind()->first()->id;
-                $className = get_class($loan);
-                $baseClass = class_basename($className);
-                $loan_kind = Helpers::getKindName($baseClass, $kind_id);
-            } else {
-                $loan_kind = null;
-            }
-
-            $loan_pdf['kind'] = self::$loan_kind = $loan_kind;
-            $loan_pdf['loan_type'] = $loan->loan_type;
-            $loan_pdf['required_loan_amount'] = self::formatMoney($loan->requested_required_loan_amount);
-            $loan_pdf['requested_loan_term'] = $loan->requested_term_months.' Months';
-            $loan_pdf['vendor_type'] = self::$vendor_type = $loan->sale_type;
-            $loan_pdf['requested_payment_frequency'] = $loan->requested_payment_frequency;
-            $loan_pdf['payment_terms'] = $loan->requested_payment_terms;
-            $loan_pdf['budget_payment_amount'] = self::formatMoney($loan->budgeted_payment_amount);
-            $loan_pdf['balloon'] = self::formatMoney($loan->requested_balloon);
-
-            return self::getFormattedKeys($loan_pdf);
-        }
-
-        abort(400, 'Loan is non-existent for this application.');
+        return self::getFormattedKeys([
+            'kind' => $application->loan->kind?->name,
+            'loan_type' => $application->loan->loan_type,
+            'required_loan_amount' => self::formatMoney($application->loan->actual_required_loan_amount),
+            'requested_loan_term' => $application->loan->actual_term_months.' Months',
+            'vendor_type' => self::$vendor_type = $application->loan->sale_type,
+            'requested_payment_frequency' => $application->loan->actual_payment_frequency,
+            'payment_terms' => $application->loan->actual_payment_terms,
+            'budget_payment_amount' => self::formatMoney($application->loan->budgeted_payment_amount),
+            'balloon' => self::formatMoney($application->loan->actual_balloon),
+        ]);
     }
 
     public static function getPurchasesData($application)
