@@ -19,7 +19,7 @@ spec:
   gateways:
     - default/default-gateway
   http:
-    {{- if .Values.review.enabled | default false }}
+    {{- if or (.Values.review.enabled | default false) (.Values.mailpit.enabled | default false) }}
     - name: "mailpit"
       match:
       - uri:

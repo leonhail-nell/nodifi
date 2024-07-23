@@ -15,6 +15,9 @@ review:
   centralDomain: dev.nodifi.cloud
   afxDomain: dev.assetfinance.exchange
 
+mailpit:
+  enabled: false
+
 # controls features of the `nodifi-data` pod deployment
 nodifi:
   # the number of instances of `nodifi-data` pods to run

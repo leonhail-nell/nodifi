@@ -39,6 +39,17 @@
         }
       }
     },
+    "mailpit": {
+      "description": "Mailpit functionality",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "description": "Enable a mailpit instance",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
     "nodifi": {
       "description": "Parameters that control the `nodifi-data` deployment",
       "type": "object",

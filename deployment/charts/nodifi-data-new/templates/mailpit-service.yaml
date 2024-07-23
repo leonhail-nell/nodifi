@@ -1,4 +1,4 @@
-{{- if .Values.review.enabled | default false -}}
+{{- if or (.Values.review.enabled | default false) (.Values.mailpit.enabled | default false) -}}
 apiVersion: v1
 kind: Service
 metadata:
