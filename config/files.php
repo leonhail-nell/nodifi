@@ -9,5 +9,4 @@ return [
     'default' => [
         'minutes_until_expiry' => env('EXPIRY_TIME', 60),
     ],
-
 ];

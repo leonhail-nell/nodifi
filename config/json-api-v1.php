@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Resolver
@@ -276,5 +275,4 @@ return [
             'show_related' => false, // by default, hide related links
         ],
     ],
-
 ];

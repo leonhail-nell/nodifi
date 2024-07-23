@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults
@@ -140,5 +139,4 @@ return [
             'well-known' => 'https://whitefamilybusinesses.oktapreview.com/oauth2/aus114zm5j0eDRnX40h8/.well-known/oauth-authorization-server',
         ],
     ],
-
 ];

@@ -9,7 +9,6 @@ use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Default Log Channel
@@ -147,6 +146,6 @@ return [
     */
     'datadog' => [
         // Whether to use more modern DataDog methods to extract trace_id and span_id
-        'modern' => env('LOG_DATADOG_MODERN', false)
-    ]
+        'modern' => env('LOG_DATADOG_MODERN', false),
+    ],
 ];

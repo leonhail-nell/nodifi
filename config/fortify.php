@@ -7,7 +7,6 @@ use Laravel\Fortify\Features;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Fortify Guard
@@ -154,5 +153,4 @@ return [
             //     'window' => 0,
         ]),
     ],
-
 ];

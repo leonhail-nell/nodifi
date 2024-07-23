@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     'pdf' => [
         'enabled' => true,
         'binary' => env('WKHTML_TO_PDF', '/usr/local/bin/wkhtmltopdf'),
@@ -14,5 +13,4 @@ return [
         'timeout' => false,
         'options' => [],
     ],
-
 ];

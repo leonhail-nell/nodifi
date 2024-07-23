@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Default Connection Name
@@ -27,7 +26,6 @@ return [
     */
 
     'connections' => [
-
         'main' => [
             'salt' => env('HASHID_SALT'),
             'length' => 0,

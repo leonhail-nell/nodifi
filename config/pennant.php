@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Default Pennant Store
@@ -29,7 +28,6 @@ return [
     */
 
     'stores' => [
-
         'array' => [
             'driver' => 'array',
         ],
@@ -39,6 +37,5 @@ return [
             'connection' => null,
             'table' => 'features',
         ],
-
     ],
 ];

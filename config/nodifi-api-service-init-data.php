@@ -304,14 +304,12 @@ return [
         'b2b-view-consumer-asset-bid' => [
             'default' => 'b2b-view-consumer-asset-bid',
         ],
-
     ],
 
     /*
      * TERM GROUP MAP
      */
     'term_group' => [
-
         'plenti' => [
             'default' => 'plenti-asset-submission',
             'individual' => 'plenti-personal-submission',
@@ -334,5 +332,4 @@ return [
             'individual' => 'wisr-personal-submission',
         ],
     ],
-
 ];

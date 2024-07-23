@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     'choice' => [
         'assisters' => [
             'default' => 'nodifi-referral-hub',
@@ -102,5 +101,4 @@ return [
             'logo_url' => null,
         ],
     ],
-
 ];

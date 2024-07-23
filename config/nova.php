@@ -10,7 +10,6 @@ use Laravel\Nova\Http\Middleware\HandleInertiaRequests;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Nova License Key
@@ -210,5 +209,4 @@ return [
         'started' => '/',
         'stopped' => '/',
     ],
-
 ];

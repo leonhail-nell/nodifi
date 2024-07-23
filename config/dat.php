@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     'admin_email' => env('ADMIN_EMAIL', ''),
     'admin_password' => env('ADMIN_PASSWORD', ''),
     'admin_passport_id' => env('ADMIN_PASSPORT_ID', ''),
@@ -82,5 +81,4 @@ return [
         'dat_client_id' => env('ND_APP_API_CLIENT_ID'),
         'dat_client_secret' => env('ND_APP_API_CLIENT_SECRET'),
     ],
-
 ];

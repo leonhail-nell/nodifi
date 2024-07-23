@@ -16,5 +16,4 @@ return [
     'username' => env('DB_USERNAME'),
     'host' => env('DB_HOST'),
     'script_timeout' => 999999999,
-
 ];

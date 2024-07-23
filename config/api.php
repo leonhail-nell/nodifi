@@ -4,7 +4,6 @@
 $version = 'v'.env('API_VERSION', 1);
 
 return [
-
     'version' => $version,
 
     'messages' => [
@@ -12,11 +11,9 @@ return [
     ],
 
     'docs' => [
-
         'path' => "api/docs/$version", // URL::to(config('api.docs.path')) to get full url
 
         'resources' => [
-
             [
                 'page' => 'resource-addresses',
                 'plural' => 'addresses',
@@ -254,13 +251,11 @@ return [
         ],
 
         'menu' => [
-
             // Getting Started
 
             [
                 'heading' => 'Getting Started',
                 'items' => [
-
                     [
                         'label' => 'Introduction',
                         'url' => 'introduction',
@@ -566,7 +561,6 @@ return [
                         'url' => 'service-application-snapshot',
                     ],
                     [
-
                         'label' => 'Other Submit',
                         'url' => 'service-other-submit',
                     ],
@@ -611,7 +605,6 @@ return [
         ],
 
         'picklist-mapping' => [
-
             'Application' => [
                 'target' => 'application_targets',
                 'status' => 'application_statuses',
@@ -765,7 +758,6 @@ return [
     ],
 
     'guarded-attributes' => [
-
         /*
         'resource' => [
             'action' => [

@@ -33,7 +33,6 @@ use App\Http\Controllers\Api\Widget\RunQuoteController;
 use App\Http\Controllers\Api\Widget\ServeScriptController;
 use App\Http\Controllers\Api\Widget\SubmitController;
 use App\Http\Controllers\Api\WisrPartnerController;
-use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
 use App\Http\Controllers\Auth\ConfirmTwoFactorAuthenticationController;
 use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;

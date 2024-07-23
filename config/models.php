@@ -4,7 +4,6 @@ return [
     'central' => [],
 
     'tenants' => [
-
         // Application models
         'permissions' => [
             'name' => 'permissions',
@@ -407,5 +406,4 @@ return [
             'reference_prefix' => null,
         ],
     ],
-
 ];

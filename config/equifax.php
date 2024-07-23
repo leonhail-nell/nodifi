@@ -10,7 +10,6 @@ return [
     'data_ttl' => env('EQUIFAX_DATA_TTL', 120), // seconds
 
     'credentials' => [
-        
         'internal' => [
             'username' => env('EQUIFAX_INTERNAL_USERNAME') ?: 'equifaxInternalUsername',
             'password' => env('EQUIFAX_INTERNAL_PASSWORD') ?: 'equifaxInternalPassword',
@@ -18,13 +17,13 @@ return [
             'business_unit_code' => env('EQUIFAX_INTERNAL_BUSINESS_UNIT_CODE') ?: 'equifaxInternalClientCode',
             'security_code' => env('EQUIFAX_INTERNAL_SECURITY_CODE') ?: 'equifaxInternalSecurityCode',
         ],
-    
+
         'default' => [
             'username' => env('EQUIFAX_USERNAME') ?: 'equifaxUsername',
             'password' => env('EQUIFAX_PASSWORD') ?: 'equifaxPassword',
             'client_code' => env('EQUIFAX_CLIENT_CODE') ?: 'equifaxClientCode',
             'business_unit_code' => env('EQUIFAX_BUSINESS_UNIT_CODE') ?: 'equifaxBusinessCode',
             'security_code' => env('EQUIFAX_SECURITY_CODE') ?: 'equifaxSecurityCode',
-        ]
-    ]
+        ],
+    ],
 ];

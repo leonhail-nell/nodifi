@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |__________________________________________________________________________
     | Default values to be seeded once user is registered
