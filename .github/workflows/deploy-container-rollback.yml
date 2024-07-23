@@ -7,6 +7,7 @@ on:
         options:
           - stg
           - stg-mycrm
+          - stg-nodificrm
           - prod
         description: The environment to rollback.
         default: prod

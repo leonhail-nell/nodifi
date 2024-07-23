@@ -50,7 +50,7 @@ jobs:
             org.opencontainers.image.title=nodifi-data
           tags: |
             type=raw,value=${{ inputs.tag }}
-      - uses: docker/build-push-action@v5
+      - uses: docker/build-push-action@v6
         with:
           context: .
           build-args: |
