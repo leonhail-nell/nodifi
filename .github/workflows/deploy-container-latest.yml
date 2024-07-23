@@ -89,7 +89,6 @@ jobs:
     uses: ./.github/workflows/reusable-sync-assets-to-s3.yml
     needs:
       - generate-release-name
-      - tag
       - release
     with:
       environment: prod
@@ -102,7 +101,6 @@ jobs:
     runs-on: ubuntu-latest-8-cores
     needs:
       - generate-release-name
-      - tag
       - release
     steps:
       - uses: actions/checkout@v4
