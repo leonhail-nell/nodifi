@@ -21,7 +21,7 @@ jobs:
     needs:
       - generate-release-name
     steps:
-      - uses: mathieudutour/github-tag-action@v6
+      - uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: ${{ needs.generate-release-name.outputs.release }}
@@ -32,7 +32,7 @@ jobs:
     needs:
       - generate-release-name
     steps:
-      - uses: softprops/action-gh-release@v1
+      - uses: softprops/action-gh-release@v2
         with:
           name: ${{ needs.generate-release-name.outputs.release }}
           tag_name: ${{ needs.generate-release-name.outputs.release }}
