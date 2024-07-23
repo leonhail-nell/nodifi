@@ -6,7 +6,7 @@ import {
   LayoutGridItem,
   ToggleButtonField,
 } from '@/components';
-import { CommercialLoanPurposeOptions, ConsumerLoanPurposeOptions } from '@/constants';
+import { CommercialLoanPurposeOptions, ConsumerLoanPurposeOptions, MAX_LOAN_AMOUNT } from '@/constants';
 import { CreateReferralWizardSchemaType } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import {
@@ -66,6 +66,7 @@ export const CreateReferralForm = () => {
                 control={control}
                 error={error}
                 placeholder={'0'}
+                max={MAX_LOAN_AMOUNT}
               />
             )}
           />

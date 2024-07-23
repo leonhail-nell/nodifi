@@ -20,5 +20,5 @@ it('redirects to the dashboard when trying to access with authenticated AFX User
     $this
         ->actingAs($this->resolveActor('admin'))
         ->get(route('inertia.index'))
-        ->assertRedirect('/dashboard');
+        ->assertRedirect('/create-referral');
 });

@@ -276,6 +276,31 @@ describe(CreateReferralController::class, function () {
         Event::assertDispatched(LeadCreated::class);
     });
 
+    it('prevents the user requesting a loan amount over greater or equal to 100 million', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 100_000_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'isNovatedLease' => true,
+                'employerName' => 'Test Employer',
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'loanAmount',
+            );
+    });
+
     it('enforces the flag for a clients consent', function () {
         postJson(
             route('api.v2.partner-portal.referrals.store'),

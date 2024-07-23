@@ -15,6 +15,7 @@ use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Password;
+use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -91,8 +92,15 @@ class User extends Resource
                 ->creationRules('required', Rules\Password::defaults())
                 ->updateRules('nullable', Rules\Password::defaults()),
 
-            HasOne::make('UserSetting'),
+            Select::make('Default Group', 'default_group_id')
+                ->nullable()
+                ->options($this->resource?->groups->pluck('name', 'id') ?? []),
+
+            HasOne::make('User Setting'),
+
             BelongsToMany::make('Roles'),
+
+            BelongsToMany::make('Groups'),
         ];
     }
 

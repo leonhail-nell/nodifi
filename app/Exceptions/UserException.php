@@ -13,4 +13,9 @@ final class UserException extends RuntimeException
     {
         return new self("User `{$user->id}` has no default group.");
     }
+
+    public static function userGroupWithoutExecutors(): self
+    {
+        return new self('No agreement executors available within your group.');
+    }
 }

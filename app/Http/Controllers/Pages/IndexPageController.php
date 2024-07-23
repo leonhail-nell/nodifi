@@ -11,6 +11,6 @@ class IndexPageController
     public function __invoke(
         Request $request,
     ) {
-        return redirect(isAfx() ? '/dashboard' : '/home');
+        return redirect(isAfx() ? '/create-referral' : '/home');
     }
 }

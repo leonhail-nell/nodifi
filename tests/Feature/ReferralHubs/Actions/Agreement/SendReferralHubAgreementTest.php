@@ -38,6 +38,13 @@ describe(SendReferralHubAgreement::class, function () {
         );
     })->throws(UserException::class);
 
+    it('throws if no available executors within your group', function () {
+        app(SendReferralHubAgreement::class)->__invoke(
+            User::factory()->withDefaultGroup()->create(),
+            $this->hub,
+        );
+    })->throws(UserException::class, 'No agreement executors available within your group.');
+
     it('will queue mail to the principals in the group', function () {
         Mail::fake();
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PageContent, PageFooterTerms, ResetPassword, Sidebar } from '@/Components/Afx';
 import { PlainLayout } from '@/Layouts';
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, router, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 
 defineOptions({ layout: PlainLayout });
@@ -34,6 +34,7 @@ const form = useForm({
           @submit-clicked="
             form.post(route('password.update'), { onFinish: () => form.reset('password', 'password_confirmation') })
           "
+          @afx-image-clicked="router.visit(route('login'))"
           :disabled="form.processing"
           :loading="form.processing"
           :input-error="form.errors.email"

@@ -35,6 +35,7 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
             'loanAmount' => [
                 'required',
                 'numeric',
+                'max:99999999',
             ],
             'loanPurpose' => [
                 'nullable',

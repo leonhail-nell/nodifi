@@ -239,6 +239,7 @@ describe(GetTotalReferralsController::class, function () {
             'created_at' => Date::now()->subYears(2),
         ])
             ->settled()
+            ->withReferral()
             ->for($group)
             ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
@@ -249,6 +250,7 @@ describe(GetTotalReferralsController::class, function () {
             'created_at' => Date::now(),
         ])
             ->settled()
+            ->withReferral()
             ->for($group)
             ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
@@ -291,6 +293,7 @@ describe(GetTotalReferralsController::class, function () {
             'created_at' => Date::now()->subYears(1),
         ])
             ->settled()
+            ->withReferral()
             ->for($group)
             ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
@@ -332,7 +335,7 @@ describe(GetTotalReferralsController::class, function () {
         Application::factory([
             'created_at' => Date::now(),
         ])
-            ->withLoan()
+            ->withReferral()
             ->draft()
             ->for($group)
             ->for($referralHub, 'referredTo')

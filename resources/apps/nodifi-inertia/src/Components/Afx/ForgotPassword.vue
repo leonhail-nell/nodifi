@@ -33,7 +33,7 @@ function handleBack() {
   <div class="relative flex h-full flex-col items-center justify-center">
     <div class="w-full max-w-[552px]">
       <div class="mb-4 w-52">
-        <Logo logo="asset-finance-exchange-dark" />
+        <Logo class="cursor-pointer" @click.prevent="handleBack" logo="asset-finance-exchange-dark" />
       </div>
 
       <form class="space-y-4">

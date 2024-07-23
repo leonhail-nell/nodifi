@@ -26,6 +26,7 @@ withDefaults(
 
 defineEmits<{
   (e: 'submit-clicked'): void;
+  (e: 'afx-image-clicked'): void;
   (e: 'update:email', email: string): void;
   (e: 'update:password', password: string): void;
   (e: 'update:confirm-password', confirmPassword: string): void;
@@ -36,7 +37,7 @@ defineEmits<{
   <div class="relative flex h-full grow flex-col items-center justify-center overflow-auto">
     <div class="w-full max-w-[552px]">
       <div class="mb-4 w-52">
-        <Logo logo="asset-finance-exchange-dark" />
+        <Logo class="cursor-pointer" @click.prevent="$emit('afx-image-clicked')" logo="asset-finance-exchange-dark" />
       </div>
 
       <form class="space-y-4">

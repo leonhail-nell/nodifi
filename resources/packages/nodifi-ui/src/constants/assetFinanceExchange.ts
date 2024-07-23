@@ -113,6 +113,8 @@ export const DashboardDefaultFilter: DashboardFiltersType = {
 
 export const LMGAssetFinance = 'LMG Asset Finance';
 
+export const MAX_LOAN_AMOUNT = 99_999_999;
+
 export const ReferralTypeOptions = (referralHub?: App.ReferralHubs.Data.ReferralHubData) => [
   {
     title: 'Tick’n’Flick',
