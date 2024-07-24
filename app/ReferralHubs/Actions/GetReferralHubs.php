@@ -26,8 +26,8 @@ class GetReferralHubs
         );
 
         return ReferralHub::orderBy('created_at', 'desc')
-            // By default, only show referral hubs that are open to receiving referrals
-            ->acceptingReferrals()
+            // By default, only show referral hubs that are open to receiving referrals (unless agreement already exists)
+            ->acceptingReferrals($user->defaultGroup)
             // Only show referral hubs that are in your "strategic partner group" for example MoneyQuest brokers
             // should only see the MoneyQuest referral hub.
             ->when($user->defaultGroup->enterprise_id, fn (Builder $query) => $query->forEnterpriseId($user->defaultGroup))

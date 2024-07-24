@@ -55,7 +55,7 @@ class ReferralHub extends Model
     protected function logoPath(): Attribute
     {
         return Attribute::make(
-            get: fn (?string $logoPath) => filled($logoPath) ? $logoPath : $this->group?->logoPath()
+            get: fn () => $this->group?->logoPath()
         );
     }
 
@@ -73,9 +73,12 @@ class ReferralHub extends Model
         $query->where('supports_co_pilot', true);
     }
 
-    public function scopeAcceptingReferrals(Builder $query): void
+    public function scopeAcceptingReferrals(Builder $query, Group $group): void
     {
-        $query->where('available', true);
+        $query->where('available', true)
+            ->orWhereHas('agreements',
+                fn (Builder $query) => $query->where('group_id', $group->id)
+            );
     }
 
     public function scopeForEnterpriseId(Builder $query, Group $group): void

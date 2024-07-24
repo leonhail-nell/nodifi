@@ -228,11 +228,11 @@ class Group extends Model implements LodataReadonly
         return $this->crm === Crm::NodifiCRM;
     }
 
-    public function logoPath(): ?string
+    public function logoPath(): string
     {
         return $this->settings?->theme?->logoPath
             ? Storage::url($this->settings->theme->logoPath)
-            : null;
+            : '/assets/img/no-image.png';
     }
 
     public function isEquifaxEnabled(): bool

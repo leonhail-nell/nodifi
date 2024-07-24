@@ -34,7 +34,6 @@ describe(GetOwnedReferralHubAgreementController::class, function () {
         $hub = ReferralHub::factory()->create([
             'id' => '1',
             'name' => 'LMG Asset Finance',
-            'logo_path' => null,
             'loan_types' => [ReferralHubLoanType::PersonalLoan, ReferralHubLoanType::ConsumerAsset],
             'description' => 'some description',
             'available' => true,
@@ -80,7 +79,6 @@ describe(GetOwnedReferralHubAgreementController::class, function () {
                 $response->json('hub'))
                 ->id->toBe('1')
                 ->name->toBe('LMG Asset Finance')
-                ->logoPath->toBe(null)
                 ->loanTypes->toEqualCanonicalizing(['Personal Loan', 'Consumer Asset'])
                 ->description->toBe('some description')
                 ->available->toBeTrue()

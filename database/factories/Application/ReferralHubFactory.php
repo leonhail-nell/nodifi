@@ -24,7 +24,6 @@ class ReferralHubFactory extends Factory
         return [
             'group_id' => Group::factory(),
             'name' => $this->faker->company(),
-            'logo_path' => $this->faker->randomElement([null, $this->faker->imageUrl()]),
             'loan_types' => $this->faker->randomElements(
                 ReferralHubLoanType::cases(),
                 $this->faker->numberBetween(1, count(ReferralHubLoanType::cases()))

@@ -20,7 +20,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 export const CreateReferralWizard = () => {
   const createReferral = useCreateReferral();
   const { addNotification } = useNotifications();
-  const { items: referralHubs } = useGetReferralHubs({ perPage: 6 });
+  const { items: referralHubs } = useGetReferralHubs({ perPage: 6, hasAgreement: true });
 
   const methods = useForm<CreateReferralWizardSchemaType>({
     defaultValues: {

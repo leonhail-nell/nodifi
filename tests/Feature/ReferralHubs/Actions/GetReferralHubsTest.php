@@ -6,6 +6,7 @@ use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
 use App\ReferralHubs\Actions\GetReferralHubs;
 use App\User;
 use Illuminate\Contracts\Pagination\Paginator;
@@ -27,6 +28,60 @@ describe(GetReferralHubs::class, function () {
             ]),
         );
     })->throws(UserException::class);
+
+    it('will show only available hubs', function () {
+        ReferralHub::factory()
+            ->closed()
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(3);
+    });
+
+    it('will show only available hubs unless the closed one has an agreement already', function () {
+        $closed = ReferralHub::factory()
+            ->closed()
+            ->createMany(3);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $closed->first()->id,
+                'group_id' => $this->user->defaultGroup->id,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(4);
+    });
+
+    it('ensures it only checks the users group for the agreement', function () {
+        $closed = ReferralHub::factory()
+            ->closed()
+            ->createMany(3);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $closed->first()->id,
+                'group_id' => User::factory()->withDefaultGroup()->create()->defaultGroup->id,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(3);
+    });
 
     it('get all if user has no enterprise id', function () {
         ReferralHub::factory()

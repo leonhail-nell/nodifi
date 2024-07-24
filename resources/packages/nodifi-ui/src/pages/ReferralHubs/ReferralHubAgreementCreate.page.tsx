@@ -76,7 +76,6 @@ export const ReferralHubAgreementCreate = () => {
         <NavigationBack buttonProps={{ onClick: () => navigate('../../') }} />
         <PageTitle title="Manage Referral Agreement" subtitle={data?.hub.name} />
       </PageHeader>
-
       <PageContent>
         <Stack spacing={2} alignItems={'start'} my={2}>
           <Box
@@ -184,8 +183,7 @@ export const ReferralHubAgreementCreate = () => {
           />
         </Stack>
       </PageContent>
-
-      {data?.canSend && (
+      {data?.canSend && !data?.agreement?.executedAt && (
         <PageActions
           primaryAction={{
             text: 'Send for Approval',
@@ -193,7 +191,6 @@ export const ReferralHubAgreementCreate = () => {
           }}
         />
       )}
-
       <SendForApprovalDialog isOpen={isOpen} onClose={handleClose} />
     </PageContainer>
   );

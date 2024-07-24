@@ -19,10 +19,10 @@ it('returns a logo for a group', function () {
     expect($group->logoPath())->toContain('/some/path/to/logo.png');
 });
 
-it('returns a null logo for a group when there is no logo', function () {
+it('returns a default asset image for a group when there is no logo', function () {
     $group = Group::factory()->make();
 
-    expect($group->logoPath())->toBeNull();
+    expect($group->logoPath())->toBe('/assets/img/no-image.png');
 });
 
 it('sets the default group slug to the group id', function () {

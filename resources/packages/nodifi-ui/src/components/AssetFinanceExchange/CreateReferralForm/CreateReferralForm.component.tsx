@@ -123,12 +123,15 @@ export const CreateReferralForm = () => {
                     renderInput={(params) => <TextField {...params} inputRef={ref} />}
                     renderGroup={(params) => (
                       <li key={params.key}>
+                        {Array.isArray(params.children) && params.children.length > 1 && (
+                          <>
+                            <Box sx={(theme) => ({ paddingX: 2, paddingY: 1, color: theme.palette.text.secondary })}>
+                              {t(`kinds:${params.group}`)}
+                            </Box>
+                          </>
+                        )}
+                        <ul style={{ paddingBlock: 1 }}>{params.children}</ul>
                         <Divider />
-                        <Box sx={(theme) => ({ paddingX: 2, paddingY: 1, color: theme.palette.text.secondary })}>
-                          {t(`kinds:${params.group}`)}
-                        </Box>
-                        <Divider />
-                        <ul style={{ padding: 0 }}>{params.children}</ul>
                       </li>
                     )}
                   />

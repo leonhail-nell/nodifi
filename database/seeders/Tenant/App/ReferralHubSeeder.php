@@ -95,7 +95,6 @@ class ReferralHubSeeder extends Seeder
                 ->create([
                     'group_id' => $groups->firstWhere('slug', 'lmg-asset-finance')->id,
                     'name' => $groups->firstWhere('slug', 'lmg-asset-finance')->name,
-                    'logo_path' => '/assets/img/lmg-asset-finance.svg',
                     'loan_types' => [
                         'Consumer Asset',
                         'Commercial Asset',
@@ -133,7 +132,6 @@ class ReferralHubSeeder extends Seeder
                 ->create([
                     'group_id' => $groups->firstWhere('slug', 'magnolia-lane')->id,
                     'name' => $groups->firstWhere('slug', 'magnolia-lane')->name,
-                    'logo_path' => '/assets/img/magnolia-lane.svg',
                     'loan_types' => [
                         'Consumer Asset',
                         'Commercial Asset',
@@ -170,7 +168,6 @@ class ReferralHubSeeder extends Seeder
                 ->create([
                     'group_id' => $groups->firstWhere('slug', 'ecarz')->id,
                     'name' => $groups->firstWhere('slug', 'ecarz')->name,
-                    'logo_path' => '/assets/img/ecarz.png',
                     'loan_types' => [
                         'Consumer Asset',
                         'Commercial Asset',
@@ -207,7 +204,6 @@ class ReferralHubSeeder extends Seeder
                 ->create([
                     'group_id' => $groups->firstWhere('slug', 'aim-finance')->id,
                     'name' => $groups->firstWhere('slug', 'aim-finance')->name,
-                    'logo_path' => '/assets/img/aim-finance.webp',
                     'loan_types' => [
                         'Consumer Asset',
                         'Commercial Asset',

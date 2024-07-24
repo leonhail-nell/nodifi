@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\ID;
-use Laravel\Nova\Fields\Image;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Http\Requests\NovaRequest;
@@ -59,14 +58,6 @@ class ReferralHub extends Resource
 
             Text::make('Name')
                 ->required(),
-
-            Image::make('Logo', 'logo_path')
-                ->nullable()
-                ->storeAs(function (Request $request) {
-                    return $request->file('logo_path')->storePublicly();
-                })
-                ->thumbnail(fn ($value) => filled($value) ? tenant_asset($value) : null)
-                ->preview(fn ($value) => filled($value) ? tenant_asset($value) : null),
 
             Multiselect::make('Loan Types')
                 ->required()
