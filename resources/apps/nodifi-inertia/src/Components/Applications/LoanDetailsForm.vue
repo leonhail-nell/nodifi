@@ -375,7 +375,7 @@ onMounted(async () => {
           currency="AUD"
           locale="en-AU"
           placeholder="Required Loan Amount"
-          :max="100000"
+          :max="100000000"
           :min="0"
         />
       </div>
