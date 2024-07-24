@@ -6,6 +6,7 @@ namespace App\MyCRM\Connector;
 
 use App\MyCRM\Resources\CreditLicenseResource;
 use App\MyCRM\Resources\EngagementResource;
+use App\MyCRM\Resources\TopLendersResource;
 use Saloon\Contracts\PendingRequest;
 use Saloon\Helpers\OAuth2\OAuthConfig;
 use Saloon\Http\Connector;
@@ -65,5 +66,10 @@ class MyCRMConnector extends Connector
     public function engagement(): EngagementResource
     {
         return new EngagementResource($this);
+    }
+
+    public function topLenders(): TopLendersResource
+    {
+        return new TopLendersResource($this);
     }
 }
