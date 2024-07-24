@@ -34,8 +34,8 @@ class UpdateOwnerOccupiedPropertyController
     ) {
         return OwnerOccupiedPropertyFormData::fromAsset($saveOwnerOccupiedProperty(
             asset: $asset,
-            assetData: UpdateAssetData::fromSaveOwnerOccupiedPropertyRequest($request),
-            liabilityData: LiabilityWithData::fromSaveOwnerOccupiedPropertyRequest($request),
+            assetData: UpdateAssetData::fromSavePropertyRequest($request),
+            liabilityData: LiabilityWithData::fromSavePropertyRequest($request),
             addressData: UpdateAddressData::fromUpdateAddressRequest($request),
             application: $application,
             people: Person::find($request->input('assignedTo')),

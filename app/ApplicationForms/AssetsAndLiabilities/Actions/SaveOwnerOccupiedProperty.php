@@ -22,6 +22,7 @@ class SaveOwnerOccupiedProperty
 
     /**
      * @param  iterable<\App\ApplicationForms\AssetsAndLiabilities\Data\LiabilityWithData>  $liabilityData
+     * @param  iterable<\App\Models\Application\Person>  $people
      */
     public function __invoke(
         UpdateAssetData $assetData,

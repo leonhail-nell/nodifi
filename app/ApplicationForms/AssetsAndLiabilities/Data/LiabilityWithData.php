@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\AssetsAndLiabilities\Data;
 
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveInvestmentPropertyRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveOwnerOccupiedPropertyRequest;
 use App\ApplicationForms\Data\Models\UpdateExpenseData;
 use App\ApplicationForms\Data\Models\UpdateLiabilityData;
@@ -22,10 +23,12 @@ final class LiabilityWithData extends Data
     /**
      * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\AssetsAndLiabilities\Data\LiabilityWithData>
      */
-    public static function fromSaveOwnerOccupiedPropertyRequest(SaveOwnerOccupiedPropertyRequest $request): Collection
-    {
-        return UpdateLiabilityData::fromSaveOwnerOccupiedPropertyRequest($request)
-            ->zip(UpdateExpenseData::fromSaveOwnerOccupiedPropertyRequest($request))
+    public static function fromSavePropertyRequest(
+        SaveOwnerOccupiedPropertyRequest
+        |SaveInvestmentPropertyRequest $request,
+    ): Collection {
+        return UpdateLiabilityData::fromSavePropertyRequest($request)
+            ->zip(UpdateExpenseData::fromSavePropertyRequest($request))
             ->map(fn ($data, $index) => new self(
                 liability: Liability::find($request->input("liabilities.{$index}.id")),
                 liabilityData: $data[0],

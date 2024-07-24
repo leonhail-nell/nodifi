@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveAssetRequest;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveInvestmentPropertyRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveOwnerOccupiedPropertyRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
@@ -99,9 +100,12 @@ final class UpdateLiabilityData extends Data
     /**
      * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Data\Models\UpdateLiabilityData> $request
      */
-    public static function fromSaveOwnerOccupiedPropertyRequest(SaveOwnerOccupiedPropertyRequest $request): Collection
-    {
+    public static function fromSavePropertyRequest(
+        SaveOwnerOccupiedPropertyRequest
+        |SaveInvestmentPropertyRequest $request,
+    ): Collection {
         return $request->collect('liabilities')->map(fn ($_, $index) => self::defaultOptional([
+            'kind_id' => $request->optional("liabilities.{$index}.kind"),
             'financial_institution' => $request->optional("liabilities.{$index}.financialInstitution"),
             'other_institution' => $request->optional("liabilities.{$index}.otherInstitution"),
             'amount_owing' => $request->optional(

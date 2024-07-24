@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveAssetRequest;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveInvestmentPropertyRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveOwnerOccupiedPropertyRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\Data\Data;
@@ -52,8 +53,10 @@ final class UpdateAssetData extends Data
         ]);
     }
 
-    public static function fromSaveOwnerOccupiedPropertyRequest(SaveOwnerOccupiedPropertyRequest $request): self
-    {
+    public static function fromSavePropertyRequest(
+        SaveOwnerOccupiedPropertyRequest
+        |SaveInvestmentPropertyRequest $request,
+    ): self {
         return self::defaultOptional([
             'asset_value' => $request->optional(
                 'value',

@@ -14,7 +14,7 @@ use App\Nodifi\Money\Money;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class OwnerOccupiedPropertyLiabilityData extends Data
+final class PropertyLiabilityData extends Data
 {
     public function __construct(
         public string $id,

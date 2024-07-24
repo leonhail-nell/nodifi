@@ -20,8 +20,9 @@ final class IncomeSplit
         private Income $income,
     ) {}
 
-    public function split(int $percentage): self
+    public function split(?int $percentage = null): self
     {
+        $percentage ??= $this->income->primary_income_split;
         $primary = $this->primaryPerson();
         $secondary = $this->secondaryPerson();
 

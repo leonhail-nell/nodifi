@@ -22,7 +22,7 @@ final class OwnerOccupiedPropertyFormData extends Data
         public Money $value,
         public bool $isOwnedOutright,
         public ?AddressData $address,
-        /** @var array<\App\ApplicationForms\AssetsAndLiabilities\Data\Responses\OwnerOccupiedPropertyLiabilityData> */
+        /** @var array<\App\ApplicationForms\AssetsAndLiabilities\Data\Responses\PropertyLiabilityData> */
         public array $liabilities,
         /** @var array<string> $assignedTo */
         public array $assignedTo,
@@ -39,7 +39,7 @@ final class OwnerOccupiedPropertyFormData extends Data
             isOwnedOutright: AssetOwnership::make($asset)->isOwnedOutright(),
             address: AddressData::tryFrom($financialObjcet->address()),
             liabilities: $financialObjcet->liabilities
-                ->map(OwnerOccupiedPropertyLiabilityData::fromLiability(...))
+                ->map(PropertyLiabilityData::fromLiability(...))
                 ->all(),
             assignedTo: $financialObjcet->people()->pluck('id')->all(),
         );

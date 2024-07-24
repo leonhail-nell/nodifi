@@ -3,7 +3,8 @@
 use App\AccountSettings\Integrations\Controllers as AccountSettings;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
-use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\OwnerOccupiedAsset;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\InvestmentPropertyAsset;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\OwnerOccupiedPropertyAsset;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
 use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
@@ -145,10 +146,16 @@ Route::middleware([
                     Route::patch('/assets/{asset:id}', AssetsAndLiabilities\UpdateAssetController::class)->name('assets.update');
                     Route::delete('/assets/{asset:id}', AssetsAndLiabilities\DeleteAssetController::class)->name('assets.destroy');
 
-                    Route::middleware(OwnerOccupiedAsset::class)->prefix('owner-occupied-properties')->group(function () {
-                        Route::post('/', AssetsAndLiabilities\CreateOwnerOccupiedPropertyController::class)->name('owner-occupied-properties.store');
-                        Route::get('{asset:id}', AssetsAndLiabilities\GetOwnerOccupiedPropertyController::class)->name('owner-occupied-properties.show');
-                        Route::patch('{asset:id}', AssetsAndLiabilities\UpdateOwnerOccupiedPropertyController::class)->name('owner-occupied-properties.update');
+                    Route::middleware(OwnerOccupiedPropertyAsset::class)->prefix('owner-occupied-properties')->name('owner-occupied-properties.')->group(function () {
+                        Route::post('/', AssetsAndLiabilities\CreateOwnerOccupiedPropertyController::class)->name('store');
+                        Route::get('{asset:id}', AssetsAndLiabilities\GetOwnerOccupiedPropertyController::class)->name('show');
+                        Route::patch('{asset:id}', AssetsAndLiabilities\UpdateOwnerOccupiedPropertyController::class)->name('update');
+                    });
+
+                    Route::middleware(InvestmentPropertyAsset::class)->prefix('investment-properties')->name('investment-properties.')->group(function () {
+                        Route::post('/', AssetsAndLiabilities\CreateInvestmentPropertyController::class)->name('store');
+                        Route::get('{asset:id}', AssetsAndLiabilities\GetInvestmentPropertyController::class)->name('show');
+                        Route::patch('{asset:id}', AssetsAndLiabilities\UpdateInvestmentPropertyController::class)->name('update');
                     });
                 });
 
