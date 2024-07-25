@@ -74,6 +74,7 @@ export * from './QuoteCustomisationForm.schema';
 export * from './QuoteForm.schema';
 export * from './ReferenceEditor.schema';
 export * from './ReferralHubAgreementCreate.schema';
+export * from './ReferralHubAvailabilityForm.schema';
 export * from './SecuritiesEditForm.schema';
 export * from './SecurityDetails.schema';
 export * from './ServiceabilityCalculator.schema';
