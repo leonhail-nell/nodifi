@@ -112,6 +112,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     private function resetTargetOfReferralLeads()
     {
         if ($this->lead?->form?->isTickNFlick()
+            || $this->lead?->form?->isAfxTickFlick()
             || $this->lead?->form?->isNodifiCx()) {
             return;
         }

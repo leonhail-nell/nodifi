@@ -1,4 +1,5 @@
-import { LayoutGrid } from '@/components';
+import { LayoutGrid, LayoutGridItem } from '@/components';
+import { formatCurrency } from '@/utils';
 import { Divider, Stack, Typography } from '@mui/material';
 
 const isFlatFeeData = (
@@ -26,18 +27,23 @@ export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.Referra
           <Stack spacing={1}>
             {fee.fees.map((tier) =>
               isFlatFeeData(tier) ? (
-                <LayoutGrid breakPoints={{ xs: 6 }} spacing={4} width={'100%'}>
-                  <Typography variant={'body2'}>
-                    {tier.minimumNaf.currency} - {tier.maximumNaf?.currency}
-                  </Typography>
-                  <Typography variant={'body2'} sx={{ fontWeight: 400 }}>
-                    {tier.feePaid.currency}
-                  </Typography>
+                <LayoutGrid spacing={4} width={'100%'}>
+                  <LayoutGridItem breakPoints={{ xs: 7 }}>
+                    <Typography variant={'body2'}>
+                      {formatCurrency(tier.minimumNaf?.value, 0)}
+                      {tier.maximumNaf?.value ? ` - ${formatCurrency(tier.maximumNaf?.value, 0)}` : '+'}
+                    </Typography>
+                  </LayoutGridItem>
+                  <LayoutGridItem breakPoints={{ xs: 5 }}>
+                    <Typography variant={'body2'} sx={{ fontWeight: 400 }}>
+                      {formatCurrency(tier.feePaid?.value, 0)}
+                    </Typography>
+                  </LayoutGridItem>
                 </LayoutGrid>
               ) : (
                 <LayoutGrid breakPoints={{ xs: 6 }}>
                   <Typography variant={'body2'}>
-                    {tier.amount}% of upfront revenue {tier.maximum && `up to ${tier.maximum.currency}`}
+                    {tier.amount}% of upfront revenue {tier.maximum && `up to ${formatCurrency(tier.maximum.value, 0)}`}
                   </Typography>
                 </LayoutGrid>
               )

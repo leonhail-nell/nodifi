@@ -92,6 +92,14 @@ class ReferralHubSeeder extends Seeder
                         ),
                     ],
                 ])->flatFee()->commercialAsset(), 'fees')
+                ->has(ReferralHubFee::factory([
+                    'percentage_fees' => [
+                        new PercentageFeeData(
+                            amount: 2,
+                            maximum: Money::make(1_000),
+                        ),
+                    ],
+                ])->percentage()->businessFunding(), 'fees')
                 ->create([
                     'group_id' => $groups->firstWhere('slug', 'lmg-asset-finance')->id,
                     'name' => $groups->firstWhere('slug', 'lmg-asset-finance')->name,

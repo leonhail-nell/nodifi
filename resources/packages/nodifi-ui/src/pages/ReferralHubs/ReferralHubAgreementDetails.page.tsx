@@ -24,7 +24,26 @@ export const ReferralHubAgreementDetails = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
+        <Stack
+          direction={{
+            md: 'row',
+            xs: 'column',
+          }}
+          justifyContent={'space-between'}
+          alignItems={'center'}
+          spacing={1}
+        >
+          <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
+          {data?.agreement?.executedAt && (
+            <Chip
+              label={'Agreement Active'}
+              sx={(theme) => ({
+                backgroundColor: theme.palette.success.lighter,
+                color: theme.palette.success.main,
+              })}
+            />
+          )}
+        </Stack>
         <PageTitle title="Manage Referral Agreement" subtitle={data?.hub.name} />
       </PageHeader>
 

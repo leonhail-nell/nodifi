@@ -32,8 +32,8 @@ export const ReferralOverview = ({ referralHubs }: { referralHubs: App.ReferralH
   return (
     <Stack spacing={1}>
       <Typography variant={'h2'}>Referral Overview</Typography>
-      <Stack spacing={3}>
-        <LayoutGrid breakPoints={{ xs: 12, sm: 3 }} spacing={3}>
+      <Stack spacing={3} width={'100%'}>
+        <LayoutGrid breakPoints={{ xs: 12, sm: 4, lg: 3 }} spacing={3}>
           {isAccessible('canSelectAppOwnerOthers') && (
             <ToggleButtonGroup
               value={filter.showOwnReferrals.value}

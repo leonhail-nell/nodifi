@@ -23,12 +23,12 @@ defineEmits<{
 <template>
   <div
     id="sideBar"
-    class="overflow-hiden fixed h-full max-w-[448px] transition-all ease-in-out md:relative"
-    :class="[open ? 'w-full' : 'w-0']"
+    class="fixed z-50 h-full min-w-[256px] max-w-[448px] overflow-hidden transition-all ease-in-out md:relative"
+    :class="[open ? 'w-full' : 'w-0 min-w-0 ']"
     style="background: var(--grey, #072221)"
   >
     <div
-      class="h-full min-w-[448px]"
+      class="h-full"
       :class="[open ? 'overflow-auto' : 'overflow-hidden']"
       style="background-image: url('../../../../../../assets/img/afx-background-graphic.png')"
     >

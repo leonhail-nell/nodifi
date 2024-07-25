@@ -4,7 +4,7 @@ import { AppBar, Button, Divider, Toolbar } from '@mui/material';
 
 export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ...rest }: PageActionsProps) => {
   return (
-    <AppBar position="sticky" sx={{ top: 'auto', bottom: 0 }} color={rest?.color || 'default'} {...rest}>
+    <AppBar position="sticky" sx={{ top: 'auto', bottom: 0, zIndex: 40 }} color={rest?.color || 'default'} {...rest}>
       <Divider sx={{ display: { xs: 'none', sm: 'block' } }} />
       <Toolbar disableGutters sx={{ paddingX: 2, paddingY: 1, gap: 1, justifyContent: 'flex-end' }}>
         {tertiaryAction && (

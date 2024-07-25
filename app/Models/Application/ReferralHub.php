@@ -55,7 +55,7 @@ class ReferralHub extends Model
     protected function logoPath(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->group?->logoPath()
+            get: fn () => $this->group->logoPath()
         );
     }
 
@@ -78,6 +78,9 @@ class ReferralHub extends Model
         $query->where('available', true)
             ->orWhereHas('agreements',
                 fn (Builder $query) => $query->where('group_id', $group->id)
+                    ->whereHas('terms', function (Builder $query) {
+                        $query->where('available', true);
+                    })
             );
     }
 

@@ -83,7 +83,7 @@ export const ReferralHubsMarketplaceList = () => {
   const { items, isSuccess } = useGetReferralHubs({ perPage: 6 });
 
   return (
-    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
+    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
       {isSuccess &&
         items.map((referralHub) => (
           <Link key={`referralHub-${referralHub.id}`} to={`${referralHub.id}`}>

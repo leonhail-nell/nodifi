@@ -30,7 +30,7 @@
         height: auto;
         border-top: solid 6px #031110;
         border-radius: 8px;
-        box-shadow: 0px 0px 16px rgba(0, 0, 0, 0.5);
+        box-shadow: 0px 12px 32px -6px rgba(0, 0, 0, 0.16);
         background: #ffffff;
         padding-top: 64px;
         padding-bottom: 60px;
