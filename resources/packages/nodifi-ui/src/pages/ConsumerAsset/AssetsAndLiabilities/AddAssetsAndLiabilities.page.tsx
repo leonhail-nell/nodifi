@@ -3,8 +3,8 @@ import {
   AddAssetAndLiabilitiesForm,
   AddAssetForm,
   AddLiabilityForm,
+  AddOwnerOccupiedForm,
   AssetsAndLiabilitiesTypeSelector,
-  MortgageOwnerOccupiedForm,
   NavigationBack,
   PageContainer,
   PageContent,
@@ -94,7 +94,7 @@ export const ComponentMapper = memo(({ option, household, applicants }: Componen
         />
       );
     case 'MortgageOwnerOccupiedForm':
-      return <MortgageOwnerOccupiedForm kind={option.kind} liability={option.liability} household={household} />;
+      return <AddOwnerOccupiedForm applicants={applicants} liability={option.liability} household={household} />;
     case 'PropertyInvestmentForm':
       return <PropertyInvestmentForm kind={option.kind} liability={option.liability} household={household} />;
     default:

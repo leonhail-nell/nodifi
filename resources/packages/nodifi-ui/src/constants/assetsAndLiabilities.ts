@@ -817,16 +817,6 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                   subtitle: subtitleMap(NodifiEnumKindsLiability.MortgageInvestment),
                 },
               },
-              {
-                id: 'owner-occupied',
-                label: 'Owner Occupied',
-                value: {
-                  kind: NodifiEnumKindsLiability.MortgageOwnerOccupied,
-                  type: AssetsAndLiabilitiesFormTypes.MortgageOwnerOccupiedForm,
-                  liability: NodifiEnumKindsLiability.MortgageOwnerOccupied,
-                  subtitle: subtitleMap(NodifiEnumKindsLiability.MortgageOwnerOccupied),
-                },
-              },
             ],
           },
           {

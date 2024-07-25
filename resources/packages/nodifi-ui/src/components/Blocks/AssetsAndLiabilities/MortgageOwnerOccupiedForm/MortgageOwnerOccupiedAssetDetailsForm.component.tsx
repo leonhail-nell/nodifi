@@ -17,20 +17,18 @@ export const MortgageOwnerOccupiedAssetDetailsForm = () => {
         <FieldWrapper
           label={'Asset Value'}
           fieldId={'assetValue'}
-          error={!!errors.assetDetails?.assetValue}
-          errorMessage={errors.assetDetails?.assetValue?.message}
-          renderField={(error, id) => (
-            <CurrencyField id={id} control={control} error={error} name={'assetDetails.assetValue'} />
-          )}
+          error={!!errors.value}
+          errorMessage={errors.value?.message}
+          renderField={(error, id) => <CurrencyField id={id} control={control} error={error} name={'value'} />}
         />
 
         <FieldWrapper
           fieldId={'isOwnedOutright'}
           label="Is this property Owned Outright?"
-          error={!!errors?.assetDetails?.ownedOutright}
-          errorMessage={errors?.assetDetails?.ownedOutright?.message}
+          error={!!errors?.ownedOutright}
+          errorMessage={errors?.ownedOutright?.message}
           renderField={(_e, id) => (
-            <ToggleButtonField id={id} name={'assetDetails.ownedOutright'} control={control} exclusive>
+            <ToggleButtonField id={id} name={'ownedOutright'} control={control} exclusive>
               <ToggleButton value={true}>Yes</ToggleButton>
               <ToggleButton value={false}>No</ToggleButton>
             </ToggleButtonField>

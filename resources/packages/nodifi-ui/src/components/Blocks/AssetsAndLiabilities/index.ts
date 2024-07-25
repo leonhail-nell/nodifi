@@ -1,6 +1,7 @@
 export * from './AddAssetForm.component';
 export * from './AddAssetsAndLiabilitiesForm.component';
 export * from './AddLiabilityForm.component';
+export * from './AddOwnerOccupiedForm.component';
 export * from './AssetAndLiabilityForm';
 export * from './AssetForm.component';
 export * from './AssetsAndLiabilitiesTable';
@@ -8,6 +9,7 @@ export * from './AssetsAndLiabilitiesTypeSelector.component';
 export * from './EditAssetForm.component';
 export * from './EditAssetsAndLiabilitiesForm.component';
 export * from './EditLiabilityForm.component';
+export * from './EditOwnerOccupiedForm.component';
 export * from './LiabilityForm.component';
 export * from './MortgageOwnerOccupiedForm';
 export * from './PropertyInvestmentForm';

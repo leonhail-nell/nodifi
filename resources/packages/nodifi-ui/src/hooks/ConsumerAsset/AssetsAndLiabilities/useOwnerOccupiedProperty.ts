@@ -1,0 +1,43 @@
+import { useHttpClientContext } from '@/providers';
+import { AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType } from '@/schemas';
+import { useQuery } from '@tanstack/react-query';
+
+const transformResponse = (
+  data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.OwnerOccupiedPropertyFormData
+): AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType => {
+  return {
+    assignedTo: data.assignedTo,
+    value: data.value.value ?? '',
+    ownedOutright: data.isOwnedOutright,
+    address: data.address,
+    liabilities: data.liabilities.map((liability) => ({
+      id: liability.id,
+      amountOwing: liability.amountOwing?.value ?? '',
+      amountFinanced: liability.amountFinanced?.value ?? '',
+      financialInstitution: liability.financialInstitution,
+      otherInstitution: liability.otherInstitution,
+      toBePaidOut: liability.toBePaidOut,
+      paymentAmount: liability.paymentAmount?.value ?? '',
+      paymentFrequency: liability.paymentFrequency,
+    })),
+  };
+};
+
+export const useOwnerOccupiedProperty = (
+  application?: string,
+  asset?: string,
+  options?: { useErrorBoundary: boolean }
+) => {
+  const { client } = useHttpClientContext();
+
+  return useQuery({
+    queryKey: ['useOwnerOccupiedProperty', application, asset],
+    queryFn: () =>
+      client.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.OwnerOccupiedPropertyFormData>(
+        `applications/${application}/forms/assets-liabilities/owner-occupied-properties/${asset}`
+      ),
+    enabled: !!application && !!asset,
+    ...options,
+    select: transformResponse,
+  });
+};

@@ -1,0 +1,125 @@
+import { DeleteDialog, MortgageOwnerOccupiedForm, PageActions } from '@/components';
+import { useDeleteAsset, useOwnerOccupiedProperty, useUpdateOwnerOccupiedProperty } from '@/hooks';
+import { useNotifications } from '@/providers';
+import {
+  AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
+  assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
+} from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Stack } from '@mui/material';
+import { useCallback, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+
+type EditOwnerOccupiedFormProps = {
+  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+};
+
+export const EditOwnerOccupiedForm = ({ applicants }: EditOwnerOccupiedFormProps) => {
+  const navigate = useNavigate();
+  const { application, asset } = useParams();
+  const { data, isSuccess } = useOwnerOccupiedProperty(application, asset, { useErrorBoundary: true });
+  const { mutate: updateOwnerOccupiedProperty } = useUpdateOwnerOccupiedProperty();
+  const { addNotification } = useNotifications();
+  const [open, setOpen] = useState(false);
+  const { mutate: deleteAsset } = useDeleteAsset();
+
+  const methods = useForm<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>({
+    resolver: zodResolver(assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema),
+    defaultValues: {
+      assignedTo: [],
+      value: '',
+      ownedOutright: false,
+      address: {
+        placeId: undefined,
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        state: '',
+        postcode: '',
+        fullAddress: undefined,
+      },
+      liabilities: [],
+    },
+    mode: 'onBlur',
+    ...(isSuccess && { values: data }),
+  });
+  const { handleSubmit } = methods;
+
+  const handleDelete = useCallback(() => {
+    if (!application || !asset) return;
+
+    deleteAsset(
+      { application, asset },
+      {
+        onSuccess: () => navigate('../../..'),
+        onError: () => addNotification({ title: 'Failed to delete asset' }),
+      }
+    );
+  }, [addNotification, application, asset, deleteAsset, navigate]);
+
+  const handleSave = useCallback(() => {
+    if (!application || !asset) return;
+
+    handleSubmit(
+      (data) => {
+        updateOwnerOccupiedProperty(
+          {
+            application,
+            asset,
+            data: {
+              ...data,
+              liabilities: data.ownedOutright ? [] : data.liabilities,
+            },
+          },
+          {
+            onSuccess: () => navigate('../../..'),
+            onError: () =>
+              addNotification({
+                title: 'Failed to add asset',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [addNotification, application, asset, handleSubmit, navigate, updateOwnerOccupiedProperty]);
+
+  return (
+    <Stack height={'100%'}>
+      <FormProvider {...methods}>
+        <MortgageOwnerOccupiedForm applicants={applicants} />
+      </FormProvider>
+
+      <DeleteDialog
+        open={open}
+        title={'Delete Asset?'}
+        description="Are you sure you want to delete this asset from the application?"
+        onDelete={handleDelete}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+      />
+
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate('../../..'),
+        }}
+        tertiaryAction={{
+          text: 'Delete',
+          buttonProps: {
+            variant: 'text',
+            color: 'error',
+          },
+          onClick: () => setOpen(true),
+        }}
+      />
+    </Stack>
+  );
+};

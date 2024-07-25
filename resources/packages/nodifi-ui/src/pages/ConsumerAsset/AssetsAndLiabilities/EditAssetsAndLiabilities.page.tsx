@@ -2,6 +2,7 @@ import {
   EditAssetAndLiabilitiesForm,
   EditAssetForm,
   EditLiabilityForm,
+  EditOwnerOccupiedForm,
   NavigationBack,
   PageContainer,
   PageContent,
@@ -62,8 +63,6 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
     case NodifiEnumKindsAsset.Stock:
     case NodifiEnumKindsAsset.ToolsOfTrade:
       return <EditAssetForm kind={kind} applicants={applicants} />;
-    case NodifiEnumKindsAsset.PropertyOwnerOccupied: // could change
-    case NodifiEnumKindsAsset.PropertyInvestment: // could change
     case NodifiEnumKindsAsset.MotorVehicle:
     case NodifiEnumKindsAsset.Boat:
     case NodifiEnumKindsAsset.CamperTrailer:
@@ -104,6 +103,11 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
     case NodifiEnumKindsLiability.OutstandingTaxation:
     case NodifiEnumKindsLiability.OtherLiability:
       return <EditLiabilityForm kind={kind} applicants={applicants} />;
+    case NodifiEnumKindsAsset.PropertyOwnerOccupied:
+    case NodifiEnumKindsAsset.OwnerOccupied:
+    case NodifiEnumKindsAsset.PropertyInvestment:
+    case NodifiEnumKindsAsset.InvestmentProperty:
+      return <EditOwnerOccupiedForm applicants={applicants} />;
     default:
       throw new Error(`No mapping defined kind: ${kind}`);
   }
