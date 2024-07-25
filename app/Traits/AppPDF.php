@@ -453,7 +453,7 @@ trait AppPDF
             'vendor_type' => self::$vendor_type = $application->loan->sale_type,
             'requested_payment_frequency' => $application->loan->actual_payment_frequency,
             'payment_terms' => $application->loan->actual_payment_terms,
-            'budget_payment_amount' => self::formatMoney($application->loan->budgeted_payment_amount),
+            'budget_payment_amount' => self::formatMoney($application->loan->actual_monthly_payments),
             'balloon' => self::formatMoney($application->loan->actual_balloon),
         ]);
     }

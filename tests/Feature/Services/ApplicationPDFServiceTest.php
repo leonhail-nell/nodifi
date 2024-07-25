@@ -171,7 +171,7 @@ it('correctly pull out loan actual fields data', function () {
         'sale_type' => (string) SaleType::dealer(),
         'actual_payment_frequency' => 'Monthly',
         'actual_payment_terms' => 'In Arrears',
-        'budgeted_payment_amount' => '12345',
+        'actual_monthly_payments' => '12345',
         'actual_balloon' => '10000',
     ]);
 
