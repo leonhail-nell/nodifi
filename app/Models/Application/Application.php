@@ -1328,6 +1328,14 @@ class Application extends Model
         ]);
     }
 
+    public function hasTickFlick(): bool
+    {
+        return $this->leads()->where(
+            fn ($lead) => $lead->where('form', Form::tickNFlick())
+                ->orWhere('form', Form::afxTickFlick())
+        )->exists();
+    }
+
     protected function referralType(): Attribute
     {
         return Attribute::make(

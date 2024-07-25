@@ -823,6 +823,7 @@ class LeadRelatedDataHelpers
     {
         return (
             $application->leads->whereIn('form', [
+                Form::afxTickFlick()->value,
                 Form::tickNFlick()->value,
                 Form::nodifiCx()->value,
             ])->isNotEmpty()

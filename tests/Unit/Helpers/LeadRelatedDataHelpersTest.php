@@ -97,6 +97,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         yield 'Lead from Widget w/ Hybrid TnF' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 1, 'tnf' => 1]];
         yield 'Lead from Widget w/ TnF' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 0, 'tnf' => 1]];
         yield 'Lead from Widget no flags' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 0, 'tnf' => 0]];
+        yield 'Lead from AFX Referrals' => ['Lead', 'AFX Tick Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
     }
 
     /**

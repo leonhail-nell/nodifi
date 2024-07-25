@@ -490,6 +490,7 @@ dataset('leadFormTypeProvider', function () {
 });
 
 dataset('leadTypeAndExpandedValueProvider', function () {
+    yield 'AFX Tick Flick' => ['AFX Tick Flick', 1];
     yield 'Tick N Flick' => ['Tick n Flick', 1];
     yield 'Price My Car' => ['Price My Car', 1];
     yield 'Leadify' => ['Leadify', 1];

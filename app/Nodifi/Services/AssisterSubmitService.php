@@ -57,7 +57,7 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         abort_if(
-            $this->isInviteFlow() && ! $this->hasTickNFlick(),
+            $this->isInviteFlow() && ! $this->application->hasTickFlick(),
             422,
             'Cannot submit to assister from b2c invite flow (when not invited from a tick n flick).'
         );
@@ -93,7 +93,7 @@ class AssisterSubmitService extends ApplicationSubmitService
             return true;
         }
 
-        return $this->hasTickNFlick();
+        return $this->application->hasTickFlick();
     }
 
     protected function submit(): void
@@ -169,14 +169,6 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         return false;
-    }
-
-    private function hasTickNFlick()
-    {
-        return $this->application->leads()->where(
-            fn ($lead) => $lead->form(Form::tickNFlick())
-                ->orWhere('form', Form::afxTickFlick())
-        )->exists();
     }
 
     private function getApplicableFlow(): ?Flow

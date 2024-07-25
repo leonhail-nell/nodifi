@@ -50,7 +50,7 @@ class SalesforceEventSubscriber implements ShouldQueue
 
         $tagInvite = $flow->tags()->where('name', 'invite')->exists();
         $isScenario = $application->leads()->where('form', 'Scenario')->exists();
-        $isTickNFlick = $application->leads()->where('form', 'Tick n Flick')->exists();
+        $isTickNFlick = $application->hasTickFlick();
 
         // * If the app originated from a tick n flick, then the b2c app will push to sf.
         // * If the app originated from a scenario, then the b2c app will not push to sf.
@@ -80,6 +80,7 @@ class SalesforceEventSubscriber implements ShouldQueue
     public function sendLeadCreatedToSalesforce($event)
     {
         switch ($event->lead->form) {
+            case 'AFX Tick Flick':
             case 'Tick n Flick':
             case 'Quick Quote':
             case 'Price My Car':
