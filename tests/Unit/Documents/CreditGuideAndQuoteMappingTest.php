@@ -26,7 +26,7 @@ it('maps a partner that is a credit representative', function () {
     $user = User::factory()->create(['username' => 'PLAN.070543']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
+    $creditGuideAndQuote = (new CreditGuideAndQuote)($application->primaryApplicant())->data();
 
     unset($creditGuideAndQuote['logoPath']);
 
@@ -39,7 +39,7 @@ it('maps an introducer that is a credit rep of a licensee', function () {
     $user = User::factory()->create(['username' => 'PLAN.070541']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
+    $creditGuideAndQuote = (new CreditGuideAndQuote)($application->primaryApplicant())->data();
 
     unset($creditGuideAndQuote['logoPath']);
 
@@ -52,7 +52,7 @@ it('maps an introducer that is an employee of a credit licensee', function () {
     $user = User::factory()->create(['username' => 'PLAN.070545']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
+    $creditGuideAndQuote = (new CreditGuideAndQuote)($application->primaryApplicant())->data();
 
     unset($creditGuideAndQuote['logoPath']);
 

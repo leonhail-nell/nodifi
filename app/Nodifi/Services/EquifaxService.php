@@ -268,7 +268,7 @@ class EquifaxService extends Service
             return;
         }
 
-        $client = new Client();
+        $client = new Client;
         $url = config('equifax.score-seeker.url');
         $request = [
             'headers' => [

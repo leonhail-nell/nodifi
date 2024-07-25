@@ -23,7 +23,7 @@ class AsConstTransformedType extends TransformedType
             $class,
             $name,
             $transformed,
-            $missingSymbols ?? new MissingSymbolsCollection(),
+            $missingSymbols ?? new MissingSymbolsCollection,
             $inline,
             $keyword,
             $trailingSemicolon

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cabc1135d083220a9fb1e881b5b03167",
+    "content-hash": "db617b80899eb210ffedc5d594d0da5f",
     "packages": [
         {
             "name": "amphp/amp",
@@ -2879,16 +2879,16 @@
         },
         {
             "name": "flat3/lodata",
-            "version": "v5.32.3",
+            "version": "v5.33.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/flat3/lodata.git",
-                "reference": "79e9fff8e5c0dc1ea3bc0c6b9572d18879de2783"
+                "reference": "a388df1fef7bdd84f506e92218c1120c6a4362cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/flat3/lodata/zipball/79e9fff8e5c0dc1ea3bc0c6b9572d18879de2783",
-                "reference": "79e9fff8e5c0dc1ea3bc0c6b9572d18879de2783",
+                "url": "https://api.github.com/repos/flat3/lodata/zipball/a388df1fef7bdd84f506e92218c1120c6a4362cc",
+                "reference": "a388df1fef7bdd84f506e92218c1120c6a4362cc",
                 "shasum": ""
             },
             "require": {
@@ -2898,12 +2898,12 @@
                 "ext-pdo": "*",
                 "ext-simplexml": "*",
                 "guzzlehttp/guzzle": "^6.5.5|^7.0.1",
-                "illuminate/bus": "^8.0|^9.0|^10.0",
-                "illuminate/database": "^8.40.0|^9.0|^10.0",
-                "illuminate/events": "^8.0|^9.0|^10.0",
-                "illuminate/http": "^8.0|^9.0|^10.0",
-                "illuminate/queue": "^8.0|^9.0|^10.0",
-                "illuminate/routing": "^8.0|^9.0|^10.0",
+                "illuminate/bus": "^8.0|^9.0|^10.0|^11.0",
+                "illuminate/database": "^8.40.0|^9.0|^10.0|^11.0",
+                "illuminate/events": "^8.0|^9.0|^10.0|^11.0",
+                "illuminate/http": "^8.0|^9.0|^10.0|^11.0",
+                "illuminate/queue": "^8.0|^9.0|^10.0|^11.0",
+                "illuminate/routing": "^8.0|^9.0|^10.0|^11.0",
                 "league/flysystem": "^1.0|^3.0",
                 "php": "^7.3|^8.0",
                 "zbateson/stream-decorators": "^1.0"
@@ -2911,16 +2911,25 @@
             "require-dev": {
                 "brianium/paratest": "^6.2|^7.0",
                 "eclipxe/xmlschemavalidator": "^3.0",
+                "ext-mongodb": "*",
+                "ext-odbc": "*",
+                "ext-pdo_mysql": "*",
+                "ext-pdo_odbc": "*",
+                "ext-pdo_pgsql": "*",
+                "ext-pdo_sqlite": "*",
+                "ext-pdo_sqlsrv": "*",
+                "ext-redis": "*",
                 "league/csv": "^9.7",
                 "m6web/redis-mock": "^5.5",
                 "mongodb/mongodb": "^1.11",
-                "nunomaduro/collision": "^5.3|^6.0|^7.0",
-                "orchestra/testbench": "^5.0|^6.0|^7.0|^8.0",
+                "nunomaduro/collision": "^5.3|^6.0|^7.0|^8.0",
+                "orchestra/testbench": "^5.0|^6.0|^7.0|^8.0|^9.0",
                 "phpstan/phpstan": "^1.0.0",
                 "phpunit/phpunit": "^8.4|^9.0|^10.0",
                 "predis/predis": "^2.1.2",
                 "sebastian/diff": "^4.0|^5.0",
-                "spatie/phpunit-snapshot-assertions": "^4.2|main-dev"
+                "spatie/phpunit-snapshot-assertions": "^4.2|main-dev",
+                "staudenmeir/eloquent-json-relations": "^1.0"
             },
             "suggest": {
                 "league/csv": "To use the CSV entity set",
@@ -2962,9 +2971,9 @@
             ],
             "support": {
                 "issues": "https://github.com/flat3/lodata/issues",
-                "source": "https://github.com/flat3/lodata/tree/v5.32.3"
+                "source": "https://github.com/flat3/lodata/tree/v5.33.5"
             },
-            "time": "2023-10-21T14:42:12+00:00"
+            "time": "2024-07-12T13:04:28+00:00"
         },
         {
             "name": "fruitcake/php-cors",
@@ -3295,7 +3304,7 @@
         },
         {
             "name": "google/apiclient-services",
-            "version": "v0.364.0",
+            "version": "v0.365.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/googleapis/google-api-php-client-services.git",
@@ -3333,7 +3342,7 @@
             ],
             "support": {
                 "issues": "https://github.com/googleapis/google-api-php-client-services/issues",
-                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.364.0"
+                "source": "https://github.com/googleapis/google-api-php-client-services/tree/v0.365.0"
             },
             "time": "2024-07-11T01:08:44+00:00"
         },
@@ -4481,16 +4490,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v10.48.16",
+            "version": "v10.48.17",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "f9a3a50fae399d75e125b0eea637dda90c99eae7"
+                "reference": "60f3c8f667b24a09e0392e26b1f40fb9067cdc3c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/f9a3a50fae399d75e125b0eea637dda90c99eae7",
-                "reference": "f9a3a50fae399d75e125b0eea637dda90c99eae7",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/60f3c8f667b24a09e0392e26b1f40fb9067cdc3c",
+                "reference": "60f3c8f667b24a09e0392e26b1f40fb9067cdc3c",
                 "shasum": ""
             },
             "require": {
@@ -4684,20 +4693,20 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2024-07-09T15:25:22+00:00"
+            "time": "2024-07-23T16:06:06+00:00"
         },
         {
             "name": "laravel/horizon",
-            "version": "v5.25.0",
+            "version": "v5.26.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/horizon.git",
-                "reference": "81e62cee5b3feaf169d683b8890e33bf454698ab"
+                "reference": "ee804ece8e0376e8ddf44348de947945751c06f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/horizon/zipball/81e62cee5b3feaf169d683b8890e33bf454698ab",
-                "reference": "81e62cee5b3feaf169d683b8890e33bf454698ab",
+                "url": "https://api.github.com/repos/laravel/horizon/zipball/ee804ece8e0376e8ddf44348de947945751c06f2",
+                "reference": "ee804ece8e0376e8ddf44348de947945751c06f2",
                 "shasum": ""
             },
             "require": {
@@ -4761,9 +4770,9 @@
             ],
             "support": {
                 "issues": "https://github.com/laravel/horizon/issues",
-                "source": "https://github.com/laravel/horizon/tree/v5.25.0"
+                "source": "https://github.com/laravel/horizon/tree/v5.26.0"
             },
-            "time": "2024-07-05T16:46:31+00:00"
+            "time": "2024-07-22T14:37:58+00:00"
         },
         {
             "name": "laravel/nova",
@@ -4971,16 +4980,16 @@
         },
         {
             "name": "laravel/pennant",
-            "version": "v1.9.0",
+            "version": "v1.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/pennant.git",
-                "reference": "e031b6fb057f63c9f2f9202abe0aa408bccd82e7"
+                "reference": "8e0e3465969b9e64c311106cd24e901f09afbfd1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/pennant/zipball/e031b6fb057f63c9f2f9202abe0aa408bccd82e7",
-                "reference": "e031b6fb057f63c9f2f9202abe0aa408bccd82e7",
+                "url": "https://api.github.com/repos/laravel/pennant/zipball/8e0e3465969b9e64c311106cd24e901f09afbfd1",
+                "reference": "8e0e3465969b9e64c311106cd24e901f09afbfd1",
                 "shasum": ""
             },
             "require": {
@@ -5044,7 +5053,7 @@
                 "issues": "https://github.com/laravel/pennant/issues",
                 "source": "https://github.com/laravel/pennant"
             },
-            "time": "2024-07-08T15:43:55+00:00"
+            "time": "2024-07-18T15:47:35+00:00"
         },
         {
             "name": "laravel/prompts",
@@ -5569,16 +5578,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.4.2",
+            "version": "2.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "91c24291965bd6d7c46c46a12ba7492f83b1cadf"
+                "reference": "0026475f5c9a104410ae824cb5a4d63fa3bdb1df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/91c24291965bd6d7c46c46a12ba7492f83b1cadf",
-                "reference": "91c24291965bd6d7c46c46a12ba7492f83b1cadf",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/0026475f5c9a104410ae824cb5a4d63fa3bdb1df",
+                "reference": "0026475f5c9a104410ae824cb5a4d63fa3bdb1df",
                 "shasum": ""
             },
             "require": {
@@ -5591,8 +5600,8 @@
             },
             "require-dev": {
                 "cebe/markdown": "^1.0",
-                "commonmark/cmark": "0.30.3",
-                "commonmark/commonmark.js": "0.30.0",
+                "commonmark/cmark": "0.31.0",
+                "commonmark/commonmark.js": "0.31.0",
                 "composer/package-versions-deprecated": "^1.8",
                 "embed/embed": "^4.4",
                 "erusev/parsedown": "^1.0",
@@ -5614,7 +5623,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.5-dev"
+                    "dev-main": "2.6-dev"
                 }
             },
             "autoload": {
@@ -5671,7 +5680,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-02-02T11:59:32+00:00"
+            "time": "2024-07-22T18:18:14+00:00"
         },
         {
             "name": "league/config",
@@ -7371,16 +7380,16 @@
         },
         {
             "name": "openspout/openspout",
-            "version": "v4.24.3",
+            "version": "v4.24.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/openspout/openspout.git",
-                "reference": "27de0c4d4a5b97927ece3e4dcbb7b48cb12e8a34"
+                "reference": "e5f92c5c9e6cc44119918da66bb097a0ffc202b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/openspout/openspout/zipball/27de0c4d4a5b97927ece3e4dcbb7b48cb12e8a34",
-                "reference": "27de0c4d4a5b97927ece3e4dcbb7b48cb12e8a34",
+                "url": "https://api.github.com/repos/openspout/openspout/zipball/e5f92c5c9e6cc44119918da66bb097a0ffc202b2",
+                "reference": "e5f92c5c9e6cc44119918da66bb097a0ffc202b2",
                 "shasum": ""
             },
             "require": {
@@ -7448,7 +7457,7 @@
             ],
             "support": {
                 "issues": "https://github.com/openspout/openspout/issues",
-                "source": "https://github.com/openspout/openspout/tree/v4.24.3"
+                "source": "https://github.com/openspout/openspout/tree/v4.24.4"
             },
             "funding": [
                 {
@@ -7460,7 +7469,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-07-12T12:32:17+00:00"
+            "time": "2024-07-22T09:30:54+00:00"
         },
         {
             "name": "outl1ne/nova-multiselect-field",
@@ -10599,16 +10608,16 @@
         },
         {
             "name": "spatie/laravel-health",
-            "version": "1.29.3",
+            "version": "1.29.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-health.git",
-                "reference": "1359fded7ce29c8df8f65f4c7ba09e4c2f54223e"
+                "reference": "2eef9f903ee7db7e6e654be8999fd7df09457dc0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-health/zipball/1359fded7ce29c8df8f65f4c7ba09e4c2f54223e",
-                "reference": "1359fded7ce29c8df8f65f4c7ba09e4c2f54223e",
+                "url": "https://api.github.com/repos/spatie/laravel-health/zipball/2eef9f903ee7db7e6e654be8999fd7df09457dc0",
+                "reference": "2eef9f903ee7db7e6e654be8999fd7df09457dc0",
                 "shasum": ""
             },
             "require": {
@@ -10681,7 +10690,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/laravel-health/tree/1.29.3"
+                "source": "https://github.com/spatie/laravel-health/tree/1.29.4"
             },
             "funding": [
                 {
@@ -10689,7 +10698,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-07-15T12:05:09+00:00"
+            "time": "2024-07-22T09:32:35+00:00"
         },
         {
             "name": "spatie/laravel-package-tools",
@@ -16327,16 +16336,16 @@
         },
         {
             "name": "laravel/pint",
-            "version": "v1.16.2",
+            "version": "v1.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/pint.git",
-                "reference": "51f1ba679a6afe0315621ad143d788bd7ded0eca"
+                "reference": "4dba80c1de4b81dc4c4fb10ea6f4781495eb29f5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/pint/zipball/51f1ba679a6afe0315621ad143d788bd7ded0eca",
-                "reference": "51f1ba679a6afe0315621ad143d788bd7ded0eca",
+                "url": "https://api.github.com/repos/laravel/pint/zipball/4dba80c1de4b81dc4c4fb10ea6f4781495eb29f5",
+                "reference": "4dba80c1de4b81dc4c4fb10ea6f4781495eb29f5",
                 "shasum": ""
             },
             "require": {
@@ -16389,7 +16398,7 @@
                 "issues": "https://github.com/laravel/pint/issues",
                 "source": "https://github.com/laravel/pint"
             },
-            "time": "2024-07-09T15:58:08+00:00"
+            "time": "2024-07-23T16:40:20+00:00"
         },
         {
             "name": "laravel/telescope",
@@ -19058,16 +19067,16 @@
         },
         {
             "name": "spatie/backtrace",
-            "version": "1.6.1",
+            "version": "1.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/backtrace.git",
-                "reference": "8373b9d51638292e3bfd736a9c19a654111b4a23"
+                "reference": "1a9a145b044677ae3424693f7b06479fc8c137a9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/backtrace/zipball/8373b9d51638292e3bfd736a9c19a654111b4a23",
-                "reference": "8373b9d51638292e3bfd736a9c19a654111b4a23",
+                "url": "https://api.github.com/repos/spatie/backtrace/zipball/1a9a145b044677ae3424693f7b06479fc8c137a9",
+                "reference": "1a9a145b044677ae3424693f7b06479fc8c137a9",
                 "shasum": ""
             },
             "require": {
@@ -19105,7 +19114,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/backtrace/tree/1.6.1"
+                "source": "https://github.com/spatie/backtrace/tree/1.6.2"
             },
             "funding": [
                 {
@@ -19117,20 +19126,20 @@
                     "type": "other"
                 }
             ],
-            "time": "2024-04-24T13:22:11+00:00"
+            "time": "2024-07-22T08:21:24+00:00"
         },
         {
             "name": "spatie/error-solutions",
-            "version": "1.0.5",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/error-solutions.git",
-                "reference": "4bb6c734dc992b2db3e26df1ef021c75d2218b13"
+                "reference": "a014da18f2675ea15af0ba97f7e9aee59e13964f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/error-solutions/zipball/4bb6c734dc992b2db3e26df1ef021c75d2218b13",
-                "reference": "4bb6c734dc992b2db3e26df1ef021c75d2218b13",
+                "url": "https://api.github.com/repos/spatie/error-solutions/zipball/a014da18f2675ea15af0ba97f7e9aee59e13964f",
+                "reference": "a014da18f2675ea15af0ba97f7e9aee59e13964f",
                 "shasum": ""
             },
             "require": {
@@ -19183,7 +19192,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/error-solutions/issues",
-                "source": "https://github.com/spatie/error-solutions/tree/1.0.5"
+                "source": "https://github.com/spatie/error-solutions/tree/1.1.0"
             },
             "funding": [
                 {
@@ -19191,7 +19200,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-07-09T12:13:32+00:00"
+            "time": "2024-07-22T08:18:22+00:00"
         },
         {
             "name": "spatie/flare-client-php",
@@ -20410,7 +20419,7 @@
     },
     "platform-dev": [],
     "platform-overrides": {
-        "php": "8.2.8"
+        "php": "8.3.9"
     },
     "plugin-api-version": "2.6.0"
 }

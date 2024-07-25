@@ -20,7 +20,7 @@ uses(
 
 it('sends and stores a webhook on application updated', function () {
     $this->mockGuzzle([
-        new Response(),
+        new Response,
     ]);
 
     /** @var Application $application */
@@ -41,7 +41,7 @@ it('sends and stores a webhook on application updated', function () {
 
 it('triggers updated when an application is updated', function () {
     $this->mockGuzzle([
-        new Response(),
+        new Response,
     ]);
 
     Event::fake();

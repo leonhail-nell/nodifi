@@ -12,7 +12,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps consumer enquiry data correctly', function () {
-    $consumerEnquiryData = ConsumerEnquiryData::from(new FakeEquifaxApplyRequest());
+    $consumerEnquiryData = ConsumerEnquiryData::from(new FakeEquifaxApplyRequest);
 
     expect($consumerEnquiryData)
         ->toBeInstanceOf(ConsumerEnquiryData::class)

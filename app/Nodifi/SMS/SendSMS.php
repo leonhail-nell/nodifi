@@ -74,7 +74,7 @@ class SendSMS
 
     private function post()
     {
-        $client = new Client();
+        $client = new Client;
         $url = config('sms.url').$this->apiRoute;
 
         Log::debug('API Params ', [$this->params]);

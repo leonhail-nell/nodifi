@@ -33,7 +33,7 @@ final readonly class FinancialObject
 
     public static function empty(): self
     {
-        return new self();
+        return new self;
     }
 
     public static function from(Asset|Liability|Expense|Income $entity): self

@@ -640,7 +640,7 @@ class LeadRelatedDataHelpers
                     $addresses_arr[$ky] = $at;
                 }
 
-                $salesforce = new SalesforceDataController();
+                $salesforce = new SalesforceDataController;
                 $sf_address_id = $salesforce::fetchAddress($addresses_arr);
 
                 if (empty($sf_address_id)) {
@@ -712,7 +712,7 @@ class LeadRelatedDataHelpers
         //* get application group
         $group = $application->group;
 
-        $salesforce = new SalesforceDataController();
+        $salesforce = new SalesforceDataController;
         $introducer = $salesforce->fetchBrokerContactById($owner);
 
         if (! is_null($group) && $sfObject != 'Case') {
@@ -759,7 +759,7 @@ class LeadRelatedDataHelpers
     public static function getIntroducerOLD($username, $isSupport = false, $sf_object = 'Leads')
     {
         // $username = "NODI.055576";
-        $salesforce = new SalesforceDataController();
+        $salesforce = new SalesforceDataController;
         $broker = $salesforce->fetchBrokerContactById($username);
 
         if ($broker != null) {

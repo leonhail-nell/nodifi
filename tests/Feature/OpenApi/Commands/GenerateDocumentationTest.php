@@ -41,7 +41,7 @@ class GenerateDocumentationTest extends TestCase
         parent::setUp();
 
         Storage::fake();
-        Route::setRoutes(new RouteCollection());
+        Route::setRoutes(new RouteCollection);
 
         config(['openapi.default.route_regex' => '|.*|']);
     }

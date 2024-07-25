@@ -224,7 +224,7 @@ class NonRealEstateAssetTest extends TestCase
     /** @test */
     public function it_handles_asset_type_not_set(): void
     {
-        $asset = new NonRealEstateAsset();
+        $asset = new NonRealEstateAsset;
 
         $this->assertNull($asset->asset());
     }
@@ -244,7 +244,7 @@ class NonRealEstateAssetTest extends TestCase
     /** @test */
     public function it_handles_asset_value_not_set(): void
     {
-        $asset = new NonRealEstateAsset();
+        $asset = new NonRealEstateAsset;
 
         $this->assertNull($asset->estimatedValue());
 

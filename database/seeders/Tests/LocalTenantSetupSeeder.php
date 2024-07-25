@@ -21,7 +21,7 @@ class LocalTenantSetupSeeder extends Seeder
 
     private function createClientAndSecret()
     {
-        $clientRepository = new ClientRepository();
+        $clientRepository = new ClientRepository;
 
         if (Passport::client()->where('name', 'admin')->exists()) {
             return;

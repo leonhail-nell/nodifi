@@ -76,7 +76,7 @@ class SforcePartnerClient extends SforceBaseClient
             if (isset($mergeRequest->masterRecord->fields)) {
                 $mergeRequest->masterRecord->any = $this->_convertToAny($mergeRequest->masterRecord->fields);
             }
-            $arg = new stdClass();
+            $arg = new stdClass;
             $arg->request = $mergeRequest;
 
             return $this->_merge($arg);
@@ -104,7 +104,7 @@ class SforcePartnerClient extends SforceBaseClient
 
     public function sendMassEmail($request)
     {
-        $arg = new stdClass();
+        $arg = new stdClass;
         if (is_array($request)) {
             $messages = [];
             foreach ($request as $r) {

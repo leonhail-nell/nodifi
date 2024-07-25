@@ -144,7 +144,7 @@ class CredentialsTest extends TenantedTestCase
 
         $this->expectException(CredentialsException::class);
 
-        $credentials = new $class();
+        $credentials = new $class;
 
         $credentials->dynamic = 'disallowed';
     }

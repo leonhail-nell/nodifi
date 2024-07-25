@@ -20,7 +20,7 @@ class TenantUserHelpers
 
     public function createUser($url, $params)
     {
-        $client = new Client();
+        $client = new Client;
         $res = $client->request('POST', $url.'/user', [
             'headers' => [
                 'Authorization' => 'Bearer '.Config::get('dat.admin_passport_token'),
@@ -64,7 +64,7 @@ class TenantUserHelpers
 
     private function curlOAuth($domain, $credentials)
     {
-        $client = new Client();
+        $client = new Client;
         $res = $client->request('POST', $domain.'/oauth/token', [
             'headers' => [
                 'Accept' => 'application/json',
@@ -84,7 +84,7 @@ class TenantUserHelpers
 
     public function getApiUrls($token, $url)
     {
-        $client = new Client();
+        $client = new Client;
 
         $res = $client->request('GET', $url.'/api/v1/urls', [
             'headers' => [

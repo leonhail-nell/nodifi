@@ -42,7 +42,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
             if (! class_exists($listsClass)) {
                 throw new Exception("$listsClass does not exist.");
             }
-            $lists = new $listsClass();
+            $lists = new $listsClass;
 
             switch ($className) {
                 case 'accountRoleList':

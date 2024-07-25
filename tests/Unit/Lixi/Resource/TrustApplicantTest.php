@@ -96,7 +96,7 @@ class TrustApplicantTest extends TestCase
     /** @test */
     public function it_identifies_trust_applicant_contact_home()
     {
-        $applicant = new TrustApplicant();
+        $applicant = new TrustApplicant;
 
         $this->assertNull($applicant->contactHome());
     }

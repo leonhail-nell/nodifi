@@ -48,7 +48,7 @@ class ExpenseDetailsTest extends Mapping
     /** @test */
     public function it_correctly_handles_no_expenses(): void
     {
-        $expenseDetails = new ExpenseDetails();
+        $expenseDetails = new ExpenseDetails;
 
         $this->assertSame([
             'living_expenses' => [],

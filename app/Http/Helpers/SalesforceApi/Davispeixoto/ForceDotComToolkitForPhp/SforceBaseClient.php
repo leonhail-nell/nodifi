@@ -195,7 +195,7 @@ class SforceBaseClient
     public function logout(): LogoutResult
     {
         $this->setHeaders('logout');
-        $arg = new stdClass();
+        $arg = new stdClass;
 
         return $this->sforce->logout();
     }
@@ -206,7 +206,7 @@ class SforceBaseClient
     public function invalidateSessions(): invalidateSessionsResult
     {
         $this->setHeaders('invalidateSessions');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $this->logout();
 
         return $this->sforce->invalidateSessions();
@@ -610,7 +610,7 @@ class SforceBaseClient
                 $email = new SoapVar($r, SOAP_ENC_OBJECT, 'MassEmailMessage', $this->namespace);
                 array_push($messages, $email);
             }
-            $arg = new stdClass();
+            $arg = new stdClass;
             $arg->messages = $messages;
 
             return $this->_sendEmail($arg);
@@ -637,7 +637,7 @@ class SforceBaseClient
     public function convertLead(array $leadConverts): LeadConvertResult
     {
         $this->setHeaders('convertLead');
-        $arg = new stdClass();
+        $arg = new stdClass;
 
         foreach ($leadConverts as $k => $lc) {
             if (isset($lc->contactRecord) && ! $lc->contactRecord instanceof SoapVar) {
@@ -668,7 +668,7 @@ class SforceBaseClient
     public function delete(array $ids): DeleteResult
     {
         $this->setHeaders('delete');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->ids = $ids;
 
         return $this->sforce->delete($arg)->result;
@@ -682,7 +682,7 @@ class SforceBaseClient
     public function undelete(array $ids): DeleteResult
     {
         $this->setHeaders('undelete');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->ids = $ids;
 
         return $this->sforce->undelete($arg)->result;
@@ -696,7 +696,7 @@ class SforceBaseClient
     public function emptyRecycleBin(array $ids): DeleteResult
     {
         $this->setHeaders();
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->ids = $ids;
 
         return $this->sforce->emptyRecycleBin($arg)->result;
@@ -711,7 +711,7 @@ class SforceBaseClient
             foreach ($processRequestArray as &$process) {
                 $process = new SoapVar($process, SOAP_ENC_OBJECT, 'ProcessSubmitRequest', $this->namespace);
             }
-            $arg = new stdClass();
+            $arg = new stdClass;
             $arg->actions = $processRequestArray;
 
             return $this->_process($arg);
@@ -732,7 +732,7 @@ class SforceBaseClient
             foreach ($processRequestArray as &$process) {
                 $process = new SoapVar($process, SOAP_ENC_OBJECT, 'ProcessWorkitemRequest', $this->namespace);
             }
-            $arg = new stdClass();
+            $arg = new stdClass;
             $arg->actions = $processRequestArray;
 
             return $this->_process($arg);
@@ -766,7 +766,7 @@ class SforceBaseClient
     public function describeLayout($type, ?array $recordTypeIds = null): DescribeLayoutResult
     {
         $this->setHeaders('describeLayout');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
         if (isset($recordTypeIds) && count($recordTypeIds)) {
             $arg->recordTypeIds = $recordTypeIds;
@@ -784,7 +784,7 @@ class SforceBaseClient
     public function describeSObject(string $type): DescribsSObjectResult
     {
         $this->setHeaders('describeSObject');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
 
         return $this->sforce->describeSObject($arg)->result;
@@ -824,7 +824,7 @@ class SforceBaseClient
     public function describeDataCategoryGroups(string $sObjectType): DescribeDataCategoryGroupResult
     {
         $this->setHeaders('describeDataCategoryGroups');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->sObjectType = new SoapVar($sObjectType, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
 
         return $this->sforce->describeDataCategoryGroups($arg)->result;
@@ -839,7 +839,7 @@ class SforceBaseClient
     public function describeDataCategoryGroupStructures(array $pairs, bool $topCategoriesOnly): DescribeLayoutResult
     {
         $this->setHeaders('describeDataCategoryGroupStructures');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->pairs = $pairs;
         $arg->topCategoriesOnly = new SoapVar($topCategoriesOnly, XSD_BOOLEAN, 'boolean',
             'http://www.w3.org/2001/XMLSchema');
@@ -858,7 +858,7 @@ class SforceBaseClient
     public function getDeleted(string $type, string $startDate, string $endDate): GetDeletedResult
     {
         $this->setHeaders('getDeleted');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
         $arg->startDate = $startDate;
         $arg->endDate = $endDate;
@@ -877,7 +877,7 @@ class SforceBaseClient
     public function getUpdated(string $type, string $startDate, string $endDate): GetUpdatedResult
     {
         $this->setHeaders('getUpdated');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
         $arg->startDate = $startDate;
         $arg->endDate = $endDate;
@@ -913,7 +913,7 @@ class SforceBaseClient
     public function queryMore(string $queryLocator): QueryResult
     {
         $this->setHeaders('queryMore');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->queryLocator = $queryLocator;
         $raw = $this->sforce->queryMore($arg)->result;
         $QueryResult = new QueryResult($raw);
@@ -951,7 +951,7 @@ class SforceBaseClient
     public function retrieve(string $fieldList, string $sObjectType, array $ids): array
     {
         $this->setHeaders('retrieve');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->fieldList = $fieldList;
         $arg->sObjectType = new SoapVar($sObjectType, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
         $arg->ids = $ids;
@@ -967,7 +967,7 @@ class SforceBaseClient
     public function search(string $searchString): SearchResult
     {
         $this->setHeaders('search');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->searchString = new SoapVar($searchString, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
 
         return new SforceSearchResult($this->sforce->search($arg)->result);
@@ -999,7 +999,7 @@ class SforceBaseClient
     public function setPassword(string $userId, string $password)
     {
         $this->setHeaders('setPassword');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->userId = new SoapVar($userId, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
         $arg->password = $password;
 
@@ -1014,7 +1014,7 @@ class SforceBaseClient
     public function resetPassword(string $userId): password
     {
         $this->setHeaders('resetPassword');
-        $arg = new stdClass();
+        $arg = new stdClass;
         $arg->userId = new SoapVar($userId, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
 
         return $this->sforce->resetPassword($arg)->result;

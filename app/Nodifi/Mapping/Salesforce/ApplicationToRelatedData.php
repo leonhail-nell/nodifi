@@ -51,7 +51,7 @@ class ApplicationToRelatedData extends ApplicationData
                 throw new Exception("$listsClass does not exist.");
             }
 
-            $lists = new $listsClass();
+            $lists = new $listsClass;
 
             switch ($className) {
                 case 'accountRoleList':

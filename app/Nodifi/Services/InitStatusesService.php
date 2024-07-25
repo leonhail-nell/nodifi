@@ -42,7 +42,7 @@ class InitStatusesService extends Service
             abort(400, 'Flow is invalid.');
         }
 
-        $flow_status = new \App\Models\Flex\FlowStatus();
+        $flow_status = new \App\Models\Flex\FlowStatus;
         $flow_status->application()->associate($this->application);
         $flow_status->flow()->associate($flow);
         $flow_status->current_step = 1;
@@ -53,7 +53,7 @@ class InitStatusesService extends Service
         $flow_status->save();
 
         foreach ($flow->steps as $step) {
-            $step_status = new \App\Models\Flex\StepStatus();
+            $step_status = new \App\Models\Flex\StepStatus;
 
             $step_status->flowStatus()->associate($flow_status);
 

@@ -60,7 +60,7 @@ class GetYearsTest extends TestCase
 
         Soap::fake([
             config('services.glassguide.base_url') => Response::new(
-                new stdClass()
+                new stdClass
             ),
         ]);
 
@@ -75,7 +75,7 @@ class GetYearsTest extends TestCase
     {
         Soap::fake([
             config('services.glassguide.base_url') => Response::new(
-                new stdClass()
+                new stdClass
             ),
         ]);
 

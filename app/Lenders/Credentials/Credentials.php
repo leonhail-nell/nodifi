@@ -147,7 +147,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     public function makeTester(): CredentialsTester
     {
-        return new NullCredentialsTester();
+        return new NullCredentialsTester;
     }
 
     public function toArray()

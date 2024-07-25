@@ -100,7 +100,7 @@ class SalesforceAccountProvisionService extends Service
 
     private function getSfAuthTokenAndUrl()
     {
-        $client = new Client();
+        $client = new Client;
         $url = $this->api_url.'/oauth2/token';
 
         $request = $client->request('POST', $url, [
@@ -123,7 +123,7 @@ class SalesforceAccountProvisionService extends Service
 
     private function createSfPartnerAndUser($payload, $instance_url)
     {
-        $client = new Client();
+        $client = new Client;
 
         try {
             $response = $client->request('POST', $instance_url.'/'.$this->path, [

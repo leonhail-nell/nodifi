@@ -113,7 +113,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     {
         return collect()
             ->unless(tenancy()->initialized, fn (Collection $tools) => $tools->merge([
-                new NovaTwoFactor(),
+                new NovaTwoFactor,
             ]))
             ->all();
     }

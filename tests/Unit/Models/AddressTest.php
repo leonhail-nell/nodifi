@@ -102,7 +102,7 @@ dataset('itReturnsStreetProvider', function () {
     ];
 
     yield 'Null everything' => [
-        new Address(), '',
+        new Address, '',
     ];
 
     yield 'Null street name' => [
@@ -139,7 +139,7 @@ dataset('itReturnsFullAddressProvider', function () {
     ];
 
     yield 'Sad' => [
-        new Address(), '',
+        new Address, '',
     ];
 });
 
@@ -247,7 +247,7 @@ dataset('completeAddressProvider', function () {
     ];
 
     yield 'Empty Address' => [
-        new Address(), '',
+        new Address, '',
     ];
 });
 
@@ -303,6 +303,6 @@ dataset('addressLine2Provider', function () {
     ];
 
     yield 'Empty Address' => [
-        new Address(), '',
+        new Address, '',
     ];
 });

@@ -56,7 +56,7 @@ class AddressTest extends Mapping
      */
     public function it_supports_no_address_details(AddressType $type): void
     {
-        $address = new Address();
+        $address = new Address;
 
         $this->assertNull($address->details());
     }

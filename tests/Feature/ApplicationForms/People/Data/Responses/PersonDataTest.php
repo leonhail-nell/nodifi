@@ -29,7 +29,7 @@ describe('person data transfer object', function () {
 
     dataset('people', function () {
         yield 'empty person' => [
-            fn () => new Person(),
+            fn () => new Person,
         ];
 
         yield 'complete person' => [

@@ -35,7 +35,7 @@ abstract class PassportClientSeeder extends Seeder
 
     public function run(): void
     {
-        $clientRepository = new ClientRepository();
+        $clientRepository = new ClientRepository;
 
         $clients = array_merge(self::DEFAULT_PASSWORD_GRANT_CLIENTS, $this->clients());
 

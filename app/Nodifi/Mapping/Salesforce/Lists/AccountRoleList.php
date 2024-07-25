@@ -141,7 +141,7 @@ class AccountRoleList
     {
         $related_kind = $relationships['kind']['data']['id'];
         $account_type = Helpers::getKindName('Business', $related_kind);
-        $salesforce = new SalesforceDataController();
+        $salesforce = new SalesforceDataController;
 
         return [
             'attributes' => [

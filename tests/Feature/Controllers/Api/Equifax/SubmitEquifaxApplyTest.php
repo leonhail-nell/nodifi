@@ -104,7 +104,7 @@ it('stores the returned equifax apply response', function () {
         PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-previous-enquiry-response'),
     ]);
 
-    $request = new FakeEquifaxApplyRequest();
+    $request = new FakeEquifaxApplyRequest;
 
     $report = $this->user->equifaxReports()->create([
         'group_id' => $this->user->default_group_id,

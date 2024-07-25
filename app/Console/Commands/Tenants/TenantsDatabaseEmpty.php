@@ -38,7 +38,7 @@ class TenantsDatabaseEmpty extends Command
      */
     public function handle(): void
     {
-        $nodifiHelper = new NodifiDBHelperCommand();
+        $nodifiHelper = new NodifiDBHelperCommand;
         $config = $nodifiHelper->getConfig();
         $dbPrefix = $config['db_prefix'];
         $environment = $config['environment'];

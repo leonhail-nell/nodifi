@@ -158,7 +158,7 @@ abstract class ValidationEngine
                 }
 
                 // Create a validation record in the database.
-                $validation = new Validation();
+                $validation = new Validation;
                 $validation->rule_resource = $validationRule->resource;
                 $validation->rule_name = $validationRule->name;
                 $validation->rule_level = $validationRule->level;
@@ -213,7 +213,7 @@ abstract class ValidationEngine
             }
         }
 
-        $validator = new StrictRulesValidator();
+        $validator = new StrictRulesValidator;
         $validator->validateRequest($resource, new ValidationRule);
 
         if (! $validator->passed()) {
@@ -239,7 +239,7 @@ abstract class ValidationEngine
         $class = '\App\Nodifi\ValidationEngine\Validators\\'.$validationRule->validator.'Validator';
 
         if (class_exists($class)) {
-            return new $class();
+            return new $class;
         }
 
         Log::debug('Validation class not found', [
@@ -247,7 +247,7 @@ abstract class ValidationEngine
             'validator' => $validationRule->validator,
         ]);
 
-        return new NotImplementedValidator();
+        return new NotImplementedValidator;
     }
 
     /**

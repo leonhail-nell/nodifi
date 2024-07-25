@@ -44,7 +44,7 @@ jobs:
   pint:
     strategy:
       matrix:
-        php-versions: ["8.2"]
+        php-versions: ["8.3"]
     runs-on: ubuntu-latest
     needs: ["changed-files"]
     if: needs.changed-files.outputs.backend-files == 'true'
@@ -82,7 +82,7 @@ jobs:
   static-analysis:
     strategy:
       matrix:
-        php-versions: ["8.2"]
+        php-versions: ["8.3"]
     runs-on: ubuntu-latest
     needs: ["changed-files"]
     if: needs.changed-files.outputs.backend-files == 'true'
@@ -120,7 +120,7 @@ jobs:
   openapi-generates:
     strategy:
       matrix:
-        php-versions: ["8.2"]
+        php-versions: ["8.3"]
     runs-on: ubuntu-latest
     needs: ["changed-files"]
     if: needs.changed-files.outputs.backend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
@@ -152,7 +152,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-versions: ["8.2"]
+        php-versions: ["8.3"]
         test-group:
           - "--parallel tests/Unit -v"
           - "--parallel tests/Feature --group FAM,Slow --exclude-group Central,Lenders"

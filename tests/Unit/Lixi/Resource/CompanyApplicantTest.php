@@ -176,7 +176,7 @@ class CompanyApplicantTest extends TestCase
     /** @test */
     public function it_identifies_company_applicant_contact_home()
     {
-        $applicant = new CompanyApplicant();
+        $applicant = new CompanyApplicant;
 
         $this->assertNull($applicant->contactHome());
     }

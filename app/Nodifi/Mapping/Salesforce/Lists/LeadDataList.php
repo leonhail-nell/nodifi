@@ -73,7 +73,7 @@ class LeadDataList
 
         [$current_address, $current_occupancy] = Helpers::getCurrentOccupancy($this->occupancies, $this->addresses, $primary_people_id);
 
-        $purchaseList = new PurchaseList();
+        $purchaseList = new PurchaseList;
 
         $this->partition = $partition;
         $this->channel = $channel;
@@ -127,7 +127,7 @@ class LeadDataList
 
     public function getLeadBusinessMapping($attributes)
     {
-        $salesforce = new SalesforceDataController();
+        $salesforce = new SalesforceDataController;
 
         return [
             // 'ABN__c'                             =>      $attributes['abn-number'],
@@ -146,7 +146,7 @@ class LeadDataList
 
     public function getLeadPrimaryPersonMapping($attributes)
     {
-        $salesforce = new SalesforceDataController();
+        $salesforce = new SalesforceDataController;
         date_default_timezone_set('Australia/Adelaide');
         // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
         $visa_expiry_date = (! empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
@@ -186,7 +186,7 @@ class LeadDataList
 
     public function getSecondaryLeadMapping($id, $attributes)
     {
-        $salesforce = new SalesforceDataController();
+        $salesforce = new SalesforceDataController;
         date_default_timezone_set('Australia/Adelaide');
         // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
         $visa_expiry_date = (! empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
