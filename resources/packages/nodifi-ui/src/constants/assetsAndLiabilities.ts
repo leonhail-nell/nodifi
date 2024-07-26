@@ -811,10 +811,10 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                 id: 'investment-property',
                 label: 'Investment Property',
                 value: {
-                  kind: NodifiEnumKindsLiability.MortgageInvestment,
+                  kind: NodifiEnumKindsLiability.LineOfCreditSecured,
                   type: AssetsAndLiabilitiesFormTypes.PropertyInvestmentForm,
-                  liability: NodifiEnumKindsLiability.MortgageInvestment,
-                  subtitle: subtitleMap(NodifiEnumKindsLiability.MortgageInvestment),
+                  liability: NodifiEnumKindsLiability.LineOfCreditSecured,
+                  subtitle: subtitleMap(NodifiEnumKindsLiability.LineOfCreditSecured),
                 },
               },
             ],

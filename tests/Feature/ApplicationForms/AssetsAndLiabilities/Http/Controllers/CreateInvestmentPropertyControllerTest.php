@@ -129,6 +129,7 @@ it('saves multiple liabilities', function () {
     )
         ->assertCreated()
         ->assertJson([
+            'income' => null,
             'assignedTo' => [
                 $this->primaryPerson->id,
             ],

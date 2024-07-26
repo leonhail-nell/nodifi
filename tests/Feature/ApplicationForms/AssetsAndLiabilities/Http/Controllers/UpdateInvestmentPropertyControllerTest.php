@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -279,4 +280,31 @@ it('removes an income', function () {
         ->assertOk();
 
     expect(Income::count())->toBe(0);
+});
+
+it('removes a person', function () {
+    $this->asset->people()->detach();
+
+    FinancialObject::from($this->asset)
+        ->attachParties([
+            $this->primaryPerson,
+            $this->secondaryPerson,
+        ]);
+
+    patchJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.update', [
+            'application' => $this->application->guid,
+            'asset' => $this->asset->id,
+        ]),
+        data: [
+            'liabilities' => [],
+            'assignedTo' => [
+                $this->secondaryPerson->id,
+            ],
+        ]
+    )
+        ->assertOk()
+        ->assertJsonPath('assignedTo', [
+            $this->secondaryPerson->id,
+        ]);
 });

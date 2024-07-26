@@ -10,6 +10,7 @@ import {
   PageLoader,
   PageTitle,
 } from '@/components';
+import { EditInvestmentForm } from '@/components/Blocks/AssetsAndLiabilities/EditInvestmentForm.component';
 import { subtitleMap } from '@/constants';
 import { useApplicants } from '@/hooks';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
@@ -105,9 +106,10 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
       return <EditLiabilityForm kind={kind} applicants={applicants} />;
     case NodifiEnumKindsAsset.PropertyOwnerOccupied:
     case NodifiEnumKindsAsset.OwnerOccupied:
+      return <EditOwnerOccupiedForm applicants={applicants} />;
     case NodifiEnumKindsAsset.PropertyInvestment:
     case NodifiEnumKindsAsset.InvestmentProperty:
-      return <EditOwnerOccupiedForm applicants={applicants} />;
+      return <EditInvestmentForm applicants={applicants} />;
     default:
       throw new Error(`No mapping defined kind: ${kind}`);
   }

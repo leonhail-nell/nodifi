@@ -34,7 +34,9 @@ class CreateInvestmentPropertyController
         return InvestmentPropertyFormData::fromAsset($saveProperty(
             application: $application,
             assetData: UpdateAssetData::fromSavePropertyRequest($request),
-            incomeData: UpdateIncomeData::fromSaveInvestmentPropertyRequest($request),
+            incomeData: $request->filled('income')
+                ? UpdateIncomeData::fromSaveInvestmentPropertyRequest($request)
+                : null,
             addressData: UpdateAddressData::fromUpdateAddressRequest($request),
             liabilityData: LiabilityWithData::fromSavePropertyRequest($request),
             people: Person::find($request->input('assignedTo')),

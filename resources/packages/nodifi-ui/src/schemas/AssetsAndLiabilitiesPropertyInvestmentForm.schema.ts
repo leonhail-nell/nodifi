@@ -1,23 +1,17 @@
-import { NodifiEnumKindsLiability } from '@/types/enums';
+import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
+import { t } from 'i18next';
 import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 
 export const assetsAndLiabilitiesPropertyInvestmentFormSchema = z.object({
-  assignTo: z.array(z.string()).min(1, { message: 'Assigned to is required' }),
-  assetDetails: z.object({
-    kind: z.string(),
-    assetValue: z.string(),
-    address: addressFieldFormSchema,
-  }),
-  liabilityDetails: z.array(
+  assignedTo: z.array(z.string()).min(1, { message: 'Assigned to is required' }),
+  value: z.string(),
+  address: addressFieldFormSchema.nullable(),
+  liabilities: z.array(
     z.object({
-      kind: z.union([
-        z.literal(NodifiEnumKindsLiability.LineOfCreditSecured),
-        z.literal(NodifiEnumKindsLiability.MortgageInvestment),
-      ]),
-      description: z.string(),
+      id: z.string().optional(),
+      kind: z.string(),
       amountOwing: z.string(),
-      creditLimit: z.string(),
       amountFinanced: z.string(),
       financialInstitution: z.string().nullable(),
       otherInstitution: z.string(),
@@ -26,16 +20,26 @@ export const assetsAndLiabilitiesPropertyInvestmentFormSchema = z.object({
       paymentFrequency: z.string().nullable(),
     })
   ),
-  incomeDetails: z.object({
-    startDate: z.string(),
-    incomeAmount: z.string(),
-    incomePeriod: z.string().nullable(),
-    splitRentalIncome: z.boolean().nullable(),
-    primaryApplicant: z.object({
-      percentage: z.string(),
+  income: z
+    .object({
+      start: z
+        .date()
+        .nullable()
+        .refine((date) => (isNull(date) ? true : isNonFutureDate(date)), {
+          message: t('date.past', { ns: 'fields', date: 'Start date' }),
+        })
+        .transform(dateInUtc),
       amount: z.string(),
-    }),
-  }),
+      frequency: z.string().nullable(),
+      split: z.object({
+        splitRentalIncome: z.boolean().nullable(),
+        primary: z.object({
+          percentage: z.string().nullable(),
+          amount: z.string().nullable(),
+        }),
+      }),
+    })
+    .nullable(),
 });
 
 export type AssetsAndLiabilitiesPropertyInvestmentFormSchemaType = z.infer<

@@ -10,8 +10,8 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PropertyInvestmentForm,
 } from '@/components';
+import { AddInvestmentForm } from '@/components/Blocks/AssetsAndLiabilities/AddInvestmentForm.component';
 import { AssetsAndLiabilitiesTypeSelectorValue } from '@/constants';
 import { useApplicant, useApplicants } from '@/hooks';
 import { memo, useCallback, useMemo, useState } from 'react';
@@ -96,7 +96,7 @@ export const ComponentMapper = memo(({ option, household, applicants }: Componen
     case 'MortgageOwnerOccupiedForm':
       return <AddOwnerOccupiedForm applicants={applicants} liability={option.liability} household={household} />;
     case 'PropertyInvestmentForm':
-      return <PropertyInvestmentForm kind={option.kind} liability={option.liability} household={household} />;
+      return <AddInvestmentForm applicants={applicants} liability={option.liability} household={household} />;
     default:
       throw new Error('No mapping defined for this form type');
   }

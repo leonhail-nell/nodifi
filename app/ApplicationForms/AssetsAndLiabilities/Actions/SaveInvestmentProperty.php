@@ -69,7 +69,8 @@ class SaveInvestmentProperty
         FinancialObject::from($asset->refresh())
             ->attachAddress($address)
             ->attachParties($people)
-            ->attachApplication($application);
+            ->attachApplication($application)
+            ->asset->refresh();
 
         if (filled($incomeData)) {
             $income = tap($asset->incomes->first() ?: $application->incomes()->create())->update([

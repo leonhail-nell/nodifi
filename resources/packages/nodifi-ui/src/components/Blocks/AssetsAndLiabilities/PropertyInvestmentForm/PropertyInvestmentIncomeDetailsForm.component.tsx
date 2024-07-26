@@ -12,6 +12,7 @@ import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas'
 import { NodifiEnumValuesFrequency } from '@/types/enums';
 import {
   Autocomplete,
+  Button,
   Stack,
   Table,
   TableBody,
@@ -38,18 +39,20 @@ export const PropertyInvestmentIncomeDetailsForm = ({
   showSplitIncomeSection,
   applicantOneName,
   applicantTwoName,
+  onRemoveIncomeDetails,
 }: PropertyInvestmentIncomeDetailsFormProps) => {
   const {
     formState: { errors },
     control,
     watch,
     setValue,
+    getValues,
   } = useFormContext<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>();
 
   const [splitRentalIncome, incomeAmount, primaryApplicantSplit] = watch([
-    'incomeDetails.splitRentalIncome',
-    'incomeDetails.incomeAmount',
-    'incomeDetails.primaryApplicant.amount',
+    'income.split.splitRentalIncome',
+    'income.amount',
+    'income.split.primary.amount',
   ]);
 
   const incomeSplitError = useMemo(
@@ -59,8 +62,8 @@ export const PropertyInvestmentIncomeDetailsForm = ({
 
   const handleIncomeAmountChange = useCallback(
     (value: string) => {
-      setValue('incomeDetails.primaryApplicant.amount', value);
-      setValue('incomeDetails.primaryApplicant.percentage', '100');
+      setValue('income.split.primary.amount', value);
+      setValue('income.split.primary.percentage', '100');
     },
     [setValue]
   );
@@ -78,7 +81,7 @@ export const PropertyInvestmentIncomeDetailsForm = ({
   const handlePrimaryApplicantAmountChange = useCallback(
     (value: string) => {
       const percentage = (Number(value) / Number(incomeAmount)) * 100;
-      setValue('incomeDetails.primaryApplicant.percentage', isFinite(percentage) ? String(percentage) : '');
+      setValue('income.split.primary.percentage', isFinite(percentage) ? String(percentage) : '');
     },
     [incomeAmount, setValue]
   );
@@ -86,28 +89,40 @@ export const PropertyInvestmentIncomeDetailsForm = ({
   const handlePrimaryApplicantPercentageChange = useCallback(
     (value: string) => {
       const amount = (Number(value) / 100) * Number(incomeAmount);
-      setValue('incomeDetails.primaryApplicant.amount', isFinite(amount) ? String(amount) : '0');
+      setValue('income.split.primary.amount', isFinite(amount) ? String(amount) : '0');
     },
     [incomeAmount, setValue]
   );
 
+  const handleSplitRentalIncomeChange = useCallback(() => {
+    if (getValues('income.split.splitRentalIncome') === false) {
+      setValue('income.split.primary.percentage', '100');
+      handlePrimaryApplicantPercentageChange('100');
+    }
+  }, [getValues, setValue, handlePrimaryApplicantPercentageChange]);
+
   return (
     <>
-      <Typography color={'text.secondary'} variant={'h6'}>
-        Rental Income
-      </Typography>
+      <Stack direction={'row'} justifyContent={'space-between'}>
+        <Typography color={'text.secondary'} variant={'h6'}>
+          Rental Income
+        </Typography>
+        <Button variant={'text'} color={'error'} onClick={onRemoveIncomeDetails}>
+          Remove
+        </Button>
+      </Stack>
 
       <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
         <FieldWrapper
           fieldId={'startDate'}
           label={'Start Date'}
-          error={!!errors.incomeDetails?.startDate}
-          errorMessage={errors.incomeDetails?.startDate?.message}
+          error={!!errors.income?.start}
+          errorMessage={errors.income?.start?.message}
           renderField={(error) => (
             <DatePickerField
               id="startDate"
               control={control}
-              name="incomeDetails.startDate"
+              name="income.start"
               disableFuture
               format={DateFormat.DAY_MONTH_YEAR}
               error={error}
@@ -122,13 +137,13 @@ export const PropertyInvestmentIncomeDetailsForm = ({
         <FieldWrapper
           fieldId={'incomeAmount'}
           label={'Income Amount'}
-          error={!!errors.incomeDetails?.incomeAmount}
-          errorMessage={errors.incomeDetails?.incomeAmount?.message}
+          error={!!errors.income?.amount}
+          errorMessage={errors.income?.amount?.message}
           renderField={() => (
             <CurrencyField
               id={'incomeAmount'}
               control={control}
-              name={'incomeDetails.incomeAmount'}
+              name={'income.amount'}
               onChange={handleIncomeAmountChange}
             />
           )}
@@ -137,13 +152,12 @@ export const PropertyInvestmentIncomeDetailsForm = ({
         <FieldWrapper
           fieldId={'incomePeriod'}
           label={'Income Period'}
-          error={!!errors.incomeDetails?.incomePeriod}
-          errorMessage={errors.incomeDetails?.incomePeriod?.message}
+          error={!!errors.income?.frequency}
+          errorMessage={errors.income?.frequency?.message}
           renderField={(error, id) => (
             <Controller
-              shouldUnregister
               control={control}
-              name={'incomeDetails.incomePeriod'}
+              name={'income.frequency'}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={id}
@@ -174,9 +188,10 @@ export const PropertyInvestmentIncomeDetailsForm = ({
               renderField={() => (
                 <ToggleButtonField
                   id={'splitRentalIncome'}
-                  name={'incomeDetails.splitRentalIncome'}
+                  name={'income.split.splitRentalIncome'}
                   control={control}
                   exclusive
+                  onChange={handleSplitRentalIncomeChange}
                 >
                   <ToggleButton value={true}>Yes</ToggleButton>
                   <ToggleButton value={false}>No</ToggleButton>
@@ -206,7 +221,7 @@ export const PropertyInvestmentIncomeDetailsForm = ({
                           fullWidth
                           control={control}
                           placeholder="0"
-                          name={'incomeDetails.primaryApplicant.amount'}
+                          name={'income.split.primary.amount'}
                           maxValue={Number(incomeAmount)}
                           onChange={handlePrimaryApplicantAmountChange}
                         />
@@ -215,7 +230,7 @@ export const PropertyInvestmentIncomeDetailsForm = ({
                         <PercentageField
                           fullWidth
                           control={control}
-                          name={'incomeDetails.primaryApplicant.percentage'}
+                          name={'income.split.primary.percentage'}
                           onChange={handlePrimaryApplicantPercentageChange}
                         />
                       </TableCell>

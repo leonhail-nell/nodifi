@@ -9,6 +9,7 @@ use App\ApplicationForms\People\Requests\UpdatePersonRequest;
 use App\Data\Data;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Optional;
 
 class UpdateIncomeData extends Data
@@ -35,7 +36,10 @@ class UpdateIncomeData extends Data
     {
         return static::defaultOptional([
             'kind_id' => (string) Kinds\Income::rentalIncome(),
-            'start_date' => $request->optional('income.start'),
+            'start_date' => $request->optional(
+                'income.start',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
             'investment_income' => $request->optional(
                 'income.amount',
                 fn ($value) => Money::make($value)->toFloat()

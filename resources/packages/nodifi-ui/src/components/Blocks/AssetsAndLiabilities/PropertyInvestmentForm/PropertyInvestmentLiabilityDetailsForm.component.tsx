@@ -4,10 +4,9 @@ import { NodifiEnumValuesFinancialInstitution, NodifiEnumValuesFrequency } from 
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
-import { PropertyInvestmentFormProps } from './PropertyInvestmentForm.component';
 
 type LiabilityDetailsProps = {
-  liability: NonNullable<PropertyInvestmentFormProps['liability']>;
+  liability: string;
   index: number;
   onRemoveLiability: () => void;
 };
@@ -21,13 +20,15 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
     control,
     formState: { errors },
     register,
-    getValues,
+    watch,
   } = useFormContext<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>();
+
+  const financialInstitution = watch(`liabilities.${index}.financialInstitution`);
 
   return (
     <>
       <Stack direction={'row'} justifyContent={'space-between'}>
-        <Typography variant={'h6'}>{t(liability, { ns: 'kinds' })}</Typography>
+        <Typography variant={'h6'}>{t(`kinds:${liability}`)}</Typography>
 
         <Button variant={'text'} color={'error'} onClick={onRemoveLiability}>
           Remove
@@ -38,14 +39,14 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
         <FieldWrapper
           label={'Amount Owing'}
           fieldId={'amountOwing'}
-          error={!!errors.liabilityDetails?.[index]?.amountOwing}
-          errorMessage={errors.liabilityDetails?.[index]?.amountOwing?.message}
+          error={!!errors.liabilities?.[index]?.amountOwing}
+          errorMessage={errors.liabilities?.[index]?.amountOwing?.message}
           renderField={(error) => (
             <CurrencyField
               id={'amountOwing'}
               control={control}
               error={error}
-              name={`liabilityDetails.${index}.amountOwing`}
+              name={`liabilities.${index}.amountOwing`}
               shouldUnregister
             />
           )}
@@ -54,14 +55,14 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
         <FieldWrapper
           label={'Amount Financed'}
           fieldId={'amountFinanced'}
-          error={!!errors.liabilityDetails?.[index]?.amountFinanced}
-          errorMessage={errors.liabilityDetails?.[index]?.amountFinanced?.message}
+          error={!!errors.liabilities?.[index]?.amountFinanced}
+          errorMessage={errors.liabilities?.[index]?.amountFinanced?.message}
           renderField={(error) => (
             <CurrencyField
               id={'amountFinanced'}
               control={control}
               error={error}
-              name={`liabilityDetails.${index}.amountFinanced`}
+              name={`liabilities.${index}.amountFinanced`}
               shouldUnregister
             />
           )}
@@ -70,13 +71,13 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
         <FieldWrapper
           label={'Financial Institution'}
           fieldId={'financialInstitution'}
-          error={!!errors.liabilityDetails?.[index]?.financialInstitution}
-          errorMessage={errors.liabilityDetails?.[index]?.financialInstitution?.message}
+          error={!!errors.liabilities?.[index]?.financialInstitution}
+          errorMessage={errors.liabilities?.[index]?.financialInstitution?.message}
           renderField={(error) => (
             <Controller
               shouldUnregister
               control={control}
-              name={`liabilityDetails.${index}.financialInstitution`}
+              name={`liabilities.${index}.financialInstitution`}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'financialInstitution'}
@@ -93,16 +94,16 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
           )}
         />
 
-        {getValues(`liabilityDetails.${index}.financialInstitution`) === NodifiEnumValuesFinancialInstitution.Other && (
+        {financialInstitution === NodifiEnumValuesFinancialInstitution.Other && (
           <FieldWrapper
             label={'Other Institution'}
             fieldId={'otherInstitution'}
-            error={!!errors.liabilityDetails?.[index]?.otherInstitution}
-            errorMessage={errors.liabilityDetails?.[index]?.otherInstitution?.message}
+            error={!!errors.liabilities?.[index]?.otherInstitution}
+            errorMessage={errors.liabilities?.[index]?.otherInstitution?.message}
             renderField={() => (
               <TextField
                 id={'otherInstitution'}
-                {...register(`liabilityDetails.${index}.otherInstitution`, { shouldUnregister: true })}
+                {...register(`liabilities.${index}.otherInstitution`, { shouldUnregister: true })}
               />
             )}
           />
@@ -111,12 +112,12 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
         <FieldWrapper
           fieldId={'toBePaidOut'}
           label={'To Be Paid Out?'}
-          error={!!errors.liabilityDetails?.[index]?.toBePaidOut}
-          errorMessage={errors.liabilityDetails?.[index]?.toBePaidOut?.message}
+          error={!!errors.liabilities?.[index]?.toBePaidOut}
+          errorMessage={errors.liabilities?.[index]?.toBePaidOut?.message}
           renderField={() => (
             <ToggleButtonField
               id={'toBePaidOut'}
-              name={`liabilityDetails.${index}.toBePaidOut`}
+              name={`liabilities.${index}.toBePaidOut`}
               control={control}
               shouldUnregister
               exclusive
@@ -131,14 +132,14 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
         <FieldWrapper
           label={'Payment Amount'}
           fieldId={'paymentAmount'}
-          error={!!errors.liabilityDetails?.[index]?.paymentAmount}
-          errorMessage={errors.liabilityDetails?.[index]?.paymentAmount?.message}
+          error={!!errors.liabilities?.[index]?.paymentAmount}
+          errorMessage={errors.liabilities?.[index]?.paymentAmount?.message}
           renderField={(error) => (
             <CurrencyField
               id={'paymentAmount'}
               control={control}
               error={error}
-              name={`liabilityDetails.${index}.paymentAmount`}
+              name={`liabilities.${index}.paymentAmount`}
               shouldUnregister
             />
           )}
@@ -147,13 +148,13 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
         <FieldWrapper
           label={'Payment Frequency'}
           fieldId={'paymentFrequency'}
-          error={!!errors.liabilityDetails?.[index]?.paymentFrequency}
-          errorMessage={errors.liabilityDetails?.[index]?.paymentFrequency?.message}
+          error={!!errors.liabilities?.[index]?.paymentFrequency}
+          errorMessage={errors.liabilities?.[index]?.paymentFrequency?.message}
           renderField={(error) => (
             <Controller
               shouldUnregister
               control={control}
-              name={`liabilityDetails.${index}.paymentFrequency`}
+              name={`liabilities.${index}.paymentFrequency`}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'paymentFrequency'}

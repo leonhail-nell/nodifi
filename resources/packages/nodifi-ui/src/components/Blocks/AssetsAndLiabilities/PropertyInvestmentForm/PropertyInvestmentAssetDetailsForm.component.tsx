@@ -17,11 +17,9 @@ export const PropertyInvestmentAssetDetailsForm = () => {
         <FieldWrapper
           label={'Asset Value'}
           fieldId={'assetValue'}
-          error={!!errors.assetDetails?.assetValue}
-          errorMessage={errors.assetDetails?.assetValue?.message}
-          renderField={(error, id) => (
-            <CurrencyField id={id} control={control} error={error} name={'assetDetails.assetValue'} />
-          )}
+          error={!!errors.value}
+          errorMessage={errors.value?.message}
+          renderField={(error, id) => <CurrencyField id={id} control={control} error={error} name={'value'} />}
         />
       </LayoutGrid>
 
