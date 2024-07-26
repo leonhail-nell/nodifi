@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Enums\Commission;
+namespace App\Enums\FinancialLog;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

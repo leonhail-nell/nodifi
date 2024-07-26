@@ -91,10 +91,10 @@ return [
             'foreign_key' => 'calculation_id',
             'reference_prefix' => '40',
         ],
-        'commissions' => [
-            'name' => 'commissions',
-            'class' => App\Models\Application\Commission::class,
-            'foreign_key' => 'commission_id',
+        'financial-logs' => [
+            'name' => 'financial-logs',
+            'class' => App\Models\Application\FinancialLog::class,
+            'foreign_key' => 'financial_log_id',
             'reference_prefix' => '61',
         ],
         'commitments' => [

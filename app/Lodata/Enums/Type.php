@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lodata\Enums;
 
-use App\Enums\Commission\Type as NodifiCommissionType;
+use App\Enums\FinancialLog\Type as NodifiFinancialLogType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -17,11 +17,11 @@ enum Type: int
 
     case Expense = 2;
 
-    public function toNodifi(): ?NodifiCommissionType
+    public function toNodifi(): ?NodifiFinancialLogType
     {
         return match (true) {
-            self::Revenue => NodifiCommissionType::Revenue,
-            self::Expense => NodifiCommissionType::Expense,
+            self::Revenue => NodifiFinancialLogType::Revenue,
+            self::Expense => NodifiFinancialLogType::Expense,
             default => null,
         };
     }

@@ -2,7 +2,7 @@
 
 return [
 
-    'resource' => 'commissions',
+    'resource' => 'financial-logs',
 
     // Head
     ['id' => '1', 'active' => 1, 	'name' => '' /* will be added in the seeder */],

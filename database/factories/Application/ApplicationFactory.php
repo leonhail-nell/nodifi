@@ -13,10 +13,10 @@ use App\Models\Application\BidLender;
 use App\Models\Application\Box;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialEnquiry;
-use App\Models\Application\Commission;
 use App\Models\Application\Commitment;
 use App\Models\Application\CreditPaper;
 use App\Models\Application\Expense;
+use App\Models\Application\FinancialLog;
 use App\Models\Application\Group;
 use App\Models\Application\Income;
 use App\Models\Application\Lead;
@@ -1807,11 +1807,11 @@ class ApplicationFactory extends Factory
         });
     }
 
-    public function withCommission()
+    public function withFinancialLog()
     {
         return $this->afterCreating(function (Application $application) {
-            $application->commissions()->save(
-                Commission::factory()->make()
+            $application->financialLogs()->save(
+                FinancialLog::factory()->make()
             );
         });
     }

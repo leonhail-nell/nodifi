@@ -32,5 +32,5 @@ enum Kind: string
 
     case Liability = '13-1';
 
-    case Commission = '61-1';
+    case FinancialLog = '61-1';
 }

@@ -497,9 +497,9 @@ class Application extends Model
         return $this->lenderSubmissions()->firstWhere('status', LenderSubmissionStatus::lenderSubmissionSuccessful());
     }
 
-    public function commissions(): HasMany
+    public function financialLogs(): HasMany
     {
-        return $this->hasMany(Commission::class);
+        return $this->hasMany(FinancialLog::class);
     }
 
     public function smsMessages(): HasMany

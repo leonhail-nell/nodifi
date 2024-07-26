@@ -19,16 +19,14 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property \App\Nodifi\Money\Money|null $gst
- * @property \App\Nodifi\Money\Money|null $expected_total_ex_gst
+ * @property \App\Nodifi\Money\Money|null $expected_total_inc_gst
  * @property \Carbon\Carbon|null $date_settled
  * @property string|null $applicant_name
- * @property string|null $introducer_business
- * @property string|null $introducer_name
  * @property string|null $owner_group_name
  * @property string|null $owner_user_name
- * @property \App\Nodifi\Enum\Kinds\Commission $kind_name
+ * @property \App\Nodifi\Enum\Kinds\FinancialLog $kind_name
  */
-class Commission extends Model implements FamResource
+class FinancialLog extends Model implements FamResource
 {
     use CastsEnums;
     use HasFactory;
@@ -55,9 +53,6 @@ class Commission extends Model implements FamResource
         'last_updated_date',
         'exported_date',
         'external_reference',
-        'managed_by',
-        'partner_split_percentage',
-        'partner_split_value',
     ];
 
     protected $casts = [
@@ -77,9 +72,6 @@ class Commission extends Model implements FamResource
         'last_updated_date' => 'datetime',
         'exported_date' => 'datetime',
         'external_reference' => 'string',
-        'managed_by' => 'string',
-        'partner_split_percentage' => 'integer',
-        'partner_split_value' => 'float',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -97,7 +89,7 @@ class Commission extends Model implements FamResource
     protected function kindName(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->getEnum(Kinds\Commission::class, $this->kind_id)
+            get: fn () => $this->getEnum(Kinds\FinancialLog::class, $this->kind_id)
         );
     }
 
@@ -108,7 +100,7 @@ class Commission extends Model implements FamResource
         );
     }
 
-    protected function expectedTotalExGst(): Attribute
+    protected function expectedTotalIncGst(): Attribute
     {
         return Attribute::make(
             get: fn () => Money::make($this->expected_value_ex_gst)->add($this->gst)
@@ -126,20 +118,6 @@ class Commission extends Model implements FamResource
     {
         return Attribute::make(
             get: fn () => $this->application->name
-        );
-    }
-
-    protected function introducerBusiness(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->application->primaryBusiness()?->name
-        );
-    }
-
-    protected function introducerName(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->application->primaryApplicant()?->name
         );
     }
 

@@ -6,8 +6,8 @@ namespace App\Lodata;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Models\Application\Commission;
 use App\Models\Application\Contracts\FamResource;
+use App\Models\Application\FinancialLog;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Models\Application\Lender;
@@ -91,7 +91,7 @@ class EloquentEntitySet extends BaseEloquentEntitySet
             Business::class => $this->getModel()->newQuery()->whereHas('application.owner', fn ($q) => $q->accessible($user)),
             Lender::class => $this->getModel()->newQuery(),
             Person::class => $this->getModel()->newQuery()->whereHas('application.owner', fn ($q) => $q->accessible($user)),
-            Commission::class => $this->getModel()->newQuery()->whereHas('application.owner', fn ($q) => $q->accessible($user)),
+            FinancialLog::class => $this->getModel()->newQuery()->whereHas('application.owner', fn ($q) => $q->accessible($user)),
             default => $this->getModel()->newQuery(),
         };
     }

@@ -30,4 +30,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class Commission extends Kind {}
+class FinancialLog extends Kind {}

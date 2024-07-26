@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Lodata\Models;
 
 use App\Lodata\Enums\Type as LodataEnumsType;
-use App\Models\Application\Commission as NodifiCommission;
+use App\Models\Application\FinancialLog as NodifiFinancialLog;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataDouble;
 use Flat3\Lodata\Attributes\LodataEnum;
@@ -22,8 +22,8 @@ use Illuminate\Support\Str;
  * @property-read string $reference
  */
 #[
-    LodataIdentifier('Commissions'),
-    LodataTypeIdentifier('Commission'),
+    LodataIdentifier('FinancialLogs'),
+    LodataTypeIdentifier('FinancialLog'),
     LodataInt64(name: 'id', key: true, computed: true),
     LodataString(name: 'kind_id', source: 'kind_id', computed: true),
     LodataInt64(name: 'application_id', source: 'application_id'),
@@ -43,18 +43,13 @@ use Illuminate\Support\Str;
     LodataDateTimeOffset(name: 'exported_date', source: 'exported_date'),
     LodataString(name: 'external_reference', source: 'external_reference'),
     LodataString(name: 'applicant_name', source: 'applicant_name', computed: true),
-    LodataString(name: 'introducer_business', source: 'introducer_business', computed: true),
-    LodataString(name: 'introducer_name', source: 'introducer_name', computed: true),
     LodataString(name: 'owner_group_name', source: 'owner_group_name', computed: true),
     LodataString(name: 'owner_user_name', source: 'owner_user_name', computed: true),
-    LodataString(name: 'managed_by', source: 'managed_by', computed: true),
-    LodataInt64(name: 'partner_split_percentage', source: 'partner_split_percentage', computed: true),
-    LodataDouble(name: 'partner_split_value', source: 'partner_split_value', computed: true),
 ]
 /**
  * @property-read string $kind_name
  */
-class Commission extends NodifiCommission
+class FinancialLog extends NodifiFinancialLog
 {
     protected $casts = [
         'type' => LodataEnumsType::class,

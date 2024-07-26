@@ -2,18 +2,18 @@
 
 namespace Database\Factories\Application;
 
-use App\Enums\Commission\Type;
+use App\Enums\FinancialLog\Type;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Kinds\Commission as CommissionKind;
+use App\Nodifi\Enum\Kinds\FinancialLog as FinancialLogKind;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class CommissionFactory extends Factory
+class FinancialLogFactory extends Factory
 {
     public function definition(): array
     {
         return [
             'application_id' => Application::factory(),
-            'kind_id' => CommissionKind::aggregatorCommission(),
+            'kind_id' => FinancialLogKind::aggregatorCommission(),
             'description' => $this->faker->text(100),
             'supplier_name' => $this->faker->name(),
             'supplier_reference' => $this->faker->name(),
@@ -28,9 +28,6 @@ class CommissionFactory extends Factory
             'last_updated_date' => $this->faker->date(),
             'exported_date' => $this->faker->date(),
             'external_reference' => $this->faker->name(),
-            'managed_by' => $this->faker->name(),
-            'partner_split_percentage' => $this->faker->randomNumber(2, true),
-            'partner_split_value' => $this->faker->randomFloat(),
             'created_at' => $this->faker->date(),
             'updated_at' => $this->faker->date(),
         ];

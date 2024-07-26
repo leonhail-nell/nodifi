@@ -144,9 +144,9 @@ class Application extends NodifiApplication
         return parent::group();
     }
 
-    #[LodataRelationship(name: 'Commissions')]
-    public function commissions(): HasMany
+    #[LodataRelationship(name: 'FinancialLogs')]
+    public function financialLogs(): HasMany
     {
-        return parent::commissions();
+        return parent::financialLogs();
     }
 }

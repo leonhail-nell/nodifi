@@ -6,7 +6,7 @@ namespace App\Providers;
 
 use App\Lodata\EloquentEntitySet;
 use App\Lodata\Models\Application;
-use App\Lodata\Models\Commission;
+use App\Lodata\Models\FinancialLog;
 use App\Lodata\Models\Lead;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -30,7 +30,7 @@ class LodataServiceProvider extends ServiceProvider
             (new EloquentEntitySet(Business::class))->discover();
             (new EloquentEntitySet(User::class))->discover();
             (new EloquentEntitySet(Group::class))->discover();
-            (new EloquentEntitySet(Commission::class))->discover();
+            (new EloquentEntitySet(FinancialLog::class))->discover();
             (new EloquentEntitySet(Kind::class))->discover();
         });
     }

@@ -85,7 +85,7 @@ class Kind extends Model
             'parts' => null,
             'parent' => null,
             'children' => null,
-            'commissions' => null,
+            'financialLogs' => null,
         ];
     }
 
@@ -109,10 +109,10 @@ class Kind extends Model
         return $this->hasMany(Business::class);
     }
 
-    #[LodataRelationship('Commissions')]
-    public function commissions(): HasMany
+    #[LodataRelationship('FinancialLogs')]
+    public function financialLogs(): HasMany
     {
-        return $this->hasMany(Commission::class);
+        return $this->hasMany(FinancialLog::class);
     }
 
     public function splits(): HasMany
