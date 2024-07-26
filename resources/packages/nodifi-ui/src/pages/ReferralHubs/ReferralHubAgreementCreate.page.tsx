@@ -1,6 +1,7 @@
 import {
   AgreementDetails,
   AgreementExecuteForm,
+  ErrorDialog,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -35,6 +36,7 @@ export const ReferralHubAgreementCreate = () => {
   const { data: userData } = useCurrentUser();
 
   const [open, close, isOpen] = useModal(Modal.SendAgreementApproval);
+  const [openError, closeError, isErrorOpen] = useModal(Modal.ErrorDialog);
 
   const navigate = useNavigate();
 
@@ -73,7 +75,26 @@ export const ReferralHubAgreementCreate = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack buttonProps={{ onClick: () => navigate('../../') }} />
+        <Stack
+          direction={{
+            md: 'row',
+            xs: 'column',
+          }}
+          justifyContent={'space-between'}
+          alignItems={'center'}
+          spacing={1}
+        >
+          <NavigationBack to={'../../'} />
+          {data?.agreement?.executedAt && (
+            <Chip
+              label={'Agreement Active'}
+              sx={(theme) => ({
+                backgroundColor: theme.palette.success.lighter,
+                color: theme.palette.success.main,
+              })}
+            />
+          )}
+        </Stack>
         <PageTitle title="Manage Referral Agreement" subtitle={data?.hub.name} />
       </PageHeader>
       <PageContent>
@@ -187,11 +208,23 @@ export const ReferralHubAgreementCreate = () => {
         <PageActions
           primaryAction={{
             text: 'Send for Approval',
-            onClick: () => sendAgreementApproval.mutate({ referralHub: data?.hub.id }, { onSettled: () => open() }),
+            onClick: () =>
+              sendAgreementApproval.mutate(
+                { referralHub: data?.hub.id },
+                { onSuccess: () => open(), onError: () => openError() }
+              ),
           }}
         />
       )}
       <SendForApprovalDialog isOpen={isOpen} onClose={handleClose} />
+      <ErrorDialog
+        open={isErrorOpen}
+        onClose={closeError}
+        title={'Can not send agreement'}
+        description={
+          'No principal partners exist to send this agreement to. Please ensure you have a principal setup prior to sending an agreement.'
+        }
+      />
     </PageContainer>
   );
 };

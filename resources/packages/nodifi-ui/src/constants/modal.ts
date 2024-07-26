@@ -2,6 +2,7 @@ export const Modal = {
   VehicleSpecificationDrawer: 'vehicle-specification-drawer',
   DeleteDialog: 'delete-dialog',
   EditAccommodationExpenses: 'edit-accommodation-expenses-drawer',
+  ErrorDialog: 'error-dialog',
   GlassGuideDrawer: 'glass-guide-drawer',
   KeyContactDeleteDialog: 'key-contacts-delete-dialog',
   QuoteResultsEditAssetInformation: 'quote-results-edit-asset-information-drawer',
