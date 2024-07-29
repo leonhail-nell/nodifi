@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ForgotPassword, PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
+import { ForgotPassword, PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
 import { PlainLayout } from '@/Layouts';
 import { Head, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
@@ -24,7 +24,7 @@ defineOptions({ layout: PlainLayout });
   <Head title="Forgot Password" />
 
   <div class="flex h-full overflow-hidden">
-    <Sidebar :show-navigation="false" :open="true" />
+    <SideBanner />
 
     <div class="relative flex h-full grow flex-col">
       <PageContent>

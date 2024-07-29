@@ -37,7 +37,7 @@ defineEmits<{
 
 <template>
   <div class="relative flex h-full flex-col items-center justify-center">
-    <div class="w-full max-w-[552px]">
+    <div class="w-full max-w-[552px] p-10">
       <div class="mb-4 w-52">
         <Logo :logo="isLogo('asset-finance-exchange-dark') ? 'asset-finance-exchange-dark' : 'nodifi'" />
       </div>

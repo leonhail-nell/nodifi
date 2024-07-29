@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ReactWrapper } from '@/Components';
-import { PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
+import { PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
 import { PlainLayout } from '@/Layouts';
 import { Head } from '@inertiajs/vue3';
 import { AssetFinanceExchange } from 'nodifi-ui';
@@ -16,9 +16,9 @@ defineOptions({ layout: PlainLayout });
   <Head title="Privacy Policy" />
 
   <div class="flex h-full overflow-hidden">
-    <Sidebar :show-navigation="false" :open="true" />
+    <SideBanner />
 
-    <div class="relative flex h-full grow flex-col">
+    <div class="relative flex h-full grow flex-col p-10">
       <PageContent>
         <ReactWrapper :token="nodifiCloudAccessToken" :component="AssetFinanceExchange" :router="true" />
       </PageContent>

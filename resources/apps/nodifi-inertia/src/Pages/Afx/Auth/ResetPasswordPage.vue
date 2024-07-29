@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PageContent, PageFooterTerms, ResetPassword, Sidebar } from '@/Components/Afx';
+import { PageContent, PageFooterTerms, ResetPassword, SideBanner } from '@/Components/Afx';
 import { PlainLayout } from '@/Layouts';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
@@ -23,7 +23,7 @@ const form = useForm({
   <Head title="Reset Password" />
 
   <div class="flex h-full overflow-hidden">
-    <Sidebar :show-navigation="false" :open="true" />
+    <SideBanner />
 
     <div class="relative flex h-full grow flex-col">
       <PageContent>

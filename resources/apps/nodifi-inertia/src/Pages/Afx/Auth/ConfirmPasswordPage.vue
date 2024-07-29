@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ConfirmPassword, PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
+import { ConfirmPassword, PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
 import { PlainLayout } from '@/Layouts';
 import { Head, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
@@ -19,7 +19,7 @@ const handleSubmit = () => {
   <Head title="Confirm Password" />
 
   <div class="flex h-full overflow-hidden">
-    <Sidebar :show-navigation="false" :open="true" />
+    <SideBanner />
 
     <div class="relative flex h-full grow flex-col">
       <PageContent>

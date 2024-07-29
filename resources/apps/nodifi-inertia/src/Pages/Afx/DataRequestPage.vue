@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Logo, PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
+import { Logo, PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
 import ReactWrapper from '@/Components/React/ReactWrapper.vue';
 import { PlainLayout } from '@/Layouts';
 import { DataRequest } from 'nodifi-ui';
@@ -11,11 +11,11 @@ defineOptions({ layout: PlainLayout });
   <Head title="Data Request Form" />
 
   <div class="flex h-full overflow-hidden">
-    <Sidebar :show-navigation="false" :open="true" />
+    <SideBanner />
 
     <div class="relative flex h-full grow flex-col overflow-auto">
       <PageContent>
-        <div class="flex w-full items-center justify-center">
+        <div class="flex w-full items-center justify-center p-10">
           <div class="flex flex-col">
             <div class="h-190 w-190 z-10 p-8">
               <Logo logo="asset-finance-exchange-dark" />

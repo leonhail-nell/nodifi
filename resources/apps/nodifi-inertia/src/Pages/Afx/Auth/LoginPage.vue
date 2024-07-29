@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Login, PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
+import { Login, PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
 import { useQuery } from '@/Composables';
 import { PlainLayout } from '@/Layouts';
 import { Head, router, useForm } from '@inertiajs/vue3';
@@ -36,7 +36,7 @@ const submit = () => {
   <Head title="Login" />
 
   <div class="flex h-full overflow-hidden">
-    <Sidebar :show-navigation="false" :open="true" />
+    <SideBanner />
 
     <div class="relative flex h-full grow flex-col overflow-auto">
       <PageContent>

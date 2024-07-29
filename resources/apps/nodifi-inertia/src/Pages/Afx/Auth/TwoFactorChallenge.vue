@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PageContent, PageFooterTerms, Sidebar, TwoFactorAuthentication } from '@/Components/Afx';
+import { PageContent, PageFooterTerms, SideBanner, TwoFactorAuthentication } from '@/Components/Afx';
 import { PlainLayout } from '@/Layouts';
 import { Head, useForm } from '@inertiajs/vue3';
 
@@ -26,7 +26,7 @@ const onSubmit = () => {
   <Head title="Two Factor Authentication Code" />
 
   <div class="flex h-full overflow-hidden">
-    <Sidebar :show-navigation="false" :open="true" />
+    <SideBanner />
 
     <div class="relative flex h-full grow flex-col">
       <PageContent>

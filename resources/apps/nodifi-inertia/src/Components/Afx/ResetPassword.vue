@@ -35,7 +35,7 @@ defineEmits<{
 
 <template>
   <div class="relative flex h-full grow flex-col items-center justify-center overflow-auto">
-    <div class="w-full max-w-[552px]">
+    <div class="w-full max-w-[552px] p-10">
       <div class="mb-4 w-52">
         <Logo class="cursor-pointer" @click.prevent="$emit('afx-image-clicked')" logo="asset-finance-exchange-dark" />
       </div>

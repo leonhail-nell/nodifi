@@ -23,8 +23,8 @@ defineEmits<{
 <template>
   <div
     id="sideBar"
-    class="fixed z-50 h-full min-w-[256px] max-w-[448px] overflow-hidden transition-all ease-in-out md:relative"
-    :class="[open ? 'w-full' : 'w-0 min-w-0 ']"
+    class="fixed z-50 h-full max-w-[448px] overflow-hidden transition-all ease-in-out md:relative"
+    :class="[open ? 'w-1/4 min-w-[256px]' : 'w-0 min-w-0']"
     style="background: var(--grey, #072221)"
   >
     <div
@@ -38,16 +38,16 @@ defineEmits<{
       >
         <div v-if="showNavigation" class="flex h-full flex-col justify-between p-10">
           <div>
-            <div class="flex items-center justify-between">
-              <div class="w-42 mb-6 p-4">
-                <Logo logo="asset-finance-exchange-light" />
-              </div>
+            <div class="mb-6 flex place-content-between items-center">
               <div v-if="open" class="md:hidden">
                 <Button @click="$emit('on-close')" text outlined rounded aria-label="close">
                   <template #icon>
-                    <XMarkIcon class="h-9 w-9 text-sidebar-text-500" />
+                    <XMarkIcon class="h-9 w-9 text-sidebar-text-500 text-white" />
                   </template>
                 </Button>
+              </div>
+              <div class="w-42 p-4">
+                <Logo logo="asset-finance-exchange-light" />
               </div>
             </div>
             <nav class="flex flex-col">
