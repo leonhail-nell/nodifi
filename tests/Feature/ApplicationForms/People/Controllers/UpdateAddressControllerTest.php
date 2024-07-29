@@ -180,4 +180,25 @@ describe('the update address for application form endpoint', function () {
                 expect($this->occupancy->address)->street_number->toBeNull();
             });
     });
+
+    it('updates the kind IDs of financial objects', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.people.addresses.update', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+                'occupancy' => $this->occupancy->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->occupancy->refresh()->address)
+            ->assets->first()->kind_id->toBe((string) Kinds\Asset::ownerOccupied())
+            ->expenses->first()->kind_id->toBe((string) Kinds\Expense::mortgageOwnerOccupied())
+            ->assets->first()->liabilities->first()->kind_id->toBe((string) Kinds\Liability::mortgageOwnerOccupied());
+    });
 });

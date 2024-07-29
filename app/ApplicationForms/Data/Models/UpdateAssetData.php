@@ -29,6 +29,7 @@ final class UpdateAssetData extends Data
     public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
     {
         return self::defaultOptional([
+            'kind_id' => (string) Kinds\Asset::ownerOccupied(),
             'asset_value' => $request->optional(
                 'assetDetails.assetValue',
                 fn ($value) => Money::make($value)->toFloat()

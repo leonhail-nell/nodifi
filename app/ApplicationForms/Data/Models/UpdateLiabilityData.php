@@ -32,6 +32,7 @@ final class UpdateLiabilityData extends Data
     public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
     {
         return self::defaultOptional([
+            'kind_id' => (string) Kinds\Liability::mortgageOwnerOccupied(),
             'financial_institution' => $request->optional('liabilityDetails.financialInstitution'),
             'other_institution' => $request->optional('liabilityDetails.otherInstitution'),
             'amount_owing' => $request->optional(
