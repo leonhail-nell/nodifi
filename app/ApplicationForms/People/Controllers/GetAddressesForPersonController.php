@@ -20,6 +20,9 @@ class GetAddressesForPersonController extends Controller
     #[Response(OccupancyData::class, isCollection: true)]
     public function __invoke(Application $application, Person $person)
     {
-        return OccupancyData::collection($person->occupancies);
+        return OccupancyData::collection($person->occupancies
+            ->sortByDesc->start_date
+            ->values()
+        );
     }
 }

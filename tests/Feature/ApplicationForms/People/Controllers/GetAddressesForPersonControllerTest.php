@@ -10,6 +10,7 @@ use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -82,5 +83,37 @@ describe('the get addresses for person controller endpoint', function () {
                 expect($response->json())->toHaveCount(3);
                 expect($response)->toHaveDataStructureInCollection(OccupancyData::class);
             });
+    });
+
+    it('sorts addresses by start date descending', function () {
+        $person = $this->application->people->first();
+
+        $person->occupancies()->delete();
+
+        $person->occupancies()->saveMany([
+            Occupancy::factory()->create([
+                'start_date' => Date::parse('2020-01-01'),
+            ]),
+            Occupancy::factory()->create([
+                'start_date' => Date::parse('2020-01-02'),
+            ]),
+        ]);
+
+        getJson(
+            route('api.v2.applications.forms.people.addresses.index', [
+                'application' => $this->application->guid,
+                'person' => $this->application->people->first()->id,
+            ]),
+            $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->assertJson([
+                [
+                    'startDate' => '2020-01-02',
+                ],
+                [
+                    'startDate' => '2020-01-01',
+                ],
+            ]);
     });
 });
