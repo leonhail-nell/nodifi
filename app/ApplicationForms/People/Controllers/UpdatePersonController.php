@@ -12,42 +12,48 @@ use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
-use Illuminate\Http\Response as HttpResponse;
 
 class UpdatePersonController extends Controller
 {
     #[Operation('Update Person')]
     #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Request(UpdatePersonRequest::class)]
-    #[Response(PersonData::class, status: HttpResponse::HTTP_CREATED)]
+    #[Response(PersonData::class)]
     public function __invoke(UpdatePersonRequest $request, Application $application, Person $person)
     {
-        $this->ensureCurrentIncomeExists($person);
-
         $person->update(UpdatePersonData::from($request)->toArray());
 
-        $person->currentIncome()->update(UpdateIncomeData::from($request)->toArray());
+        if ($request->requiresIncome()) {
+            $this->ensureCurrentIncomeExists($application, $person);
+            $person->currentIncome()->update(UpdateIncomeData::from($request)->toArray());
+        }
 
-        return response(
-            content: PersonData::from($person),
-            status: HttpResponse::HTTP_CREATED
-        );
+        return PersonData::from($person);
     }
 
-    private function ensureCurrentIncomeExists(Person $person): void
-    {
-        if (! is_null($person->currentIncome())) {
+    private function ensureCurrentIncomeExists(
+        Application $application,
+        Person $person,
+    ) {
+        if (filled($person->currentIncome())) {
             return;
         }
 
-        $person->incomes()->create([
+        $income = $person->incomes()->create([
+            'kind_id' => (string) Kinds\Income::otherIncome(),
             'income_situation' => IncomeSituation::current()->value,
         ]);
+
+        $income
+            ->application()
+            ->associate($application)
+            ->save();
 
         $person->load('incomes');
     }

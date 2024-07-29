@@ -77,7 +77,7 @@ describe('the update person controller endpoint', function () {
                 'firstName' => 'Haydn',
             ],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response)->toHaveDataStructure(PersonData::class);
                 expect($response->json('personalDetails.firstName'))->toBe('Haydn');
@@ -94,7 +94,7 @@ describe('the update person controller endpoint', function () {
                 'firstName' => null,
             ],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response)->toHaveDataStructure(PersonData::class);
                 expect($response->json('personalDetails.firstName'))->toBe('');
@@ -113,7 +113,7 @@ describe('the update person controller endpoint', function () {
         ]), [
             'personalDetails' => [],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response)->toHaveDataStructure(PersonData::class);
                 expect($response->json('personalDetails.firstName'))->toBe('James');
@@ -190,7 +190,7 @@ describe('the update person controller endpoint', function () {
                 'bankruptcyDischargedDate' => '2022-01-01',
             ],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response)
                     ->toMatchSnapshot()
@@ -267,7 +267,7 @@ describe('the update person controller endpoint', function () {
                 'bankruptcyDischargedDate' => '2022-01-01',
             ],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response)
                     ->toMatchSnapshot()
@@ -358,14 +358,30 @@ describe('the update person controller endpoint', function () {
                 'employmentJobStatus' => EmploymentJobStatus::fullTime()->value,
             ],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response)->toHaveDataStructure(PersonData::class);
                 expect(Person::query()->first()->currentIncome())
+                    ->application_id->toBe($this->application->id)
                     ->kind_id->toBe(Income::centrelink()->value)
                     ->start_date->timestamp->toBe(Date::make('2020-06-30')->timestamp)
                     ->employment_job_status->toBe(EmploymentJobStatus::fullTime()->value)
                     ->income_situation->toBe(IncomeSituation::current()->value);
+            });
+    });
+
+    it('does not create an income if one is not required', function () {
+        $this->person->incomes()->delete();
+
+        patchJson(route('api.v2.applications.forms.people.update', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [],
+        ], $this->authenticateAsActor())
+            ->assertOk()
+            ->tap(function ($response) {
+                expect(Person::query()->first()->currentIncome())->toBeNull();
             });
     });
 
@@ -434,7 +450,7 @@ describe('the update person controller endpoint', function () {
                 'bankruptcyDischargedDate' => null,
             ],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response)->toMatchSnapshot();
             });
@@ -462,7 +478,7 @@ describe('the update person controller endpoint', function () {
                 'bankruptcyDischargedDate' => '1999-12-31T13:30:00.000Z',
             ],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response)
                     ->toHaveDataStructure(PersonData::class);
@@ -499,7 +515,7 @@ describe('the update person controller endpoint', function () {
                 ],
             ],
         ], $this->authenticateAsActor())
-            ->assertCreated()
+            ->assertOk()
             ->tap(function ($response) {
                 expect($response->json()['idInformation'])
                     ->driversLicence->licenceNumber->toBe('')

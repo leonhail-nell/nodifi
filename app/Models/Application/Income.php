@@ -106,6 +106,7 @@ class Income extends Model
      */
     protected $casts = [
         'id' => 'string',
+        'application_id' => 'string',
         'kind_id' => 'string',
         'abn' => 'string',
         'additional_notes' => 'string',

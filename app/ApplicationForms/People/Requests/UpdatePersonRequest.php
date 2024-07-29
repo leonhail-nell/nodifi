@@ -213,4 +213,13 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             ],
         ];
     }
+
+    public function requiresIncome(): bool
+    {
+        return $this->hasAny([
+            'personalDetails.employmentType',
+            'personalDetails.employmentStartDate',
+            'personalDetails.employmentJobStatus',
+        ]);
+    }
 }
