@@ -234,4 +234,22 @@ describe('the create address for application form endpoint', function () {
                 expect($response)->toHaveDataStructure(OccupancyData::class);
             });
     });
+
+    it('does not set end dates on current addresses', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+                'startDate' => '2020-06-24',
+                'endDate' => '2022-06-24',
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated()
+            ->assertJsonPath('endDate', null);
+    });
 });

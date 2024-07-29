@@ -18,11 +18,20 @@ class SaveOccupancyForPerson
         ?Occupancy $occupancy = null,
     ): Occupancy {
         $occupancy ??= Occupancy::create();
-        $occupancy->person()->associate($person)
-            ->application()->associate($application)
-            ->save();
-        $occupancy->update($occupancyData->toArray());
+        $occupancy
+            ->person()->associate($person)
+            ->application()->associate($application);
 
-        return $occupancy->refresh();
+        $occupancy->fill($occupancyData->toArray());
+
+        if ($occupancy->isCurrent()) {
+            $occupancy->fill([
+                'end_date' => null,
+            ]);
+        }
+
+        return tap($occupancy)
+            ->save()
+            ->refresh();
     }
 }

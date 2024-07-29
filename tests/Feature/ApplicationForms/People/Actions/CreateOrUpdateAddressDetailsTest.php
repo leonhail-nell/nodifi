@@ -35,7 +35,7 @@ describe('the create or update address action', function () {
         );
 
         $request = UpdateAddressRequest::create('/', parameters: [
-            'type' => OccupancySituation::current()->value,
+            'type' => OccupancySituation::previous()->value,
             'situation' => ResidentialSituation::ownOutright()->value,
             'startDate' => '2020-06-24',
             'endDate' => '2022-06-24',
@@ -78,7 +78,7 @@ describe('the create or update address action', function () {
         expect($person->occupancies->first())
             ->start_date->timestamp->toBe(Date::parse('2020-06-24')->timestamp)
             ->end_date->timestamp->toBe(Date::parse('2022-06-24')->timestamp)
-            ->occupancy_situation->toBe(OccupancySituation::current()->value)
+            ->occupancy_situation->toBe(OccupancySituation::previous()->value)
             ->residential_situation->toBe(ResidentialSituation::ownOutright()->value);
     });
 
@@ -94,7 +94,7 @@ describe('the create or update address action', function () {
         $occupancy->address()->associate($address);
 
         $request = UpdateAddressRequest::create('/', parameters: [
-            'type' => OccupancySituation::current()->value,
+            'type' => OccupancySituation::previous()->value,
             'situation' => ResidentialSituation::ownOutright()->value,
             'startDate' => '2020-06-24',
             'endDate' => '2022-06-24',
@@ -138,7 +138,7 @@ describe('the create or update address action', function () {
         expect($person->occupancies->first())
             ->start_date->timestamp->toBe(Date::parse('2020-06-24')->timestamp)
             ->end_date->timestamp->toBe(Date::parse('2022-06-24')->timestamp)
-            ->occupancy_situation->toBe(OccupancySituation::current()->value)
+            ->occupancy_situation->toBe(OccupancySituation::previous()->value)
             ->residential_situation->toBe(ResidentialSituation::ownOutright()->value);
     });
 
