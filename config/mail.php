@@ -118,7 +118,7 @@ return [
 
     'from' => [
         'afx' => [
-            'address' => env('MAIL_FROM_AFX_ADDRESS', 'noreply@assetfinance.exchange'),
+            'address' => env('MAIL_FROM_AFX_ADDRESS', 'noreply@assetfinanceexchange.com.au'),
             'name' => env('MAIL_FROM_AFX_NAME', 'Asset Finance Exchange'),
         ],
 

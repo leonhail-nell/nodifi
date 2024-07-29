@@ -16,6 +16,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactNode, createContext, useState } from 'react';
 import '../i18n';
+import { AuthTokenProvider } from './AuthTokenProvider';
 
 interface BaseProvidersInterface {
   apiUrl: string;
@@ -27,7 +28,8 @@ interface BaseProvidersInterface {
 export const BaseProvidersContext = createContext<BaseProvidersInterface | null>(null);
 
 export const BaseProvider = ({ apiUrl, token, children, afx }: BaseProvidersInterface) => {
-  const [nodifiClient] = useState(() => new NodifiClient({ apiUrl, token }));
+  const authToken = token || window.auth?.authStateManager.getAuthState().accessToken.accessToken;
+  const [nodifiClient] = useState(() => new NodifiClient({ apiUrl, token: authToken }));
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -48,7 +50,9 @@ export const BaseProvider = ({ apiUrl, token, children, afx }: BaseProvidersInte
           <ReactQueryDevtools initialIsOpen={false} />
           <ThemeProvider afx={afx}>
             <NotificationsProvider>
-              <LayoutProvider>{children}</LayoutProvider>
+              <LayoutProvider>
+                <AuthTokenProvider authToken={authToken}>{children}</AuthTokenProvider>
+              </LayoutProvider>
             </NotificationsProvider>
           </ThemeProvider>
         </QueryClientProvider>

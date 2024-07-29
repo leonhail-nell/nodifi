@@ -1,3 +1,4 @@
+export * from './AuthTokenProvider';
 export * from './BaseProvider';
 export * from './BrokerHubProvider';
 export * from './HttpClientProvider';

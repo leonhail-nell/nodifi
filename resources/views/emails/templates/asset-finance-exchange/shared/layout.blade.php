@@ -9,7 +9,7 @@
             <div class="content-wrapper">
                 @yield('content')
                 <div class="footer">
-                    assetfinance.exchange • contact@assetfinance.exchange • 1800 000 000
+                    assetfinance.exchange • contact@assetfinanceexchange.com.au • 1800 000 000
                 </div>
             </div>
         </div>

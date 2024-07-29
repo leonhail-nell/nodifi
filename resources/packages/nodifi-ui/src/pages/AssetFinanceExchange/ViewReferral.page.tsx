@@ -1,10 +1,12 @@
 import { PageContainer, PageContent, PageLoader, ReferralDetails } from '@/components';
 import { useCurrentUser, useGetReferral } from '@/hooks';
+import { useAuthTokenContext } from '@/providers';
 import { EnumsReferralType } from '@/types/enums';
 import { ReactElement, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
 export const ViewReferral = (): ReactElement => {
+  const { authToken } = useAuthTokenContext();
   const { referralId } = useParams();
   const { data: referral } = useGetReferral(referralId, { useErrorBoundary: true });
   const { data: current, isFetching: isUserFetching } = useCurrentUser();
@@ -12,14 +14,14 @@ export const ViewReferral = (): ReactElement => {
   const coPilotSource = useMemo(() => {
     const query = new URLSearchParams();
     query.set('app', referral?.applicationGuid ?? '');
-    query.set('access_token', window.auth?.authStateManager.getAuthState().accessToken.accessToken);
+    query.set('access_token', authToken ?? '');
     query.set('embed', 'asset-finance-exchange');
 
     const userGroup = current?.user.defaultGroup?.slug ?? 'nodifi';
     const baseUrl = `${current?.tenant.nodifiCloudUrl ?? ''}/${userGroup}/applications/b2b-landing`;
 
-    return baseUrl.toString() + '?' + query.toString();
-  }, [current, referral?.applicationGuid]);
+    return baseUrl + '?' + query.toString();
+  }, [current, referral?.applicationGuid, authToken]);
 
   if (!referral || isUserFetching) return <PageLoader isLoading />;
 

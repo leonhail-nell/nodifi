@@ -10,15 +10,13 @@ export class NodifiClient implements HttpClientInterface {
   private axios: AxiosInstance;
 
   public constructor({ apiUrl, token }: NodifiClientProps) {
-    const bearerToken = token || window.auth?.authStateManager.getAuthState().accessToken.accessToken;
-
     this.axios = axios.create({
       baseURL: apiUrl,
       withCredentials: false,
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${bearerToken}`,
+        Authorization: `Bearer ${token}`,
       },
     });
   }
