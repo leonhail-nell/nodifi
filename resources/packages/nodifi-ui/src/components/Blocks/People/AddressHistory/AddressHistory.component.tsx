@@ -1,5 +1,6 @@
 import { ActionsMenu, SplitButton, StyledTableRow } from '@/components';
 import { DateFormat } from '@/constants';
+import { NodifiEnumValuesOccupancySituation } from '@/types/enums';
 import { Add, Delete, Edit } from '@mui/icons-material';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { format } from 'date-fns';
@@ -14,9 +15,13 @@ export const AddressHistory = ({
   onEdit,
   onDelete,
 }: AddressHistoryProps) => {
-  const getDateText = useCallback((to?: string | null, from?: string | null) => {
-    const formattedTo = to ? format(to, DateFormat.DAY_MONTH_YEAR) : 'DD/MM/YYYY';
+  const getDateText = useCallback((to?: string | null, from?: string | null, isCurrent: boolean = false) => {
     const formattedFrom = from ? format(from, DateFormat.DAY_MONTH_YEAR) : 'DD/MM/YYYY';
+    const formattedTo = to ? format(to, DateFormat.DAY_MONTH_YEAR) : 'DD/MM/YYYY';
+
+    if (isCurrent) {
+      return from ? `${formattedFrom} - Current` : 'Current';
+    }
 
     return `${formattedFrom} - ${formattedTo}`;
   }, []);
@@ -91,7 +96,9 @@ export const AddressHistory = ({
                 <StyledTableRow onClick={() => onEdit?.(row.id)} key={row.id}>
                   <TableCell>{row.type}</TableCell>
                   <TableCell>{row.address?.fullAddress}</TableCell>
-                  <TableCell>{row.type === 'Current' ? 'Current' : getDateText(row.startDate, row.endDate)}</TableCell>
+                  <TableCell>
+                    {getDateText(row.endDate, row.startDate, row.type === NodifiEnumValuesOccupancySituation.Current)}
+                  </TableCell>
                   <TableCell size={'small'} width={60}>
                     <ActionsMenu actions={referenceActions(row)} />
                   </TableCell>

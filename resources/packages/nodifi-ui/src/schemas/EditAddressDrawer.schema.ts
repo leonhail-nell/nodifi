@@ -1,5 +1,5 @@
 import { addressFieldFormSchema } from '@/schemas';
-import { removeNonNumeric } from '@/utils';
+import { dateInUtc, removeNonNumeric } from '@/utils';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import { z } from 'zod';
@@ -9,8 +9,8 @@ export const editAddressDrawerSchema = z
     type: z.string().or(z.null()),
     situation: z.string().or(z.null()),
     address: addressFieldFormSchema,
-    startDate: z.date().or(z.null()),
-    endDate: z.date().or(z.null()),
+    startDate: z.date().or(z.null()).transform(dateInUtc),
+    endDate: z.date().or(z.null()).transform(dateInUtc),
     expenseDetails: z.object({
       paymentAmount: z.string().transform(removeNonNumeric),
       paymentFrequency: z.string().or(z.null()),
