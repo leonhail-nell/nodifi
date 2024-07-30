@@ -10,6 +10,7 @@ use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Support\FinancialObjects\AssetOwnership;
 
 class SaveAssetForOccupancy
 {
@@ -24,9 +25,15 @@ class SaveAssetForOccupancy
             return $this->removeAssetFromOccupancy($asset);
         }
 
-        return (is_null($asset))
+        $asset = (is_null($asset))
             ? $this->createAsset($occupancy, $person, $data)
             : $this->updateAsset($asset, $data);
+
+        AssetOwnership::make($asset)->setOwnedOutright(
+            ResidentialSituation::whenFilled($occupancy->residential_situation)?->isOwnOutright()
+        );
+
+        return $asset;
     }
 
     private function requiresAsset(Occupancy $occupancy): bool

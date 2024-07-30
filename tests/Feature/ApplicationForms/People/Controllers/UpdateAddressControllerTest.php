@@ -38,7 +38,7 @@ beforeEach(function () {
     );
 
     $this->occupancy = $this->person->occupancies()->save(
-        Occupancy::factory()->create()
+        Occupancy::factory()->ownerOccupied()->create()
     );
 });
 
@@ -200,5 +200,25 @@ describe('the update address for application form endpoint', function () {
             ->assets->first()->kind_id->toBe((string) Kinds\Asset::ownerOccupied())
             ->expenses->first()->kind_id->toBe((string) Kinds\Expense::mortgageOwnerOccupied())
             ->assets->first()->liabilities->first()->kind_id->toBe((string) Kinds\Liability::mortgageOwnerOccupied());
+    });
+
+    it('detaches financial objects for a previous mortgage', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.people.addresses.update', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+                'occupancy' => $this->occupancy->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::previous()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->occupancy->refresh()->address)
+            ->assets->first()->toBeNull()
+            ->expenses->first()->toBeNull();
     });
 });

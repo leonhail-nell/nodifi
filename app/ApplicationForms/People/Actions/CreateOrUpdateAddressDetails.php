@@ -18,6 +18,8 @@ use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 
 class CreateOrUpdateAddressDetails
 {
@@ -53,19 +55,29 @@ class CreateOrUpdateAddressDetails
             UpdateAssetData::from($request)
         );
 
-        $this->saveExpense->__invoke(
-            $occupancy,
-            $person,
-            $asset,
-            UpdateExpenseData::from($request)
-        );
-
-        $this->saveLiability->__invoke(
+        $liability = $this->saveLiability->__invoke(
             $occupancy,
             $person,
             $asset,
             UpdateLiabilityData::from($request)
         );
+
+        $expense = $this->saveExpense->__invoke(
+            $occupancy,
+            $person,
+            UpdateExpenseData::from($request)
+        );
+
+        if ($occupancy->isCurrent() && ResidentialSituation::from($occupancy->residential_situation)->isMortgageOwnerOccupied()) {
+            FinancialObject::from($asset)
+                ->addLiability(
+                    liability: $liability,
+                    attachedExpense: $expense
+                )
+                ->attachParty($person)
+                ->attachAddress($occupancy->address)
+                ->attachApplication($application);
+        }
 
         return $occupancy->refresh();
     }

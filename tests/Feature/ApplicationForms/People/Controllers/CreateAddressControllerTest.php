@@ -252,4 +252,76 @@ describe('the create address for application form endpoint', function () {
             ->assertCreated()
             ->assertJsonPath('endDate', null);
     });
+
+    it('sets asset ownership on an address', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::ownOutright()->value,
+                'startDate' => '2020-06-24',
+                'endDate' => '2022-06-24',
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated();
+
+        expect(Asset::first()->expenses->count())->toBeOne();
+        expect(Asset::first()->expenses->first()?->kind_id)->toBe((string) Kinds\Expense::ownOutright());
+    });
+
+    it('removes asset ownership on an address', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+                'startDate' => '2020-06-24',
+                'endDate' => '2022-06-24',
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated();
+
+        expect(Asset::first()->expenses)->toHaveCount(0);
+    });
+
+    it('creates liabilities with expenses', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+                'assetDetails' => [
+                    'assetValue' => '124.455',
+                ],
+                'expenseDetails' => [
+                    'paymentAmount' => '125.465',
+                    'paymentFrequency' => Frequency::weekly()->value,
+                ],
+                'liabilityDetails' => [
+                    'financialInstitution' => FinancialInstitution::AMS()->value,
+                    'otherInstitution' => 'Foobar',
+                    'amountOwing' => '126.45',
+                    'amountFinanced' => '800.01',
+                ],
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated();
+
+        expect(Asset::count())->toBeOne();
+        expect(Liability::count())->toBeOne();
+        expect(Asset::first()->liabilities)->toHaveCount(1);
+        expect(Liability::first()->expenses)->toHaveCount(1);
+    });
 });

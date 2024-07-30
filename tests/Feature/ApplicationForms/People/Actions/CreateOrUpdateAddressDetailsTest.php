@@ -280,7 +280,7 @@ describe('the create or update address action', function () {
         $person = $application->people()->save(Person::factory()->create());
         $occupancy = $person->occupancies()->save(Occupancy::factory()->current()->ownerOccupied()->withAddress()->create());
 
-        $expense = Expense::factory()->mortgageInvestment()->create();
+        $expense = Expense::factory()->mortgageOwner()->create();
         $application->expenses()->save($expense);
         $person->expenses()->save($expense);
         $occupancy->address->expenses()->save($expense);
@@ -309,7 +309,7 @@ describe('the create or update address action', function () {
         expect($application->occupancies->first()->address->expenses)->toHaveCount(1);
         expect($person->expenses)->toHaveCount(1);
         expect($person->assets)->toHaveCount(1);
-        expect($person->assets->first()->expenses)->toHaveCount(1);
+        expect($person->assets->first()->liabilities->first()->expenses)->toHaveCount(1);
 
         // Fields updated.
         expect($person->expenses->first())
@@ -414,17 +414,17 @@ describe('the create or update address action', function () {
         $person = $application->people()->save(Person::factory()->create());
         $occupancy = $person->occupancies()->save(Occupancy::factory()->current()->ownerOccupied()->withAddress()->create());
 
-        $asset = Asset::factory()->investmentProperty()->create();
+        $asset = Asset::factory()->ownerOccupied()->create();
         $application->assets()->save($asset);
         $person->assets()->save($asset);
         $occupancy->address->assets()->save($asset);
 
-        $expense = Expense::factory()->mortgageInvestment()->create();
+        $expense = Expense::factory()->mortgageOwner()->create();
         $application->expenses()->save($expense);
         $person->expenses()->save($expense);
         $occupancy->address->expenses()->save($expense);
 
-        $liability = Liability::factory()->mortgageInvestment()->create();
+        $liability = Liability::factory()->mortgageOwner()->create();
         $application->liabilities()->save($liability);
         $person->liabilities()->save($liability);
         $asset->liabilities()->save($liability);
