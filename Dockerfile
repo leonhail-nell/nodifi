@@ -16,7 +16,7 @@ RUN apt-get update && \
     apt-get install git unzip libzip-dev libxml2-dev --yes --no-install-recommends && \
     docker-php-ext-install zip soap && \
     composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
-    composer install --no-progress --prefer-dist --ignore-platform-reqs && \
+    composer install --no-dev --no-progress --prefer-dist --ignore-platform-reqs && \
     php -d memory_limit=256M artisan app:generate-typescript && php artisan trail:generate
 
 # This stage installs and builds all the Javascript code after
@@ -60,6 +60,7 @@ ARG NOVA_USERNAME
 ARG NOVA_LICENSE_KEY
 ARG APACHE_DOCUMENT_ROOT=/var/www/html/public
 ARG COMPOSER_ALLOW_SUPERUSER=1
+ARG COMPOSER_NO_DEV_PACKAGES=true
 ARG PHP_MEMORY_LIMIT=128M
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
@@ -85,7 +86,11 @@ RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
     echo "memory_limit=${PHP_MEMORY_LIMIT}" > /usr/local/etc/php/conf.d/docker-php-memory-limit.ini
 
 RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
-    composer install --no-progress --prefer-dist --optimize-autoloader --no-cache && \
+    if [ "$COMPOSER_NO_DEV_PACKAGES" == "false" ]; then \
+      composer install --no-progress --prefer-dist --optimize-autoloader --no-cache; \
+    else \
+      composer install --no-dev --no-progress --prefer-dist --optimize-autoloader --no-cache; \
+    fi && \
     php artisan openapi:generate && mv storage/app/docs/openapi.json public/openapi/openapi.json && \
     php artisan openapi:generate client && mv storage/app/docs/openapi.json public/openapi/client/openapi.json
 

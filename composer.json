@@ -38,7 +38,6 @@
     "brick/phonenumber": "^0.5.0",
     "cloudcreativity/laravel-json-api": "dev-1.x-php81",
     "doctrine/dbal": "^3.8.6",
-    "doctrine/dbal": "^3.8.6",
     "dompdf/dompdf": "^2.0.8",
     "ext-zip": "^1.15",
     "flat3/lodata": "5.32.3",
@@ -106,7 +105,6 @@
     "larastan/larastan": "^2.9.8",
     "laravel/dusk": "^7.13",
     "laravel/pint": "1.17.0",
-    "laravel/telescope": "^4.17.6",
     "mockery/mockery": "^1.6.12",
     "nunomaduro/collision": "^7.10",
     "pestphp/pest": "^2.34.9",
@@ -115,8 +113,7 @@
     "sixlive/laravel-json-schema-assertions": "4.2",
     "spatie/laravel-ignition": "^2.8.0",
     "spatie/laravel-ray": "^1.37.1",
-    "spatie/phpunit-snapshot-assertions": "^5.1.6",
-    "tightenco/tlint": "^6.3"
+    "spatie/phpunit-snapshot-assertions": "^5.1.6"
   },
   "config": {
     "optimize-autoloader": true,
@@ -185,9 +182,6 @@
     "helpers": [
       "@php artisan tenants:run ide-helper:generate",
       "@php artisan tenants:run ide-helper:models --option='nowrite=1'"
-    ],
-    "lint": [
-      "vendor/bin/tlint"
     ],
     "post-update-cmd": [
       "@php artisan vendor:publish --tag=laravel-assets --ansi --force"

@@ -64,6 +64,7 @@ jobs:
             VITE_DATADOG_ENV=${{ inputs.environment }}
             VITE_DATADOG_PROXY_URL=${{ vars.DATADOG_PROXY_URL }}
             PHP_MEMORY_LIMIT=${{ vars.PHP_MEMORY_LIMIT }}
+            COMPOSER_NO_DEV_PACKAGES=${{ vars.COMPOSER_NO_DEV_PACKAGES }}
           push: ${{ inputs.push }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

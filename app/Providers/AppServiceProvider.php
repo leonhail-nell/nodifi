@@ -21,7 +21,6 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\Rules\Password;
-use Laravel\Telescope\TelescopeServiceProvider as LaravelTelescopeServiceProvider;
 use Spatie\LaravelData\Optional;
 use Tests\TestCase;
 
@@ -84,11 +83,6 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->app->register(ParallelTestingProvider::class);
-
-        if ($this->app->environment('local')) {
-            $this->app->register(LaravelTelescopeServiceProvider::class);
-            $this->app->register(TelescopeServiceProvider::class);
-        }
     }
 
     /**
