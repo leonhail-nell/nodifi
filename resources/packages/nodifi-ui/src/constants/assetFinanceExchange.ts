@@ -1,5 +1,6 @@
 import { DashboardFiltersType, OverviewFiltersType } from '@/types';
 import {
+  EnumsReferralHubsReferralHubFeeType,
   EnumsReferralType,
   NodifiEnumKindsPurchase,
   NodifiEnumValuesApplicationStatus,
@@ -8,6 +9,25 @@ import {
 } from '@/types/enums';
 import { t } from 'i18next';
 import '../i18n';
+
+export const FinanceAmountDefault = {
+  amountFrom: '0',
+  amountTo: '0',
+  feePaid: '',
+} as const;
+
+export const ReferralFeePricingFinanceAmountDefault = [FinanceAmountDefault, FinanceAmountDefault];
+
+export const ReferralFeePricingMethodOptions = [
+  {
+    label: 'Flat fee based on NAF',
+    value: EnumsReferralHubsReferralHubFeeType.FlatFee,
+  },
+  {
+    label: 'Percentage of Upfront revenue',
+    value: EnumsReferralHubsReferralHubFeeType.Percentage,
+  },
+];
 
 export const FinancialYearOptions = [
   {

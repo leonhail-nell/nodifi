@@ -3,16 +3,16 @@ import { availabilityTypes, referralHubAvailabilityOptions } from '@/constants';
 import { ReferralHubAvailabilityFormSchemaType } from '@/schemas';
 import { WarningAmber } from '@mui/icons-material';
 import { Alert, AlertTitle, MenuItem, Select, Stack, Typography } from '@mui/material';
-import { useFormContext } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 
 export const ReferralHubAvailabilityForm = () => {
   const {
-    register,
     watch,
+    control,
     formState: { errors },
-  } = useFormContext<ReferralHubAvailabilityFormSchemaType>();
+  } = useFormContext<{ referralHubAvailability: ReferralHubAvailabilityFormSchemaType }>();
 
-  const referralHubAvailability = watch('referralHubAvailability');
+  const referralHubAvailability = watch('referralHubAvailability.availabilityType');
 
   return (
     <Stack spacing={2}>
@@ -34,18 +34,30 @@ export const ReferralHubAvailabilityForm = () => {
         </Typography>
 
         <FieldWrapper
-          fieldId="ReferralHubAvailability"
+          fieldId={'referralHubAvailability'}
           label="Referral Hub Availability"
           error={!!errors.referralHubAvailability}
           errorMessage={errors.referralHubAvailability?.message}
           renderField={(error, id) => (
-            <Select inputProps={{ id: id }} {...register('referralHubAvailability')} error={error}>
-              {referralHubAvailabilityOptions?.map((option) => (
-                <MenuItem key={option.value} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
+            <Controller
+              control={control}
+              name={'referralHubAvailability.availabilityType'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Select
+                  inputProps={{ id: id, ref: ref }}
+                  onChange={(e) => onChange(e.target.value)}
+                  value={referralHubAvailabilityOptions.find((o) => o.value === value)?.value ?? ''}
+                  error={error}
+                  {...field}
+                >
+                  {referralHubAvailabilityOptions?.map((option) => (
+                    <MenuItem key={option.value} value={option.value}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
           )}
         />
       </LayoutGrid>
