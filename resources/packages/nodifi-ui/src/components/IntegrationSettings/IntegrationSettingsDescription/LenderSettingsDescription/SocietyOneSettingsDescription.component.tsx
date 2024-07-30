@@ -7,13 +7,7 @@ export const SocietyOneSettingsDescription = () => {
         <Typography variant={'body2'}>Send an email to Joanne Nguyen</Typography>
         <Typography>joanne.nguyen@moneyme.com.au</Typography>
       </Box>
-      <Stack
-        paddingX={2}
-        spacing={2}
-        marginLeft={3}
-        marginTop={2}
-        sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}
-      >
+      <Stack paddingX={2} spacing={2} sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}>
         <Box>
           <Typography variant={'body2'}>Example Email:</Typography>
           <Typography>Hi Joanne,</Typography>

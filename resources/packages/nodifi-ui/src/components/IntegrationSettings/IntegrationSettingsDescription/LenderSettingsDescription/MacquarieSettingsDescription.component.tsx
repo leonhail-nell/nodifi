@@ -6,13 +6,7 @@ export const MacquarieSettingsDescription = () => {
       <Typography>
         Please email <b>leasingaccreditations@macquarie.com</b> with the subject <b>'API Integration Token Request'</b>.
       </Typography>
-      <Stack
-        paddingX={2}
-        spacing={2}
-        marginLeft={3}
-        marginTop={2}
-        sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}
-      >
+      <Stack paddingX={2} spacing={2} sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}>
         <Box>
           <Typography variant={'body2'}>Example Email:</Typography>
           <Typography>Hi Macquarie Accreditations Team,</Typography>

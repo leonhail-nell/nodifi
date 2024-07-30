@@ -2,7 +2,7 @@ export const IntegrationSettingsApplicationType = {
   ConsumerSecured: 'Consumer Secured',
   ConsumerUnsecured: 'Consumer Unsecured',
   CommercialSecured: 'Commercial Secured',
-  CommercailUnsecured: 'Commercial Unsecured',
+  CommercialUnsecured: 'Commercial Unsecured',
 } as const;
 
 export const IntegrationSettingsSecuredFields: string[] = [

@@ -7,13 +7,7 @@ export const PepperSettingsDescription = () => {
         <Typography variant={'body2'}>Please email your Pepper BDM</Typography>
         <Typography>Your Pepper BDM will be able to provide you with your Merchant ID.</Typography>
       </Box>
-      <Stack
-        paddingX={2}
-        spacing={2}
-        marginLeft={3}
-        marginTop={2}
-        sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}
-      >
+      <Stack paddingX={2} spacing={2} sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}>
         <Box>
           <Typography variant={'body2'}>Example Email:</Typography>
           <Typography>Hi [BDM Name]</Typography>

@@ -3,6 +3,7 @@ import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { Button, Stack } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { useState } from 'react';
 import { ConnectorTypeData, ConnectorTypesData, UserConnectorTypesData } from './IntegrationSettings.fixtures';
 
@@ -33,9 +34,6 @@ const meta = {
               connectorType={connector}
               userConnectors={UserConnectorTypesData}
               isLender={true}
-              onAddConnector={(data) => console.log(data)}
-              onUpdateConnector={(data) => data}
-              onDeleteConnector={() => true}
             />
           ) : null}
         </Stack>
@@ -58,4 +56,17 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: { connectorType: ConnectorTypeData, userConnectors: UserConnectorTypesData, isLender: true },
+  parameters: {
+    mocks: [
+      http.post('account-settings/integrations/add-connector', () => {
+        return HttpResponse.error();
+      }),
+      http.put('account-settings/integrations', () => {
+        return HttpResponse.error();
+      }),
+      http.delete('account-settings/integrations', () => {
+        return HttpResponse.error();
+      }),
+    ],
+  },
 };
