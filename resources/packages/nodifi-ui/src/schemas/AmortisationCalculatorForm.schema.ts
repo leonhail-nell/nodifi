@@ -1,0 +1,132 @@
+import { AmortisationCalculatorType } from '@/constants';
+import { NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm } from '@/types/enums';
+import { dateInUtc, itemExists } from '@/utils';
+import { z } from 'zod';
+
+export const amortisationCalculatorFormSchema = z
+  .object({
+    name: z.string(),
+    type: z.nativeEnum(AmortisationCalculatorType),
+    estimatedSettlementDate: z.date().transform(dateInUtc),
+    purchaseAmountExGst: z.string(),
+    isGstExempt: z.boolean(),
+    purchaseAmount: z.string(),
+    cashDeposit: z.string(),
+    tradeInAmount: z.string(),
+    payoutAmount: z.string(),
+    isCarLoan: z.boolean(),
+    lctApplies: z.boolean(),
+    fuelEfficient: z.boolean(),
+    gstFreeAmount: z.string(),
+    paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm),
+    requiredAmount: z.string(),
+    loanReason: z.string(),
+    term: z.string(),
+    paymentFrequency: z.union([
+      z.literal(NodifiEnumValuesFrequency.Weekly),
+      z.literal(NodifiEnumValuesFrequency.Fortnightly),
+      z.literal(NodifiEnumValuesFrequency.Monthly),
+      z.literal(NodifiEnumValuesFrequency.Quarterly),
+      z.literal(NodifiEnumValuesFrequency.Annual),
+      z.literal('Structured'),
+    ]),
+    wholesaleRate: z.string(),
+    balloon: z.object({
+      method: z.union([z.literal('$'), z.literal('%')]),
+      amount: z.string(),
+      percentage: z.string(),
+    }),
+    upfrontFees: z.string(),
+    financedFees: z.string(),
+    monthlyFee: z.string(),
+    brokerage: z.object({
+      method: z.union([z.literal('$'), z.literal('%')]),
+      amount: z.string(),
+      percentage: z.string(),
+    }),
+    itcApplies: z.boolean(),
+    result: z.object({
+      amountFinancedExBrokerage: z.string(),
+      amountFinancedIncBrokerage: z.string(),
+      effectiveRate: z.string(),
+      totalAmountFinanced: z.string(),
+      regularRepayment: z.string(),
+      totalRepayments: z.string(),
+      totalInterestPayable: z.string(),
+      totalBalancePayable: z.string(),
+      claimableGst: z.string(),
+      totalAmountFinancedExBrokerage: z.string(),
+      totalAmountFinancedIncBrokerage: z.string(),
+      effectiveInterestRate: z.string(),
+      repaymentExGst: z.string(),
+      repaymentGstAmount: z.string(),
+      repaymentTotalIncGst: z.string(),
+      luxuryCarTax: z.string(),
+      nonClaimableGst: z.string(),
+      gstAmount: z.string(),
+    }),
+  })
+  .superRefine(({ type, purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, balloon, brokerage }, ctx) => {
+    if (
+      itemExists(
+        [
+          AmortisationCalculatorType.ChattelMortgageSSA,
+          AmortisationCalculatorType.ConsumerLoan,
+          AmortisationCalculatorType.LeaseNovatedLease,
+          AmortisationCalculatorType.RentalOperatingLease,
+        ],
+        type
+      ) &&
+      Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount) < 0
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Amount required must be positive',
+        path: ['purchaseAmount'],
+      });
+    }
+
+    if (
+      itemExists(
+        [
+          AmortisationCalculatorType.ChattelMortgageSSA,
+          AmortisationCalculatorType.ConsumerLoan,
+          AmortisationCalculatorType.PersonalLoan,
+          AmortisationCalculatorType.LeaseNovatedLease,
+          AmortisationCalculatorType.RentalOperatingLease,
+        ],
+        type
+      ) &&
+      balloon.method === '$' &&
+      Number(balloon.amount) >
+        Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Net balloon must be less than the amount required',
+        path: ['balloon', 'amount'],
+      });
+    }
+
+    if (
+      itemExists(
+        [
+          AmortisationCalculatorType.ChattelMortgageSSA,
+          AmortisationCalculatorType.LeaseNovatedLease,
+          AmortisationCalculatorType.RentalOperatingLease,
+        ],
+        type
+      ) &&
+      brokerage.method === '$' &&
+      Number(brokerage.amount) >
+        Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Net brokerage must be less than the amount required',
+        path: ['brokerage', 'amount'],
+      });
+    }
+  });
+
+export type AmortisationCalculatorFormSchemaType = z.infer<typeof amortisationCalculatorFormSchema>;

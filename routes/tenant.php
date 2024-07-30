@@ -14,6 +14,7 @@ use App\Http\Controllers\Auth;
 use App\Http\Controllers\Auth\ConfirmTwoFactorAndLogInController;
 use App\Http\Controllers\Auth\SetupTwoFactorAuthenticationController;
 use App\Http\Controllers\Pages\AbnLookupController;
+use App\Http\Controllers\Pages\AmortisationCalculatorController;
 use App\Http\Controllers\Pages\ApplicationController;
 use App\Http\Controllers\Pages\ApplicationFlowController;
 use App\Http\Controllers\Pages\Applications\ApplicationFilesController;
@@ -167,6 +168,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/references', [ApplicationController::class, 'references'])->name('applications.references');
             Route::get('applications/{application:guid}/services', [ApplicationController::class, 'services'])->name('applications.services');
             Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
+            Route::get('applications/{application:guid}/loan-calculator', [ApplicationController::class, 'loanCalculator'])->name('applications.loan-calculator');
+            Route::get('applications/{application:guid}/loan-calculator/amortisation-calculator', AmortisationCalculatorController::class)->name('applications.amortisation-calculator');
             Route::get('applications/{application:guid}/documents', [ApplicationController::class, 'documents'])->name('applications.documents');
             Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
             Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
@@ -226,6 +229,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('tools', NodifiToolsController::class)->name('tools');
             Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
             Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
+            Route::get('amortisation-calculator', AmortisationCalculatorController::class)->name('amortisation-calculator');
             Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
             Route::get('simplekyc{path?}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');

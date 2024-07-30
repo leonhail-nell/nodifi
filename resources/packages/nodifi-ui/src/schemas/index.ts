@@ -3,6 +3,7 @@ export * from './AddPersonConsumerForm.schema';
 export * from './AddScenarioForm.schema';
 export * from './AdditionalInformation.schema';
 export * from './AddressField.schema';
+export * from './AmortisationCalculatorForm.schema';
 export * from './ApplicantSituationForm.schema';
 export * from './ApplicantSituationFormCommercial.schema';
 export * from './ApplicationOwner.schema';

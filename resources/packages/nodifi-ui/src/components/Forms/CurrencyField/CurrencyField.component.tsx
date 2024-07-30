@@ -16,6 +16,7 @@ export const CurrencyField = <
   name,
   shouldUnregister,
   onChange,
+  onBlur,
   decimalScale = 0,
   placeholder = '0.00',
   thousandSeparator = ',',
@@ -45,7 +46,7 @@ export const CurrencyField = <
       name={name}
       control={control}
       shouldUnregister={shouldUnregister}
-      render={({ field: { ref, onChange: setFormState, ...restField } }) => (
+      render={({ field: { ref, onChange: setFormState, onBlur: formBlur, ...restField } }) => (
         <NumericFormat
           customInput={TextField}
           placeholder={placeholder}
@@ -53,16 +54,20 @@ export const CurrencyField = <
           thousandSeparator={thousandSeparator}
           allowNegative={allowNegative}
           isAllowed={isAllowed}
+          onBlur={(e) => {
+            onBlur?.(e);
+            formBlur();
+          }}
           onChange={(e) => {
             onChange?.(removeNonNumeric(e.target.value));
             setFormState(removeNonNumeric(e.target.value));
           }}
           {...restField}
+          inputRef={ref}
           InputProps={{
             startAdornment: <InputAdornment position="start">$</InputAdornment>,
             inputProps: { style: { textAlign: 'right' } },
             name,
-            ref,
           }}
           {...rest}
         />

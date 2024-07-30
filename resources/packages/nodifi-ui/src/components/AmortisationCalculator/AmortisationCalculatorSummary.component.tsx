@@ -1,0 +1,244 @@
+import { AmortisationCalculatorAction, KeyValue, LayoutGrid } from '@/components';
+import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
+import { itemExists } from '@/utils';
+import { Box, Divider, Stack, Typography } from '@mui/material';
+import Grid from '@mui/material/Unstable_Grid2';
+
+type AmortisationCalculatorSummaryProps = {
+  type: TypeOfAmortisationCalculatorType;
+  effectiveRate: string;
+  amountFinancedExBrokerage: string;
+  amountFinancedIncBrokerage: string;
+  totalBalancePayable: string;
+  claimableGst: string;
+  totalAmountFinancedExBrokerage: string;
+  netBrokerage: string;
+  totalAmountFinancedIncBrokerage: string;
+  baseInterestRate: string;
+  effectiveInterestRate: string;
+  repaymentExGst: string;
+  repaymentGstAmount: string;
+  repaymentTotalIncGst: string;
+  luxuryCarTax: string;
+  nonClaimableGst: string;
+  gstAmount: string;
+  totalAmountFinanced: string;
+  regularRepayment: string;
+  totalRepayments: string;
+  totalInterestPayable: string;
+  onCalculate: () => void;
+  showError: boolean;
+  showWarning: boolean;
+};
+
+export const AmortisationCalculatorSummary = ({
+  type,
+  effectiveRate,
+  amountFinancedExBrokerage,
+  amountFinancedIncBrokerage,
+  totalAmountFinanced,
+  totalBalancePayable,
+  claimableGst,
+  totalAmountFinancedExBrokerage,
+  netBrokerage,
+  totalAmountFinancedIncBrokerage,
+  baseInterestRate,
+  effectiveInterestRate,
+  repaymentExGst,
+  repaymentGstAmount,
+  repaymentTotalIncGst,
+  luxuryCarTax,
+  nonClaimableGst,
+  gstAmount,
+  regularRepayment,
+  totalRepayments,
+  totalInterestPayable,
+  onCalculate,
+  showError = false,
+  showWarning = false,
+}: AmortisationCalculatorSummaryProps) => {
+  return (
+    <Stack spacing={2} width={'100%'}>
+      <Box width={'100%'}>
+        {itemExists(
+          [
+            AmortisationCalculatorType.ChattelMortgageSSA,
+            AmortisationCalculatorType.ConsumerLoan,
+            AmortisationCalculatorType.PersonalLoan,
+            AmortisationCalculatorType.RentalOperatingLease,
+            AmortisationCalculatorType.InsurancePremiumFunding,
+          ],
+          type
+        ) ? (
+          <Grid container columnSpacing={2} rowSpacing={2}>
+            {itemExists(
+              [
+                AmortisationCalculatorType.ChattelMortgageSSA,
+                AmortisationCalculatorType.RentalOperatingLease,
+                AmortisationCalculatorType.InsurancePremiumFunding,
+              ],
+              type
+            ) && (
+              <Grid xs={4}>
+                <KeyValue keyText={'Effective Rate'} valueText={effectiveRate} />
+              </Grid>
+            )}
+
+            {itemExists(
+              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
+              type
+            ) && (
+              <Grid xs={4}>
+                <KeyValue keyText={'Amount Financed Ex Brokerage'} valueText={amountFinancedExBrokerage} />
+              </Grid>
+            )}
+
+            {itemExists(
+              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
+              type
+            ) && (
+              <Grid xs={4}>
+                <KeyValue keyText={'Amount Financed Inc Brokerage'} valueText={amountFinancedIncBrokerage} />
+              </Grid>
+            )}
+
+            {itemExists([AmortisationCalculatorType.ConsumerLoan, AmortisationCalculatorType.PersonalLoan], type) && (
+              <Grid xs={4}>
+                <KeyValue keyText={'Total Amount Financed'} valueText={totalAmountFinanced} />
+              </Grid>
+            )}
+
+            {itemExists(
+              [
+                AmortisationCalculatorType.ChattelMortgageSSA,
+                AmortisationCalculatorType.ConsumerLoan,
+                AmortisationCalculatorType.PersonalLoan,
+                AmortisationCalculatorType.RentalOperatingLease,
+                AmortisationCalculatorType.InsurancePremiumFunding,
+              ],
+              type
+            ) && (
+              <Grid xs={4}>
+                <KeyValue keyText={'Regular Repayment'} valueText={regularRepayment} />
+              </Grid>
+            )}
+
+            {itemExists(
+              [
+                AmortisationCalculatorType.ChattelMortgageSSA,
+                AmortisationCalculatorType.ConsumerLoan,
+                AmortisationCalculatorType.PersonalLoan,
+                AmortisationCalculatorType.RentalOperatingLease,
+                AmortisationCalculatorType.InsurancePremiumFunding,
+              ],
+              type
+            ) && (
+              <Grid xs={4}>
+                <KeyValue keyText={'Total Repayments'} valueText={totalRepayments} />
+              </Grid>
+            )}
+
+            {itemExists(
+              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
+              type
+            ) && (
+              <Grid xs={4}>
+                <KeyValue keyText={'Total Interest Payable'} valueText={totalInterestPayable} />
+              </Grid>
+            )}
+          </Grid>
+        ) : (
+          <LayoutGrid columnSpacing={18} breakPoints={{ xs: 6 }}>
+            <Stack spacing={1}>
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Total Balance Payable</Typography>
+
+                <Typography>{totalBalancePayable}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>- Claimable GST</Typography>
+
+                <Typography>{claimableGst}</Typography>
+              </Stack>
+
+              <Divider />
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Total Amount Financed (Ex Brokerage)</Typography>
+
+                <Typography>{totalAmountFinancedExBrokerage}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>+ Net Brokerage</Typography>
+
+                <Typography>{netBrokerage}</Typography>
+              </Stack>
+
+              <Divider />
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Total Amount Financed (Inc Brokerage)</Typography>
+
+                <Typography>{totalAmountFinancedIncBrokerage}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Base Interest Rate %</Typography>
+
+                <Typography>{baseInterestRate}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Effective Rate %</Typography>
+
+                <Typography>{effectiveInterestRate}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Repayment (Ex GST)</Typography>
+
+                <Typography>{repaymentExGst}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Repayment GST Amount</Typography>
+
+                <Typography>{repaymentGstAmount}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Repayment Total (Inc GST)</Typography>
+
+                <Typography>{repaymentTotalIncGst}</Typography>
+              </Stack>
+            </Stack>
+
+            <Stack spacing={1}>
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Luxury Car Tax</Typography>
+
+                <Typography>{luxuryCarTax}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>Non-Claimable GST</Typography>
+
+                <Typography>{nonClaimableGst}</Typography>
+              </Stack>
+
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                <Typography>GST Amount</Typography>
+
+                <Typography>{gstAmount}</Typography>
+              </Stack>
+            </Stack>
+          </LayoutGrid>
+        )}
+      </Box>
+
+      <AmortisationCalculatorAction showWarning={showWarning} showError={showError} onClick={onCalculate} />
+    </Stack>
+  );
+};

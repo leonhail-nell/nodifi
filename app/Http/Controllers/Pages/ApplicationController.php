@@ -330,6 +330,23 @@ class ApplicationController extends Controller
         ]);
     }
 
+    public function loanCalculator(Request $request, Application $application, Box $boxClient)
+    {
+        $this->authorize('view', $application);
+
+        $application->load([
+            'references.address',
+            'people.kind',
+        ]);
+
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
+
+        return Inertia::render('Applications/LoanCalculatorPage', [
+            'application' => collect(ApplicationData::from($application))
+                ->put('people', PersonData::collection($people)),
+        ]);
+    }
+
     public function documents(Request $request, Application $application, Box $boxClient)
     {
         $this->authorize('view', $application);

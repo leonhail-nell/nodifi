@@ -1,18 +1,25 @@
 <script setup lang="ts">
 import { ReactWrapper } from '@/Components';
+import type { ApplicationLayoutSettingsProvide } from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import { ApplicationFlow } from 'nodifi-ui';
 import 'nodifi-ui/build/style.css';
 import { inject, onMounted, onUnmounted } from 'vue';
 
-const injector = inject<{ updateIsV2Page: (value: boolean) => void }>('isV2Page');
+const injector = inject<ApplicationLayoutSettingsProvide>('updateApplicationLayoutSettings');
 
 onMounted(() => {
-  injector?.updateIsV2Page(true);
+  injector?.updateApplicationLayoutSettings({
+    hideSidebar: true,
+    removePadding: true,
+  });
 });
 
 onUnmounted(() => {
-  injector?.updateIsV2Page(false);
+  injector?.updateApplicationLayoutSettings({
+    hideSidebar: false,
+    removePadding: false,
+  });
 });
 
 defineProps<{

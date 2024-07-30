@@ -1,5 +1,6 @@
 export * from './AbnLookup';
 export * from './AccountSettings';
+export * from './Amortisation';
 export * from './ApplicationFlow';
 export * from './AssetFinanceExchange';
 export * from './BASCalculator';

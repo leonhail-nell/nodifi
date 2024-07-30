@@ -1,21 +1,25 @@
 <script setup lang="ts">
+import type { ApplicationLayoutSettings } from '@/Types';
 import { provide, ref } from 'vue';
 
-const isV2Page = ref(false);
+const applicationLayoutSettings = ref<ApplicationLayoutSettings>({
+  hideSidebar: false,
+  removePadding: false,
+});
 
-function updateIsV2Page(value: boolean): void {
-  isV2Page.value = value;
+function updateApplicationLayoutSettings(value: ApplicationLayoutSettings): void {
+  applicationLayoutSettings.value = value;
 }
 
-provide('isV2Page', {
-  updateIsV2Page,
+provide('updateApplicationLayoutSettings', {
+  updateApplicationLayoutSettings,
 });
 </script>
 <template>
   <main class="flex h-full">
     <div
       class="mx-0 flex min-h-full grow flex-col bg-white transition-all ease-in-out"
-      :class="isV2Page ? 'p-0' : 'p-6'"
+      :class="applicationLayoutSettings.removePadding ? 'p-0' : 'p-6'"
     >
       <slot></slot>
     </div>

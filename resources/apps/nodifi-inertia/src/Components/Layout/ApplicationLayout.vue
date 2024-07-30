@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { NavigationBar, PageContent, Sidebar } from '@/Components';
 import { useDefaultGroupModal, useHideNavigation, useSharedData, useTheme } from '@/Composables';
+import type { ApplicationLayoutSettings } from '@/Types';
 import { onBeforeMount, onMounted, provide, ref, watchEffect } from 'vue';
 
 const { user } = useSharedData();
@@ -8,14 +9,17 @@ const { setColours } = useTheme();
 const { open } = useDefaultGroupModal();
 const { sidebarOpen } = useHideNavigation();
 
-const isV2Page = ref(false);
+const applicationLayoutSettings = ref<ApplicationLayoutSettings>({
+  hideSidebar: false,
+  removePadding: false,
+});
 
-function updateIsV2Page(value: boolean): void {
-  isV2Page.value = value;
+function updateApplicationLayoutSettings(value: ApplicationLayoutSettings): void {
+  applicationLayoutSettings.value = value;
 }
 
-provide('isV2Page', {
-  updateIsV2Page,
+provide('updateApplicationLayoutSettings', {
+  updateApplicationLayoutSettings,
 });
 
 onBeforeMount(() => {
@@ -29,7 +33,7 @@ onMounted(() => {
 });
 
 watchEffect(() => {
-  if (isV2Page.value) {
+  if (applicationLayoutSettings.value.hideSidebar) {
     sidebarOpen.value = false;
   }
 });
@@ -41,7 +45,7 @@ watchEffect(() => {
 
     <div class="relative flex h-full grow flex-col overflow-auto">
       <NavigationBar :open="sidebarOpen" @on-open="sidebarOpen = !sidebarOpen" />
-      <PageContent :is-v2-page="isV2Page">
+      <PageContent :hide-padding="applicationLayoutSettings.removePadding">
         <slot></slot>
       </PageContent>
     </div>

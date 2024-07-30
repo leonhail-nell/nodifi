@@ -60,3 +60,12 @@ export type UnwrapArray<T> = T extends Array<infer U> ? U : T;
 
 export type User = App.Data.UserData | App.Data.UserListData;
 export type Group = App.Data.Groups.GroupData | App.Data.Groups.GroupListData;
+
+export type ApplicationLayoutSettings = {
+  hideSidebar: boolean;
+  removePadding: boolean;
+};
+
+export type ApplicationLayoutSettingsProvide = {
+  updateApplicationLayoutSettings: (value: ApplicationLayoutSettings) => void;
+};
