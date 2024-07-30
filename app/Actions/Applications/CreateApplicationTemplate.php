@@ -40,7 +40,7 @@ class CreateApplicationTemplate
             ApplicationType::consumerIndividual() => $this->createConsumerIndividualApplication->__invoke($request),
             ApplicationType::consumerJoint() => $this->createConsumerJointApplication->__invoke($request),
             ApplicationType::consumerIndividualNonBorrowingSpouse() => $this->createConsumerIndividualNonBorrowingSpouseApplication->__invoke($request),
-            ApplicationType::commercialCompany() => $this->createCommercialCompanyApplication->__invoke($request),
+            ApplicationType::commercialCompany() => $this->createCommercialCompanyApplication->__invoke($request->input('group_id'), $request->input('owner_user_id')),
             ApplicationType::commercialPartnership() => $this->createCommercialPartnershipApplication->__invoke($request),
             ApplicationType::commercialPAYGChattelMortgage() => $this->createCommercialPaygChattelMortgageApplication->__invoke($request),
             ApplicationType::commercialSoleTrader() => $this->createCommercialSoleTraderApplication->__invoke($request),

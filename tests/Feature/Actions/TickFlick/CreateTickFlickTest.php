@@ -182,6 +182,7 @@ describe(CreateTickFlick::class, function () {
 
         $application = Application::with('leads')->first();
         $lead = $application->leads->first();
+        $loan = $application->loan;
 
         expect($application)
             ->group->id->toBe($this->actor->defaultGroup->id)
@@ -206,6 +207,10 @@ describe(CreateTickFlick::class, function () {
             ->notes->toBe('This is a test note')
             ->employer_name->toBe('')
             ->client_permission_given->toBe(true);
+
+        expect($loan)
+            ->loan_type->toBe(LoanType::assetFinance()->value)
+            ->finance_for_business_purposes->toBe('Yes');
 
         Event::assertDispatched(ApplicationCreated::class);
         Event::assertDispatched(LeadCreated::class);

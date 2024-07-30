@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\TickFlick;
 
+use App\Actions\Applications\Templates\CreateCommercialCompanyApplication;
 use App\Data\TickFlick\TickFlickData;
 use App\Enums\YesNo;
 use App\Events\Application\Created;
@@ -12,15 +13,21 @@ use App\Models\Application\Application;
 
 class CreateTickFlick
 {
+    public function __construct(
+        private CreateCommercialCompanyApplication $createCommercialApplication,
+    ) {}
+
     public function __invoke(TickFlickData $tickFlickData): Application
     {
         /** @var \App\Models\Application\Application */
-        $application = Application::forceCreate([
-            'group_id' => $tickFlickData->groupId,
-            'owner_user_id' => $tickFlickData->ownerId,
-            'referred_by_id' => $tickFlickData->referredById,
-            'referred_to_id' => $tickFlickData->referredToId,
-        ]);
+        $application = $tickFlickData->formType->isAfxCoPilot()
+           ? $this->coPilotApplication($tickFlickData)
+           : Application::forceCreate([
+               'group_id' => $tickFlickData->groupId,
+               'owner_user_id' => $tickFlickData->ownerId,
+               'referred_by_id' => $tickFlickData->referredById,
+               'referred_to_id' => $tickFlickData->referredToId,
+           ]);
 
         /** @var \App\Models\Application\Lead */
         $lead = $application->leads()->forceCreate([
@@ -44,6 +51,20 @@ class CreateTickFlick
 
         event(new Created($application));
         event(new LeadCreated($lead));
+
+        return $application->refresh();
+    }
+
+    private function coPilotApplication(TickFlickData $tickFlickData): Application
+    {
+        $application = $this->createCommercialApplication->__invoke($tickFlickData->groupId, $tickFlickData->ownerId, false);
+
+        $application->forceFill([
+            'hybrid_tnf' => false,
+            'referred_by_id' => $tickFlickData->referredById,
+            'referred_to_id' => $tickFlickData->referredToId,
+        ]);
+        $application->save();
 
         return $application->refresh();
     }

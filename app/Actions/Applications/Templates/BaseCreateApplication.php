@@ -27,10 +27,13 @@ abstract class BaseCreateApplication
         ]);
     }
 
-    protected function completeApplicationCreation(Models\Application $application): Models\Application
+    protected function completeApplicationCreation(Models\Application $application, bool $triggerCreated = true): Models\Application
     {
         $this->runCalculation($application);
-        event(new Created($application->refresh()));
+
+        if ($triggerCreated) {
+            event(new Created($application->refresh()));
+        }
 
         return $application;
     }
