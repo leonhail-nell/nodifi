@@ -11,6 +11,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Support\FinancialObjects\AssetOwnership;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 
 class SaveAssetForOccupancy
 {
@@ -22,7 +23,9 @@ class SaveAssetForOccupancy
         )->first();
 
         if (! $this->requiresAsset($occupancy)) {
-            return $this->removeAssetFromOccupancy($asset);
+            filled($asset) && FinancialObject::from($asset)->delete();
+
+            return null;
         }
 
         $asset = (is_null($asset))
@@ -40,13 +43,6 @@ class SaveAssetForOccupancy
     {
         return OccupancySituation::tryFrom($occupancy->occupancy_situation)?->isCurrent()
             && ResidentialSituation::tryFrom($occupancy->residential_situation)?->isPropertyOwner();
-    }
-
-    private function removeAssetFromOccupancy(?Asset $asset): ?Asset
-    {
-        $asset?->address()->dissociate()->save();
-
-        return $asset;
     }
 
     private function createAsset(Occupancy $occupancy, Person $person, UpdateAssetData $data): Asset

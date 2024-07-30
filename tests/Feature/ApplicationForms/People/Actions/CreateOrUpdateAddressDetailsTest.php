@@ -325,7 +325,7 @@ describe('the create or update address action', function () {
 
         $request = UpdateAddressRequest::create('/', parameters: [
             'type' => OccupancySituation::current()->value,
-            'situation' => ResidentialSituation::ownOutright()->value,
+            'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
             'liabilityDetails' => [
                 'financialInstitution' => FinancialInstitution::AMS()->value,
                 'otherInstitution' => 'Foobar',
@@ -364,12 +364,12 @@ describe('the create or update address action', function () {
         $person = $application->people()->save(Person::factory()->create());
         $occupancy = $person->occupancies()->save(Occupancy::factory()->current()->ownerOccupied()->withAddress()->create());
 
-        $asset = Asset::factory()->investmentProperty()->create();
+        $asset = Asset::factory()->ownerOccupied()->create();
         $application->assets()->save($asset);
         $person->assets()->save($asset);
         $occupancy->address->assets()->save($asset);
 
-        $liability = Liability::factory()->mortgageInvestment()->create();
+        $liability = Liability::factory()->mortgageOwner()->create();
         $application->liabilities()->save($liability);
         $person->liabilities()->save($liability);
         $asset->liabilities()->save($liability);
@@ -404,12 +404,7 @@ describe('the create or update address action', function () {
             ->amount_financed->toBe(800.01);
     });
 
-    it('detaches financial objects from the address but not the person when they are not required', function () {
-        $application = Application::factory()->create();
-        $application->people()->save(
-            $person = Person::factory()->create()
-        );
-
+    it('deletes financial objects when they are no longer required', function () {
         $application = Application::factory()->create();
         $person = $application->people()->save(Person::factory()->create());
         $occupancy = $person->occupancies()->save(Occupancy::factory()->current()->ownerOccupied()->withAddress()->create());
@@ -441,16 +436,79 @@ describe('the create or update address action', function () {
             $occupancy
         );
 
-        expect($application->liabilities)->toHaveCount(1);
-        expect($application->expenses)->toHaveCount(1);
-        expect($application->assets)->toHaveCount(1);
-        expect($person->liabilities)->toHaveCount(1);
-        expect($person->expenses)->toHaveCount(1);
-        expect($person->assets)->toHaveCount(1);
+        expect($application->liabilities)->toHaveCount(0);
+        expect($application->expenses)->toHaveCount(0);
+        expect($application->assets)->toHaveCount(0);
+        expect($person->liabilities)->toHaveCount(0);
+        expect($person->expenses)->toHaveCount(0);
+        expect($person->assets)->toHaveCount(0);
 
         expect($occupancy->refresh()->address->assets)->toHaveCount(0);
         expect($asset->expenses)->toHaveCount(0);
         expect($occupancy->address->expenses)->toHaveCount(0);
         expect($asset->liabilities)->toHaveCount(0);
+    });
+
+    it('does not save a liability for owned outright occupancies', function () {
+        $application = Application::factory()->create();
+        $application->people()->save(
+            $person = Person::factory()->create()
+        );
+
+        $request = UpdateAddressRequest::create('/', parameters: [
+            'type' => OccupancySituation::current()->value,
+            'situation' => ResidentialSituation::ownOutright()->value,
+            'liabilityDetails' => [
+                'financialInstitution' => FinancialInstitution::AMS()->value,
+                'otherInstitution' => 'Foobar',
+                'amountOwing' => '126.45',
+                'amountFinanced' => '800.01',
+            ],
+        ]);
+
+        $this->action->__invoke(
+            $request,
+            $application,
+            $person,
+        );
+
+        expect($application->liabilities)->toHaveCount(0);
+    });
+
+    it('removes liabilities from owned outright occupancies', function () {
+        $application = Application::factory()->create();
+        $person = $application->people()->save(Person::factory()->create());
+        $occupancy = $person->occupancies()->save(Occupancy::factory()->current()->ownerOccupied()->withAddress()->create());
+        $application->addresses()->save($occupancy->address);
+        $application->occupancies()->save($occupancy);
+
+        $asset = Asset::factory()->ownerOccupied()->create();
+        $application->assets()->save($asset);
+        $person->assets()->save($asset);
+        $occupancy->address->assets()->save($asset);
+
+        $liability = Liability::factory()->mortgageOwner()->create();
+        $application->liabilities()->save($liability);
+        $person->liabilities()->save($liability);
+        $asset->liabilities()->save($liability);
+
+        $liability2 = Liability::factory()->mortgageOwner()->create();
+        $application->liabilities()->save($liability2);
+        $person->liabilities()->save($liability2);
+        $asset->liabilities()->save($liability2);
+
+        $request = UpdateAddressRequest::create('/', parameters: [
+            'type' => OccupancySituation::current()->value,
+            'situation' => ResidentialSituation::ownOutright()->value,
+        ]);
+
+        $this->action->__invoke(
+            $request,
+            $application,
+            $person,
+            $occupancy,
+        );
+
+        expect($application->liabilities)->toHaveCount(0);
     });
 });

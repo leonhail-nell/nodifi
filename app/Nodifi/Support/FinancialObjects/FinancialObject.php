@@ -308,6 +308,16 @@ final readonly class FinancialObject
         return self::from($expense);
     }
 
+    public function delete(): self
+    {
+        $this->expenses->each->delete();
+        $this->liabilities->each->delete();
+        $this->asset?->delete();
+        $this->income?->delete();
+
+        return self::empty();
+    }
+
     public function has(Asset|Income|Liability|Expense $entity): bool
     {
         return $this->asset?->id === $entity->id

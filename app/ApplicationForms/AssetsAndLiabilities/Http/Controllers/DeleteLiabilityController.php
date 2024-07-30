@@ -22,12 +22,7 @@ class DeleteLiabilityController
         Application $application,
         Liability $liability,
     ) {
-        $financialObject = FinancialObject::from($liability);
-
-        $financialObject->asset?->delete();
-        $financialObject->income?->delete();
-        $financialObject->liabilities->each->delete();
-        $financialObject->expenses->each->delete();
+        FinancialObject::from($liability)->delete();
 
         return response()->noContent();
     }

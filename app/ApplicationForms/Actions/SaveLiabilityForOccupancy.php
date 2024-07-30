@@ -26,7 +26,9 @@ class SaveLiabilityForOccupancy
         )->first();
 
         if (! $this->requiresLiability($occupancy)) {
-            return $this->removeLiabilityFromAsset($liability, $asset);
+            $asset?->liabilities()->delete();
+
+            return null;
         }
 
         return is_null($liability)
@@ -37,14 +39,7 @@ class SaveLiabilityForOccupancy
     private function requiresLiability(Occupancy $occupancy): bool
     {
         return OccupancySituation::tryFrom($occupancy->occupancy_situation)?->isCurrent()
-            && ResidentialSituation::tryFrom($occupancy->residential_situation)?->isPropertyOwner();
-    }
-
-    private function removeLiabilityFromAsset(?Liability $liability, ?Asset $asset): ?Liability
-    {
-        $asset?->liabilities()->detach($liability);
-
-        return $liability;
+            && ResidentialSituation::tryFrom($occupancy->residential_situation)?->isMortgageOwnerOccupied();
     }
 
     private function createLiability(Person $person, Asset $asset, UpdateLiabilityData $data): Liability

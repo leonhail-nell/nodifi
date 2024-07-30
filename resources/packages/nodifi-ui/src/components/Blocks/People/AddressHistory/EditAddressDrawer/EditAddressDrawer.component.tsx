@@ -91,8 +91,7 @@ export const EditAddressDrawer = ({
 
   const showLiabilityDetails =
     type === NodifiEnumValuesOccupancySituation.Current &&
-    (situation === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
-      situation === NodifiEnumValuesResidentialSituation.OwnOutright);
+    situation === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied;
 
   const showExpenseDetails =
     type === NodifiEnumValuesOccupancySituation.Current &&

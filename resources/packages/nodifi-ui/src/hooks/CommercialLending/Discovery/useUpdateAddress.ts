@@ -19,6 +19,11 @@ export const useUpdateAddress = () => {
     onSuccess: () => {
       queryClient.invalidateQueries(['usePersonAddresses']);
       queryClient.invalidateQueries(['useCopyableAddresses']);
+      queryClient.invalidateQueries(['useAddress']);
+      queryClient.invalidateQueries(['useAssetsAndLiabilities']);
+      queryClient.invalidateQueries(['useOwnerOccupiedProperty']);
+      queryClient.invalidateQueries(['useInvestmentProperty']);
+      queryClient.invalidateQueries(['useAccommodationExpenses']);
     },
   });
 };

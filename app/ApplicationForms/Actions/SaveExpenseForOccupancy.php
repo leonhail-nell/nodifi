@@ -21,7 +21,9 @@ class SaveExpenseForOccupancy
         )->first();
 
         if (! $this->requiresExpense($occupancy)) {
-            return $this->removeExpenseFromOccupancyAndAsset($expense);
+            $expense?->delete();
+
+            return null;
         }
 
         return is_null($expense)
@@ -33,13 +35,6 @@ class SaveExpenseForOccupancy
     {
         return OccupancySituation::tryFrom($occupancy->occupancy_situation)?->isCurrent()
             && ! ResidentialSituation::tryFrom($occupancy->residential_situation)?->isOwnOutright();
-    }
-
-    private function removeExpenseFromOccupancyAndAsset(?Expense $expense): ?Expense
-    {
-        $expense?->address()->dissociate()->save();
-
-        return $expense;
     }
 
     private function createExpense(
