@@ -2,6 +2,7 @@
 
 use App\Csp\NodifiPolicy;
 use App\Features\Integration;
+use App\Features\InternalUser;
 use App\Features\Scenario;
 use App\Features\TickNFlick;
 use App\Http\Controllers\Api\AccessibleGroupsController;
@@ -169,7 +170,9 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/services', [ApplicationController::class, 'services'])->name('applications.services');
             Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
             Route::get('applications/{application:guid}/loan-calculator', [ApplicationController::class, 'loanCalculator'])->name('applications.loan-calculator');
-            Route::get('applications/{application:guid}/loan-calculator/amortisation-calculator', AmortisationCalculatorController::class)->name('applications.amortisation-calculator');
+            Route::get('applications/{application:guid}/loan-calculator/amortisation-calculator', AmortisationCalculatorController::class)
+                ->name('applications.amortisation-calculator')
+                ->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
             Route::get('applications/{application:guid}/documents', [ApplicationController::class, 'documents'])->name('applications.documents');
             Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
             Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
@@ -229,7 +232,6 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('tools', NodifiToolsController::class)->name('tools');
             Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
             Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
-            Route::get('amortisation-calculator', AmortisationCalculatorController::class)->name('amortisation-calculator');
             Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
             Route::get('simplekyc{path?}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');
