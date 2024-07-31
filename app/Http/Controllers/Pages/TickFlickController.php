@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages;
 
-use App\Actions\TickFlick\CreateTickFlick;
-use App\Data\TickFlick\TickFlickData;
+use App\Actions\Referral\CreateReferral;
+use App\Data\Referral\ReferralData;
 use App\Http\Requests\Pages\CreateTickFlickRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Session;
@@ -20,10 +20,10 @@ class TickFlickController
         ]);
     }
 
-    public function store(CreateTickFlickRequest $request, CreateTickFlick $createTickFlick): RedirectResponse
+    public function store(CreateTickFlickRequest $request, CreateReferral $createTickFlick): RedirectResponse
     {
         $createTickFlick(
-            TickFlickData::fromCreateTickFlickRequest($request)
+            ReferralData::fromCreateTickFlickRequest($request)
         );
 
         return to_route('inertia.tickflick.index')->with('success', true);

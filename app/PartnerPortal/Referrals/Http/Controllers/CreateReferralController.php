@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\PartnerPortal\Referrals\Http\Controllers;
 
-use App\Actions\TickFlick\CreateTickFlick;
-use App\Data\TickFlick\TickFlickData;
+use App\Actions\Referral\CreateReferral;
+use App\Data\Referral\ReferralData as Referral;
 use App\Enums\ApiGroup;
 use App\Enums\ReferralType;
 use App\Http\Controllers\Controller;
@@ -25,7 +25,7 @@ class CreateReferralController extends Controller
     #[OpenApiResponse(ReferralData::class)]
     public function __invoke(
         CreateReferralRequest $request,
-        CreateTickFlick $createTickFlick,
+        CreateReferral $createReferral,
     ): ReferralData {
         $referralHub = ReferralHub::find($request->input('referralHubId'));
 
@@ -40,8 +40,8 @@ class CreateReferralController extends Controller
         );
 
         return ReferralData::fromApplication(
-            $createTickFlick(
-                TickFlickData::fromCreateReferralRequest($request, $referralHub)
+            $createReferral(
+                Referral::fromCreateReferralRequest($request, $referralHub)
             )
         );
     }

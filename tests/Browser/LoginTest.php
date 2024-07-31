@@ -70,11 +70,11 @@ class LoginTest extends TenantedDuskTestCase
 
             $browser
                 ->visit(new ResetPasswordPage($token->token))
-                ->doPasswordResetForm('testing.admin@nodifi.com.au', 'coolPass123', 'coolPass122')
+                ->doPasswordResetForm('testing.admin@nodifi.com.au', 'EvenCoolerPass23$', 'EvenCoolerPass22$')
                 ->assertSee('The password confirmation does not match.')
-                ->doPasswordResetForm('testing.admin@nodifi.com.au', 'coolPass123', 'coolPass123')
+                ->doPasswordResetForm('testing.admin@nodifi.com.au', 'EvenCoolerPass23$', 'EvenCoolerPass23$')
                 ->on(new LoginPage)
-                ->doLoginForm('testing.admin', 'coolPass123')
+                ->doLoginForm('testing.admin', 'EvenCoolerPass23$')
                 ->on(new HomePage);
         });
     }

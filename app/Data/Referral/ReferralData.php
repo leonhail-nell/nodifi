@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Data\TickFlick;
+namespace App\Data\Referral;
 
 use App\Data\Data;
 use App\Enums\ReferralType;
@@ -16,7 +16,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
 
-class TickFlickData extends Data
+class ReferralData extends Data
 {
     public function __construct(
         public string $groupId,

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\TickFlick\CreateTickFlick;
-use App\Data\TickFlick\TickFlickData;
+use App\Actions\Referral\CreateReferral;
+use App\Data\Referral\ReferralData;
 use App\Enums\ReferralType;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Lead\Created as LeadCreated;
@@ -25,17 +25,17 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
-    $this->action = app(CreateTickFlick::class);
+    $this->action = app(CreateReferral::class);
 });
 
-describe(CreateTickFlick::class, function () {
+describe(CreateReferral::class, function () {
     it('creates application and lead with correct data for old inertia requests', function () {
         Event::fake([
             ApplicationCreated::class,
             LeadCreated::class,
         ]);
 
-        $payload = TickFlickData::fromCreateTickFlickRequest(
+        $payload = ReferralData::fromCreateTickFlickRequest(
             CreateTickFlickRequest::create('/', 'POST', [
                 'group_id' => $this->actor->groups->first()->id,
                 'owner_user_id' => $this->actor->id,
@@ -96,7 +96,7 @@ describe(CreateTickFlick::class, function () {
                 'default_group_id' => $referralHub->group_id,
             ]);
 
-        $payload = TickFlickData::fromCreateReferralRequest(
+        $payload = ReferralData::fromCreateReferralRequest(
             CreateReferralRequest::create('/', 'POST', [
                 'referralHubId' => $referralHub->id,
                 'isForBusiness' => true,
@@ -159,7 +159,7 @@ describe(CreateTickFlick::class, function () {
                 'trigger_assister_submission' => true,
             ]);
 
-        $payload = TickFlickData::fromCreateReferralRequest(
+        $payload = ReferralData::fromCreateReferralRequest(
             CreateReferralRequest::create('/', 'POST', [
                 'referralHubId' => $referralHub->id,
                 'isForBusiness' => true,
@@ -227,7 +227,7 @@ describe(CreateTickFlick::class, function () {
                 'trigger_assister_submission' => true,
             ]);
 
-        $payload = TickFlickData::fromCreateReferralRequest(
+        $payload = ReferralData::fromCreateReferralRequest(
             CreateReferralRequest::create('/', 'POST', [
                 'referralHubId' => $referralHub->id,
                 'isForBusiness' => true,
