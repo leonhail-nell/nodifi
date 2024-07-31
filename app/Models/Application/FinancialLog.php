@@ -21,6 +21,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property \App\Nodifi\Money\Money|null $gst
  * @property \App\Nodifi\Money\Money|null $expected_total_inc_gst
  * @property \Carbon\Carbon|null $date_settled
+ * @property bool|null $paid
  * @property string|null $applicant_name
  * @property string|null $owner_group_name
  * @property string|null $owner_user_name
@@ -141,5 +142,12 @@ class FinancialLog extends Model implements FamResource
             ->setDescriptionForEvent(fn (string $eventName) => "This model has been {$eventName}")
             ->logAll()
             ->logOnlyDirty();
+    }
+
+    protected function paid(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => filled($this->date_paid)
+        );
     }
 }

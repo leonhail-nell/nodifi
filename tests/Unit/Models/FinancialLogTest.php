@@ -112,6 +112,14 @@ it('correctly logs model update activity', function (): void {
     expect($activity->changes->last()['supplier_reference'])->toBe('Reference name changed');
 });
 
+it('correctly determine if its paid', function (): void {
+    expect(
+        FinancialLog::factory()->make([
+            'date_paid' => Date::create('2024-04-12'),
+        ])->paid
+    )->toBeTrue();
+});
+
 dataset('financialLogKindProvider', function () {
     yield 'Aggregator Commission' => [fn () => FinancialLogKind::aggregatorCommission(), 'Aggregator Commission'];
     yield 'Brokerage' => [fn () => FinancialLogKind::brokerage(), 'Brokerage'];
