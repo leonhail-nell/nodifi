@@ -18,8 +18,8 @@ use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
- * @property \App\Nodifi\Money\Money|null $gst
- * @property \App\Nodifi\Money\Money|null $expected_total_inc_gst
+ * @property float|null $gst
+ * @property float|null $expected_total_inc_gst
  * @property \Carbon\Carbon|null $date_settled
  * @property bool|null $paid
  * @property string|null $applicant_name
@@ -97,14 +97,14 @@ class FinancialLog extends Model implements FamResource
     protected function gst(): Attribute
     {
         return Attribute::make(
-            get: fn () => Money::make($this->expected_value_ex_gst)->multipliedBy(0.1)
+            get: fn () => Money::make($this->expected_value_ex_gst)->multipliedBy(0.1)->toFloat()
         );
     }
 
     protected function expectedTotalIncGst(): Attribute
     {
         return Attribute::make(
-            get: fn () => Money::make($this->expected_value_ex_gst)->add($this->gst)
+            get: fn () => Money::make($this->expected_value_ex_gst)->add(Money::make($this->gst))->toFloat()
         );
     }
 

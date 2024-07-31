@@ -24,7 +24,7 @@ it('correctly sets gst', function (): void {
     expect(
         FinancialLog::factory()->make([
             'expected_value_ex_gst' => 10000.0,
-        ])->gst->toFloat()
+        ])->gst
     )->toBe(1000.0);
 });
 
@@ -32,7 +32,7 @@ it('correctly sets expected total inc gst', function (): void {
     expect(
         FinancialLog::factory()->make([
             'expected_value_ex_gst' => 10000.0,
-        ])->expected_total_inc_gst->toFloat()
+        ])->expected_total_inc_gst
     )->toBe(11000.0);
 });
 

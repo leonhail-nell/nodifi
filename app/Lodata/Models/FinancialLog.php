@@ -6,6 +6,7 @@ namespace App\Lodata\Models;
 
 use App\Lodata\Enums\Type as LodataEnumsType;
 use App\Models\Application\FinancialLog as NodifiFinancialLog;
+use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataDouble;
 use Flat3\Lodata\Attributes\LodataEnum;
@@ -36,7 +37,7 @@ use Illuminate\Support\Str;
     LodataDouble(name: 'gst', source: 'gst', computed: true),
     LodataDouble(name: 'expected_total_inc_gst', source: 'expected_total_inc_gst', computed: true),
     LodataDateTimeOffset(name: 'date_settled', source: 'date_settled', computed: true),
-    LodataDouble(name: 'paid', source: 'paid', computed: true),
+    LodataBoolean(name: 'paid', source: 'paid', computed: true),
     LodataDateTimeOffset(name: 'date_paid', source: 'date_paid'),
     LodataDouble(name: 'paid_value_inc_gst', source: 'paid_value_inc_gst', computed: true),
     LodataDouble(name: 'variance_inc_gst', source: 'variance_inc_gst', computed: true),

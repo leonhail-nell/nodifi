@@ -50,3 +50,19 @@ it('correctly sets kind name', function (string $kindId, string $expectedKind) {
         'expectedKind' => 'Aggregator Commission',
     ],
 ]);
+
+it('correctly sets gst', function (): void {
+    expect(
+        OdataFinancialLog::make([
+            'expected_value_ex_gst' => 10000.0,
+        ])->gst
+    )->toBe(1000.0);
+});
+
+it('correctly sets expected total inc gst', function (): void {
+    expect(
+        OdataFinancialLog::make([
+            'expected_value_ex_gst' => 10000.0,
+        ])->expected_total_inc_gst
+    )->toBe(11000.0);
+});
