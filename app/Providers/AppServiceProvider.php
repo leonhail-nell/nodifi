@@ -36,8 +36,9 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('nodifi.data', fn () => new NodifiData);
         $this->app->singleton('sms.sender', fn () => new SendSMS);
 
-        if (! $this->app->environment('production', 'review')) {
+        if (! $this->app->environment('production', 'staging', 'review')) {
             $this->app->register(DuskServiceProvider::class);
+            $this->app->register(ParallelTestingProvider::class);
 
             Factory::macro('states', function (array $states) {
                 return array_reduce($states, fn ($factory, $state) => $factory->{$state}(), $this);
@@ -81,8 +82,6 @@ class AppServiceProvider extends ServiceProvider
 
             return $this->has($key) ? $mappingFn($this->input($key)) : Optional::create();
         });
-
-        $this->app->register(ParallelTestingProvider::class);
     }
 
     /**
