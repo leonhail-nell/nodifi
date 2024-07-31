@@ -1,13 +1,15 @@
-import { AbnLookup, PageContainer, PageHeader, PageTitle } from '@/components';
+import { AbnLookup, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
 import { ReactElement } from 'react';
 
 export const AbnLookupFeature = (): ReactElement => {
   return (
-    <PageContainer>
+    <PageContainer size={'lg'}>
       <PageHeader>
         <PageTitle title="ABN Lookup" />
       </PageHeader>
-      <AbnLookup />
+      <PageContent>
+        <AbnLookup />
+      </PageContent>
     </PageContainer>
   );
 };
