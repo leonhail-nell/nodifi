@@ -552,6 +552,22 @@ it('determines user cannot access application', function () {
     $this->assertFalse($application->accessibleToUser($user->id));
 });
 
+it('does not allow the user to access an application when they are only attached to other applications', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->owned()->create();
+
+    /** @var \App\User */
+    $user = User::factory()->create();
+
+    Application::factory()
+        ->owned()
+        ->hasAttached($user)
+        ->createMany(50);
+
+    $this->assertFalse($application->accessibleToUser($user));
+    $this->assertFalse($application->accessibleToUser($user->id));
+});
+
 it('fetches draft applications', function () {
     $isDraft = Application::factory()->owned()->withLoan()->create([
         'status' => ApplicationStatus::draft(),

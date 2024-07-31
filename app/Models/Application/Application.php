@@ -1310,9 +1310,9 @@ class Application extends Model
 
     public function accessibleToUser(User|string $user): bool
     {
-        $user = $user instanceof User ? $user : new User(['id' => $user]);
+        $id = $user instanceof User ? $user->id : $user;
 
-        return $this->whereHas('users', fn (Builder $query) => $query->where('id', $user->id))->exists();
+        return $this->users->pluck('id')->contains($id);
     }
 
     public function isNonBorrowingSpouse(): bool
