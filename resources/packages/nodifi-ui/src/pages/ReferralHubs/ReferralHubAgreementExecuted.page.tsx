@@ -18,8 +18,7 @@ export const ReferralHubAgreementExecuted = () => {
       <PageHeader>
         <Stack
           direction={{
-            md: 'row',
-            xs: 'column',
+            xs: 'row',
           }}
           justifyContent={'space-between'}
           alignItems={'center'}

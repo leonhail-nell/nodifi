@@ -11,6 +11,7 @@ export * from './FileInputField';
 export * from './IncrementorField';
 export * from './MaskedField';
 export * from './MaskedNumberField';
+export * from './MaskedPhoneField';
 export * from './MonthYearField';
 export * from './PercentageField';
 export * from './RadioCheckField';

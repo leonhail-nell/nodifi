@@ -4,6 +4,7 @@ import {
   FieldWrapper,
   LayoutGrid,
   LayoutGridItem,
+  MaskedPhoneField,
   ToggleButtonField,
 } from '@/components';
 import { CommercialLoanPurposeOptions, ConsumerLoanPurposeOptions, MAX_LOAN_AMOUNT } from '@/constants';
@@ -232,7 +233,12 @@ export const CreateReferralForm = () => {
             error={!!errors?.createReferralForm?.mobileNumber}
             errorMessage={errors?.createReferralForm?.mobileNumber?.message}
             renderField={(error) => (
-              <TextField id={'mobileNumber'} {...register('createReferralForm.mobileNumber')} error={error} />
+              <MaskedPhoneField
+                id={'mobileNumber'}
+                name={'createReferralForm.mobileNumber'}
+                control={control}
+                error={error}
+              />
             )}
           />
 
@@ -242,9 +248,10 @@ export const CreateReferralForm = () => {
             error={!!errors?.createReferralForm?.otherContactNumber}
             errorMessage={errors?.createReferralForm?.otherContactNumber?.message}
             renderField={(error) => (
-              <TextField
+              <MaskedPhoneField
                 id={'otherContactNumber'}
-                {...register('createReferralForm.otherContactNumber')}
+                name={'createReferralForm.otherContactNumber'}
+                control={control}
                 error={error}
               />
             )}
