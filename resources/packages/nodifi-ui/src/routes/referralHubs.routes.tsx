@@ -1,5 +1,6 @@
 import { ErrorBoundary } from '@/components';
 import {
+  MarketplaceEditProfile,
   MarketplaceSettings,
   ReferralHubAgreementCreate,
   ReferralHubAgreementDetails,
@@ -37,6 +38,10 @@ export const referralHubsRoutes = (): RouteObject[] => [
           {
             path: 'settings',
             element: <MarketplaceSettings />,
+          },
+          {
+            path: 'profile',
+            element: <MarketplaceEditProfile />,
           },
         ],
       },

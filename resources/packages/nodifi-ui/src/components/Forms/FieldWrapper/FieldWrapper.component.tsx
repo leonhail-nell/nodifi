@@ -28,6 +28,7 @@ export const FieldWrapper = ({
   error = false,
   counter = false,
   maxLength = 0,
+  length,
   ...rest
 }: FieldWrapperProps) => {
   return (

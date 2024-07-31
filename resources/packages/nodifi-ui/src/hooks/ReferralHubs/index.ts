@@ -8,3 +8,4 @@ export * from './useGetReferralHubOwner';
 export * from './useGetReferralHubs';
 export * from './useSendAgreementApproval';
 export * from './useToggleAvailability';
+export * from './useUpdateReferralHub';

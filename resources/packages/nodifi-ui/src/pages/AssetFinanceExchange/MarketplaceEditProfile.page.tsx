@@ -1,0 +1,153 @@
+import {
+  FieldWrapper,
+  MarketplaceProfileCard,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+} from '@/components';
+import { useGetReferralHub, useUpdateReferralHub } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { MarketplaceEditProfileSchemaType, marketplaceEditProfileSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Divider, Stack, TextField, Typography } from '@mui/material';
+import { useCallback } from 'react';
+import { useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
+
+export const MarketplaceEditProfile = () => {
+  const { id } = useParams();
+  const { addNotification } = useNotifications();
+  const { data, isSuccess, isLoading: isFetching } = useGetReferralHub(id);
+  const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateReferralHub();
+
+  const methods = useForm<MarketplaceEditProfileSchemaType>({
+    defaultValues: {
+      contactPhone: '',
+      contactEmail: '',
+      companyBackground: '',
+    },
+    ...(isSuccess && {
+      values: {
+        contactPhone: data.phone ?? '',
+        contactEmail: data.email ?? '',
+        companyBackground: data.description,
+      },
+    }),
+    resolver: zodResolver(marketplaceEditProfileSchema),
+    mode: 'onBlur',
+  });
+
+  const {
+    formState: { errors },
+    register,
+    watch,
+    handleSubmit,
+  } = methods;
+
+  const companyBackground = watch('companyBackground');
+  const profile = watch();
+
+  const handleSave = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        updateReferralHub(
+          {
+            referralHubId: id,
+            data: {
+              phone: data.contactPhone,
+              email: data.contactEmail,
+              description: data.companyBackground,
+            },
+          },
+          {
+            onSuccess: () =>
+              addNotification({
+                description: 'Successfully Updated!',
+                severity: 'success',
+              }),
+            onError: () => addNotification({ title: 'Error Updating Referral Hub', severity: 'error' }),
+          }
+        );
+      },
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [handleSubmit, updateReferralHub, id, addNotification]);
+
+  return (
+    <PageContainer size={'lg'} disableGutters={false}>
+      <PageHeader>
+        <PageTitle title={'Marketplace Profile'} />
+      </PageHeader>
+
+      <PageContent spacing={3}>
+        <Stack spacing={2}>
+          <Typography>
+            Your public profile is visible to referral partners within MyCRM as well as the {data?.name}.
+          </Typography>
+          <Typography color={'text.secondary'} variant={'small'}>
+            Note: To change the logo shown please update to your brand settings.
+          </Typography>
+        </Stack>
+
+        <Divider />
+
+        <Stack spacing={2}>
+          <Typography variant={'h3'}>Edit Profile</Typography>
+          <Stack direction={'row'} spacing={3}>
+            <Stack spacing={2} width={'100%'}>
+              <FieldWrapper
+                fieldId={'contactPhone'}
+                label={'Contact Phone'}
+                error={!!errors?.contactPhone}
+                errorMessage={errors?.contactPhone?.message}
+                helpText={'A central contact number for people to contact your business.'}
+                renderField={(error, id) => <TextField id={id} {...register('contactPhone')} error={error} />}
+              />
+
+              <FieldWrapper
+                fieldId={'contactEmail'}
+                label={'Contact Email'}
+                error={!!errors?.contactEmail}
+                errorMessage={errors?.contactEmail?.message}
+                helpText={'A central email address for general enquiries.'}
+                renderField={(error, id) => <TextField id={id} {...register('contactEmail')} error={error} />}
+              />
+
+              <FieldWrapper
+                fieldId={'companyBackground'}
+                label={'Company Background'}
+                error={!!errors?.companyBackground}
+                errorMessage={errors?.companyBackground?.message}
+                length={companyBackground.length}
+                maxLength={320}
+                counter
+                renderField={(error, id) => (
+                  <TextField
+                    id={id}
+                    {...register('companyBackground')}
+                    inputProps={{ maxLength: 320 }}
+                    rows={4}
+                    error={error}
+                    multiline
+                  />
+                )}
+              />
+            </Stack>
+
+            <MarketplaceProfileCard data={data} profile={profile} />
+          </Stack>
+        </Stack>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+          buttonProps: { loading: isFetching || isUpdating },
+        }}
+      />
+    </PageContainer>
+  );
+};
