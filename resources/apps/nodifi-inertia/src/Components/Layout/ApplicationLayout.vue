@@ -45,7 +45,7 @@ watchEffect(() => {
 
     <div class="relative flex h-full grow flex-col overflow-auto">
       <NavigationBar :open="sidebarOpen" @on-open="sidebarOpen = !sidebarOpen" />
-      <PageContent :hide-padding="applicationLayoutSettings.removePadding">
+      <PageContent :remove-padding="applicationLayoutSettings.removePadding">
         <slot></slot>
       </PageContent>
     </div>
