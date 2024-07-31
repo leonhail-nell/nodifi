@@ -67,9 +67,11 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
         };
 
         return match (true) {
-            is_null($periods) => $unit,
+            $this->isFortnightly() && is_null($periods) => '2 weeks',
             $this->isFortnightly() => sprintf('%d weeks', $periods * 2),
+            $this->isHalfYearly() && is_null($periods) => '6 months',
             $this->isHalfYearly() => sprintf('%d months', $periods * 6),
+            is_null($periods) => "1 {$unit}",
             default => "{$periods} {$unit}",
         };
     }

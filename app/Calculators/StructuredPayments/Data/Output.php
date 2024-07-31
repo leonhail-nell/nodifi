@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\StructuredPayments\Data;
+
+use App\Data\Data;
+use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+final class Output extends Data
+{
+    public readonly Money $totalRepayments;
+    public readonly Money $totalInterestPayable;
+
+    public function __construct(
+        public readonly float $effectiveRate,
+        public readonly float $effectiveInterestRate,
+        public readonly Money $amountFinancedExBrokerage,
+        public readonly Money $amountFinancedIncBrokerage,
+        public readonly Money $totalAmountFinanced,
+        public readonly Money $regularPayment,
+        public readonly Money $totalAmountFinancedExBrokerage,
+        public readonly Money $totalAmountFinancedIncBrokerage,
+        /** @var \Illuminate\Support\Collection<\App\Calculators\StructuredPayments\Data\ScheduledPayment> */
+        public readonly Collection $schedule,
+        public readonly Money $repaymentExGst = new Money(0),
+        public readonly Money $repaymentGstAmount = new Money(0),
+        public readonly Money $repaymentTotalIncGst = new Money(0),
+        public readonly Money $totalBalancePayable = new Money(0),
+        public readonly Money $claimableGst = new Money(0),
+        public readonly Money $luxuryCarTax = new Money(0),
+        public readonly Money $nonClaimableGst = new Money(0),
+        public readonly Money $gstAmount = new Money(0),
+    ) {
+        $this->totalRepayments = $this->schedule->reduce(
+            callback: fn (Money $carry, ScheduledPayment $payment) => $carry->plus($payment->amount),
+            initial: Money::make(0)
+        );
+
+        $this->totalInterestPayable = $this->totalRepayments->minus($this->amountFinancedIncBrokerage);
+    }
+}

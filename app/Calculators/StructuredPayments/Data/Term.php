@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments\Data;
 
-use App\Calculators\StructuredPayments\Enums\PaymentMode;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use Carbon\CarbonInterface;
 
 final readonly class Term
@@ -19,9 +19,9 @@ final readonly class Term
         CarbonInterface $startDate,
         int $periods,
         Frequency $frequency,
-        PaymentMode $paymentMode = PaymentMode::Arrears,
+        PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
     ): static {
-        if ($paymentMode === PaymentMode::Arrears) {
+        if ($paymentTerm->isInArrears()) {
             $startDate = $startDate->add($frequency->interval());
         }
 

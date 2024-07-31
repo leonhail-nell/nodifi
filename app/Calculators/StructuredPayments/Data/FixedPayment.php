@@ -33,6 +33,15 @@ final readonly class FixedPayment
 
     public static function amount(Money $amount, Money $ofAmount): static
     {
+        if ($ofAmount->isZero()) {
+            return new static(
+                ofAmount: Money::make(0),
+                amount: Money::make(0),
+                percentage: BigDecimal::of(0),
+                method: FinancialMethod::Dollar,
+            );
+        }
+
         $percentage = BigDecimal::of(
             $amount
                 ->toRational()

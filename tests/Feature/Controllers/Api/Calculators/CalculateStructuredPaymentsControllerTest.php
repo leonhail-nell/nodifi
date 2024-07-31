@@ -1,0 +1,79 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Calculators\StructuredPayments\Controllers\CalculateStructuredPaymentsController;
+use App\Calculators\StructuredPayments\Data\Output;
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Enums\FinancialMethod;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\PaymentTerm;
+use Illuminate\Testing\Fluent\AssertableJson;
+use Illuminate\Testing\TestResponse;
+use Laravel\Passport\Passport;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\postJson;
+
+uses(TenantedTestCase::class)
+    ->group('Calculators', 'AmortisationCalculator');
+
+describe(CalculateStructuredPaymentsController::class, function () {
+    it('authenticates the structured payments endpoint', function () {
+        postJson(route('api.v2.calculators.structured-payments'))
+            ->assertUnauthorized();
+    });
+
+    it('returns structured payments output data', function () {
+        test()->travelTo('2024-07-30');
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.structured-payments', [
+            'name' => 'My structured payments',
+            'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            'estimatedSettlementDate' => '2024-07-30',
+            'purchaseAmount' => 65_000,
+            'paymentTerms' => PaymentTerm::inArrears()->value,
+            'requiredAmount' => 67_000,
+            'loanReason' => 'I need to test things',
+            'term' => 60,
+            'paymentFrequency' => Frequency::monthly()->value,
+            'wholesaleRate' => 8.54,
+            'balloon' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => 10_000,
+            ],
+            'brokerage' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => 2_000,
+            ],
+        ]))
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(Output::class)
+                ->toMatchSnapshot()
+            )
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->where('effectiveRate', 9.71)
+                ->where('effectiveInterestRate', 9.71)
+                ->where('totalRepayments.value', '84502.60')
+                ->where('totalInterestPayable.value', '17502.60')
+                ->where('amountFinancedExBrokerage.value', '65000.00')
+                ->where('amountFinancedIncBrokerage.value', '67000.00')
+                ->where('totalAmountFinanced.value', '67000.00')
+                ->where('regularPayment.value', '1241.71')
+                ->where('totalAmountFinancedExBrokerage.value', '65000.00')
+                ->where('totalAmountFinancedIncBrokerage.value', '67000.00')
+                ->where('repaymentExGst.value', '0.00')
+                ->where('repaymentGstAmount.value', '0.00')
+                ->where('repaymentTotalIncGst.value', '0.00')
+                ->where('totalBalancePayable.value', '0.00')
+                ->where('claimableGst.value', '0.00')
+                ->where('luxuryCarTax.value', '0.00')
+                ->where('nonClaimableGst.value', '0.00')
+                ->where('gstAmount.value', '0.00')
+                ->has('schedule', 60)
+            );
+    });
+});

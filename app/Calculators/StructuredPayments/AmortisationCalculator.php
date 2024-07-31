@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Data\Input;
-use App\Calculators\StructuredPayments\Enums\PaymentMode;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Brick\Math\BigRational;
@@ -55,12 +54,18 @@ final readonly class AmortisationCalculator
 
     private function calculateEffectiveRate()
     {
+        if ($this->standardPayment->isZero()) {
+            $this->effectiveRate = BigDecimal::zero()->toScale(5);
+
+            return;
+        }
+
         $rate = Finance::rate(
             periods: $this->periodCount,
             payment: $this->standardPayment->toFloat(),
             present_value: $this->input->financedAmountExBrokerage->negated()->toFloat(),
             future_value: $this->input->balloon->amount->toFloat(),
-            beginning: $this->input->paymentMode === PaymentMode::Advance,
+            beginning: $this->input->paymentTerm->isInAdvance(),
         );
 
         $this->effectiveRate = BigRational::of($rate)
@@ -71,7 +76,7 @@ final readonly class AmortisationCalculator
     private function calculateRepaymentPeriods()
     {
         $this->periods = CarbonPeriod::start($this->input->term->startDate, inclusive: true)
-            ->end($this->input->term->endDate, inclusive: $this->input->paymentMode === PaymentMode::Advance)
+            ->end($this->input->term->endDate, inclusive: $this->input->paymentTerm->isInAdvance())
             ->interval($this->input->paymentFrequency->interval());
 
         $this->periodCount = $this->input->periods;
@@ -86,7 +91,7 @@ final readonly class AmortisationCalculator
             periods: $this->periodCount,
             present_value: $this->input->totalFinancedAmount->negated()->toFloat(),
             future_value: $this->input->balloon->amount->toFloat(),
-            beginning: $this->input->paymentMode === PaymentMode::Advance,
+            beginning: $this->input->paymentTerm->isInAdvance(),
         ));
     }
 

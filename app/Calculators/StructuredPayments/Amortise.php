@@ -6,7 +6,7 @@ namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Data\FixedPayment;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
-use App\Calculators\StructuredPayments\Enums\PaymentMode;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\RationalMoney;
 use Brick\Math\BigDecimal;
 use Carbon\CarbonInterface;
@@ -23,7 +23,7 @@ abstract class Amortise
 
     protected BigDecimal $interestRatePerPeriod;
 
-    protected PaymentMode $paymentMode;
+    protected PaymentTerm $paymentTerm;
 
     protected int $periodCount;
 
@@ -43,7 +43,7 @@ abstract class Amortise
     ) {
         $this->interestRatePerPeriod = $this->calculator->input->interestRatePerPeriod;
         $this->standardPayment = $this->calculator->standardPayment->toRational();
-        $this->paymentMode = $this->calculator->input->paymentMode;
+        $this->paymentTerm = $this->calculator->input->paymentTerm;
         $this->balloon = $this->calculator->input->balloon;
         $this->totalFinancedAmount = $this->calculator->input->totalFinancedAmount->toRational();
         $this->remainingPrincipal = $this->previousPrincipal = $this->totalFinancedAmount;
@@ -52,9 +52,9 @@ abstract class Amortise
 
     public static function forCalculator(AmortisationCalculator $calculator): self
     {
-        return match ($calculator->input->paymentMode) {
-            PaymentMode::Arrears => new AmortiseInArrears($calculator),
-            PaymentMode::Advance => new AmortiseInAdvance($calculator),
+        return match (true) {
+            $calculator->input->paymentTerm->isInArrears() => new AmortiseInArrears($calculator),
+            $calculator->input->paymentTerm->isInAdvance() => new AmortiseInAdvance($calculator),
         };
     }
 
@@ -91,7 +91,7 @@ abstract class Amortise
             periods: $this->calculator->periodCount,
             present_value: $this->totalFinancedAmount->multipliedBy(-1)->toMoney()->toFloat(),
             future_value: $this->balloon->amount->toFloat(),
-            beginning: $this->paymentMode === PaymentMode::Advance,
+            beginning: $this->paymentTerm->isInAdvance(),
         ));
     }
 
@@ -103,7 +103,7 @@ abstract class Amortise
             periods: $this->calculator->periodCount,
             present_value: $this->totalFinancedAmount->multipliedBy(-1)->toMoney()->toFloat(),
             future_value: $this->balloon->amount->toFloat(),
-            beginning: $this->paymentMode === PaymentMode::Advance,
+            beginning: $this->paymentTerm->isInAdvance(),
         ));
     }
 
@@ -126,12 +126,12 @@ abstract class Amortise
     private function isLastArrearsPayment(int $period): bool
     {
         return ($period === $this->calculator->periodCount - 1)
-            && $this->paymentMode === PaymentMode::Arrears;
+            && $this->paymentTerm->isInArrears();
     }
 
     private function isLastAdvancePayment(int $period): bool
     {
         return ($period === $this->calculator->periodCount)
-            && $this->paymentMode === PaymentMode::Advance;
+            && $this->paymentTerm->isInAdvance();
     }
 }

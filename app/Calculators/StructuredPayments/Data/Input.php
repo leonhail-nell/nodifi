@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Data;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
-use App\Calculators\StructuredPayments\Enums;
+use App\Calculators\StructuredPayments\Requests\CalculateStructuredPaymentsRequest;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
@@ -56,7 +57,7 @@ final readonly class Input
         // Loan details
         public Frequency $paymentFrequency = new Frequency('monthly'),
         public int $periods = 60,
-        public Enums\PaymentMode $paymentMode = Enums\PaymentMode::Arrears,
+        public PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
         public FinancialMethod $balloonMethod = FinancialMethod::Dollar,
         public Money $balloonAmount = new Money(0),
 
@@ -86,6 +87,31 @@ final readonly class Input
         $this->calculateFinancedBrokerage();
         $this->calculateTotalFinancedAmount();
         $this->calculateBalloon();
+    }
+
+    public static function fromCalculateStructuredPaymentsRequest(CalculateStructuredPaymentsRequest $request)
+    {
+        return new self(
+            annualInterestRate: $request->float('wholesaleRate'),
+            balloonPercentage: $request->float('balloon.percentage'),
+            brokeragePercentage: $request->float('brokerage.percentage'),
+            settlementDate: $request->date('estimatedSettlementDate'),
+            paymentFrequency: Frequency::from($request->string('paymentFrequency')),
+            periods: $request->integer('term'),
+            paymentTerm: PaymentTerm::from($request->string('paymentTerms')),
+            balloonMethod: $request->enum('balloon.method', FinancialMethod::class),
+            balloonAmount: Money::make($request->float('balloon.amount')),
+            fundingAmount: Money::make($request->float('purchaseAmount')),
+            depositAmount: Money::make($request->float('cashDeposit')),
+            tradeInAmount: Money::make($request->float('tradeInAmount')),
+            payoutAmount: Money::make($request->float('payoutAmount')),
+            upfrontFees: Money::make($request->float('upfrontFees')),
+            financedFees: Money::make($request->float('financedFees')),
+            monthlyFee: Money::make($request->float('monthlyFee')),
+            itcApplicable: $request->boolean('itcApplies'),
+            brokerageMethod: $request->enum('brokerage.method', FinancialMethod::class),
+            brokerageAmount: Money::make($request->float('brokerage.amount')),
+        );
     }
 
     private function calculateTotalFinancedAmount(): void
@@ -175,7 +201,7 @@ final readonly class Input
             $this->settlementDate,
             $this->periods,
             $this->paymentFrequency,
-            $this->paymentMode
+            $this->paymentTerm
         );
     }
 }

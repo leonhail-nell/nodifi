@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\Data\Input;
-use App\Calculators\StructuredPayments\Enums\PaymentMode;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Tests\TestCase;
 
@@ -100,7 +100,7 @@ describe(Input::class, function () {
 
 function inputStructuredInput(
     Frequency $frequency = new Frequency('monthly'),
-    PaymentMode $paymentMode = PaymentMode::Arrears,
+    PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
 ): Input {
     return new Input(
         fundingAmount: Money::make(65_000),
@@ -109,6 +109,6 @@ function inputStructuredInput(
         itcApplicable: true,
         annualInterestRate: 8.54,
         paymentFrequency: $frequency,
-        paymentMode: $paymentMode,
+        paymentTerm: $paymentTerm,
     );
 }
