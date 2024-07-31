@@ -35,7 +35,7 @@ use Illuminate\Support\Str;
     LodataDouble(name: 'expected_value_ex_gst', source: 'expected_value_ex_gst', computed: true),
     LodataDouble(name: 'gst', source: 'gst', computed: true),
     LodataDouble(name: 'expected_total_inc_gst', source: 'expected_total_inc_gst', computed: true),
-    LodataDateTimeOffset(name: 'data_settled', source: 'data_settled', computed: true),
+    LodataDateTimeOffset(name: 'date_settled', source: 'date_settled', computed: true),
     LodataDouble(name: 'paid', source: 'paid', computed: true),
     LodataDateTimeOffset(name: 'date_paid', source: 'date_paid'),
     LodataDouble(name: 'paid_value_inc_gst', source: 'paid_value_inc_gst', computed: true),
