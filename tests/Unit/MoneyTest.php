@@ -68,4 +68,13 @@ class MoneyTest extends TestCase
             Money::min(Money::make(10), Money::make(8))->toDecimal()
         );
     }
+
+    /** @test */
+    public function it_can_negate_a_money_instance(): void
+    {
+        $this->assertEquals(
+            Money::make(-10_000),
+            Money::make(10_000)->negated()
+        );
+    }
 }

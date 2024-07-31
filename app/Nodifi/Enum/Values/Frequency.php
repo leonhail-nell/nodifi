@@ -7,6 +7,7 @@ use App\Enums\Concerns\TriesFromNull;
 use App\Nodifi\Contracts\AnnualisedFrequency;
 use App\Nodifi\Contracts\MonthlyFrequency;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Carbon\CarbonInterval;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -51,5 +52,38 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
             'Fortnightly' => 2.165,
             'Weekly' => 4.333,
         ][$this->value] ?? 1;
+    }
+
+    public function unit(?int $periods = null): string
+    {
+        $unit = match (true) {
+            $this->isDaily() => 'days',
+            $this->isWeekly() => 'weeks',
+            $this->isFortnightly() => 'weeks',
+            $this->isMonthly() => 'months',
+            $this->isQuarterly() => 'quarters',
+            $this->isHalfYearly() => 'months',
+            $this->isAnnual() => 'years',
+        };
+
+        return match (true) {
+            is_null($periods) => $unit,
+            $this->isFortnightly() => sprintf('%d weeks', $periods * 2),
+            $this->isHalfYearly() => sprintf('%d months', $periods * 6),
+            default => "{$periods} {$unit}",
+        };
+    }
+
+    public function interval(): CarbonInterval
+    {
+        return match (true) {
+            $this->isDaily() => CarbonInterval::day(),
+            $this->isWeekly() => CarbonInterval::week(),
+            $this->isFortnightly() => CarbonInterval::weeks(2),
+            $this->isMonthly() => CarbonInterval::month(),
+            $this->isQuarterly() => CarbonInterval::months(3),
+            $this->isHalfYearly() => CarbonInterval::months(6),
+            $this->isAnnual() => CarbonInterval::year(),
+        };
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Money;
 
+use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Money\Concerns\DecoratesMoney;
 use Brick\Math\BigNumber;
 use Brick\Math\BigRational;
@@ -11,9 +12,15 @@ use Brick\Math\RoundingMode;
 use Brick\Money\AbstractMoney;
 use Brick\Money\RationalMoney as BaseRationalMoney;
 
+/**
+ * @mixin \Brick\Money\RationalMoney
+ *
+ * @method static \App\Nodifi\Money\Money make(\App\Nodifi\Money\Money|\Brick\Money\RationalMoney|string|int|float|null $amount, \Brick\Math\RoundingMode $roundingMode = RoundingMode::HALF_EVEN)
+ */
 class RationalMoney extends AbstractMoney
 {
     use DecoratesMoney;
+    use Makeable;
 
     private BaseRationalMoney $money;
 

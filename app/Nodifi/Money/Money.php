@@ -29,7 +29,6 @@ use RuntimeException;
 class Money extends AbstractMoney implements HasOpenApiSchema
 {
     use DecoratesMoney;
-
     use Makeable;
 
     private BaseMoney $money;
@@ -137,6 +136,11 @@ class Money extends AbstractMoney implements HasOpenApiSchema
             ->toBigDecimal()
             ->multipliedBy(100)
             ->dividedBy($divisor->getAmount(), $scale, $roundingMode);
+    }
+
+    public function negated(): Money
+    {
+        return static::make($this->money->negated());
     }
 
     public function toDecimal(): string
