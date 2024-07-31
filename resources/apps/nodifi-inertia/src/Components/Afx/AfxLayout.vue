@@ -6,6 +6,10 @@ import { onBeforeMount } from 'vue';
 const { setColours } = useTheme();
 const { sidebarOpen } = useHideNavigation();
 
+addEventListener('hide-inertia-navigation', () => {
+  sidebarOpen.value = false;
+});
+
 onBeforeMount(() => {
   setColours();
 });

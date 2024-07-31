@@ -10,6 +10,10 @@ import {
 import { t } from 'i18next';
 import '../i18n';
 
+export const ApplicationLayoutEvent = {
+  HideNavigation: 'hide-inertia-navigation',
+} as const;
+
 export const FinanceAmountDefault = {
   amountFrom: '0',
   amountTo: '0',

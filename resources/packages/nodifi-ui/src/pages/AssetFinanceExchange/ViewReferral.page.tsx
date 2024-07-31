@@ -1,14 +1,15 @@
 import { PageContainer, PageContent, PageLoader, ReferralDetails } from '@/components';
+import { ApplicationLayoutEvent } from '@/constants';
 import { useCurrentUser, useGetReferral } from '@/hooks';
 import { useAuthTokenContext } from '@/providers';
 import { EnumsReferralType } from '@/types/enums';
-import { ReactElement, useMemo } from 'react';
+import { ReactElement, useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
 export const ViewReferral = (): ReactElement => {
   const { authToken } = useAuthTokenContext();
   const { referralId } = useParams();
-  const { data: referral } = useGetReferral(referralId, { useErrorBoundary: true });
+  const { data: referral, isSuccess } = useGetReferral(referralId, { useErrorBoundary: true });
   const { data: current, isFetching: isUserFetching } = useCurrentUser();
 
   const coPilotSource = useMemo(() => {
@@ -22,6 +23,12 @@ export const ViewReferral = (): ReactElement => {
 
     return baseUrl + '?' + query.toString();
   }, [current, referral?.applicationGuid, authToken]);
+
+  useEffect(() => {
+    if (referral?.referralType === EnumsReferralType.CoPilot) {
+      dispatchEvent(new Event(ApplicationLayoutEvent.HideNavigation));
+    }
+  }, [isSuccess, referral?.referralType]);
 
   if (!referral || isUserFetching) return <PageLoader isLoading />;
 
