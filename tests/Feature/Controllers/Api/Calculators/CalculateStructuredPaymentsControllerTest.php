@@ -35,7 +35,6 @@ describe(CalculateStructuredPaymentsController::class, function () {
             'estimatedSettlementDate' => '2024-07-30',
             'purchaseAmount' => 65_000,
             'paymentTerms' => PaymentTerm::inArrears()->value,
-            'requiredAmount' => 67_000,
             'loanReason' => 'I need to test things',
             'term' => 60,
             'paymentFrequency' => Frequency::monthly()->value,
@@ -65,6 +64,60 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->where('regularPayment.value', '1241.71')
                 ->where('totalAmountFinancedExBrokerage.value', '65000.00')
                 ->where('totalAmountFinancedIncBrokerage.value', '67000.00')
+                ->where('repaymentExGst.value', '0.00')
+                ->where('repaymentGstAmount.value', '0.00')
+                ->where('repaymentTotalIncGst.value', '0.00')
+                ->where('totalBalancePayable.value', '0.00')
+                ->where('claimableGst.value', '0.00')
+                ->where('luxuryCarTax.value', '0.00')
+                ->where('nonClaimableGst.value', '0.00')
+                ->where('gstAmount.value', '0.00')
+                ->has('schedule', 60)
+            );
+    });
+
+    it('calculates without a balloon or brokerage amount / percentage', function () {
+        test()->travelTo('2024-07-30');
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.structured-payments', [
+            'name' => 'My structured payments',
+            'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            'estimatedSettlementDate' => '2024-07-30',
+            'purchaseAmount' => 65_000,
+            'paymentTerms' => PaymentTerm::inArrears()->value,
+            'loanReason' => '',
+            'term' => 60,
+            'paymentFrequency' => Frequency::monthly()->value,
+            'wholesaleRate' => 8.54,
+            'balloon' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => '',
+                'percentage' => '',
+            ],
+            'brokerage' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => '',
+                'percentage' => '',
+            ],
+        ]))
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(Output::class)
+                ->toMatchSnapshot()
+            )
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->where('effectiveRate', 8.54)
+                ->where('effectiveInterestRate', 8.54)
+                ->where('totalRepayments.value', '80089.80')
+                ->where('totalInterestPayable.value', '15089.80')
+                ->where('amountFinancedExBrokerage.value', '65000.00')
+                ->where('amountFinancedIncBrokerage.value', '65000.00')
+                ->where('totalAmountFinanced.value', '65000.00')
+                ->where('regularPayment.value', '1334.83')
+                ->where('totalAmountFinancedExBrokerage.value', '65000.00')
+                ->where('totalAmountFinancedIncBrokerage.value', '65000.00')
                 ->where('repaymentExGst.value', '0.00')
                 ->where('repaymentGstAmount.value', '0.00')
                 ->where('repaymentTotalIncGst.value', '0.00')

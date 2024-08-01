@@ -91,12 +91,8 @@ class CalculateStructuredPaymentsRequest extends FormRequest implements HasOpenA
                 'required',
                 new AcceptedEnum(PaymentTerm::class),
             ],
-            'requiredAmount' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
             'loanReason' => [
+                'nullable',
                 'string',
             ],
             'term' => [
@@ -123,17 +119,11 @@ class CalculateStructuredPaymentsRequest extends FormRequest implements HasOpenA
                 'nullable',
                 'numeric',
                 'min:0',
-                Rule::requiredIf(
-                    fn () => $this->enum('balloon.method', FinancialMethod::class) === FinancialMethod::Dollar,
-                ),
             ],
             'balloon.percentage' => [
                 'nullable',
                 'numeric',
                 'min:0',
-                Rule::RequiredIf(
-                    fn () => $this->enum('balloon.method', FinancialMethod::class) === FinancialMethod::Percentage,
-                ),
             ],
             'upfrontFees' => [
                 'nullable',
@@ -159,15 +149,13 @@ class CalculateStructuredPaymentsRequest extends FormRequest implements HasOpenA
             ],
             'brokerage.amount' => [
                 'nullable',
-                Rule::requiredIf(
-                    fn () => $this->enum('brokerage.method', FinancialMethod::class) === FinancialMethod::Dollar,
-                ),
+                'numeric',
+                'min:0',
             ],
             'brokerage.percentage' => [
                 'nullable',
-                Rule::RequiredIf(
-                    fn () => $this->enum('brokerage.method', FinancialMethod::class) === FinancialMethod::Percentage,
-                ),
+                'numeric',
+                'min:0',
             ],
             'itcApplies' => [
                 'boolean',

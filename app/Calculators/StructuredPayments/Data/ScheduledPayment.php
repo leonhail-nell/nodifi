@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments\Data;
 
+use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
-final readonly class ScheduledPayment
+#[TypeScript]
+final class ScheduledPayment extends Data
 {
     public function __construct(
         public int $period,

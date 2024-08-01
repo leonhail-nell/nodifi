@@ -38,6 +38,7 @@ export const AmortisationCalculatorFundingRequirements = ({
               onBlur={() => onBlur?.()}
               error={!!errors.purchaseAmountExGst}
               placeholder={'0.00'}
+              maxValue={799_999_999}
             />
           </LayoutGridItem>
         </LayoutGrid>
@@ -72,6 +73,7 @@ export const AmortisationCalculatorFundingRequirements = ({
             decimalScale={2}
             onBlur={() => onBlur?.()}
             placeholder={'0.00'}
+            maxValue={799_999_999}
           />
         </LayoutGridItem>
       </LayoutGrid>

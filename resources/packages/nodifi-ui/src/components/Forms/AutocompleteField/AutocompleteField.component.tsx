@@ -14,6 +14,7 @@ interface AutocompleteFieldProps<
     'renderInput' | 'onChange'
   > {
   name: TName;
+  error?: boolean;
   control: Control<TFieldValues>;
 }
 
@@ -27,6 +28,7 @@ export const AutocompleteField = <
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({
   name,
+  error,
   control,
   ...rest
 }: AutocompleteFieldProps<Value, Multiple, DisableClearable, FreeSolo, ChipComponent, TFieldValues, TName>) => {
@@ -38,7 +40,7 @@ export const AutocompleteField = <
         <Autocomplete
           value={value}
           onChange={(_, data) => onChange(data)}
-          renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+          renderInput={(params) => <TextField {...params} {...field} error={error} inputRef={ref} />}
           {...rest}
         />
       )}

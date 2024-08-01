@@ -8,18 +8,12 @@ import {
   TypeOfAmortisationCalculatorType,
 } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
+import { EnumsFinancialMethod, TypeOfEnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, Box, InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useCallback } from 'react';
 import { Control, Controller, FieldErrors, UseFormRegister, UseFormTrigger } from 'react-hook-form';
-
-export const FinancialMethod = {
-  Dollar: '$',
-  Percentage: '%',
-} as const;
-
-export type TypeOfFinancialMethod = (typeof FinancialMethod)[keyof typeof FinancialMethod];
 
 type AmortisationCalculatorLoanDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
@@ -28,7 +22,7 @@ type AmortisationCalculatorLoanDetailsProps = {
   errors: FieldErrors<AmortisationCalculatorFormSchemaType>;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
   paymentFrequency: AmortisationPaymentFrequencyOptionsType;
-  balloonMethod: TypeOfFinancialMethod;
+  balloonMethod: TypeOfEnumsFinancialMethod;
 };
 
 export const AmortisationCalculatorLoanDetails = ({
@@ -64,14 +58,17 @@ export const AmortisationCalculatorLoanDetails = ({
             <FieldWrapper
               fieldId={'requiredAmount'}
               label={'Required Amount'}
+              error={!!errors.purchaseAmount}
+              errorMessage={errors.purchaseAmount?.message}
               renderField={(error, id) => (
                 <CurrencyField
                   id={id}
                   control={control}
-                  name={'requiredAmount'}
+                  name={'purchaseAmount'}
                   error={error}
                   decimalScale={2}
                   placeholder={'0.00'}
+                  maxValue={799_999_999}
                 />
               )}
             />
@@ -87,6 +84,8 @@ export const AmortisationCalculatorLoanDetails = ({
               <FieldWrapper
                 fieldId={'loanReason'}
                 label={'Loan Reason'}
+                error={!!errors.loanReason}
+                errorMessage={errors.loanReason?.message}
                 renderField={(error, id) => <TextField id={id} error={error} {...register('loanReason')} />}
               />
             )}
@@ -97,6 +96,8 @@ export const AmortisationCalculatorLoanDetails = ({
           <FieldWrapper
             fieldId={'wholesaleRate'}
             label={wholesaleRateLabel(type)}
+            error={!!errors.wholesaleRate}
+            errorMessage={errors.wholesaleRate?.message}
             renderField={(error, id) => (
               <PercentageField id={id} control={control} name={'wholesaleRate'} error={error} />
             )}
@@ -107,6 +108,8 @@ export const AmortisationCalculatorLoanDetails = ({
           <FieldWrapper
             fieldId={'paymentFrequency'}
             label={'Payment Frequency'}
+            error={!!errors.paymentFrequency}
+            errorMessage={errors.paymentFrequency?.message}
             renderField={(error, id) => (
               <Controller
                 control={control}
@@ -133,6 +136,8 @@ export const AmortisationCalculatorLoanDetails = ({
           <FieldWrapper
             fieldId={'term'}
             label={'Term'}
+            error={!!errors.term}
+            errorMessage={errors.term?.message}
             renderField={(error, id) => (
               <MaskedNumberField
                 id={id}
@@ -154,6 +159,8 @@ export const AmortisationCalculatorLoanDetails = ({
           <FieldWrapper
             fieldId={'paymentTerms'}
             label={'Payment Terms'}
+            error={!!errors.paymentTerms}
+            errorMessage={errors.paymentTerms?.message}
             renderField={(error, id) => (
               <Controller
                 control={control}
@@ -193,8 +200,8 @@ export const AmortisationCalculatorLoanDetails = ({
                 label={'Balloon Method'}
                 renderField={(_, id) => (
                   <ToggleButtonField control={control} name={'balloon.method'} id={id}>
-                    <ToggleButton value={FinancialMethod.Dollar}>$</ToggleButton>
-                    <ToggleButton value={FinancialMethod.Percentage}>%</ToggleButton>
+                    <ToggleButton value={EnumsFinancialMethod.Dollar}>$</ToggleButton>
+                    <ToggleButton value={EnumsFinancialMethod.Percentage}>%</ToggleButton>
                   </ToggleButtonField>
                 )}
               />
@@ -213,7 +220,7 @@ export const AmortisationCalculatorLoanDetails = ({
                       control={control}
                       name={'balloon.amount'}
                       error={error}
-                      disabled={balloonMethod === FinancialMethod.Percentage}
+                      disabled={balloonMethod === EnumsFinancialMethod.Percentage}
                       decimalScale={2}
                       placeholder={'0.00'}
                     />
@@ -222,7 +229,7 @@ export const AmortisationCalculatorLoanDetails = ({
                       control={control}
                       name={'balloon.percentage'}
                       error={error}
-                      disabled={balloonMethod === FinancialMethod.Dollar}
+                      disabled={balloonMethod === EnumsFinancialMethod.Dollar}
                       onBlur={() => trigger('balloon.amount')}
                     />
                   </Stack>

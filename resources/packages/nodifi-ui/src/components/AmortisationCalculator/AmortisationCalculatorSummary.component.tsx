@@ -29,6 +29,7 @@ type AmortisationCalculatorSummaryProps = {
   onCalculate: () => void;
   showError: boolean;
   showWarning: boolean;
+  isLoading?: boolean;
 };
 
 export const AmortisationCalculatorSummary = ({
@@ -54,6 +55,7 @@ export const AmortisationCalculatorSummary = ({
   totalRepayments,
   totalInterestPayable,
   onCalculate,
+  isLoading,
   showError = false,
   showWarning = false,
 }: AmortisationCalculatorSummaryProps) => {
@@ -238,7 +240,12 @@ export const AmortisationCalculatorSummary = ({
         )}
       </Box>
 
-      <AmortisationCalculatorAction showWarning={showWarning} showError={showError} onClick={onCalculate} />
+      <AmortisationCalculatorAction
+        showWarning={showWarning}
+        showError={showError}
+        onClick={onCalculate}
+        isLoading={isLoading}
+      />
     </Stack>
   );
 };

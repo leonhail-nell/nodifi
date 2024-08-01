@@ -7,7 +7,8 @@ export const useAmortisationCalculator = (data?: AmortisationCalculatorFormSchem
 
   return useQuery({
     queryKey: ['useAmortisationCalculator', data],
-    queryFn: () => client.get(`/calculators/amortisation-calculator`),
+    queryFn: () => client.post<App.Calculators.StructuredPayments.Data.Output>(`calculators/structured-payments`, data),
     enabled: !!data,
+    keepPreviousData: true,
   });
 };

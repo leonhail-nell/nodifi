@@ -1,7 +1,7 @@
 import { CurrencyField, FieldWrapper, PercentageField, ToggleButtonField } from '@/components';
 import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
-import { FinancialMethod, TypeOfFinancialMethod } from '@/pages';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
+import { EnumsFinancialMethod, TypeOfEnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Box, Stack, ToggleButton } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -12,7 +12,7 @@ type AmortisationCalculatorBrokerageProps = {
   type: TypeOfAmortisationCalculatorType;
   errors: FieldErrors<AmortisationCalculatorFormSchemaType>;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
-  brokerageMethod: TypeOfFinancialMethod;
+  brokerageMethod: TypeOfEnumsFinancialMethod;
 };
 
 export const AmortisationCalculatorBrokerage = ({
@@ -51,7 +51,7 @@ export const AmortisationCalculatorBrokerage = ({
                   control={control}
                   name={'brokerage.amount'}
                   error={error}
-                  disabled={brokerageMethod === FinancialMethod.Percentage}
+                  disabled={brokerageMethod === EnumsFinancialMethod.Percentage}
                   decimalScale={2}
                   placeholder={'0.00'}
                 />
@@ -61,7 +61,7 @@ export const AmortisationCalculatorBrokerage = ({
                   control={control}
                   name={'brokerage.percentage'}
                   error={error}
-                  disabled={brokerageMethod === FinancialMethod.Dollar}
+                  disabled={brokerageMethod === EnumsFinancialMethod.Dollar}
                   onBlur={() => trigger('brokerage.amount')}
                 />
               </Stack>

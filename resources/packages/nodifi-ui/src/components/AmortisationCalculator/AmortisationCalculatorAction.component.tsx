@@ -1,12 +1,15 @@
-import { Alert, Box, Button, Stack } from '@mui/material';
+import { LoadingButton } from '@mui/lab';
+import { Alert, Box, Stack } from '@mui/material';
 
 type AmortisationCalculatorActionProps = {
   onClick: () => void;
   showWarning?: boolean;
   showError?: boolean;
+  isLoading?: boolean;
 };
 
 export const AmortisationCalculatorAction = ({
+  isLoading,
   showWarning = false,
   showError = false,
   onClick,
@@ -22,9 +25,9 @@ export const AmortisationCalculatorAction = ({
           )}
         </Box>
 
-        <Button variant={'contained'} onClick={onClick}>
+        <LoadingButton variant={'contained'} loading={isLoading} onClick={onClick}>
           Calculate
-        </Button>
+        </LoadingButton>
       </Stack>
 
       {showError && <Alert severity="error">There are errors with the configuration, please check the fields.</Alert>}

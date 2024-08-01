@@ -1,5 +1,5 @@
 import { AmortisationCalculatorType } from '@/constants';
-import { NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm } from '@/types/enums';
+import { EnumsFinancialMethod, NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm } from '@/types/enums';
 import { dateInUtc, itemExists } from '@/utils';
 import { z } from 'zod';
 
@@ -19,20 +19,20 @@ export const amortisationCalculatorFormSchema = z
     fuelEfficient: z.boolean(),
     gstFreeAmount: z.string(),
     paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm),
-    requiredAmount: z.string(),
     loanReason: z.string(),
-    term: z.string(),
+    term: z.string().refine((value) => Number(value) > 0, { message: 'Term must be greater than 0' }),
     paymentFrequency: z.union([
       z.literal(NodifiEnumValuesFrequency.Weekly),
       z.literal(NodifiEnumValuesFrequency.Fortnightly),
       z.literal(NodifiEnumValuesFrequency.Monthly),
+      z.literal(NodifiEnumValuesFrequency.HalfYearly),
       z.literal(NodifiEnumValuesFrequency.Quarterly),
       z.literal(NodifiEnumValuesFrequency.Annual),
       z.literal('Structured'),
     ]),
-    wholesaleRate: z.string(),
+    wholesaleRate: z.string().refine((value) => Number(value) > 0, { message: 'Rate must be greater than 0%' }),
     balloon: z.object({
-      method: z.union([z.literal('$'), z.literal('%')]),
+      method: z.nativeEnum(EnumsFinancialMethod),
       amount: z.string(),
       percentage: z.string(),
     }),
@@ -45,6 +45,14 @@ export const amortisationCalculatorFormSchema = z
       percentage: z.string(),
     }),
     itcApplies: z.boolean(),
+    structuredPayments: z.array(
+      z.object({
+        period: z.number(),
+        date: z.string(),
+        paymentAmount: z.string(),
+        plusRegularRepayment: z.boolean(),
+      })
+    ),
     result: z.object({
       amountFinancedExBrokerage: z.string(),
       amountFinancedIncBrokerage: z.string(),
@@ -97,7 +105,7 @@ export const amortisationCalculatorFormSchema = z
         ],
         type
       ) &&
-      balloon.method === '$' &&
+      balloon.method === EnumsFinancialMethod.Dollar &&
       Number(balloon.amount) >
         Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)
     ) {
@@ -117,13 +125,53 @@ export const amortisationCalculatorFormSchema = z
         ],
         type
       ) &&
-      brokerage.method === '$' &&
+      brokerage.method === EnumsFinancialMethod.Dollar &&
       Number(brokerage.amount) >
         Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)
     ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'Net brokerage must be less than the amount required',
+        path: ['brokerage', 'amount'],
+      });
+    }
+
+    if (
+      itemExists(
+        [
+          AmortisationCalculatorType.ChattelMortgageSSA,
+          AmortisationCalculatorType.ConsumerLoan,
+          AmortisationCalculatorType.PersonalLoan,
+          AmortisationCalculatorType.LeaseNovatedLease,
+          AmortisationCalculatorType.RentalOperatingLease,
+        ],
+        type
+      ) &&
+      balloon.method === EnumsFinancialMethod.Percentage &&
+      Number(balloon.percentage) > 100
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Net balloon must be less than 100%',
+        path: ['balloon', 'amount'],
+      });
+    }
+
+    if (
+      itemExists(
+        [
+          AmortisationCalculatorType.ChattelMortgageSSA,
+          AmortisationCalculatorType.LeaseNovatedLease,
+          AmortisationCalculatorType.RentalOperatingLease,
+        ],
+        type
+      ) &&
+      brokerage.method === EnumsFinancialMethod.Percentage &&
+      Number(brokerage.amount) > 100
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Net brokerage must be less than 100%',
         path: ['brokerage', 'amount'],
       });
     }
