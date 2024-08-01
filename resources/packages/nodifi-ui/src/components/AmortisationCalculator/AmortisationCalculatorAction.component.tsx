@@ -1,8 +1,10 @@
 import { LoadingButton } from '@mui/lab';
 import { Alert, Box, Stack } from '@mui/material';
+import { t } from 'i18next';
 
 type AmortisationCalculatorActionProps = {
   onClick: () => void;
+  errorMessage?: string;
   showWarning?: boolean;
   showError?: boolean;
   isLoading?: boolean;
@@ -10,6 +12,7 @@ type AmortisationCalculatorActionProps = {
 
 export const AmortisationCalculatorAction = ({
   isLoading,
+  errorMessage = t('validationError', { ns: 'amortisationCalculator' }),
   showWarning = false,
   showError = false,
   onClick,
@@ -30,7 +33,7 @@ export const AmortisationCalculatorAction = ({
         </LoadingButton>
       </Stack>
 
-      {showError && <Alert severity="error">There are errors with the configuration, please check the fields.</Alert>}
+      {showError && <Alert severity="error">{errorMessage}</Alert>}
     </Stack>
   );
 };

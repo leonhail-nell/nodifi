@@ -34,7 +34,7 @@ class CalculateStructuredPaymentsRequest extends FormRequest implements HasOpenA
     {
         return [
             'name' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'type' => [

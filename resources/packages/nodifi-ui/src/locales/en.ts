@@ -187,4 +187,8 @@ export default {
       delete: 'Failed to delete {{resource}}',
     },
   },
+  amortisationCalculator: {
+    serverError: 'There was an error calculating the result. Please change your configuration and re-calculate.',
+    validationError: 'There are errors with the configuration, please check the fields.',
+  },
 } as const;

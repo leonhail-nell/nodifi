@@ -51,6 +51,7 @@ import {
 } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import currency from 'currency.js';
+import { t } from 'i18next';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -58,7 +59,7 @@ import { useParams } from 'react-router-dom';
 export const AmortisationCalculator = () => {
   const { application } = useParams();
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
-  const { data: results, isFetching } = useAmortisationCalculator(formData);
+  const { data: results, isFetching, isError } = useAmortisationCalculator(formData);
 
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule'>('configuration');
   const {
@@ -523,7 +524,8 @@ export const AmortisationCalculator = () => {
                   nonClaimableGst={results?.nonClaimableGst.currency ?? '-'}
                   gstAmount={results?.gstAmount.currency ?? '-'}
                   onCalculate={handleCalculate}
-                  showError={!isValid}
+                  showError={!isValid || isError}
+                  errorMessage={isError ? t('serverError', { ns: 'amortisationCalculator' }) : undefined}
                   showWarning={isDirty}
                   isLoading={isFetching}
                 />
@@ -699,9 +701,10 @@ export const AmortisationCalculator = () => {
           <Stack mt={2} spacing={2}>
             <AmortisationCalculatorAction
               showWarning={isDirty}
-              showError={!isValid}
               onClick={handleCalculate}
               isLoading={isFetching}
+              showError={!isValid || isError}
+              errorMessage={isError ? t('serverError', { ns: 'amortisationCalculator' }) : undefined}
             />
 
             <TableContainer>
