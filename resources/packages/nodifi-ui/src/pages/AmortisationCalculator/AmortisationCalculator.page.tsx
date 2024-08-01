@@ -310,31 +310,61 @@ export const AmortisationCalculator = () => {
   );
 
   useEffect(() => {
-    setValue('structuredPayments', []);
-  }, [paymentFrequency, setValue]);
+    const formWatch = watch(
+      ({ purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, balloon, brokerage }, { name, type }) => {
+        if (type !== 'change') return;
 
-  useEffect(() => {
-    const formWatch = watch(({ balloon, brokerage }, { name, type }) => {
-      if (type === 'change' && name === 'balloon.percentage') {
-        setValue('balloon.amount', ((Number(balloon?.percentage || 0) / 100) * amountRequired.value).toFixed(2));
-        return;
-      }
+        const amount = Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount);
 
-      if (type === 'change' && name === 'balloon.amount') {
-        setValue('balloon.percentage', ((Number(balloon?.amount || 0) / amountRequired.value) * 100).toFixed(2));
-        return;
-      }
+        if (
+          balloon?.method === EnumsFinancialMethod.Percentage &&
+          (name === 'balloon.percentage' ||
+            name === 'purchaseAmount' ||
+            name === 'cashDeposit' ||
+            name === 'tradeInAmount' ||
+            name === 'payoutAmount' ||
+            name === 'gstFreeAmount')
+        ) {
+          setValue('balloon.amount', ((Number(balloon?.percentage || 0) / 100) * amount).toFixed(2));
+        } else if (
+          balloon?.method === EnumsFinancialMethod.Dollar &&
+          (name === 'balloon.amount' ||
+            name === 'purchaseAmount' ||
+            name === 'cashDeposit' ||
+            name === 'tradeInAmount' ||
+            name === 'payoutAmount' ||
+            name === 'gstFreeAmount')
+        ) {
+          setValue('balloon.percentage', ((Number(balloon?.amount || 0) / amount) * 100).toFixed(2));
+        }
 
-      if (type === 'change' && name === 'brokerage.percentage') {
-        setValue('brokerage.amount', ((Number(brokerage?.percentage || 0) / 100) * amountRequired.value).toFixed(2));
-        return;
-      }
+        if (
+          brokerage?.method === EnumsFinancialMethod.Percentage &&
+          (name === 'brokerage.percentage' ||
+            name === 'purchaseAmount' ||
+            name === 'cashDeposit' ||
+            name === 'tradeInAmount' ||
+            name === 'payoutAmount' ||
+            name === 'gstFreeAmount')
+        ) {
+          setValue('brokerage.amount', ((Number(brokerage?.percentage || 0) / 100) * amount).toFixed(2));
+        } else if (
+          brokerage?.method === EnumsFinancialMethod.Dollar &&
+          (name === 'brokerage.amount' ||
+            name === 'purchaseAmount' ||
+            name === 'cashDeposit' ||
+            name === 'tradeInAmount' ||
+            name === 'payoutAmount' ||
+            name === 'gstFreeAmount')
+        ) {
+          setValue('brokerage.percentage', ((Number(brokerage?.amount || 0) / amount) * 100).toFixed(2));
+        }
 
-      if (type === 'change' && name === 'brokerage.amount') {
-        setValue('brokerage.percentage', ((Number(brokerage?.amount || 0) / amountRequired.value) * 100).toFixed(2));
-        return;
+        if (name === 'paymentFrequency') {
+          setValue('structuredPayments', []);
+        }
       }
-    });
+    );
 
     return () => formWatch.unsubscribe();
   }, [amountRequired, balloonMethod, result.amountFinancedExBrokerage, setValue, watch]);
@@ -375,26 +405,26 @@ export const AmortisationCalculator = () => {
           <Stack spacing={1} divider={<Divider />}>
             {/* NAME */}
             <Grid container spacing={2} marginY={1}>
-              <Grid xs={3}>
+              <Grid xs={12} md={3}>
                 <Stack>
                   <Typography variant="h4">Name</Typography>
                 </Stack>
               </Grid>
 
-              <Grid xs={9}>
+              <Grid xs={12} md={9}>
                 <TextField fullWidth {...register('name')} />
               </Grid>
             </Grid>
 
             {/* PRODUCT */}
             <Grid container spacing={2} marginTop={1}>
-              <Grid xs={3}>
+              <Grid xs={12} md={3}>
                 <Stack>
                   <Typography variant="h4">Product</Typography>
                 </Stack>
               </Grid>
 
-              <Grid xs={9}>
+              <Grid xs={12} md={9}>
                 <AmortisationCalculatorProduct control={control} onChangeType={handleChangeType} />
               </Grid>
             </Grid>
@@ -410,13 +440,13 @@ export const AmortisationCalculator = () => {
               type
             ) && (
               <Grid container spacing={2} marginY={1}>
-                <Grid xs={3}>
+                <Grid xs={12} md={3}>
                   <Stack>
                     <Typography variant="h4">Funding Requirements</Typography>
                   </Stack>
                 </Grid>
 
-                <Grid xs={9}>
+                <Grid xs={12} md={9}>
                   <AmortisationCalculatorFundingRequirements
                     type={type}
                     control={control}
@@ -430,13 +460,13 @@ export const AmortisationCalculator = () => {
 
             {/* LOAN DETAILS */}
             <Grid container spacing={2} marginY={1}>
-              <Grid xs={3}>
+              <Grid xs={12} md={3}>
                 <Stack>
                   <Typography variant="h4">Loan Details</Typography>
                 </Stack>
               </Grid>
 
-              <Grid xs={9}>
+              <Grid xs={12} md={9}>
                 <AmortisationCalculatorLoanDetails
                   control={control}
                   type={type}
@@ -451,13 +481,13 @@ export const AmortisationCalculator = () => {
 
             {/* FEE DETAILS */}
             <Grid container spacing={2} marginY={1}>
-              <Grid xs={3}>
+              <Grid xs={12} md={3}>
                 <Stack>
                   <Typography variant="h4">Fee Details</Typography>
                 </Stack>
               </Grid>
 
-              <Grid xs={9}>
+              <Grid xs={12} md={9}>
                 <AmortisationCalculatorFeeDetails control={control} />
               </Grid>
             </Grid>
@@ -472,13 +502,13 @@ export const AmortisationCalculator = () => {
               type
             ) && (
               <Grid container spacing={2} marginY={1}>
-                <Grid xs={3}>
+                <Grid xs={12} md={3}>
                   <Stack>
                     <Typography variant="h4">Brokerage</Typography>
                   </Stack>
                 </Grid>
 
-                <Grid xs={9}>
+                <Grid xs={12} md={9}>
                   <AmortisationCalculatorBrokerage
                     control={control}
                     type={type}
@@ -492,13 +522,13 @@ export const AmortisationCalculator = () => {
 
             {/* SUMMARY */}
             <Grid container spacing={2} marginY={1}>
-              <Grid xs={3}>
+              <Grid xs={12} md={3}>
                 <Stack>
                   <Typography variant="h4">Summary</Typography>
                 </Stack>
               </Grid>
 
-              <Grid xs={9}>
+              <Grid xs={12} md={9}>
                 <AmortisationCalculatorSummary
                   type={type}
                   effectiveRate={isNumber(results?.effectiveRate) ? `${results.effectiveRate.toFixed(2)}%` : '-'}
@@ -537,13 +567,13 @@ export const AmortisationCalculator = () => {
             {/* STRUCTURED PAYMENTS */}
             {paymentFrequency === 'Structured' && (
               <Grid container spacing={2} marginY={1}>
-                <Grid xs={3}>
+                <Grid xs={12} md={3}>
                   <Stack>
                     <Typography variant="h4">Structured Payments</Typography>
                   </Stack>
                 </Grid>
 
-                <Grid xs={9}>
+                <Grid xs={12} md={9}>
                   <TableContainer>
                     <Table
                       sx={{
@@ -712,12 +742,16 @@ export const AmortisationCalculator = () => {
                 <TableHead>
                   <StyledTableRow noCursor>
                     <TableCell>#</TableCell>
-                    <TableCell>Date</TableCell>
+                    <TableCell sx={{ minWidth: 120 }}>Date</TableCell>
                     <TableCell align={'right'}>Payment</TableCell>
                     <TableCell align={'right'}>Principal</TableCell>
                     <TableCell align={'right'}>Interest</TableCell>
-                    <TableCell align={'right'}>Remaining Principal</TableCell>
-                    <TableCell align={'right'}>Balance Inc Interest</TableCell>
+                    <TableCell align={'right'} sx={{ minWidth: 180 }}>
+                      Remaining Principal
+                    </TableCell>
+                    <TableCell align={'right'} sx={{ minWidth: 180 }}>
+                      Balance Inc Interest
+                    </TableCell>
                   </StyledTableRow>
                 </TableHead>
                 <TableBody>

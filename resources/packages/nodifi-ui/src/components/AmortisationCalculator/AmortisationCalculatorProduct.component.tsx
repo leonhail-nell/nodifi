@@ -14,7 +14,7 @@ export const AmortisationCalculatorProduct = ({ control, onChangeType }: Amortis
   return (
     <Box width={'100%'}>
       <Grid container columnSpacing={2}>
-        <Grid xs={4}>
+        <Grid xs={6} md={4}>
           <Stack>
             <FieldWrapper
               fieldId={'product'}
@@ -46,7 +46,7 @@ export const AmortisationCalculatorProduct = ({ control, onChangeType }: Amortis
           </Stack>
         </Grid>
 
-        <Grid xs={4}>
+        <Grid xs={6} md={4}>
           <FieldWrapper
             fieldId={'estimatedSettlementDate'}
             label={'Estimated Settlement Date'}

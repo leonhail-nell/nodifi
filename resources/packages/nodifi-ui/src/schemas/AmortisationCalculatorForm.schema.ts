@@ -167,7 +167,7 @@ export const amortisationCalculatorFormSchema = z
         type
       ) &&
       brokerage.method === EnumsFinancialMethod.Percentage &&
-      Number(brokerage.amount) > 100
+      Number(brokerage.percentage) > 100
     ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
