@@ -8,7 +8,7 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementFee;
 use App\Models\Application\ReferralHubAgreementTerms;
-use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
+use App\ReferralHubs\Http\Controllers\Agreement\GetReferralHubAgreementController;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;

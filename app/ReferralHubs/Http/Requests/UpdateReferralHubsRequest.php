@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ReferralHubs\Requests;
+namespace App\ReferralHubs\Http\Requests;
 
 use App\OpenApi\Concerns\ResolvesOpenApiParameters;
 use App\OpenApi\Contracts\HasOpenApiSchema;

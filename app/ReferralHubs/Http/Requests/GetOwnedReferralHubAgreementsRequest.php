@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ReferralHubs\Requests;
+namespace App\ReferralHubs\Http\Requests;
 
 use App\Http\Requests\Concerns\Paginatable;
 use App\Http\Requests\Contracts\HasPagination;

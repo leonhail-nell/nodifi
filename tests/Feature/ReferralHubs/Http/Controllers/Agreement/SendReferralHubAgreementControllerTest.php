@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
-use App\ReferralHubs\Controllers\Agreement\SendReferralHubAgreementController;
+use App\ReferralHubs\Http\Controllers\Agreement\SendReferralHubAgreementController;
 use App\ReferralHubs\Mail\SendReferralHubAgreement as SendReferralHubAgreementMailable;
 use App\User;
 use Tests\TenantedTestCase;

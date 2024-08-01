@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Application\ReferralHub;
-use App\ReferralHubs\Controllers\GetReferralHubController;
+use App\ReferralHubs\Http\Controllers\GetReferralHubController;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 

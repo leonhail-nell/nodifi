@@ -7,8 +7,8 @@ use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubFee;
 use App\Nodifi\Money\Money;
-use App\ReferralHubs\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
+use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubController;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
 

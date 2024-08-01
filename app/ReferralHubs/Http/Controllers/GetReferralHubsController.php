@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ReferralHubs\Controllers;
+namespace App\ReferralHubs\Http\Controllers;
 
 use App\Enums\ApiGroup;
 use App\Enums\AuState;
@@ -15,7 +15,7 @@ use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
 use App\ReferralHubs\Actions\GetReferralHubs;
 use App\ReferralHubs\Data\ReferralHubData;
-use App\ReferralHubs\Requests\GetReferralHubsRequest;
+use App\ReferralHubs\Http\Requests\GetReferralHubsRequest;
 use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetReferralHubsController extends Controller

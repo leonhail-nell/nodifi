@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ReferralHubs\Controllers;
+namespace App\ReferralHubs\Http\Controllers;
 
 use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;

@@ -7,7 +7,7 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
-use App\ReferralHubs\Controllers\GetOwnedReferralHubAgreementController;
+use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementController;
 use App\User;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;

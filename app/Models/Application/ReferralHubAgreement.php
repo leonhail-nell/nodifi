@@ -68,4 +68,11 @@ class ReferralHubAgreement extends Model
             ->where('referral_hub_id', $hub->id)
             ->where('group_id', $group->id);
     }
+
+    public function isActive(): bool
+    {
+        return filled($this->executed_at)
+            && is_null($this->terminated_at)
+            && is_null($this->deleted_at);
+    }
 }

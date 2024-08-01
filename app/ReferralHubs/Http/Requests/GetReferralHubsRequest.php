@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ReferralHubs\Requests;
+namespace App\ReferralHubs\Http\Requests;
 
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Http\Requests\Concerns\Paginatable;

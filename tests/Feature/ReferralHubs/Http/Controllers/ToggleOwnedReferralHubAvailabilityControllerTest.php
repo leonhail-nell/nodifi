@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Application\ReferralHub;
-use App\ReferralHubs\Controllers\ToggleOwnedReferralHubAvailabilityController;
+use App\ReferralHubs\Http\Controllers\ToggleOwnedReferralHubAvailabilityController;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 

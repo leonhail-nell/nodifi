@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHub;
-use App\ReferralHubs\Controllers\GetReferralHubsController;
+use App\ReferralHubs\Http\Controllers\GetReferralHubsController;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 

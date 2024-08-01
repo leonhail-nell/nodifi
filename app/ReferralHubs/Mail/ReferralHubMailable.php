@@ -20,7 +20,7 @@ abstract class ReferralHubMailable extends Mailable
     public function __construct(
         public ReferralHub $referralHub,
         public Group $group,
-        public ?User $requestedBy,
+        public ?User $requestedBy = null,
     ) {}
 
     protected function resolveRedirectUrl(string $urlPath = ''): string
