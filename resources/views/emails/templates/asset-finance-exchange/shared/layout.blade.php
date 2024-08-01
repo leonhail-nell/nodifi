@@ -9,7 +9,9 @@
             <div class="content-wrapper">
                 @yield('content')
                 <div class="footer">
-                    assetfinance.exchange • contact@assetfinanceexchange.com.au • 1800 000 000
+                    <a href="mailto:contact@assetfinanceexchange.com.au" target="_blank" class="no-decoration">
+                        contact@assetfinanceexchange.com.au
+                    </a>
                 </div>
             </div>
         </div>

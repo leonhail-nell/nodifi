@@ -20,7 +20,7 @@
 
 <div class="box">
     <p class="link" >
-        <a href="{{ $body['url'] }}">{{ $body['url'] }}</a>
+        <a href="{{ $body['url'] }}" class="no-decoration">{{ $body['url'] }}</a>
     </p>
     <p class="small">
         If you did not request your password to be reset you can ignore this email and your password will not be changed.

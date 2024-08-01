@@ -1,7 +1,7 @@
 <template>
   <div
     id="sideBanner"
-    class="fixed z-0 h-full w-1/4 min-w-[256px] max-w-[448px] transition-all ease-in-out xs:hidden md:relative md:block"
+    class="fixed z-0 hidden h-full w-1/4 min-w-[256px] max-w-[448px] transition-all ease-in-out md:relative md:block"
     style="background: var(--grey, #072221)"
   >
     <div class="h-full" style="background-image: url('../../../../../../assets/img/afx-background-graphic.png')">

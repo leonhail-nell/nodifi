@@ -98,6 +98,14 @@
         text-align: center;
     }
 
+    a {
+        &.no-decoration {
+            text-decoration: none;
+            color: black;
+            opacity: 60%;
+        }
+    }
+
     .footer {
         opacity: 60%;
         margin-top: 30px;
