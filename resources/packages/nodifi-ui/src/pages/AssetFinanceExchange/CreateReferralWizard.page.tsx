@@ -10,17 +10,22 @@ import {
 import { useCreateReferral, useGetReferralHubs, useStepper } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CreateReferralWizardSchemaType, createReferralWizardSchema } from '@/schemas';
-import { TypeOfEnumsReferralType } from '@/types/enums';
+import {
+  EnumsReferralHubsReferralHubLoanType,
+  TypeOfEnumsReferralHubsReferralHubLoanType,
+  TypeOfEnumsReferralType,
+} from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ChevronLeft, ChevronRight, ForwardToInbox, Send } from '@mui/icons-material';
 import { t } from 'i18next';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 export const CreateReferralWizard = () => {
   const createReferral = useCreateReferral();
   const { addNotification } = useNotifications();
-  const { items: referralHubs } = useGetReferralHubs({ perPage: 6, hasAgreement: true });
+  const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
+  const { items: referralHubs } = useGetReferralHubs({ perPage: 6, hasAgreement: true, loanType });
 
   const methods = useForm<CreateReferralWizardSchemaType>({
     defaultValues: {
@@ -64,7 +69,7 @@ export const CreateReferralWizard = () => {
 
   const { handleSubmit, trigger, watch, setError } = methods;
 
-  const { isForBusiness } = watch('createReferralForm');
+  const { isForBusiness, isNovatedLease, loanPurpose } = watch('createReferralForm');
   const { referralHubId, referralType } = watch('createReferralFormSummary');
 
   const selectedReferralHub = useMemo(
@@ -122,6 +127,26 @@ export const CreateReferralWizard = () => {
     },
   });
 
+  const updateLoanType = useCallback(() => {
+    switch (true) {
+      case isNovatedLease:
+        setLoanType(EnumsReferralHubsReferralHubLoanType.NovatedLease);
+        break;
+      case isForBusiness && loanPurpose !== '':
+        setLoanType(EnumsReferralHubsReferralHubLoanType.CommercialAsset);
+        break;
+      case isForBusiness:
+        setLoanType(EnumsReferralHubsReferralHubLoanType.BusinessFunding);
+        break;
+      case loanPurpose !== '':
+        setLoanType(EnumsReferralHubsReferralHubLoanType.ConsumerAsset);
+        break;
+      default:
+        setLoanType(EnumsReferralHubsReferralHubLoanType.PersonalLoan);
+        break;
+    }
+  }, [isForBusiness, isNovatedLease, loanPurpose]);
+
   const handleNextStep = useCallback(async () => {
     if (stepper.isLast) {
       handleSubmitWizard();
@@ -129,9 +154,10 @@ export const CreateReferralWizard = () => {
     }
 
     if (await trigger('createReferralForm')) {
+      updateLoanType();
       stepper.goToNext();
     }
-  }, [handleSubmitWizard, stepper, trigger]);
+  }, [handleSubmitWizard, stepper, trigger, updateLoanType]);
 
   const disableSubmitButton = useMemo(() => {
     return (

@@ -12,7 +12,7 @@ export const useGetReferralHubs = ({ loanType, hasAgreement, perPage }: UseGetRe
   const { client } = useHttpClientContext();
 
   return usePaginatedInfiniteScroll<App.ReferralHubs.Data.ReferralHubData>({
-    queryKey: ['useInfiniteReferralHubs', perPage],
+    queryKey: ['useInfiniteReferralHubs', perPage, loanType, hasAgreement],
     queryFn: ({ pageParam = 1 }) =>
       client.get('referral-hubs', {
         page: pageParam,

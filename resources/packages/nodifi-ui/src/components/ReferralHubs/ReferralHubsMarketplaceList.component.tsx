@@ -1,4 +1,4 @@
-import { KeyValue, LayoutGrid } from '@/components';
+import { KeyValue, LayoutGrid, PageLoader } from '@/components';
 import { useGetReferralHubs } from '@/hooks';
 import { Box, Card, CardProps, Chip, Stack, Typography, alpha, styled } from '@mui/material';
 import { marked } from 'marked';
@@ -80,7 +80,11 @@ export const ReferralHubNavigationCard = ({
 };
 
 export const ReferralHubsMarketplaceList = () => {
-  const { items, isSuccess } = useGetReferralHubs({ perPage: 6 });
+  const { items, isFetching, isSuccess } = useGetReferralHubs({ perPage: 6 });
+
+  if (isFetching) {
+    return <PageLoader isLoading />;
+  }
 
   return (
     <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
