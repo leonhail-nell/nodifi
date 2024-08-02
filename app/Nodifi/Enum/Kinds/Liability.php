@@ -32,6 +32,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self HECSHELP()
  * @method static self otherLiability()
  * @method static self outstandingTaxation()
+ * @method static self buyNowPayLater()
  * @method static bool isLiability(int|string $value = null)
  * @method static bool isCardsCredit(int|string $value = null)
  * @method static bool isCreditCard(int|string $value = null)
@@ -57,6 +58,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isHECSHELP(int|string $value = null)
  * @method static bool isOtherLiability(int|string $value = null)
  * @method static bool isOutstandingTaxation(int|string $value = null)
+ * @method static bool isBuyNowPayLater(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]

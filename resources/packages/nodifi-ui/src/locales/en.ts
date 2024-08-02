@@ -128,6 +128,7 @@ export default {
     [NodifiEnumKindsLiability.OtherLiability]: 'Other Liability',
     [NodifiEnumKindsLiability.HECSHELP]: 'HECS-HELP',
     [NodifiEnumKindsLiability.OutstandingTaxation]: 'Outstanding Taxation',
+    [NodifiEnumKindsLiability.BuyNowPayLater]: 'Buy Now Pay Later',
     [NodifiEnumKindsPurchase.MotorVehicle]: 'Motor Vehicle',
     [NodifiEnumKindsPurchase.LeisureGoods]: 'Leisure Goods',
     [NodifiEnumKindsPurchase.BoatMoared]: 'Moored Boat',
