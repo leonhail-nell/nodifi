@@ -16,7 +16,7 @@ use Spatie\LaravelPdf\PdfBuilder;
 
 class LaravelPdfGenerator implements PdfGeneratorInterface
 {
-    private const DEFAULT_PUPPETEER_ARGS = ['--disable-web-security', '--no-sandbox'];
+    private const DEFAULT_PUPPETEER_ARGS = ['--disable-web-security', '--no-sandbox', '--disable-gpu'];
 
     public function __construct(
         private PdfBuilder $pdfBuilder,
