@@ -41,6 +41,13 @@ class ReferralHubFactory extends Factory
         ]);
     }
 
+    public function onlyEnterpriseAccessible(): self
+    {
+        return $this->state(fn () => [
+            'only_enterprise_accessible' => true,
+        ]);
+    }
+
     public function closed(): self
     {
         return $this->state(fn () => [

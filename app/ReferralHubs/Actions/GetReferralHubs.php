@@ -30,7 +30,10 @@ class GetReferralHubs
             ->acceptingReferrals($user->defaultGroup)
             // Only show referral hubs that are in your "strategic partner group" for example MoneyQuest brokers
             // should only see the MoneyQuest referral hub.
-            ->when($user->defaultGroup->enterprise_id, fn (Builder $query) => $query->forEnterpriseId($user->defaultGroup))
+            ->when($user->defaultGroup->enterprise_id,
+                fn (Builder $query) => $query->forEnterpriseId($user->defaultGroup),
+                fn (Builder $query) => $query->where('only_enterprise_accessible', false)
+            )
             ->when($loanType, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanType))
             ->when($state, fn (Builder $query) => $query->whereJsonContains('states', $state))
             ->when($hasAgreement, fn (Builder $query) => $query->withAgreementWithGroup($user->defaultGroup))

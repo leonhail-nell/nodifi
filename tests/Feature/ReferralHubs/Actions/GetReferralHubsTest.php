@@ -159,6 +159,7 @@ describe(GetReferralHubs::class, function () {
 
         ReferralHub::factory()
             ->withEnterpriseIds('my-new-market')
+            ->onlyEnterpriseAccessible()
             ->open()
             ->create();
 
@@ -172,5 +173,22 @@ describe(GetReferralHubs::class, function () {
             user: $user,
         ))->toHaveCount(1)
             ->first()->enterprise_ids->toContain('my-new-market');
+    });
+
+    it('will exclude a hub if user enterprise id is not set and the hub is only enterprise specific', function () {
+        ReferralHub::factory()
+            ->open()
+            ->onlyEnterpriseAccessible()
+            ->createMany(3);
+
+        $publicHub = ReferralHub::factory()
+            ->open()
+            ->create();
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->id->toBe($publicHub->id);
     });
 });

@@ -83,6 +83,10 @@ class ReferralHub extends Resource
                 ->default(false)
                 ->required(),
 
+            Boolean::make('Only Enterprise Accessible')
+                ->default(false)
+                ->required(),
+
             Multiselect::make('Enterprise', 'enterprise_ids')
                 ->nullable()
                 ->options(Group::enterprise()->pluck('name', 'enterprise_id')),

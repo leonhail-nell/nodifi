@@ -27,6 +27,7 @@ class ReferralHub extends Model
         'available' => 'boolean',
         'supports_co_pilot' => 'boolean',
         'trigger_assister_submission' => 'boolean',
+        'only_enterprise_accessible' => 'boolean',
         'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
         'states' => AsEnumCollection::class.':'.AuState::class,
         'phone' => 'string',
