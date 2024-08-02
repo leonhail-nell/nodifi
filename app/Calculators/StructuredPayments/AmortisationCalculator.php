@@ -75,9 +75,7 @@ final readonly class AmortisationCalculator
 
     private function calculateRepaymentPeriods()
     {
-        $this->periods = CarbonPeriod::start($this->input->term->startDate, inclusive: true)
-            ->end($this->input->term->endDate, inclusive: $this->input->paymentTerm->isInAdvance())
-            ->interval($this->input->paymentFrequency->interval());
+        $this->periods = $this->input->term->periods();
 
         $this->periodCount = $this->input->periods;
         $this->firstPaymentDate = $this->periods->first();

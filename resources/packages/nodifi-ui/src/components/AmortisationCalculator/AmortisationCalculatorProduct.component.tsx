@@ -1,5 +1,5 @@
 import { DatePickerField, FieldWrapper } from '@/components';
-import { AmortisationCalculatorProductOptions, TypeOfAmortisationCalculatorType } from '@/constants';
+import { AmortisationCalculatorProductOptions, DateFormat, TypeOfAmortisationCalculatorType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { Autocomplete, Box, Stack, TextField } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -51,7 +51,13 @@ export const AmortisationCalculatorProduct = ({ control, onChangeType }: Amortis
             fieldId={'estimatedSettlementDate'}
             label={'Estimated Settlement Date'}
             renderField={(error, id) => (
-              <DatePickerField id={id} control={control} name={'estimatedSettlementDate'} error={error} />
+              <DatePickerField
+                id={id}
+                control={control}
+                name={'estimatedSettlementDate'}
+                error={error}
+                format={DateFormat.DAY_MONTH_YEAR}
+              />
             )}
           />
         </Grid>

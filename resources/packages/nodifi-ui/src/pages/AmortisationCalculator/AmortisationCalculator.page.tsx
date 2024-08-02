@@ -21,7 +21,7 @@ import {
   AmortisationCalculatorType,
   TypeOfAmortisationCalculatorType,
 } from '@/constants';
-import { useAmortisationCalculator } from '@/hooks';
+import { StructuredPaymentPeriodsRequest, useAmortisationCalculator, useStructuredPaymentPeriods } from '@/hooks';
 import {
   AmortisationCalculatorFormSchemaType,
   StructuredPaymentsFormSchemaType,
@@ -59,7 +59,9 @@ import { useParams } from 'react-router-dom';
 export const AmortisationCalculator = () => {
   const { application } = useParams();
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
+  const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
   const { data: results, isFetching, isError } = useAmortisationCalculator(formData);
+  const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
 
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule'>('configuration');
   const {
@@ -216,6 +218,7 @@ export const AmortisationCalculator = () => {
         setValue('brokerage.percentage', '');
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
+        setStructuredPayments(undefined);
       } else if (type === AmortisationCalculatorType.PersonalLoan) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
@@ -231,6 +234,7 @@ export const AmortisationCalculator = () => {
         setValue('brokerage.percentage', '');
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
+        setStructuredPayments(undefined);
       } else if (type === AmortisationCalculatorType.LeaseNovatedLease) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
@@ -285,12 +289,12 @@ export const AmortisationCalculator = () => {
   const handleAppendStructuredPayment = useCallback(() => {
     structuredPaymentsHandleSubmit(
       (data) => {
-        const periods = Array.from({ length: data.to.period - data.from.period + 1 }, (_, i) => i + 1);
+        const periods = structuredPaymentPeriods?.slice(data.from.period - 1, data.to.period) ?? [];
 
-        periods.forEach((period) => {
+        periods.forEach(({ period, formattedDate }) => {
           append({
-            period: period,
-            date: data.from.date,
+            period,
+            date: formattedDate,
             paymentAmount: data.paymentAmount,
             plusRegularRepayment: data.plusRegularRepayment,
           });
@@ -300,7 +304,7 @@ export const AmortisationCalculator = () => {
       },
       (errors) => console.warn('form errors:', errors)
     )();
-  }, [append, structuredPaymentsHandleSubmit, structuredPaymentsReset]);
+  }, [append, structuredPaymentPeriods, structuredPaymentsHandleSubmit, structuredPaymentsReset]);
 
   const handleRemoveStructuredPayment = useCallback(
     (index: number) => {
@@ -311,7 +315,21 @@ export const AmortisationCalculator = () => {
 
   useEffect(() => {
     const formWatch = watch(
-      ({ purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, balloon, brokerage }, { name, type }) => {
+      (
+        {
+          paymentFrequency,
+          estimatedSettlementDate,
+          term,
+          purchaseAmount,
+          cashDeposit,
+          tradeInAmount,
+          payoutAmount,
+          balloon,
+          brokerage,
+          paymentTerms,
+        },
+        { name, type }
+      ) => {
         if (type !== 'change') return;
 
         const amount = Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount);
@@ -362,6 +380,14 @@ export const AmortisationCalculator = () => {
 
         if (name === 'paymentFrequency') {
           setValue('structuredPayments', []);
+        }
+
+        if (paymentFrequency === 'Structured' && estimatedSettlementDate && term && paymentTerms) {
+          setStructuredPayments({
+            estimatedSettlementDate,
+            term,
+            paymentTerms,
+          });
         }
       }
     );
@@ -632,18 +658,11 @@ export const AmortisationCalculator = () => {
                                 control={structuredPaymentsControl}
                                 error={!!structuredPaymentsErrors.from || !!structuredPaymentsErrors.to}
                                 disableClearable
-                                options={[
-                                  { id: '1', period: 1, date: '1/1/2024' },
-                                  { id: '2', period: 2, date: '1/2/2024' },
-                                  { id: '3', period: 3, date: '1/3/2024' },
-                                  { id: '4', period: 4, date: '1/4/2024' },
-                                  { id: '5', period: 5, date: '1/5/2024' },
-                                  { id: '6', period: 6, date: '1/6/2024' },
-                                ]}
+                                options={structuredPaymentPeriods ?? []}
                                 getOptionLabel={(option) =>
-                                  typeof option === 'string' ? option : `${option.period} - ${option.date}`
+                                  typeof option === 'string' ? option : `${option.period} - ${option.formattedDate}`
                                 }
-                                isOptionEqualToValue={(option, value) => option.id === value.id}
+                                isOptionEqualToValue={(option, value) => option.period === value.period}
                               />
                               -
                               <AutocompleteField
@@ -653,18 +672,11 @@ export const AmortisationCalculator = () => {
                                 control={structuredPaymentsControl}
                                 error={!!structuredPaymentsErrors.from || !!structuredPaymentsErrors.to}
                                 disableClearable
-                                options={[
-                                  { id: '1', period: 1, date: '1/1/2024' },
-                                  { id: '2', period: 2, date: '1/2/2024' },
-                                  { id: '3', period: 3, date: '1/3/2024' },
-                                  { id: '4', period: 4, date: '1/4/2024' },
-                                  { id: '5', period: 5, date: '1/5/2024' },
-                                  { id: '6', period: 6, date: '1/6/2024' },
-                                ]}
+                                options={structuredPaymentPeriods ?? []}
                                 getOptionLabel={(option) =>
-                                  typeof option === 'string' ? option : `${option.period} - ${option.date}`
+                                  typeof option === 'string' ? option : `${option.period} - ${option.formattedDate}`
                                 }
-                                isOptionEqualToValue={(option, value) => option.id === value.id}
+                                isOptionEqualToValue={(option, value) => option.period === value.period}
                               />
                             </Stack>
                           </TableCell>

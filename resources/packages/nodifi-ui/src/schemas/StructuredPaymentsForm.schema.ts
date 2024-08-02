@@ -1,23 +1,17 @@
 import { z } from 'zod';
 
+const periodSchema = z.object(
+  {
+    period: z.number(),
+    formattedDate: z.string(),
+  },
+  { message: 'To and From periods are required' }
+);
+
 export const structuredPaymentsFormSchema = z
   .object({
-    from: z.object(
-      {
-        id: z.string(),
-        period: z.number(),
-        date: z.string(),
-      },
-      { message: 'To and From periods are required' }
-    ),
-    to: z.object(
-      {
-        id: z.string(),
-        period: z.number(),
-        date: z.string(),
-      },
-      { message: 'To and From periods are required' }
-    ),
+    from: periodSchema,
+    to: periodSchema,
     paymentAmount: z.string(),
     plusRegularRepayment: z.boolean(),
   })

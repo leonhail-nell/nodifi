@@ -14,12 +14,13 @@ interface AutocompleteFieldProps<
     'renderInput' | 'onChange'
   > {
   name: TName;
+  options: ReadonlyArray<Value>;
   error?: boolean;
   control: Control<TFieldValues>;
 }
 
 export const AutocompleteField = <
-  Value extends { id: string },
+  Value,
   Multiple extends boolean | undefined,
   DisableClearable extends boolean | undefined,
   FreeSolo extends boolean | undefined,
