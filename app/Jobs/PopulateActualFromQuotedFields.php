@@ -25,7 +25,7 @@ class PopulateActualFromQuotedFields implements ShouldQueue
         $this->loan->update([
             'actual_monthly_payments' => $this->loan->quoted_monthly_payments,
             'actual_payment_terms' => $this->loan->quoted_payment_terms,
-            'actual_naf' => $this->loan->quoted_naf,
+            'actual_total_amount_financed' => $this->loan->quoted_naf,
             'actual_balloon' => $this->loan->quoted_balloon,
             'actual_base_rate' => $this->loan->quoted_base_rate,
             'actual_customer_rate' => $this->loan->quoted_customer_rate,

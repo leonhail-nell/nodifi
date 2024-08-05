@@ -83,7 +83,15 @@ class NullFieldsTest extends TenantedTestCase
     ): void {
         $resource = $model::factory()->withApplication()->create();
         $attributes = collect($resource->getAttributes())
-            ->except('id', 'created_at', 'updated_at')
+            ->except(
+                'id',
+                'created_at',
+                'updated_at',
+                'origination_fee_financed',
+                'risk_fee_financed',
+                'ppsr_fee_financed',
+                'other_bank_fees_financed',
+            )
             ->asResource($resourceType);
 
         $this

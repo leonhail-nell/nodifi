@@ -716,7 +716,7 @@ it('will populate the actual field if status changed to submitted', function () 
             'selected_lender_quote_algorithm_slug' => 'nod-asset-angle',
             'actual_monthly_payments' => null,
             'actual_payment_terms' => null,
-            'actual_naf' => null,
+            'actual_total_amount_financed' => null,
             'actual_balloon' => null,
             'actual_base_rate' => null,
             'actual_customer_rate' => null,
@@ -740,7 +740,7 @@ it('will populate the actual field if status changed to submitted', function () 
     tap($application->refresh()->loan, function (Loan $loan) {
         $this->assertEquals(1234, $loan->actual_monthly_payments);
         $this->assertSame('In Arrears', $loan->actual_payment_terms);
-        $this->assertEquals(36491.0, $loan->actual_naf);
+        $this->assertEquals(36491.0, $loan->actual_total_amount_financed);
         $this->assertEquals(1234, $loan->actual_balloon);
         $this->assertEquals(3.34, $loan->actual_base_rate);
         $this->assertEquals(1.67, $loan->actual_customer_rate);
@@ -976,6 +976,20 @@ it('resolves the correct sms sender name', function () {
     expect(Application::factory()->create()->sms_sender)->toBe('Nodifi');
     expect(Application::factory()->create(['credit_officer_user_id' => User::factory()->create()->id])->sms_sender)->toBe('LMGAF');
     expect(Application::factory()->grouped(['sms_from_name' => 'ULTIMO'])->create()->sms_sender)->toBe('ULTIMO');
+});
+
+it('will calculate `actual_early_payout_date` of loan', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'actual_term_months' => 60,
+        ])
+        ->create([
+            'settlement_date' => Date::createFromDate(2024, 07, 01),
+            'actual_early_payout_date' => null,
+        ]);
+
+    expect($application->actual_early_payout_date->toDateString())
+        ->toBe(Date::createFromDate(2029, 07, 01)->setTime(0, 0)->toDateString());
 });
 
 /**

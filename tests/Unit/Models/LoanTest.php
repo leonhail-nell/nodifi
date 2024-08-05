@@ -269,16 +269,15 @@ it('updates actual naf if related fields are updated', function () {
         'actual_risk_fee' => 100,
         'actual_broker_fee' => 125,
         'actual_bank_fees' => 200,
-        'actual_naf' => 40675,
+        'actual_total_amount_financed' => 40675,
     ]);
 
-    $this->assertSame(40675.0, $loan->actual_naf);
+    $this->assertSame(40675.0, $loan->actual_total_amount_financed);
 
     $loan->update([
         'actual_ppsr_fee' => 500,
     ]);
 
-    $this->assertSame(40925.0, $loan->fresh()->actual_naf);
     $this->assertSame(40925.0, $loan->fresh()->actual_total_amount_financed);
 });
 
@@ -346,6 +345,34 @@ it('updates total commissions if related fields are updated', function () {
     expect($loan->refresh()->total_commissions)
         ->toBeFloat()
         ->toBe(7173.23);
+});
+
+it('adds amount to total_naf if _financed field is true', function () {
+    $loan = Loan::factory()->withApplication()->create([
+        'actual_required_loan_amount' => 200,
+        'actual_broker_fee' => 50,
+        'actual_bank_fees' => 50,
+        'risk_fee_financed' => true,
+        'actual_risk_fee' => 60,
+        'ppsr_fee_financed' => true,
+        'actual_ppsr_fee' => 60,
+    ]);
+
+    expect($loan->total_naf)->toBe(420.00);
+});
+
+it('will not add field amount to total_amount_financed if _financed field is false', function () {
+    $loan = Loan::factory()->withApplication()->create([
+        'actual_required_loan_amount' => 200,
+        'actual_broker_fee' => 50,
+        'actual_bank_fees' => 50,
+        'risk_fee_financed' => false,
+        'actual_risk_fee' => 60,
+        'ppsr_fee_financed' => false,
+        'actual_ppsr_fee' => 60,
+    ]);
+
+    expect($loan->total_naf)->toBe(300.00);
 });
 
 dataset('totalAmountFinancedProvider', function () {

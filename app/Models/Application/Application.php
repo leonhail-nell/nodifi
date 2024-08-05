@@ -26,6 +26,7 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Observers\Application\ApplicationObserver;
 use App\User;
+use Carbon\CarbonInterface;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -101,6 +102,7 @@ class Application extends Model
         'submitted_to_lender_date',
         'lender',
         'notes',
+        'actual_early_payout_date',
     ];
 
     /**
@@ -143,6 +145,7 @@ class Application extends Model
         'archived_at' => 'datetime',
         'referred_by_id' => 'string',
         'referred_to_id' => 'string',
+        'actual_early_payout_date' => 'date:Y-m-d',
     ];
 
     protected $dispatchesEvents = [
@@ -1400,6 +1403,14 @@ class Application extends Model
     {
         return new Attribute(
             get: fn () => $this->creditOfficer ?: $this->owner
+        );
+    }
+
+    protected function actualEarlyPayoutDate(): Attribute
+    {
+        return new Attribute(
+            get: fn (?CarbonInterface $actualEarlyPayoutDate) => $actualEarlyPayoutDate ?:
+                $this->settlement_date?->addMonths($this->loan->actual_term_months)->setTime(0, 0)
         );
     }
 }

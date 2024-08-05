@@ -6,6 +6,7 @@ namespace App\Lodata\Models;
 
 use App\Models\Application\Application as NodifiApplication;
 use App\Nodifi\Services\AppCloneService;
+use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataDate;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataGuid;
@@ -51,6 +52,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataInt64(name: 'partner_split', source: 'actual_term_months', computed: true),
     LodataInt64(name: 'risk_fee', source: 'actual_risk_fee', computed: true),
     LodataInt64(name: 'ppsr_fee', source: 'actual_ppsr_fee', computed: true),
+    LodataDateTimeOffset(name: 'actual_early_payout_date', source: 'actual_early_payout_date', computed: true),
+    LodataInt64(name: 'payout_quote', source: 'payout_quote'),
+    LodataDateTimeOffset(name: 'payout_expiry', source: 'payout_expiry'),
+    LodataInt64(name: 'actual_payout_amount', source: 'actual_payout_amount'),
+    LodataInt64(name: 'actual_other_bank_fees', source: 'actual_other_bank_fees'),
+    LodataBoolean(name: 'origination_fee_financed', source: 'origination_fee_financed'),
+    LodataBoolean(name: 'risk_fee_financed', source: 'risk_fee_financed'),
+    LodataBoolean(name: 'ppsr_fee_financed', source: 'ppsr_fee_financed'),
+    LodataBoolean(name: 'other_bank_fees_financed', source: 'other_bank_fees_financed'),
+    LodataBoolean(name: 'bank_fees_financed', source: 'bank_fees_financed'),
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
@@ -124,7 +135,16 @@ class Application extends NodifiApplication
             'actual_lender_reference',
             'actual_partner_split',
             'actual_risk_fee',
-            'actual_ppsr_fee'])
+            'actual_ppsr_fee',
+            'payout_quote',
+            'payout_expiry',
+            'actual_payout_amount',
+            'actual_other_bank_fees',
+            'origination_fee_financed',
+            'risk_fee_financed',
+            'ppsr_fee_financed',
+            'other_bank_fees_financed',
+        ])
         ) {
             return $this->loan?->getAttribute($key);
         }

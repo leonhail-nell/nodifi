@@ -86,7 +86,7 @@ class ApplicationTransformTest extends TenantedTestCase
             ->withApplication($application)
             ->create([
                 'actual_lender_id' => $lender->id,
-                'actual_naf' => 12345,
+                'actual_total_amount_financed' => 12345,
                 'actual_required_loan_amount' => 456789,
             ]);
 

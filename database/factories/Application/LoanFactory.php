@@ -70,6 +70,10 @@ class LoanFactory extends Factory
             'actual_partner_split' => $this->faker->randomFloat(),
             'actual_total_amount_financed' => $this->faker->randomFloat(),
             'lender_pepper_risk_tier' => $this->faker->randomElement(config('values.lenders.pepper.risk_tier')),
+            'origination_fee_financed' => true,
+            'risk_fee_financed' => true,
+            'ppsr_fee_financed' => true,
+            'other_bank_fees_financed' => true,
         ];
     }
 
@@ -533,7 +537,16 @@ class LoanFactory extends Factory
     {
         return $this->afterMaking(function (Loan $loan) {
             foreach (array_keys($loan->getAttributes()) as $attribute) {
-                $loan->setAttribute($attribute, null);
+                if (! in_array($attribute, [
+                    'origination_fee_financed',
+                    'risk_fee_financed',
+                    'ppsr_fee_financed',
+                    'other_bank_fees_financed',
+                ],
+                    true)
+                ) {
+                    $loan->setAttribute($attribute, null);
+                }
             }
         });
     }

@@ -13,6 +13,7 @@ use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Observers\Application\LoanObserver;
+use Exception;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -20,6 +21,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
@@ -88,7 +90,6 @@ class Loan extends Model
         'actual_customer_rate',
         'actual_base_rate',
         'actual_balloon',
-        'actual_naf',
         'actual_payment_terms',
         'actual_monthly_payments',
         'actual_term_months',
@@ -170,7 +171,6 @@ class Loan extends Model
         'actual_term_months' => 'integer',
         'actual_monthly_payments' => 'double',
         'actual_payment_terms' => 'string',
-        'actual_naf' => 'double',
         'actual_balloon' => 'double',
         'actual_base_rate' => 'double',
         'actual_customer_rate' => 'double',
@@ -383,10 +383,10 @@ class Loan extends Model
     public function totalNaf(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => array_sum([
+            get: fn () => array_sum([
                 $this->actual_required_loan_amount,
-                $this->actual_ppsr_fee,
-                $this->actual_risk_fee,
+                $this->ppsr_fee_financed ? $this->actual_ppsr_fee : 0,
+                $this->risk_fee_financed ? $this->actual_risk_fee : 0,
                 $this->actual_broker_fee,
                 $this->actual_bank_fees,
             ]) ?: null,
@@ -424,6 +424,32 @@ class Loan extends Model
     {
         return Attribute::make(
             get: fn () => Money::make($this->actual_broker_commission_inc_gst)->plus(Money::make($this->actual_broker_fee))->toFloat()
+        );
+    }
+
+    /**
+     * We have removed the duplicate field in the database but adding this fallback method just in case
+     * there's something deep and dark attempting to call this field.
+     */
+    protected function actualNaf(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                Log::warning('`Something is getting `actual_naf`: {backtrace}', [
+                    'backtrace' => (new Exception)->getTraceAsString(),
+                ]);
+
+                return $this->actual_total_amount_financed;
+            },
+            set: function (?float $actualNaf) {
+                Log::warning('`Something is setting `actual_naf`: {backtrace}', [
+                    'backtrace' => (new Exception)->getTraceAsString(),
+                ]);
+
+                $this->update([
+                    'actual_total_amount_financed' => $actualNaf,
+                ]);
+            }
         );
     }
 }
