@@ -2,38 +2,35 @@ import { CurrencyField, FieldWrapper, MaskedNumberField, PercentageField, Toggle
 import {
   AmortisationCalculatorPaymentFrequencyOptions,
   AmortisationCalculatorType,
-  AmortisationPaymentFrequencyOptionsType,
   PaymentFrequencyTermMap,
   PaymentTermsOptions,
   TypeOfAmortisationCalculatorType,
 } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { EnumsFinancialMethod, TypeOfEnumsFinancialMethod } from '@/types/enums';
+import { EnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, Box, InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useCallback } from 'react';
-import { Control, Controller, FieldErrors, UseFormRegister, UseFormTrigger } from 'react-hook-form';
+import { Control, Controller, UseFormRegister, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 
 type AmortisationCalculatorLoanDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   type: TypeOfAmortisationCalculatorType;
   register: UseFormRegister<AmortisationCalculatorFormSchemaType>;
-  errors: FieldErrors<AmortisationCalculatorFormSchemaType>;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
-  paymentFrequency: AmortisationPaymentFrequencyOptionsType;
-  balloonMethod: TypeOfEnumsFinancialMethod;
 };
 
 export const AmortisationCalculatorLoanDetails = ({
   control,
   type,
-  errors,
   trigger,
   register,
-  paymentFrequency,
-  balloonMethod,
 }: AmortisationCalculatorLoanDetailsProps) => {
+  const { errors } = useFormState({ control });
+  const balloonMethod = useWatch({ control, name: 'balloon.method' });
+  const paymentFrequency = useWatch({ control, name: 'paymentFrequency' });
+
   const wholesaleRateLabel = useCallback((type: TypeOfAmortisationCalculatorType) => {
     switch (type) {
       case AmortisationCalculatorType.ChattelMortgageSSA:

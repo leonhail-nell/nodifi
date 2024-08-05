@@ -1,11 +1,14 @@
 import { AmortisationCalculatorAction, KeyValue, LayoutGrid } from '@/components';
 import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
+import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { itemExists } from '@/utils';
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
+import { Control } from 'react-hook-form';
 
 type AmortisationCalculatorSummaryProps = {
   type: TypeOfAmortisationCalculatorType;
+  control: Control<AmortisationCalculatorFormSchemaType>;
   effectiveRate: string;
   amountFinancedExBrokerage: string;
   amountFinancedIncBrokerage: string;
@@ -29,12 +32,12 @@ type AmortisationCalculatorSummaryProps = {
   onCalculate: () => void;
   showError: boolean;
   errorMessage?: string;
-  showWarning: boolean;
   isLoading?: boolean;
 };
 
 export const AmortisationCalculatorSummary = ({
   type,
+  control,
   effectiveRate,
   amountFinancedExBrokerage,
   amountFinancedIncBrokerage,
@@ -59,7 +62,6 @@ export const AmortisationCalculatorSummary = ({
   isLoading,
   errorMessage,
   showError = false,
-  showWarning = false,
 }: AmortisationCalculatorSummaryProps) => {
   return (
     <Stack spacing={2} width={'100%'}>
@@ -243,7 +245,7 @@ export const AmortisationCalculatorSummary = ({
       </Box>
 
       <AmortisationCalculatorAction
-        showWarning={showWarning}
+        control={control}
         showError={showError}
         errorMessage={errorMessage}
         onClick={onCalculate}

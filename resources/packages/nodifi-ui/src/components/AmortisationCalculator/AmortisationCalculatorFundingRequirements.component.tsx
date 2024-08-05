@@ -3,23 +3,39 @@ import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { itemExists } from '@/utils';
 import { Divider, FormHelperText, Stack, ToggleButton, Typography } from '@mui/material';
-import { Control, FieldErrors } from 'react-hook-form';
+import currency from 'currency.js';
+import { useCallback, useMemo } from 'react';
+import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 
 export type AmortisationCalculatorFundingRequirementsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
-  errors: FieldErrors<AmortisationCalculatorFormSchemaType>;
   type: TypeOfAmortisationCalculatorType;
-  amountRequired: string;
-  onBlur: () => void;
+  trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
 };
 
 export const AmortisationCalculatorFundingRequirements = ({
   control,
   type,
-  amountRequired,
-  errors,
-  onBlur,
+  trigger,
 }: AmortisationCalculatorFundingRequirementsProps) => {
+  const { errors } = useFormState({ control });
+
+  const [purchaseAmount, cashDeposit, tradeInAmount, payoutAmount] = useWatch({
+    control,
+    name: ['purchaseAmount', 'cashDeposit', 'tradeInAmount', 'payoutAmount'],
+  });
+
+  const amountRequired = useMemo(
+    () => currency(Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)),
+    [cashDeposit, payoutAmount, purchaseAmount, tradeInAmount]
+  );
+
+  const handlePurchaseDetailsBlur = useCallback(() => {
+    if (amountRequired.format()) {
+      trigger('purchaseAmount');
+    }
+  }, [amountRequired, trigger]);
+
   return (
     <Stack divider={<Divider />} spacing={2}>
       {itemExists([AmortisationCalculatorType.RentalOperatingLease], type) && (
@@ -35,7 +51,7 @@ export const AmortisationCalculatorFundingRequirements = ({
               control={control}
               name={'purchaseAmountExGst'}
               decimalScale={2}
-              onBlur={() => onBlur?.()}
+              onBlur={() => handlePurchaseDetailsBlur()}
               error={!!errors.purchaseAmountExGst}
               placeholder={'0.00'}
               maxValue={799_999_999}
@@ -71,7 +87,7 @@ export const AmortisationCalculatorFundingRequirements = ({
             control={control}
             name={'purchaseAmount'}
             decimalScale={2}
-            onBlur={() => onBlur?.()}
+            onBlur={() => handlePurchaseDetailsBlur()}
             placeholder={'0.00'}
             maxValue={799_999_999}
           />
@@ -91,7 +107,7 @@ export const AmortisationCalculatorFundingRequirements = ({
               control={control}
               name={'gstFreeAmount'}
               decimalScale={2}
-              onBlur={() => onBlur?.()}
+              onBlur={() => handlePurchaseDetailsBlur()}
               placeholder={'0.00'}
             />
           </LayoutGridItem>
@@ -118,7 +134,7 @@ export const AmortisationCalculatorFundingRequirements = ({
               control={control}
               name={'cashDeposit'}
               decimalScale={2}
-              onBlur={() => onBlur?.()}
+              onBlur={() => handlePurchaseDetailsBlur()}
               placeholder={'0.00'}
             />
           </LayoutGridItem>
@@ -145,7 +161,7 @@ export const AmortisationCalculatorFundingRequirements = ({
               control={control}
               name={'tradeInAmount'}
               decimalScale={2}
-              onBlur={() => onBlur?.()}
+              onBlur={() => handlePurchaseDetailsBlur()}
               placeholder={'0.00'}
             />
           </LayoutGridItem>
@@ -172,7 +188,7 @@ export const AmortisationCalculatorFundingRequirements = ({
               control={control}
               name={'payoutAmount'}
               decimalScale={2}
-              onBlur={() => onBlur?.()}
+              onBlur={() => handlePurchaseDetailsBlur()}
               placeholder={'0.00'}
             />
           </LayoutGridItem>
@@ -234,7 +250,7 @@ export const AmortisationCalculatorFundingRequirements = ({
       ) && (
         <Stack direction={'row-reverse'} justifyContent={'space-between'} alignItems={'center'}>
           <Stack alignItems={'flex-end'}>
-            <Typography variant="body2">{amountRequired}</Typography>
+            <Typography variant="body2">{amountRequired.format()}</Typography>
 
             {errors.purchaseAmount && (
               <FormHelperText error sx={{ marginTop: 0.5, mx: 0 }}>

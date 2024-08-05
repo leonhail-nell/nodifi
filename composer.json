@@ -104,7 +104,7 @@
     "hammerstone/airdrop": "^0.3.0",
     "laracraft-tech/laravel-xhprof": "^1.1.0",
     "larastan/larastan": "^2.9.8",
-    "laravel/dusk": "^7.13",
+    "laravel/dusk": "^8",
     "laravel/pint": "1.17.0",
     "mockery/mockery": "^1.6.12",
     "nunomaduro/collision": "^7.10",

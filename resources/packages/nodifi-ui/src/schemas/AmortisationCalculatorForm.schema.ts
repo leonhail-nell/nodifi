@@ -53,26 +53,6 @@ export const amortisationCalculatorFormSchema = z
         plusRegularRepayment: z.boolean(),
       })
     ),
-    result: z.object({
-      amountFinancedExBrokerage: z.string(),
-      amountFinancedIncBrokerage: z.string(),
-      effectiveRate: z.string(),
-      totalAmountFinanced: z.string(),
-      regularRepayment: z.string(),
-      totalRepayments: z.string(),
-      totalInterestPayable: z.string(),
-      totalBalancePayable: z.string(),
-      claimableGst: z.string(),
-      totalAmountFinancedExBrokerage: z.string(),
-      totalAmountFinancedIncBrokerage: z.string(),
-      effectiveInterestRate: z.string(),
-      repaymentExGst: z.string(),
-      repaymentGstAmount: z.string(),
-      repaymentTotalIncGst: z.string(),
-      luxuryCarTax: z.string(),
-      nonClaimableGst: z.string(),
-      gstAmount: z.string(),
-    }),
   })
   .superRefine(({ type, purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, balloon, brokerage }, ctx) => {
     if (

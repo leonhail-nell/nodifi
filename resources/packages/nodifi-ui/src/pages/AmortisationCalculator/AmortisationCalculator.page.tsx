@@ -52,7 +52,7 @@ import {
 import Grid from '@mui/material/Unstable_Grid2';
 import currency from 'currency.js';
 import { t } from 'i18next';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -64,75 +64,46 @@ export const AmortisationCalculator = () => {
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
 
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule'>('configuration');
-  const {
-    control,
-    watch,
-    register,
-    trigger,
-    setValue,
-    reset,
-    handleSubmit,
-    clearErrors,
-    formState: { isDirty, errors, isValid },
-  } = useForm<AmortisationCalculatorFormSchemaType>({
-    resolver: zodResolver(amortisationCalculatorFormSchema),
-    mode: 'onBlur',
-    defaultValues: {
-      name: 'Loan Calculator',
-      type: AmortisationCalculatorType.ChattelMortgageSSA,
-      estimatedSettlementDate: new Date(),
-      purchaseAmount: '',
-      cashDeposit: '',
-      tradeInAmount: '',
-      payoutAmount: '',
-      paymentTerms: 'In Arrears',
-      term: '60',
-      paymentFrequency: 'Monthly',
-      wholesaleRate: '6.00',
-      fuelEfficient: false,
-      isCarLoan: false,
-      isGstExempt: false,
-      gstFreeAmount: '',
-      loanReason: '',
-      lctApplies: false,
-      purchaseAmountExGst: '',
-      balloon: {
-        method: EnumsFinancialMethod.Dollar,
-        amount: '',
-        percentage: '',
+  const { control, watch, register, trigger, setValue, reset, handleSubmit, clearErrors } =
+    useForm<AmortisationCalculatorFormSchemaType>({
+      resolver: zodResolver(amortisationCalculatorFormSchema),
+      mode: 'onBlur',
+      defaultValues: {
+        name: 'Loan Calculator',
+        type: AmortisationCalculatorType.ChattelMortgageSSA,
+        estimatedSettlementDate: new Date(),
+        purchaseAmount: '',
+        cashDeposit: '',
+        tradeInAmount: '',
+        payoutAmount: '',
+        paymentTerms: 'In Arrears',
+        term: '60',
+        paymentFrequency: 'Monthly',
+        wholesaleRate: '6.00',
+        fuelEfficient: false,
+        isCarLoan: false,
+        isGstExempt: false,
+        gstFreeAmount: '',
+        loanReason: '',
+        lctApplies: false,
+        purchaseAmountExGst: '',
+        balloon: {
+          method: EnumsFinancialMethod.Dollar,
+          amount: '',
+          percentage: '',
+        },
+        upfrontFees: '',
+        financedFees: '',
+        monthlyFee: '',
+        brokerage: {
+          method: EnumsFinancialMethod.Dollar,
+          amount: '',
+          percentage: '',
+        },
+        itcApplies: false,
+        structuredPayments: [],
       },
-      upfrontFees: '',
-      financedFees: '',
-      monthlyFee: '',
-      brokerage: {
-        method: EnumsFinancialMethod.Dollar,
-        amount: '',
-        percentage: '',
-      },
-      itcApplies: false,
-      result: {
-        amountFinancedExBrokerage: '',
-        amountFinancedIncBrokerage: '',
-        effectiveRate: '',
-        regularRepayment: '',
-        totalRepayments: '',
-        totalInterestPayable: '',
-        totalAmountFinanced: '',
-        totalBalancePayable: '',
-        claimableGst: '',
-        totalAmountFinancedExBrokerage: '',
-        totalAmountFinancedIncBrokerage: '',
-        effectiveInterestRate: '',
-        repaymentExGst: '',
-        repaymentGstAmount: '',
-        repaymentTotalIncGst: '',
-        luxuryCarTax: '',
-        nonClaimableGst: '',
-        gstAmount: '',
-      },
-      structuredPayments: [],
-    },
-  });
+    });
 
   const {
     control: structuredPaymentsControl,
@@ -158,42 +129,12 @@ export const AmortisationCalculator = () => {
     name: 'structuredPayments',
   });
 
-  const [
-    type,
-    wholesaleRate,
-    paymentFrequency,
-    balloonMethod,
-    brokerageMethod,
-    purchaseAmount,
-    cashDeposit,
-    tradeInAmount,
-    payoutAmount,
-    result,
-    brokerageAmount,
-  ] = watch([
+  const [type, wholesaleRate, paymentFrequency, brokerageAmount] = watch([
     'type',
     'wholesaleRate',
     'paymentFrequency',
-    'balloon.method',
-    'brokerage.method',
-    'purchaseAmount',
-    'cashDeposit',
-    'tradeInAmount',
-    'payoutAmount',
-    'result',
     'brokerage.amount',
   ]);
-
-  const amountRequired = useMemo(
-    () => currency(Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)),
-    [cashDeposit, payoutAmount, purchaseAmount, tradeInAmount]
-  );
-
-  const handlePurchaseDetailsBlur = useCallback(() => {
-    if (amountRequired) {
-      trigger('purchaseAmount');
-    }
-  }, [trigger, amountRequired]);
 
   const handleChangeType = useCallback(
     (type: TypeOfAmortisationCalculatorType) => {
@@ -393,7 +334,7 @@ export const AmortisationCalculator = () => {
     );
 
     return () => formWatch.unsubscribe();
-  }, [amountRequired, balloonMethod, result.amountFinancedExBrokerage, setValue, watch]);
+  }, [setValue, watch]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false} sx={{ marginBottom: 16 }}>
@@ -473,13 +414,7 @@ export const AmortisationCalculator = () => {
                 </Grid>
 
                 <Grid xs={12} md={9}>
-                  <AmortisationCalculatorFundingRequirements
-                    type={type}
-                    control={control}
-                    errors={errors}
-                    amountRequired={amountRequired.format()}
-                    onBlur={handlePurchaseDetailsBlur}
-                  />
+                  <AmortisationCalculatorFundingRequirements type={type} control={control} trigger={trigger} />
                 </Grid>
               </Grid>
             )}
@@ -497,9 +432,6 @@ export const AmortisationCalculator = () => {
                   control={control}
                   type={type}
                   register={register}
-                  errors={errors}
-                  balloonMethod={balloonMethod}
-                  paymentFrequency={paymentFrequency}
                   trigger={trigger}
                 />
               </Grid>
@@ -535,13 +467,7 @@ export const AmortisationCalculator = () => {
                 </Grid>
 
                 <Grid xs={12} md={9}>
-                  <AmortisationCalculatorBrokerage
-                    control={control}
-                    type={type}
-                    brokerageMethod={brokerageMethod}
-                    errors={errors}
-                    trigger={trigger}
-                  />
+                  <AmortisationCalculatorBrokerage control={control} type={type} trigger={trigger} />
                 </Grid>
               </Grid>
             )}
@@ -557,6 +483,7 @@ export const AmortisationCalculator = () => {
               <Grid xs={12} md={9}>
                 <AmortisationCalculatorSummary
                   type={type}
+                  control={control}
                   effectiveRate={isNumber(results?.effectiveRate) ? `${results.effectiveRate.toFixed(2)}%` : '-'}
                   amountFinancedExBrokerage={results?.amountFinancedExBrokerage.currency ?? '-'}
                   amountFinancedIncBrokerage={results?.amountFinancedIncBrokerage.currency ?? '-'}
@@ -580,9 +507,8 @@ export const AmortisationCalculator = () => {
                   nonClaimableGst={results?.nonClaimableGst.currency ?? '-'}
                   gstAmount={results?.gstAmount.currency ?? '-'}
                   onCalculate={handleCalculate}
-                  showError={!isValid || isError}
+                  showError={isError}
                   errorMessage={isError ? t('serverError', { ns: 'amortisationCalculator' }) : undefined}
-                  showWarning={isDirty}
                   isLoading={isFetching}
                 />
               </Grid>
@@ -742,10 +668,10 @@ export const AmortisationCalculator = () => {
         {tab === 'repayment-schedule' && (
           <Stack mt={2} spacing={2}>
             <AmortisationCalculatorAction
-              showWarning={isDirty}
+              control={control}
               onClick={handleCalculate}
               isLoading={isFetching}
-              showError={!isValid || isError}
+              showError={isError}
               errorMessage={isError ? t('serverError', { ns: 'amortisationCalculator' }) : undefined}
             />
 

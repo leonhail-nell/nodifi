@@ -1,27 +1,22 @@
 import { CurrencyField, FieldWrapper, PercentageField, ToggleButtonField } from '@/components';
 import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { EnumsFinancialMethod, TypeOfEnumsFinancialMethod } from '@/types/enums';
+import { EnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Box, Stack, ToggleButton } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
-import { Control, FieldErrors, UseFormTrigger } from 'react-hook-form';
+import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 
 type AmortisationCalculatorBrokerageProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   type: TypeOfAmortisationCalculatorType;
-  errors: FieldErrors<AmortisationCalculatorFormSchemaType>;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
-  brokerageMethod: TypeOfEnumsFinancialMethod;
 };
 
-export const AmortisationCalculatorBrokerage = ({
-  control,
-  type,
-  errors,
-  trigger,
-  brokerageMethod,
-}: AmortisationCalculatorBrokerageProps) => {
+export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: AmortisationCalculatorBrokerageProps) => {
+  const { errors } = useFormState({ control });
+  const brokerageMethod = useWatch({ control, name: 'brokerage.method' });
+
   return (
     <Box width={'100%'}>
       <Grid container columnSpacing={2}>
