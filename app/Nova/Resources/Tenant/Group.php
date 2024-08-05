@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Enums\Crm;
 use App\Models\Application as Models;
 use App\Nova\Resource;
 use Laravel\Nova\Fields\ID;
@@ -30,6 +31,13 @@ class Group extends Resource
             ID::make()->sortable(),
 
             Text::make('Name')
+                ->sortable(),
+
+            Select::make('CRM')
+                ->options(array_flip(Crm::options()))
+                ->displayUsingLabels()
+                ->nullable()
+                ->searchable()
                 ->sortable(),
 
             Text::make('MyCRM ID')
