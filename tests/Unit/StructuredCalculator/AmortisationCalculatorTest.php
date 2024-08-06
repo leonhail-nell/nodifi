@@ -55,6 +55,19 @@ describe(AmortisationCalculator::class, function () {
         'Advance' => [fn () => PaymentTerm::inAdvance(), 0.0974633],
     ]);
 
+    it('accounts for financed fees when calculating effective rate', function () {
+        $input = new Input(
+            fundingAmount: Money::make(65_000),
+            balloonMethod: FinancialMethod::Dollar,
+            balloonAmount: Money::make(10_000),
+            brokerageAmount: Money::make(2_000),
+            financedFees: Money::make(250),
+            annualInterestRate: 8.54,
+        );
+
+        expect(new AmortisationCalculator($input))->effectiveRate->toFloat()->toBe(0.0970696);
+    });
+
     /**
      * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
      */

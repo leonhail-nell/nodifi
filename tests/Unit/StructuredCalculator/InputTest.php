@@ -46,10 +46,10 @@ describe(Input::class, function () {
             ->totalFinancedAmount->toEqual(Money::make(70_000));
     });
 
-    it('accounts for upfront fees when calculating total financed amount', function () {
+    it('accounts for financed fees when calculating total financed amount', function () {
         expect(new Input(
             fundingAmount: Money::make(65_000),
-            upfrontFees: Money::make(250),
+            financedFees: Money::make(250),
         ))
             ->financedAmountExBrokerage->toEqual(Money::make(65_250))
             ->totalFinancedAmount->toEqual(Money::make(65_250));

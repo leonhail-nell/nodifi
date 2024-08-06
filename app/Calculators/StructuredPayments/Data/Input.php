@@ -174,7 +174,7 @@ final readonly class Input
         $this->financedAmountExBrokerage = $this->fundingAmount
             ->add(
                 $this->payoutAmount,
-                $this->upfrontFees,
+                $this->financedFees,
             )
             ->minus($this->depositAmount)
             ->minus($this->tradeInAmount);
