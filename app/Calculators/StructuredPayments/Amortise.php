@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments;
 
+use App\Calculators\StructuredPayments\Amortisation\Balanced;
+use App\Calculators\StructuredPayments\Amortisation\Standard;
 use App\Calculators\StructuredPayments\Data\FixedPayment;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -33,7 +35,7 @@ abstract class Amortise
 
     protected RationalMoney $runningBalance;
 
-    protected RationalMoney $standardPayment;
+    protected RationalMoney $balancedPayment;
 
     protected RationalMoney $totalFinancedAmount;
 
@@ -42,7 +44,7 @@ abstract class Amortise
         public Collection $schedule = new Collection,
     ) {
         $this->interestRatePerPeriod = $this->calculator->input->interestRatePerPeriod;
-        $this->standardPayment = $this->calculator->standardPayment->toRational();
+        $this->balancedPayment = $this->calculator->balancedPayment->toRational();
         $this->paymentTerm = $this->calculator->input->paymentTerm;
         $this->balloon = $this->calculator->input->balloon;
         $this->totalFinancedAmount = $this->calculator->input->totalFinancedAmount->toRational();
@@ -53,8 +55,18 @@ abstract class Amortise
     public static function forCalculator(AmortisationCalculator $calculator): self
     {
         return match (true) {
-            $calculator->input->paymentTerm->isInArrears() => new AmortiseInArrears($calculator),
-            $calculator->input->paymentTerm->isInAdvance() => new AmortiseInAdvance($calculator),
+            $calculator->hasAdditionalPayments() && $calculator->input->paymentTerm->isInArrears() => new Balanced\InArrears(
+                calculator: $calculator,
+                schedule: (new Standard\InArrears($calculator))->calculate(),
+                additionalPayments: $calculator->input->additionalPayments,
+            ),
+            $calculator->hasAdditionalPayments() && $calculator->input->paymentTerm->isInAdvance() => new Balanced\InAdvance(
+                calculator: $calculator,
+                schedule: (new Standard\InAdvance($calculator))->calculate(),
+                additionalPayments: $calculator->input->additionalPayments,
+            ),
+            $calculator->input->paymentTerm->isInArrears() => new Standard\InArrears($calculator),
+            $calculator->input->paymentTerm->isInAdvance() => new Standard\InAdvance($calculator),
         };
     }
 
@@ -120,7 +132,7 @@ abstract class Amortise
             return;
         }
 
-        $this->runningBalance = $this->runningBalance->minus($this->standardPayment);
+        $this->runningBalance = $this->runningBalance->minus($this->balancedPayment);
     }
 
     private function isLastArrearsPayment(int $period): bool

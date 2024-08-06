@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Calculators\StructuredPayments;
+namespace App\Calculators\StructuredPayments\Amortisation\Standard;
 
+use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Money\RationalMoney;
 use Carbon\CarbonInterface;
 
-class AmortiseInAdvance extends Amortise
+class InAdvance extends Amortise
 {
     protected function calculateRemainingPrincipal(): RationalMoney
     {
@@ -25,7 +26,7 @@ class AmortiseInAdvance extends Amortise
         $principal = $this->calculatePrincipal();
         $interest = $this->calculateInterest();
 
-        $this->remainingPrincipal = $this->totalFinancedAmount->minus($this->standardPayment);
+        $this->remainingPrincipal = $this->totalFinancedAmount->minus($this->balancedPayment);
 
         return new ScheduledPayment(
             period: 1,
@@ -41,7 +42,7 @@ class AmortiseInAdvance extends Amortise
     protected function lastPayment(CarbonInterface $paymentDate): ScheduledPayment
     {
         $principal = $this->remainingPrincipal;
-        $interest = $this->runningBalance->minus($this->remainingPrincipal);
+        $interest = $this->balloon->amount->toRational()->minus($this->remainingPrincipal);
 
         return new ScheduledPayment(
             period: $this->currentPeriod,
@@ -59,7 +60,7 @@ class AmortiseInAdvance extends Amortise
         $principal = $this->calculatePrincipal();
         $interest = $this->calculateInterest();
 
-        $this->remainingPrincipal = $this->remainingPrincipal->minus($this->standardPayment);
+        $this->remainingPrincipal = $this->remainingPrincipal->minus($this->balancedPayment);
 
         return new ScheduledPayment(
             period: $this->currentPeriod,

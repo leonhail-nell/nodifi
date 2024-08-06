@@ -14,6 +14,7 @@ use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 
 final readonly class Input
 {
@@ -28,6 +29,8 @@ final readonly class Input
     public BigDecimal $balloonPercentage;
 
     public BigDecimal $brokeragePercentage;
+
+    public Money $goalSeekValue;
 
     public Money $financedAmountExBrokerage;
 
@@ -76,6 +79,8 @@ final readonly class Input
 
         public FinancialMethod $brokerageMethod = FinancialMethod::Dollar,
         public Money $brokerageAmount = new Money(0),
+
+        public Collection $additionalPayments = new Collection,
     ) {
         $this->balloonPercentage = BigDecimal::of($balloonPercentage);
         $this->brokeragePercentage = BigDecimal::of($brokeragePercentage);
@@ -87,6 +92,12 @@ final readonly class Input
         $this->calculateFinancedBrokerage();
         $this->calculateTotalFinancedAmount();
         $this->calculateBalloon();
+
+        $this->goalSeekValue = $this->paymentTerm->isInAdvance()
+            ? $this->balloon->amount->toRational()->dividedBy(
+                $this->interestRatePerPeriod->plus(1)
+            )->toMoney()
+            : $this->balloon->amount;
     }
 
     public static function fromCalculateStructuredPaymentsRequest(CalculateStructuredPaymentsRequest $request)
@@ -111,6 +122,7 @@ final readonly class Input
             itcApplicable: $request->boolean('itcApplies'),
             brokerageMethod: $request->enum('brokerage.method', FinancialMethod::class),
             brokerageAmount: Money::make($request->float('brokerage.amount')),
+            additionalPayments: $request->collect('structuredPayments'),
         );
     }
 

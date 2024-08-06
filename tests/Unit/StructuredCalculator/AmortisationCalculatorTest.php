@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Calculators\StructuredPayments\Amortisation\Standard\InAdvance;
+use App\Calculators\StructuredPayments\Amortisation\Standard\InArrears;
 use App\Calculators\StructuredPayments\AmortisationCalculator;
+use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Enums\FinancialMethod;
@@ -18,7 +21,7 @@ describe(AmortisationCalculator::class, function () {
      * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
      */
     it('can calculate the standard payment amount', function (callable $paymentTerm, float $payment) {
-        $input = amortisationStructuredInput(
+        $input = standardAmortisationInput(
             paymentTerm: $paymentTerm(),
         );
 
@@ -26,7 +29,9 @@ describe(AmortisationCalculator::class, function () {
             input: $input
         );
 
-        expect($calculator->standardPayment)->toFloat()->toEqual($payment);
+        expect($calculator)
+            ->balancedPayment->toFloat()->toEqual($payment)
+            ->standardPayment->toFloat()->toEqual($payment);
     })->with([
         'Arrears' => [fn () => PaymentTerm::inArrears(), 1241.71],
         'Advance' => [fn () => PaymentTerm::inAdvance(), 1232.94],
@@ -36,7 +41,7 @@ describe(AmortisationCalculator::class, function () {
      * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
      */
     it('can calculate the effective rate', function (callable $paymentTerm, float $effectiveRate) {
-        $input = amortisationStructuredInput(
+        $input = standardAmortisationInput(
             paymentTerm: $paymentTerm(),
         );
 
@@ -60,7 +65,7 @@ describe(AmortisationCalculator::class, function () {
     ) {
         test()->travelTo('2024-07-24');
 
-        $input = amortisationStructuredInput(paymentTerm: $paymentTerm());
+        $input = standardAmortisationInput(paymentTerm: $paymentTerm());
 
         $calculator = new AmortisationCalculator(
             input: $input
@@ -77,7 +82,7 @@ describe(AmortisationCalculator::class, function () {
     it('can calculate the amortisation schedule for payments in arrears', function () {
         test()->travelTo('2024-07-24');
 
-        $input = amortisationStructuredInput();
+        $input = standardAmortisationInput();
 
         $calculator = new AmortisationCalculator(
             input: $input
@@ -114,7 +119,7 @@ describe(AmortisationCalculator::class, function () {
             ->toBeInstanceOf(ScheduledPayment::class)
             ->period->toBe(60)
             ->date->toDateString()->toBe('2029-07-24')
-            ->remainingPrincipal->toEqual(Money::make(9_999.97))
+            ->remainingPrincipal->toEqual(Money::make(10_000))
             ->principal->toEqual(Money::make(1_162.27))
             ->interest->toEqual(Money::make(79.44))
             ->amount->toEqual(Money::make(11_241.71))
@@ -124,7 +129,7 @@ describe(AmortisationCalculator::class, function () {
     it('can calculate the amortisation schedule for payments in advance', function () {
         test()->travelTo('2024-07-24');
 
-        $input = amortisationStructuredInput(
+        $input = standardAmortisationInput(
             paymentTerm: PaymentTerm::inAdvance()
         );
 
@@ -194,7 +199,7 @@ describe(AmortisationCalculator::class, function () {
         test()->travelTo('2024-07-23');
 
         $calculator = new AmortisationCalculator(
-            input: amortisationStructuredInput(
+            input: standardAmortisationInput(
                 periods: $periods,
                 frequency: $frequency(),
                 paymentTerm: $paymentTerm(),
@@ -220,9 +225,31 @@ describe(AmortisationCalculator::class, function () {
         'Half-Yearly - Advance' => [fn () => Frequency::halfYearly(), 2, 2, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
         'Annually - Advance' => [fn () => Frequency::annual(), 1, 1, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
     ]);
+
+    it('uses the correct amortisation strategy for arrears payments', function () {
+        test()->travelTo('2024-08-01');
+
+        $input = StandardAmortisationInput(
+            paymentTerm: PaymentTerm::inArrears(),
+        );
+
+        expect(Amortise::forCalculator(new AmortisationCalculator($input)))
+            ->toBeInstanceOf(InArrears::class);
+    });
+
+    it('uses the correct amortisation strategy for aedvance payments', function () {
+        test()->travelTo('2024-08-01');
+
+        $input = StandardAmortisationInput(
+            paymentTerm: PaymentTerm::inAdvance(),
+        );
+
+        expect(Amortise::forCalculator(new AmortisationCalculator($input)))
+            ->toBeInstanceOf(InAdvance::class);
+    });
 });
 
-function amortisationStructuredInput(
+function standardAmortisationInput(
     int $periods = 60,
     Frequency $frequency = new Frequency('monthly'),
     PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),

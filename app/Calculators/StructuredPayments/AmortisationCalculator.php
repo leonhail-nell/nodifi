@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments;
 
+use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
@@ -14,11 +15,14 @@ use Carbon\CarbonPeriod;
 use Illuminate\Support\Collection;
 use MathPHP\Finance;
 
-final readonly class AmortisationCalculator
+class AmortisationCalculator
 {
     public const int PRECISION = 7;
 
     public const int SCALE = 7;
+
+    /** @var \Illuminate\Support\Collection<\App\Calculators\StructuredPayments\Data\AdditionalPayment> */
+    public Collection $additionalPayments;
 
     public BigDecimal $effectiveRate;
 
@@ -37,14 +41,38 @@ final readonly class AmortisationCalculator
 
     public Money $totalAmountPayable;
 
+    /**
+     * @param \Illuminate\Support\Collection<\App\Calculators\StructuredPayments\Data\AdditionalPayment>
+     */
     public function __construct(
         public Input $input,
+        public Money $balancedPayment = new Money(0),
     ) {
+        $this->aggregateAdditionalPayments();
         $this->calculateRepaymentPeriods();
         $this->calculateStandardPayment();
         $this->calculateEffectiveRate();
         $this->calculateTotalAmountPayable();
         $this->calculateAmortisationSchedule();
+    }
+
+    public function hasAdditionalPayments(): bool
+    {
+        return $this->additionalPayments->isNotEmpty();
+    }
+
+    private function aggregateAdditionalPayments()
+    {
+        $this->additionalPayments = $this->input->additionalPayments
+            ->groupBy('period')
+            ->map(fn (Collection $payments, int $period) => new AdditionalPayment(
+                period: $period,
+                date: $payments->first()->date,
+                amount: $payments->reduce(
+                    fn (Money $carry, AdditionalPayment $payment) => $carry->plus($payment->amount), Money::make(0)
+                ),
+            ))
+            ->values();
     }
 
     private function calculateAmortisationSchedule(): void
@@ -54,7 +82,7 @@ final readonly class AmortisationCalculator
 
     private function calculateEffectiveRate()
     {
-        if ($this->standardPayment->isZero()) {
+        if ($this->balancedPayment->isZero()) {
             $this->effectiveRate = BigDecimal::zero()->toScale(5);
 
             return;
@@ -62,7 +90,7 @@ final readonly class AmortisationCalculator
 
         $rate = Finance::rate(
             periods: $this->periodCount,
-            payment: $this->standardPayment->toFloat(),
+            payment: $this->balancedPayment->toFloat(),
             present_value: $this->input->financedAmountExBrokerage->negated()->toFloat(),
             future_value: $this->input->balloon->amount->toFloat(),
             beginning: $this->input->paymentTerm->isInAdvance(),
@@ -91,11 +119,15 @@ final readonly class AmortisationCalculator
             future_value: $this->input->balloon->amount->toFloat(),
             beginning: $this->input->paymentTerm->isInAdvance(),
         ));
+
+        if ($this->balancedPayment->isZero()) {
+            $this->balancedPayment = $this->standardPayment;
+        }
     }
 
-    private function calculateTotalAmountPayable(): void
+    protected function calculateTotalAmountPayable(): void
     {
-        $this->totalAmountPayable = $this->standardPayment
+        $this->totalAmountPayable = $this->balancedPayment
             ->multipliedBy($this->periodCount)
             ->plus($this->input->balloon->amount);
     }

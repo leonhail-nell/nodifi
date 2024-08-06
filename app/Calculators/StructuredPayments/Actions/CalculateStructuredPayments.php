@@ -25,7 +25,7 @@ class CalculateStructuredPayments
             amountFinancedExBrokerage: $calculator->input->financedAmountExBrokerage,
             amountFinancedIncBrokerage: $calculator->input->totalFinancedAmount,
             totalAmountFinanced: $calculator->input->totalFinancedAmount,
-            regularPayment: $calculator->standardPayment,
+            regularPayment: $calculator->balancedPayment,
             totalAmountFinancedExBrokerage: $calculator->input->financedAmountExBrokerage,
             totalAmountFinancedIncBrokerage: $calculator->input->totalFinancedAmount,
             schedule: $calculator->schedule,

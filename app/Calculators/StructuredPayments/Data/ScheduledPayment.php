@@ -12,6 +12,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 final class ScheduledPayment extends Data
 {
+    public AdditionalPayment $additionalPayment;
+
     public function __construct(
         public int $period,
         public CarbonInterface $date,
@@ -20,5 +22,8 @@ final class ScheduledPayment extends Data
         public Money $interest = new Money(0),
         public Money $runningBalance = new Money(0),
         public Money $amount = new Money(0),
-    ) {}
+        ?AdditionalPayment $additionalPayment = null,
+    ) {
+        $this->additionalPayment = $additionalPayment ?: AdditionalPayment::none($period, $date);
+    }
 }
