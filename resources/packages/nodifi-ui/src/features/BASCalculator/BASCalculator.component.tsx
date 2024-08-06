@@ -20,7 +20,7 @@ export const BASCalculator = () => {
   }, [handleExport, getValues, isLoading]);
 
   return (
-    <PageContainer size={'lg'}>
+    <PageContainer>
       <PageHeader>
         <PageTitle title="BAS Profit Calculator" actions={pageTitleActions} />
       </PageHeader>

@@ -9,7 +9,7 @@ defineProps<{
 </script>
 
 <template>
-  <Head title="Tools" />
+  <Head title="Nodifi Tools" />
 
   <ReactWrapper :token="nodifiCloudAccessToken" :component="NodifiTools" />
 </template>

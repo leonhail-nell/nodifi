@@ -1,4 +1,3 @@
-import { equifaxReports } from '@/components';
 import { BaseProvider } from '@/providers';
 import { http, HttpResponse } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
@@ -27,18 +26,38 @@ describe('NodifiTools SalesForce Embed', () => {
       http.get('http://localhost/users/current-user', () => {
         return HttpResponse.json(userData);
       }),
-      http.get('http://localhost/equifax', () => {
-        return HttpResponse.json(equifaxReports);
-      }),
-      http.get('http://localhost/equifax/group/check', () => {
-        return HttpResponse.json({ enabled: false });
-      }),
-      http.patch('http://localhost/equifax/group/enable', () => {
-        return HttpResponse.json({ enabled: true });
-      }),
-      http.patch('http://localhost/equifax/group/disable', () => {
-        return HttpResponse.json({ enabled: false });
-      }),
+    ]);
+  });
+
+  beforeEach(() => {
+    return cy.mount(<WrappedComponent />);
+  });
+
+  it('renders with each navigation card visible for the Broker Hub section', () => {
+    cy.contains('Broker Hub').should('exist');
+    cy.get('#assetFinanceLink').should('exist');
+    cy.get('#commercialFinanceLink').should('exist');
+    cy.get('#lenderResoucesLink').should('exist');
+    cy.get('#brokerResources').should('exist');
+  });
+
+  it('renders with each navigation card visible for the Account Management section', () => {
+    cy.contains('Account Management').should('exist');
+    cy.get('#editMyAccount').should('exist');
+  });
+});
+
+describe('NodifiTools', () => {
+  const WrappedComponent = () => (
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
+      <MemoryRouter initialEntries={['/tools']}>
+        <NodifiTools />
+      </MemoryRouter>
+    </BaseProvider>
+  );
+
+  before(() => {
+    cy.mockEndpoint([
       http.get('http://localhost/users/current-user', () => {
         return HttpResponse.json(userData);
       }),
@@ -67,17 +86,35 @@ describe('NodifiTools SalesForce Embed', () => {
     return cy.mount(<WrappedComponent />);
   });
 
-  it('renders with each navigation card visible for the Tools section', () => {
-    cy.contains('Tools').should('exist');
-    cy.get('#glassGuide').should('exist');
+  it('does not render the Broker Hub section if not embed', () => {
+    cy.contains('Broker Hub').should('not.exist');
+    cy.get('#assetFinanceLink').should('not.exist');
+    cy.get('#commercialFinanceLink').should('not.exist');
+    cy.get('#lenderResoucesLink').should('not.exist');
+    cy.get('#brokerResources').should('not.exist');
+  });
+
+  it('does not render the Account Management section if not embed', () => {
+    cy.contains('Account Management').should('not.exist');
+    cy.get('#editMyAccount').should('not.exist');
+  });
+
+  it('renders with each navigation card visible for the General Tools section', () => {
+    cy.contains('General Tools').should('exist');
+    cy.get('#quoteTool').should('exist');
     cy.get('#abnLookup').should('exist');
+    cy.get('#glassGuide').should('exist');
+  });
+
+  it('renders with each navigation card visible for the Consumer Lending section', () => {
+    cy.contains('Consumer Lending').should('exist');
     cy.get('#servicingCalculator').should('exist');
-    cy.get('#equifaxReports').should('exist');
     cy.get('#payCalculator').should('exist');
-    cy.get('#propertyDevelopmentFundingWorksheet').should('exist');
-    cy.get('#weightedAverageLeaseCalculator').should('exist');
-    cy.get('#statementOfPosition').should('exist');
-    cy.get('#basCalculator').should('exist');
+  });
+
+  it('renders with each navigation card visible for the Commercial Tools section', () => {
+    cy.contains('Commercial Tools').should('exist');
+    cy.get('#simpleKyc').should('exist');
   });
 
   it('can navigate to the glassguide once its navigation card clicked', () => {
@@ -89,6 +126,24 @@ describe('NodifiTools SalesForce Embed', () => {
     cy.contains('Model').should('exist');
     cy.contains('Variant').should('exist');
     cy.contains('Select Vehicle').should('exist');
+  });
+
+  it('can navigate to the quote tool once navigation card clicked', () => {
+    cy.get('#quoteTool').should('exist');
+    cy.get('#quoteTool').click();
+
+    cy.contains('Quote Estimates').should('exist');
+    cy.contains('Quote Wizard').should('exist');
+  });
+
+  it('can navigate to the pay calculator once its navigation card clicked', () => {
+    cy.get('#payCalculator').should('exist');
+    cy.get('#payCalculator').click();
+
+    cy.contains('Financial Year').should('exist');
+    cy.contains('Pay Period Ending').should('exist');
+    cy.contains('Pay Frequency').should('exist');
+    cy.contains('Year To Date Income').should('exist');
   });
 
   it('can navigate to the abn lookup once navigation card clicked', () => {
@@ -109,56 +164,19 @@ describe('NodifiTools SalesForce Embed', () => {
     cy.contains('Residential Status').should('exist');
   });
 
-  it('can navigate to the equifax reports once its navigation card clicked', () => {
-    cy.get('#equifaxReports').should('exist');
-    cy.get('#equifaxReports').click();
+  it('can navigate to the simple kyc once navigation card clicked', () => {
+    cy.get('#simpleKyc').should('exist');
+    cy.get('#simpleKyc').click();
 
-    cy.contains('Reports').should('exist');
-  });
-
-  it('can navigate to the pay calculator once its navigation card clicked', () => {
-    cy.get('#payCalculator').should('exist');
-    cy.get('#payCalculator').click();
-
-    cy.contains('Financial Year').should('exist');
-    cy.contains('Pay Period Ending').should('exist');
-    cy.contains('Pay Frequency').should('exist');
-    cy.contains('Year To Date Income').should('exist');
-  });
-
-  it('can navigate to the property development funding worksheet once its navigation card clicked', () => {
-    cy.get('#propertyDevelopmentFundingWorksheet').should('exist');
-    cy.get('#propertyDevelopmentFundingWorksheet').click();
-
-    cy.contains('Property Development Funding Worksheet').should('exist');
-  });
-
-  it('can navigate to the weighted average lease calculator once its navigation card clicked', () => {
-    cy.get('#weightedAverageLeaseCalculator').should('exist');
-    cy.get('#weightedAverageLeaseCalculator').click();
-
-    cy.contains('Weighted Average Lease Expiry').should('exist');
-  });
-
-  it('can navigate to the statement of position once its navigation card clicked', () => {
-    cy.get('#statementOfPosition').should('exist');
-    cy.get('#statementOfPosition').click();
-
-    cy.contains('Statement of Position').should('exist');
-  });
-
-  it('can navigate to the bas calculator once its navigation card clicked', () => {
-    cy.get('#basCalculator').should('exist');
-    cy.get('#basCalculator').click();
-
-    cy.contains('BAS Profit Calculator').should('exist');
+    cy.contains('Simple KYC').should('exist');
+    cy.contains('Report').should('exist');
   });
 });
 
 describe('Accessibility of Cards', () => {
   const WrappedComponent = () => (
     <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <MemoryRouter initialEntries={['/tools?embed="salesforce"']}>
+      <MemoryRouter initialEntries={['/tools']}>
         <NodifiTools />
       </MemoryRouter>
     </BaseProvider>
@@ -169,6 +187,7 @@ describe('Accessibility of Cards', () => {
       http.get('http://localhost/users/current-user', () => {
         const accessUser = userData;
         accessUser.tenant.features.serviceabilityCalculator = false;
+        accessUser.user.userSettings.canSelectQuote = false;
         return HttpResponse.json(accessUser);
       }),
     ]);
@@ -180,5 +199,9 @@ describe('Accessibility of Cards', () => {
 
   it('hides the servicibility navigation card if not enabled for user', () => {
     cy.get('#servicingCalculator').should('not.exist');
+  });
+
+  it('hides the quotes navigation card if not enabled for user', () => {
+    cy.get('#quoteTool').should('not.exist');
   });
 });

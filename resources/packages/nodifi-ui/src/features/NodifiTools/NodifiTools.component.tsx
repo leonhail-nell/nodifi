@@ -1,12 +1,10 @@
 import {
   AbnLookupFeature,
-  BASCalculator,
-  Equifax,
+  BrokerHub,
   GlassGuideFeature,
-  PropertyDevelopmentFundingWorksheet,
+  Quotes,
   ServiceabilityCalculator,
-  StatementOfPosition,
-  WeightedAverageLeaseExpiry,
+  SimpleKYC,
   YTDPayCalculator,
 } from '@/features/';
 import { useFeatureAccess } from '@/hooks';
@@ -28,13 +26,13 @@ export const NodifiTools = (): ReactElement => {
         ) : null}
 
         <Route path="/ytd-calculator" element={<YTDPayCalculator />} />
-        <Route path="/property-development-funding-worksheet" element={<PropertyDevelopmentFundingWorksheet />} />
-        <Route path="/weighted-average-lease-expiry" element={<WeightedAverageLeaseExpiry />} />
-        <Route path="/statement-of-position" element={<StatementOfPosition />} />
-        <Route path="/bas-calculator" element={<BASCalculator />} />
       </Routes>
 
-      <Equifax />
+      <BrokerHub />
+
+      {isAccessible('canSelectQuote') ? <Quotes /> : null}
+
+      <SimpleKYC />
     </>
   );
 };
