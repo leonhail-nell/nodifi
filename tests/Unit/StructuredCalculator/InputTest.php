@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\Data\Input;
-use App\Nodifi\Enum\Values\Frequency;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Tests\TestCase;
@@ -75,20 +75,18 @@ describe(Input::class, function () {
             ->financedBrokerage->toEqual(Money::make(2_050));
     });
 
-    /**
-     * @param (callable(): \App\Nodifi\Enum\Values\Frequency)) $frequency
-     */
-    it('correctly calculates interest rate per period', function (callable $frequency, float $rate) {
+    it('correctly calculates interest rate per period', function (PaymentFrequency $frequency, float $rate) {
         expect(inputStructuredInput(
-            frequency: $frequency()
+            frequency: $frequency
         ))->interestRatePerPeriod->toFloat()->toEqual($rate);
     })->with([
-        'Weekly' => [fn () => Frequency::weekly(), 0.0016423],
-        'Fortnightly' => [fn () => Frequency::fortnightly(), 0.0032846],
-        'Monthly' => [fn () => Frequency::monthly(), 0.0071167],
-        'Quarterly' => [fn () => Frequency::quarterly(), 0.0215024],
-        'Half-Yearly' => [fn () => Frequency::halfYearly(), 0.0434672],
-        'Annually' => [fn () => Frequency::annual(), 0.0888237],
+        'Weekly' => [PaymentFrequency::Weekly, 0.0016423],
+        'Fortnightly' => [PaymentFrequency::Fortnightly, 0.0032846],
+        'Monthly' => [PaymentFrequency::Monthly, 0.0071167],
+        'Quarterly' => [PaymentFrequency::Quarterly, 0.0215024],
+        'Half-Yearly' => [PaymentFrequency::HalfYearly, 0.0434672],
+        'Annually' => [PaymentFrequency::Annual, 0.0888237],
+        'Structured' => [PaymentFrequency::Structured, 0.0071167],
     ]);
 
     it('correctly calculates balloon figures', function () {
@@ -99,7 +97,7 @@ describe(Input::class, function () {
 });
 
 function inputStructuredInput(
-    Frequency $frequency = new Frequency('monthly'),
+    PaymentFrequency $frequency = PaymentFrequency::Monthly,
     PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
 ): Input {
     return new Input(

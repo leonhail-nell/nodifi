@@ -1,9 +1,11 @@
 <?php
 
 use App\Data\Casts\MoneyCast;
+use App\Data\Transformers\BigDecimalTransformer;
 use App\Data\Transformers\DateTransformer;
 use App\Data\Transformers\MoneyTransformer;
 use App\Nodifi\Money\Money;
+use Brick\Math\BigDecimal;
 
 return [
     /*
@@ -22,6 +24,7 @@ return [
         DateTimeInterface::class => DateTransformer::class,
         \Illuminate\Contracts\Support\Arrayable::class => \Spatie\LaravelData\Transformers\ArrayableTransformer::class,
         BackedEnum::class => Spatie\LaravelData\Transformers\EnumTransformer::class,
+        BigDecimal::class => BigDecimalTransformer::class,
     ],
 
     /*

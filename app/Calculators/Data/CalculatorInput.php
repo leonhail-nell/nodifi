@@ -9,6 +9,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input as PropertyDevelopmentFundingWorksheetInput;
 use App\Calculators\StatementsOfPosition\Data\Input;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Data\Data;
 use InvalidArgumentException;
@@ -25,15 +26,16 @@ abstract class CalculatorInput extends Data
             return null;
         }
 
-        $class = match ($type) {
-            CalculatorType::BusinessActivityStatement => BasCalculatorInput::class,
-            CalculatorType::FinancialScorecard => Scorecard::class,
-            CalculatorType::StatementOfPosition => Input::class,
-            CalculatorType::PropertyDevelopmentFundingWorksheet => PropertyDevelopmentFundingWorksheetInput::class,
-            CalculatorType::WeightedAverageLeaseExpiry => WaleInput::class,
+        [$class, $method] = match ($type) {
+            CalculatorType::BusinessActivityStatement => [BasCalculatorInput::class, 'from'],
+            CalculatorType::FinancialScorecard => [Scorecard::class, 'from'],
+            CalculatorType::StatementOfPosition => [Input::class, 'from'],
+            CalculatorType::PropertyDevelopmentFundingWorksheet => [PropertyDevelopmentFundingWorksheetInput::class, 'from'],
+            CalculatorType::WeightedAverageLeaseExpiry => [WaleInput::class, 'from'],
+            CalculatorType::AmortisationCalculator => [AmortisationFormData::class, 'fromArray'],
             default => throw new InvalidArgumentException("Unhandled calculator type `{$type->value}`."),
         };
 
-        return $class::from($input);
+        return call_user_func([$class, $method], $input);
     }
 }

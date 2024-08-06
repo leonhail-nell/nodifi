@@ -28,6 +28,7 @@ class PersonCalculatorData extends Data
             calculators: CalculatorData::collection($person
                 ->calculators
                 ->reject->isFinancialScorecard()
+                ->reject->isAmortisationCalculator()
             ),
         );
     }

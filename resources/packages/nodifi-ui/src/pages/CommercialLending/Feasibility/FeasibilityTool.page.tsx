@@ -35,7 +35,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export type AvailableToolsType = Exclude<
   KeyOfCalculatorsEnumsCalculatorType,
-  'FinancialScorecard' | 'BusinessPlan' | 'TenancySchedule'
+  'FinancialScorecard' | 'BusinessPlan' | 'TenancySchedule' | 'AmortisationCalculator'
 >;
 
 export const FeasibilityTool = () => {

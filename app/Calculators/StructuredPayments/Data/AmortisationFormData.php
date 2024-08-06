@@ -1,0 +1,79 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\StructuredPayments\Data;
+
+use App\Calculators\Data\CalculatorInput;
+use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
+use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Nodifi\Enum\Values\PaymentTerm;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+class AmortisationFormData extends CalculatorInput
+{
+    public function __construct(
+        public string $name,
+        public AmortisationCalculatorType $type,
+        public CarbonInterface $estimatedSettlementDate,
+        public string $purchaseAmountExGst,
+        public bool $isGstExempt,
+        public string $purchaseAmount,
+        public string $cashDeposit,
+        public string $tradeInAmount,
+        public string $payoutAmount,
+        public bool $isCarLoan,
+        public bool $lctApplies,
+        public bool $fuelEfficient,
+        public string $gstFreeAmount,
+        public PaymentTerm $paymentTerms,
+        public string $loanReason,
+        public string $term,
+        public PaymentFrequency $paymentFrequency,
+        public string $wholesaleRate,
+        public FixedPayment $balloon,
+        public string $upfrontFees,
+        public string $financedFees,
+        public string $monthlyFee,
+        public FixedPayment $brokerage,
+        public bool $itcApplies,
+        /** @var \App\Calculators\StructuredPayments\Data\Input\ScheduledPayment[] */
+        public array $structuredPayments,
+    ) {}
+
+    public static function fromArray(array $input): static
+    {
+        return new self(
+            name: $input['name'] ?? '',
+            type: AmortisationCalculatorType::from($input['type'] ?? ''),
+            estimatedSettlementDate: Date::parse($input['estimatedSettlementDate'] ?? today()),
+            purchaseAmountExGst: $input['purchaseAmountExGst'] ?? '0.00',
+            isGstExempt: boolval($input['isGstExempt'] ?? ''),
+            purchaseAmount: $input['purchaseAmount'] ?? '0.00',
+            cashDeposit: $input['cashDeposit'] ?? '0.00',
+            tradeInAmount: $input['tradeInAmount'] ?? '0.00',
+            payoutAmount: $input['payoutAmount'] ?? '0.00',
+            isCarLoan: boolval($input['isCarLoan'] ?? ''),
+            lctApplies: boolval($input['lctApplies'] ?? ''),
+            fuelEfficient: boolval($input['fuelEfficient'] ?? ''),
+            gstFreeAmount: $input['gstFreeAmount'] ?? '0.00',
+            paymentTerms: PaymentTerm::tryFrom($input['paymentTerms'] ?? '') ?: PaymentTerm::inArrears(),
+            loanReason: $input['loanReason'] ?? '',
+            term: $input['term'] ?? '60',
+            paymentFrequency: PaymentFrequency::tryFrom($input['paymentFrequency'] ?? '') ?: PaymentFrequency::Monthly,
+            wholesaleRate: $input['wholesaleRate'] ?? '5.00',
+            balloon: FixedPayment::fromArray($input['balloon'] ?? []),
+            upfrontFees: $input['upfrontFees'] ?? '0.00',
+            financedFees: $input['financedFees'] ?? '0.00',
+            monthlyFee: $input['monthlyFee'] ?? '0.00',
+            brokerage: FixedPayment::fromArray($input['brokerage'] ?? []),
+            itcApplies: boolval($input['itcApplies'] ?? ''),
+            structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->toArray(),
+        );
+    }
+}

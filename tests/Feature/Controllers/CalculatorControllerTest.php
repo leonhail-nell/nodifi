@@ -15,6 +15,7 @@ use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Calculators\Listeners\AggregateFinancialScorecard;
 use App\Calculators\StatementsOfPosition\Data\ApplicantType;
 use App\Calculators\StatementsOfPosition\Data\Input;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Enums\Kind;
 use App\Models\Application as Models;
@@ -437,6 +438,7 @@ describe('Create application calculators', function () {
         array $input,
         CalculatorType $type,
         string $inputType,
+        string $method = 'from',
     ) {
         test()->travelTo('2024-04-10 15:10:00');
 
@@ -454,7 +456,7 @@ describe('Create application calculators', function () {
                     ->toHaveDataStructure(CalculatorData::class)
                     ->and($response->json())
                     ->type->toBe($type->value)
-                    ->input->toMatchArray($inputType::from($input)->toArray())
+                    ->input->toMatchArray(call_user_func([$inputType, $method], $input)->toArray())
                     ->isForConsolidatedGroup->toBeTrue()
                     ->aggregateChildren->toBeEmpty()
             );
@@ -626,6 +628,53 @@ describe('Create application calculators', function () {
             ],
             CalculatorType::WeightedAverageLeaseExpiry,
             WaleInput::class,
+        ],
+        'Amortisation Calculator' => [
+            [
+                'name' => 'Test Amortisation',
+                'type' => 'chattel-mortgage-ssa',
+                'estimatedSettlementDate' => '2024-08-06',
+                'purchaseAmountExGst' => '0.00',
+                'isGstExempt' => false,
+                'purchaseAmount' => '65000.00',
+                'cashDeposit' => '0.00',
+                'tradeInAmount' => '0.00',
+                'payoutAmount' => '0.00',
+                'isCarLoan' => true,
+                'lctApplies' => false,
+                'fuelEfficient' => true,
+                'gstFreeAmount' => '0.00',
+                'paymentTerms' => 'In Arrears',
+                'loanReason' => 'A NEEEEEEW CARRRR!',
+                'term' => '60',
+                'paymentFrequency' => 'Monthly',
+                'wholesaleRate' => '5.00',
+                'balloon' => [
+                    'method' => '$',
+                    'amount' => '10000.00',
+                    'percentage' => '0.00',
+                ],
+                'upfrontFees' => '0.00',
+                'financedFees' => '0.00',
+                'monthlyFee' => '0.00',
+                'brokerage' => [
+                    'method' => '$',
+                    'amount' => '2000.00',
+                    'percentage' => '0.00',
+                ],
+                'itcApplies' => false,
+                'structuredPayments' => [
+                    [
+                        'period' => '1',
+                        'date' => '2024-09-06',
+                        'paymentAmount' => '2000.00',
+                        'plusRegularPayment' => false,
+                    ],
+                ],
+            ],
+            CalculatorType::AmortisationCalculator,
+            AmortisationFormData::class,
+            'fromArray',
         ],
     ]);
 });
@@ -972,7 +1021,7 @@ describe('Update application calculators', function () {
                     'name' => 'Consolidated Group',
                 ],
             ],
-            'input' => $input = [
+            'input' => [
                 'businessName' => "Ben's Crayon Emporium",
                 'businessId' => 'some business id',
                 'numberOfPeriods' => '1',
@@ -1039,7 +1088,7 @@ describe('Update application calculators', function () {
                     'name' => 'Not a consolidated group',
                 ],
             ],
-            'input' => $input = [
+            'input' => [
                 'businessName' => "Ben's Crayon Emporium",
                 'businessId' => 'some business id',
                 'numberOfPeriods' => '1',

@@ -9,8 +9,8 @@ use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\BalancedAmortisationCalculator;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\FinancialMethod;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
@@ -236,7 +236,7 @@ function balancedAmortisationInput(
         balloonAmount: Money::make(10_000),
         brokerageAmount: Money::make(2_000),
         annualInterestRate: 8.54,
-        paymentFrequency: Frequency::monthly(),
+        paymentFrequency: PaymentFrequency::Monthly,
         paymentTerm: $paymentTerm,
         periods: $periods,
         additionalPayments: $additionalPayments,

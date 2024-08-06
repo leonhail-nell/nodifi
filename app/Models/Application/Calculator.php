@@ -67,6 +67,11 @@ class Calculator extends Model
         return $this->type === CalculatorType::FinancialScorecard;
     }
 
+    public function isAmortisationCalculator(): bool
+    {
+        return $this->type === CalculatorType::AmortisationCalculator;
+    }
+
     public function isBusinessActivityStatement(): bool
     {
         return $this->type === CalculatorType::BusinessActivityStatement;
@@ -134,6 +139,11 @@ class Calculator extends Model
     public function scopeAggregateRoot(Builder $query): void
     {
         $query->whereNotNull('aggregate_children');
+    }
+
+    public function scopeAmortisationSchedule(Builder $query)
+    {
+        $query->where('type', CalculatorType::AmortisationCalculator);
     }
 
     public function scopeFinancialScorecards(Builder $query)

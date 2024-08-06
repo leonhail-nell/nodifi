@@ -32,6 +32,7 @@ use App\Calculators\StatementsOfPosition\Controllers\CalculateStatementOfPositio
 use App\Calculators\StatementsOfPosition\Controllers\DownloadStatementOfPositionController;
 use App\Calculators\StructuredPayments\Controllers\CalculateStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentPeriodsController;
+use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentsController;
 use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
@@ -331,6 +332,9 @@ Route::middleware([
                 ->name('weighted-average-lease-expiry.download');
             Route::post('structured-payments', CalculateStructuredPaymentsController::class)
                 ->name('structured-payments');
+            Route::get('{application:guid}/structured-payments', GetStructuredPaymentsController::class)
+                ->name('structured-payments.show')
+                ->middleware(AuthorizeApplicationForms::class);
             Route::post('structured-payment-periods', GetStructuredPaymentPeriodsController::class)
                 ->name('structured-payment-periods');
         });

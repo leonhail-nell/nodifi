@@ -14,19 +14,21 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum CalculatorType: string
 {
+    case AmortisationCalculator = 'Amortisation Calculator';
+
     case BusinessActivityStatement = 'Business Activity Statement';
-
-    case FinancialScorecard = 'Financial Scorecard';
-
-    case StatementOfPosition = 'Statement Of Position';
 
     case BusinessPlan = 'Business Plan';
 
+    case FinancialScorecard = 'Financial Scorecard';
+
     case PropertyDevelopmentFundingWorksheet = 'Property Development Funding Worksheet';
 
-    case WeightedAverageLeaseExpiry = 'Weighted Average Lease Expiry';
+    case StatementOfPosition = 'Statement Of Position';
 
     case TenancySchedule = 'Tenancy Schedule';
+
+    case WeightedAverageLeaseExpiry = 'Weighted Average Lease Expiry';
 
     /**
      * @return array<array-key, class-string>

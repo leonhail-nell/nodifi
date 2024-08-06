@@ -34,6 +34,12 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
     use MakeWhenFilled;
     use TriesFromNull;
 
+    /**
+     * This is a special additional member we want to make available for the
+     * amortisation calculator but don't want to otherwise expose as enum.
+     */
+    public const STRUCUTURED = 'Structured';
+
     public function annualMultiplier(): int
     {
         return [

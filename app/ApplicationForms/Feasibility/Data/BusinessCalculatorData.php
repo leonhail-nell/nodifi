@@ -28,6 +28,7 @@ class BusinessCalculatorData extends Data
             calculators: CalculatorData::collection($business
                 ->calculators
                 ->reject->isFinancialScorecard()
+                ->reject->isAmortisationCalculator()
                 ->values()
             ),
         );

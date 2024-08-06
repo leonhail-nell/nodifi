@@ -15,7 +15,9 @@ export const CalculatorRow = ({
 }) => {
   const navigate = useNavigate();
 
-  const CalculatorTypeSlug: Record<TypeOfCalculatorsEnumsCalculatorType, string> = useMemo(
+  const CalculatorTypeSlug: {
+    [key in Exclude<TypeOfCalculatorsEnumsCalculatorType, 'Amortisation Calculator'>]: string;
+  } = useMemo(
     () => ({
       [CalculatorsEnumsCalculatorType.StatementOfPosition]: 'statement-of-position',
       [CalculatorsEnumsCalculatorType.BusinessActivityStatement]: 'business-activity-statement',
@@ -28,13 +30,21 @@ export const CalculatorRow = ({
     []
   );
 
+  const calculatorType = useMemo(() => {
+    if (calculator.type === CalculatorsEnumsCalculatorType.AmortisationCalculator) {
+      throw new Error('Amortisation Calculator is not supported');
+    }
+
+    return CalculatorTypeSlug[calculator.type];
+  }, [CalculatorTypeSlug, calculator.type]);
+
   const referenceActions = useCallback(
     (calculator: App.Calculators.Data.CalculatorData) => {
       return [
         {
           icon: EditOutlined,
           title: 'Edit',
-          onClick: () => navigate(`./tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`),
+          onClick: () => navigate(`./tools/${calculatorType}/${calculator.id}/edit`),
         },
         {
           icon: DeleteOutlined,
@@ -43,11 +53,11 @@ export const CalculatorRow = ({
         },
       ];
     },
-    [CalculatorTypeSlug, navigate, onClickDelete]
+    [calculatorType, navigate, onClickDelete]
   );
 
   return (
-    <TableRow onClick={() => navigate(`./tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`)}>
+    <TableRow onClick={() => navigate(`./tools/${calculatorType}/${calculator.id}/edit`)}>
       <TableCell>
         <Typography>{calculator.type}</Typography>
       </TableCell>

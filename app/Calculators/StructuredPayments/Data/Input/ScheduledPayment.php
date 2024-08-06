@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\StructuredPayments\Data\Input;
+
+use App\Data\Data;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+class ScheduledPayment extends Data
+{
+    public function __construct(
+        public int $period,
+        public CarbonInterface $date,
+        public string $paymentAmount,
+        public bool $plusRegularPayment,
+    ) {}
+
+    public static function fromArray(array $payment): static
+    {
+        return new static(
+            period: intval($payment['period']),
+            date: Date::parse($payment['date'] ?? Date::today()),
+            paymentAmount: $payment['paymentAmount'] ?? '0.00',
+            plusRegularPayment: boolval($payment['plusRegularPayment'] ?? ''),
+        );
+    }
+}

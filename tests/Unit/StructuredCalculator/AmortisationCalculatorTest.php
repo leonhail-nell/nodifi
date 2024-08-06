@@ -8,8 +8,8 @@ use App\Calculators\StructuredPayments\AmortisationCalculator;
 use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\FinancialMethod;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Tests\TestCase;
@@ -189,7 +189,7 @@ describe(AmortisationCalculator::class, function () {
      * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
      */
     it('correctly resolves a term', function (
-        callable $frequency,
+        PaymentFrequency $frequency,
         int $periods,
         int $totalPeriods,
         callable $paymentTerm,
@@ -201,7 +201,7 @@ describe(AmortisationCalculator::class, function () {
         $calculator = new AmortisationCalculator(
             input: standardAmortisationInput(
                 periods: $periods,
-                frequency: $frequency(),
+                frequency: $frequency,
                 paymentTerm: $paymentTerm(),
             )
         );
@@ -211,19 +211,19 @@ describe(AmortisationCalculator::class, function () {
             ->firstPaymentDate->toDateString()->toBe($firstPaymentDate)
             ->lastPaymentDate->toDateString()->toBe($lastPaymentDate);
     })->with([
-        'Weekly - Arrears' => [fn () => Frequency::weekly(), 52, 52, fn () => PaymentTerm::inArrears(), '2024-07-30', '2025-07-22'],
-        'Fortnightly - Arrears' => [fn () => Frequency::fortnightly(), 26, 26, fn () => PaymentTerm::inArrears(), '2024-08-06', '2025-07-22'],
-        'Monthly - Arrears' => [fn () => Frequency::monthly(), 12, 12, fn () => PaymentTerm::inArrears(), '2024-08-23', '2025-07-23'],
-        'Quarterly - Arrears' => [fn () => Frequency::quarterly(), 4, 4, fn () => PaymentTerm::inArrears(), '2024-10-23', '2025-07-23'],
-        'Half-Yearly - Arrears' => [fn () => Frequency::halfYearly(), 2, 2, fn () => PaymentTerm::inArrears(), '2025-01-23', '2025-07-23'],
-        'Annually - Arrears' => [fn () => Frequency::annual(), 1, 1, fn () => PaymentTerm::inArrears(), '2025-07-23', '2025-07-23'],
+        'Weekly - Arrears' => [PaymentFrequency::Weekly, 52, 52, fn () => PaymentTerm::inArrears(), '2024-07-30', '2025-07-22'],
+        'Fortnightly - Arrears' => [PaymentFrequency::Fortnightly, 26, 26, fn () => PaymentTerm::inArrears(), '2024-08-06', '2025-07-22'],
+        'Monthly - Arrears' => [PaymentFrequency::Monthly, 12, 12, fn () => PaymentTerm::inArrears(), '2024-08-23', '2025-07-23'],
+        'Quarterly - Arrears' => [PaymentFrequency::Quarterly, 4, 4, fn () => PaymentTerm::inArrears(), '2024-10-23', '2025-07-23'],
+        'Half-Yearly - Arrears' => [PaymentFrequency::HalfYearly, 2, 2, fn () => PaymentTerm::inArrears(), '2025-01-23', '2025-07-23'],
+        'Annually - Arrears' => [PaymentFrequency::Annual, 1, 1, fn () => PaymentTerm::inArrears(), '2025-07-23', '2025-07-23'],
 
-        'Weekly - Advance' => [fn () => Frequency::weekly(), 52, 52, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-22'],
-        'Fortnightly - Advance' => [fn () => Frequency::fortnightly(), 26, 26, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-22'],
-        'Monthly - Advance' => [fn () => Frequency::monthly(), 12, 12, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
-        'Quarterly - Advance' => [fn () => Frequency::quarterly(), 4, 4, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
-        'Half-Yearly - Advance' => [fn () => Frequency::halfYearly(), 2, 2, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
-        'Annually - Advance' => [fn () => Frequency::annual(), 1, 1, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
+        'Weekly - Advance' => [PaymentFrequency::Weekly, 52, 52, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-22'],
+        'Fortnightly - Advance' => [PaymentFrequency::Fortnightly, 26, 26, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-22'],
+        'Monthly - Advance' => [PaymentFrequency::Monthly, 12, 12, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
+        'Quarterly - Advance' => [PaymentFrequency::Quarterly, 4, 4, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
+        'Half-Yearly - Advance' => [PaymentFrequency::HalfYearly, 2, 2, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
+        'Annually - Advance' => [PaymentFrequency::Annual, 1, 1, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
     ]);
 
     it('uses the correct amortisation strategy for arrears payments', function () {
@@ -251,7 +251,7 @@ describe(AmortisationCalculator::class, function () {
 
 function standardAmortisationInput(
     int $periods = 60,
-    Frequency $frequency = new Frequency('monthly'),
+    PaymentFrequency $frequency = PaymentFrequency::Monthly,
     PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
 ): Input {
     return new Input(

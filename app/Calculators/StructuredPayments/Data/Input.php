@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Data;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Calculators\StructuredPayments\Requests\CalculateStructuredPaymentsRequest;
 use App\Enums\FinancialMethod;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
@@ -58,7 +58,7 @@ final readonly class Input
         public CarbonInterface $settlementDate = new CarbonImmutable('today'),
 
         // Loan details
-        public Frequency $paymentFrequency = new Frequency('monthly'),
+        public PaymentFrequency $paymentFrequency = PaymentFrequency::Monthly,
         public int $periods = 60,
         public PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
         public FinancialMethod $balloonMethod = FinancialMethod::Dollar,
@@ -107,7 +107,7 @@ final readonly class Input
             balloonPercentage: $request->float('balloon.percentage'),
             brokeragePercentage: $request->float('brokerage.percentage'),
             settlementDate: $request->date('estimatedSettlementDate'),
-            paymentFrequency: Frequency::from($request->string('paymentFrequency')),
+            paymentFrequency: $request->enum('paymentFrequency', PaymentFrequency::class),
             periods: $request->integer('term'),
             paymentTerm: PaymentTerm::from($request->string('paymentTerms')),
             balloonMethod: $request->enum('balloon.method', FinancialMethod::class),
@@ -195,7 +195,7 @@ final readonly class Input
         );
 
         $this->interestRatePerPeriod = match ($this->paymentFrequency) {
-            Frequency::fortnightly(), Frequency::weekly() => $this->annualInterestRate->dividedBy(
+            PaymentFrequency::Fortnightly, PaymentFrequency::Weekly => $this->annualInterestRate->dividedBy(
                 that: $this->paymentFrequency->annualMultiplier(),
                 scale: AmortisationCalculator::PRECISION,
                 roundingMode: RoundingMode::HALF_EVEN,
