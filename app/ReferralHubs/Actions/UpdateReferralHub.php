@@ -13,9 +13,10 @@ class UpdateReferralHub
     public function __invoke(
         ReferralHub $referralHub,
         User $user,
-        ?string $description = null,
-        ?string $phone = null,
-        ?string $email = null,
+        ?string $description,
+        ?string $phone,
+        ?string $email,
+        bool $available,
     ): ReferralHub {
         Gate::forUser($user)
             ->authorize('view-owned', ReferralHub::class);
@@ -24,6 +25,7 @@ class UpdateReferralHub
             'description' => $description ?? '',
             'phone' => $phone,
             'email' => $email,
+            'available' => $available,
         ]);
 
         return $referralHub->fresh();

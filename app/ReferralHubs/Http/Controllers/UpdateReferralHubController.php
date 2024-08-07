@@ -33,6 +33,7 @@ class UpdateReferralHubController extends Controller
                 description: $request->input('description'),
                 phone: $request->input('phone'),
                 email: $request->input('email'),
+                available: $referralHub->available,
             )
         );
     }

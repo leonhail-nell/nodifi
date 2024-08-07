@@ -15,12 +15,16 @@ describe(UpdateReferralHub::class, function () {
         expect(app(UpdateReferralHub::class)
             ->__invoke(
                 referralHub: ReferralHub::factory()->create(),
-                user: User::factory()->create()
+                user: User::factory()->create(),
+                description: 'This is test description',
+                phone: '0400000000',
+                email: 'referrahub@test.com',
+                available: true,
             ));
     })->throws(AuthorizationException::class);
 
     it('can update existing referral hub', function () {
-        $referralHub = ReferralHub::factory()->create();
+        $referralHub = ReferralHub::factory()->closed()->create();
 
         $user = User::factory()
             ->groupAppManager()
@@ -36,11 +40,13 @@ describe(UpdateReferralHub::class, function () {
                 description: 'This is test description',
                 phone: '0400000000',
                 email: 'referrahub@test.com',
+                available: true,
             ))->toBeInstanceOf(ReferralHub::class)
             ->id->toEqual($referralHub->id)
             ->description->toBe('This is test description')
             ->phone->toBe('0400000000')
-            ->email->toBe('referrahub@test.com');
+            ->email->toBe('referrahub@test.com')
+            ->available->toBeTrue();
     });
 
     it('can update existing referral hub with null values', function () {
@@ -56,7 +62,11 @@ describe(UpdateReferralHub::class, function () {
         expect(app(UpdateReferralHub::class)
             ->__invoke(
                 referralHub: $referralHub,
-                user: $user
+                user: $user,
+                description: null,
+                phone: null,
+                email: null,
+                available: true
             ))->toBeInstanceOf(ReferralHub::class)
             ->id->toEqual($referralHub->id)
             ->description->toBeEmpty()

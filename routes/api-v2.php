@@ -90,6 +90,7 @@ use App\ReferralHubs\Http\Controllers\GetReferralHubsController;
 use App\ReferralHubs\Http\Controllers\TerminateOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\ToggleOwnedReferralHubAvailabilityController;
 use App\ReferralHubs\Http\Controllers\UpdateReferralHubController;
+use App\ReferralHubs\Http\Controllers\UpdateReferralHubSettingsController;
 use App\SMS\Controllers\GetAvailableRecipientsController;
 use App\SMS\Controllers\GetSmsMessagesController;
 use App\SMS\Controllers\GetTemplatesController;
@@ -422,6 +423,7 @@ Route::middleware([
             Route::get('/', GetReferralHubsController::class)->name('index');
             Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
             Route::patch('/{referralHub:id}', UpdateReferralHubController::class)->name('update');
+            Route::patch('/settings/{referralHub:id}', UpdateReferralHubSettingsController::class)->name('settings.update');
         });
 
         Route::prefix('partner-portal')->name('partner-portal.')->group(function () {
