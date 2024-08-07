@@ -751,7 +751,7 @@ class Person extends Model implements FamResource, Nameable
                 ...$this
                     ->incomes
                     ->filter->isCurrent()
-                    ->map->monthly_amount
+                    ->map->total_monthly_amount
             )
         );
     }

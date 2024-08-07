@@ -8,9 +8,9 @@ use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\IncomeAmounts\IncomeAmounts;
 use Carbon\CarbonInterval;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
@@ -25,7 +25,10 @@ use Illuminate\Support\Str;
 /**
  * @property string|null $abn
  * @property \App\DataTransferObjects\Lender\Income $lender
+ * @property-read float $income_amount
+ * @property-read \App\Nodifi\Enum\Values\Frequency $income_frequency
  * @property-read \App\Nodifi\Money\Money $monthly_amount
+ * @property-read \App\Nodifi\Money\Money $total_monthly_amount
  * @property-read \Carbon\CarbonInterval $duration
  */
 class Income extends Model
@@ -412,25 +415,33 @@ class Income extends Model
         return ! $this->isEmployed() && $this->isSecondary();
     }
 
-    public function incomeAmount(): Attribute
+    protected function incomeAmount(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ($this->isCentrelink() ? $this->benefit_amount : $this->net_monthly_amount) ?: 0
+            get: fn () => IncomeAmounts::make($this)
+                ->amount()
+                ->toFloat()
+        );
+    }
+
+    protected function incomeFrequency(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => IncomeAmounts::make($this)->frequency()
         );
     }
 
     protected function monthlyAmount(): Attribute
     {
         return Attribute::make(
-            get: fn () => Money::make($this->net_standard_pay)
-                ->add(
-                    Money::make($this->revenue),
-                    Money::make($this->investment_income),
-                )
-                ->normaliseFrequency(
-                    current: Frequency::tryFrom($this->income_period) ?: Frequency::monthly(),
-                    new: Frequency::monthly()
-                )
+            get: fn () => IncomeAmounts::make($this)->monthlyAmount()
+        );
+    }
+
+    protected function totalMonthlyAmount(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->monthly_amount
                 ->add(
                     Money::make($this->overtime_pay_monthly_net),
                     Money::make($this->bonus_monthly_net),

@@ -34,7 +34,9 @@ final class OtherIncome extends DataTransferObject
         return new self([
             'amount' => NormalisePaymentFrequency::make(
                 NodifiFrequency::annual(),
-                $income->income_amount
+                $income->isCentrelink()
+                    ? $income->benefit_amount
+                    : $income->net_monthly_amount
             )->toMonthly(),
             'frequency' => Frequency::monthly(),
             'source' => Source::fromNodifi($income->kind_id),

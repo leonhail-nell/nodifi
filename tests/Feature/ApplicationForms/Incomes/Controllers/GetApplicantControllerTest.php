@@ -62,6 +62,7 @@ it('returns applicant with incomes', function () {
                 'depreciation' => 6.11,
                 'profit_before_tax_annual' => 7.11,
                 'start_date' => '2022-01-01',
+                'net_monthly_amount' => null,
             ])
         )
         ->hasAttached($previous = Income::factory()
@@ -95,7 +96,7 @@ it('returns applicant with incomes', function () {
                 ->kind->id->toBe(Part::applicant()->value)
                 ->totalEmploymentHistory->toBe('3 years')
                 ->hasSufficientEmploymentHistory->toBeTrue()
-                ->totalMonthlyIncome->value->toBe('2696.39')
+                ->totalMonthlyIncome->value->toBe('2685.32')
                 ->currentIncomes->toHaveCount(1)
                 ->currentIncomes->{0}->id->toBe($current->id)
                 ->currentIncomes->{0}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)

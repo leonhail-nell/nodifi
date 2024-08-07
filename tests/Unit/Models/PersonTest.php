@@ -632,45 +632,41 @@ it('computes total monthly income', function () {
     $person = Person::factory()->create();
 
     $person->incomes()->saveMany([
-        Income::factory()->current()->create([
-            'net_standard_pay' => 1000.00,
+        Income::factory()->currentPaygEmployment()->create([
+            'net_monthly_amount' => null,
+            'net_standard_pay' => 3000.00,
             'income_period' => Frequency::weekly()->value,
             'overtime_pay_monthly_net' => 1000.00,
             'bonus_monthly_net' => 1000.00,
             'commission_monthly_net' => 1000.00,
             'work_allowance_net_monthly' => 1000.00,
-            'investment_income' => 1000.00,
-            'revenue' => 1000.00,
         ]),
-        Income::factory()->current()->create([
-            'net_standard_pay' => 1000.00,
+        Income::factory()->currentPaygEmployment()->create([
+            'net_monthly_amount' => null,
+            'net_standard_pay' => 3000.00,
             'income_period' => Frequency::monthly()->value,
             'overtime_pay_monthly_net' => 1000.00,
             'bonus_monthly_net' => 1000.00,
             'commission_monthly_net' => 1000.00,
             'work_allowance_net_monthly' => 1000.00,
-            'investment_income' => 1000.00,
-            'revenue' => 1000.00,
         ]),
-        Income::factory()->current()->create([
+        Income::factory()->currentPaygEmployment()->create([
+            'net_monthly_amount' => null,
             'net_standard_pay' => null,
             'income_period' => null,
             'overtime_pay_monthly_net' => null,
             'bonus_monthly_net' => null,
             'commission_monthly_net' => null,
             'work_allowance_net_monthly' => null,
-            'investment_income' => null,
-            'revenue' => null,
         ]),
-        Income::factory()->previous()->create([
+        Income::factory()->previousPaygEmployment()->create([
+            'net_monthly_amount' => null,
             'net_standard_pay' => 1000.00,
             'income_period' => Frequency::weekly()->value,
             'overtime_pay_monthly_net' => 1000.00,
             'bonus_monthly_net' => 1000.00,
             'commission_monthly_net' => 1000.00,
             'work_allowance_net_monthly' => 1000.00,
-            'investment_income' => 1000.00,
-            'revenue' => 1000.00,
         ]),
     ]);
 

@@ -92,7 +92,7 @@ class IncomeData extends Data
                 ? Money::make($income->net_standard_pay)
                 : null,
             period: Frequency::tryFromNull($income->income_period),
-            monthlyAmount: $income->monthly_amount,
+            monthlyAmount: $income->total_monthly_amount,
             grossAnnualIncome: filled($income->gross_annual_income)
                 ? Money::make($income->gross_annual_income)
                 : null,
