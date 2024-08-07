@@ -2,7 +2,7 @@
 
 <style>
     body {
-        font-family: 'Inter';
+        font-family: 'Inter', 'Helvetica', 'Arial', 'Verdana', sans-serif;
         color: black;
         font-size:15px;
     }
@@ -19,7 +19,7 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: url('/assets/img/afx-background-graphic.png');
+        background: 'https://nodifi.cloud/assets/img/afx-background-graphic.png';
         background-repeat: repeat;
         opacity: 0.2;
     }
@@ -53,12 +53,12 @@
         font-size: 24px;
         font-weight: 600;
         line-height: 28px;
-        font-family: 'Inter';
+        font-family: 'Inter', 'Helvetica', 'Arial', 'Verdana', sans-serif;
         font-style: normal;
     }
 
     p {
-        font-family: 'Inter';
+        font-family: 'Inter', 'Helvetica', 'Arial', 'Verdana', sans-serif;
         font-size: 16px;
         font-style: normal;
         font-weight: 400;
@@ -88,7 +88,7 @@
         padding-top: 15px;
         margin-top: 15px;
         margin-bottom: 15px;
-        font-family:Helvetica,Arial,sans-serif;
+        font-family: 'Inter', 'Helvetica', 'Arial', 'Verdana', sans-serif;
         font-weight:bold;
         color:#52BC77;
         text-decoration:none;
