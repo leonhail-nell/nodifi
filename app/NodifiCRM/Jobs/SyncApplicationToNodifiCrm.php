@@ -2,22 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\Jobs\NodifiCrm;
+namespace App\NodifiCRM\Jobs;
 
-use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
-use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 
 class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
-
     public function __construct(public Application $application) {}
 
     public function handle(Client $salesforce): void

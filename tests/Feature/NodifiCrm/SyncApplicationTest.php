@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Tests\Feature\NodifiCrm;
 
 use App\Enums\Crm;
-use App\Jobs\NodifiCrm\SyncApplicationToNodifiCrm;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MocksForrest;

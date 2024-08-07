@@ -37,4 +37,6 @@ enum LeadSource: string
     case WebformContact = 'Webform - Contact';
 
     case WebformNodifiCX = 'Webform - NodifiCX';
+
+    case AssetFinanceExchange = 'Asset Finance Exchange';
 }

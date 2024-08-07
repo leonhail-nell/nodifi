@@ -58,9 +58,9 @@ it('pushes a lead into salesforce', function () {
                 'IndividualLastName__c' => 'Ruecker',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
+                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Private Introducer',
-                'OwnerId' => '0059200000B4ZbxAAF',
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
@@ -135,6 +135,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
                 'IndividualLastName__c' => 'Ruecker',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
+                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Private Introducer',
             ],

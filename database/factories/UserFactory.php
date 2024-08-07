@@ -137,6 +137,7 @@ class UserFactory extends Factory
             tap(Group::factory()->create($properties), function ($group) use ($user) {
                 $user->groups()->attach($group);
                 $user->defaultGroup()->associate($group);
+                $user->update(['default_group_id' => $group->id]);
             });
         });
     }

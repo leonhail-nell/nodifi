@@ -56,6 +56,8 @@ class Form extends Value
             self::scenario() => LeadSource::RepeatClientEmailCampaign,
             self::startQuote() => LeadSource::ReferralPrivateIntroducer,
             self::tickNFlick() => LeadSource::RepeatClientReactive,
+            self::afxCoPilot() => LeadSource::AssetFinanceExchange,
+            self::afxTickFlick() => LeadSource::AssetFinanceExchange,
             default => LeadSource::Other,
         };
     }

@@ -2,10 +2,11 @@
 
 namespace App\Providers;
 
-use App\Jobs\NodifiCrm\PushLeadToNodifiCrm;
-use App\Jobs\NodifiCrm\SyncApplicationToNodifiCrm;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\Salesforce\Salesforce;
+use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncIntroducer;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Omniphx\Forrest\Client;
@@ -46,6 +47,7 @@ class SalesforceServiceProvider extends ServiceProvider
             SyncApplicationToNodifiCrm::class => 'forrest.nodificrm',
             PushLeadToNodifiCrm::class => 'forrest.nodificrm',
             CreateEngagementForApplication::class => 'forrest.levin',
+            SyncIntroducer::class => 'forrest.nodificrm',
         ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)

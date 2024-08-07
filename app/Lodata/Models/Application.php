@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataInt64(name: 'id', key: true, computed: true),
     LodataInt64(name: 'source_application_id', source: 'source_application_id'),
     LodataString(name: 'name', source: 'name', computed: true),
-    LodataInt64(name: 'user_id', computed: true, source: 'owner_user_id'),
+    LodataInt64(name: 'user_id', source: 'owner_user_id'),
     LodataInt64(name: 'group_id', computed: true, source: 'group_id'),
     LodataGuid(name: 'guid', source: 'guid'),
     LodataDate(name: 'submitted_to_lender_date', source: 'submitted_to_lender_date'),

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
-use App\Jobs\NodifiCrm\SyncApplicationToNodifiCrm;
 use App\Models\Application as Models;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 
 class LoanObserver
 {

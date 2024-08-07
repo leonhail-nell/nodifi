@@ -2,27 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Jobs\NodifiCrm;
+namespace App\NodifiCRM\Jobs;
 
 use App\Enums\YesNo;
-use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
-use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 
 class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
-
     public function __construct(public Lead $lead) {}
 
     public function handle(Client $salesforce): void
@@ -39,7 +32,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        $data = array_filter([
+        $data = [
             'NodifiLead__c' => $this->lead->id,
             'NodifiApplication__c' => $this->lead->application->id,
             'BrokerGroupId__c' => $this->lead->application->group->id,
@@ -57,15 +50,26 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'PreferredLoanAmount__c' => $this->lead->application->loan?->lead_loan_amount,
             'NodifiApplicationExternalID__c' => $this->lead->application->id,
             'LeadSource' => $this->lead->form?->toLeadSource()->value,
-        ]);
+        ];
+
+        $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->lead->application->owner->id)), 'records.0.Id');
+
+        if ($introducer = $this->lead->application->referredBy) {
+            SyncIntroducer::dispatchSync($introducer, $this->lead->application->owner);
+
+            $data['IntroducerAccount__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = %s", $introducer->defaultGroup->id, $ownerId)), 'records.0.Id');
+            $data['IntroducerContact__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND Ownerid = %s", $introducer->id, $ownerId)), 'records.0.Id');
+        }
+
+        // NodifiCX forms are always for a specific owner, so we set it, otherwise Salesforce handles the distribution.
+        if ($this->lead->form->isNodifiCX()) {
+            $data = array_filter(Arr::add($data, 'OwnerId', $ownerId));
+        }
+
+        ray($data);
 
         try {
-            $sfUser = $salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->lead->application->owner->id));
-
-            $ownerId = (data_get($sfUser, 'totalSize') === 1) ? data_get($sfUser, 'records.0.Id') : null;
-
-            $data = array_filter(Arr::add($data, 'OwnerId', $ownerId));
-
+            Log::info('Push Lead to NodifiCRM', ['data' => $data]);
             $response = $salesforce->sobjects('Lead', [
                 'method' => 'POST',
                 'body' => $data,

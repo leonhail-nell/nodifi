@@ -87,6 +87,13 @@ class ApplicationFactory extends Factory
         ]);
     }
 
+    public function referred()
+    {
+        return $this->state(fn () => [
+            'referred_by_id' => User::factory()->withDefaultGroup()->groupAppManager()->referralAgreementExecutor()->create(),
+        ]);
+    }
+
     public function grouped(array $attributes = [])
     {
         return $this->state(fn () => [

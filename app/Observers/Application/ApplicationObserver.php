@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
-use App\Jobs\NodifiCrm\SyncApplicationToNodifiCrm;
 use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 
 class ApplicationObserver
 {

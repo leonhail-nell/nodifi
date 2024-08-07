@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
-use App\Jobs\NodifiCrm\PushLeadToNodifiCrm;
 use App\Models\Application\Lead;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Services\LeadExpandService;
+use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 
 class LeadObserver
 {

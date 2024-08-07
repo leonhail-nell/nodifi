@@ -113,9 +113,9 @@ it('can create a lead', function () {
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
+                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
-                'OwnerId' => '0059200000B4ZbxAAF',
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
@@ -207,6 +207,7 @@ it('can create a lead with owner user not found in SF', function (array $query) 
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
+                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
             ],
