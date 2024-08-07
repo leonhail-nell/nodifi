@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Enum\Kinds\Business as BusinessKind;
@@ -102,6 +104,8 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
 
     public ?YesNo $primaryApplicant;
 
+    public ?int $serviceabilityCalculationYears;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Settlor[]|null */
     public ?array $settlor;
 
@@ -109,6 +113,9 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\SourceOfWealth[]|null */
     public ?array $sourceOfWealth;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\SourceOfWealthCountry[]|null */
+    public ?array $sourceOfWealthCountry;
 
     public ?TaxDeclarationDetails $taxDeclarationDetails;
 
@@ -201,7 +208,7 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
 
     public function contactOffice(): ?string
     {
-        return $this->contact?->officePhone ?: null;
+        return $this->contact?->officePhone?->__toString() ?: null;
     }
 
     public function contactOther(): ?string

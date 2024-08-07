@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Models\Application\Person;
@@ -20,6 +22,7 @@ use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ExistingCustomer;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\GovernmentGuaranteeScheme;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\MaritalStatusDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NextOfKin;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\NominatedBorrower;
@@ -109,6 +112,8 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
 
     public ?Gender $gender;
 
+    public ?GovernmentGuaranteeScheme $governmentGuaranteeScheme;
+
     public ?YesNo $hasAdditionalCitizenship;
 
     public ?YesNo $hasAppliedForAustralianCitizenship;
@@ -168,6 +173,8 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
 
     public ?YesNo $onBehalfOfUnincorporatedAssociation;
 
+    public ?YesNo $pensioner;
+
     public ?CarbonInterface $permanentResidencyDate;
 
     public ?PersonName $personName;
@@ -205,8 +212,14 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SourceOfFunds[]|null */
     public ?array $sourceOfFunds;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SourceOfFundsCountry[]|null */
+    public ?array $sourceOfFundsCountry;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SourceOfWealth[]|null */
     public ?array $sourceOfWealth;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\SourceOfWealthCountry[]|null */
+    public ?array $sourceOfWealthCountry;
 
     public ?SubmittedPreviousApplicationToThisLender $submittedPreviousApplicationToThisLender;
 
@@ -223,6 +236,8 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
     public ?UnsatisfiedJudgmentInCourt $unsatisfiedJudgmentInCourt;
 
     public ?string $visaSubclassCode;
+
+    public ?string $visaSubclassDescription;
 
     public ?Will $will;
 
@@ -275,6 +290,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
             'localTaxResident' => YesNo::tryFrom(data_get($parameters, 'localTaxResident')),
             'maritalStatus' => MaritalStatus::tryFrom(data_get($parameters, 'maritalStatus')),
             'onBehalfOfUnincorporatedAssociation' => YesNo::tryFrom(data_get($parameters, 'onBehalfOfUnincorporatedAssociation')),
+            'pensioner' => YesNo::tryFrom(data_get($parameters, 'pensioner')),
             'permanentResidencyDate' => $this->parseDate(data_get($parameters, 'permanentResidencyDate')),
             'previousName' => array_of(PreviousName::class, data_get($parameters, 'previousName')) ?: null,
             'primaryApplicant' => YesNo::tryFrom(data_get($parameters, 'primaryApplicant')),
@@ -324,12 +340,12 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
 
     public function contactHome(): ?string
     {
-        return $this->contact?->homePhone ?: null;
+        return $this->contact?->homePhone?->__toString() ?: null;
     }
 
     public function contactOffice(): ?string
     {
-        return $this->contact?->workPhone ?: null;
+        return $this->contact?->workPhone?->__toString() ?: null;
     }
 
     public function contactOther(): ?string

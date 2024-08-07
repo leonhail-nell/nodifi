@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Calculation;
@@ -22,7 +24,7 @@ class AssociatesCalculation extends LixiAction
         );
     }
 
-    private function primaryApplicant(): ?int
+    private function primaryApplicant(): ?string
     {
         $applicants = collect($this->getPackage()->application()->personApplicant);
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -27,6 +29,19 @@ use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
 class HousingStatus extends Enum implements ExpenseIdentifier
 {
     use IdentifiesExpenseTypes;
+    protected static function values(): array
+    {
+        return [
+            'boarding' => 'Boarding',
+            'caravan' => 'Caravan',
+            'other' => 'Other',
+            'ownHome' => 'Own Home',
+            'ownHomeMortgage' => 'Own Home Mortgage',
+            'renting' => 'Renting',
+            'suppliedByEmployer' => 'Supplied by Employer',
+            'withParents' => 'With Parents',
+        ];
+    }
 
     public function toNodifi(): ?string
     {
@@ -54,19 +69,5 @@ class HousingStatus extends Enum implements ExpenseIdentifier
             'suppliedByEmployer' => '11-4',
             'withParents' => '11-5',
         ][$this->label] ?? null;
-    }
-
-    protected static function values(): array
-    {
-        return [
-            'boarding' => 'Boarding',
-            'caravan' => 'Caravan',
-            'other' => 'Other',
-            'ownHome' => 'Own Home',
-            'ownHomeMortgage' => 'Own Home Mortgage',
-            'renting' => 'Renting',
-            'suppliedByEmployer' => 'Supplied by Employer',
-            'withParents' => 'With Parents',
-        ];
     }
 }

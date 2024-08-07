@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -12,6 +14,8 @@ use App\Nodifi\Lixi\Enum;
  * @method static self APIA()
  * @method static self AXAAustralia()
  * @method static self allianzAustralia()
+ * @method static self amazonUnderwritingPtyLtd()
+ * @method static self ansvarInsuranceLimited()
  * @method static self asteronLife(Suncorp)()
  * @method static self atradius()
  * @method static self australianPensionersInsurance()
@@ -26,6 +30,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self CIL()
  * @method static self callidenInsurance()
  * @method static self chubb()
+ * @method static self clubMarineLimited()
  * @method static self colonial()
  * @method static self commInsure()
  * @method static self commonwealthBank()
@@ -39,16 +44,19 @@ use App\Nodifi\Lixi\Enum;
  * @method static self guardianInsurance()
  * @method static self guild()
  * @method static self HBF()
+ * @method static self helia()
  * @method static self ING()
  * @method static self insuranceAustraliaGroup()
  * @method static self insureMyRide()
  * @method static self justCar()
  * @method static self LFIGroupPtyLtd()
  * @method static self lifebroker()
+ * @method static self lloydAustraliaInsurancePtyLtd()
  * @method static self MLC()
  * @method static self MMI()
  * @method static self macquarieLife()
  * @method static self manchesterUnityAustralia()
+ * @method static self mansionsOfAustralia()
  * @method static self medibankPrivate()
  * @method static self mercantileMutual()
  * @method static self mutualCommunity()
@@ -95,6 +103,8 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isAPIA(int|string $value = null)
  * @method static bool isAXAAustralia(int|string $value = null)
  * @method static bool isAllianzAustralia(int|string $value = null)
+ * @method static bool isAmazonUnderwritingPtyLtd(int|string $value = null)
+ * @method static bool isAnsvarInsuranceLimited(int|string $value = null)
  * @method static bool isAsteronLife(Suncorp)(int|string $value = null)
  * @method static bool isAtradius(int|string $value = null)
  * @method static bool isAustralianPensionersInsurance(int|string $value = null)
@@ -109,6 +119,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isCIL(int|string $value = null)
  * @method static bool isCallidenInsurance(int|string $value = null)
  * @method static bool isChubb(int|string $value = null)
+ * @method static bool isClubMarineLimited(int|string $value = null)
  * @method static bool isColonial(int|string $value = null)
  * @method static bool isCommInsure(int|string $value = null)
  * @method static bool isCommonwealthBank(int|string $value = null)
@@ -122,16 +133,19 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isGuardianInsurance(int|string $value = null)
  * @method static bool isGuild(int|string $value = null)
  * @method static bool isHBF(int|string $value = null)
+ * @method static bool isHelia(int|string $value = null)
  * @method static bool isING(int|string $value = null)
  * @method static bool isInsuranceAustraliaGroup(int|string $value = null)
  * @method static bool isInsureMyRide(int|string $value = null)
  * @method static bool isJustCar(int|string $value = null)
  * @method static bool isLFIGroupPtyLtd(int|string $value = null)
  * @method static bool isLifebroker(int|string $value = null)
+ * @method static bool isLloydAustraliaInsurancePtyLtd(int|string $value = null)
  * @method static bool isMLC(int|string $value = null)
  * @method static bool isMMI(int|string $value = null)
  * @method static bool isMacquarieLife(int|string $value = null)
  * @method static bool isManchesterUnityAustralia(int|string $value = null)
+ * @method static bool isMansionsOfAustralia(int|string $value = null)
  * @method static bool isMedibankPrivate(int|string $value = null)
  * @method static bool isMercantileMutual(int|string $value = null)
  * @method static bool isMutualCommunity(int|string $value = null)
@@ -181,6 +195,8 @@ class Insurer extends Enum
             'AMPLimited' => 'AMP Limited',
             'AXAAustralia' => 'AXA Australia',
             'allianzAustralia' => 'Allianz Australia',
+            'amazonUnderwritingPtyLtd' => 'Amazon Underwriting Pty Ltd',
+            'ansvarInsuranceLimited' => 'Ansvar Insurance Limited',
             'asteronLife(Suncorp)' => 'Asteron Life (Suncorp)',
             'atradius' => 'Atradius',
             'australianPensionersInsurance' => 'Australian Pensioners Insurance',
@@ -192,6 +208,7 @@ class Insurer extends Enum
             'CGUInsurance' => 'CGU Insurance',
             'callidenInsurance' => 'Calliden Insurance',
             'chubb' => 'Chubb',
+            'clubMarineLimited' => 'Club Marine Limited',
             'colonial' => 'Colonial',
             'commInsure' => 'CommInsure',
             'commonwealthBank' => 'Commonwealth Bank',
@@ -202,13 +219,16 @@ class Insurer extends Enum
             'genworthFinancial' => 'Genworth Financial',
             'guardianInsurance' => 'Guardian Insurance',
             'guild' => 'Guild',
+            'helia' => 'Helia',
             'insuranceAustraliaGroup' => 'Insurance Australia Group',
             'insureMyRide' => 'InsureMyRide',
             'justCar' => 'Just Car',
             'LFIGroupPtyLtd' => 'LFI Group Pty Ltd',
             'lifebroker' => 'Lifebroker',
+            'lloydAustraliaInsurancePtyLtd' => 'Lloyd Australia Insurance Pty Ltd',
             'macquarieLife' => 'Macquarie Life',
             'manchesterUnityAustralia' => 'Manchester Unity Australia',
+            'mansionsOfAustralia' => 'Mansions of Australia',
             'medibankPrivate' => 'Medibank Private',
             'mercantileMutual' => 'Mercantile Mutual',
             'mutualCommunity' => 'Mutual Community',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -22,17 +24,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class MaritalStatus extends Enum
 {
-    public function toNodifi(): ?string
-    {
-        return [
-            'deFacto' => 'DeFacto',
-            'divorced' => 'Single',
-            'separated' => 'Single',
-            'unknown' => 'Single',
-            'widowed' => 'Single',
-        ][$this->label] ?? $this->value;
-    }
-
     protected static function values(): array
     {
         return [
@@ -44,5 +35,16 @@ class MaritalStatus extends Enum
             'unknown' => 'Unknown',
             'widowed' => 'Widowed',
         ];
+    }
+
+    public function toNodifi(): ?string
+    {
+        return [
+            'deFacto' => 'DeFacto',
+            'divorced' => 'Single',
+            'separated' => 'Single',
+            'unknown' => 'Single',
+            'widowed' => 'Single',
+        ][$this->label] ?? $this->value;
     }
 }

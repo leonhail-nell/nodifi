@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -41,6 +43,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $AFSLNumber;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Beneficiary[]|null */
+    public ?array $beneficiary;
+
     public ?string $businessName;
 
     public ?YesNo $businessNameSameAsCompanyName;
@@ -59,6 +64,10 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $LOSReferenceNumber;
 
+    public ?int $numberOfBeneficiaries;
+
+    public ?int $numberOfDirectors;
+
     public ?int $numberOfPartners;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Partner[]|null */
@@ -67,6 +76,9 @@ class RelatedCompany extends LixiDataTransferObject
     public ?YesNo $registeredForGST;
 
     public ?CountryCode $registeredInCountry;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Shareholder[]|null */
+    public ?array $shareholder;
 
     public ?string $TPBNumber;
 

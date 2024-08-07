@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CustomerTransactionAnalysis;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -28,6 +30,11 @@ class Transaction extends LixiDataTransferObject
     public ?string $otherCategory;
 
     public ?string $otherCategoryCode;
+
+    public ?string $partyToTransaction;
+
+    /** @var float|int|null */
+    public $runningBalance;
 
     public ?TransactionType $type;
 

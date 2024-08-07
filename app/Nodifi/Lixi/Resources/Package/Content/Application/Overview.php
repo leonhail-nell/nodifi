@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -18,7 +20,15 @@ class Overview extends LixiDataTransferObject
 {
     use ParsesDates;
 
+    public ?CarbonInterface $applicationSubjectToConditionsExpiryDate;
+
+    public ?CarbonInterface $applicationSubjectToConditionsIssueDate;
+
     public ?ApplicationType $applicationType;
+
+    public ?CarbonInterface $approvalInPrincipleExpiryDate;
+
+    public ?CarbonInterface $approvalInPrincipleIssueDate;
 
     public ?BranchDomicile $branchDomicile;
 
@@ -57,6 +67,10 @@ class Overview extends LixiDataTransferObject
 
     public ?string $lenderPreapprovalReferenceNumber;
 
+    public ?CarbonInterface $letterOfOfferExpiryDate;
+
+    public ?CarbonInterface $letterOfOfferIssueDate;
+
     public ?YesNo $linkedApplication;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\LinkedApplicationDetails[]|null */
@@ -67,6 +81,9 @@ class Overview extends LixiDataTransferObject
     public ?string $lodgementReferenceNumber;
 
     public ?int $lodgementSequenceNumber;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Overview\MarketingCampaign[]|null */
+    public ?array $marketingCampaign;
 
     public ?CarbonInterface $policyAssessmentEffectiveDate;
 
@@ -99,7 +116,11 @@ class Overview extends LixiDataTransferObject
 
         parent::__construct(array_merge($parameters, [
             'SMSFLoan' => YesNo::tryFrom(data_get($parameters, 'SMSFLoan')),
+            'applicationSubjectToConditionsExpiryDate' => $this->parseDate(data_get($parameters, 'applicationSubjectToConditionsExpiryDate')),
+            'applicationSubjectToConditionsIssueDate' => $this->parseDate(data_get($parameters, 'applicationSubjectToConditionsIssueDate')),
             'applicationType' => ApplicationType::tryFrom(data_get($parameters, 'applicationType')),
+            'approvalInPrincipleExpiryDate' => $this->parseDate(data_get($parameters, 'approvalInPrincipleExpiryDate')),
+            'approvalInPrincipleIssueDate' => $this->parseDate(data_get($parameters, 'approvalInPrincipleIssueDate')),
             'combinationLoan' => YesNo::tryFrom(data_get($parameters, 'combinationLoan')),
             'docType' => ApplicationDocType::tryFrom(data_get($parameters, 'docType')),
             'exitStrategySpecified' => YesNo::tryFrom(data_get($parameters, 'exitStrategySpecified')),
@@ -107,6 +128,8 @@ class Overview extends LixiDataTransferObject
             'fastRefinance' => YesNo::tryFrom(data_get($parameters, 'fastRefinance')),
             'hasSpecialCircumstances' => YesNo::tryFrom(data_get($parameters, 'hasSpecialCircumstances')),
             'isBridgingFinance' => YesNo::tryFrom(data_get($parameters, 'isBridgingFinance')),
+            'letterOfOfferExpiryDate' => $this->parseDate(data_get($parameters, 'letterOfOfferExpiryDate')),
+            'letterOfOfferIssueDate' => $this->parseDate(data_get($parameters, 'letterOfOfferIssueDate')),
             'linkedApplication' => YesNo::tryFrom(data_get($parameters, 'linkedApplication')),
             'linkedCommercialApplication' => YesNo::tryFrom(data_get($parameters, 'linkedCommercialApplication')),
             'policyAssessmentEffectiveDate' => $this->parseDate(data_get($parameters, 'policyAssessmentEffectiveDate')),

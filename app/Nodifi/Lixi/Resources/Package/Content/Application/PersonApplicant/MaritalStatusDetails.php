@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -14,6 +16,9 @@ class MaritalStatusDetails extends LixiDataTransferObject
     public ?CarbonInterface $maritalStatusChangeDate;
 
     public ?YesNo $spouseEarnsIncome;
+
+    /** @var float|int|null */
+    public $spouseGrossIncome;
 
     public ?string $x_Spouse;
 

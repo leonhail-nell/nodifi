@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Types\ResponsibleLending;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;

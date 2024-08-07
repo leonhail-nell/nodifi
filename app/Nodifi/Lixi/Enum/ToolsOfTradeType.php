@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -20,18 +22,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class ToolsOfTradeType extends Enum
 {
-    public function assetKind(): ?string
-    {
-        return [
-            'camera' => '10-31',
-            'other' => '10-31',
-            'powerTools' => '10-31',
-            'surveyingEquipment' => '10-31',
-            'toolsLaserBeam' => '10-31',
-            'toolsGeneral' => '10-31',
-        ][$this->label] ?? null;
-    }
-
     protected static function values(): array
     {
         return [
@@ -42,5 +32,17 @@ class ToolsOfTradeType extends Enum
             'toolsLaserBeam' => 'Tools - Laser Beam',
             'toolsGeneral' => 'Tools General',
         ];
+    }
+
+    public function assetKind(): ?string
+    {
+        return [
+            'camera' => '10-31',
+            'other' => '10-31',
+            'powerTools' => '10-31',
+            'surveyingEquipment' => '10-31',
+            'toolsLaserBeam' => '10-31',
+            'toolsGeneral' => '10-31',
+        ][$this->label] ?? null;
     }
 }

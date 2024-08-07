@@ -1,52 +1,42 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\MotorVehicle;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Resource
- */
-class MotorVehicleTest extends TestCase
-{
-    /** @test */
-    public function it_identifies_motor_vehicle_details(): void
-    {
-        $vehicle = new MotorVehicle([
-            '@Make' => 'Tesla',
-            '@Model' => 'Model 3',
-            '@Variant' => 'Long Range',
-            '@Year' => '2022',
-        ]);
+uses(TestCase::class)
+    ->group('Lixi', 'Lixi-Resource');
 
-        $this->assertSame([
-            'make' => 'Tesla',
-            'model' => 'Model 3 Long Range',
-            'year_of_manufacture' => '2022',
-        ], $vehicle->toNodifi());
-    }
+it('identifies motor vehicle details', function () {
+    $vehicle = new MotorVehicle([
+        '@Make' => 'Tesla',
+        '@Model' => 'Model 3',
+        '@Variant' => 'Long Range',
+        '@Year' => '2022',
+    ]);
 
-    /** @test */
-    public function it_identifies_a_motor_bike(): void
-    {
-        $vehicle = new MotorVehicle([
-            '@Description' => '2022 Harley',
-            '@Type' => 'Motorcycle',
-        ]);
+    expect($vehicle->toNodifi())->toBe([
+        'make' => 'Tesla',
+        'model' => 'Model 3 Long Range',
+        'year_of_manufacture' => '2022',
+    ]);
+});
 
-        $this->assertTrue($vehicle->isMotorcycle());
-    }
+it('identifies a motor bike', function () {
+    $vehicle = new MotorVehicle([
+        '@Description' => '2022 Harley',
+        '@Type' => 'Motorcycle',
+    ]);
 
-    /** @test */
-    public function it_identifies_a_motor_bike_by_description(): void
-    {
-        $vehicle = new MotorVehicle([
-            '@Description' => '2022 Harley (Bike)',
-            '@Type' => 'Car',
-        ]);
+    expect($vehicle->isMotorcycle())->toBeTrue();
+});
 
-        $this->assertTrue($vehicle->isMotorcycle());
-    }
-}
+it('identifies a motor bike by description', function () {
+    $vehicle = new MotorVehicle([
+        '@Description' => '2022 Harley (Bike)',
+        '@Type' => 'Car',
+    ]);
+
+    expect($vehicle->isMotorcycle())->toBeTrue();
+});

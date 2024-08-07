@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
 
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -22,6 +24,9 @@ class LoanWriter extends LixiDataTransferObject
     public ?string $department;
 
     public ?string $firstName;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\LoanWriter\LenderAccreditation[]|null */
+    public ?array $lenderAccreditation;
 
     public ?string $licenceNumber;
 

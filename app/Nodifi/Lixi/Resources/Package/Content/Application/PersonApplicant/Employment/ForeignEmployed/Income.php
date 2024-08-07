@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\ForeignEmployed;
 
+use App\Nodifi\Lixi\Enum\CurrencyCode;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -22,6 +25,8 @@ class Income extends LixiDataTransferObject
     public $commissionAmount;
 
     public ?FrequencyShort $commissionFrequency;
+
+    public ?CurrencyCode $currency;
 
     /** @var float|int|null */
     public $grossRegularOvertimeAmount;
@@ -88,6 +93,7 @@ class Income extends LixiDataTransferObject
             'bonusFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'bonusFrequency')),
             'carAllowanceFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'carAllowanceFrequency')),
             'commissionFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'commissionFrequency')),
+            'currency' => CurrencyCode::tryFrom(data_get($parameters, 'currency')),
             'grossRegularOvertimeFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'grossRegularOvertimeFrequency')),
             'grossSalaryFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'grossSalaryFrequency')),
             'netBonusFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'netBonusFrequency')),

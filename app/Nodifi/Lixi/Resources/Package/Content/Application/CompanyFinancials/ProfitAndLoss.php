@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials;
 
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -16,6 +18,9 @@ class ProfitAndLoss extends LixiDataTransferObject
     public $depreciationExpense;
 
     /** @var float|int|null */
+    public $depreciationInstantAssetWriteOff;
+
+    /** @var float|int|null */
     public $EBIT;
 
     /** @var float|int|null */
@@ -25,13 +30,22 @@ class ProfitAndLoss extends LixiDataTransferObject
     public $grossProfit;
 
     /** @var float|int|null */
+    public $incomeAvailableForServicing;
+
+    /** @var float|int|null */
     public $incomeTax;
 
     /** @var float|int|null */
     public $interestExpense;
 
     /** @var float|int|null */
+    public $interestExpenseNonOngoingLiability;
+
+    /** @var float|int|null */
     public $leaseExpenses;
+
+    /** @var float|int|null */
+    public $netProfitAfterTax;
 
     /** @var float|int|null */
     public $netProfitBeforeTax;
@@ -49,7 +63,19 @@ class ProfitAndLoss extends LixiDataTransferObject
     public $operatingExpenses;
 
     /** @var float|int|null */
+    public $otherAdjustments;
+
+    /** @var float|int|null */
+    public $otherExpenses;
+
+    /** @var float|int|null */
+    public $otherIncome;
+
+    /** @var float|int|null */
     public $paymentsToDirectors;
+
+    /** @var float|int|null */
+    public $paymentsToRelatedParties;
 
     /** @var float|int|null */
     public $sales;

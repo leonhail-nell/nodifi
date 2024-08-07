@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -21,6 +23,12 @@ class RealEstateValuation extends LixiDataTransferObject
     public ?RealEstateValuationType $valuationType;
 
     public ?CarbonInterface $valuedDate;
+
+    /** @var float|int|null */
+    public $valueRangeMaximum;
+
+    /** @var float|int|null */
+    public $valueRangeMinimum;
 
     public ?string $valuerAssignedID;
 

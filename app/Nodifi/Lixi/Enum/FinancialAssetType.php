@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -32,24 +34,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class FinancialAssetType extends Enum
 {
-    public function assetKind(): ?string
-    {
-        return [
-            'cash' => '10-4',
-            'investment' => '10-14',
-            'managedFunds' => '10-10',
-            'other' => '10-5',
-            'pensionAccount' => '10-4',
-            'receivables' => '10-8',
-            'savingsAccount' => '10-4',
-            'sharesAndDebentures' => '10-11',
-            'superannuation' => '10-12',
-            'termDeposit' => '10-5',
-            'transactionAccount' => '10-4',
-            'trustBeneficialInterest' => '10-8',
-        ][$this->label] ?? null;
-    }
-
     protected static function values(): array
     {
         return [
@@ -66,5 +50,23 @@ class FinancialAssetType extends Enum
             'transactionAccount' => 'Transaction Account',
             'trustBeneficialInterest' => 'Trust Beneficial Interest',
         ];
+    }
+
+    public function assetKind(): ?string
+    {
+        return [
+            'cash' => '10-4',
+            'investment' => '10-14',
+            'managedFunds' => '10-10',
+            'other' => '10-5',
+            'pensionAccount' => '10-4',
+            'receivables' => '10-8',
+            'savingsAccount' => '10-4',
+            'sharesAndDebentures' => '10-11',
+            'superannuation' => '10-12',
+            'termDeposit' => '10-5',
+            'transactionAccount' => '10-4',
+            'trustBeneficialInterest' => '10-8',
+        ][$this->label] ?? null;
     }
 }

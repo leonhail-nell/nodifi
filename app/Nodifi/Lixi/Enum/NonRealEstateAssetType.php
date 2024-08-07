@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -46,6 +48,31 @@ use App\Nodifi\Lixi\Enum;
  */
 class NonRealEstateAssetType extends Enum
 {
+    protected static function values(): array
+    {
+        return [
+            'agricultural' => 'Agricultural',
+            'aircraft' => 'Aircraft',
+            'business' => 'Business',
+            'cleaning' => 'Cleaning',
+            'earthMovingMiningAndConstruction' => 'Earth Moving, Mining and Construction',
+            'financialAsset' => 'Financial Asset',
+            'hospitalityAndLeisure' => 'Hospitality and Leisure',
+            'ITAndAVEquipment' => 'IT And AV Equipment',
+            'licence' => 'Licence',
+            'materialsHandlingAndLifting' => 'Materials Handling and Lifting',
+            'medical' => 'Medical',
+            'mobileComputing' => 'Mobile Computing',
+            'motorVehicleAndTransport' => 'Motor Vehicle and Transport',
+            'officeEquipment' => 'Office Equipment',
+            'other' => 'Other',
+            'plantEquipmentAndIndustrial' => 'Plant, Equipment and Industrial',
+            'toolsOfTrade' => 'Tools of Trade',
+            'waterRights' => 'Water Rights',
+            'watercraft' => 'Watercraft',
+        ];
+    }
+
     public function element(): ?string
     {
         return [
@@ -69,30 +96,5 @@ class NonRealEstateAssetType extends Enum
             'waterRights' => 'waterRights',
             'watercraft' => 'watercraft',
         ][$this->label] ?? null;
-    }
-
-    protected static function values(): array
-    {
-        return [
-            'agricultural' => 'Agricultural',
-            'aircraft' => 'Aircraft',
-            'business' => 'Business',
-            'cleaning' => 'Cleaning',
-            'earthMovingMiningAndConstruction' => 'Earth Moving, Mining and Construction',
-            'financialAsset' => 'Financial Asset',
-            'hospitalityAndLeisure' => 'Hospitality and Leisure',
-            'ITandAVEquipment' => 'IT and AV Equipment',
-            'licence' => 'Licence',
-            'materialsHandlingAndLifting' => 'Materials Handling and Lifting',
-            'medical' => 'Medical',
-            'mobileComputing' => 'Mobile Computing',
-            'motorVehicleAndTransport' => 'Motor Vehicle and Transport',
-            'officeEquipment' => 'Office Equipment',
-            'other' => 'Other',
-            'plantEquipmentAndIndustrial' => 'Plant, Equipment and Industrial',
-            'toolsOfTrade' => 'Tools of Trade',
-            'waterRights' => 'Water Rights',
-            'watercraft' => 'Watercraft',
-        ];
     }
 }

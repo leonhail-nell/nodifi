@@ -9,7 +9,7 @@ use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
-    ->group('Lixi', 'Services');
+    ->group('Services', 'Lixi');
 
 it('handles applicant income', function (string $package, string $kind, string $resource, int $count) {
     /** @var \App\User $actor */

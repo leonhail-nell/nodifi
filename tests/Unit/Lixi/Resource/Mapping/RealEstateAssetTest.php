@@ -1,41 +1,33 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Mapping;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\Mapping;
 
-/**
- * @group Lixi
- * @group Lixi-Mapping
- */
-class RealEstateAssetTest extends Mapping
-{
-    /** @test */
-    public function it_correctly_maps_a_real_estate_asset(): void
-    {
-        $asset = new RealEstateAsset($this->fixture('real-estate-asset'));
+uses(Mapping::class)
+    ->group('Lixi', 'Lixi-Mapping');
 
-        Assert::assertArraySubset([
-            'address_id' => 'Address_6460338',
-            'kind_id' => '10-16',
-            'asset_description' => 'Owner Primary',
-            'asset_value' => 2000000.00,
-            'description_other' => 'Owns',
-        ], $asset->toNodifi());
-    }
+it('correctly maps a real estate asset', function () {
+    $asset = new RealEstateAsset($this->fixture('real-estate-asset'));
 
-    /** @test */
-    public function it_correctly_maps_an_investment_real_estate_asset(): void
-    {
-        $asset = new RealEstateAsset([
-            '@PrimaryPurpose' => 'Investment',
-            '@Occupancy' => 'Owner Secondary',
-        ]);
+    Assert::assertArraySubset([
+        'address_id' => 'Address_6460338',
+        'kind_id' => '10-16',
+        'asset_description' => 'Owner Primary',
+        'asset_value' => 2000000.00,
+        'description_other' => 'Owns',
+    ], $asset->toNodifi());
+});
 
-        Assert::assertArraySubset([
-            'kind_id' => '10-14',
-        ], $asset->toNodifi());
-    }
-}
+it('correctly maps an investment real estate asset', function () {
+    $asset = new RealEstateAsset([
+        '@PrimaryPurpose' => 'Investment',
+        '@Occupancy' => 'Owner Secondary',
+    ]);
+
+    Assert::assertArraySubset([
+        'kind_id' => '10-14',
+    ], $asset->toNodifi());
+});

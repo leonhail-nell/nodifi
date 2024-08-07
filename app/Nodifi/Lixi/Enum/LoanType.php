@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
 
 /**
  * @method static self amortisingHomeLoan()
+ * @method static self bankGuarantee()
  * @method static self bridgingFinance()
  * @method static self chattelMortgage()
  * @method static self commercialBill()
@@ -27,6 +30,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self termLoan()
  * @method static self tradeFinanceLoan()
  * @method static bool isAmortisingHomeLoan(int|string $value = null)
+ * @method static bool isBankGuarantee(int|string $value = null)
  * @method static bool isBridgingFinance(int|string $value = null)
  * @method static bool isChattelMortgage(int|string $value = null)
  * @method static bool isCommercialBill(int|string $value = null)
@@ -54,6 +58,7 @@ class LoanType extends Enum
     {
         return [
             'amortisingHomeLoan' => 'Amortising Home Loan',
+            'bankGuarantee' => 'Bank Guarantee',
             'bridgingFinance' => 'Bridging Finance',
             'chattelMortgage' => 'Chattel Mortgage',
             'commercialBill' => 'Commercial Bill',

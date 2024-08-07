@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
 use App\Nodifi\Lixi\Concerns\Sequenced;
@@ -25,6 +27,8 @@ class RateComposition extends LixiDataTransferObject
 
     /** @var float|int|null */
     public $introductoryMargin;
+
+    public ?string $lenderApprovalCode;
 
     /** @var float|int|null */
     public $netCustomerRiskMargin;

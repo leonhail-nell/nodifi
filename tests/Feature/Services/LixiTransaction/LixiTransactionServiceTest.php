@@ -28,7 +28,7 @@ use Tests\TenantedTestCase;
 uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
-)->group('Lixi', 'Services');
+)->group('Services', 'Lixi');
 
 it('can ingest a lixi package', function () {
     Event::fake(TriggeredService::class);

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Expense;
@@ -26,8 +28,8 @@ class AssociateOtherCommitments extends LixiAction
             $data
                 ->except(['kind_id', 'payment_frequency', 'payment_amount'])
                 ->each(function ($amount, $field) use ($expense) {
-                    $expense->{$field} = bcadd($expense->{$field}, $amount, 2);
-                    $expense->payment_amount = bcadd($expense->payment_amount, $amount, 2);
+                    $expense->{$field} = bcadd((string) $expense->{$field}, (string) $amount, 2);
+                    $expense->payment_amount = bcadd((string) $expense->payment_amount, (string) $amount, 2);
                 });
 
             collect(explode(',', $people))
@@ -44,7 +46,7 @@ class AssociateOtherCommitments extends LixiAction
         $this->accommodationExpenses()->each(function (OtherCommitment $commitment) {
             $expense = $this->createExpenseResource($commitment->category->expenseKind());
 
-            $expense->payment_amount = bcadd($expense->payment_amount, $commitment->toMonthly(), 2);
+            $expense->payment_amount = bcadd((string) $expense->payment_amount, (string) $commitment->toMonthly(), 2);
 
             $commitment
                 ->ownership()

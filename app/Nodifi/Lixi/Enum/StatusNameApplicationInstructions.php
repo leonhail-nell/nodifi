@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -13,9 +15,12 @@ use App\Nodifi\Lixi\Enum;
  * @method static self conditionallyApproved()
  * @method static self declined()
  * @method static self indicativelyApproved()
+ * @method static self loanDocumentsIssued()
+ * @method static self loanDocumentsReceived()
  * @method static self preApproved()
  * @method static self readyForSettlement()
  * @method static self referredToAssessor()
+ * @method static self revertedForRework()
  * @method static self revertedToCapture()
  * @method static self unconditionallyApproved()
  * @method static self withdrawn()
@@ -27,9 +32,12 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isConditionallyApproved(int|string $value = null)
  * @method static bool isDeclined(int|string $value = null)
  * @method static bool isIndicativelyApproved(int|string $value = null)
+ * @method static bool isLoanDocumentsIssued(int|string $value = null)
+ * @method static bool isLoanDocumentsReceived(int|string $value = null)
  * @method static bool isPreApproved(int|string $value = null)
  * @method static bool isReadyForSettlement(int|string $value = null)
  * @method static bool isReferredToAssessor(int|string $value = null)
+ * @method static bool isRevertedForRework(int|string $value = null)
  * @method static bool isRevertedToCapture(int|string $value = null)
  * @method static bool isUnconditionallyApproved(int|string $value = null)
  * @method static bool isWithdrawn(int|string $value = null)
@@ -47,9 +55,12 @@ class StatusNameApplicationInstructions extends Enum
             'conditionallyApproved' => 'Conditionally Approved',
             'declined' => 'Declined',
             'indicativelyApproved' => 'Indicatively Approved',
+            'loanDocumentsIssued' => 'Loan Documents Issued',
+            'loanDocumentsReceived' => 'Loan Documents Received',
             'preApproved' => 'PreApproved',
             'readyForSettlement' => 'Ready for Settlement',
             'referredToAssessor' => 'Referred to Assessor',
+            'revertedForRework' => 'Reverted for Rework',
             'revertedToCapture' => 'Reverted to Capture',
             'unconditionallyApproved' => 'Unconditionally Approved',
             'withdrawn' => 'Withdrawn',

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Actions;
+declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -11,243 +11,219 @@ use App\Nodifi\Lixi\LixiTraveler;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Action
- */
-class AssociateLiabilitiesTest extends TenantedTestCase
-{
-    use InvokesActions;
+uses(
+    TenantedTestCase::class,
+    InvokesActions::class,
+)->group('Lixi', 'Lixi-Action');
 
-    /** @test */
-    public function it_associates_liabilities_with_an_application(): void
-    {
-        $traveler = LixiTraveler::make()->setApplication(
-            Application::factory()->create()
-        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439')));
+it('associates liabilities with an application', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439')));
 
-        $traveler->setFamResource(
-            'Family_5163091',
-            /** @var \App\Models\Application\Person $person */
-            ($personOne = Person::factory()->create())->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_5163091',
+        /** @var \App\Models\Application\Person $person */
+        ($personOne = Person::factory()->create())->getKey()
+    );
 
-        $traveler->setFamResource(
-            'Family_5163092',
-            /** @var \App\Models\Application\Person $person */
-            ($personTwo = Person::factory()->create())->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_5163092',
+        /** @var \App\Models\Application\Person $person */
+        ($personTwo = Person::factory()->create())->getKey()
+    );
 
-        $this->invokeAction(AssociateLiabilities::class, $traveler);
+    $this->invokeAction(AssociateLiabilities::class, $traveler);
 
-        $this->assertTrue($traveler->getApplication()->liabilities()->where([
-            'kind_id' => '13-3',
-            'to_be_paid_out' => 'No',
-            'credit_limit' => 6000.00,
-            'financial_institution' => null,
-            'other_institution' => null,
-        ])->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personOne->getKey(),
-        ]))->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personTwo->getKey(),
-        ]))->exists());
+    expect($traveler->getApplication()->liabilities()->where([
+        'kind_id' => '13-3',
+        'to_be_paid_out' => 'No',
+        'credit_limit' => 6000.00,
+        'financial_institution' => null,
+        'other_institution' => null,
+    ])->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personOne->getKey(),
+    ]))->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personTwo->getKey(),
+    ]))->exists())->toBeTrue();
 
-        $this->assertTrue($traveler->getApplication()->liabilities()->where([
-            'kind_id' => '13-7',
-            'to_be_paid_out' => 'No',
-            'credit_limit' => 2000.00,
-            'financial_institution' => null,
-            'other_institution' => null,
-        ])->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personOne->getKey(),
-        ]))->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personTwo->getKey(),
-        ]))->exists());
+    expect($traveler->getApplication()->liabilities()->where([
+        'kind_id' => '13-7',
+        'to_be_paid_out' => 'No',
+        'credit_limit' => 2000.00,
+        'financial_institution' => null,
+        'other_institution' => null,
+    ])->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personOne->getKey(),
+    ]))->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personTwo->getKey(),
+    ]))->exists())->toBeTrue();
 
-        $this->assertTrue($traveler->getApplication()->liabilities()->where([
-            'kind_id' => '13-9',
-            'to_be_paid_out' => 'No',
-            'amount_financed' => 30000.00,
-            'financial_institution' => null,
-            'other_institution' => null,
-        ])->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personOne->getKey(),
-        ]))->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personTwo->getKey(),
-        ]))->exists());
+    expect($traveler->getApplication()->liabilities()->where([
+        'kind_id' => '13-9',
+        'to_be_paid_out' => 'No',
+        'amount_financed' => 30000.00,
+        'financial_institution' => null,
+        'other_institution' => null,
+    ])->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personOne->getKey(),
+    ]))->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personTwo->getKey(),
+    ]))->exists())->toBeTrue();
 
-        $this->assertTrue($traveler->getApplication()->liabilities()->where([
-            'kind_id' => '13-24',
-            'to_be_paid_out' => 'No',
-            'amount_financed' => 20000.00,
-            'financial_institution' => null,
-            'other_institution' => null,
-        ])->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personOne->getKey(),
-        ]))->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personTwo->getKey(),
-        ]))->exists());
+    expect($traveler->getApplication()->liabilities()->where([
+        'kind_id' => '13-24',
+        'to_be_paid_out' => 'No',
+        'amount_financed' => 20000.00,
+        'financial_institution' => null,
+        'other_institution' => null,
+    ])->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personOne->getKey(),
+    ]))->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personTwo->getKey(),
+    ]))->exists())->toBeTrue();
 
-        $this->assertTrue($traveler->getApplication()->liabilities()->where([
-            'kind_id' => '13-11',
-            'to_be_paid_out' => 'No',
-            'amount_financed' => 45000.00,
-            'financial_institution' => null,
-            'other_institution' => null,
-        ])->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personOne->getKey(),
-        ]))->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personTwo->getKey(),
-        ]))->exists());
+    expect($traveler->getApplication()->liabilities()->where([
+        'kind_id' => '13-11',
+        'to_be_paid_out' => 'No',
+        'amount_financed' => 45000.00,
+        'financial_institution' => null,
+        'other_institution' => null,
+    ])->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personOne->getKey(),
+    ]))->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personTwo->getKey(),
+    ]))->exists())->toBeTrue();
 
-        $this->assertTrue($traveler->getApplication()->liabilities()->where([
-            'kind_id' => '13-5',
-            'to_be_paid_out' => 'No',
-            'credit_limit' => 500000.00,
-            'financial_institution' => null,
-            'other_institution' => null,
-        ])->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personOne->getKey(),
-        ]))->whereHas('people', fn ($q) => $q->where([
-            'liabilityable_id' => $personTwo->getKey(),
-        ]))->exists());
+    expect($traveler->getApplication()->liabilities()->where([
+        'kind_id' => '13-5',
+        'to_be_paid_out' => 'No',
+        'credit_limit' => 500000.00,
+        'financial_institution' => null,
+        'other_institution' => null,
+    ])->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personOne->getKey(),
+    ]))->whereHas('people', fn ($q) => $q->where([
+        'liabilityable_id' => $personTwo->getKey(),
+    ]))->exists())->toBeTrue();
 
-        $this->assertTrue($traveler->getApplication()->liabilities()->where([
-            'kind_id' => '13-24',
-            'amount_financed' => 150000.00,
-        ])->doesntExist());
+    expect($traveler->getApplication()->liabilities()->where([
+        'kind_id' => '13-24',
+        'amount_financed' => 150000.00,
+    ])->doesntExist())->toBeTrue();
 
-        $this->assertTrue($traveler->getApplication()->liabilities()->where([
-            'kind_id' => '13-24',
-            'amount_financed' => 600000.00,
-        ])->doesntExist());
+    expect($traveler->getApplication()->liabilities()->where([
+        'kind_id' => '13-24',
+        'amount_financed' => 600000.00,
+    ])->doesntExist())->toBeTrue();
 
-        $this->assertSame(6, $personOne->expenses()->count());
-        $this->assertSame(6, $personTwo->expenses()->count());
-    }
+    expect($personOne->expenses()->count())->toBe(6);
+    expect($personTwo->expenses()->count())->toBe(6);
+});
 
-    /** @test */
-    public function it_does_not_associate_mortgage_liabilities(): void
-    {
-        $traveler = LixiTraveler::make()->setApplication(
-            Application::factory()->create()
-        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
+it('does not associate mortgage liabilities', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
 
-        $traveler->setFamResource(
-            'Family_5163101',
-            /** @var \App\Models\Application\Person $person */
-            ($person = Person::factory()->create())->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_5163101',
+        /** @var \App\Models\Application\Person $person */
+        ($person = Person::factory()->create())->getKey()
+    );
 
-        $this->invokeAction(AssociateLiabilities::class, $traveler);
+    $this->invokeAction(AssociateLiabilities::class, $traveler);
 
-        $this->assertSame(2, $traveler->getApplication()->liabilities()->count());
-        $this->assertSame(2, $person->liabilities()->count());
-    }
+    expect($traveler->getApplication()->liabilities()->count())->toBe(2);
+    expect($person->liabilities()->count())->toBe(2);
+});
 
-    /** @test */
-    public function it_associates_other_liability_types(): void
-    {
-        $traveler = LixiTraveler::make()->setApplication(
-            Application::factory()->create()
-        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
+it('associates other liability types', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-3f2553ca-5ee8-4ea1-aa31-0d62b3d1bb05-mortgage-liability')));
 
-        $traveler->setFamResource(
-            'Family_5163101',
-            /** @var \App\Models\Application\Person $person */
-            ($person = Person::factory()->create())->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_5163101',
+        /** @var \App\Models\Application\Person $person */
+        ($person = Person::factory()->create())->getKey()
+    );
 
-        $this->invokeAction(AssociateLiabilities::class, $traveler);
+    $this->invokeAction(AssociateLiabilities::class, $traveler);
 
-        $this->assertTrue(
-            $person->liabilities()->where([
-                'kind_id' => '13-23',
-            ])->exists()
-        );
-    }
+    expect($person->liabilities()->where([
+        'kind_id' => '13-23',
+    ])->exists())->toBeTrue();
+});
 
-    /** @test */
-    public function it_correctly_associates_company_liabilities(): void
-    {
-        $traveler = LixiTraveler::make()->setApplication(
-            Application::factory()->create()
-        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-company-asset-association')));
+it('correctly associates company liabilities', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-company-asset-association')));
 
-        $traveler->setFamResource(
-            'Family_300624',
-            /** @var \App\Models\Application\Business $business */
-            ($business = Business::factory()->create())->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_300624',
+        /** @var \App\Models\Application\Business $business */
+        ($business = Business::factory()->create())->getKey()
+    );
 
-        $traveler->setFamResource(
-            'Family_7635048',
-            /** @var \App\Models\Application\Person $person1 */
-            ($person1 = Person::factory()->create())->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_7635048',
+        /** @var \App\Models\Application\Person $person1 */
+        ($person1 = Person::factory()->create())->getKey()
+    );
 
-        $traveler->setFamResource(
-            'Family_7642234',
-            /** @var \App\Models\Application\Person $person2 */
-            ($person2 = Person::factory()->create())->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_7642234',
+        /** @var \App\Models\Application\Person $person2 */
+        ($person2 = Person::factory()->create())->getKey()
+    );
 
-        $this->invokeAction(AssociateLiabilities::class, $traveler);
+    $this->invokeAction(AssociateLiabilities::class, $traveler);
 
-        $this->assertTrue(
-            $business->liabilities()->where([
-                'kind_id' => '13-9',
-                'amount_financed' => 30000.00,
-                'amount_owing' => 25000.00,
-            ])->whereHas('expenses', fn ($query) => $query->where([
-                'kind_id' => '11-18',
-                'payment_amount' => 500.00,
-                'payment_frequency' => 'Monthly',
-            ]))->exists()
-        );
+    expect($business->liabilities()->where([
+        'kind_id' => '13-9',
+        'amount_financed' => 30000.00,
+        'amount_owing' => 25000.00,
+    ])->whereHas('expenses', fn ($query) => $query->where([
+        'kind_id' => '11-18',
+        'payment_amount' => 500.00,
+        'payment_frequency' => 'Monthly',
+    ]))->exists())->toBeTrue();
 
-        $this->assertTrue(
-            $person1->liabilities()->where([
-                'kind_id' => '13-9',
-                'amount_financed' => 30000.00,
-                'amount_owing' => 25000.00,
-            ])->has('expenses')->doesntExist()
-        );
+    expect($person1->liabilities()->where([
+        'kind_id' => '13-9',
+        'amount_financed' => 30000.00,
+        'amount_owing' => 25000.00,
+    ])->has('expenses')->doesntExist())->toBeTrue();
 
-        $this->assertTrue(
-            $person2->liabilities()->where([
-                'kind_id' => '13-9',
-                'amount_financed' => 30000.00,
-                'amount_owing' => 25000.00,
-            ])->has('expenses')->doesntExist()
-        );
-    }
+    expect($person2->liabilities()->where([
+        'kind_id' => '13-9',
+        'amount_financed' => 30000.00,
+        'amount_owing' => 25000.00,
+    ])->has('expenses')->doesntExist())->toBeTrue();
+});
 
-    /** @test */
-    public function it_does_not_associate_liabilities_without_kind(): void
-    {
-        $traveler = LixiTraveler::make()->setApplication(
-            /** @var \App\Models\Application\Application $application */
-            $application = Application::factory()->create()
-        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-liability-no-kind')));
+it('does not associate liabilities without kind', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-liability-no-kind')));
 
-        $traveler->setFamResource(
-            'Family_5163091',
-            Person::factory()->create()->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_5163091',
+        Person::factory()->create()->getKey()
+    );
 
-        $traveler->setFamResource(
-            'Family_5163092',
-            Person::factory()->create()->getKey()
-        );
+    $traveler->setFamResource(
+        'Family_5163092',
+        Person::factory()->create()->getKey()
+    );
 
-        $this->invokeAction(AssociateLiabilities::class, $traveler);
+    $this->invokeAction(AssociateLiabilities::class, $traveler);
 
-        $this->assertTrue(
-            $application->liabilities()->where([
-                'amount_financed' => 6000.00,
-                'amount_owing' => 4000.00,
-            ])->doesntExist()
-        );
-    }
-}
+    expect($application->liabilities()->where([
+        'amount_financed' => 6000.00,
+        'amount_owing' => 4000.00,
+    ])->doesntExist())->toBeTrue();
+});

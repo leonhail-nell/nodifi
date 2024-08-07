@@ -1,7 +1,5 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Actions;
-
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Lixi\Actions\AssociateLoan;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -18,17 +20,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class ProofCodePAYG extends Enum
 {
-    public function toNodifi(): ?string
-    {
-        return [
-            'employmentContract' => 'Full Documentation',
-            'groupCertificate' => 'Full Documentation',
-            'letterFromEmployer' => 'Full Documentation',
-            'payslip' => 'Self Declaration',
-            'taxReturn' => 'Full Documentation',
-        ][$this->label] ?? $this->value;
-    }
-
     protected static function values(): array
     {
         return [
@@ -38,5 +29,16 @@ class ProofCodePAYG extends Enum
             'payslip' => 'Payslip',
             'taxReturn' => 'Tax Return',
         ];
+    }
+
+    public function toNodifi(): ?string
+    {
+        return [
+            'employmentContract' => 'Full Documentation',
+            'groupCertificate' => 'Full Documentation',
+            'letterFromEmployer' => 'Full Documentation',
+            'payslip' => 'Self Declaration',
+            'taxReturn' => 'Full Documentation',
+        ][$this->label] ?? $this->value;
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Expense;
@@ -14,8 +16,8 @@ class AssociateLivingExpenses extends LixiAction
             $expense = $this->createExpenseResource($data);
 
             foreach ($data->except(['kind_id', 'payment_amount', 'payment_frequency'])->reject(fn ($value, $key) => blank($key)) as $key => $value) {
-                $expense->{$key} = bcadd($expense->{$key}, $value, 2);
-                $expense->payment_amount = bcadd($expense->payment_amount, $value, 2);
+                $expense->{$key} = bcadd((string) $expense->{$key}, (string) $value, 2);
+                $expense->payment_amount = bcadd((string) $expense->payment_amount, (string) $value, 2);
             }
 
             $expense->save();

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 
 use App\Models\Application\Person;
@@ -71,6 +73,8 @@ class SelfEmployed extends LixiDataTransferObject
     public ?string $occupation;
 
     public ?AbsOccupationCode $occupationCode;
+
+    public ?int $serviceabilityCalculationYears;
 
     public ?CarbonInterface $startDate;
 

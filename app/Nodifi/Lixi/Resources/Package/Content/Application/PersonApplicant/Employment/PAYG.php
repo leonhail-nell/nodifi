@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -46,6 +48,8 @@ class PAYG extends LixiDataTransferObject
 
     public ?CarbonInterface $endDate;
 
+    public ?YesNo $essentialServiceProvider;
+
     public ?YesNo $FIFODIDO;
 
     public ?string $GICSCode;
@@ -74,6 +78,8 @@ class PAYG extends LixiDataTransferObject
 
     public ?RelatedEmployer $relatedEmployer;
 
+    public ?string $salaryTransactionDescription;
+
     public ?CarbonInterface $startDate;
 
     public ?EmploymentStatus $status;
@@ -91,6 +97,7 @@ class PAYG extends LixiDataTransferObject
             'companyCar' => YesNo::tryFrom(data_get($parameters, 'companyCar')),
             'employerType' => EmployerType::tryFrom(data_get($parameters, 'employerType')),
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
+            'essentialServiceProvider' => YesNo::tryFrom(data_get($parameters, 'essentialServiceProvider')),
             'incomeStatusOnOrBeforeSettlement' => IncomeStatusOnOrBeforeSettlement::tryFrom(data_get($parameters, 'incomeStatusOnOrBeforeSettlement')),
             'occupationCode' => AbsOccupationCode::tryFrom(data_get($parameters, 'occupationCode')),
             'onProbation' => YesNo::tryFrom(data_get($parameters, 'onProbation')),

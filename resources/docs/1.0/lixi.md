@@ -28,7 +28,7 @@ For listed versions, the minimum denotes the minimum supported version, whilst t
 | Transaction | Purpose | Supported | Versions |
 | ----------- | ------- | --------- | -------- |
 | [ACC](https://lixi.org.au/lixi-standard/account-creation-acc/) | Enables messaging between lenders and loan servicing organisations or bank systems when creating a new loan account | No | &ndash; |
-| [CAL](https://lixi.org.au/lixi-standard/credit-applications-for-australia-cal/) | Standard for electronic lodgement of credit applications in Australia. | Yes | >= [2.6.35](https://lixi.org.au/lixi-standard/lixi-cal-2_6_35-standard/)<br><= [2.6.49](https://lixi.org.au/lixi-standard/lixi-cal-2_6_49-standard/) |
+| [CAL](https://lixi.org.au/lixi-standard/credit-applications-for-australia-cal/) | Standard for electronic lodgement of credit applications in Australia. | Yes | >= [2.6.35](https://lixi.org.au/lixi-standard/lixi-cal-2_6_35-standard/)<br><= [2.6.74](https://lixi.org.au/lixi-standard/lixi-cal-2_6_74-standard/) |
 | [CDA](https://lixi.org.au/lixi-standard/credit-decisioning-cda/) | Standard for interfacing credit organisation systems with serviceability calculators. | No | &ndash; |
 | [CNZ](https://lixi.org.au/lixi-standard/credit-applications-for-nz-cnz/) | Standard for electronic lodgement of credit applications in New Zealand. | No | &ndash; |
 | [DAS](https://lixi.org.au/lixi-standard/document-preparation-das/) | Standard for generating documentation necessary to originate a credit product or to engage with entities that take part in aspects of the settlement process | No | &ndash; |

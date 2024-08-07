@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
@@ -32,7 +34,7 @@ class LixiTraveler
         return $this;
     }
 
-    public function setFamResource(string $lixiId, int $famId): self
+    public function setFamResource(string $lixiId, string $famId): self
     {
         $this->famResources = $this->famResources->merge([$lixiId => $famId]);
 
@@ -51,7 +53,7 @@ class LixiTraveler
         return $this->application;
     }
 
-    public function getFamResource(?string $key): ?int
+    public function getFamResource(?string $key): ?string
     {
         return Arr::get($this->famResources->toArray(), $key);
     }

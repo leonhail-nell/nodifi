@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -12,8 +14,10 @@ use App\Nodifi\Lixi\Enum;
  * @method static self australianPassport()
  * @method static self australianPhotoFirearmsLicence()
  * @method static self australianTaxationOfficeCorrespondence(withTFN)()
+ * @method static self australianVisaGrantNotice()
  * @method static self bankStatement()
  * @method static self centrelinkOrSocialSecurityCard()
+ * @method static self changeOfNameCertificate()
  * @method static self creditCard()
  * @method static self declarationOfIdentity()
  * @method static self deedPoll()
@@ -55,8 +59,10 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isAustralianPassport(int|string $value = null)
  * @method static bool isAustralianPhotoFirearmsLicence(int|string $value = null)
  * @method static bool isAustralianTaxationOfficeCorrespondence(withTFN)(int|string $value = null)
+ * @method static bool isAustralianVisaGrantNotice(int|string $value = null)
  * @method static bool isBankStatement(int|string $value = null)
  * @method static bool isCentrelinkOrSocialSecurityCard(int|string $value = null)
+ * @method static bool isChangeOfNameCertificate(int|string $value = null)
  * @method static bool isCreditCard(int|string $value = null)
  * @method static bool isDeclarationOfIdentity(int|string $value = null)
  * @method static bool isDeedPoll(int|string $value = null)
@@ -104,8 +110,10 @@ class DocumentType extends Enum
             'australianPassport' => 'Australian Passport',
             'australianPhotoFirearmsLicence' => 'Australian Photo Firearms Licence',
             'australianTaxationOfficeCorrespondence(withTFN)' => 'Australian Taxation Office Correspondence (with TFN)',
+            'australianVisaGrantNotice' => 'Australian Visa Grant Notice',
             'bankStatement' => 'Bank Statement',
             'centrelinkOrSocialSecurityCard' => 'Centrelink or Social Security Card',
+            'changeOfNameCertificate' => 'Change of Name Certificate',
             'creditCard' => 'Credit Card',
             'declarationOfIdentity' => 'Declaration of Identity',
             'deedPoll' => 'Deed Poll',

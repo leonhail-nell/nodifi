@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Enum\Kinds\Business as BusinessKind;
@@ -15,6 +17,7 @@ use App\Nodifi\Lixi\Enum\BusinessStructureExcludingTrust;
 use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\CreditStatus;
 use App\Nodifi\Lixi\Enum\ExemptStatus;
+use App\Nodifi\Lixi\Enum\FatcaStatusType;
 use App\Nodifi\Lixi\Enum\OecdCRSStatus;
 use App\Nodifi\Lixi\Enum\TypeOfIncorporation;
 use App\Nodifi\Lixi\Enum\YesNo;
@@ -114,9 +117,13 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
 
     public ?ExistingCustomer $existingCustomer;
 
+    public ?FatcaStatusType $FATCAStatus;
+
     public ?FinancialAnalysis $financialAnalysis;
 
     public ?ForeignTaxAssociation $foreignTaxAssociation;
+
+    public ?string $GIIN;
 
     public ?YesNo $governmentOrganisation;
 
@@ -134,6 +141,8 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
     public ?IncomeYearToDate $incomeYearToDate;
 
     public ?YesNo $isExistingCustomer;
+
+    public ?YesNo $isFinancialInstitution;
 
     public ?YesNo $isHoldingCompany;
 
@@ -172,11 +181,16 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
 
     public ?ResponsibleLending $responsibleLending;
 
+    public ?int $serviceabilityCalculationYears;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\Shareholder[]|null */
     public ?array $shareholder;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\SourceOfWealth[]|null */
     public ?array $sourceOfWealth;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant\SourceOfWealthCountry[]|null */
+    public ?array $sourceOfWealthCountry;
 
     public ?TaxDeclarationDetails $taxDeclarationDetails;
 
@@ -204,6 +218,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
             'ACNActiveFrom' => $this->parseDate(data_get($parameters, 'ACNActiveFrom')),
             'ACNLookupDate' => $this->parseDate(data_get($parameters, 'ACNLookupDate')),
             'ACNStatus' => AcnStatus::tryFrom(data_get($parameters, 'ACNStatus')),
+            'FATCAStatus' => FatcaStatusType::tryFrom(data_get($parameters, 'FATCAStatus')),
             'GSTRegisteredDate' => $this->parseDate(data_get($parameters, 'GSTRegisteredDate')),
             'OECDCRSStatus' => OecdCRSStatus::tryFrom(data_get($parameters, 'OECDCRSStatus')),
             'allowDirectMarketing' => YesNo::tryFrom(data_get($parameters, 'allowDirectMarketing')),
@@ -216,6 +231,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
             'exemptStatus' => ExemptStatus::tryFrom(data_get($parameters, 'exemptStatus')),
             'governmentOrganisation' => YesNo::tryFrom(data_get($parameters, 'governmentOrganisation')),
             'isExistingCustomer' => YesNo::tryFrom(data_get($parameters, 'isExistingCustomer')),
+            'isFinancialInstitution' => YesNo::tryFrom(data_get($parameters, 'isFinancialInstitution')),
             'isHoldingCompany' => YesNo::tryFrom(data_get($parameters, 'isHoldingCompany')),
             'localAgentOfForeignCompany' => YesNo::tryFrom(data_get($parameters, 'localAgentOfForeignCompany')),
             'primaryApplicant' => YesNo::tryFrom(data_get($parameters, 'primaryApplicant')),

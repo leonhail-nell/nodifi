@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
 
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
@@ -135,11 +137,11 @@ class Income extends LixiDataTransferObject
             'bonus_monthly_net' => floor($this->netMonthlyBonus()),
             'commission_monthly_net' => floor($this->netMonthlyCommission()),
             'net_monthly_amount' => floor($this->netMonthlyAmount()),
-            'net_standard_pay' => floor($this->grossSalaryAmount),
+            'net_standard_pay' => $this->grossSalaryAmount ? floor($this->grossSalaryAmount) : null,
             'income_period' => $this->grossSalaryFrequency?->toNodifi(),
             'net_income' => floor($this->netAnnualIncome()),
-            'overtime_pay_monthly_net' => floor($this->netMonthlyOvertime()),
-            'work_allowance_net_monthly' => floor($this->netMonthlyWorkAllowance()),
+            'overtime_pay_monthly_net' => ($amount = $this->netMonthlyOvertime()) ? floor($amount) : null,
+            'work_allowance_net_monthly' => ($amount = $this->netMonthlyWorkAllowance()) ? floor($amount) : null,
             'income_verification_method' => $this->proofCode?->toNodifi(),
             'gross_annual_income' => $this->grossAnnualIncome(),
         ];

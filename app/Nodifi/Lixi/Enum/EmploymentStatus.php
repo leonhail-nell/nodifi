@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -14,13 +16,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class EmploymentStatus extends Enum
 {
-    public function toNodifi(): ?string
-    {
-        return [
-            'primary' => 'Current',
-        ][$this->label] ?? $this->value;
-    }
-
     protected static function values(): array
     {
         return [
@@ -28,5 +23,12 @@ class EmploymentStatus extends Enum
             'primary' => 'Primary',
             'secondary' => 'Secondary',
         ];
+    }
+
+    public function toNodifi(): ?string
+    {
+        return [
+            'primary' => 'Current',
+        ][$this->label] ?? $this->value;
     }
 }

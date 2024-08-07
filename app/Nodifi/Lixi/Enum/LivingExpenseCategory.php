@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -18,10 +20,12 @@ use App\Nodifi\Lixi\Enum;
  * @method static self insurance()
  * @method static self investmentPropertyRunningCosts()
  * @method static self investmentPropertyUtilitiesRatesAndRelatedCosts()
+ * @method static self landTaxOnOwnerOccupiedPrincipalPlaceOfResidence()
  * @method static self medicalAndHealth()
  * @method static self other()
  * @method static self ownerOccupiedPropertyUtilitiesRatesAndRelatedCosts()
  * @method static self petCare()
+ * @method static self primaryResidenceOngoingRunningCosts()
  * @method static self primaryResidenceRunningCosts()
  * @method static self privateSchoolingAndTuition()
  * @method static self publicOrGovernmentPrimaryAndSecondaryEducation()
@@ -41,10 +45,12 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isInsurance(int|string $value = null)
  * @method static bool isInvestmentPropertyRunningCosts(int|string $value = null)
  * @method static bool isInvestmentPropertyUtilitiesRatesAndRelatedCosts(int|string $value = null)
+ * @method static bool isLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence(int|string $value = null)
  * @method static bool isMedicalAndHealth(int|string $value = null)
  * @method static bool isOther(int|string $value = null)
  * @method static bool isOwnerOccupiedPropertyUtilitiesRatesAndRelatedCosts(int|string $value = null)
  * @method static bool isPetCare(int|string $value = null)
+ * @method static bool isPrimaryResidenceOngoingRunningCosts(int|string $value = null)
  * @method static bool isPrimaryResidenceRunningCosts(int|string $value = null)
  * @method static bool isPrivateSchoolingAndTuition(int|string $value = null)
  * @method static bool isPublicOrGovernmentPrimaryAndSecondaryEducation(int|string $value = null)
@@ -142,10 +148,85 @@ use App\Nodifi\Lixi\Enum;
  */
 class LivingExpenseCategory extends Enum
 {
+    protected static function values(): array
+    {
+        return [
+            'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => 'Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence',
+            'childcare' => 'Childcare',
+            'clothingAndPersonalCare' => 'Clothing and personal care',
+            'education' => 'Education',
+            'generalBasicInsurances' => 'General Basic Insurances',
+            'groceries' => 'Groceries',
+            'healthInsurance' => 'Health Insurance',
+            'higherEducationVocationalTrainingAndProfessionalFees' => 'Higher Education, Vocational Training and Professional Fees',
+            'insurance' => 'Insurance',
+            'investmentPropertyRunningCosts' => 'Investment Property Running Costs',
+            'investmentPropertyUtilitiesRatesAndRelatedCosts' => 'Investment property utilities, rates and related costs',
+            'landTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => 'Land Tax on Owner Occupied Principal Place of Residence',
+            'medicalAndHealth' => 'Medical and health',
+            'other' => 'Other',
+            'ownerOccupiedPropertyUtilitiesRatesAndRelatedCosts' => 'Owner occupied property utilities, rates and related costs',
+            'petCare' => 'Pet Care',
+            'primaryResidenceOngoingRunningCosts' => 'Primary Residence Ongoing Running Costs',
+            'primaryResidenceRunningCosts' => 'Primary Residence Running Costs',
+            'privateSchoolingAndTuition' => 'Private Schooling and Tuition',
+            'publicOrGovernmentPrimaryAndSecondaryEducation' => 'Public or Government Primary and Secondary Education',
+            'recreationAndEntertainment' => 'Recreation and entertainment',
+            'secondaryResidenceRunningCosts' => 'Secondary Residence Running Costs',
+            'sicknessAndPersonalAccidentInsuranceLifeInsurance' => 'Sickness and Personal Accident Insurance, Life Insurance',
+            'telephoneInternetPayTVAndMediaStreamingSubscriptions' => 'Telephone, internet, pay TV and media streaming subscriptions',
+            'transport' => 'Transport',
+
+            // These values are derivced from LivingExpenseCategory.@Description property to cater to MyCRM-Lixi
+            'alcoholTobacco' => 'Alcohol / Tobacco',
+            'bodyCorporate' => 'Body Corporate',
+            'buildingInsurance' => 'Building Insurance',
+            'childCare' => 'Child Care',
+            'cinemaConcertsMemberships' => 'Cinema/Concerts/Memberships',
+            'clothingFootwear' => 'Clothing & Footwear',
+            'contentsInsurance' => 'Contents Insurance',
+            'cosmetics' => 'Cosmetics',
+            'councilRates' => 'Council Rates',
+            'diningOut' => 'Dining Out',
+            'dryCleaning' => 'Dry Cleaning',
+            'electricityGas' => 'Electricity & Gas',
+            'furnishingsElectrical' => 'Furnishings & Electrical',
+            'gambling' => 'Gambling',
+            'giftsMiscellaneous' => 'Gifts & Miscellaneous',
+            'gymSports' => 'Gym / Sports',
+            'higherEducationVocationalTrainingexcludingHECSHELP' => 'Higher Education & Vocational Training (excluding HECS/HELP)',
+            'homeMobilePhone' => 'Home/Mobile Phone',
+            'homeOperation' => 'Home Operation',
+            'homeRepairs' => 'Home Repairs',
+            'incomeProtection' => 'Income Protection',
+            'internetPayTVMediaStreamingSubscriptions' => 'Internet, Pay TV & Media Streaming Subscriptions',
+            'lifeInsurance' => 'Life Insurance',
+            'medicalHealth' => 'Medical & Health',
+            'naturalTherapies' => 'Natural Therapies',
+            'personalCare' => 'Personal Care',
+            'petrol' => 'Petrol',
+            'pets' => 'Pets',
+            'privateSchoolCosts' => 'Private School Costs',
+            'publicSchoolCosts' => 'Public School Costs',
+            'publicTransport' => 'Public Transport',
+            'registration' => 'Registration',
+            'regularDonations' => 'Regular Donations',
+            'repairsMaintenance' => 'Repairs & Maintenance',
+            'runningCosts' => 'Running Costs',
+            'taxiRideSharing' => 'Taxi/Ride Sharing',
+            'tollsParkingetc' => 'Tolls/Parking etc',
+            'travelHolidays' => 'Travel & Holidays',
+            'vehicleInsurance' => 'Vehicle Insurance',
+            'vehicleMaintenance' => 'Vehicle Maintenance',
+            'voluntarySuper' => 'Voluntary Super',
+            'waterSewer' => 'Water & Sewer',
+        ];
+    }
+
     public function toNodifi(): ?string
     {
         return [
-            // These values are derived form the LivingExpenseCategory.@Category property
+            // These values are derived from the LivingExpenseCategory.@Category property
             'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => 'living_utilities_and_rates',
             'childcare' => 'living_child_care_fees',
             'clothingAndPersonalCare' => 'living_food_and_clothing',
@@ -157,10 +238,12 @@ class LivingExpenseCategory extends Enum
             'insurance' => 'living_insurance',
             'investmentPropertyRunningCosts' => 'living_other_living_expenses',
             'investmentPropertyUtilitiesRatesAndRelatedCosts' => 'living_utilities_and_rates',
+            'landTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => 'living_utilities_and_rates',
             'medicalAndHealth' => 'living_lifestyle',
             'other' => 'living_other_living_expenses',
             'ownerOccupiedPropertyUtilitiesRatesAndRelatedCosts' => 'living_utilities_and_rates',
             'petCare' => 'living_lifestyle',
+            'primaryResidenceOngoingRunningCosts' => 'living_other_living_expenses',
             'primaryResidenceRunningCosts' => 'living_other_living_expenses',
             'privateSchoolingAndTuition' => 'living_education',
             'publicOrGovernmentPrimaryAndSecondaryEducation' => 'living_education',
@@ -219,7 +302,7 @@ class LivingExpenseCategory extends Enum
     public function expenseKind(): ?string
     {
         return [
-            // These values are derived form the LivingExpenseCategory.@Category property
+            // These values are derived from the LivingExpenseCategory.@Category property
             'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => '11-16',
             'childcare' => '11-16',
             'clothingAndPersonalCare' => '11-16',
@@ -231,10 +314,12 @@ class LivingExpenseCategory extends Enum
             'insurance' => '11-16',
             'investmentPropertyRunningCosts' => '11-16',
             'investmentPropertyUtilitiesRatesAndRelatedCosts' => '11-16',
+            'landTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => '11-16',
             'medicalAndHealth' => '11-16',
             'other' => '11-16',
             'ownerOccupiedPropertyUtilitiesRatesAndRelatedCosts' => '11-16',
             'petCare' => '11-16',
+            'primaryResidenceOngoingRunningCosts' => '11-16',
             'primaryResidenceRunningCosts' => '11-16',
             'privateSchoolingAndTuition' => '11-16',
             'publicOrGovernmentPrimaryAndSecondaryEducation' => '11-16',
@@ -288,79 +373,5 @@ class LivingExpenseCategory extends Enum
             'voluntarySuper' => '11-6',
             'waterSewer' => '11-6',
         ][$this->label] ?? null;
-    }
-
-    protected static function values(): array
-    {
-        return [
-            // These values are derived form the LivingExpenseCategory.@Category property
-            'bodyCorporateFeesStrataFeesAndLandTaxOnOwnerOccupiedPrincipalPlaceOfResidence' => 'Body Corporate Fees, Strata Fees and Land Tax on Owner Occupied Principal Place of Residence',
-            'childcare' => 'Childcare',
-            'clothingAndPersonalCare' => 'Clothing and personal care',
-            'education' => 'Education',
-            'generalBasicInsurances' => 'General Basic Insurances',
-            'groceries' => 'Groceries',
-            'healthInsurance' => 'Health Insurance',
-            'higherEducationVocationalTrainingAndProfessionalFees' => 'Higher Education, Vocational Training and Professional Fees',
-            'insurance' => 'Insurance',
-            'investmentPropertyRunningCosts' => 'Investment Property Running Costs',
-            'investmentPropertyUtilitiesRatesAndRelatedCosts' => 'Investment property utilities, rates and related costs',
-            'medicalAndHealth' => 'Medical and health',
-            'other' => 'Other',
-            'ownerOccupiedPropertyUtilitiesRatesAndRelatedCosts' => 'Owner occupied property utilities, rates and related costs',
-            'petCare' => 'Pet Care',
-            'primaryResidenceRunningCosts' => 'Primary Residence Running Costs',
-            'privateSchoolingAndTuition' => 'Private Schooling and Tuition',
-            'publicOrGovernmentPrimaryAndSecondaryEducation' => 'Public or Government Primary and Secondary Education',
-            'recreationAndEntertainment' => 'Recreation and entertainment',
-            'secondaryResidenceRunningCosts' => 'Secondary Residence Running Costs',
-            'sicknessAndPersonalAccidentInsuranceLifeInsurance' => 'Sickness and Personal Accident Insurance, Life Insurance',
-            'telephoneInternetPayTVAndMediaStreamingSubscriptions' => 'Telephone, internet, pay TV and media streaming subscriptions',
-            'transport' => 'Transport',
-
-            // These values are derived form the LivingExpenseCategory.@Description property to cater to MyCRM-Lixi
-            'alcoholTobacco' => 'Alcohol / Tobacco',
-            'bodyCorporate' => 'Body Corporate',
-            'buildingInsurance' => 'Building Insurance',
-            'childCare' => 'Child Care',
-            'cinemaConcertsMemberships' => 'Cinema/Concerts/Memberships',
-            'clothingFootwear' => 'Clothing & Footwear',
-            'contentsInsurance' => 'Contents Insurance',
-            'cosmetics' => 'Cosmetics',
-            'councilRates' => 'Council Rates',
-            'diningOut' => 'Dining Out',
-            'dryCleaning' => 'Dry Cleaning',
-            'electricityGas' => 'Electricity & Gas',
-            'furnishingsElectrical' => 'Furnishings & Electrical',
-            'gambling' => 'Gambling',
-            'giftsMiscellaneous' => 'Gifts & Miscellaneous',
-            'gymSports' => 'Gym / Sports',
-            'higherEducationVocationalTrainingexcludingHECSHELP' => 'Higher Education & Vocational Training (excluding HECS/HELP)',
-            'homeMobilePhone' => 'Home/Mobile Phone',
-            'homeOperation' => 'Home Operation',
-            'homeRepairs' => 'Home Repairs',
-            'incomeProtection' => 'Income Protection',
-            'internetPayTVMediaStreamingSubscriptions' => 'Internet, Pay TV & Media Streaming Subscriptions',
-            'lifeInsurance' => 'Life Insurance',
-            'medicalHealth' => 'Medical & Health',
-            'naturalTherapies' => 'Natural Therapies',
-            'personalCare' => 'Personal Care',
-            'petrol' => 'Petrol',
-            'pets' => 'Pets',
-            'privateSchoolCosts' => 'Private School Costs',
-            'publicSchoolCosts' => 'Public School Costs',
-            'publicTransport' => 'Public Transport',
-            'registration' => 'Registration',
-            'regularDonations' => 'Regular Donations',
-            'repairsMaintenance' => 'Repairs & Maintenance',
-            'runningCosts' => 'Running Costs',
-            'taxiRideSharing' => 'Taxi/Ride Sharing',
-            'tollsParkingetc' => 'Tolls/Parking etc',
-            'travelHolidays' => 'Travel & Holidays',
-            'vehicleInsurance' => 'Vehicle Insurance',
-            'vehicleMaintenance' => 'Vehicle Maintenance',
-            'voluntarySuper' => 'Voluntary Super',
-            'waterSewer' => 'Water & Sewer',
-        ];
     }
 }

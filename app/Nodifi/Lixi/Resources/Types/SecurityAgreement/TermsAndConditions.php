@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Types\SecurityAgreement;
 
 use App\Nodifi\Lixi\Concerns\Sequenced;

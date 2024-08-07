@@ -11,7 +11,7 @@ use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
-    ->group('Services');
+    ->group('Services', 'Lixi');
 
 it('requires the lixi package', function () {
     Storage::fake();

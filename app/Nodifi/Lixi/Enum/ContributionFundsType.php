@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -17,6 +19,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self redraw()
  * @method static self saleOfNonRealEstateAsset()
  * @method static self securedVISA()
+ * @method static self shortfallAccount()
  * @method static self superannuation()
  * @method static self termDeposit()
  * @method static self unsecuredBorrowing()
@@ -32,6 +35,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isRedraw(int|string $value = null)
  * @method static bool isSaleOfNonRealEstateAsset(int|string $value = null)
  * @method static bool isSecuredVISA(int|string $value = null)
+ * @method static bool isShortfallAccount(int|string $value = null)
  * @method static bool isSuperannuation(int|string $value = null)
  * @method static bool isTermDeposit(int|string $value = null)
  * @method static bool isUnsecuredBorrowing(int|string $value = null)
@@ -53,6 +57,7 @@ class ContributionFundsType extends Enum
             'redraw' => 'Redraw',
             'saleOfNonRealEstateAsset' => 'Sale of Non Real Estate Asset',
             'securedVISA' => 'Secured VISA',
+            'shortfallAccount' => 'Shortfall Account',
             'superannuation' => 'Superannuation',
             'termDeposit' => 'Term Deposit',
             'unsecuredBorrowing' => 'Unsecured Borrowing',

@@ -1,24 +1,18 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome;
 use Tests\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Resource
- */
-class RentalIncomeTest extends TestCase
-{
-    /** @test */
-    public function it_calculates_monthly_rental_income(): void
-    {
-        $income = new RentalIncome([
-            '@RentalAmount' => 500.00,
-            '@Frequency' => 'Weekly',
-        ]);
+uses(TestCase::class)
+    ->group('Lixi', 'Lixi-Resource');
 
-        $this->assertSame(2166.67, $income->toMonthly());
-    }
-}
+it('calculates monthly rental income', function () {
+    $income = new RentalIncome([
+        '@RentalAmount' => 500.00,
+        '@Frequency' => 'Weekly',
+    ]);
+
+    expect($income->toMonthly())->toBe(2166.67);
+});

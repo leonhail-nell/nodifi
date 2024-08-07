@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Instructions\ApplicationInstructions\Update\Status;
 
 use App\Nodifi\Lixi\Concerns\Sequenced;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource;
+declare(strict_types=1);
 
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\ReportingPeriod;
@@ -8,48 +8,36 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employ
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Resource
- */
-class BusinessIncomeTest extends TestCase
-{
-    /**
-     * @test
-     *
-     * @dataProvider businessIncomeProvider
-     */
-    public function it_identifies_business_income(
-        ?string $start,
-        ?string $end,
-        bool $isCurrent,
-        bool $isPrevious,
-        ?string $reportingPeriod,
-        string $incomeSituation,
-    ): void {
-        Carbon::setTestNow('2022-05-24');
+uses(TestCase::class)
+    ->group('Lixi', 'Lixi-Resource');
 
-        $income = new BusinessIncome([
-            'start_date' => $start,
-            'end_date' => $end,
-        ]);
+it('identifies business income', function (
+    ?string $start,
+    ?string $end,
+    bool $isCurrent,
+    bool $isPrevious,
+    ?string $reportingPeriod,
+    string $incomeSituation,
+) {
+    Carbon::setTestNow('2022-05-24');
 
-        $this->assertSame($isCurrent, $income->isCurrent());
-        $this->assertSame($isPrevious, $income->isPrevious());
-        $this->assertTrue($income->situation()->equals(IncomeSituation::from($incomeSituation)));
+    $income = new BusinessIncome([
+        'start_date' => $start,
+        'end_date' => $end,
+    ]);
 
-        if (is_null($reportingPeriod)) {
-            $this->assertNull($income->reportingPeriod());
-        } else {
-            $this->assertTrue($income->reportingPeriod()->equals(ReportingPeriod::from($reportingPeriod)));
-        }
+    expect($income->isCurrent())->toBe($isCurrent);
+    expect($income->isPrevious())->toBe($isPrevious);
+    expect($income->situation()->equals(IncomeSituation::from($incomeSituation)))->toBeTrue();
+
+    if (is_null($reportingPeriod)) {
+        expect($income->reportingPeriod())->toBeNull();
+    } else {
+        expect($income->reportingPeriod()->equals(ReportingPeriod::from($reportingPeriod)))->toBeTrue();
     }
-
-    public static function businessIncomeProvider(): iterable
-    {
-        yield 'No end date' => ['2022-05-01', null, true, false, 'Current FY YTD', 'Current'];
-        yield 'End of financial year' => ['2022-05-01', '2022-06-30', true, false, 'Current FY YTD', 'Current'];
-        yield 'Past end date' => ['2022-05-01', '2022-05-23', false, true, 'Previous FY', 'Previous'];
-        yield 'Overlapping end date' => ['2022-05-01', '2022-05-24', true, false, 'Current FY YTD', 'Current'];
-    }
-}
+})->with([
+    'No end date' => ['2022-05-01', null, true, false, 'Current FY YTD', 'Current'],
+    'End of financial year' => ['2022-05-01', '2022-06-30', true, false, 'Current FY YTD', 'Current'],
+    'Past end date' => ['2022-05-01', '2022-05-23', false, true, 'Previous FY', 'Previous'],
+    'Overlapping end date' => ['2022-05-01', '2022-05-24', true, false, 'Current FY YTD', 'Current'],
+]);

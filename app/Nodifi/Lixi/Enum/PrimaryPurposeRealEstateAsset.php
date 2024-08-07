@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -14,6 +16,15 @@ use App\Nodifi\Lixi\Enum;
  */
 class PrimaryPurposeRealEstateAsset extends Enum
 {
+    protected static function values(): array
+    {
+        return [
+            'business' => 'Business',
+            'investment' => 'Investment',
+            'ownerOccupied' => 'Owner Occupied',
+        ];
+    }
+
     public function assetKind(): ?string
     {
         return [
@@ -37,14 +48,5 @@ class PrimaryPurposeRealEstateAsset extends Enum
             'investment' => '13-20',
             'ownerOccupied' => '13-21',
         ][$this->label] ?? null;
-    }
-
-    protected static function values(): array
-    {
-        return [
-            'business' => 'Business',
-            'investment' => 'Investment',
-            'ownerOccupied' => 'Owner Occupied',
-        ];
     }
 }

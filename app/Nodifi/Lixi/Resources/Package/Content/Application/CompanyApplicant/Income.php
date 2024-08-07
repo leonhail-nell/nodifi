@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\ProofCodeCompany;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -14,6 +17,7 @@ class Income extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
+    use UniquelyIdentified;
 
     public ?Addback $addback;
 

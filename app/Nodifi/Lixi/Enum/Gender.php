@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -16,14 +18,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class Gender extends Enum
 {
-    public function toNodifi(): ?string
-    {
-        return [
-            'nonBinary' => 'Other',
-            'undisclosed' => 'Other',
-        ][$this->label] ?? $this->value;
-    }
-
     protected static function values(): array
     {
         return [
@@ -32,5 +26,13 @@ class Gender extends Enum
             'nonBinary' => 'Non-binary',
             'undisclosed' => 'Undisclosed',
         ];
+    }
+
+    public function toNodifi(): ?string
+    {
+        return [
+            'nonBinary' => 'Other',
+            'undisclosed' => 'Other',
+        ][$this->label] ?? $this->value;
     }
 }

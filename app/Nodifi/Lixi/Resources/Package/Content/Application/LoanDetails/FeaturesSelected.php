@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 
 use App\Nodifi\Lixi\Enum\YesNo;
@@ -24,6 +26,8 @@ class FeaturesSelected extends LixiDataTransferObject
     public ?array $extraFeature;
 
     public ?YesNo $holidayLeave;
+
+    public ?int $numberOfOffsetAccounts;
 
     public ?YesNo $offset;
 

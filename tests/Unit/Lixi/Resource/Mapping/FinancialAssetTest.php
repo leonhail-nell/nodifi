@@ -1,49 +1,41 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Mapping;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\FinancialAsset;
 use Illuminate\Support\Arr;
 use Tests\Unit\Lixi\Resource\Mapping;
 
-/**
- * @group Lixi
- * @group Lixi-Mapping
- */
-class FinancialAssetTest extends Mapping
-{
-    /** @test */
-    public function it_correctly_maps_a_financial_asset(): void
-    {
-        $asset = new FinancialAsset($this->fixture('financial-asset'));
+uses(Mapping::class)
+    ->group('Lixi', 'Lixi-Mapping');
 
-        $this->assertSame([
-            'financial_institution' => 'Other',
-            'other_institution' => 'Commonwealth Bank of Australia',
-            'bank_account_name' => 'Savings',
-            'bank_account_number' => '987654321',
-            'bsb_number' => '123456',
-        ], $asset->toNodifi());
-    }
+it('correctly maps a financial asset', function () {
+    $asset = new FinancialAsset($this->fixture('financial-asset'));
 
-    /** @test */
-    public function it_correctly_maps_a_financial_asset_with_known_institution(): void
-    {
-        $fixture = with($this->fixture('financial-asset'), function ($fixture) {
-            Arr::set($fixture, 'AccountNumber.@FinancialInstitution', 'Westpac Bank');
-            Arr::set($fixture, 'AccountNumber.@OtherFIName', '');
+    expect($asset->toNodifi())->toBe([
+        'financial_institution' => 'Other',
+        'other_institution' => 'Commonwealth Bank of Australia',
+        'bank_account_name' => 'Savings',
+        'bank_account_number' => '987654321',
+        'bsb_number' => '123456',
+    ]);
+});
 
-            return $fixture;
-        });
+it('correctly maps a financial asset with known institution', function () {
+    $fixture = with($this->fixture('financial-asset'), function ($fixture) {
+        Arr::set($fixture, 'AccountNumber.@FinancialInstitution', 'Westpac Bank');
+        Arr::set($fixture, 'AccountNumber.@OtherFIName', '');
 
-        $asset = new FinancialAsset($fixture);
+        return $fixture;
+    });
 
-        $this->assertSame([
-            'financial_institution' => 'Westpac Bank',
-            'other_institution' => null,
-            'bank_account_name' => 'Savings',
-            'bank_account_number' => '987654321',
-            'bsb_number' => '123456',
-        ], $asset->toNodifi());
-    }
-}
+    $asset = new FinancialAsset($fixture);
+
+    expect($asset->toNodifi())->toBe([
+        'financial_institution' => 'Westpac Bank',
+        'other_institution' => null,
+        'bank_account_name' => 'Savings',
+        'bank_account_number' => '987654321',
+        'bsb_number' => '123456',
+    ]);
+});

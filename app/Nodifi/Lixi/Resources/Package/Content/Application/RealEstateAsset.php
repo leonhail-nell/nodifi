@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Models\Application\Asset;
@@ -52,6 +54,8 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
 
     public ?YesNo $approvalInPrinciple;
 
+    public ?string $brokerReferenceNumber;
+
     public ?Commercial $commercial;
 
     public ?YesNo $construction;
@@ -70,6 +74,9 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
     public ?array $encumbrance;
 
     public ?EstimatedValue $estimatedValue;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\EstimatedValues[]|null */
+    public ?array $estimatedValues;
 
     /** @var \App\Nodifi\Lixi\Resources\Types\FundsDisbursement[]|null */
     public ?array $fundsDisbursement;
@@ -138,6 +145,8 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
     public ?RestrictionOnUseOfLand $restrictionOnUseOfLand;
 
     public ?Rural $rural;
+
+    public ?string $siteDescription;
 
     public ?RealEstateAssetStatus $status;
 

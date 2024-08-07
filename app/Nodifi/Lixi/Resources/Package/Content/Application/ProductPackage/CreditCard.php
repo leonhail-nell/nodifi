@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage;
 
 use App\Nodifi\Lixi\Concerns\Sequenced;
@@ -13,6 +15,8 @@ class CreditCard extends LixiDataTransferObject
 {
     use Sequenced;
     use UniquelyIdentified;
+
+    public ?YesNo $applicantLikelyToPayBalanceOffEachMonth;
 
     public ?Features $features;
 
@@ -35,6 +39,7 @@ class CreditCard extends LixiDataTransferObject
         $parameters = $this->normalise($parameters);
 
         parent::__construct(array_merge($parameters, [
+            'applicantLikelyToPayBalanceOffEachMonth' => YesNo::tryFrom(data_get($parameters, 'applicantLikelyToPayBalanceOffEachMonth')),
             'inclusionType' => AccountStatus::tryFrom(data_get($parameters, 'inclusionType')),
             'isApplicantEligible' => YesNo::tryFrom(data_get($parameters, 'isApplicantEligible')),
             'lenderDDORequirementsSatisfied' => YesNo::tryFrom(data_get($parameters, 'lenderDDORequirementsSatisfied')),

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -17,12 +19,19 @@ class Encumbrance extends LixiDataTransferObject
     use Sequenced;
     use UniquelyIdentified;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumbrance\AssociatedDealings[]|null */
+    public ?array $associatedDealings;
+
     public ?string $description;
 
     public ?RealEstateAssetEncumbrance $encumbranceType;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumbrance\InFavourOf[]|null */
     public ?array $inFavourOf;
+
+    public ?int $numericPriority;
+
+    public ?string $otherEncumbranceType;
 
     public ?SecurityPriority $priority;
 

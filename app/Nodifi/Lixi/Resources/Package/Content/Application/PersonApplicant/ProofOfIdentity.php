@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -25,6 +27,8 @@ class ProofOfIdentity extends LixiDataTransferObject
     public const AUSTRALIAN_DRIVERS_LICENCE = 'Drivers Licence Australia';
 
     public const AUSTRALIAN_PASSPORT = 'Passport Australia';
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity\Attachment[]|null */
+    public ?array $attachment;
 
     public ?AuState $australianStateOfIssue;
 

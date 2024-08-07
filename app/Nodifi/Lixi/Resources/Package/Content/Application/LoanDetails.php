@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -62,6 +64,8 @@ class LoanDetails extends LixiDataTransferObject
 
     public ?YesNo $buyNowPayLater;
 
+    public ?YesNo $cashout;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Commission[]|null */
     public ?array $commission;
 
@@ -96,6 +100,8 @@ class LoanDetails extends LixiDataTransferObject
 
     public ?YesNo $isAmountRequestedInForeignCurrency;
 
+    public ?YesNo $isEquityRelease;
+
     public ?YesNo $lenderDDORequirementsSatisfied;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\LendingPurpose[]|null */
@@ -118,6 +124,9 @@ class LoanDetails extends LixiDataTransferObject
     public $minimumRepaymentRate;
 
     public ?YesNo $negativelyGeared;
+
+    /** @var float|int|null */
+    public $negativelyGearedPercentage;
 
     public ?YesNo $nominateBalloonRepayment;
 
@@ -180,6 +189,7 @@ class LoanDetails extends LixiDataTransferObject
             'SMSFLoan' => YesNo::tryFrom(data_get($parameters, 'SMSFLoan')),
             'balloonRepaymentDate' => $this->parseDate(data_get($parameters, 'balloonRepaymentDate')),
             'buyNowPayLater' => YesNo::tryFrom(data_get($parameters, 'buyNowPayLater')),
+            'cashout' => YesNo::tryFrom(data_get($parameters, 'cashout')),
             'considerLowerLimitIfNotEligible' => YesNo::tryFrom(data_get($parameters, 'considerLowerLimitIfNotEligible')),
             'estimatedSettlementDate' => $this->parseDate(data_get($parameters, 'estimatedSettlementDate')),
             'exactAssetNotIdentified' => YesNo::tryFrom(data_get($parameters, 'exactAssetNotIdentified')),
@@ -187,6 +197,7 @@ class LoanDetails extends LixiDataTransferObject
             'interestCalculationFrequency' => InterestChargeFrequency::tryFrom(data_get($parameters, 'interestCalculationFrequency')),
             'interestChargeFrequency' => InterestChargeFrequency::tryFrom(data_get($parameters, 'interestChargeFrequency')),
             'isAmountRequestedInForeignCurrency' => YesNo::tryFrom(data_get($parameters, 'isAmountRequestedInForeignCurrency')),
+            'isEquityRelease' => YesNo::tryFrom(data_get($parameters, 'isEquityRelease')),
             'lenderDDORequirementsSatisfied' => YesNo::tryFrom(data_get($parameters, 'lenderDDORequirementsSatisfied')),
             'loanType' => LoanType::tryFrom(data_get($parameters, 'loanType')),
             'mainProduct' => YesNo::tryFrom(data_get($parameters, 'mainProduct')),

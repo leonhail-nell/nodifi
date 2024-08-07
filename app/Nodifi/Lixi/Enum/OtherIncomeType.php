@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -14,6 +16,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self managedInvestment()
  * @method static self otherIncome()
  * @method static self privatePension()
+ * @method static self rentalIncome()
  * @method static self salarySacrificeContribution()
  * @method static self superConcessionalContribution()
  * @method static self superExcessConcessionalContribution()
@@ -29,6 +32,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isManagedInvestment(int|string $value = null)
  * @method static bool isOtherIncome(int|string $value = null)
  * @method static bool isPrivatePension(int|string $value = null)
+ * @method static bool isRentalIncome(int|string $value = null)
  * @method static bool isSalarySacrificeContribution(int|string $value = null)
  * @method static bool isSuperConcessionalContribution(int|string $value = null)
  * @method static bool isSuperExcessConcessionalContribution(int|string $value = null)
@@ -38,6 +42,28 @@ use App\Nodifi\Lixi\Enum;
  */
 class OtherIncomeType extends Enum
 {
+    protected static function values(): array
+    {
+        return [
+            'annuities' => 'Annuities',
+            'childMaintenance' => 'Child Maintenance',
+            'dividends' => 'Dividends',
+            'foreignSourced' => 'Foreign Sourced',
+            'governmentBenefits' => 'Government Benefits',
+            'interestIncome' => 'Interest Income',
+            'managedInvestment' => 'Managed Investment',
+            'otherIncome' => 'Other Income',
+            'privatePension' => 'Private Pension',
+            'rentalIncome' => 'Rental Income',
+            'salarySacrificeContribution' => 'Salary Sacrifice Contribution',
+            'superConcessionalContribution' => 'Super Concessional Contribution',
+            'superExcessConcessionalContribution' => 'Super Excess Concessional Contribution',
+            'superNonConcessionalContribution' => 'Super Non Concessional Contribution',
+            'superannuation' => 'Superannuation',
+            'workersCompensation' => 'Workers Compensation',
+        ];
+    }
+
     public function element(): ?string
     {
         return [
@@ -52,10 +78,12 @@ class OtherIncomeType extends Enum
             'childMaintenance' => '12-15',
             'dividends' => '12-18',
             'foreignSourced' => '12-26',
+            'governmentBenefits' => '12-11',
             'interestIncome' => '12-19',
             'managedInvestment' => '12-19',
             'otherIncome' => '12-26',
             'privatePension' => '12-20',
+            'rentalIncome' => '12-21',
             'salarySacrificeContribution' => '12-26',
             'superConcessionalContribution' => '12-22',
             'superExcessConcessionalContribution' => '12-22',
@@ -63,26 +91,5 @@ class OtherIncomeType extends Enum
             'superannuation' => '12-22',
             'workersCompensation' => '12-27',
         ][$this->label] ?? null;
-    }
-
-    protected static function values(): array
-    {
-        return [
-            'annuities' => 'Annuities',
-            'childMaintenance' => 'Child Maintenance',
-            'dividends' => 'Dividends',
-            'foreignSourced' => 'Foreign Sourced',
-            'governmentBenefits' => 'Government Benefits',
-            'interestIncome' => 'Interest Income',
-            'managedInvestment' => 'Managed Investment',
-            'otherIncome' => 'Other Income',
-            'privatePension' => 'Private Pension',
-            'salarySacrificeContribution' => 'Salary Sacrifice Contribution',
-            'superConcessionalContribution' => 'Super Concessional Contribution',
-            'superExcessConcessionalContribution' => 'Super Excess Concessional Contribution',
-            'superNonConcessionalContribution' => 'Super Non Concessional Contribution',
-            'superannuation' => 'Superannuation',
-            'workersCompensation' => 'Workers Compensation',
-        ];
     }
 }

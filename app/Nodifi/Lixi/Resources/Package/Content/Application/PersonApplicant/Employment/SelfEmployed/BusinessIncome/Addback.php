@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome;
 
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -34,6 +36,9 @@ class Addback extends LixiDataTransferObject
     public $dividends;
 
     /** @var float|int|null */
+    public $instantAssetWriteOff;
+
+    /** @var float|int|null */
     public $interest;
 
     /** @var float|int|null */
@@ -53,4 +58,7 @@ class Addback extends LixiDataTransferObject
 
     /** @var float|int|null */
     public $superannuationExcess;
+
+    /** @var float|int|null */
+    public $totalAddbacks;
 }

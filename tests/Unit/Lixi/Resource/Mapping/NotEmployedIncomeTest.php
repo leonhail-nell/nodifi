@@ -1,74 +1,57 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Mapping;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed\Income;
 use Illuminate\Testing\Assert;
 use Tests\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Mapping
- */
-class NotEmployedIncomeTest extends TestCase
-{
-    /**
-     * @test
-     *
-     * @dataProvider notEmployedIncomeProvider
-     */
-    public function it_correctly_maps_not_employed_income(string $kind, string $fieldPrefix): void
-    {
-        $income = new Income([
-            "@{$fieldPrefix}Frequency" => 'Fortnightly',
-            "@{$fieldPrefix}Amount" => 650.00,
-        ]);
+uses(TestCase::class)
+    ->group('Lixi', 'Lixi-Mapping');
 
-        Assert::assertArraySubset([
-            'kind_id' => $kind,
-            'net_monthly_amount' => 1408.00,
-        ], $income->toNodifi());
-    }
+it('correctly maps not employed income', function (string $kind, string $fieldPrefix) {
+    $income = new Income([
+        "@{$fieldPrefix}Frequency" => 'Fortnightly',
+        "@{$fieldPrefix}Amount" => 650.00,
+    ]);
 
-    /** @test */
-    public function it_handles_no_income_details(): void
-    {
-        $income = new Income;
+    Assert::assertArraySubset([
+        'kind_id' => $kind,
+        'net_monthly_amount' => 1408.00,
+    ], $income->toNodifi());
+})->with('notEmployedIncomeProvider');
 
-        Assert::assertArraySubset([
-            'kind_id' => null,
-            'net_monthly_amount' => 0.00,
-        ], $income->toNodifi());
-    }
+it('handles no income details', function () {
+    $income = new Income;
 
-    /** @test */
-    public function it_calculates_monthly_amount(): void
-    {
-        $income = new Income([
-            '@GovernmentBenefitsFrequency' => 'Fortnightly',
-            '@GovernmentBenefitsAmount' => 650.00,
-        ]);
+    Assert::assertArraySubset([
+        'kind_id' => null,
+        'net_monthly_amount' => 0.00,
+    ], $income->toNodifi());
+});
 
-        $this->assertSame(1408.33, $income->toMonthly());
-    }
+it('calculates monthly amount', function () {
+    $income = new Income([
+        '@GovernmentBenefitsFrequency' => 'Fortnightly',
+        '@GovernmentBenefitsAmount' => 650.00,
+    ]);
 
-    /** @test */
-    public function it_calculates_annual_amount(): void
-    {
-        $income = new Income([
-            '@GovernmentBenefitsFrequency' => 'Fortnightly',
-            '@GovernmentBenefitsAmount' => 650.00,
-        ]);
+    expect($income->toMonthly())->toBe(1408.33);
+});
 
-        $this->assertSame(16900.00, $income->toAnnual());
-    }
+it('calculates annual amount', function () {
+    $income = new Income([
+        '@GovernmentBenefitsFrequency' => 'Fortnightly',
+        '@GovernmentBenefitsAmount' => 650.00,
+    ]);
 
-    public static function notEmployedIncomeProvider(): iterable
-    {
-        yield 'Government benefits' => ['12-2', 'GovernmentBenefits'];
-        yield 'Newstart' => ['12-10', 'NetNewstartAllowance'];
-        yield 'Other' => ['12-11', 'NetOtherIncome'];
-        yield 'Private pension' => ['12-20', 'NetPrivatePension'];
-        yield 'Superannuation' => ['12-22', 'NetSuperannuation'];
-    }
-}
+    expect($income->toAnnual())->toBe(16900.00);
+});
+
+dataset('notEmployedIncomeProvider', function () {
+    yield 'Government benefits' => ['12-2', 'GovernmentBenefits'];
+    yield 'Newstart' => ['12-10', 'NetNewstartAllowance'];
+    yield 'Other' => ['12-11', 'NetOtherIncome'];
+    yield 'Private pension' => ['12-20', 'NetPrivatePension'];
+    yield 'Superannuation' => ['12-22', 'NetSuperannuation'];
+});

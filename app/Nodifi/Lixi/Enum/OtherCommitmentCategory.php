@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -21,6 +23,16 @@ use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
 class OtherCommitmentCategory extends Enum implements ExpenseIdentifier
 {
     use IdentifiesExpenseTypes;
+    protected static function values(): array
+    {
+        return [
+            'board' => 'Board',
+            'childMaintenance' => 'Child Maintenance',
+            'childAndSpousalMaintenance' => 'Child and Spousal Maintenance',
+            'other' => 'Other',
+            'rent' => 'Rent',
+        ];
+    }
 
     public function toNodifi(): ?string
     {
@@ -40,16 +52,5 @@ class OtherCommitmentCategory extends Enum implements ExpenseIdentifier
             'other' => '11-33',
             'rent' => '11-8',
         ][$this->label] ?? null;
-    }
-
-    protected static function values(): array
-    {
-        return [
-            'board' => 'Board',
-            'childMaintenance' => 'Child Maintenance',
-            'childAndSpousalMaintenance' => 'Child and Spousal Maintenance',
-            'other' => 'Other',
-            'rent' => 'Rent',
-        ];
     }
 }

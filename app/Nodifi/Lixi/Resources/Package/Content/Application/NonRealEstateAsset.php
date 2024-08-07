@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Enum\Kinds\Asset;
@@ -74,6 +76,9 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
 
     public ?EstimatedValue $estimatedValue;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\EstimatedValues[]|null */
+    public ?array $estimatedValues;
+
     public ?FinancialAsset $financialAsset;
 
     public ?FinancialTransactionType $financialTransactionType;
@@ -105,6 +110,9 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
     public ?OfficeEquipment $officeEquipment;
 
     public ?OtherAsset $otherAsset;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\OwnershipDocument[]|null */
+    public ?array $ownershipDocument;
 
     public ?PercentOwned $percentOwned;
 

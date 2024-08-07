@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -29,6 +31,8 @@ class Privacy extends LixiDataTransferObject
 
     public ?CarbonInterface $dateSigned;
 
+    public ?YesNo $freezeOnCreditReport;
+
     public ?YesNo $privacyActConsentSigned;
 
     public ?YesNo $shareCreditContractWithGuarantors;
@@ -47,6 +51,7 @@ class Privacy extends LixiDataTransferObject
             'allowThirdPartyDisclosure' => YesNo::tryFrom(data_get($parameters, 'allowThirdPartyDisclosure')),
             'creditAuthoritySigned' => YesNo::tryFrom(data_get($parameters, 'creditAuthoritySigned')),
             'dateSigned' => $this->parseDate(data_get($parameters, 'dateSigned')),
+            'freezeOnCreditReport' => YesNo::tryFrom(data_get($parameters, 'freezeOnCreditReport')),
             'privacyActConsentSigned' => YesNo::tryFrom(data_get($parameters, 'privacyActConsentSigned')),
             'shareCreditContractWithGuarantors' => YesNo::tryFrom(data_get($parameters, 'shareCreditContractWithGuarantors')),
         ]));

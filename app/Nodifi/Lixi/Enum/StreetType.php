@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -10,6 +12,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self alleyway()
  * @method static self amble()
  * @method static self anchorage()
+ * @method static self annex()
  * @method static self approach()
  * @method static self arcade()
  * @method static self arterial()
@@ -47,6 +50,8 @@ use App\Nodifi\Lixi\Enum;
  * @method static self cluster()
  * @method static self colonnade()
  * @method static self common()
+ * @method static self commons()
+ * @method static self concord()
  * @method static self concourse()
  * @method static self connection()
  * @method static self copse()
@@ -58,6 +63,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self cove()
  * @method static self crescent()
  * @method static self crest()
+ * @method static self crief()
  * @method static self cross()
  * @method static self crossing()
  * @method static self crossroad()
@@ -66,6 +72,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self culDeSac()
  * @method static self cutting()
  * @method static self dale()
+ * @method static self dash()
  * @method static self dell()
  * @method static self dene()
  * @method static self deviation()
@@ -74,9 +81,12 @@ use App\Nodifi\Lixi\Enum;
  * @method static self divide()
  * @method static self dock()
  * @method static self domain()
+ * @method static self down()
  * @method static self downs()
  * @method static self drive()
  * @method static self driveway()
+ * @method static self easement()
+ * @method static self east()
  * @method static self edge()
  * @method static self elbow()
  * @method static self end()
@@ -97,6 +107,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self footway()
  * @method static self ford()
  * @method static self foreshore()
+ * @method static self fork()
  * @method static self formation()
  * @method static self freeway()
  * @method static self front()
@@ -115,6 +126,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self grove()
  * @method static self gully()
  * @method static self harbour()
+ * @method static self haven()
  * @method static self heath()
  * @method static self heights()
  * @method static self highroad()
@@ -124,6 +136,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self hub()
  * @method static self interchange()
  * @method static self intersection()
+ * @method static self island()
  * @method static self junction()
  * @method static self key()
  * @method static self keys()
@@ -133,10 +146,12 @@ use App\Nodifi\Lixi\Enum;
  * @method static self lees()
  * @method static self line()
  * @method static self link()
+ * @method static self linkway()
  * @method static self little()
  * @method static self lookout()
  * @method static self loop()
  * @method static self lower()
+ * @method static self lynne()
  * @method static self mall()
  * @method static self manor()
  * @method static self mead()
@@ -148,6 +163,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self motorway()
  * @method static self mount()
  * @method static self nook()
+ * @method static self north()
  * @method static self outlet()
  * @method static self outlook()
  * @method static self parade()
@@ -168,6 +184,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self point()
  * @method static self port()
  * @method static self portal()
+ * @method static self precinct()
  * @method static self promenade()
  * @method static self pursuit()
  * @method static self quad()
@@ -206,15 +223,18 @@ use App\Nodifi\Lixi\Enum;
  * @method static self rue()
  * @method static self run()
  * @method static self serviceWay()
+ * @method static self serviceway()
  * @method static self shunt()
  * @method static self siding()
  * @method static self slope()
  * @method static self sound()
+ * @method static self south()
  * @method static self spur()
  * @method static self square()
  * @method static self stairs()
  * @method static self stateHighway()
  * @method static self steps()
+ * @method static self strait()
  * @method static self strand()
  * @method static self street()
  * @method static self streets()
@@ -243,14 +263,18 @@ use App\Nodifi\Lixi\Enum;
  * @method static self valley()
  * @method static self viaduct()
  * @method static self view()
+ * @method static self views()
+ * @method static self villa()
  * @method static self village()
  * @method static self villas()
  * @method static self vista()
  * @method static self wade()
  * @method static self walk()
  * @method static self walkway()
+ * @method static self waters()
  * @method static self waterway()
  * @method static self way()
+ * @method static self west()
  * @method static self wharf()
  * @method static self woods()
  * @method static self wynd()
@@ -260,6 +284,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isAlleyway(int|string $value = null)
  * @method static bool isAmble(int|string $value = null)
  * @method static bool isAnchorage(int|string $value = null)
+ * @method static bool isAnnex(int|string $value = null)
  * @method static bool isApproach(int|string $value = null)
  * @method static bool isArcade(int|string $value = null)
  * @method static bool isArterial(int|string $value = null)
@@ -297,6 +322,8 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isCluster(int|string $value = null)
  * @method static bool isColonnade(int|string $value = null)
  * @method static bool isCommon(int|string $value = null)
+ * @method static bool isCommons(int|string $value = null)
+ * @method static bool isConcord(int|string $value = null)
  * @method static bool isConcourse(int|string $value = null)
  * @method static bool isConnection(int|string $value = null)
  * @method static bool isCopse(int|string $value = null)
@@ -308,6 +335,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isCove(int|string $value = null)
  * @method static bool isCrescent(int|string $value = null)
  * @method static bool isCrest(int|string $value = null)
+ * @method static bool isCrief(int|string $value = null)
  * @method static bool isCross(int|string $value = null)
  * @method static bool isCrossing(int|string $value = null)
  * @method static bool isCrossroad(int|string $value = null)
@@ -316,6 +344,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isCulDeSac(int|string $value = null)
  * @method static bool isCutting(int|string $value = null)
  * @method static bool isDale(int|string $value = null)
+ * @method static bool isDash(int|string $value = null)
  * @method static bool isDell(int|string $value = null)
  * @method static bool isDene(int|string $value = null)
  * @method static bool isDeviation(int|string $value = null)
@@ -324,9 +353,12 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isDivide(int|string $value = null)
  * @method static bool isDock(int|string $value = null)
  * @method static bool isDomain(int|string $value = null)
+ * @method static bool isDown(int|string $value = null)
  * @method static bool isDowns(int|string $value = null)
  * @method static bool isDrive(int|string $value = null)
  * @method static bool isDriveway(int|string $value = null)
+ * @method static bool isEasement(int|string $value = null)
+ * @method static bool isEast(int|string $value = null)
  * @method static bool isEdge(int|string $value = null)
  * @method static bool isElbow(int|string $value = null)
  * @method static bool isEnd(int|string $value = null)
@@ -347,6 +379,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isFootway(int|string $value = null)
  * @method static bool isFord(int|string $value = null)
  * @method static bool isForeshore(int|string $value = null)
+ * @method static bool isFork(int|string $value = null)
  * @method static bool isFormation(int|string $value = null)
  * @method static bool isFreeway(int|string $value = null)
  * @method static bool isFront(int|string $value = null)
@@ -365,6 +398,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isGrove(int|string $value = null)
  * @method static bool isGully(int|string $value = null)
  * @method static bool isHarbour(int|string $value = null)
+ * @method static bool isHaven(int|string $value = null)
  * @method static bool isHeath(int|string $value = null)
  * @method static bool isHeights(int|string $value = null)
  * @method static bool isHighroad(int|string $value = null)
@@ -374,6 +408,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isHub(int|string $value = null)
  * @method static bool isInterchange(int|string $value = null)
  * @method static bool isIntersection(int|string $value = null)
+ * @method static bool isIsland(int|string $value = null)
  * @method static bool isJunction(int|string $value = null)
  * @method static bool isKey(int|string $value = null)
  * @method static bool isKeys(int|string $value = null)
@@ -383,10 +418,12 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isLees(int|string $value = null)
  * @method static bool isLine(int|string $value = null)
  * @method static bool isLink(int|string $value = null)
+ * @method static bool isLinkway(int|string $value = null)
  * @method static bool isLittle(int|string $value = null)
  * @method static bool isLookout(int|string $value = null)
  * @method static bool isLoop(int|string $value = null)
  * @method static bool isLower(int|string $value = null)
+ * @method static bool isLynne(int|string $value = null)
  * @method static bool isMall(int|string $value = null)
  * @method static bool isManor(int|string $value = null)
  * @method static bool isMead(int|string $value = null)
@@ -398,6 +435,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isMotorway(int|string $value = null)
  * @method static bool isMount(int|string $value = null)
  * @method static bool isNook(int|string $value = null)
+ * @method static bool isNorth(int|string $value = null)
  * @method static bool isOutlet(int|string $value = null)
  * @method static bool isOutlook(int|string $value = null)
  * @method static bool isParade(int|string $value = null)
@@ -418,6 +456,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isPoint(int|string $value = null)
  * @method static bool isPort(int|string $value = null)
  * @method static bool isPortal(int|string $value = null)
+ * @method static bool isPrecinct(int|string $value = null)
  * @method static bool isPromenade(int|string $value = null)
  * @method static bool isPursuit(int|string $value = null)
  * @method static bool isQuad(int|string $value = null)
@@ -456,15 +495,18 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isRue(int|string $value = null)
  * @method static bool isRun(int|string $value = null)
  * @method static bool isServiceWay(int|string $value = null)
+ * @method static bool isServiceway(int|string $value = null)
  * @method static bool isShunt(int|string $value = null)
  * @method static bool isSiding(int|string $value = null)
  * @method static bool isSlope(int|string $value = null)
  * @method static bool isSound(int|string $value = null)
+ * @method static bool isSouth(int|string $value = null)
  * @method static bool isSpur(int|string $value = null)
  * @method static bool isSquare(int|string $value = null)
  * @method static bool isStairs(int|string $value = null)
  * @method static bool isStateHighway(int|string $value = null)
  * @method static bool isSteps(int|string $value = null)
+ * @method static bool isStrait(int|string $value = null)
  * @method static bool isStrand(int|string $value = null)
  * @method static bool isStreet(int|string $value = null)
  * @method static bool isStreets(int|string $value = null)
@@ -493,14 +535,18 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isValley(int|string $value = null)
  * @method static bool isViaduct(int|string $value = null)
  * @method static bool isView(int|string $value = null)
+ * @method static bool isViews(int|string $value = null)
+ * @method static bool isVilla(int|string $value = null)
  * @method static bool isVillage(int|string $value = null)
  * @method static bool isVillas(int|string $value = null)
  * @method static bool isVista(int|string $value = null)
  * @method static bool isWade(int|string $value = null)
  * @method static bool isWalk(int|string $value = null)
  * @method static bool isWalkway(int|string $value = null)
+ * @method static bool isWaters(int|string $value = null)
  * @method static bool isWaterway(int|string $value = null)
  * @method static bool isWay(int|string $value = null)
+ * @method static bool isWest(int|string $value = null)
  * @method static bool isWharf(int|string $value = null)
  * @method static bool isWoods(int|string $value = null)
  * @method static bool isWynd(int|string $value = null)
@@ -516,6 +562,7 @@ class StreetType extends Enum
             'alleyway' => 'Alleyway',
             'amble' => 'Amble',
             'anchorage' => 'Anchorage',
+            'annex' => 'Annex',
             'approach' => 'Approach',
             'arcade' => 'Arcade',
             'arterial' => 'Arterial',
@@ -553,6 +600,8 @@ class StreetType extends Enum
             'cluster' => 'Cluster',
             'colonnade' => 'Colonnade',
             'common' => 'Common',
+            'commons' => 'Commons',
+            'concord' => 'Concord',
             'concourse' => 'Concourse',
             'connection' => 'Connection',
             'copse' => 'Copse',
@@ -564,6 +613,7 @@ class StreetType extends Enum
             'cove' => 'Cove',
             'crescent' => 'Crescent',
             'crest' => 'Crest',
+            'crief' => 'Crief',
             'cross' => 'Cross',
             'crossing' => 'Crossing',
             'crossroad' => 'Crossroad',
@@ -572,6 +622,7 @@ class StreetType extends Enum
             'culDeSac' => 'Cul-De-Sac',
             'cutting' => 'Cutting',
             'dale' => 'Dale',
+            'dash' => 'Dash',
             'dell' => 'Dell',
             'dene' => 'Dene',
             'deviation' => 'Deviation',
@@ -580,9 +631,12 @@ class StreetType extends Enum
             'divide' => 'Divide',
             'dock' => 'Dock',
             'domain' => 'Domain',
+            'down' => 'Down',
             'downs' => 'Downs',
             'drive' => 'Drive',
             'driveway' => 'Driveway',
+            'easement' => 'Easement',
+            'east' => 'East',
             'edge' => 'Edge',
             'elbow' => 'Elbow',
             'end' => 'End',
@@ -603,6 +657,7 @@ class StreetType extends Enum
             'footway' => 'Footway',
             'ford' => 'Ford',
             'foreshore' => 'Foreshore',
+            'fork' => 'Fork',
             'formation' => 'Formation',
             'freeway' => 'Freeway',
             'front' => 'Front',
@@ -621,6 +676,7 @@ class StreetType extends Enum
             'grove' => 'Grove',
             'gully' => 'Gully',
             'harbour' => 'Harbour',
+            'haven' => 'Haven',
             'heath' => 'Heath',
             'heights' => 'Heights',
             'highroad' => 'Highroad',
@@ -630,6 +686,7 @@ class StreetType extends Enum
             'hub' => 'Hub',
             'interchange' => 'Interchange',
             'intersection' => 'Intersection',
+            'island' => 'Island',
             'junction' => 'Junction',
             'key' => 'Key',
             'keys' => 'Keys',
@@ -639,10 +696,12 @@ class StreetType extends Enum
             'lees' => 'Lees',
             'line' => 'Line',
             'link' => 'Link',
+            'linkway' => 'Linkway',
             'little' => 'Little',
             'lookout' => 'Lookout',
             'loop' => 'Loop',
             'lower' => 'Lower',
+            'lynne' => 'Lynne',
             'mall' => 'Mall',
             'manor' => 'Manor',
             'mead' => 'Mead',
@@ -654,6 +713,7 @@ class StreetType extends Enum
             'motorway' => 'Motorway',
             'mount' => 'Mount',
             'nook' => 'Nook',
+            'north' => 'North',
             'outlet' => 'Outlet',
             'outlook' => 'Outlook',
             'parade' => 'Parade',
@@ -674,6 +734,7 @@ class StreetType extends Enum
             'point' => 'Point',
             'port' => 'Port',
             'portal' => 'Portal',
+            'precinct' => 'Precinct',
             'promenade' => 'Promenade',
             'pursuit' => 'Pursuit',
             'quad' => 'Quad',
@@ -712,15 +773,18 @@ class StreetType extends Enum
             'rue' => 'Rue',
             'run' => 'Run',
             'serviceWay' => 'Service Way',
+            'serviceway' => 'Serviceway',
             'shunt' => 'Shunt',
             'siding' => 'Siding',
             'slope' => 'Slope',
             'sound' => 'Sound',
+            'south' => 'South',
             'spur' => 'Spur',
             'square' => 'Square',
             'stairs' => 'Stairs',
             'stateHighway' => 'State Highway',
             'steps' => 'Steps',
+            'strait' => 'Strait',
             'strand' => 'Strand',
             'street' => 'Street',
             'streets' => 'Streets',
@@ -749,14 +813,18 @@ class StreetType extends Enum
             'valley' => 'Valley',
             'viaduct' => 'Viaduct',
             'view' => 'View',
+            'views' => 'Views',
+            'villa' => 'Villa',
             'village' => 'Village',
             'villas' => 'Villas',
             'vista' => 'Vista',
             'wade' => 'Wade',
             'walk' => 'Walk',
             'walkway' => 'Walkway',
+            'waters' => 'Waters',
             'waterway' => 'Waterway',
             'way' => 'Way',
+            'west' => 'West',
             'wharf' => 'Wharf',
             'woods' => 'Woods',
             'wynd' => 'Wynd',

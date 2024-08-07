@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Actions;
+declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Part;
@@ -12,95 +12,83 @@ use Illuminate\Support\Arr;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Action
- */
-class AssociateDefaultPersonTest extends TenantedTestCase
-{
-    use InvokesActions;
+uses(
+    TenantedTestCase::class,
+    InvokesActions::class,
+)->group('Lixi', 'Lixi-Action');
 
-    /** @test */
-    public function it_does_not_add_a_person_if_one_already_exists()
-    {
-        $fixture = $this->fixture('lixi/package/mycrm-2521440');
+it('does not add a person if one already exists', function () {
+    $fixture = $this->fixture('lixi/package/mycrm-2521440');
 
-        $traveler = LixiTraveler::make()->setApplication(
-            $application = Application::factory()->withLoan()->create()
-        )->setLixiPackage(LixiPackage::make($fixture));
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->withLoan()->create()
+    )->setLixiPackage(LixiPackage::make($fixture));
 
-        $application->people()->create();
+    $application->people()->create();
 
-        $this->invokeAction(AssociateDefaultPerson::class, $traveler);
+    $this->invokeAction(AssociateDefaultPerson::class, $traveler);
 
-        $this->assertSame(1, $application->people()->count());
-    }
+    expect($application->people()->count())->toBe(1);
+});
 
-    /** @test */
-    public function it_creates_a_people_record_if_no_person_applicant_resources_exist()
-    {
-        $fixture = $this->fixture('lixi/package/mycrm-2521440');
-        Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
+it('creates a people record if no person applicant resources exist', function () {
+    $fixture = $this->fixture('lixi/package/mycrm-2521440');
+    Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
 
-        $traveler = LixiTraveler::make()->setApplication(
-            $application = Application::factory()->withLoan()->create()
-        )->setLixiPackage(LixiPackage::make($fixture));
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->withLoan()->create()
+    )->setLixiPackage(LixiPackage::make($fixture));
 
-        $this->invokeAction(AssociateDefaultPerson::class, $traveler);
+    $this->invokeAction(AssociateDefaultPerson::class, $traveler);
 
-        $this->assertSame(1, $traveler->getApplication()->people()->where([
-            'kind_id' => (string) PersonKind::individual(),
-        ])->whereHas('parentParts', fn ($q) => $q->where([
-            'priority' => 1,
-            'kind_id' => (string) Part::applicant(),
-            'parent_partable_id' => $application->loan->getKey(),
-            'parent_partable_type' => 'loans',
-        ]))->count());
-    }
+    expect($traveler->getApplication()->people()->where([
+        'kind_id' => (string) PersonKind::individual(),
+    ])->whereHas('parentParts', fn ($q) => $q->where([
+        'priority' => 1,
+        'kind_id' => (string) Part::applicant(),
+        'parent_partable_id' => $application->loan->getKey(),
+        'parent_partable_type' => 'loans',
+    ]))->count())->toBe(1);
+});
 
-    /** @test */
-    public function it_creates_a_people_record_if_person_applicant_is_null()
-    {
-        $fixture = $this->fixture('lixi/package/mycrm-2521440');
-        Arr::set($fixture, 'Package.Content.Application.PersonApplicant', null);
-        Arr::set($fixture, 'Package.Content.Application.CompanyApplicant', null);
+it('creates a people record if person applicant is null', function () {
+    $fixture = $this->fixture('lixi/package/mycrm-2521440');
+    Arr::set($fixture, 'Package.Content.Application.PersonApplicant', null);
+    Arr::set($fixture, 'Package.Content.Application.CompanyApplicant', null);
 
-        $traveler = LixiTraveler::make()->setApplication(
-            $application = Application::factory()->withLoan()->create()
-        )->setLixiPackage(LixiPackage::make($fixture));
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->withLoan()->create()
+    )->setLixiPackage(LixiPackage::make($fixture));
 
-        $this->invokeAction(AssociateDefaultPerson::class, $traveler);
+    $this->invokeAction(AssociateDefaultPerson::class, $traveler);
 
-        $this->assertSame(1, $traveler->getApplication()->people()->where([
-            'kind_id' => (string) PersonKind::individual(),
-        ])->whereHas('parentParts', fn ($q) => $q->where([
-            'priority' => 1,
-            'kind_id' => (string) Part::applicant(),
-            'parent_partable_id' => $application->loan->getKey(),
-            'parent_partable_type' => 'loans',
-        ]))->count());
-    }
+    expect($traveler->getApplication()->people()->where([
+        'kind_id' => (string) PersonKind::individual(),
+    ])->whereHas('parentParts', fn ($q) => $q->where([
+        'priority' => 1,
+        'kind_id' => (string) Part::applicant(),
+        'parent_partable_id' => $application->loan->getKey(),
+        'parent_partable_type' => 'loans',
+    ]))->count())->toBe(1);
+});
 
-    /** @test */
-    public function it_creates_a_people_record_if_person_applicant_is_empty()
-    {
-        $fixture = $this->fixture('lixi/package/mycrm-2521440');
-        Arr::set($fixture, 'Package.Content.Application.PersonApplicant', []);
-        Arr::set($fixture, 'Package.Content.Application.CompanyApplicant', []);
+it('creates a people record if person applicant is empty', function () {
+    $fixture = $this->fixture('lixi/package/mycrm-2521440');
+    Arr::set($fixture, 'Package.Content.Application.PersonApplicant', []);
+    Arr::set($fixture, 'Package.Content.Application.CompanyApplicant', []);
 
-        $traveler = LixiTraveler::make()->setApplication(
-            $application = Application::factory()->withLoan()->create()
-        )->setLixiPackage(LixiPackage::make($fixture));
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->withLoan()->create()
+    )->setLixiPackage(LixiPackage::make($fixture));
 
-        $this->invokeAction(AssociateDefaultPerson::class, $traveler);
+    $this->invokeAction(AssociateDefaultPerson::class, $traveler);
 
-        $this->assertSame(1, $traveler->getApplication()->people()->where([
-            'kind_id' => (string) PersonKind::individual(),
-        ])->whereHas('parentParts', fn ($q) => $q->where([
-            'priority' => 1,
-            'kind_id' => (string) Part::applicant(),
-            'parent_partable_id' => $application->loan->getKey(),
-            'parent_partable_type' => 'loans',
-        ]))->count());
-    }
-}
+    expect($traveler->getApplication()->people()->where([
+        'kind_id' => (string) PersonKind::individual(),
+    ])->whereHas('parentParts', fn ($q) => $q->where([
+        'priority' => 1,
+        'kind_id' => (string) Part::applicant(),
+        'parent_partable_id' => $application->loan->getKey(),
+        'parent_partable_type' => 'loans',
+    ]))->count())->toBe(1);
+});

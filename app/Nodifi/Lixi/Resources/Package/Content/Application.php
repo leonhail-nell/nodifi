@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content;
 
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -8,7 +10,6 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\BusinessChannel;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Declarations;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\ExitStrategy;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\Funder;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Overview;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
@@ -47,13 +48,20 @@ class Application extends LixiDataTransferObject
 
     public ?ExitStrategy $exitStrategy;
 
-    public ?Funder $funder;
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Funder[]|null */
+    public ?array $funder;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\GeneralSecurityAgreement[]|null */
+    public ?array $generalSecurityAgreement;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Household[]|null */
     public ?array $household;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Insurance[]|null */
     public ?array $insurance;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Lease[]|null */
+    public ?array $lease;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\LendingGuarantee[]|null */
     public ?array $lendingGuarantee;

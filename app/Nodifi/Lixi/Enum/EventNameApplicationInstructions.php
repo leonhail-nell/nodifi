@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -55,6 +57,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self referredForCreditAssessment()
  * @method static self referredToBroker()
  * @method static self referredToMortgageInsurer()
+ * @method static self revertedForRework()
  * @method static self revertedToCapture()
  * @method static self securityDocumentsSentToCustodian()
  * @method static self securityDocumentsSentToLender()
@@ -134,6 +137,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isReferredForCreditAssessment(int|string $value = null)
  * @method static bool isReferredToBroker(int|string $value = null)
  * @method static bool isReferredToMortgageInsurer(int|string $value = null)
+ * @method static bool isRevertedForRework(int|string $value = null)
  * @method static bool isRevertedToCapture(int|string $value = null)
  * @method static bool isSecurityDocumentsSentToCustodian(int|string $value = null)
  * @method static bool isSecurityDocumentsSentToLender(int|string $value = null)
@@ -219,6 +223,7 @@ class EventNameApplicationInstructions extends Enum
             'referredForCreditAssessment' => 'Referred for Credit Assessment',
             'referredToBroker' => 'Referred to Broker',
             'referredToMortgageInsurer' => 'Referred to Mortgage Insurer',
+            'revertedForRework' => 'Reverted for Rework',
             'revertedToCapture' => 'Reverted to Capture',
             'securityDocumentsSentToCustodian' => 'Security Documents Sent to Custodian',
             'securityDocumentsSentToLender' => 'Security Documents Sent to Lender',

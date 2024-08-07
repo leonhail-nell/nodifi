@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -30,6 +32,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self propertyDevelopment()
  * @method static self relocatableHome()
  * @method static self resortUnit()
+ * @method static self ruralResidential()
  * @method static self semiDetachedHouse()
  * @method static self servicedApartment()
  * @method static self strataHotelUnit()
@@ -65,6 +68,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isPropertyDevelopment(int|string $value = null)
  * @method static bool isRelocatableHome(int|string $value = null)
  * @method static bool isResortUnit(int|string $value = null)
+ * @method static bool isRuralResidential(int|string $value = null)
  * @method static bool isSemiDetachedHouse(int|string $value = null)
  * @method static bool isServicedApartment(int|string $value = null)
  * @method static bool isStrataHotelUnit(int|string $value = null)
@@ -106,6 +110,7 @@ class ResidentialType extends Enum
             'propertyDevelopment' => 'Property Development',
             'relocatableHome' => 'Relocatable Home',
             'resortUnit' => 'Resort Unit',
+            'ruralResidential' => 'Rural Residential',
             'semiDetachedHouse' => 'Semi Detached House',
             'servicedApartment' => 'Serviced Apartment',
             'strataHotelUnit' => 'Strata Hotel Unit',

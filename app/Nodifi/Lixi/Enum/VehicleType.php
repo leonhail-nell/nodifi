@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
@@ -34,25 +36,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class VehicleType extends Enum
 {
-    public function assetKind(): ?string
-    {
-        return [
-            'bicycle' => '10-45',
-            'bodies' => '10-45',
-            'busCoachOrSpecialPurpose' => '10-42',
-            'car' => '10-33',
-            'caravan' => '10-37',
-            'lightCommercial' => '10-33',
-            'locomotive' => '10-45',
-            'motorcycle' => '10-44',
-            'other' => '10-45',
-            'railCars' => '10-45',
-            'trailer' => '10-48',
-            'truck' => '10-41',
-            'watercraft' => '10-35',
-        ][$this->label] ?? null;
-    }
-
     protected static function values(): array
     {
         return [
@@ -70,5 +53,24 @@ class VehicleType extends Enum
             'truck' => 'Truck',
             'watercraft' => 'Watercraft',
         ];
+    }
+
+    public function assetKind(): ?string
+    {
+        return [
+            'bicycle' => '10-45',
+            'bodies' => '10-45',
+            'busCoachOrSpecialPurpose' => '10-42',
+            'car' => '10-33',
+            'caravan' => '10-37',
+            'lightCommercial' => '10-33',
+            'locomotive' => '10-45',
+            'motorcycle' => '10-44',
+            'other' => '10-45',
+            'railCars' => '10-45',
+            'trailer' => '10-48',
+            'truck' => '10-41',
+            'watercraft' => '10-35',
+        ][$this->label] ?? null;
     }
 }

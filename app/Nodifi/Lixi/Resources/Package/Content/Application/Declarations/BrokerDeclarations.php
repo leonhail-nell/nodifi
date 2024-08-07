@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Declarations;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -14,6 +16,8 @@ class BrokerDeclarations extends LixiDataTransferObject
     public ?YesNo $applicantIsTheSamePersonShownInThePhotograph;
 
     public ?YesNo $assetIncomeLiabilityAndExpenseObtained;
+
+    public ?string $assetIncomeLiabilityAndExpenseObtainedDescription;
 
     public ?YesNo $awareThatWilfulBreachOfIdentificationIsPunishable;
 
@@ -46,6 +50,8 @@ class BrokerDeclarations extends LixiDataTransferObject
     public ?YesNo $LMIApplicableAndExplainedToTheApplicant;
 
     public ?YesNo $productMeetsApplicantRequirements;
+
+    public ?string $productMeetsApplicantRequirementsDescription;
 
     public ?YesNo $refinancingAndDebtConsolidationMeetsObjectives;
 

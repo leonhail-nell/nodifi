@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -22,6 +24,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\FeaturesSele
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\OriginalTerm;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PercentOwned;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\PublicAuthorityOwed;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\RemainingTerm;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Security;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Software;
@@ -168,6 +171,8 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
     public ?string $productCode;
 
     public ?string $productName;
+
+    public ?PublicAuthorityOwed $publicAuthorityOwed;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\RateComposition[]|null */
     public ?array $rateComposition;

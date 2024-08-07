@@ -1,35 +1,28 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource;
+declare(strict_types=1);
 
-use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
 use Tests\TestCase;
+use Tests\Unit\Lixi\Resource\Ownership;
 
-class OwnershipTest extends TestCase
-{
-    /** @test */
-    public function it_identifies_owners(): void
-    {
-        tap(new Ownership, function (Ownership $ownership) {
-            $this->assertSame([
-                'First' => 50.00,
-                'Second' => 50.00,
-            ], $ownership->ownership([
-                new Owner([
-                    'x_Party' => 'First',
-                    'percent' => 50.00,
-                ]),
-                new Owner([
-                    'x_Party' => 'Second',
-                    'percent' => 50.00,
-                ]),
-            ])->toArray());
-        });
-    }
-}
+uses(TestCase::class)
+    ->group('Lixi', 'Lixi-Resource');
 
-class Ownership
-{
-    use HasOwners;
-}
+it('identifies owners', function () {
+    tap(new Ownership, function (Ownership $ownership) {
+        expect($ownership->ownership([
+            new Owner([
+                'x_Party' => 'First',
+                'percent' => 50.00,
+            ]),
+            new Owner([
+                'x_Party' => 'Second',
+                'percent' => 50.00,
+            ]),
+        ])->toArray())->toBe([
+            'First' => 50.00,
+            'Second' => 50.00,
+        ]);
+    });
+});

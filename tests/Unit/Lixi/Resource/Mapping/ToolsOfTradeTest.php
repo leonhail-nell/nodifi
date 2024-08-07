@@ -1,25 +1,19 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Mapping;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\ToolsOfTrade;
 use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\Mapping;
 
-/**
- * @group Lixi
- * @group Lixi-Mapping
- */
-class ToolsOfTradeTest extends Mapping
-{
-    /** @test */
-    public function it_correctly_maps_tool_of_trade(): void
-    {
-        $tool = new ToolsOfTrade($this->fixture('tools-of-trade'));
+uses(Mapping::class)
+    ->group('Lixi', 'Lixi-Mapping');
 
-        Assert::assertArraySubset([
-            'make' => 'Sony',
-            'model' => 'A6400',
-        ], $tool->toNodifi());
-    }
-}
+it('correctly maps tool of trade', function () {
+    $tool = new ToolsOfTrade($this->fixture('tools-of-trade'));
+
+    Assert::assertArraySubset([
+        'make' => 'Sony',
+        'model' => 'A6400',
+    ], $tool->toNodifi());
+});

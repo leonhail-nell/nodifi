@@ -1,109 +1,89 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use Tests\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Resource
- */
-class TrustApplicantTest extends TestCase
-{
-    /** @test */
-    public function it_identifies_trust_applicant_contact_first_name()
-    {
-        $applicant = new TrustApplicant([
-            'Contact' => [
-                'ContactPerson' => [
-                    '@FirstName' => 'Testy',
-                ],
+uses(TestCase::class)
+    ->group('Lixi', 'Lixi-Resource');
+
+it('identifies trust applicant contact first name', function () {
+    $applicant = new TrustApplicant([
+        'Contact' => [
+            'ContactPerson' => [
+                '@FirstName' => 'Testy',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertSame('Testy', $applicant->contactFirstName());
-    }
+    expect($applicant->contactFirstName())->toBe('Testy');
+});
 
-    /** @test */
-    public function it_identifies_trust_applicant_contact_last_name()
-    {
-        $applicant = new TrustApplicant([
-            'Contact' => [
-                'ContactPerson' => [
-                    '@Surname' => 'Test',
-                ],
+it('identifies trust applicant contact last name', function () {
+    $applicant = new TrustApplicant([
+        'Contact' => [
+            'ContactPerson' => [
+                '@Surname' => 'Test',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertSame('Test', $applicant->contactLastName());
-    }
+    expect($applicant->contactLastName())->toBe('Test');
+});
 
-    /** @test */
-    public function it_identifies_trust_applicant_contact_email()
-    {
-        $applicant = new TrustApplicant([
-            'Contact' => [
-                '@Email' => 'trust.applicant@nodifi.test',
+it('identifies trust applicant contact email', function () {
+    $applicant = new TrustApplicant([
+        'Contact' => [
+            '@Email' => 'trust.applicant@nodifi.test',
+        ],
+    ]);
+
+    expect($applicant->contactEmail())->toBe('trust.applicant@nodifi.test');
+});
+
+it('identifies trust applicant contact mobile', function () {
+    $applicant = new TrustApplicant([
+        'Contact' => [
+            'OfficeMobile' => [
+                '@Number' => '0498 765 432',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertSame('trust.applicant@nodifi.test', $applicant->contactEmail());
-    }
+    expect($applicant->contactMobile())->toBe('0498765432');
+});
 
-    /** @test */
-    public function it_identifies_trust_applicant_contact_mobile()
-    {
-        $applicant = new TrustApplicant([
-            'Contact' => [
-                'OfficeMobile' => [
-                    '@Number' => '0498 765 432',
-                ],
+it('identifies trust applicant contact office', function () {
+    $applicant = new TrustApplicant([
+        'Contact' => [
+            'OfficePhone' => [
+                '@Number' => '08 8123 4567',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertSame('0498765432', $applicant->contactMobile());
-    }
+    expect($applicant->contactOffice())->toBe('0881234567');
+});
 
-    /** @test */
-    public function it_identifies_trust_applicant_contact_office()
-    {
-        $applicant = new TrustApplicant([
-            'Contact' => [
-                'OfficePhone' => [
-                    '@Number' => '08 8123 4567',
-                ],
+it('identifies trust applicant contact other', function () {
+    $applicant = new TrustApplicant([
+        'Contact' => [
+            'OfficePhone' => [
+                '@Number' => '08 8123 4567',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertSame('0881234567', $applicant->contactOffice());
-    }
+    expect($applicant->contactOther())->toBe('0881234567');
+});
 
-    /** @test */
-    public function it_identifies_trust_applicant_contact_other()
-    {
-        $applicant = new TrustApplicant([
-            'Contact' => [
-                'OfficePhone' => [
-                    '@Number' => '08 8123 4567',
-                ],
-            ],
-        ]);
+it('identifies trust applicant contact home', function () {
+    $applicant = new TrustApplicant;
 
-        $this->assertSame('0881234567', $applicant->contactOther());
-    }
+    expect($applicant->contactHome())->toBeNull();
+});
 
-    /** @test */
-    public function it_identifies_trust_applicant_contact_home()
-    {
-        $applicant = new TrustApplicant;
-
-        $this->assertNull($applicant->contactHome());
-    }
-
-    /** @test */
-    public function it_identifies_as_business_applicant()
-    {
-        $this->assertTrue((new TrustApplicant)->isBusiness());
-    }
-}
+it('identifies as business applicant', function () {
+    expect((new TrustApplicant)->isBusiness())->toBeTrue();
+});

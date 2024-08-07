@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Types;
 
 use App\Nodifi\Lixi\Enum\NameTitle;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\ProductPackage\CreditCard;
 
 use App\Nodifi\Lixi\Enum\YesNo;
@@ -9,10 +11,16 @@ class Features extends LixiDataTransferObject
 {
     public ?YesNo $cardUpgrade;
 
+    public ?YesNo $conflictExists;
+
+    public ?YesNo $conflictExplained;
+
     /** @var float|int|null */
     public $limit;
 
     public ?string $loyaltyProgramNumber;
+
+    public ?string $preferredFeature;
 
     public ?string $productCategory;
 
@@ -29,6 +37,8 @@ class Features extends LixiDataTransferObject
 
         parent::__construct(array_merge($parameters, [
             'cardUpgrade' => YesNo::tryFrom(data_get($parameters, 'cardUpgrade')),
+            'conflictExists' => YesNo::tryFrom(data_get($parameters, 'conflictExists')),
+            'conflictExplained' => YesNo::tryFrom(data_get($parameters, 'conflictExplained')),
         ]));
     }
 

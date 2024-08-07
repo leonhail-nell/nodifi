@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi;
 
 use App\Nodifi\Lixi\Resources\Contracts\Nodifiable;
@@ -89,8 +91,12 @@ abstract class LixiDataTransferObject extends FlexibleDataTransferObject impleme
     /**
      * Not all package keys should be converted to camel case.
      */
-    protected function shouldFormatKey(string $key): bool
+    protected function shouldFormatKey(string|int $key): bool
     {
+        if (is_int($key)) {
+            return false;
+        }
+
         if (Str::upper(Str::limit($key, 2, '')) === Str::limit($key, 2, '')) {
             return false;
         }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 
 use App\Nodifi\Lixi\Concerns\ParsesDates;
@@ -8,6 +10,7 @@ use App\Nodifi\Lixi\Enum\ProofCodeTrust;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Income\Addback;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\Income\NonRecurringIncome;
 use Carbon\CarbonInterface;
 
 class Income extends LixiDataTransferObject
@@ -20,6 +23,8 @@ class Income extends LixiDataTransferObject
     public ?CarbonInterface $endDate;
 
     public ?YesNo $incomeGreaterThanPreviousYear;
+
+    public ?NonRecurringIncome $nonRecurringIncome;
 
     /** @var float|int|null */
     public $profitAfterTax;

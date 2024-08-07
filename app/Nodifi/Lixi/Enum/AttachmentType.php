@@ -1,15 +1,25 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Lixi\Enum;
 
 /**
  * @method static self ABNRegistrationCertificate()
+ * @method static self ATOActivityStatement()
  * @method static self ATONoticeOfAssessment()
  * @method static self ATOPortalStatement()
  * @method static self acknowledgmentOfIndependentLegalAdvice()
+ * @method static self additionalNotes()
+ * @method static self agedDebtorsAndCreditorsProfile()
+ * @method static self applicantGuarantorDeclaration()
+ * @method static self applicationCoverSheet()
+ * @method static self applicationForm()
  * @method static self applicationRecommendations()
+ * @method static self applicationSubmitterNotes()
+ * @method static self applicationSummary()
  * @method static self australianBirthCertificate()
  * @method static self australianCitizenshipCertificate()
  * @method static self australianDriversLicence()
@@ -22,22 +32,31 @@ use App\Nodifi\Lixi\Enum;
  * @method static self bankStatement()
  * @method static self birthCertificate()
  * @method static self bodyCorporateLevyStatement()
+ * @method static self brokerInterviewGuide()
  * @method static self buildersRiskInsurancePolicy()
  * @method static self buildingConsent()
  * @method static self buildingContract()
  * @method static self buildingPlansAndSpecifications()
  * @method static self buildingSchedule()
+ * @method static self businessPlan()
+ * @method static self cashFlowForecast()
+ * @method static self cashflow()
  * @method static self centrelinkOrSocialSecurityCard()
  * @method static self certificateOfIdentity()
  * @method static self certificateOfIncorporation()
  * @method static self certificateOfRegistration()
+ * @method static self commericalPropertySummary()
  * @method static self companyAppendix()
  * @method static self companyExtract()
  * @method static self contractWorksInsurancePolicy()
  * @method static self councilApprovedPlans()
  * @method static self courtOrder()
  * @method static self creditCard()
+ * @method static self creditMemorandum()
+ * @method static self creditorWatchCreditReport()
  * @method static self currencyConversionReceipt()
+ * @method static self dealProspect()
+ * @method static self dealSummary()
  * @method static self debitCard()
  * @method static self deedPoll()
  * @method static self deedOfGift()
@@ -59,15 +78,24 @@ use App\Nodifi\Lixi\Enum;
  * @method static self evidenceOfFundsStatement()
  * @method static self evidenceOfSalaryCrediting()
  * @method static self exitStrategyDocument()
+ * @method static self experianCreditReport()
+ * @method static self extensionDeclaration()
+ * @method static self feasibilityReport()
+ * @method static self financialSummary()
  * @method static self firstHomeOwnersGrantApproval()
  * @method static self foreignBirthCertificate()
  * @method static self foreignCitizenshipCertificate()
+ * @method static self franchiseAgreement()
  * @method static self gasBill()
  * @method static self governmentBenefitsNotice()
  * @method static self groupCertificate()
+ * @method static self guarantorChecklist()
+ * @method static self guarantorSelfDeclaration()
  * @method static self healthCareCard()
+ * @method static self homeLoanInterviewGuide()
  * @method static self homeOwnersWarrantyCertificate()
  * @method static self immiCard()
+ * @method static self informationMemorandum()
  * @method static self insuranceBill()
  * @method static self internationalDriverLicense()
  * @method static self internationalPassport()
@@ -75,6 +103,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static self internetServiceProviderBill()
  * @method static self internetTransactionStatement()
  * @method static self investmentStatement()
+ * @method static self LMIToolkit()
  * @method static self landlinePhoneBill()
  * @method static self lendersMortgageInsurancePolicy()
  * @method static self letterFromAccountant()
@@ -86,9 +115,11 @@ use App\Nodifi\Lixi\Enum;
  * @method static self licensedBuilderOffer()
  * @method static self loDocDeclaration()
  * @method static self loanStatement()
+ * @method static self lockRateForm()
  * @method static self maintenanceAgreement()
  * @method static self managedFundStatement()
  * @method static self managementStatement()
+ * @method static self mandateLetter()
  * @method static self marketRentInformation()
  * @method static self marriageCertificate()
  * @method static self medicareCard()
@@ -120,8 +151,11 @@ use App\Nodifi\Lixi\Enum;
  * @method static self refugeeTravelDocument()
  * @method static self rentalAppraisal()
  * @method static self rentalStatement()
+ * @method static self resume()
  * @method static self SMSFAuditorsReport()
  * @method static self SMSFInvestmentStrategy()
+ * @method static self SMSFSummary()
+ * @method static self sanctionReport()
  * @method static self serviceabilityResultDocument()
  * @method static self serviceabilitySpreadsheet()
  * @method static self settlementStatement()
@@ -144,17 +178,27 @@ use App\Nodifi\Lixi\Enum;
  * @method static self transferOfLandApproval()
  * @method static self trustAppendix()
  * @method static self trustDeed()
+ * @method static self trustDeedAmendment()
  * @method static self trustSchedule()
  * @method static self valuationReport()
+ * @method static self vendorFinancials()
  * @method static self verificationOfIdentityDocument()
  * @method static self visa()
  * @method static self waterUtilityBill()
  * @method static self zoningCertificate()
  * @method static bool isABNRegistrationCertificate(int|string $value = null)
+ * @method static bool isATOActivityStatement(int|string $value = null)
  * @method static bool isATONoticeOfAssessment(int|string $value = null)
  * @method static bool isATOPortalStatement(int|string $value = null)
  * @method static bool isAcknowledgmentOfIndependentLegalAdvice(int|string $value = null)
+ * @method static bool isAdditionalNotes(int|string $value = null)
+ * @method static bool isAgedDebtorsAndCreditorsProfile(int|string $value = null)
+ * @method static bool isApplicantGuarantorDeclaration(int|string $value = null)
+ * @method static bool isApplicationCoverSheet(int|string $value = null)
+ * @method static bool isApplicationForm(int|string $value = null)
  * @method static bool isApplicationRecommendations(int|string $value = null)
+ * @method static bool isApplicationSubmitterNotes(int|string $value = null)
+ * @method static bool isApplicationSummary(int|string $value = null)
  * @method static bool isAustralianBirthCertificate(int|string $value = null)
  * @method static bool isAustralianCitizenshipCertificate(int|string $value = null)
  * @method static bool isAustralianDriversLicence(int|string $value = null)
@@ -167,22 +211,31 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isBankStatement(int|string $value = null)
  * @method static bool isBirthCertificate(int|string $value = null)
  * @method static bool isBodyCorporateLevyStatement(int|string $value = null)
+ * @method static bool isBrokerInterviewGuide(int|string $value = null)
  * @method static bool isBuildersRiskInsurancePolicy(int|string $value = null)
  * @method static bool isBuildingConsent(int|string $value = null)
  * @method static bool isBuildingContract(int|string $value = null)
  * @method static bool isBuildingPlansAndSpecifications(int|string $value = null)
  * @method static bool isBuildingSchedule(int|string $value = null)
+ * @method static bool isBusinessPlan(int|string $value = null)
+ * @method static bool isCashFlowForecast(int|string $value = null)
+ * @method static bool isCashflow(int|string $value = null)
  * @method static bool isCentrelinkOrSocialSecurityCard(int|string $value = null)
  * @method static bool isCertificateOfIdentity(int|string $value = null)
  * @method static bool isCertificateOfIncorporation(int|string $value = null)
  * @method static bool isCertificateOfRegistration(int|string $value = null)
+ * @method static bool isCommericalPropertySummary(int|string $value = null)
  * @method static bool isCompanyAppendix(int|string $value = null)
  * @method static bool isCompanyExtract(int|string $value = null)
  * @method static bool isContractWorksInsurancePolicy(int|string $value = null)
  * @method static bool isCouncilApprovedPlans(int|string $value = null)
  * @method static bool isCourtOrder(int|string $value = null)
  * @method static bool isCreditCard(int|string $value = null)
+ * @method static bool isCreditMemorandum(int|string $value = null)
+ * @method static bool isCreditorWatchCreditReport(int|string $value = null)
  * @method static bool isCurrencyConversionReceipt(int|string $value = null)
+ * @method static bool isDealProspect(int|string $value = null)
+ * @method static bool isDealSummary(int|string $value = null)
  * @method static bool isDebitCard(int|string $value = null)
  * @method static bool isDeedPoll(int|string $value = null)
  * @method static bool isDeedOfGift(int|string $value = null)
@@ -204,15 +257,24 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isEvidenceOfFundsStatement(int|string $value = null)
  * @method static bool isEvidenceOfSalaryCrediting(int|string $value = null)
  * @method static bool isExitStrategyDocument(int|string $value = null)
+ * @method static bool isExperianCreditReport(int|string $value = null)
+ * @method static bool isExtensionDeclaration(int|string $value = null)
+ * @method static bool isFeasibilityReport(int|string $value = null)
+ * @method static bool isFinancialSummary(int|string $value = null)
  * @method static bool isFirstHomeOwnersGrantApproval(int|string $value = null)
  * @method static bool isForeignBirthCertificate(int|string $value = null)
  * @method static bool isForeignCitizenshipCertificate(int|string $value = null)
+ * @method static bool isFranchiseAgreement(int|string $value = null)
  * @method static bool isGasBill(int|string $value = null)
  * @method static bool isGovernmentBenefitsNotice(int|string $value = null)
  * @method static bool isGroupCertificate(int|string $value = null)
+ * @method static bool isGuarantorChecklist(int|string $value = null)
+ * @method static bool isGuarantorSelfDeclaration(int|string $value = null)
  * @method static bool isHealthCareCard(int|string $value = null)
+ * @method static bool isHomeLoanInterviewGuide(int|string $value = null)
  * @method static bool isHomeOwnersWarrantyCertificate(int|string $value = null)
  * @method static bool isImmiCard(int|string $value = null)
+ * @method static bool isInformationMemorandum(int|string $value = null)
  * @method static bool isInsuranceBill(int|string $value = null)
  * @method static bool isInternationalDriverLicense(int|string $value = null)
  * @method static bool isInternationalPassport(int|string $value = null)
@@ -220,6 +282,7 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isInternetServiceProviderBill(int|string $value = null)
  * @method static bool isInternetTransactionStatement(int|string $value = null)
  * @method static bool isInvestmentStatement(int|string $value = null)
+ * @method static bool isLMIToolkit(int|string $value = null)
  * @method static bool isLandlinePhoneBill(int|string $value = null)
  * @method static bool isLendersMortgageInsurancePolicy(int|string $value = null)
  * @method static bool isLetterFromAccountant(int|string $value = null)
@@ -231,9 +294,11 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isLicensedBuilderOffer(int|string $value = null)
  * @method static bool isLoDocDeclaration(int|string $value = null)
  * @method static bool isLoanStatement(int|string $value = null)
+ * @method static bool isLockRateForm(int|string $value = null)
  * @method static bool isMaintenanceAgreement(int|string $value = null)
  * @method static bool isManagedFundStatement(int|string $value = null)
  * @method static bool isManagementStatement(int|string $value = null)
+ * @method static bool isMandateLetter(int|string $value = null)
  * @method static bool isMarketRentInformation(int|string $value = null)
  * @method static bool isMarriageCertificate(int|string $value = null)
  * @method static bool isMedicareCard(int|string $value = null)
@@ -265,8 +330,11 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isRefugeeTravelDocument(int|string $value = null)
  * @method static bool isRentalAppraisal(int|string $value = null)
  * @method static bool isRentalStatement(int|string $value = null)
+ * @method static bool isResume(int|string $value = null)
  * @method static bool isSMSFAuditorsReport(int|string $value = null)
  * @method static bool isSMSFInvestmentStrategy(int|string $value = null)
+ * @method static bool isSMSFSummary(int|string $value = null)
+ * @method static bool isSanctionReport(int|string $value = null)
  * @method static bool isServiceabilityResultDocument(int|string $value = null)
  * @method static bool isServiceabilitySpreadsheet(int|string $value = null)
  * @method static bool isSettlementStatement(int|string $value = null)
@@ -289,8 +357,10 @@ use App\Nodifi\Lixi\Enum;
  * @method static bool isTransferOfLandApproval(int|string $value = null)
  * @method static bool isTrustAppendix(int|string $value = null)
  * @method static bool isTrustDeed(int|string $value = null)
+ * @method static bool isTrustDeedAmendment(int|string $value = null)
  * @method static bool isTrustSchedule(int|string $value = null)
  * @method static bool isValuationReport(int|string $value = null)
+ * @method static bool isVendorFinancials(int|string $value = null)
  * @method static bool isVerificationOfIdentityDocument(int|string $value = null)
  * @method static bool isVisa(int|string $value = null)
  * @method static bool isWaterUtilityBill(int|string $value = null)
@@ -302,10 +372,18 @@ class AttachmentType extends Enum
     {
         return [
             'ABNRegistrationCertificate' => 'ABN Registration Certificate',
+            'ATOActivityStatement' => 'ATO Activity Statement',
             'ATONoticeofAssessment' => 'ATO Notice of Assessment',
             'ATOPortalStatement' => 'ATO Portal Statement',
             'acknowledgmentOfIndependentLegalAdvice' => 'Acknowledgment of Independent Legal Advice',
+            'additionalNotes' => 'Additional Notes',
+            'agedDebtorsAndCreditorsProfile' => 'Aged Debtors and Creditors Profile',
+            'applicantGuarantorDeclaration' => 'Applicant Guarantor Declaration',
+            'applicationCoverSheet' => 'Application Cover Sheet',
+            'applicationForm' => 'Application Form',
             'applicationRecommendations' => 'Application Recommendations',
+            'applicationSubmitterNotes' => 'Application Submitter Notes',
+            'applicationSummary' => 'Application Summary',
             'australianBirthCertificate' => 'Australian Birth Certificate',
             'australianCitizenshipCertificate' => 'Australian Citizenship Certificate',
             'australianDriversLicence' => 'Australian Drivers Licence',
@@ -318,22 +396,31 @@ class AttachmentType extends Enum
             'bankStatement' => 'Bank Statement',
             'birthCertificate' => 'Birth Certificate',
             'bodyCorporateLevyStatement' => 'Body Corporate Levy Statement',
+            'brokerInterviewGuide' => 'Broker Interview Guide',
             'buildersRiskInsurancePolicy' => 'Builders Risk Insurance Policy',
             'buildingConsent' => 'Building Consent',
             'buildingContract' => 'Building Contract',
             'buildingPlansAndSpecifications' => 'Building Plans and Specifications',
             'buildingSchedule' => 'Building Schedule',
+            'businessPlan' => 'Business Plan',
+            'cashFlowForecast' => 'Cash Flow Forecast',
+            'cashflow' => 'Cashflow',
             'centrelinkOrSocialSecurityCard' => 'Centrelink or Social Security Card',
             'certificateOfIdentity' => 'Certificate of Identity',
             'certificateOfIncorporation' => 'Certificate of Incorporation',
             'certificateOfRegistration' => 'Certificate of Registration',
+            'commericalPropertySummary' => 'Commerical Property Summary',
             'companyAppendix' => 'Company Appendix',
             'companyExtract' => 'Company Extract',
             'contractWorksInsurancePolicy' => 'Contract Works Insurance Policy',
             'councilApprovedPlans' => 'Council Approved Plans',
             'courtOrder' => 'Court Order',
             'creditCard' => 'Credit Card',
+            'creditMemorandum' => 'Credit Memorandum',
+            'creditorWatchCreditReport' => 'CreditorWatch Credit Report',
             'currencyConversionReceipt' => 'Currency Conversion Receipt',
+            'dealProspect' => 'Deal Prospect',
+            'dealSummary' => 'Deal Summary',
             'debitCard' => 'Debit Card',
             'deedPoll' => 'Deed Poll',
             'deedOfGift' => 'Deed of Gift',
@@ -355,15 +442,24 @@ class AttachmentType extends Enum
             'evidenceOfFundsStatement' => 'Evidence of Funds Statement',
             'evidenceOfSalaryCrediting' => 'Evidence of Salary Crediting',
             'exitStrategyDocument' => 'Exit Strategy Document',
+            'experianCreditReport' => 'Experian Credit Report',
+            'extensionDeclaration' => 'Extension Declaration',
+            'feasibilityReport' => 'Feasibility Report',
+            'financialSummary' => 'Financial Summary',
             'firstHomeOwnersGrantApproval' => 'First Home Owners Grant Approval',
             'foreignBirthCertificate' => 'Foreign Birth Certificate',
             'foreignCitizenshipCertificate' => 'Foreign Citizenship Certificate',
+            'franchiseAgreement' => 'Franchise Agreement',
             'gasBill' => 'Gas Bill',
             'governmentBenefitsNotice' => 'Government Benefits Notice',
             'groupCertificate' => 'Group Certificate',
+            'guarantorChecklist' => 'Guarantor Checklist',
+            'guarantorSelfDeclaration' => 'Guarantor Self Declaration',
             'healthCareCard' => 'Health Care Card',
+            'homeLoanInterviewGuide' => 'Home Loan Interview Guide',
             'homeOwnersWarrantyCertificate' => "Home Owner's Warranty Certificate",
             'immiCard' => 'ImmiCard',
+            'informationMemorandum' => 'Information Memorandum',
             'insuranceBill' => 'Insurance Bill',
             'internationalDriverLicense' => 'International Driver License',
             'internationalPassport' => 'International Passport',
@@ -371,6 +467,7 @@ class AttachmentType extends Enum
             'internetServiceProviderBill' => 'Internet Service Provider Bill',
             'internetTransactionStatement' => 'Internet Transaction Statement',
             'investmentStatement' => 'Investment Statement',
+            'LMIToolkit' => 'LMI Toolkit',
             'landlinePhoneBill' => 'Landline Phone Bill',
             'lendersMortgageInsurancePolicy' => 'Lenders Mortgage Insurance Policy',
             'letterFromAccountant' => 'Letter From Accountant',
@@ -382,9 +479,11 @@ class AttachmentType extends Enum
             'licensedBuilderOffer' => 'Licensed Builder Offer',
             'loDocDeclaration' => 'Lo Doc Declaration',
             'loanStatement' => 'Loan Statement',
+            'lockRateForm' => 'Lock Rate Form',
             'maintenanceAgreement' => 'Maintenance Agreement',
             'managedFundStatement' => 'Managed Fund Statement',
             'managementStatement' => 'Management Statement',
+            'mandateLetter' => 'Mandate Letter',
             'marketRentInformation' => 'Market Rent Information',
             'marriageCertificate' => 'Marriage Certificate',
             'medicareCard' => 'Medicare Card',
@@ -416,8 +515,11 @@ class AttachmentType extends Enum
             'refugeeTravelDocument' => 'Refugee Travel Document',
             'rentalAppraisal' => 'Rental Appraisal',
             'rentalStatement' => 'Rental Statement',
+            'resume' => 'Resume',
             'SMSFAuditorsReport' => "SMSF Auditor's Report",
             'SMSFInvestmentStrategy' => 'SMSF Investment Strategy',
+            'SMSFSummary' => 'SMSF Summary',
+            'sanctionReport' => 'Sanction Report',
             'serviceabilityResultDocument' => 'Serviceability Result Document',
             'serviceabilitySpreadsheet' => 'Serviceability Spreadsheet',
             'settlementStatement' => 'Settlement Statement',
@@ -440,8 +542,10 @@ class AttachmentType extends Enum
             'transferOfLandApproval' => 'Transfer of Land Approval',
             'trustAppendix' => 'Trust Appendix',
             'trustDeed' => 'Trust Deed',
+            'trustDeedAmendment' => 'Trust Deed Amendment',
             'trustSchedule' => 'Trust Schedule',
             'valuationReport' => 'Valuation Report',
+            'vendorFinancials' => 'Vendor Financials',
             'verificationOfIdentityDocument' => 'Verification of Identity Document',
             'visa' => 'Visa',
             'waterUtilityBill' => 'Water Utility Bill',

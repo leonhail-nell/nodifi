@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyFinancials\BalanceSheet;
 
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -19,6 +21,15 @@ class Assets extends LixiDataTransferObject
     public $inventory;
 
     /** @var float|int|null */
+    public $otherAssets;
+
+    /** @var float|int|null */
+    public $rentalProperties;
+
+    /** @var float|int|null */
+    public $sharesAndManagedFunds;
+
+    /** @var float|int|null */
     public $tangibleAssets;
 
     /** @var float|int|null */
@@ -26,6 +37,9 @@ class Assets extends LixiDataTransferObject
 
     /** @var float|int|null */
     public $totalCurrentAssets;
+
+    /** @var float|int|null */
+    public $totalNetAssets;
 
     /** @var float|int|null */
     public $tradeDebtors;

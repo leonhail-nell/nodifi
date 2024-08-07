@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant\IncomePrior;
 
 use App\Nodifi\Lixi\LixiDataTransferObject;

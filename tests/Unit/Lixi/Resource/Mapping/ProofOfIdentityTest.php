@@ -1,132 +1,116 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Mapping;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
 use Illuminate\Support\Arr;
 use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\Mapping;
 
-class ProofOfIdentityTest extends Mapping
-{
-    /** @test */
-    public function it_identifies_a_drivers_licence(): void
-    {
-        $proof = new ProofOfIdentity($this->fixture('drivers-licence'));
+uses(Mapping::class)
+    ->group('Lixi', 'Lixi-Mapping');
 
-        $this->assertTrue($proof->isAustralianDriversLicence());
-        $this->assertTrue($proof->stateOfIssue()->isSA());
+it('identifies a drivers licence', function () {
+    $proof = new ProofOfIdentity($this->fixture('drivers-licence'));
 
-        Assert::assertArraySubset([
-            'drivers_licence_number' => 'BT12234',
-            'drivers_licence_state' => 'South Australia',
-            'drivers_licence_card_number' => null,
-            'drivers_licence_expiry' => '2023-11-03',
-        ], $proof->toNodifi());
-    }
+    expect($proof->isAustralianDriversLicence())->toBeTrue();
+    expect($proof->stateOfIssue()->isSA())->toBeTrue();
 
-    /** @test */
-    public function it_identifies_a_drivers_licence_by_document_type(): void
-    {
-        $proof = new ProofOfIdentity($this->fixture('drivers-licence-by-document-type'));
+    Assert::assertArraySubset([
+        'drivers_licence_number' => 'BT12234',
+        'drivers_licence_state' => 'South Australia',
+        'drivers_licence_card_number' => null,
+        'drivers_licence_expiry' => '2023-11-03',
+    ], $proof->toNodifi());
+});
 
-        $this->assertTrue($proof->isAustralianDriversLicence());
-        $this->assertTrue($proof->stateOfIssue()->isSA());
+it('identifies a drivers licence by document type', function () {
+    $proof = new ProofOfIdentity($this->fixture('drivers-licence-by-document-type'));
 
-        Assert::assertArraySubset([
-            'drivers_licence_number' => 'BT12234',
-            'drivers_licence_state' => 'South Australia',
-            'drivers_licence_card_number' => null,
-            'drivers_licence_expiry' => '2023-11-03',
-        ], $proof->toNodifi());
-    }
+    expect($proof->isAustralianDriversLicence())->toBeTrue();
+    expect($proof->stateOfIssue()->isSA())->toBeTrue();
 
-    /** @test */
-    public function it_identifies_a_passport(): void
-    {
-        $proof = new ProofOfIdentity($this->fixture('passport'));
+    Assert::assertArraySubset([
+        'drivers_licence_number' => 'BT12234',
+        'drivers_licence_state' => 'South Australia',
+        'drivers_licence_card_number' => null,
+        'drivers_licence_expiry' => '2023-11-03',
+    ], $proof->toNodifi());
+});
 
-        $this->assertTrue($proof->isPassport());
-        $this->assertTrue($proof->stateOfIssue()->isVIC());
+it('identifies a passport', function () {
+    $proof = new ProofOfIdentity($this->fixture('passport'));
 
-        Assert::assertArraySubset([
-            'passport_number' => '987665',
-            'passport_expiry' => '2022-09-07',
-            'passport_issue_date' => '2015-05-21',
-            'passport_country_of_issue' => 'Australia',
-        ], $proof->toNodifi());
-    }
+    expect($proof->isPassport())->toBeTrue();
+    expect($proof->stateOfIssue()->isVIC())->toBeTrue();
 
-    /** @test */
-    public function it_identifies_a_passport_by_document_type(): void
-    {
-        $proof = new ProofOfIdentity($this->fixture('passport-by-document-type'));
+    Assert::assertArraySubset([
+        'passport_number' => '987665',
+        'passport_expiry' => '2022-09-07',
+        'passport_issue_date' => '2015-05-21',
+        'passport_country_of_issue' => 'Australia',
+    ], $proof->toNodifi());
+});
 
-        $this->assertTrue($proof->isPassport());
-        $this->assertTrue($proof->stateOfIssue()->isVIC());
+it('identifies a passport by document type', function () {
+    $proof = new ProofOfIdentity($this->fixture('passport-by-document-type'));
 
-        Assert::assertArraySubset([
-            'passport_number' => '987665',
-            'passport_expiry' => '2022-09-07',
-            'passport_issue_date' => '2015-05-21',
-            'passport_country_of_issue' => 'Australia',
-        ], $proof->toNodifi());
-    }
+    expect($proof->isPassport())->toBeTrue();
+    expect($proof->stateOfIssue()->isVIC())->toBeTrue();
 
-    /** @test */
-    public function it_identifies_a_medicare_card(): void
-    {
-        $proof = new ProofOfIdentity($this->fixture('medicare-card'));
+    Assert::assertArraySubset([
+        'passport_number' => '987665',
+        'passport_expiry' => '2022-09-07',
+        'passport_issue_date' => '2015-05-21',
+        'passport_country_of_issue' => 'Australia',
+    ], $proof->toNodifi());
+});
 
-        $this->assertTrue($proof->isMedicare());
+it('identifies a medicare card', function () {
+    $proof = new ProofOfIdentity($this->fixture('medicare-card'));
 
-        Assert::assertArraySubset([
-            'medicare_number' => '12345678 1',
-            'medicare_expiry' => '2022-09-07',
-        ], $proof->toNodifi());
-    }
+    expect($proof->isMedicare())->toBeTrue();
 
-    /** @test */
-    public function it_identifies_a_medicare_card_without_individual_reference_number(): void
-    {
-        $fixture = tap($this->fixture('medicare-card'), function (&$fixture) {
-            Arr::forget($fixture, 'MedicareCard.@IndividualReferenceNumber');
-        });
+    Assert::assertArraySubset([
+        'medicare_number' => '12345678 1',
+        'medicare_expiry' => '2022-09-07',
+    ], $proof->toNodifi());
+});
 
-        $proof = new ProofOfIdentity($fixture);
+it('identifies a medicare card without individual reference number', function () {
+    $fixture = tap($this->fixture('medicare-card'), function (&$fixture) {
+        Arr::forget($fixture, 'MedicareCard.@IndividualReferenceNumber');
+    });
 
-        $this->assertTrue($proof->isMedicare());
+    $proof = new ProofOfIdentity($fixture);
 
-        Assert::assertArraySubset([
-            'medicare_number' => '12345678',
-            'medicare_expiry' => '2022-09-07',
-        ], $proof->toNodifi());
-    }
+    expect($proof->isMedicare())->toBeTrue();
 
-    /** @test */
-    public function it_handles_missing_drivers_licence_expiry(): void
-    {
-        $proof = new ProofOfIdentity([
-            '@DocumentType' => 'Other',
-            '@OtherDescription' => 'Drivers Licence Australia',
-            '@PlaceOfIssue' => 'QLD',
-        ]);
+    Assert::assertArraySubset([
+        'medicare_number' => '12345678',
+        'medicare_expiry' => '2022-09-07',
+    ], $proof->toNodifi());
+});
 
-        Assert::assertArraySubset([
-            'drivers_licence_state' => 'Queensland',
-            'drivers_licence_expiry' => null,
-        ], $proof->toNodifi());
-    }
+it('handles missing drivers licence expiry', function () {
+    $proof = new ProofOfIdentity([
+        '@DocumentType' => 'Other',
+        '@OtherDescription' => 'Drivers Licence Australia',
+        '@PlaceOfIssue' => 'QLD',
+    ]);
 
-    /** @test */
-    public function it_handles_missing_passport_expiry(): void
-    {
-        $proof = new ProofOfIdentity([
-            '@DocumentType' => 'Australian Passport',
-        ]);
+    Assert::assertArraySubset([
+        'drivers_licence_state' => 'Queensland',
+        'drivers_licence_expiry' => null,
+    ], $proof->toNodifi());
+});
 
-        Assert::assertArraySubset([
-            'passport_expiry' => null,
-        ], $proof->toNodifi());
-    }
-}
+it('handles missing passport expiry', function () {
+    $proof = new ProofOfIdentity([
+        '@DocumentType' => 'Australian Passport',
+    ]);
+
+    Assert::assertArraySubset([
+        'passport_expiry' => null,
+    ], $proof->toNodifi());
+});

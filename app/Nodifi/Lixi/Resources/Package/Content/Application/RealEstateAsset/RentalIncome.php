@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
+use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\FrequencyFull;
-use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\IncomeStatusOnOrBeforeSettlement;
 use App\Nodifi\Lixi\Enum\RentalIncomeBasis;
 use App\Nodifi\Lixi\Enum\YesNo;
@@ -20,6 +22,7 @@ class RentalIncome extends LixiDataTransferObject
 {
     use ParsesDates;
     use Sequenced;
+    use UniquelyIdentified;
 
     public ?RentalIncomeBasis $basis;
 
@@ -32,12 +35,16 @@ class RentalIncome extends LixiDataTransferObject
 
     public ?FrequencyFull $frequency;
 
+    public ?YesNo $guaranteedRent;
+
+    public ?string $guaranteedRentReason;
+
     public ?IncomeStatusOnOrBeforeSettlement $incomeStatusOnOrBeforeSettlement;
 
     /** @var float|int|null */
     public $netRentalAmount;
 
-    public ?FrequencyShort $netRentalAmountFrequency;
+    public ?FrequencyFull $netRentalAmountFrequency;
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\RentalIncome\PropertyPart[]|null */
     public ?array $propertyPart;
@@ -64,8 +71,9 @@ class RentalIncome extends LixiDataTransferObject
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
             'evidenceOfTenancy' => YesNo::tryFrom(data_get($parameters, 'evidenceOfTenancy')),
             'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
+            'guaranteedRent' => YesNo::tryFrom(data_get($parameters, 'guaranteedRent')),
             'incomeStatusOnOrBeforeSettlement' => IncomeStatusOnOrBeforeSettlement::tryFrom(data_get($parameters, 'incomeStatusOnOrBeforeSettlement')),
-            'netRentalAmountFrequency' => FrequencyShort::tryFrom(data_get($parameters, 'netRentalAmountFrequency')),
+            'netRentalAmountFrequency' => FrequencyFull::tryFrom(data_get($parameters, 'netRentalAmountFrequency')),
             'shortTermRentalAccommodation' => YesNo::tryFrom(data_get($parameters, 'shortTermRentalAccommodation')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),
             'valuedDate' => $this->parseDate(data_get($parameters, 'valuedDate')),

@@ -32,7 +32,7 @@
                                 <span class="type"><code>CAL</code></span>
                             </td>
                             <td><span class="type">LIXI2 Credit Applications for Australia Standard </span></td>
-                            <td><span class="resource-description">>= <a href="https://lixi.org.au/lixi-standard/lixi-cal-2_6_35-standard/" target="_blank">2.6.35</a>, <= <a href="https://lixi.org.au/lixi-standard/lixi-cal-2_6_49-standard/" target="_blank">2.6.49</a></span></td>
+                            <td><span class="resource-description">>= <a href="https://lixi.org.au/lixi-standard/lixi-cal-2_6_35-standard/" target="_blank">2.6.35</a>, <= <a href="https://lixi.org.au/lixi-standard/lixi-cal-2_6_74-standard/" target=lixi-cal-2_6_74</a></span></td>
                             <td><a href="https://lixi.org.au/lixi-standard/credit-applications-for-australia-cal/" target="_blank">View</a></td>
                         </tr>
                     </tbody>

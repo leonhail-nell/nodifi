@@ -1,17 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant;
 
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\CoApplicantIncomeDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\DownsizingHomeDetails;
+use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\IncomeFromOtherInvestmentsDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\LenderAcceptableAssetsDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\RecurringIncomeFromSuperannuationDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\RefinanceDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\SaleOfAssetsDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\SavingsDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\SuperannuationLumpSumFollowingRetirementDetails;
+use App\Nodifi\Lixi\Resources\Package\Content\NeedsAnalysis\RetirementDetails\Applicant\RepaymentOptions\WorkPastStatutoryRetirementAgeDetails;
 
 class RepaymentOptions extends LixiDataTransferObject
 {
@@ -30,6 +34,8 @@ class RepaymentOptions extends LixiDataTransferObject
     public ?DownsizingHomeDetails $downsizingHomeDetails;
 
     public ?YesNo $incomeFromOtherInvestments;
+
+    public ?IncomeFromOtherInvestmentsDetails $incomeFromOtherInvestmentsDetails;
 
     public ?YesNo $lenderAcceptableAssets;
 
@@ -63,6 +69,8 @@ class RepaymentOptions extends LixiDataTransferObject
     public $totalLiability;
 
     public ?YesNo $workPastStatutoryRetirementAge;
+
+    public ?WorkPastStatutoryRetirementAgeDetails $workPastStatutoryRetirementAgeDetails;
 
     public function __construct(array $parameters = [])
     {

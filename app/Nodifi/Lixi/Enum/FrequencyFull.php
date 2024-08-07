@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Enum;
 
 use App\Nodifi\Contracts\AnnualisedFrequency;
@@ -27,13 +29,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class FrequencyFull extends Enum implements AnnualisedFrequency
 {
-    public function toNodifi(): ?string
-    {
-        return [
-            'yearly' => 'Annual',
-        ][$this->label] ?? $this->value;
-    }
-
     public function annualMultiplier(): int
     {
         return [
@@ -62,5 +57,12 @@ class FrequencyFull extends Enum implements AnnualisedFrequency
             'weekly' => 'Weekly',
             'yearly' => 'Yearly',
         ];
+    }
+
+    public function toNodifi(): ?string
+    {
+        return [
+            'yearly' => 'Annual',
+        ][$this->label] ?? $this->value;
     }
 }

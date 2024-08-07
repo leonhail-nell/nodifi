@@ -1,24 +1,18 @@
 <?php
 
-namespace Tests\Unit\Lixi\Resource\Mapping;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household;
 use Tests\Unit\Lixi\Resource\Mapping;
 
-/**
- * @group Lixi
- * @group Lixi-Mapping
- */
-class HouseholdTest extends Mapping
-{
-    /** @test */
-    public function it_correctly_maps_a_household(): void
-    {
-        $household = new Household($this->fixture('household'));
+uses(Mapping::class)
+    ->group('Lixi', 'Lixi-Mapping');
 
-        $this->assertSame([
-            'number_of_dependants' => 2,
-            'age_of_dependants' => '7,6',
-        ], $household->toNodifi());
-    }
-}
+it('correctly maps a household', function () {
+    $household = new Household($this->fixture('household'));
+
+    expect($household->toNodifi())->toBe([
+        'number_of_dependants' => 2,
+        'age_of_dependants' => '7,6',
+    ]);
+});

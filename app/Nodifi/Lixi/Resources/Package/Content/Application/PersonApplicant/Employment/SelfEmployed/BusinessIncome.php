@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
 
 use App\Nodifi\Enum\Values\IncomeSituation;
@@ -11,6 +13,7 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome\Addback;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome\ForeignSourcedIncome;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed\BusinessIncome\NonRecurringIncome;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 
@@ -29,11 +32,15 @@ class BusinessIncome extends LixiDataTransferObject
 
     public ?YesNo $incomeGreaterThanPreviousYear;
 
+    public ?NonRecurringIncome $nonRecurringIncome;
+
     /** @var float|int|null */
     public $profitAfterTax;
 
     /** @var float|int|null */
     public $profitBeforeTax;
+
+    public ?YesNo $profitToBeUsedInServicing;
 
     public ?ProofCodeSelfEmployed $proofCode;
 
@@ -53,6 +60,7 @@ class BusinessIncome extends LixiDataTransferObject
             'endDate' => $this->parseDate(data_get($parameters, 'endDate')),
             'hasForeignSourcedIncome' => YesNo::tryFrom(data_get($parameters, 'hasForeignSourcedIncome')),
             'incomeGreaterThanPreviousYear' => YesNo::tryFrom(data_get($parameters, 'incomeGreaterThanPreviousYear')),
+            'profitToBeUsedInServicing' => YesNo::tryFrom(data_get($parameters, 'profitToBeUsedInServicing')),
             'proofCode' => ProofCodeSelfEmployed::tryFrom(data_get($parameters, 'proofCode')),
             'proofSighted' => YesNo::tryFrom(data_get($parameters, 'proofSighted')),
             'startDate' => $this->parseDate(data_get($parameters, 'startDate')),

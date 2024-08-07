@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Nodifi\Lixi\Concerns;
 
 use App\Http\Helpers\JsonApi\Resources;
@@ -50,7 +52,7 @@ trait AssociatesIncome
      * Get the corresponding FAM resource ID for the given Lixi `$key`.
      * The `$key` index will be unset from the `$income` parameter.
      */
-    private function identifyFamResourceId(array &$income, string $key): ?int
+    private function identifyFamResourceId(array &$income, string $key): ?string
     {
         if (blank($id = Arr::pull($income, $key))) {
             return null;
