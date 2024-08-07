@@ -24,8 +24,12 @@ export const AddRentalIncomeFormLiabilityDetails = ({
     control,
     formState: { errors },
     register,
-    getValues,
+    watch,
   } = useFormContext<IndividualIncomeRentalAssetDetailsFormSchemaType>();
+
+  const financialInstitution = watch(
+    `individualIncomeRentalAssetDetails.liabilityDetails.${index}.financialInstitution`
+  );
 
   return (
     <>
@@ -98,8 +102,7 @@ export const AddRentalIncomeFormLiabilityDetails = ({
           )}
         />
 
-        {getValues(`individualIncomeRentalAssetDetails.liabilityDetails.${index}.financialInstitution`) ===
-          NodifiEnumValuesFinancialInstitution.Other && (
+        {financialInstitution === NodifiEnumValuesFinancialInstitution.Other && (
           <FieldWrapper
             label={'Other Institution'}
             fieldId={'otherInstitution'}
@@ -110,9 +113,7 @@ export const AddRentalIncomeFormLiabilityDetails = ({
             renderField={() => (
               <TextField
                 id={'otherInstitution'}
-                {...register(`individualIncomeRentalAssetDetails.liabilityDetails.${index}.otherInstitution`, {
-                  shouldUnregister: true,
-                })}
+                {...register(`individualIncomeRentalAssetDetails.liabilityDetails.${index}.otherInstitution`)}
               />
             )}
           />

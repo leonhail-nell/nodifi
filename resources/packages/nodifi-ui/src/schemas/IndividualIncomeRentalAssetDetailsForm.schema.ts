@@ -14,7 +14,7 @@ export const individualIncomeRentalAssetDetailsFormSchema = z.object({
         amountOwing: z.string().transform(removeNonNumeric),
         amountFinanced: z.string().transform(removeNonNumeric),
         financialInstitution: z.string().nullable(),
-        otherInstitution: z.string().nullable(),
+        otherInstitution: z.string(),
         toBePaidOut: z.boolean().nullable(),
         paymentAmount: z.string().transform(removeNonNumeric),
         paymentFrequency: z.string().nullable(),

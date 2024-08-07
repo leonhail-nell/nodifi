@@ -101,10 +101,7 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
             error={!!errors.liabilities?.[index]?.otherInstitution}
             errorMessage={errors.liabilities?.[index]?.otherInstitution?.message}
             renderField={() => (
-              <TextField
-                id={'otherInstitution'}
-                {...register(`liabilities.${index}.otherInstitution`, { shouldUnregister: true })}
-              />
+              <TextField id={'otherInstitution'} {...register(`liabilities.${index}.otherInstitution`)} />
             )}
           />
         )}
