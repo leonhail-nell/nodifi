@@ -111,7 +111,7 @@ export const AddSelfEmployedFormBusinessDetails = ({ situation }: AddSelfEmploye
 
         {situation === NodifiEnumValuesIncomeSituation.Current && (
           <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <AddressField name={'address'} fieldId={'address'} label={'Address'} />
+            <AddressField name={'individualIncomeBusinessDetails.address'} fieldId={'address'} label={'Address'} />
           </LayoutGridItem>
         )}
       </LayoutGrid>
