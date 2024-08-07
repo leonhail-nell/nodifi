@@ -10,6 +10,7 @@ import {
   CheckboxField,
   CurrencyField,
   NavigationBack,
+  PageActions,
   PageContainer,
   PageContent,
   PageHeader,
@@ -21,14 +22,21 @@ import {
   AmortisationCalculatorType,
   TypeOfAmortisationCalculatorType,
 } from '@/constants';
-import { StructuredPaymentPeriodsRequest, useAmortisationCalculator, useStructuredPaymentPeriods } from '@/hooks';
+import {
+  StructuredPaymentPeriodsRequest,
+  useAmortisationCalculator,
+  useGetAmortisationCalculator,
+  useStoreAmortisationCalculator,
+  useStructuredPaymentPeriods,
+} from '@/hooks';
+import { useNotifications } from '@/providers';
 import {
   AmortisationCalculatorFormSchemaType,
   StructuredPaymentsFormSchemaType,
   amortisationCalculatorFormSchema,
   structuredPaymentsFormSchema,
 } from '@/schemas';
-import { EnumsFinancialMethod } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType, EnumsFinancialMethod } from '@/types/enums';
 import { isNumber, itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AddOutlined, CalendarMonth, DeleteOutlined, Tune } from '@mui/icons-material';
@@ -60,11 +68,18 @@ export const AmortisationCalculator = () => {
   const { application } = useParams();
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
+  const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
   const { data: results, isFetching, isError } = useAmortisationCalculator(formData);
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
+  const {
+    data: storedCalculator,
+    isSuccess: storedCalculatorIsSuccess,
+    isFetching: storedCalculatorIsFetching,
+  } = useGetAmortisationCalculator(application);
+  const { addNotification } = useNotifications();
 
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule'>('configuration');
-  const { control, watch, register, trigger, setValue, reset, handleSubmit, clearErrors } =
+  const { control, watch, register, trigger, setValue, reset, handleSubmit, clearErrors, getValues } =
     useForm<AmortisationCalculatorFormSchemaType>({
       resolver: zodResolver(amortisationCalculatorFormSchema),
       mode: 'onBlur',
@@ -103,6 +118,7 @@ export const AmortisationCalculator = () => {
         itcApplies: false,
         structuredPayments: [],
       },
+      ...(storedCalculatorIsSuccess && { values: storedCalculator }),
     });
 
   const {
@@ -120,7 +136,7 @@ export const AmortisationCalculator = () => {
       from: null as unknown as undefined,
       to: null as unknown as undefined,
       paymentAmount: '',
-      plusRegularRepayment: false,
+      plusRegularPayment: false,
     },
   });
 
@@ -146,6 +162,7 @@ export const AmortisationCalculator = () => {
         setValue('lctApplies', false);
         setValue('fuelEfficient', false);
         setValue('loanReason', '');
+        setStructuredPayments(undefined);
       } else if (type === AmortisationCalculatorType.ConsumerLoan) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
@@ -184,6 +201,7 @@ export const AmortisationCalculator = () => {
         setValue('payoutAmount', '');
         setValue('loanReason', '');
         setValue('itcApplies', false);
+        setStructuredPayments(undefined);
       } else if (type === AmortisationCalculatorType.RentalOperatingLease) {
         setValue('gstFreeAmount', '');
         setValue('isCarLoan', false);
@@ -191,6 +209,7 @@ export const AmortisationCalculator = () => {
         setValue('fuelEfficient', false);
         setValue('loanReason', '');
         setValue('itcApplies', false);
+        setStructuredPayments(undefined);
       } else if (type === AmortisationCalculatorType.InsurancePremiumFunding) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
@@ -209,6 +228,7 @@ export const AmortisationCalculator = () => {
         setValue('brokerage.amount', '');
         setValue('brokerage.percentage', '');
         setValue('itcApplies', false);
+        setStructuredPayments(undefined);
       }
 
       setValue('paymentFrequency', AmortisationCalculatorPaymentFrequencyDefault.value);
@@ -237,7 +257,7 @@ export const AmortisationCalculator = () => {
             period,
             date: formattedDate,
             paymentAmount: data.paymentAmount,
-            plusRegularRepayment: data.plusRegularRepayment,
+            plusRegularPayment: data.plusRegularPayment,
           });
         });
 
@@ -253,6 +273,30 @@ export const AmortisationCalculator = () => {
     },
     [remove]
   );
+
+  const handleSave = () => {
+    if (!application) return;
+
+    storeAmortisationCalculator(
+      {
+        application,
+        type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
+        input: getValues(),
+      },
+      {
+        onSuccess: () =>
+          addNotification({
+            title: 'Saved loan calculator',
+            severity: 'success',
+          }),
+        onError: () =>
+          addNotification({
+            title: 'Failed to save loan calculator',
+            severity: 'error',
+          }),
+      }
+    );
+  };
 
   useEffect(() => {
     const formWatch = watch(
@@ -336,8 +380,14 @@ export const AmortisationCalculator = () => {
     return () => formWatch.unsubscribe();
   }, [setValue, watch]);
 
+  useEffect(() => {
+    if (storedCalculatorIsSuccess) {
+      handleCalculate();
+    }
+  }, [handleCalculate, storedCalculator, storedCalculatorIsSuccess]);
+
   return (
-    <PageContainer size={'xl'} disableGutters={false} sx={{ marginBottom: 16 }}>
+    <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <NavigationBack
           onClick={() => (window.location.href = `/applications/${application}/loan-details`)}
@@ -347,7 +397,7 @@ export const AmortisationCalculator = () => {
         <PageTitle title="Loan Calculator" />
       </PageHeader>
 
-      <PageContent>
+      <PageContent isLoading={storedCalculatorIsFetching}>
         <Stack
           direction="row"
           justifyContent="space-between"
@@ -562,7 +612,7 @@ export const AmortisationCalculator = () => {
                                 control={
                                   <CheckboxField
                                     control={control}
-                                    name={`structuredPayments.${index}.plusRegularRepayment`}
+                                    name={`structuredPayments.${index}.plusRegularPayment`}
                                   />
                                 }
                               />
@@ -618,7 +668,7 @@ export const AmortisationCalculator = () => {
                             <FormControlLabel
                               label={'Plus regular repayment'}
                               control={
-                                <CheckboxField control={structuredPaymentsControl} name={'plusRegularRepayment'} />
+                                <CheckboxField control={structuredPaymentsControl} name={'plusRegularPayment'} />
                               }
                             />
                           </TableCell>
@@ -710,6 +760,17 @@ export const AmortisationCalculator = () => {
           </Stack>
         )}
       </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => (window.location.href = `/applications/${application}/loan-details`),
+        }}
+      />
     </PageContainer>
   );
 };

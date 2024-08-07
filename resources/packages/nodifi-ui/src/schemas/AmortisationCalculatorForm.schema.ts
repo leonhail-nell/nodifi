@@ -50,7 +50,7 @@ export const amortisationCalculatorFormSchema = z
         period: z.number(),
         date: z.string(),
         paymentAmount: z.string(),
-        plusRegularRepayment: z.boolean(),
+        plusRegularPayment: z.boolean(),
       })
     ),
   })

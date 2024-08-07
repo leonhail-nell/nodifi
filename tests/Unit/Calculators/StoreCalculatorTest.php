@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
-use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use Tests\TenantedTestCase;
@@ -16,10 +15,8 @@ describe(StoreCalculatorAction::class, function () {
         $application = Application::factory()->create();
 
         $calculator = (new StoreCalculatorAction)->__invoke(
-            StoreCalculatorRequest::create('', parameters: [
-                'type' => CalculatorType::FinancialScorecard->value,
-            ]),
-            $application
+            type: CalculatorType::FinancialScorecard,
+            application: $application,
         );
 
         expect($calculator->analysis)->not->toBeNull();
@@ -33,14 +30,9 @@ describe(StoreCalculatorAction::class, function () {
         $scorecard2 = Calculator::factory()->financialScorecard()->create();
 
         $calculator = (new StoreCalculatorAction)->__invoke(
-            StoreCalculatorRequest::create('', parameters: [
-                'type' => CalculatorType::FinancialScorecard->value,
-                'aggregateChildren' => [
-                    $scorecard1->id,
-                    $scorecard2->id,
-                ],
-            ]),
-            $application
+            type: CalculatorType::FinancialScorecard,
+            aggregateChildren: collect([$scorecard1->id, $scorecard2->id]),
+            application: $application
         );
 
         expect($calculator)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ApplicationActions, GridItem, LoanDetailsForm, Logo, PageContainer, Tabs, Title } from '@/Components';
-import { useApplicationTabs } from '@/Composables';
+import { useApplicationTabs, useSharedData } from '@/Composables';
 import {
   ApplicationPages,
   FeesAndInsuranceRows,
@@ -14,11 +14,14 @@ import {
   type KeyOfLoanDetailsConfiguration,
   type TypeOfNodifiEnumValuesAppLoanType,
 } from '@/Types';
-import { Head } from '@inertiajs/vue3';
+import { Head, router } from '@inertiajs/vue3';
+import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 import { computed, ref, toRefs } from 'vue';
+
+const sharedProps = useSharedData();
 
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
@@ -32,6 +35,10 @@ const showDetailsForm = ref(false);
 const { application } = toRefs(props);
 
 const { applicationTabs, selectedTab } = useApplicationTabs(application.value);
+
+const handleClickLoanCalculator = () => {
+  return router.visit(route('inertia.applications.amortisation-calculator', application.value.guid));
+};
 
 const showRowItem = (key: KeyOfLoanDetailsConfiguration | null, item: string) => {
   if (!key) return false;
@@ -200,10 +207,18 @@ const LoanAmount = computed(() => ({
     <div class="mt-10">
       <div class="flex w-full flex-row justify-between">
         <div>
-          <div class="flex flex-row items-end">
+          <div class="flex flex-col gap-2">
             <p class="text-3xl font-bold">Loan Specific Details</p>
 
-            <Button class="!mx-1 !ml-6" label="Edit" @click="showDetailsForm = true" />
+            <div class="flex flex-row gap-2">
+              <Button label="Edit" @click="showDetailsForm = true" />
+
+              <Button
+                v-if="sharedProps.user.userSettings.internal"
+                label="Loan Calculator"
+                @click="handleClickLoanCalculator"
+              />
+            </div>
           </div>
         </div>
 

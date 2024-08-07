@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 use App\Calculators\Actions\UpdateCalculatorAction;
-use App\Calculators\Enums\CalculatorType;
-use App\Calculators\Requests\UpdateCalculatorRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
@@ -25,11 +23,8 @@ describe(UpdateCalculatorAction::class, function () {
         $child->input->periods->last()->operatingRevenue = Money::make(100_000);
 
         (new UpdateCalculatorAction)->__invoke(
-            UpdateCalculatorRequest::create('', parameters: [
-                'type' => CalculatorType::FinancialScorecard->value,
-                'input' => $child->input->toArray(),
-            ]),
-            $child
+            input: $child->input->toArray(),
+            calculator: $child
         );
 
         expect($parent->refresh()->input)
@@ -50,11 +45,8 @@ describe(UpdateCalculatorAction::class, function () {
         $child->input->periods->last()->operatingRevenue = Money::make(100_000);
 
         (new UpdateCalculatorAction)->__invoke(
-            UpdateCalculatorRequest::create('', parameters: [
-                'type' => CalculatorType::FinancialScorecard->value,
-                'input' => $child->input->toArray(),
-            ]),
-            $child
+            input: $child->input->toArray(),
+            calculator: $child
         );
 
         expect($parent->refresh()->input)
@@ -65,11 +57,8 @@ describe(UpdateCalculatorAction::class, function () {
         $child2 = Calculator::find($parent->aggregate_children[1]);
 
         (new UpdateCalculatorAction)->__invoke(
-            UpdateCalculatorRequest::create('', parameters: [
-                'type' => CalculatorType::FinancialScorecard->value,
-                'input' => $child->input->toArray(),
-            ]),
-            $child2
+            input: $child->input->toArray(),
+            calculator: $child2
         );
 
         expect($parent->refresh()->input)

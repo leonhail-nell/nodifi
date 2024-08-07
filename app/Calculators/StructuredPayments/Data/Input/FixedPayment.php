@@ -22,7 +22,7 @@ class FixedPayment extends Data
         return new static(
             method: FinancialMethod::tryFrom($payment['method'] ?? '') ?: FinancialMethod::Dollar,
             amount: $payment['amount'] ?? '0.00',
-            percentage: $payment['amount'] ?? '0.00',
+            percentage: $payment['percentage'] ?? '0.00',
         );
     }
 }

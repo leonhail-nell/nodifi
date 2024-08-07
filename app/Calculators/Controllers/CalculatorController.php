@@ -8,6 +8,7 @@ use App\Calculators\Actions\DeleteCalculatorAction;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Actions\UpdateCalculatorAction;
 use App\Calculators\Data\CalculatorData;
+use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Requests\DeleteCalculatorRequest;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Calculators\Requests\UpdateCalculatorRequest;
@@ -55,7 +56,13 @@ class CalculatorController
         StoreCalculatorAction $action,
     ): CalculatorData {
         return CalculatorData::from(
-            $action($request, $application),
+            $action->__invoke(
+                type: $request->enum('type', CalculatorType::class),
+                input: $request->input('input'),
+                aggregateChildren: $request->collect('aggregateChildren'),
+                parties: $request->collect('parties'),
+                application: $application
+            ),
         );
     }
 
@@ -70,7 +77,12 @@ class CalculatorController
         UpdateCalculatorAction $action,
     ): CalculatorData {
         return CalculatorData::from(
-            $action($request, $calculator),
+            $action->__invoke(
+                calculator: $calculator,
+                input: $request->input('input'),
+                aggregateChildren: $request->collect('aggregateChildren'),
+                parties: $request->collect('parties'),
+            ),
         );
     }
 

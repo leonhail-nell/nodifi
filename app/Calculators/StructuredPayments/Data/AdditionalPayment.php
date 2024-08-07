@@ -7,6 +7,7 @@ namespace App\Calculators\StructuredPayments\Data;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -25,6 +26,16 @@ final class AdditionalPayment extends Data
             period: $period,
             date: $date,
             amount: Money::make(0),
+        );
+    }
+
+    public static function fromArray(array $data): static
+    {
+        return new self(
+            period: $data['period'],
+            date: Date::parse($data['date']),
+            amount: Money::make($data['paymentAmount'] ?? 0),
+            plusRegularPayment: $data['plusRegularPayment'] ?? false,
         );
     }
 }

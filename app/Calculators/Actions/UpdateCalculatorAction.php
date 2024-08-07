@@ -6,27 +6,29 @@ namespace App\Calculators\Actions;
 
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
-use App\Calculators\Requests\UpdateCalculatorRequest;
 use App\Enums\Kind;
 use App\Models\Application\Calculator;
+use Illuminate\Support\Collection;
 
 class UpdateCalculatorAction
 {
     public function __invoke(
-        UpdateCalculatorRequest $request,
         Calculator $calculator,
+        ?array $input = null,
+        ?Collection $aggregateChildren = new Collection,
+        Collection $parties = new Collection,
     ): Calculator {
         $calculator->fill([
-            'input' => CalculatorInput::fromCalculatorInputRequest($request->input('input'), $calculator->type) ?: $calculator->input,
-            'aggregate_children' => $request->collect('aggregateChildren')->toArray(),
+            'input' => CalculatorInput::fromCalculatorInputRequest($input, $calculator->type) ?: $calculator->input,
+            'aggregate_children' => $aggregateChildren?->toArray(),
         ]);
 
         $calculator->people()->sync(
-            $request->collect('parties')->where('kind.id', Kind::Person->value)->pluck('id')
+            $parties->where('kind.id', Kind::Person->value)->pluck('id')
         );
 
         $calculator->businesses()->sync(
-            $request->collect('parties')->where('kind.id', Kind::Business->value)->pluck('id')
+            $parties->where('kind.id', Kind::Business->value)->pluck('id')
         );
 
         $calculator->save();

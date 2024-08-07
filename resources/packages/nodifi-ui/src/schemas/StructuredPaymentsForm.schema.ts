@@ -13,7 +13,7 @@ export const structuredPaymentsFormSchema = z
     from: periodSchema,
     to: periodSchema,
     paymentAmount: z.string(),
-    plusRegularRepayment: z.boolean(),
+    plusRegularPayment: z.boolean(),
   })
   .superRefine(({ from, to }, ctx) => {
     if (from.period > to.period) {

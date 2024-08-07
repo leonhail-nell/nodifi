@@ -8,30 +8,37 @@ use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
-use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Enums\Kind;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
+use Illuminate\Support\Collection;
 
 class StoreCalculatorAction
 {
     public function __invoke(
-        StoreCalculatorRequest $request,
+        CalculatorType $type,
         Application $application,
+        ?array $input = null,
+        Collection $aggregateChildren = new Collection,
+        Collection $parties = new Collection,
     ): Calculator {
+        if ($type === CalculatorType::AmortisationCalculator) {
+            throw_if($application->calculators()->amortisationSchedule()->exists());
+        }
+
         $calculator = $application->calculators()->make([
-            'type' => $type = $request->enum('type', CalculatorType::class),
-            'input' => CalculatorInput::fromCalculatorInputRequest($request->input('input'), $type),
-            'aggregate_children' => $request->collect('aggregateChildren')->toArray(),
+            'type' => $type,
+            'input' => CalculatorInput::fromCalculatorInputRequest($input, $type),
+            'aggregate_children' => $aggregateChildren->toArray(),
         ]);
         $calculator->save();
 
         $calculator->people()->attach(
-            $request->collect('parties')->where('kind.id', Kind::Person->value)->pluck('id')
+            $parties->where('kind.id', Kind::Person->value)->pluck('id')
         );
 
         $calculator->businesses()->attach(
-            $request->collect('parties')->where('kind.id', Kind::Business->value)->pluck('id')
+            $parties->where('kind.id', Kind::Business->value)->pluck('id')
         );
 
         if ($calculator->isFinancialScorecard()) {

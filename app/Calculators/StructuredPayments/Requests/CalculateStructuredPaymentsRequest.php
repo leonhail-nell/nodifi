@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Requests;
 
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\FinancialMethod;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
@@ -102,7 +102,7 @@ class CalculateStructuredPaymentsRequest extends FormRequest implements HasOpenA
             ],
             'paymentFrequency' => [
                 'required',
-                Rule::in(Frequency::toValues() + ['Structured']),
+                Rule::enum(PaymentFrequency::class),
             ],
             'wholesaleRate' => [
                 'required',

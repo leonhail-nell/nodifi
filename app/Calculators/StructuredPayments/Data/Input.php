@@ -122,7 +122,7 @@ final readonly class Input
             itcApplicable: $request->boolean('itcApplies'),
             brokerageMethod: $request->enum('brokerage.method', FinancialMethod::class),
             brokerageAmount: Money::make($request->float('brokerage.amount')),
-            additionalPayments: $request->collect('structuredPayments'),
+            additionalPayments: $request->collect('structuredPayments')->map(AdditionalPayment::fromArray(...)),
         );
     }
 

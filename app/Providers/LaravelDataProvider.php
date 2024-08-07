@@ -9,6 +9,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input as PropertyDevelopmentFundingWorksheetInput;
 use App\Calculators\StatementsOfPosition\Data\Input as StatementOfPositionInput;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use Illuminate\Support\ServiceProvider;
 use Spatie\LaravelData\Support\DataConfig;
@@ -23,6 +24,7 @@ class LaravelDataProvider extends ServiceProvider
             CalculatorType::WeightedAverageLeaseExpiry->value => WaleInput::class,
             CalculatorType::StatementOfPosition->value => StatementOfPositionInput::class,
             CalculatorType::PropertyDevelopmentFundingWorksheet->value => PropertyDevelopmentFundingWorksheetInput::class,
+            CalculatorType::AmortisationCalculator->value => AmortisationFormData::class,
         ]);
     }
 }
