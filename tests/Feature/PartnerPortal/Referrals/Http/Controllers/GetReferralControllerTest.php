@@ -11,6 +11,7 @@ use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
 use App\User;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -20,6 +21,8 @@ uses(TenantedTestCase::class)
     ->group('PartnerPortals');
 
 beforeEach(function () {
+    Date::setTestNow('2023-08-09');
+
     $this->actor = $this->resolveActor('user');
 
     $this->referralHub = ReferralHub::factory()

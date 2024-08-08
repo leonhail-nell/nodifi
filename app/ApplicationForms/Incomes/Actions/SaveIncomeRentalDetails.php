@@ -141,6 +141,9 @@ class SaveIncomeRentalDetails extends SaveIncomeAction
             ->where('application_id', $traveller->income->application_id)
             ->get();
 
+        $financialObject->asset->people()->detach();
+        $financialObject->liabilities->map(fn ($liability) => $liability->people()->detach());
+        $financialObject->expenses->map(fn ($expense) => $expense->people()->detach());
         $financialObject->attachParties($people);
 
         return $this;

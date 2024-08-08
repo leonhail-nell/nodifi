@@ -10,6 +10,7 @@ use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
@@ -17,6 +18,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -371,4 +373,56 @@ it('removes existing liabilities if they are not in the payload', function () {
 
     expect(Liability::count())->toBe(0);
     expect(Expense::count())->toBe(0);
+});
+
+it('detaches people from the financial object', function () {
+    $incomeToUpdate = Income::factory()
+        ->current()
+        ->for(Application::factory()->consumerNonBorrowingSpouse())
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    FinancialObject::from($incomeToUpdate)
+        ->addAsset(Asset::factory()->create())
+        ->attachParties([
+            $person1 = $incomeToUpdate->application->people->get(0),
+            $person2 = $incomeToUpdate->application->people->get(1),
+        ]);
+
+    $data = IncomeFormData::fromIncome(Income::factory()
+        ->for(Address::factory()->business())
+        ->create([
+            'kind_id' => Kinds\Income::otherIncome()->value,
+        ]));
+
+    $data->individualIncomeRentalAssetDetails = new IndividualIncomeRentalAssetDetailsData(
+        assignedTo: [
+            $person2->id,
+        ],
+        assetValue: Money::make(123.45),
+        ownedOutright: false,
+        liabilityDetails: [
+            new LiabilityDetailsData(
+                id: null,
+                kind: Kinds\Liability::lineOfCreditSecured(),
+                amountOwing: Money::make(111.11),
+                amountFinanced: Money::make(222.22),
+                financialInstitution: FinancialInstitution::AMP(),
+                otherInstitution: 'Other Institution',
+                toBePaidOut: false,
+                paymentAmount: Money::make(11.11),
+                paymentFrequency: Frequency::weekly(),
+            ),
+        ]
+    );
+
+    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+        $incomeToUpdate->refresh(),
+        $data
+    ));
+
+    expect($incomeToUpdate->assets->first()->refresh()->people)
+        ->toHaveCount(1)
+        ->get(0)->id->toBe($person2->id);
 });
