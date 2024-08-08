@@ -51,7 +51,8 @@ class UpdateReferralSettingsRequest extends FormRequest implements HasOpenApiSch
                         'max:10000000000',
                     ],
                     'fees.*.maximumNaf' => [
-                        $requiredFlatFee,
+                        'sometimes',
+                        'nullable',
                         'numeric',
                         'min:0',
                         'max:10000000000',
@@ -69,7 +70,8 @@ class UpdateReferralSettingsRequest extends FormRequest implements HasOpenApiSch
                         'max:10000000000',
                     ],
                     'fees.*.maximum' => [
-                        $requiredPercentage,
+                        'sometimes',
+                        'nullable',
                         'numeric',
                         'min:0',
                         'max:10000000000',

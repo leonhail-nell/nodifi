@@ -21,6 +21,7 @@ use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
 use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
 use App\ReferralHubs\Data\ReferralHubData;
 use App\ReferralHubs\Http\Requests\UpdateReferralSettingsRequest;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class UpdateReferralHubSettingsController extends Controller
@@ -61,11 +62,11 @@ class UpdateReferralHubSettingsController extends Controller
             ReferralHubFeeType::FlatFee => new FlatFeeData(
                 minimumNaf: Money::make($fee['minimumNaf']),
                 feePaid: Money::make($fee['feePaid']),
-                maximumNaf: Money::make($fee['maximumNaf']),
+                maximumNaf: Money::makeWhen(Arr::get($fee, 'maximumNaf')),
             ),
             ReferralHubFeeType::Percentage => new PercentageFeeData(
                 amount: Money::make($fee['amount'])->toFloat(),
-                maximum: Money::make($fee['maximum']),
+                maximum: Money::makeWhen(Arr::get($fee, 'maximum')),
             )
         };
     }

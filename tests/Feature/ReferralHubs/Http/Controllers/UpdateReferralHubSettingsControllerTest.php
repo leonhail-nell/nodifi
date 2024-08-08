@@ -128,8 +128,7 @@ describe(UpdateReferralHubSettingsController::class, function () {
                 'message',
             ])
             ->assertJsonPath('message.0', 'The rates.0.fees.0.amount field is required.')
-            ->assertJsonPath('fields.0', 'rates.0.fees.0.amount')
-            ->assertJsonPath('fields.1', 'rates.0.fees.0.maximum');
+            ->assertJsonPath('fields.0', 'rates.0.fees.0.amount');
     });
 
     it('will require the missing fields if fee type is flat fee', function () {
@@ -152,10 +151,10 @@ describe(UpdateReferralHubSettingsController::class, function () {
                 'status',
                 'message',
             ])
-            ->assertJsonPath('message.0', 'The rates.0.fees.0.minimumNaf field is required.')
-            ->assertJsonPath('fields.0', 'rates.0.fees.0.minimumNaf')
-            ->assertJsonPath('fields.1', 'rates.0.fees.0.maximumNaf')
-            ->assertJsonPath('fields.2', 'rates.0.fees.0.feePaid');
+            ->assertValidationFields(
+                'rates.0.fees.0.feePaid',
+                'rates.0.fees.0.minimumNaf'
+            );
     });
 
     it('should not update the available field if not given', function () {
@@ -186,5 +185,38 @@ describe(UpdateReferralHubSettingsController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response->json())
                 ->available->toBeTrue()
             );
+    });
+
+    it('will return null if maximum rates are not given', function () {
+        patchJson(
+            uri: route('api.v2.referral-hubs.settings.update', [
+                'referralHub' => $this->referralHub->id,
+            ]),
+            data: [
+                'rates' => [
+                    [
+                        'loanType' => ReferralHubLoanType::PersonalLoan,
+                        'feeType' => ReferralHubFeeType::Percentage,
+                        'fees' => [['amount' => '1000']],
+                    ],
+                    [
+                        'loanType' => ReferralHubLoanType::PersonalLoan,
+                        'feeType' => ReferralHubFeeType::FlatFee,
+                        'fees' => [
+                            [
+                                'minimumNaf' => '900',
+                                'feePaid' => '200',
+                            ],
+                        ],
+                    ],
+                ]],
+            headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json())
+                ->fees->{1}->fees->{0}->maximum->toBeNull()
+                ->fees->{2}->fees->{0}->maximumNaf->value->toBeNull()
+            );
+
+        expect(ReferralFeeData::fromReferralHub($this->referralHub))->toHaveCount(3);
     });
 });
