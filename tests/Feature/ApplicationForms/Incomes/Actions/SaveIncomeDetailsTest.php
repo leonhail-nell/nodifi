@@ -32,6 +32,7 @@ it('saves the income detals data', function () {
 
     expect($traveller->income)
         ->net_income->toBe(123.45)
+        ->net_monthly_amount->toBe(3754.94)
         ->income_period->toBe(Frequency::daily()->value)
         ->no_income_reason->toBe(NoIncomeReason::Prison->value)
         ->additional_notes->toBe('The additional comments.')

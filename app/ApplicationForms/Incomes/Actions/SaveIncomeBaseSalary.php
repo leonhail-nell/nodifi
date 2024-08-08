@@ -23,7 +23,7 @@ class SaveIncomeBaseSalary extends SaveIncomeAction
             IncomeAmounts::make($traveller->income)->column() => $traveller->data->individualIncomeBaseSalary->resolveAmount()?->toFloat(),
             'income_period' => $traveller->data->individualIncomeBaseSalary->resolvePeriod(),
             'gross_annual_income' => $traveller->data->individualIncomeBaseSalary->grossAnnualIncome?->toFloat(),
-            'net_monthly_amount' => $this->calculateNetMonthlyAmount($traveller->data),
+            'net_monthly_amount' => $this->calculateNetMonthlyAmount($traveller->income, $traveller->data),
         ]);
 
         return $traveller;
@@ -37,15 +37,15 @@ class SaveIncomeBaseSalary extends SaveIncomeAction
         ]);
     }
 
-    private function calculateNetMonthlyAmount(IncomeFormData $data): ?float
+    private function calculateNetMonthlyAmount(Income $income, IncomeFormData $data): ?float
     {
-        if (filled($amount = $data->individualIncomeBaseSalary->netMonthlyAmount?->toFloat())) {
-            return $amount;
+        if ($income->isPAYGEmployment()) {
+            return $data->individualIncomeBaseSalary->netStandardPay?->normaliseFrequency(
+                $data->individualIncomeBaseSalary->incomePeriod ?: Frequency::monthly(),
+                Frequency::monthly()
+            )->toFloat();
         }
 
-        return $data->individualIncomeBaseSalary->netStandardPay?->normaliseFrequency(
-            $data->individualIncomeBaseSalary->incomePeriod ?: Frequency::monthly(),
-            Frequency::monthly()
-        )->toFloat();
+        return $data->individualIncomeBaseSalary->netMonthlyAmount?->toFloat();
     }
 }

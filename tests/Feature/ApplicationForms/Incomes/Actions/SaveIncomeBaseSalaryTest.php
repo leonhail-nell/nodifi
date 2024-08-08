@@ -35,7 +35,7 @@ it('saves the base salary data for current payg income', function () {
         ->revenue->toBeNull()
         ->income_period->toBe(Frequency::daily()->value)
         ->gross_annual_income->toBe(12345.67)
-        ->net_monthly_amount->toBe(1234.56);
+        ->net_monthly_amount->toBe(3754.94);
 });
 
 it('saves the base salary data for current self employed income', function () {

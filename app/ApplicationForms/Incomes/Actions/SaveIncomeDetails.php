@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Incomes\Actions;
 use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormTraveller;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\IncomeAmounts\IncomeAmounts;
 
 class SaveIncomeDetails extends SaveIncomeAction
@@ -27,6 +28,10 @@ class SaveIncomeDetails extends SaveIncomeAction
         if (IncomeAmounts::make($traveller->income)->hasAmount()) {
             $traveller->income->update([
                 IncomeAmounts::make($traveller->income)->column() => $traveller->data->individualIncomeDetails->incomeAmount?->toFloat(),
+                'net_monthly_amount' => $traveller->data->individualIncomeDetails->incomeAmount?->normaliseFrequency(
+                    $traveller->data->individualIncomeDetails->incomePeriod ?: Frequency::monthly(),
+                    Frequency::monthly()
+                )->toFloat(),
             ]);
         }
 

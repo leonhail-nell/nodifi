@@ -157,7 +157,7 @@ it('updates a PAYG income', function () {
         ->net_standard_pay->toBe(1200.0)
         ->income_period->toBe((string) Frequency::weekly())
         ->gross_annual_income->toBe(65000.0)
-        ->net_monthly_amount->toBe(4800.0)
+        ->net_monthly_amount->toBe(5200.0)
         ->overtime_pay_monthly_net->toBe(0.0)
         ->bonus_monthly_net->toBe(0.0)
         ->commission_monthly_net->toBe(0.0)

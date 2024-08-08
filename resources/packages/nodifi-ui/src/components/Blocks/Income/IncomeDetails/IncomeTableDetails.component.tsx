@@ -84,7 +84,14 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
             NodifiEnumKindsIncome.PAYGEmployment,
           ],
           kind
-        ) && <IncomeAmountAndPeriodRow amount={row.amount?.currency} period={row.period} kind={kind} />}
+        ) && (
+          <IncomeAmountAndPeriodRow
+            amount={row.amount?.currency}
+            period={row.period}
+            kind={kind}
+            netMonthlyAmount={row.monthlyAmount?.currency}
+          />
+        )}
 
       {itemExists([NodifiEnumKindsIncome.OtherBenefits], kind) && (
         <OtherBenefitsRow description={row.otherBenefitDescritpion || row.additionalComments} />

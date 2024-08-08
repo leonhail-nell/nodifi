@@ -128,7 +128,7 @@ it('saves base salary data', function () {
                 ->individualIncomeBaseSalary->netStandardPay->value->toBe('12345.67')
                 ->individualIncomeBaseSalary->incomePeriod->toBe(Frequency::monthly()->value)
                 ->individualIncomeBaseSalary->grossAnnualIncome->value->toBe('40000.00')
-                ->individualIncomeBaseSalary->netMonthlyAmount->value->toBe('12345.00');
+                ->individualIncomeBaseSalary->netMonthlyAmount->value->toBe('12345.67');
         });
 });
 
