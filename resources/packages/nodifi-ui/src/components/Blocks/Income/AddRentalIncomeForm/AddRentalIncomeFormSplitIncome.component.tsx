@@ -40,6 +40,7 @@ export const AddRentalIncomeFormSplitIncome = ({
     control,
     watch,
     setValue,
+    getValues,
   } = useFormContext<IndividualIncomeDetailsFormSchemaType & IncomeSplitFormSchemaType>();
 
   const [splitRentalIncome, incomeAmount, primaryApplicantAmount] = watch([
@@ -86,6 +87,13 @@ export const AddRentalIncomeFormSplitIncome = ({
     },
     [incomeAmount, setValue]
   );
+
+  const handleSplitRentalIncomeChange = useCallback(() => {
+    if (getValues('incomeSplit.splitRentalIncome') === false) {
+      setValue('incomeSplit.primaryPerson.percentage', '100');
+      handlePrimaryApplicantPercentageChange('100');
+    }
+  }, [getValues, setValue, handlePrimaryApplicantPercentageChange]);
 
   return (
     <Stack spacing={1}>
@@ -150,6 +158,7 @@ export const AddRentalIncomeFormSplitIncome = ({
                   name={'incomeSplit.splitRentalIncome'}
                   control={control}
                   exclusive
+                  onChange={handleSplitRentalIncomeChange}
                 >
                   <ToggleButton value={true}>Yes</ToggleButton>
                   <ToggleButton value={false}>No</ToggleButton>

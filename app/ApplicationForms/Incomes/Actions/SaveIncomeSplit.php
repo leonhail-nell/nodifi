@@ -24,7 +24,6 @@ class SaveIncomeSplit extends SaveIncomeAction
 
     private function doesntRequireIncomeSplit(IncomeFormTraveller $traveller): bool
     {
-        return $traveller->income->kind_id !== (string) Kinds\Income::rentalIncome()->value
-            || boolval($traveller->data->incomeSplit->splitRentalIncome) === false;
+        return $traveller->income->kind_id !== (string) Kinds\Income::rentalIncome()->value;
     }
 }

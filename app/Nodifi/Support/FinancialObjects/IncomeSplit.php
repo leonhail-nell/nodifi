@@ -27,7 +27,9 @@ final class IncomeSplit
         $secondary = $this->secondaryPerson();
 
         return match (true) {
+            $percentage === 100,
             filled($primary) && is_null($secondary) => $this->assignToPrimary(),
+            $percentage === 0,
             is_null($primary) && filled($secondary) => $this->assignToSecondary(),
             filled($primary) && filled($secondary) => $this
                 ->updatePercentage($percentage)

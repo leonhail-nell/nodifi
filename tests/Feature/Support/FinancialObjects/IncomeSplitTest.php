@@ -90,6 +90,44 @@ describe('IncomeSplit::split()', function () {
                 $secondary->id,
             ]);
     });
+
+    it('assigns to primary when percentage is 100', function () {
+        $application = Application::factory()->create();
+        $income = $application->incomes()->save(Income::factory()->create([
+            'investment_income' => 1000.00,
+        ]));
+        $primary = $application->people()->save(Person::factory()->applicant()->create());
+        $secondary = $application->people()->save(Person::factory()->nonPrimaryApplicant()->create());
+
+        IncomeSplit::make($income)->split(100);
+
+        expect($income->primary_income_split)->toBe(100);
+
+        expect($income->people)
+            ->toHaveCount(1)
+            ->pluck('id')->toArray()->toEqualCanonicalizing([
+                $primary->id,
+            ]);
+    });
+
+    it('assigns to secondary when percentage is 0', function () {
+        $application = Application::factory()->create();
+        $income = $application->incomes()->save(Income::factory()->create([
+            'investment_income' => 1000.00,
+        ]));
+        $primary = $application->people()->save(Person::factory()->applicant()->create());
+        $secondary = $application->people()->save(Person::factory()->nonPrimaryApplicant()->create());
+
+        IncomeSplit::make($income)->split(0);
+
+        expect($income->primary_income_split)->toBe(0);
+
+        expect($income->people)
+            ->toHaveCount(1)
+            ->pluck('id')->toArray()->toEqualCanonicalizing([
+                $secondary->id,
+            ]);
+    });
 });
 
 describe('IncomeSplit::assignToPrimary()', function () {

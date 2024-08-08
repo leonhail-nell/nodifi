@@ -80,3 +80,26 @@ it('ignores the split if the income is not a rental', function () {
         ->primary_income_split->toBe(100)
         ->people->count()->toBe(0);
 });
+
+it('saves a previously split income', function () {
+    $data = IncomeFormData::fromIncome(Income::factory()
+        ->create([
+            'kind_id' => Kinds\Income::otherIncome()->value,
+            'primary_income_split' => 100,
+        ]));
+
+    $traveller = (new SaveIncomeSplit)->__invoke(new IncomeFormTraveller(
+        Income::factory()
+            ->current()
+            ->for(Application::factory()->consumerJoint())
+            ->create([
+                'kind_id' => Kinds\Income::rentalIncome()->value,
+                'primary_income_split' => 30,
+            ]),
+        $data
+    ));
+
+    expect($traveller->income)
+        ->primary_income_split->toBe(100)
+        ->people->count()->toBe(1);
+});
