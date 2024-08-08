@@ -3,10 +3,12 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
+use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\State;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -221,4 +223,35 @@ it('saves the income', function () {
                 ],
             ],
         ]);
+});
+
+it('saves income data when creating an income for the property', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'liabilities' => [],
+            'assignedTo' => [
+                $this->primaryPerson->id,
+                $this->secondaryPerson->id,
+            ],
+            'income' => [
+                'start' => '2020-01-01',
+                'frequency' => (string) Frequency::weekly(),
+                'amount' => '400.00',
+                'split' => [
+                    'primary' => [
+                        'percentage' => 40,
+                    ],
+                ],
+            ],
+        ]
+    )
+        ->assertCreated();
+
+    expect(Income::count())->toBeOne();
+    expect(Income::first())
+        ->kind_id->toBe((string) Kinds\Income::rentalIncome())
+        ->income_situation->toBe((string) IncomeSituation::current());
 });

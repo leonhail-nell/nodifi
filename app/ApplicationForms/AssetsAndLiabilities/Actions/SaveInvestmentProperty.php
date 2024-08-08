@@ -11,6 +11,7 @@ use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Support\FinancialObjects\AssetOwnership;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\Nodifi\Support\FinancialObjects\IncomeSplit;
@@ -75,7 +76,8 @@ class SaveInvestmentProperty
         if (filled($incomeData)) {
             $income = tap($asset->incomes->first() ?: $application->incomes()->create())->update([
                 ...$incomeData->toArray(),
-                'kind_id' => Kinds\Income::rentalIncome(),
+                'income_situation' => (string) IncomeSituation::current(),
+                'kind_id' => (string) Kinds\Income::rentalIncome(),
             ]);
 
             FinancialObject::from($asset)->addIncome($income);
