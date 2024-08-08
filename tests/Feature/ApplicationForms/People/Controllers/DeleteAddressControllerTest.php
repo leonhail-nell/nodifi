@@ -6,6 +6,7 @@ namespace Tests\Feature\ApplicationForms\Data\Addresses;
 
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
 use Illuminate\Support\Facades\Date;
@@ -69,5 +70,27 @@ describe('the update address for application form endpoint', function () {
         assertCount(1, $this->address->refresh()->assets);
         assertCount(1, $this->address->assets->first()->expenses);
         assertCount(1, $this->address->assets->first()->liabilities);
+    });
+
+    it('removes accommodation expenses when deleting the occupancy', function () {
+        Expense::query()->delete();
+
+        $this->person->occupancies()->save(
+            $occupancy = Occupancy::factory()->withAddress()->create()
+        );
+
+        $expense = Expense::factory()->for($this->application)->renterAgent()->create();
+        $occupancy->address->application()->associate($this->application)->save();
+        $occupancy->address->expenses()->save($expense);
+        $this->person->expenses()->save($expense);
+
+        deleteJson(route('api.v2.applications.forms.people.addresses.destroy', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+            'occupancy' => $occupancy->id,
+        ]), [], $this->authenticateAsActor())
+            ->assertNoContent();
+
+        assertDatabaseCount(Expense::class, 0);
     });
 });

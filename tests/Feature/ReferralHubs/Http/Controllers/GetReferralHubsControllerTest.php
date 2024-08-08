@@ -88,10 +88,14 @@ describe(GetReferralHubsController::class, function () {
     });
 
     it('will return whether the referral hub supports co-pilot applications', function () {
+        $this->travelTo('2023-01-02');
+
         ReferralHub::factory()
             ->open()
             ->withEnterpriseIds('loanmarket')
             ->create(['supports_co_pilot' => true]);
+
+        $this->travelTo('2023-01-01');
 
         ReferralHub::factory()
             ->open()
