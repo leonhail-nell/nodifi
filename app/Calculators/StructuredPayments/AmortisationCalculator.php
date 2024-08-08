@@ -60,7 +60,7 @@ class AmortisationCalculator
         $this->calculateEffectiveRate();
         $this->calculateTotalAmountPayable();
         $this->calculateAmortisationSchedule();
-        $this->calculateNovatedLeaseFields();
+        $this->calculateLeaseFields();
     }
 
     public function hasAdditionalPayments(): bool
@@ -109,9 +109,12 @@ class AmortisationCalculator
             ->toScale(self::SCALE, RoundingMode::HALF_EVEN);
     }
 
-    private function calculateNovatedLeaseFields(): void
+    private function calculateLeaseFields(): void
     {
-        if ($this->input->type !== AmortisationCalculatorType::LeaseNovatedLease) {
+        if (! in_array($this->input->type, [
+            AmortisationCalculatorType::LeaseNovatedLease,
+            AmortisationCalculatorType::RentalOperatingLease,
+        ])) {
             $this->repaymentExGst = Money::make(0);
             $this->repaymentGstAmount = Money::make(0);
             $this->repaymentTotalIncGst = Money::make(0);
@@ -119,9 +122,23 @@ class AmortisationCalculator
             return;
         }
 
-        $this->repaymentExGst = $this->balancedPayment;
-        $this->repaymentGstAmount = $this->balancedPayment->multipliedBy(Input::GST_MULTIPLIER);
-        $this->repaymentTotalIncGst = $this->repaymentExGst->plus($this->repaymentGstAmount);
+        if ($this->input->type === AmortisationCalculatorType::LeaseNovatedLease) {
+            $this->repaymentExGst = $this->balancedPayment;
+            $this->repaymentGstAmount = $this->balancedPayment->multipliedBy(Input::GST_MULTIPLIER);
+            $this->repaymentTotalIncGst = $this->repaymentExGst->plus($this->repaymentGstAmount);
+
+            return;
+        }
+
+        if ($this->input->type === AmortisationCalculatorType::RentalOperatingLease) {
+            $this->repaymentExGst = $this->balancedPayment;
+            $this->repaymentGstAmount = $this->input->isGstExempt
+                ? Money::make(0)
+                : $this->balancedPayment->toRational()->dividedBy(10)->toMoney();
+            $this->repaymentTotalIncGst = $this->repaymentExGst->plus($this->repaymentGstAmount);
+
+            return;
+        }
     }
 
     private function calculateRepaymentPeriods()

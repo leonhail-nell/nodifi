@@ -108,12 +108,17 @@ final readonly class Input
         public bool $isFuelEfficient = false,
 
         public Collection $additionalPayments = new Collection,
+
+        public Money $purchaseAmount = new Money(0),
+        public Money $purchaseAmountExGst = new Money(0),
+        public bool $isGstExempt = false,
     ) {
         $this->balloonPercentage = BigDecimal::of($balloonPercentage);
         $this->brokeragePercentage = BigDecimal::of($brokeragePercentage);
 
-        // (Novated) Lease-specific calculations
         $this->calculateLeaseInputs();
+
+        // (Novated) Lease-specific calculations
         $this->calculateNonClaimableGst();
         $this->calculateLuxuryCarTax();
         $this->calculateTotalBalancePayable();
@@ -146,23 +151,25 @@ final readonly class Input
             periods: $request->integer('term'),
             paymentTerm: PaymentTerm::from($request->string('paymentTerms')),
             balloonMethod: $request->enum('balloon.method', FinancialMethod::class),
-            balloonAmount: Money::make($request->float('balloon.amount')),
-            fundingAmount: Money::make($request->float('purchaseAmount')),
-            depositAmount: Money::make($request->float('cashDeposit')),
-            tradeInAmount: Money::make($request->float('tradeInAmount')),
-            payoutAmount: Money::make($request->float('payoutAmount')),
-            upfrontFees: Money::make($request->float('upfrontFees')),
-            financedFees: Money::make($request->float('financedFees')),
-            monthlyFee: Money::make($request->float('monthlyFee')),
+            balloonAmount: $request->money('balloon.amount'),
+            fundingAmount: $request->money('purchaseAmount'),
+            depositAmount: $request->money('cashDeposit'),
+            tradeInAmount: $request->money('tradeInAmount'),
+            payoutAmount: $request->money('payoutAmount'),
+            upfrontFees: $request->money('upfrontFees'),
+            financedFees: $request->money('financedFees'),
+            monthlyFee: $request->money('monthlyFee'),
             itcApplicable: $request->boolean('itcApplies'),
             brokerageMethod: $request->enum('brokerage.method', FinancialMethod::class),
-            brokerageAmount: Money::make($request->float('brokerage.amount')),
+            brokerageAmount: $request->money('brokerage.amount'),
             additionalPayments: $request->collect('structuredPayments')->map(AdditionalPayment::fromArray(...)),
             costOfGoodsSubjectToGst: $request->money('purchaseAmount'),
             totalGstFreeAmount: $request->money('gstFreeAmount'),
             isCarLoan: $request->boolean('isCarLoan'),
             lctApplies: $request->boolean('lctApplies'),
             isFuelEfficient: $request->boolean('fuelEfficient'),
+            purchaseAmountExGst: $request->money('purchaseAmountExGst'),
+            isGstExempt: $request->boolean('isGstExempt'),
         );
     }
 
@@ -215,6 +222,13 @@ final readonly class Input
             AmortisationCalculatorType::LeaseNovatedLease => $this->totalBalancePayable->minus(
                 $this->claimableGst
             ),
+            AmortisationCalculatorType::RentalOperatingLease => $this->purchaseAmountExGst
+                ->add(
+                    $this->payoutAmount,
+                    $this->financedFees
+                )
+                ->minus($this->depositAmount)
+                ->minus($this->tradeInAmount),
             default => $this->fundingAmount
                 ->add(
                     $this->payoutAmount,

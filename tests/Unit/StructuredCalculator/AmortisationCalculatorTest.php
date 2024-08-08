@@ -17,7 +17,7 @@ use Tests\TestCase;
 
 uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
 
-describe(AmortisationCalculator::class, function () {
+describe('calculate amortisation rates', function () {
     /**
      * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
      */
@@ -69,7 +69,9 @@ describe(AmortisationCalculator::class, function () {
 
         expect(new AmortisationCalculator($input))->effectiveRate->toFloat()->toBe(0.0970696);
     });
+});
 
+describe('schedule term resolution', function () {
     /**
      * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
      */
@@ -94,7 +96,50 @@ describe(AmortisationCalculator::class, function () {
         'Advance' => [fn () => PaymentTerm::inAdvance(), '2024-07-24', '2029-07-24'],
     ]);
 
-    it('can calculate the amortisation schedule for payments in arrears', function () {
+    /**
+     * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
+     */
+    it('correctly resolves a term', function (
+        PaymentFrequency $frequency,
+        int $periods,
+        int $totalPeriods,
+        callable $paymentTerm,
+        string $firstPaymentDate,
+        string $lastPaymentDate,
+    ) {
+        test()->travelTo('2024-07-23');
+
+        $calculator = new AmortisationCalculator(
+            input: standardAmortisationInput(
+                periods: $periods,
+                frequency: $frequency,
+                paymentTerm: $paymentTerm(),
+            )
+        );
+
+        expect($calculator)
+            ->periodCount->toBe($totalPeriods)
+            ->firstPaymentDate->toDateString()->toBe($firstPaymentDate)
+            ->lastPaymentDate->toDateString()->toBe($lastPaymentDate);
+    })->with([
+        'Weekly - Arrears' => [PaymentFrequency::Weekly, 52, 52, fn () => PaymentTerm::inArrears(), '2024-07-30', '2025-07-22'],
+        'Fortnightly - Arrears' => [PaymentFrequency::Fortnightly, 26, 26, fn () => PaymentTerm::inArrears(), '2024-08-06', '2025-07-22'],
+        'Monthly - Arrears' => [PaymentFrequency::Monthly, 12, 12, fn () => PaymentTerm::inArrears(), '2024-08-23', '2025-07-23'],
+        'Quarterly - Arrears' => [PaymentFrequency::Quarterly, 4, 4, fn () => PaymentTerm::inArrears(), '2024-10-23', '2025-07-23'],
+        'Half-Yearly - Arrears' => [PaymentFrequency::HalfYearly, 2, 2, fn () => PaymentTerm::inArrears(), '2025-01-23', '2025-07-23'],
+        'Annually - Arrears' => [PaymentFrequency::Annual, 1, 1, fn () => PaymentTerm::inArrears(), '2025-07-23', '2025-07-23'],
+
+        'Weekly - Advance' => [PaymentFrequency::Weekly, 52, 52, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-22'],
+        'Fortnightly - Advance' => [PaymentFrequency::Fortnightly, 26, 26, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-22'],
+        'Monthly - Advance' => [PaymentFrequency::Monthly, 12, 12, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
+        'Quarterly - Advance' => [PaymentFrequency::Quarterly, 4, 4, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
+        'Half-Yearly - Advance' => [PaymentFrequency::HalfYearly, 2, 2, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
+        'Annually - Advance' => [PaymentFrequency::Annual, 1, 1, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
+    ]);
+});
+
+describe('calculating amortisation schedules', function () {
+    it('calculates payments in arrears', function () {
         test()->travelTo('2024-07-24');
 
         $input = standardAmortisationInput();
@@ -141,7 +186,7 @@ describe(AmortisationCalculator::class, function () {
             ->runningBalance->toEqual(Money::make(0));
     });
 
-    it('can calculate the amortisation schedule for payments in advance', function () {
+    it('calculates payments in advance', function () {
         test()->travelTo('2024-07-24');
 
         $input = standardAmortisationInput(
@@ -199,49 +244,10 @@ describe(AmortisationCalculator::class, function () {
             ->amount->toEqual(Money::make(10_000.00))
             ->runningBalance->toEqual(Money::make(0));
     });
+});
 
-    /**
-     * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm
-     */
-    it('correctly resolves a term', function (
-        PaymentFrequency $frequency,
-        int $periods,
-        int $totalPeriods,
-        callable $paymentTerm,
-        string $firstPaymentDate,
-        string $lastPaymentDate,
-    ) {
-        test()->travelTo('2024-07-23');
-
-        $calculator = new AmortisationCalculator(
-            input: standardAmortisationInput(
-                periods: $periods,
-                frequency: $frequency,
-                paymentTerm: $paymentTerm(),
-            )
-        );
-
-        expect($calculator)
-            ->periodCount->toBe($totalPeriods)
-            ->firstPaymentDate->toDateString()->toBe($firstPaymentDate)
-            ->lastPaymentDate->toDateString()->toBe($lastPaymentDate);
-    })->with([
-        'Weekly - Arrears' => [PaymentFrequency::Weekly, 52, 52, fn () => PaymentTerm::inArrears(), '2024-07-30', '2025-07-22'],
-        'Fortnightly - Arrears' => [PaymentFrequency::Fortnightly, 26, 26, fn () => PaymentTerm::inArrears(), '2024-08-06', '2025-07-22'],
-        'Monthly - Arrears' => [PaymentFrequency::Monthly, 12, 12, fn () => PaymentTerm::inArrears(), '2024-08-23', '2025-07-23'],
-        'Quarterly - Arrears' => [PaymentFrequency::Quarterly, 4, 4, fn () => PaymentTerm::inArrears(), '2024-10-23', '2025-07-23'],
-        'Half-Yearly - Arrears' => [PaymentFrequency::HalfYearly, 2, 2, fn () => PaymentTerm::inArrears(), '2025-01-23', '2025-07-23'],
-        'Annually - Arrears' => [PaymentFrequency::Annual, 1, 1, fn () => PaymentTerm::inArrears(), '2025-07-23', '2025-07-23'],
-
-        'Weekly - Advance' => [PaymentFrequency::Weekly, 52, 52, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-22'],
-        'Fortnightly - Advance' => [PaymentFrequency::Fortnightly, 26, 26, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-22'],
-        'Monthly - Advance' => [PaymentFrequency::Monthly, 12, 12, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
-        'Quarterly - Advance' => [PaymentFrequency::Quarterly, 4, 4, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
-        'Half-Yearly - Advance' => [PaymentFrequency::HalfYearly, 2, 2, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
-        'Annually - Advance' => [PaymentFrequency::Annual, 1, 1, fn () => PaymentTerm::inAdvance(), '2024-07-23', '2025-07-23'],
-    ]);
-
-    it('uses the correct amortisation strategy for arrears payments', function () {
+describe('amortisation strategy resolution', function () {
+    it('resolves for arrears payments', function () {
         test()->travelTo('2024-08-01');
 
         $input = StandardAmortisationInput(
@@ -252,7 +258,7 @@ describe(AmortisationCalculator::class, function () {
             ->toBeInstanceOf(InArrears::class);
     });
 
-    it('uses the correct amortisation strategy for advance payments', function () {
+    it('resolves for advance payments', function () {
         test()->travelTo('2024-08-01');
 
         $input = StandardAmortisationInput(
@@ -262,8 +268,10 @@ describe(AmortisationCalculator::class, function () {
         expect(Amortise::forCalculator(new AmortisationCalculator($input)))
             ->toBeInstanceOf(InAdvance::class);
     });
+});
 
-    it('can calculate figures for a novated lease payment in arrears', function () {
+describe('novated lease schedules', function () {
+    it('calculates figures for a payment in arrears', function () {
         $input = new Input(
             type: AmortisationCalculatorType::LeaseNovatedLease,
             costOfGoodsSubjectToGst: Money::make(76_700),
@@ -284,16 +292,16 @@ describe(AmortisationCalculator::class, function () {
             ->totalAmountPayable->toEqual(Money::make(100_564.60))
             ->standardPayment->toEqual(Money::make(1_509.41))
             ->effectiveRate->toFloat()->toBe(0.0953272)
-            ->repaymentExGst->toFloat()->toBe(1_509.41)
-            ->repaymentGstAmount->toFloat()->toBe(150.94)
-            ->repaymentTotalIncGst->toFloat()->toBe(1_660.35)
-            ->input->totalBalancePayable->toFloat()->toBe(84_370.00)
-            ->input->luxuryCarTax->toFloat()->toBe(0.00)
-            ->input->nonClaimableGst->toFloat()->toBe(1_336.00)
-            ->input->gstAmount->toFloat()->toBe(7_670.00);
+            ->repaymentExGst->toEqual(Money::make(1_509.41))
+            ->repaymentGstAmount->toEqual(Money::make(150.94))
+            ->repaymentTotalIncGst->toEqual(Money::make(1_660.35))
+            ->input->totalBalancePayable->toEqual(Money::make(84_370.00))
+            ->input->luxuryCarTax->toEqual(Money::make(0.00))
+            ->input->nonClaimableGst->toEqual(Money::make(1_336.00))
+            ->input->gstAmount->toEqual(Money::make(7_670.00));
     });
 
-    it('can calculate figures for a novated lease payment in advance', function () {
+    it('calculates figures for a payment in advance', function () {
         $input = new Input(
             type: AmortisationCalculatorType::LeaseNovatedLease,
             costOfGoodsSubjectToGst: Money::make(76_700),
@@ -314,15 +322,77 @@ describe(AmortisationCalculator::class, function () {
             ->totalAmountPayable->toEqual(Money::make(99_925.00))
             ->standardPayment->toEqual(Money::make(1_498.75))
             ->effectiveRate->toFloat()->toBe(0.0956359)
-            ->repaymentExGst->toFloat()->toBe(1_498.75)
-            ->repaymentGstAmount->toFloat()->toBe(149.88)
-            ->repaymentTotalIncGst->toFloat()->toBe(1_648.63)
-            ->input->totalBalancePayable->toFloat()->toBe(84_370.00)
-            ->input->luxuryCarTax->toFloat()->toBe(0.00)
-            ->input->claimableGst->toFloat()->toBe(6_334.00)
-            ->input->nonClaimableGst->toFloat()->toBe(1_336.00)
-            ->input->gstAmount->toFloat()->toBe(7_670.00);
+            ->repaymentExGst->toEqual(Money::make(1_498.75))
+            ->repaymentGstAmount->toEqual(Money::make(149.88))
+            ->repaymentTotalIncGst->toEqual(Money::make(1_648.63))
+            ->input->totalBalancePayable->toEqual(Money::make(84_370.00))
+            ->input->luxuryCarTax->toEqual(Money::make(0.00))
+            ->input->claimableGst->toEqual(Money::make(6_334.00))
+            ->input->nonClaimableGst->toEqual(Money::make(1_336.00))
+            ->input->gstAmount->toEqual(Money::make(7_670.00));
     });
+});
+
+describe('rental lease schedules', function () {
+    it('calculates figures for a payment in arrears', function (
+        bool $gstExempt,
+        float $standardPayment,
+        float $effectiveRate,
+        float $repaymentGstAmount,
+        float $repaymentTotalIncGst,
+    ) {
+        $input = new Input(
+            type: AmortisationCalculatorType::RentalOperatingLease,
+            purchaseAmount: Money::make(110_000),
+            purchaseAmountExGst: Money::make(100_000),
+            isGstExempt: $gstExempt,
+            balloonMethod: FinancialMethod::Dollar,
+            balloonAmount: Money::make(10_000),
+            brokerageAmount: Money::make(2_000),
+            annualInterestRate: 8.54,
+            paymentFrequency: PaymentFrequency::Monthly,
+            paymentTerm: PaymentTerm::inArrears(),
+        );
+
+        expect(new AmortisationCalculator($input))
+            ->standardPayment->toEqual(Money::make($standardPayment))
+            ->effectiveRate->toFloat()->toBe($effectiveRate)
+            ->repaymentGstAmount->toEqual(Money::make($repaymentGstAmount))
+            ->repaymentTotalIncGst->toEqual(Money::make($repaymentTotalIncGst));
+    })->with([
+        'GST exempt' => [true, 1_960.46, 0.0933021, 0.00, 1_960.46],
+        'GST not exempt' => [false, 1_960.46, 0.0933021, 196.05, 2_156.51],
+    ]);
+
+    it('calculates figures for a payment in advance', function (
+        bool $gstExempt,
+        float $standardPayment,
+        float $effectiveRate,
+        float $repaymentGstAmount,
+        float $repaymentTotalIncGst,
+    ) {
+        $input = new Input(
+            type: AmortisationCalculatorType::RentalOperatingLease,
+            purchaseAmount: Money::make(110_000),
+            purchaseAmountExGst: Money::make(100_000),
+            isGstExempt: $gstExempt,
+            balloonMethod: FinancialMethod::Dollar,
+            balloonAmount: Money::make(10_000),
+            brokerageAmount: Money::make(2_000),
+            annualInterestRate: 8.54,
+            paymentFrequency: PaymentFrequency::Monthly,
+            paymentTerm: PaymentTerm::inAdvance(),
+        );
+
+        expect(new AmortisationCalculator($input))
+            ->standardPayment->toEqual(Money::make($standardPayment))
+            ->effectiveRate->toFloat()->toBe($effectiveRate)
+            ->repaymentGstAmount->toEqual(Money::make($repaymentGstAmount))
+            ->repaymentTotalIncGst->toEqual(Money::make($repaymentTotalIncGst));
+    })->with([
+        'GST exempt' => [true, 1_946.61, 0.0935561, 0.00, 1_946.61],
+        'GST not exempt' => [false, 1_946.61, 0.0935561, 194.66, 2_141.27],
+    ]);
 });
 
 function standardAmortisationInput(

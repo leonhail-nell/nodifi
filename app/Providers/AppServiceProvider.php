@@ -84,7 +84,7 @@ class AppServiceProvider extends ServiceProvider
             return $this->has($key) ? $mappingFn($this->input($key)) : Optional::create();
         });
 
-        Request::macro('money', function (string $key) {
+        Request::macro('money', function (string $key): Money {
             /** @var \Illuminate\Http\Request $this */
             return Money::make($this->input($key));
         });
