@@ -7,6 +7,7 @@ namespace App\Nodifi\Support\FinancialObjects;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 
 /**
@@ -77,6 +78,14 @@ final class IncomeSplit
             ->multipliedBy($this->primarySplit() * 0.01);
     }
 
+    public function primarySplitMonthlyAmount(): Money
+    {
+        return $this->primarySplitAmount()->normaliseFrequency(
+            current: $this->income->income_frequency ?: Frequency::monthly(),
+            new: Frequency::monthly()
+        );
+    }
+
     public function secondarySplit(): int
     {
         return 100 - $this->primarySplit();
@@ -86,6 +95,14 @@ final class IncomeSplit
     {
         return Money::make($this->income->investment_income)
             ->multipliedBy($this->secondarySplit() * 0.01);
+    }
+
+    public function secondarySplitMonthlyAmount(): Money
+    {
+        return $this->secondarySplitAmount()->normaliseFrequency(
+            current: $this->income->income_frequency ?: Frequency::monthly(),
+            new: Frequency::monthly()
+        );
     }
 
     private function primaryPerson(): ?Person

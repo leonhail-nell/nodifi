@@ -10,12 +10,14 @@ use App\Data\KindData;
 use App\Enums\Applications\NoIncomeReason;
 use App\Enums\YesNo;
 use App\Models\Application\Income;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\ReportingPeriod;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FinancialObjects\IncomeSplit;
 use Carbon\CarbonInterface;
 use DateTimeInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -61,7 +63,7 @@ class IncomeData extends Data
         public ?Money $annualProfitBeforeTax,
     ) {}
 
-    public static function fromIncome(Income $income): self
+    public static function fromIncomeAndPerson(Income $income, Person $person): self
     {
         return new static(
             id: $income->id,
@@ -90,7 +92,11 @@ class IncomeData extends Data
             contactPersonMobile: $income->contact_person_direct_mobile ?: '',
             amount: Money::make($income->income_amount),
             period: Frequency::tryFromNull($income->income_period),
-            monthlyAmount: $income->total_monthly_amount,
+            monthlyAmount: match (true) {
+                IncomeSplit::make($income)->isSplit() && $person->isPrimaryApplicant() => IncomeSplit::make($income)->primarySplitMonthlyAmount(),
+                IncomeSplit::make($income)->isSplit() && $person->isSecondaryPerson() => IncomeSplit::make($income)->secondarySplitMonthlyAmount(),
+                default => $income->total_monthly_amount,
+            },
             grossAnnualIncome: filled($income->gross_annual_income)
                 ? Money::make($income->gross_annual_income)
                 : null,

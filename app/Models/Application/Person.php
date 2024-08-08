@@ -21,6 +21,7 @@ use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FinancialObjects\IncomeSplit;
 use App\Observers\Application\PersonObserver;
 use Carbon\CarbonInterval;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
@@ -751,7 +752,11 @@ class Person extends Model implements FamResource, Nameable
                 ...$this
                     ->incomes
                     ->filter->isCurrent()
-                    ->map->total_monthly_amount
+                    ->map(fn (Income $income) => match (true) {
+                        IncomeSplit::make($income)->isSplit() && $this->isPrimaryApplicant() => IncomeSplit::make($income)->primarySplitMonthlyAmount(),
+                        IncomeSplit::make($income)->isSplit() && $this->isSecondaryPerson() => IncomeSplit::make($income)->secondarySplitMonthlyAmount(),
+                        default => $income->total_monthly_amount,
+                    })
             )
         );
     }

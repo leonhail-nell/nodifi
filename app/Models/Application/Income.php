@@ -26,7 +26,7 @@ use Illuminate\Support\Str;
  * @property string|null $abn
  * @property \App\DataTransferObjects\Lender\Income $lender
  * @property-read float $income_amount
- * @property-read \App\Nodifi\Enum\Values\Frequency $income_frequency
+ * @property-read \App\Nodifi\Enum\Values\Frequency|null $income_frequency
  * @property-read \App\Nodifi\Money\Money $monthly_amount
  * @property-read \App\Nodifi\Money\Money $total_monthly_amount
  * @property-read \Carbon\CarbonInterval $duration

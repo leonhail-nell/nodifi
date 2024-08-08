@@ -10,8 +10,6 @@ use App\Models\Application\Part;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use RuntimeException;
-use Spatie\LaravelData\Attributes\DataCollectionOf;
-use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -26,10 +24,10 @@ class ApplicantData extends Data
         public readonly string $totalEmploymentHistory,
         public readonly bool $hasSufficientEmploymentHistory,
         public readonly Money $totalMonthlyIncome,
-        #[DataCollectionOf(IncomeData::class)]
-        public readonly DataCollection $currentIncomes,
-        #[DataCollectionOf(IncomeData::class)]
-        public readonly DataCollection $previousIncomes,
+        /** @var \App\ApplicationForms\Incomes\Data\Responses\IncomeData[] $currentIncomes */
+        public readonly array $currentIncomes,
+        /** @var \App\ApplicationForms\Incomes\Data\Responses\IncomeData[] $previousIncomes */
+        public readonly array $previousIncomes,
     ) {}
 
     public static function fromPersonPart(Part $part): self
@@ -56,8 +54,8 @@ class ApplicantData extends Data
             ]),
             hasSufficientEmploymentHistory: $person->total_employment_history->y >= static::REQUIRED_EMPLOYMENT_YEARS,
             totalMonthlyIncome: $person->total_monthly_income,
-            currentIncomes: IncomeData::collection($person->incomes->filter->isCurrent()->values()),
-            previousIncomes: IncomeData::collection($person->incomes->filter->isPrevious()->values())
+            currentIncomes: $person->incomes->filter->isCurrent()->values()->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))->all(),
+            previousIncomes: $person->incomes->filter->isPrevious()->values()->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))->all(),
         );
     }
 }

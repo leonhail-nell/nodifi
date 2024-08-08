@@ -17,6 +17,7 @@ use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\ReportingPeriod;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\FinancialObjects\IncomeSplit;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -158,4 +159,32 @@ it('fails when an invalid person is supplied', function () {
     ]))
         ->assertBadRequest()
         ->assertValidationFields('person');
+});
+
+it('totals income splits correctly', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+    $application->incomes()->delete();
+
+    Passport::actingAs($actor);
+
+    $income = Income::factory()
+        ->current()
+        ->for($application)
+        ->create([
+            'kind_id' => (string) Kinds\Income::rentalIncome(),
+            'investment_income' => 1000,
+            'income_period' => (string) Frequency::monthly(),
+        ]);
+
+    IncomeSplit::make($income)->split(25);
+
+    getJson(route('api.v2.applications.forms.incomes.applicants.show', [
+        'application' => $application->guid,
+        'person' => $application->primaryApplicant()->id,
+    ]))
+        ->assertOk()
+        ->assertJsonPath('totalMonthlyIncome.value', '250.00')
+        ->assertJsonPath('currentIncomes.0.monthlyAmount.value', '250.00');
 });
