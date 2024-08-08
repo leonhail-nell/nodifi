@@ -162,6 +162,7 @@ export const AmortisationCalculator = () => {
         setValue('lctApplies', false);
         setValue('fuelEfficient', false);
         setValue('loanReason', '');
+        setValue('structuredPayments', []);
         setStructuredPayments(undefined);
       } else if (type === AmortisationCalculatorType.ConsumerLoan) {
         setValue('purchaseAmountExGst', '');
@@ -201,6 +202,7 @@ export const AmortisationCalculator = () => {
         setValue('payoutAmount', '');
         setValue('loanReason', '');
         setValue('itcApplies', false);
+        setValue('structuredPayments', []);
         setStructuredPayments(undefined);
       } else if (type === AmortisationCalculatorType.RentalOperatingLease) {
         setValue('gstFreeAmount', '');
@@ -209,6 +211,7 @@ export const AmortisationCalculator = () => {
         setValue('fuelEfficient', false);
         setValue('loanReason', '');
         setValue('itcApplies', false);
+        setValue('structuredPayments', []);
         setStructuredPayments(undefined);
       } else if (type === AmortisationCalculatorType.InsurancePremiumFunding) {
         setValue('purchaseAmountExGst', '');
@@ -228,6 +231,7 @@ export const AmortisationCalculator = () => {
         setValue('brokerage.amount', '');
         setValue('brokerage.percentage', '');
         setValue('itcApplies', false);
+        setValue('structuredPayments', []);
         setStructuredPayments(undefined);
       }
 
