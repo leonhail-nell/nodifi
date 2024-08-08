@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -228,6 +229,37 @@ it('identifies entity name if no income', function () {
 
     expect($income->no_income_reason)->toBe($income->entityName());
 });
+
+it('returns the income duration', function (Income $income, string $days) {
+    Date::setTestNow('2021-01-01');
+
+    expect($income->duration->forHumans())->toBe($days);
+})->with([
+    'Start and end date' => fn () => [
+        Income::factory()->create([
+            'income_situation' => (string) IncomeSituation::current(),
+            'start_date' => '2020-01-01',
+            'end_date' => '2020-02-10',
+        ]),
+        '1 month 1 week 2 days',
+    ],
+    'Current with start date' => fn () => [
+        Income::factory()->create([
+            'income_situation' => (string) IncomeSituation::current(),
+            'start_date' => '2020-01-01',
+            'end_date' => null,
+        ]),
+        '1 year',
+    ],
+    'Missing data' => fn () => [
+        Income::factory()->create([
+            'income_situation' => (string) IncomeSituation::current(),
+            'start_date' => null,
+            'end_date' => null,
+        ]),
+        '1 second',
+    ],
+]);
 
 dataset('centrelinkProvider', function () {
     return [

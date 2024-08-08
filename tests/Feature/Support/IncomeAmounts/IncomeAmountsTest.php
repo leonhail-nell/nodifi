@@ -105,6 +105,15 @@ describe('finding the frequency', function () {
 
         expect(IncomeAmounts::make($income)->frequency())->toBeNull();
     });
+
+    it('returns null for incomes with no amount', function () {
+        $income = Income::factory()->create([
+            'kind_id' => (string) Kinds\Income::noIncome(),
+            'income_period' => null,
+        ]);
+
+        expect(IncomeAmounts::make($income)->frequency())->toBeNull();
+    });
 });
 
 describe('finding the monthly amount', function () {
@@ -175,4 +184,22 @@ describe('finding the column the amount is stored in', function () {
         exception: IncomeAmountsException::class,
         exceptionCode: IncomeAmountsException::CODE_INCOME_CANNOT_HAVE_AMOUNT,
     );
+});
+
+describe('resolving if income has an amount', function () {
+    it('shows no income has now amount', function () {
+        $income = Income::factory()->create([
+            'kind_id' => (string) Kinds\Income::noIncome(),
+        ]);
+
+        expect(IncomeAmounts::make($income)->hasAmount())->toBeFalse();
+    });
+
+    it('shows PAYG income has now amount', function () {
+        $income = Income::factory()->create([
+            'kind_id' => (string) Kinds\Income::PAYGEmployment(),
+        ]);
+
+        expect(IncomeAmounts::make($income)->hasAmount())->toBeTrue();
+    });
 });

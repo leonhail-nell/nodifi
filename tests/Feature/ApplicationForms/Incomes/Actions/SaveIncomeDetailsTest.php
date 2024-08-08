@@ -16,7 +16,7 @@ uses(TenantedTestCase::class);
 it('saves the income detals data', function () {
     $data = IncomeFormData::fromIncome(Income::factory()->make([
         'kind_id' => Kinds\Income::otherIncome()->value,
-        'net_standard_pay' => 123.45,
+        'net_income' => 123.45,
         'income_period' => Frequency::daily()->value,
         'no_income_reason' => NoIncomeReason::Prison->value,
         'additional_notes' => 'The additional comments.',
@@ -31,7 +31,7 @@ it('saves the income detals data', function () {
     ));
 
     expect($traveller->income)
-        ->net_standard_pay->toBe(123.45)
+        ->net_income->toBe(123.45)
         ->income_period->toBe(Frequency::daily()->value)
         ->no_income_reason->toBe(NoIncomeReason::Prison->value)
         ->additional_notes->toBe('The additional comments.')
@@ -98,10 +98,10 @@ it('does not save data if income is payg employment', function () {
         ->other_benefit_description->toBe('Unchanged');
 });
 
-it('does not save for previous employments', function () {
+it('saves previous employments', function () {
     $data = IncomeFormData::fromIncome(Income::factory()->make([
         'kind_id' => Kinds\Income::otherIncome()->value,
-        'net_standard_pay' => 123.45,
+        'net_income' => 123.45,
         'income_period' => Frequency::daily()->value,
         'no_income_reason' => NoIncomeReason::Prison->value,
         'additional_notes' => 'The additional comments.',
@@ -111,7 +111,7 @@ it('does not save for previous employments', function () {
     $traveller = (new SaveIncomeDetails)->__invoke(new IncomeFormTraveller(
         Income::factory()->previous()->create([
             'kind_id' => Kinds\Income::otherIncome()->value,
-            'net_standard_pay' => 0.0,
+            'net_income' => 0.0,
             'income_period' => Frequency::monthly()->value,
             'no_income_reason' => NoIncomeReason::Travel->value,
             'additional_notes' => 'Unchanged',
@@ -121,17 +121,17 @@ it('does not save for previous employments', function () {
     ));
 
     expect($traveller->income)
-        ->net_standard_pay->toBe(0.0)
-        ->income_period->toBe(Frequency::monthly()->value)
-        ->no_income_reason->toBe(NoIncomeReason::Travel->value)
-        ->additional_notes->toBe('Unchanged')
-        ->other_benefit_description->toBe('Unchanged');
+        ->net_income->toBe(123.45)
+        ->income_period->toBe(Frequency::daily()->value)
+        ->no_income_reason->toBe(NoIncomeReason::Prison->value)
+        ->additional_notes->toBe('The additional comments.')
+        ->other_benefit_description->toBe('The other benefits description.');
 });
 
 it('saves the investment amount for rental incomes', function () {
     $data = IncomeFormData::fromIncome(Income::factory()->make([
         'kind_id' => Kinds\Income::otherIncome()->value,
-        'net_standard_pay' => 123.45,
+        'net_income' => 123.45,
     ]));
 
     $traveller = (new SaveIncomeDetails)->__invoke(new IncomeFormTraveller(

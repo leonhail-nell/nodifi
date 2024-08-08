@@ -637,7 +637,6 @@ it('updates an "other" income', function () {
     expect($income->refresh())
         ->start_date->format('Y-m-d')->toBe('2020-06-24')
         ->end_date->format('Y-m-d')->toBe('2021-06-24')
-        ->net_standard_pay->toBe(0.0)
         ->income_period->toBe((string) Frequency::monthly())
         ->no_income_reason->toBe(NoIncomeReason::Travel->value)
         ->additional_notes->toBe('Work is for the common bourgeoisie.')

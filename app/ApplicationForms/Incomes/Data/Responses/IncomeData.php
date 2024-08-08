@@ -88,9 +88,7 @@ class IncomeData extends Data
             contactPersonName: $income->employment_contact_person ?: '',
             contactPersonLandline: $income->employer_contact_phone ?: '',
             contactPersonMobile: $income->contact_person_direct_mobile ?: '',
-            amount: filled($income->net_standard_pay)
-                ? Money::make($income->net_standard_pay)
-                : null,
+            amount: Money::make($income->income_amount),
             period: Frequency::tryFromNull($income->income_period),
             monthlyAmount: $income->total_monthly_amount,
             grossAnnualIncome: filled($income->gross_annual_income)

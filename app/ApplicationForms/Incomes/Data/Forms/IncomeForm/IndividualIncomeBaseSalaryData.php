@@ -9,7 +9,6 @@ use App\Data\Data;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
-use App\Rules\AcceptedEnum;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -42,29 +41,21 @@ class IndividualIncomeBaseSalaryData extends Data
         );
     }
 
-    public static function rules(): array
+    public function resolveAmount(): ?Money
     {
-        return [
-            'netStandardPay' => [
-                'present',
-                'nullable',
-                'numeric',
-            ],
-            'incomePeriod' => [
-                'present',
-                'nullable',
-                new AcceptedEnum(Frequency::class),
-            ],
-            'grossAnnualIncome' => [
-                'present',
-                'nullable',
-                'numeric',
-            ],
-            'netMonthlyAmount' => [
-                'present',
-                'nullable',
-                'numeric',
-            ],
-        ];
+        return match (true) {
+            filled($this->netStandardPay) => $this->netStandardPay,
+            filled($this->netMonthlyAmount) => $this->netMonthlyAmount,
+            default => null
+        };
+    }
+
+    public function resolvePeriod(): ?Frequency
+    {
+        return match (true) {
+            filled($this->netStandardPay) => $this->incomePeriod,
+            filled($this->netMonthlyAmount) => Frequency::monthly(),
+            default => null
+        };
     }
 }

@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Incomes\Actions;
 use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormTraveller;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\IncomeAmounts\IncomeAmounts;
 
 class SaveIncomeDetails extends SaveIncomeAction
 {
@@ -16,24 +17,25 @@ class SaveIncomeDetails extends SaveIncomeAction
             return $traveller;
         }
 
-        $amountColumn = $traveller->income->kind_id === (string) Kinds\Income::rentalIncome()
-            ? 'investment_income'
-            : 'net_standard_pay';
-
         $traveller->income->update([
-            $amountColumn => $traveller->data->individualIncomeDetails->incomeAmount?->toFloat(),
             'income_period' => $traveller->data->individualIncomeDetails->incomePeriod?->value,
             'no_income_reason' => $traveller->data->individualIncomeDetails->noIncomeReason?->value,
             'additional_notes' => $traveller->data->individualIncomeDetails->additionalComments,
             'other_benefit_description' => $traveller->data->individualIncomeDetails->otherBenefitDescription,
         ]);
 
+        if (IncomeAmounts::make($traveller->income)->hasAmount()) {
+            $traveller->income->update([
+                IncomeAmounts::make($traveller->income)->column() => $traveller->data->individualIncomeDetails->incomeAmount?->toFloat(),
+            ]);
+        }
+
         return $traveller;
     }
 
     private function doesntRequireIncomeDetails(Income $income): bool
     {
-        return $income->isPrevious() || (! in_array($income->kind_id, [
+        return ! in_array($income->kind_id, [
             (string) Kinds\Income::otherIncome(),
             (string) Kinds\Income::workersCompensation(),
             (string) Kinds\Income::incomeProtectionPayment(),
@@ -57,6 +59,6 @@ class SaveIncomeDetails extends SaveIncomeAction
             (string) Kinds\Income::dividends(),
             (string) Kinds\Income::disabilitySupportPension(),
             (string) Kinds\Income::rentalIncome(),
-        ]));
+        ]);
     }
 }

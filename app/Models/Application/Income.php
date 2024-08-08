@@ -454,9 +454,15 @@ class Income extends Model
     protected function duration(): Attribute
     {
         return Attribute::make(
-            get: fn () => filled($this->start_date) && filled($this->end_date)
-                ? CarbonInterval::make($this->start_date->diff($this->end_date))
-                : CarbonInterval::years(0)
+            get: fn () => match (true) {
+                filled($this->start_date) && filled($this->end_date) => CarbonInterval::make(
+                    $this->start_date->diff($this->end_date)
+                ),
+                filled($this->start_date) && $this->isCurrent() => CarbonInterval::make(
+                    $this->start_date->diff(Date::now())
+                ),
+                default => CarbonInterval::years(0),
+            },
         );
     }
 }

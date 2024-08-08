@@ -9,6 +9,7 @@ use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormTraveller;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Support\IncomeAmounts\IncomeAmounts;
 
 class SaveIncomeBaseSalary extends SaveIncomeAction
 {
@@ -18,13 +19,9 @@ class SaveIncomeBaseSalary extends SaveIncomeAction
             return $traveller;
         }
 
-        $amountColumn = $traveller->income->isPAYGEmployment()
-            ? 'net_standard_pay'
-            : 'revenue';
-
         $traveller->income->update([
-            $amountColumn => $traveller->data->individualIncomeBaseSalary->netStandardPay?->toFloat(),
-            'income_period' => $traveller->data->individualIncomeBaseSalary->incomePeriod?->value,
+            IncomeAmounts::make($traveller->income)->column() => $traveller->data->individualIncomeBaseSalary->resolveAmount()?->toFloat(),
+            'income_period' => $traveller->data->individualIncomeBaseSalary->resolvePeriod(),
             'gross_annual_income' => $traveller->data->individualIncomeBaseSalary->grossAnnualIncome?->toFloat(),
             'net_monthly_amount' => $this->calculateNetMonthlyAmount($traveller->data),
         ]);

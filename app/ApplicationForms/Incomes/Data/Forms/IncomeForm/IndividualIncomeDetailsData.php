@@ -37,7 +37,7 @@ class IndividualIncomeDetailsData extends Data
     public static function fromIncome(Income $income): self
     {
         return new static(
-            incomeAmount: Money::makeWhen($income->net_standard_pay),
+            incomeAmount: Money::makeWhen($income->income_amount),
             incomePeriod: Frequency::tryFromNull($income->income_period),
             noIncomeReason: NoIncomeReason::tryFromNull($income->no_income_reason),
             additionalComments: $income->additional_notes ?: '',

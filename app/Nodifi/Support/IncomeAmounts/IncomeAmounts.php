@@ -50,7 +50,7 @@ final readonly class IncomeAmounts
             return Frequency::from($this->income->income_period);
         }
 
-        if (filled($this->income->net_monthly_amount) && blank($this->rawAmount())) {
+        if (filled($this->income->net_monthly_amount) && $this->hasAmount() && blank($this->rawAmount())) {
             return Frequency::monthly();
         }
 
@@ -119,13 +119,13 @@ final readonly class IncomeAmounts
         };
     }
 
+    public function hasAmount(): bool
+    {
+        return (bool) rescue(fn () => $this->column(), false);
+    }
+
     private function rawAmount(): ?float
     {
         return $this->income->getAttribute($this->column());
-    }
-
-    private function hasAmount(): bool
-    {
-        return (bool) rescue(fn () => $this->column(), false);
     }
 }
