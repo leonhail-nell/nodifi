@@ -9,6 +9,7 @@ use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\BalancedAmortisationCalculator;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -99,6 +100,70 @@ describe(BalancedAmortisationCalculator::class, function () {
             ->get(2)->amount->toEqual(Money::make(5_000));
     });
 
+    it('includes regular payment when aggregating when any of the payments include regular payment', function () {
+        test()->travelTo('2024-08-07');
+
+        $input = balancedAmortisationInput(
+            additionalPayments: collect([
+                new AdditionalPayment(
+                    period: 1,
+                    date: new CarbonImmutable('2025-09-07'),
+                    amount: Money::make(2_000),
+                    plusRegularPayment: true,
+                ),
+                new AdditionalPayment(
+                    period: 1,
+                    date: new CarbonImmutable('2025-09-07'),
+                    amount: Money::make(2_000),
+                    plusRegularPayment: false,
+                ),
+            ])
+        );
+
+        $calculator = new AmortisationCalculator(
+            input: $input,
+        );
+
+        expect($calculator->additionalPayments)
+            ->toHaveCount(1)
+            ->get(0)->period->toBe(1)
+            ->get(0)->date->toDateString()->toBe('2025-09-07')
+            ->get(0)->amount->toEqual(Money::make(4_000))
+            ->get(0)->plusRegularPayment->toBeTrue();
+    });
+
+    it('excludes regular payment when aggregating when all of the payments exclude regular payment', function () {
+        test()->travelTo('2024-08-07');
+
+        $input = balancedAmortisationInput(
+            additionalPayments: collect([
+                new AdditionalPayment(
+                    period: 1,
+                    date: new CarbonImmutable('2025-09-07'),
+                    amount: Money::make(2_000),
+                    plusRegularPayment: false,
+                ),
+                new AdditionalPayment(
+                    period: 1,
+                    date: new CarbonImmutable('2025-09-07'),
+                    amount: Money::make(2_000),
+                    plusRegularPayment: false,
+                ),
+            ])
+        );
+
+        $calculator = new AmortisationCalculator(
+            input: $input,
+        );
+
+        expect($calculator->additionalPayments)
+            ->toHaveCount(1)
+            ->get(0)->period->toBe(1)
+            ->get(0)->date->toDateString()->toBe('2025-09-07')
+            ->get(0)->amount->toEqual(Money::make(4_000))
+            ->get(0)->plusRegularPayment->toBeFalse();
+    });
+
     it('can aggregates additional payments in advance', function () {
         test()->travelTo('2024-08-01');
 
@@ -137,11 +202,11 @@ describe(BalancedAmortisationCalculator::class, function () {
 
         expect($calculator->schedule)
             ->get(2)->amount->toEqual(Money::make(2_000))
-            ->get(2)->runningBalance->toEqual(Money::make(77_453.12))
+            ->get(2)->runningBalance->toEqual(Money::make(78_532.64))
             ->get(5)->amount->toEqual(Money::make(6_079.52))
-            ->get(5)->runningBalance->toEqual(Money::make(69_214.56))
+            ->get(5)->runningBalance->toEqual(Money::make(70_294.08))
             ->get(8)->amount->toEqual(Money::make(2_000))
-            ->get(8)->runningBalance->toEqual(Money::make(65_055.52));
+            ->get(8)->runningBalance->toEqual(Money::make(66_135.04));
     });
 
     it('can aggregates additional payments in arrears', function () {
@@ -181,11 +246,11 @@ describe(BalancedAmortisationCalculator::class, function () {
 
         expect($calculator->schedule)
             ->get(2)->amount->toEqual(Money::make(2_000))
-            ->get(2)->runningBalance->toEqual(Money::make(78_555.20))
+            ->get(2)->runningBalance->toEqual(Money::make(79_654.40))
             ->get(5)->amount->toEqual(Money::make(6_099.20))
-            ->get(5)->runningBalance->toEqual(Money::make(70_257.60))
+            ->get(5)->runningBalance->toEqual(Money::make(71_356.80))
             ->get(8)->amount->toEqual(Money::make(2_000))
-            ->get(8)->runningBalance->toEqual(Money::make(66_059.20));
+            ->get(8)->runningBalance->toEqual(Money::make(67_158.40));
     });
 
     it('uses the correct amortisation strategy for arrears payments', function () {
@@ -231,6 +296,7 @@ function balancedAmortisationInput(
     Collection $additionalPayments = new Collection,
 ): Input {
     return new Input(
+        type: AmortisationCalculatorType::ChattelMortgageSSA,
         fundingAmount: Money::make(65_000),
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: Money::make(10_000),

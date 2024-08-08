@@ -8,6 +8,7 @@ use App\Calculators\StructuredPayments\AmortisationCalculator;
 use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -57,6 +58,7 @@ describe(AmortisationCalculator::class, function () {
 
     it('accounts for financed fees when calculating effective rate', function () {
         $input = new Input(
+            type: AmortisationCalculatorType::ChattelMortgageSSA,
             fundingAmount: Money::make(65_000),
             balloonMethod: FinancialMethod::Dollar,
             balloonAmount: Money::make(10_000),
@@ -250,7 +252,7 @@ describe(AmortisationCalculator::class, function () {
             ->toBeInstanceOf(InArrears::class);
     });
 
-    it('uses the correct amortisation strategy for aedvance payments', function () {
+    it('uses the correct amortisation strategy for advance payments', function () {
         test()->travelTo('2024-08-01');
 
         $input = StandardAmortisationInput(
@@ -260,6 +262,67 @@ describe(AmortisationCalculator::class, function () {
         expect(Amortise::forCalculator(new AmortisationCalculator($input)))
             ->toBeInstanceOf(InAdvance::class);
     });
+
+    it('can calculate figures for a novated lease payment in arrears', function () {
+        $input = new Input(
+            type: AmortisationCalculatorType::LeaseNovatedLease,
+            costOfGoodsSubjectToGst: Money::make(76_700),
+            balloonMethod: FinancialMethod::Dollar,
+            balloonAmount: Money::make(10_000),
+            brokerageAmount: Money::make(2_000),
+            annualInterestRate: 8.54,
+            paymentFrequency: PaymentFrequency::Monthly,
+            paymentTerm: PaymentTerm::inArrears(),
+            periods: 60,
+            totalGstFreeAmount: Money::make(0),
+            isCarLoan: true,
+            lctApplies: false,
+            isFuelEfficient: true,
+        );
+
+        expect(new AmortisationCalculator($input))
+            ->totalAmountPayable->toEqual(Money::make(100_564.60))
+            ->standardPayment->toEqual(Money::make(1_509.41))
+            ->effectiveRate->toFloat()->toBe(0.0953272)
+            ->repaymentExGst->toFloat()->toBe(1_509.41)
+            ->repaymentGstAmount->toFloat()->toBe(150.94)
+            ->repaymentTotalIncGst->toFloat()->toBe(1_660.35)
+            ->input->totalBalancePayable->toFloat()->toBe(84_370.00)
+            ->input->luxuryCarTax->toFloat()->toBe(0.00)
+            ->input->nonClaimableGst->toFloat()->toBe(1_336.00)
+            ->input->gstAmount->toFloat()->toBe(7_670.00);
+    });
+
+    it('can calculate figures for a novated lease payment in advance', function () {
+        $input = new Input(
+            type: AmortisationCalculatorType::LeaseNovatedLease,
+            costOfGoodsSubjectToGst: Money::make(76_700),
+            balloonMethod: FinancialMethod::Dollar,
+            balloonAmount: Money::make(10_000),
+            brokerageAmount: Money::make(2_000),
+            annualInterestRate: 8.54,
+            paymentFrequency: PaymentFrequency::Monthly,
+            paymentTerm: PaymentTerm::inAdvance(),
+            periods: 60,
+            totalGstFreeAmount: Money::make(0),
+            isCarLoan: true,
+            lctApplies: false,
+            isFuelEfficient: true,
+        );
+
+        expect(new AmortisationCalculator($input))
+            ->totalAmountPayable->toEqual(Money::make(99_925.00))
+            ->standardPayment->toEqual(Money::make(1_498.75))
+            ->effectiveRate->toFloat()->toBe(0.0956359)
+            ->repaymentExGst->toFloat()->toBe(1_498.75)
+            ->repaymentGstAmount->toFloat()->toBe(149.88)
+            ->repaymentTotalIncGst->toFloat()->toBe(1_648.63)
+            ->input->totalBalancePayable->toFloat()->toBe(84_370.00)
+            ->input->luxuryCarTax->toFloat()->toBe(0.00)
+            ->input->claimableGst->toFloat()->toBe(6_334.00)
+            ->input->nonClaimableGst->toFloat()->toBe(1_336.00)
+            ->input->gstAmount->toFloat()->toBe(7_670.00);
+    });
 });
 
 function standardAmortisationInput(
@@ -268,6 +331,7 @@ function standardAmortisationInput(
     PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
 ): Input {
     return new Input(
+        type: AmortisationCalculatorType::ChattelMortgageSSA,
         fundingAmount: Money::make(65_000),
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: Money::make(10_000),

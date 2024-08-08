@@ -39,6 +39,9 @@ abstract class Amortise
 
     protected RationalMoney $totalFinancedAmount;
 
+    /**
+     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
+     */
     public function __construct(
         protected AmortisationCalculator $calculator,
         public Collection $schedule = new Collection,
@@ -58,12 +61,12 @@ abstract class Amortise
             $calculator->hasAdditionalPayments() && $calculator->input->paymentTerm->isInArrears() => new Balanced\InArrears(
                 calculator: $calculator,
                 schedule: (new Standard\InArrears($calculator))->calculate(),
-                additionalPayments: $calculator->input->additionalPayments,
+                additionalPayments: $calculator->additionalPayments,
             ),
             $calculator->hasAdditionalPayments() && $calculator->input->paymentTerm->isInAdvance() => new Balanced\InAdvance(
                 calculator: $calculator,
                 schedule: (new Standard\InAdvance($calculator))->calculate(),
-                additionalPayments: $calculator->input->additionalPayments,
+                additionalPayments: $calculator->additionalPayments,
             ),
             $calculator->input->paymentTerm->isInArrears() => new Standard\InArrears($calculator),
             $calculator->input->paymentTerm->isInAdvance() => new Standard\InAdvance($calculator),
@@ -76,6 +79,9 @@ abstract class Amortise
 
     abstract protected function lastPayment(CarbonInterface $paymentDate): ScheduledPayment;
 
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>
+     */
     public function calculate(): Collection
     {
         foreach ($this->calculator->periods as $period => $date) {

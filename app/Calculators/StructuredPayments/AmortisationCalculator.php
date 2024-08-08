@@ -6,6 +6,7 @@ namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Brick\Math\BigRational;
@@ -21,7 +22,7 @@ class AmortisationCalculator
 
     public const int SCALE = 7;
 
-    /** @var \Illuminate\Support\Collection<\App\Calculators\StructuredPayments\Data\AdditionalPayment> */
+    /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment> */
     public Collection $additionalPayments;
 
     public BigDecimal $effectiveRate;
@@ -34,16 +35,21 @@ class AmortisationCalculator
 
     public CarbonPeriod $periods;
 
-    /** @var \Illuminate\Support\Collection<\App\Calculators\StructuredPayments\Data\ScheduledPayment> */
+    /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment> */
     public Collection $schedule;
 
     public Money $standardPayment;
 
     public Money $totalAmountPayable;
 
-    /**
-     * @param \Illuminate\Support\Collection<\App\Calculators\StructuredPayments\Data\AdditionalPayment>
-     */
+    // (Novated) Lease-specific properties
+    public Money $repaymentExGst;
+
+    public Money $repaymentGstAmount;
+
+    public Money $repaymentTotalIncGst;
+    // End (Novated) Lease-specific properties
+
     public function __construct(
         public Input $input,
         public Money $balancedPayment = new Money(0),
@@ -54,6 +60,7 @@ class AmortisationCalculator
         $this->calculateEffectiveRate();
         $this->calculateTotalAmountPayable();
         $this->calculateAmortisationSchedule();
+        $this->calculateNovatedLeaseFields();
     }
 
     public function hasAdditionalPayments(): bool
@@ -71,6 +78,7 @@ class AmortisationCalculator
                 amount: $payments->reduce(
                     fn (Money $carry, AdditionalPayment $payment) => $carry->plus($payment->amount), Money::make(0)
                 ),
+                plusRegularPayment: $payments->filter->plusRegularPayment->isNotEmpty(),
             ))
             ->values();
     }
@@ -99,6 +107,21 @@ class AmortisationCalculator
         $this->effectiveRate = BigRational::of($rate)
             ->multipliedBy($this->input->paymentFrequency->annualMultiplier())
             ->toScale(self::SCALE, RoundingMode::HALF_EVEN);
+    }
+
+    private function calculateNovatedLeaseFields(): void
+    {
+        if ($this->input->type !== AmortisationCalculatorType::LeaseNovatedLease) {
+            $this->repaymentExGst = Money::make(0);
+            $this->repaymentGstAmount = Money::make(0);
+            $this->repaymentTotalIncGst = Money::make(0);
+
+            return;
+        }
+
+        $this->repaymentExGst = $this->balancedPayment;
+        $this->repaymentGstAmount = $this->balancedPayment->multipliedBy(Input::GST_MULTIPLIER);
+        $this->repaymentTotalIncGst = $this->repaymentExGst->plus($this->repaymentGstAmount);
     }
 
     private function calculateRepaymentPeriods()

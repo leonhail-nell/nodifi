@@ -11,6 +11,10 @@ use Illuminate\Support\Collection;
 
 abstract class AmortiseWithAdditionalPayments extends Amortise
 {
+    /**
+     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
+     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment>  $schedule
+     */
     public function __construct(
         protected AmortisationCalculator $calculator,
         public Collection $schedule,
@@ -19,6 +23,9 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
         parent::__construct($calculator, $schedule);
     }
 
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>
+     */
     public function calculate(): Collection
     {
         return $this->schedule->map(function (ScheduledPayment $payment) {

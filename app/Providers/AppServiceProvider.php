@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Http\Controllers\EmailController;
+use App\Nodifi\Money\Money;
 use App\Nodifi\NodifiData;
 use App\Nodifi\SMS\SendSMS;
 use Carbon\CarbonImmutable;
@@ -81,6 +82,11 @@ class AppServiceProvider extends ServiceProvider
             $mappingFn = $mappingFn ?: fn ($value) => $value;
 
             return $this->has($key) ? $mappingFn($this->input($key)) : Optional::create();
+        });
+
+        Request::macro('money', function (string $key) {
+            /** @var \Illuminate\Http\Request $this */
+            return Money::make($this->input($key));
         });
     }
 

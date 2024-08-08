@@ -15,6 +15,9 @@ final class Output extends Data
     public readonly Money $totalRepayments;
     public readonly Money $totalInterestPayable;
 
+    /**
+     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
+     */
     public function __construct(
         public readonly float $effectiveRate,
         public readonly float $effectiveInterestRate,

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Data;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Calculators\StructuredPayments\Requests\CalculateStructuredPaymentsRequest;
 use App\Enums\FinancialMethod;
@@ -18,7 +19,7 @@ use Illuminate\Support\Collection;
 
 final readonly class Input
 {
-    private const float GST_MULTIPLIER = 0.1;
+    public const float GST_MULTIPLIER = 0.1;
 
     private const float ITC_MULTIPLIER = 0.25;
 
@@ -50,7 +51,26 @@ final readonly class Input
 
     public Term $term;
 
+    // Lease / Novated Lease calculated values
+    public Money $claimableGst;
+
+    public Money $gstAmount;
+
+    public Money $luxuryCarTax;
+
+    public Money $luxuryCarTaxThreshold;
+
+    public Money $nonClaimableGst;
+
+    public Money $totalBalancePayable;
+    // End Lease / Novated Lease calculated values
+
+    /**
+     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment>  $additionalPayments
+     */
     public function __construct(
+        public AmortisationCalculatorType $type,
+
         float $annualInterestRate = 0,
         float $balloonPercentage = 0,
         float $brokeragePercentage = 0,
@@ -80,10 +100,24 @@ final readonly class Input
         public FinancialMethod $brokerageMethod = FinancialMethod::Dollar,
         public Money $brokerageAmount = new Money(0),
 
+        // Lease / Novated Lease inputs
+        public Money $costOfGoodsSubjectToGst = new Money(0),
+        public Money $totalGstFreeAmount = new Money(0),
+        public bool $isCarLoan = false,
+        public bool $lctApplies = false,
+        public bool $isFuelEfficient = false,
+
         public Collection $additionalPayments = new Collection,
     ) {
         $this->balloonPercentage = BigDecimal::of($balloonPercentage);
         $this->brokeragePercentage = BigDecimal::of($brokeragePercentage);
+
+        // (Novated) Lease-specific calculations
+        $this->calculateLeaseInputs();
+        $this->calculateNonClaimableGst();
+        $this->calculateLuxuryCarTax();
+        $this->calculateTotalBalancePayable();
+        // End (Novated) Lease-specific calculations
 
         $this->calculateTerm();
         $this->calculateInterestRates($annualInterestRate);
@@ -103,6 +137,7 @@ final readonly class Input
     public static function fromCalculateStructuredPaymentsRequest(CalculateStructuredPaymentsRequest $request)
     {
         return new self(
+            type: $request->enum('type', AmortisationCalculatorType::class),
             annualInterestRate: $request->float('wholesaleRate'),
             balloonPercentage: $request->float('balloon.percentage'),
             brokeragePercentage: $request->float('brokerage.percentage'),
@@ -123,6 +158,11 @@ final readonly class Input
             brokerageMethod: $request->enum('brokerage.method', FinancialMethod::class),
             brokerageAmount: Money::make($request->float('brokerage.amount')),
             additionalPayments: $request->collect('structuredPayments')->map(AdditionalPayment::fromArray(...)),
+            costOfGoodsSubjectToGst: $request->money('purchaseAmount'),
+            totalGstFreeAmount: $request->money('gstFreeAmount'),
+            isCarLoan: $request->boolean('isCarLoan'),
+            lctApplies: $request->boolean('lctApplies'),
+            isFuelEfficient: $request->boolean('fuelEfficient'),
         );
     }
 
@@ -171,13 +211,18 @@ final readonly class Input
 
     private function calculateFinancedAmount(): void
     {
-        $this->financedAmountExBrokerage = $this->fundingAmount
-            ->add(
-                $this->payoutAmount,
-                $this->financedFees,
-            )
-            ->minus($this->depositAmount)
-            ->minus($this->tradeInAmount);
+        $this->financedAmountExBrokerage = match ($this->type) {
+            AmortisationCalculatorType::LeaseNovatedLease => $this->totalBalancePayable->minus(
+                $this->claimableGst
+            ),
+            default => $this->fundingAmount
+                ->add(
+                    $this->payoutAmount,
+                    $this->financedFees,
+                )
+                ->minus($this->depositAmount)
+                ->minus($this->tradeInAmount)
+        };
     }
 
     private function calculateInterestRates(float $annualInterestRate): void
@@ -207,6 +252,63 @@ final readonly class Input
         };
     }
 
+    private function calculateLeaseInputs(): void
+    {
+        if ($this->type !== AmortisationCalculatorType::LeaseNovatedLease) {
+            $this->claimableGst = Money::make(0);
+            $this->gstAmount = Money::make(0);
+
+            return;
+        }
+
+        $this->claimableGst = Money::make(config('calculators.amortisation.novated_lease.claimable_gst'));
+        $this->gstAmount = $this->costOfGoodsSubjectToGst->toRational()->dividedBy(10)->toMoney();
+    }
+
+    private function calculateLuxuryCarTax(): void
+    {
+        $this->luxuryCarTaxThreshold = Money::make(
+            $this->isFuelEfficient
+                ? config('calculators.amortisation.novated_lease.fuel_efficient_limit')
+                : config('calculators.amortisation.novated_lease.non_fuel_efficient_limit')
+        );
+
+        if (! $this->lctApplies) {
+            $this->luxuryCarTax = Money::make(0);
+
+            return;
+        }
+
+        $costOfGoodsIncGst = $this->costOfGoodsSubjectToGst->plus($this->gstAmount);
+
+        if ($costOfGoodsIncGst->isLessThanOrEqualTo($this->luxuryCarTaxThreshold)) {
+            $this->luxuryCarTax = Money::make(0);
+
+            return;
+        }
+
+        $this->luxuryCarTax = $costOfGoodsIncGst
+            ->minus($this->luxuryCarTaxThreshold)
+            ->toRational()
+            ->dividedBy(1.1)
+            ->multipliedBy(0.33)
+            ->toMoney();
+    }
+
+    private function calculateNonClaimableGst(): void
+    {
+        if (! $this->isCarLoan) {
+            $this->nonClaimableGst = Money::make(0);
+
+            return;
+        }
+
+        $this->nonClaimableGst = Money::max(
+            $this->gstAmount->minus($this->claimableGst),
+            Money::make(0)
+        );
+    }
+
     private function calculateTerm(): void
     {
         $this->term = Term::fromPeriods(
@@ -215,5 +317,20 @@ final readonly class Input
             $this->paymentFrequency,
             $this->paymentTerm
         );
+    }
+
+    private function calculateTotalBalancePayable(): void
+    {
+        if ($this->type !== AmortisationCalculatorType::LeaseNovatedLease) {
+            $this->totalBalancePayable = Money::make(0);
+
+            return;
+        }
+
+        $this->totalBalancePayable = $this->costOfGoodsSubjectToGst
+            ->plus($this->totalGstFreeAmount)
+            ->plus($this->luxuryCarTax)
+            ->plus($this->financedFees)
+            ->plus($this->gstAmount);
     }
 }

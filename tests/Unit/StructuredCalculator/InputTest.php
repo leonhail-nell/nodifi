@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\Data\Input;
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
@@ -13,6 +14,7 @@ uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
 describe(Input::class, function () {
     it('correctly calculates total financed amount', function () {
         expect(new Input(
+            type: AmortisationCalculatorType::ChattelMortgageSSA,
             fundingAmount: Money::make(65_000),
         ))
             ->financedAmountExBrokerage->toEqual(Money::make(65_000))
@@ -21,6 +23,7 @@ describe(Input::class, function () {
 
     it('accounts for deposit when calculating total financed amount', function () {
         expect(new Input(
+            type: AmortisationCalculatorType::ChattelMortgageSSA,
             fundingAmount: Money::make(65_000),
             depositAmount: Money::make(10_000),
         ))
@@ -30,6 +33,7 @@ describe(Input::class, function () {
 
     it('accounts for trade in when calculating total financed amount', function () {
         expect(new Input(
+            type: AmortisationCalculatorType::ChattelMortgageSSA,
             fundingAmount: Money::make(65_000),
             tradeInAmount: Money::make(9_000),
         ))
@@ -39,6 +43,7 @@ describe(Input::class, function () {
 
     it('accounts for payout when calculating total financed amount', function () {
         expect(new Input(
+            type: AmortisationCalculatorType::ChattelMortgageSSA,
             fundingAmount: Money::make(65_000),
             payoutAmount: Money::make(5_000),
         ))
@@ -48,6 +53,7 @@ describe(Input::class, function () {
 
     it('accounts for financed fees when calculating total financed amount', function () {
         expect(new Input(
+            type: AmortisationCalculatorType::ChattelMortgageSSA,
             fundingAmount: Money::make(65_000),
             financedFees: Money::make(250),
         ))
@@ -94,6 +100,70 @@ describe(Input::class, function () {
             ->balloon->percentage->toFloat()->toEqual(0.1491424)
             ->balloonExInterest->toEqual(Money::make(9_929.34));
     });
+
+    it('can calculate novated lease inputs for a non-fuel efficient car where lct applies', function () {
+        expect(new Input(
+            type: AmortisationCalculatorType::LeaseNovatedLease,
+            costOfGoodsSubjectToGst: Money::make(100_000),
+            totalGstFreeAmount: Money::make(0),
+            isCarLoan: true,
+            lctApplies: true,
+            isFuelEfficient: false,
+        ))
+            ->financedAmountExBrokerage->toEqual(Money::make(112_495.90))
+            ->gstAmount->toEqual(Money::make(10_000))
+            ->luxuryCarTax->toEqual(Money::make(8_829.90))
+            ->nonClaimableGst->toEqual(Money::make(3_666.00))
+            ->totalBalancePayable->toEqual(Money::make(118_829.90));
+    });
+
+    it('can calculate novated lease inputs for a non-fuel efficient car where lct does not apply', function () {
+        expect(new Input(
+            type: AmortisationCalculatorType::LeaseNovatedLease,
+            costOfGoodsSubjectToGst: Money::make(80_000),
+            totalGstFreeAmount: Money::make(0),
+            isCarLoan: true,
+            lctApplies: false,
+            isFuelEfficient: false,
+        ))
+            ->financedAmountExBrokerage->toEqual(Money::make(81_666))
+            ->gstAmount->toEqual(Money::make(8_000))
+            ->luxuryCarTax->toEqual(Money::make(0))
+            ->nonClaimableGst->toEqual(Money::make(1_666))
+            ->totalBalancePayable->toEqual(Money::make(88_000));
+    });
+
+    it('can calculate novated lease inputs for a efficient car where lct applies', function () {
+        expect(new Input(
+            type: AmortisationCalculatorType::LeaseNovatedLease,
+            costOfGoodsSubjectToGst: Money::make(90_000),
+            totalGstFreeAmount: Money::make(0),
+            isCarLoan: true,
+            lctApplies: true,
+            isFuelEfficient: true,
+        ))
+            ->financedAmountExBrokerage->toEqual(Money::make(94_949.90))
+            ->gstAmount->toEqual(Money::make(9_000))
+            ->luxuryCarTax->toEqual(Money::make(2_283.90))
+            ->nonClaimableGst->toEqual(Money::make(2_666))
+            ->totalBalancePayable->toEqual(Money::make(101_283.90));
+    });
+
+    it('can calculate novated lease inputs for a efficient car where lct does not apply', function () {
+        expect(new Input(
+            type: AmortisationCalculatorType::LeaseNovatedLease,
+            costOfGoodsSubjectToGst: Money::make(75_000),
+            totalGstFreeAmount: Money::make(0),
+            isCarLoan: true,
+            lctApplies: false,
+            isFuelEfficient: true,
+        ))
+            ->financedAmountExBrokerage->toEqual(Money::make(76_166))
+            ->gstAmount->toEqual(Money::make(7_500))
+            ->luxuryCarTax->toEqual(Money::make(0))
+            ->nonClaimableGst->toEqual(Money::make(1_166))
+            ->totalBalancePayable->toEqual(Money::make(82_500));
+    });
 });
 
 function inputStructuredInput(
@@ -101,6 +171,7 @@ function inputStructuredInput(
     PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
 ): Input {
     return new Input(
+        type: AmortisationCalculatorType::ChattelMortgageSSA,
         fundingAmount: Money::make(65_000),
         balloonAmount: Money::make(10_000),
         brokerageAmount: Money::make(2_000),
