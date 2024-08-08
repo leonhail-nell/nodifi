@@ -129,4 +129,59 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->has('schedule', 60)
             );
     });
+
+    it('calculates a novated lease and returns values greater than 0', function () {
+        test()->travelTo('2024-07-30');
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        $isGreaterThanZero = fn (string $value) => is_numeric($value) && (int) $value > 0;
+
+        postJson(route('api.v2.calculators.structured-payments', [
+            'name' => 'Novated Lease',
+            'type' => AmortisationCalculatorType::LeaseNovatedLease->value,
+            'estimatedSettlementDate' => '2024-07-30',
+            'purchaseAmount' => 150_000,
+            'paymentTerms' => PaymentTerm::inArrears()->value,
+            'loanReason' => '',
+            'term' => 60,
+            'paymentFrequency' => Frequency::monthly()->value,
+            'lctApplies' => true,
+            'fuelEfficient' => true,
+            'isCarLoan' => true,
+            'wholesaleRate' => 6.00,
+            'balloon' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => '',
+                'percentage' => '',
+            ],
+            'brokerage' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => '',
+                'percentage' => '',
+            ],
+        ]))
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->where('effectiveRate', $isGreaterThanZero)
+                ->where('effectiveInterestRate', $isGreaterThanZero)
+                ->where('totalRepayments.value', $isGreaterThanZero)
+                ->where('totalInterestPayable.value', $isGreaterThanZero)
+                ->where('amountFinancedExBrokerage.value', $isGreaterThanZero)
+                ->where('amountFinancedIncBrokerage.value', $isGreaterThanZero)
+                ->where('totalAmountFinanced.value', $isGreaterThanZero)
+                ->where('regularPayment.value', $isGreaterThanZero)
+                ->where('totalAmountFinancedExBrokerage.value', $isGreaterThanZero)
+                ->where('totalAmountFinancedIncBrokerage.value', $isGreaterThanZero)
+                ->where('repaymentExGst.value', $isGreaterThanZero)
+                ->where('repaymentGstAmount.value', $isGreaterThanZero)
+                ->where('repaymentTotalIncGst.value', $isGreaterThanZero)
+                ->where('totalBalancePayable.value', $isGreaterThanZero)
+                ->where('claimableGst.value', $isGreaterThanZero)
+                ->where('luxuryCarTax.value', $isGreaterThanZero)
+                ->where('nonClaimableGst.value', $isGreaterThanZero)
+                ->where('gstAmount.value', $isGreaterThanZero)
+                ->has('schedule', 60)
+            );
+    });
 });
