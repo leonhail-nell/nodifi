@@ -66,8 +66,6 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             $data = array_filter(Arr::add($data, 'OwnerId', $ownerId));
         }
 
-        ray($data);
-
         try {
             Log::info('Push Lead to NodifiCRM', ['data' => $data]);
             $response = $salesforce->sobjects('Lead', [

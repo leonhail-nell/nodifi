@@ -48,7 +48,7 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
         Log::info('Syncing Introducer Account', $accountData);
 
         $response = $this->introducer->AccountId ?
-                       $salesforce->sobjects("Account/{$this->introducer->AccountId}", ['method' => 'PUT', 'body' => $accountData]) :
+                       $salesforce->sobjects("Account/{$this->introducer->AccountId}", ['method' => 'PATCH', 'body' => $accountData]) :
                        $salesforce->sobjects('Account', ['method' => 'POST', 'body' => $accountData]);
 
         throw_unless($response['success'], new RuntimeException('Failed to Create or Update Company Account'));
@@ -70,7 +70,7 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
         Log::info('Syncing Introducer Contact', $contactData);
 
         $response = $this->introducer->ContactId ?
-             $salesforce->sobjects("Contact/{$this->introducer->ContactId}", ['method' => 'PUT', 'body' => $contactData]) :
+             $salesforce->sobjects("Contact/{$this->introducer->ContactId}", ['method' => 'PATCH', 'body' => $contactData]) :
              $salesforce->sobjects('Contact', ['method' => 'POST', 'body' => $contactData]);
 
         throw_unless($response['success'], new RuntimeException('Failed to Create or Update Contact'));
