@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -48,4 +50,49 @@ it('returns the assets and liabilities index payload', function () {
             'primary.vehicles.rows.0.details1',
             'Motor Vehicle'
         );
+});
+
+it('resolves the liabilitys paid out status', function () {
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    AddApplicationPart::make($application)
+        ->add($primary = Person::factory()->create())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    FinancialObject::empty()
+        ->addAsset(Asset::factory()->create([
+            'kind_id' => (string) Kinds\Asset::motorVehicle(),
+        ]))
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'to_be_paid_out' => YesNo::No->value,
+            ])
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    FinancialObject::empty()
+        ->addAsset(Asset::factory()->create([
+            'kind_id' => (string) Kinds\Asset::motorVehicle(),
+        ]))
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'to_be_paid_out' => YesNo::Yes->value,
+            ])
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.assets-liabilities.index', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJsonPath('primary.vehicles.rows.0.toBePaidOut', false)
+        ->assertJsonPath('primary.vehicles.rows.1.toBePaidOut', true);
 });

@@ -51,7 +51,7 @@ class IndexRowData extends Data
             borrowed: Money::make($financialObject->liabilities->sum->amount_financed),
             owing: Money::make($financialObject->liabilities->sum->amount_owing),
             monthlyExpense: Money::make(0)->add(...$financialObject->expenses->map->monthly_amount),
-            toBePaidOut: $financialObject->liabilities->filter->to_be_paid_out->isNotEmpty(),
+            toBePaidOut: $financialObject->liabilities->filter->isToBePaidOut()->isNotEmpty(),
         );
     }
 
