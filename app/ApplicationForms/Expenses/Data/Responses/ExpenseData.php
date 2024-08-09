@@ -26,7 +26,7 @@ class ExpenseData extends Data
         public DataCollection $assignedPeople,
         public string $owner,
         public Money $amount,
-        public Frequency $frequency,
+        public ?Frequency $frequency,
         public Money $monthlyAmount,
     ) {}
 
@@ -39,7 +39,7 @@ class ExpenseData extends Data
             owner: $expense->people->map->display_name->join(' and '),
             assignedPeople: PersonData::collection($expense->people),
             amount: Money::make($expense->payment_amount ?: 0),
-            frequency: Frequency::from($expense->payment_frequency),
+            frequency: Frequency::whenFilled($expense->payment_frequency),
             monthlyAmount: $expense->monthly_amount
         );
     }

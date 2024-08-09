@@ -2,7 +2,9 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use RuntimeException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -81,5 +83,20 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Expense extends Kind
 {
-    //
+    public function toResidentialSituation(): ResidentialSituation
+    {
+        return match (true) {
+            $this->isMortgageOwnerOccupied() => ResidentialSituation::mortgageOwnerOccupied(),
+            $this->isOwnOutright() => ResidentialSituation::ownOutright(),
+            $this->isEmployerProvided() => ResidentialSituation::employerProvided(),
+            $this->isRenterAgent() => ResidentialSituation::renterAgent(),
+            $this->isRenterPrivate() => ResidentialSituation::renterPrivate(),
+            $this->isLivingWithParents() => ResidentialSituation::livingWithParents(),
+            $this->isBoarder() => ResidentialSituation::boarder(),
+            default => throw new RuntimeException(sprintf(
+                'Unsupported mapping to residential situation from expense kind `%s`.',
+                $this->value
+            ))
+        };
+    }
 }

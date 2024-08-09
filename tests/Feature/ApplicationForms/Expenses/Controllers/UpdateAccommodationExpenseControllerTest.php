@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\ResidentialSituation;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -22,9 +24,7 @@ beforeEach(function () {
 
     Passport::actingAs($this->actor);
 
-    $this->expense = Expense::factory()
-        ->for($this->application)
-        ->create();
+    $this->expense = Expense::factory()->for($this->application)->create();
 });
 
 it('updates an expense', function () {
@@ -242,4 +242,37 @@ it('sets the kind if its null', function () {
     )->assertOk();
 
     expect($this->expense->refresh())->kind_id->toBe(Kinds\Expense::boarder()->value);
+});
+
+it('saves the residential situation', function () {
+    $occupancy = Occupancy::factory()->withAddress()->create();
+
+    $person = Person::factory()->for($this->application)->create();
+    $occupancy->person()->associate($person)->save();
+    $this->expense->people()->save($person);
+    $this->expense->address()->associate($occupancy->address)->save();
+
+    patchJson(
+        uri: route('api.v2.applications.forms.expenses.accommodation.update', [
+            'application' => $this->application->guid,
+            'expense' => $this->expense->id,
+        ]),
+        data: [
+            'kind' => Kinds\Expense::boarder()->value,
+        ]
+    )->assertOk();
+
+    expect($occupancy->refresh()->residential_situation)->toBe(ResidentialSituation::boarder()->value);
+});
+
+it('saves the residential situation when the occupancy does not exist', function () {
+    patchJson(
+        uri: route('api.v2.applications.forms.expenses.accommodation.update', [
+            'application' => $this->application->guid,
+            'expense' => $this->expense->id,
+        ]),
+        data: [
+            'kind' => Kinds\Expense::boarder()->value,
+        ]
+    )->assertOk();
 });

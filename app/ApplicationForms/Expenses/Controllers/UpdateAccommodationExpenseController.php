@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Expenses\Controllers;
 
 use App\ApplicationForms\Data\Models\UpdateExpenseData;
+use App\ApplicationForms\Data\Models\UpdateOccupancyData;
 use App\ApplicationForms\Expenses\Concerns\FiltersExpenses;
 use App\ApplicationForms\Expenses\Data\Responses\ExpenseData;
 use App\ApplicationForms\Expenses\Requests\UpdateAccommodationExpenseRequest;
@@ -47,6 +48,16 @@ class UpdateAccommodationExpenseController
             );
         }
 
-        return ExpenseData::fromExpense($expense);
+        $occupancy = $expense->address?->occupancies?->first(fn ($occupancy) => $expense
+            ->people
+            ->pluck('id')
+            ->contains($occupancy->person_id)
+        );
+
+        $occupancy?->update(
+            UpdateOccupancyData::fromUpdateAccommodationExpenseRequest($request)->toArray()
+        );
+
+        return ExpenseData::fromExpense($expense->refresh());
     }
 }
