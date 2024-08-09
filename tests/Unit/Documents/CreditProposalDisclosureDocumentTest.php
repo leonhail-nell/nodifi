@@ -510,6 +510,10 @@ it('throws when theres no lender', function () {
 
     $application->loan->actualLender()->dissociate();
 
+    $application->creditProposalDisclosure->update([
+        'lender_name' => null,
+    ]);
+
     new CreditProposalDisclosureDocument(
         applicant: $application->refresh()->primaryApplicant(),
         application: $application,
@@ -606,6 +610,95 @@ it('throws when theres no cpd', function () {
     exception: DocumentGenerationFailed::class,
     exceptionCode: DocumentGenerationFailed::MISSING_DATA
 );
+
+it('maps the financier when the selected lender is a custom lender', function () {
+    $relationship = Relationship::make([
+        'Id' => 'asdf',
+        'Partner__c' => 'asdf',
+        'Associated_Account__c' => 'asdf',
+        'Nodifi_Username__c' => 'PLAN.070543',
+        'Contact_Name__c' => '',
+        'Contact_Email__c' => '',
+        'Contact_Email1__c' => '',
+        'Contact_Mobile1__c' => '',
+        'ACR_Number__c' => '656565',
+        'Credit_Rep_or_Employee__c' => 'Employee',
+        'Contractor_ABN__c' => '8877665599',
+        'rel_creditrep_lender1__c' => 'ANZ',
+        'rel_creditrep_lender2__c' => 'NAB',
+        'rel_creditrep_lender3__c' => 'CBA',
+        'rel_creditrep_lender4__c' => 'ING',
+        'rel_creditrep_lender5__c' => 'Pepper',
+        'rel_creditrep_lender6__c' => 'Liberty',
+        'CreatedDate' => '2023-10-17T03:30:41.000000Z',
+        'LastModifiedDate' => '2024-01-10T03:26:58.000000Z',
+        'IsDeleted' => false,
+    ]);
+
+    $partner = Partner::make([
+        'Id' => 'asdf',
+        'Name' => "Jane's Finance Pty Ltd",
+        'Legal_Entity_Name__c' => 'asdf',
+        'Legal_Entity_Name_Text__c' => 'Janes Finance Pty Ltd',
+        'Partner_ABN1__c' => '9988778899',
+        'Full_Address__c' => '123 Fake Street, ADELAIDE SA 5000 Australia',
+        'Partner_Phone__c' => '0400000000',
+        'Authorised_Officer_Email__c' => null,
+        'Registered_Business_Name__c' => 'Janes Finance',
+        'Credit_Authority_Type__c' => 'Australian Credit Licence',
+        'Credit_Authority_Number__c' => '321321',
+        'IDR_Contact_Email__c' => 'jane.finance@nodifi.com.au',
+        'IDR_Contact_Phone__c' => '1300123123',
+        'IDR_Full_Address__c' => '321 Fake Street, Netley, South Australia 5037',
+        'Licensee__c' => 'asdf',
+        'Licensee_ACL__c' => '390222',
+        'CR_Licensee_Lender_1__c' => null,
+        'CR_Licensee_Lender_2__c' => null,
+        'CR_Licensee_Lender_3__c' => null,
+        'CR_Licensee_Lender_4__c' => null,
+        'CR_Licensee_Lender_5__c' => null,
+        'CR_Licensee_Lender_6__c' => null,
+        'CR_Licensee_IDR_Phone__c' => null,
+        'CR_Licensee_IDR_Email__c' => null,
+        'Partner_Email__c' => null,
+        'InvTo_Address_L1__c' => '123 Fake Street',
+        'InvTo_Address_L2__c' => 'ADELAIDE SA 5000',
+        'Top_6_Lender_1__c' => 'CBA',
+        'Top_6_Lender_2__c' => 'NAB',
+        'Top_6_Lender_3__c' => 'Firstmac',
+        'Top_6_Lender_4__c' => 'Finance 1',
+        'Top_6_Lender_5__c' => 'Pepper',
+        'Top_6_Lender_6__c' => 'ING',
+        'Licensee_Top_6_1__c' => '',
+        'Licensee_Top_6_2__c' => '',
+        'Licensee_Top_6_3__c' => null,
+        'Licensee_Top_6_4__c' => null,
+        'Licensee_Top_6_5__c' => '',
+        'Licensee_Top_6_6__c' => '',
+        'Licensee_Name__c' => '',
+        'Licensee_ABN__c' => null,
+        'CreatedDate' => '2023-10-17T02:39:24.000000Z',
+        'LastModifiedDate' => '2024-01-10T05:00:13.000000Z',
+        'IsDeleted' => false,
+    ]);
+
+    $application = createValidApplication();
+
+    $application->loan->actualLender()->dissociate();
+
+    $application->creditProposalDisclosure->update([
+        'lender_name' => 'mickey money',
+    ]);
+
+    expect(
+        (new CreditProposalDisclosureDocument(
+            applicant: $application->primaryApplicant(),
+            application: $application,
+            relationship: $relationship,
+            partner: $partner
+        ))->data()
+    )->financier->toBe('Mickey Money');
+});
 
 function createValidApplication(): Application
 {

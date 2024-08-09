@@ -13,6 +13,7 @@ use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 
 class CreditProposalDisclosureDocument implements CanGeneratePdf, Document
 {
@@ -81,7 +82,7 @@ class CreditProposalDisclosureDocument implements CanGeneratePdf, Document
                 'email' => $applicant->email,
             ]),
 
-            'financier' => $this->application->loan->actualLender->name,
+            'financier' => $this->application->loan->actualLender->name ?? Str::title($this->application->creditProposalDisclosure?->lender_name),
             'financedAmount' => $amountFinanced->toDollars(),
             'financeTerm' => $this->application->loan->quoted_term_months,
             'balloon' => Money::make($this->application->loan->quoted_balloon)->toDollars(),
@@ -108,7 +109,7 @@ class CreditProposalDisclosureDocument implements CanGeneratePdf, Document
         );
 
         throw_unless(
-            $this->application->loan->actualLender,
+            ($this->application->loan->actualLender || $this->application->creditProposalDisclosure?->lender_name),
             DocumentGenerationFailed::missingData(static::class, 'Application is missing actual lender')
         );
 
