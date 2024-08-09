@@ -69,7 +69,11 @@ final class IncomeSplit
 
     public function primarySplit(): int
     {
-        return $this->income->primary_income_split ?: 100;
+        if (is_null($this->income->primary_income_split)) {
+            return 100;
+        }
+
+        return $this->income->primary_income_split;
     }
 
     public function primarySplitAmount(): Money

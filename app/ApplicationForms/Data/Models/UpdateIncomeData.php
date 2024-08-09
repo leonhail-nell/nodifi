@@ -45,7 +45,11 @@ class UpdateIncomeData extends Data
                 fn ($value) => Money::make($value)->toFloat()
             ),
             'income_period' => $request->optional('income.frequency'),
-            'primary_income_split' => $request->optional('income.split.primary.percentage') ?: 100,
+            'primary_income_split' => match (true) {
+                $request->isForPrimaryPerson() => 100,
+                $request->isForSecondaryPerson() => 0,
+                default => $request->optional('income.split.primary.percentage') ?: 100,
+            },
         ]);
     }
 }

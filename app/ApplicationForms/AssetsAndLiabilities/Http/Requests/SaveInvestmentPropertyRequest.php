@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\AssetsAndLiabilities\Http\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
@@ -67,5 +68,17 @@ class SaveInvestmentPropertyRequest extends FormRequest implements HasOpenApiSch
                 application: $this->route('application')
             ),
         ];
+    }
+
+    public function isForPrimaryPerson(): bool
+    {
+        return $this->collect('assignedTo')->count() === 1
+            && Person::find($this->input('assignedTo.0'))->isPrimaryApplicant();
+    }
+
+    public function isForSecondaryPerson(): bool
+    {
+        return $this->collect('assignedTo')->count() === 1
+            && Person::find($this->input('assignedTo.0'))->isSecondaryPerson();
     }
 }

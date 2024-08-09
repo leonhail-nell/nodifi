@@ -255,3 +255,88 @@ it('saves income data when creating an income for the property', function () {
         ->kind_id->toBe((string) Kinds\Income::rentalIncome())
         ->income_situation->toBe((string) IncomeSituation::current());
 });
+
+it('saves an income to the primary person', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'liabilities' => [],
+            'assignedTo' => [
+                $this->primaryPerson->id,
+            ],
+            'income' => [
+                'start' => '2020-01-01',
+                'frequency' => (string) Frequency::weekly(),
+                'amount' => '400.00',
+                'split' => [
+                    'primary' => [
+                        'percentage' => 40,
+                    ],
+                ],
+            ],
+        ]
+    )
+        ->assertCreated()
+        ->assertJson([
+            'income' => [
+                'split' => [
+                    'splitRentalIncome' => false,
+                    'primaryPerson' => [
+                        'percentage' => 100,
+                        'amount' => [
+                            'value' => '400.00',
+                        ],
+                    ],
+                    'secondaryPerson' => [
+                        'percentage' => 0,
+                    ],
+                ],
+            ],
+        ]);
+});
+
+it('saves an income to the secondary person', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'liabilities' => [],
+            'assignedTo' => [
+                $this->secondaryPerson->id,
+            ],
+            'income' => [
+                'start' => '2020-01-01',
+                'frequency' => (string) Frequency::weekly(),
+                'amount' => '400.00',
+                'split' => [
+                    'primary' => [
+                        'percentage' => 40,
+                    ],
+                ],
+            ],
+        ]
+    )
+        ->assertCreated()
+        ->assertJson([
+            'income' => [
+                'split' => [
+                    'splitRentalIncome' => false,
+                    'primaryPerson' => [
+                        'percentage' => 0,
+                        'amount' => [
+                            'value' => '0.00',
+                        ],
+                    ],
+                    'secondaryPerson' => [
+                        'percentage' => 100,
+                        'amount' => [
+                            'value' => '400.00',
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+});
