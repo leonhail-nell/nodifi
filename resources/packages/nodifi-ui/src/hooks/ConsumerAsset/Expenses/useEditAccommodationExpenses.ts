@@ -18,6 +18,8 @@ export const useEditAccommodationExpenses = () => {
       client.patch(`applications/${application}/forms/expenses/accommodation/${expense}`, data),
     onSuccess: () => {
       queryClient.resetQueries({ queryKey: ['useAccommodationExpenses'] });
+      queryClient.resetQueries({ queryKey: ['useAddress'] });
+      queryClient.resetQueries({ queryKey: ['usePersonAddresses'] });
     },
   });
 };

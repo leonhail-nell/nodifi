@@ -17,6 +17,8 @@ export const useCreateInvestmentProperty = () => {
     onSuccess: () => {
       queryClient.resetQueries({ queryKey: ['useInvestmentProperty'] });
       queryClient.resetQueries({ queryKey: ['useAssetsAndLiabilities'] });
+      queryClient.resetQueries({ queryKey: ['useIncome'] });
+      queryClient.resetQueries({ queryKey: ['useIncomes'] });
     },
   });
 };
