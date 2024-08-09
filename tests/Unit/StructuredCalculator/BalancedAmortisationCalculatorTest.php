@@ -164,7 +164,7 @@ describe(BalancedAmortisationCalculator::class, function () {
             ->get(0)->plusRegularPayment->toBeFalse();
     });
 
-    it('can aggregates additional payments in advance', function () {
+    it('can calculate additional payments in advance', function () {
         test()->travelTo('2024-08-01');
 
         $input = balancedAmortisationInput(
@@ -209,7 +209,7 @@ describe(BalancedAmortisationCalculator::class, function () {
             ->get(8)->runningBalance->toEqual(Money::make(66_135.04));
     });
 
-    it('can aggregates additional payments in arrears', function () {
+    it('calculates additional payments in arrears', function () {
         test()->travelTo('2024-08-02');
 
         $input = balancedAmortisationInput(
@@ -251,6 +251,56 @@ describe(BalancedAmortisationCalculator::class, function () {
             ->get(5)->runningBalance->toEqual(Money::make(71_356.80))
             ->get(8)->amount->toEqual(Money::make(2_000))
             ->get(8)->runningBalance->toEqual(Money::make(67_158.40));
+    });
+
+    it('supports zero dollar additional payments', function () {
+        test()->travelTo('2024-08-01');
+
+        $input = balancedAmortisationInput(
+            paymentTerm: PaymentTerm::inAdvance(),
+            additionalPayments: collect([
+                new AdditionalPayment(
+                    period: 1,
+                    date: new CarbonImmutable('2024-08-01'),
+                    amount: Money::make(2_000),
+                ),
+                new AdditionalPayment(
+                    period: 3,
+                    date: new CarbonImmutable('2024-10-01'),
+                    amount: Money::make(0),
+                ),
+                new AdditionalPayment(
+                    period: 6,
+                    date: new CarbonImmutable('2025-01-01'),
+                    amount: Money::make(0),
+                    plusRegularPayment: true
+                ),
+                new AdditionalPayment(
+                    period: 9,
+                    date: new CarbonImmutable('2025-04-01'),
+                    amount: Money::make(2_000),
+                    plusRegularPayment: true
+                ),
+            ])
+        );
+
+        $calculator = new BalancedAmortisationCalculator(
+            input: $input,
+        );
+
+        expect($calculator)
+            ->totalAmountPayable->toEqual(Money::make(83_733.98))
+            ->balancedPayment->toEqual(Money::make(1_202.31));
+
+        expect($calculator->schedule)
+            ->get(0)->amount->toEqual(Money::make(2_000))
+            ->get(0)->runningBalance->toEqual(Money::make(81_733.98))
+            ->get(2)->amount->toEqual(Money::make(0))
+            ->get(2)->runningBalance->toEqual(Money::make(80_531.67))
+            ->get(5)->amount->toEqual(Money::make(1_202.31))
+            ->get(5)->runningBalance->toEqual(Money::make(76_924.74))
+            ->get(8)->amount->toEqual(Money::make(3_202.31))
+            ->get(8)->runningBalance->toEqual(Money::make(71_317.81));
     });
 
     it('uses the correct amortisation strategy for arrears payments', function () {

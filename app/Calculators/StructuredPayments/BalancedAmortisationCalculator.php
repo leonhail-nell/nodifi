@@ -25,14 +25,20 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
         $this->totalAmountPayable = $this->input->balloon->amount
             ->plus($this->balancedPayment->multipliedBy($this->periodCount))
             ->plus($this->balancedPayment)
-            ->plus($this->additionalPayments->reduce(
-                function (Money $carry, AdditionalPayment $additionalPayment) {
-                    return $additionalPayment->plusRegularPayment
-                        ? $carry->plus($additionalPayment->amount)
-                        : $carry->plus($additionalPayment->amount->minus($this->balancedPayment));
-                },
-                Money::make(0)
-            ));
+            ->plus($this->additionalPayments->reduce(function (Money $carry, AdditionalPayment $additionalPayment) {
+                return $additionalPayment->plusRegularPayment
+                    ? $carry->plus($additionalPayment->amount)
+                    : $carry->plus($additionalPayment->amount->minus($this->balancedPayment));
+            }, Money::make(0)))
+            // We must subtract a balanced payment amount for any $0 structured
+            // payment that excludes the calculated scheduled payment amount.
+            ->minus($this->additionalPayments->reduce(function (Money $carry, AdditionalPayment $additionalPayment) {
+                if ($additionalPayment->amount->isZero() && $additionalPayment->plusRegularPayment === false) {
+                    return $carry->plus($this->balancedPayment);
+                }
+
+                return $carry;
+            }, Money::make(0)));
     }
 
     /**
