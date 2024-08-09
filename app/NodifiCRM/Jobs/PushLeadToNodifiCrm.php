@@ -58,7 +58,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             SyncIntroducer::dispatchSync($introducer, $this->lead->application->owner);
 
             $data['IntroducerAccount__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup->id, $ownerId)), 'records.0.Id');
-            $data['IntroducerContact__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
+            $data['Introducer__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
         }
 
         // NodifiCX forms are always for a specific owner, so we set it, otherwise Salesforce handles the distribution.
