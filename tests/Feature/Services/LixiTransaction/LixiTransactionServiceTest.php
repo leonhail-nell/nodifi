@@ -873,7 +873,7 @@ dataset('missingPersonApplicantLeadDetailsProvider', function () {
                 '@Number' => '088123456',
             ]);
             Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.HomePhone', [
-                '@Number' => '0498765432',
+                '@Number' => '049876543',
             ]);
         }),
     ];
@@ -921,7 +921,7 @@ dataset('missingCompanyApplicantLeadDetailsProvider', function () {
                 '@Number' => '088123456',
             ]);
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.OfficePhone', [
-                '@Number' => '0498765432',
+                '@Number' => '049876543',
             ]);
         }),
     ];

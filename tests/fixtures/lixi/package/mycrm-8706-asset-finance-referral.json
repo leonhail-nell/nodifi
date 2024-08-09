@@ -1,0 +1,46 @@
+{
+  "Package": {
+    "@ProductionData": "Yes",
+    "Content": {
+      "Application": {
+        "@ProductionData": "Yes",
+        "@UniqueID": "Engagement-8706-AssetFinanceReferral",
+        "CompanyApplicant": [
+          {
+            "@ABN": "",
+            "@BusinessName": "",
+            "@CompanyName": "Predovic Quitzon",
+            "@UniqueID": "EntityId-384864",
+            "Contact": {
+              "@Email": "",
+              "ContactPerson": {
+                "@FirstName": "Maximo",
+                "@Surname": "Bahringer"
+              },
+              "OfficePhone": {
+                "@CountryCode": "AU",
+                "@Number": "61479991296"
+              }
+            }
+          }
+        ],
+        "DetailedComment": [
+          {
+            "Comment": ""
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@AmountRequested": 37000.0
+          }
+        ],
+        "SalesChannel": {
+          "Introducer": {
+            "@ContactName": "Jaiden Jerde",
+            "@IntroducerID": "jaiden.jerde@nodifi.test"
+          }
+        }
+      }
+    }
+  }
+}

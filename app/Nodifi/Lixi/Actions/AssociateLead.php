@@ -108,7 +108,7 @@ class AssociateLead extends LixiAction
             return true;
         }
 
-        return Str::of($phone)->toAustralianPhoneNumber()->length() !== 10;
+        return Str::of($phone)->toAustralianPhoneNumber(disallowMobile: false)->length() !== 10;
     }
 
     protected function contactNameMissing(): bool

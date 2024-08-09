@@ -44,3 +44,11 @@ it('correctly sets person part when application is individual', function () {
 
     expect($traveler->getApplication()->lead->person_1_part)->toBe(Part::applicant()->value);
 });
+
+it('handles company applicant only having a mobile office phone', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8706-asset-finance-referral')));
+
+    $this->invokeAction(AssociateLead::class, $traveler);
+})->throwsNoExceptions();
