@@ -41,6 +41,7 @@ import { isNumber, itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AddOutlined, CalendarMonth, DeleteOutlined, Tune } from '@mui/icons-material';
 import {
+  Alert,
   Button,
   Divider,
   FormControlLabel,
@@ -402,6 +403,11 @@ export const AmortisationCalculator = () => {
       </PageHeader>
 
       <PageContent isLoading={storedCalculatorIsFetching}>
+        <Alert severity="info" sx={{ marginBottom: 2 }}>
+          Please note this tool is in pilot release, changes in the loan calculator below will not update the
+          application. For more information please reach out to your BSM.
+        </Alert>
+
         <Stack
           direction="row"
           justifyContent="space-between"
@@ -468,7 +474,12 @@ export const AmortisationCalculator = () => {
                 </Grid>
 
                 <Grid xs={12} md={9}>
-                  <AmortisationCalculatorFundingRequirements type={type} control={control} trigger={trigger} />
+                  <AmortisationCalculatorFundingRequirements
+                    type={type}
+                    control={control}
+                    trigger={trigger}
+                    setValue={setValue}
+                  />
                 </Grid>
               </Grid>
             )}

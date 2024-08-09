@@ -2,7 +2,6 @@
 
 use App\Csp\NodifiPolicy;
 use App\Features\Integration;
-use App\Features\InternalUser;
 use App\Features\Scenario;
 use App\Features\TickNFlick;
 use App\Http\Controllers\Api\AccessibleGroupsController;
@@ -171,8 +170,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
             Route::get('applications/{application:guid}/loan-calculator', [ApplicationController::class, 'loanCalculator'])->name('applications.loan-calculator');
             Route::get('applications/{application:guid}/loan-calculator/amortisation-calculator', AmortisationCalculatorController::class)
-                ->name('applications.amortisation-calculator')
-                ->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
+                ->name('applications.amortisation-calculator');
             Route::get('applications/{application:guid}/documents', [ApplicationController::class, 'documents'])->name('applications.documents');
             Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
             Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');

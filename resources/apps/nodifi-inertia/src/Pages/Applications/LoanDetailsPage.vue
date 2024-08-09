@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ApplicationActions, GridItem, LoanDetailsForm, Logo, PageContainer, Tabs, Title } from '@/Components';
-import { useApplicationTabs, useSharedData } from '@/Composables';
+import { useApplicationTabs } from '@/Composables';
 import {
   ApplicationPages,
   FeesAndInsuranceRows,
@@ -20,8 +20,6 @@ import Button from 'primevue/button';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 import { computed, ref, toRefs } from 'vue';
-
-const sharedProps = useSharedData();
 
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
@@ -213,11 +211,7 @@ const LoanAmount = computed(() => ({
             <div class="flex flex-row gap-2">
               <Button label="Edit" @click="showDetailsForm = true" />
 
-              <Button
-                v-if="sharedProps.user.userSettings.internal"
-                label="Loan Calculator"
-                @click="handleClickLoanCalculator"
-              />
+              <Button label="Loan Calculator" @click="handleClickLoanCalculator" />
             </div>
           </div>
         </div>

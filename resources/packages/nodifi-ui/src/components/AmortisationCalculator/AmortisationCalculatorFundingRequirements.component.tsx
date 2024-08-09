@@ -5,24 +5,26 @@ import { itemExists } from '@/utils';
 import { Divider, FormHelperText, Stack, ToggleButton, Typography } from '@mui/material';
 import currency from 'currency.js';
 import { useCallback, useMemo } from 'react';
-import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
+import { Control, UseFormSetValue, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 
 export type AmortisationCalculatorFundingRequirementsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   type: TypeOfAmortisationCalculatorType;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
+  setValue: UseFormSetValue<AmortisationCalculatorFormSchemaType>;
 };
 
 export const AmortisationCalculatorFundingRequirements = ({
   control,
   type,
   trigger,
+  setValue,
 }: AmortisationCalculatorFundingRequirementsProps) => {
   const { errors } = useFormState({ control });
 
-  const [purchaseAmount, cashDeposit, tradeInAmount, payoutAmount] = useWatch({
+  const [purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, isCarLoan, lctApplies] = useWatch({
     control,
-    name: ['purchaseAmount', 'cashDeposit', 'tradeInAmount', 'payoutAmount'],
+    name: ['purchaseAmount', 'cashDeposit', 'tradeInAmount', 'payoutAmount', 'isCarLoan', 'lctApplies'],
   });
 
   const amountRequired = useMemo(
@@ -35,6 +37,19 @@ export const AmortisationCalculatorFundingRequirements = ({
       trigger('purchaseAmount');
     }
   }, [amountRequired, trigger]);
+
+  const handleChangeIsCarLoan = useCallback(() => {
+    setValue('lctApplies', false);
+    setValue('fuelEfficient', false);
+  }, [setValue]);
+
+  const purchaseAmountLabel = useMemo(
+    () =>
+      type === AmortisationCalculatorType.LeaseNovatedLease
+        ? 'Cost of Goods (subject to GST)'
+        : 'Cost of Goods Inc GST',
+    [type]
+  );
 
   return (
     <Stack divider={<Divider />} spacing={2}>
@@ -77,7 +92,7 @@ export const AmortisationCalculatorFundingRequirements = ({
 
       <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
         <Typography component={'label'} htmlFor={'purchaseAmount'} variant="body2">
-          Cost of Goods Inc GST
+          {purchaseAmountLabel}
         </Typography>
 
         <LayoutGridItem breakPoints={{ xs: 4 }}>
@@ -202,7 +217,7 @@ export const AmortisationCalculatorFundingRequirements = ({
           </Typography>
 
           <LayoutGridItem breakPoints={{ xs: 4 }}>
-            <ToggleButtonField control={control} name={'isCarLoan'} id={'isCarLoan'}>
+            <ToggleButtonField control={control} name={'isCarLoan'} id={'isCarLoan'} onChange={handleChangeIsCarLoan}>
               <ToggleButton value={false}>No</ToggleButton>
               <ToggleButton value={true}>Yes</ToggleButton>
             </ToggleButtonField>
@@ -210,10 +225,10 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([AmortisationCalculatorType.LeaseNovatedLease], type) && (
+      {itemExists([AmortisationCalculatorType.LeaseNovatedLease], type) && isCarLoan && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'lctApplies'} variant="body2">
-            LCT Applies
+            LCT Applies?
           </Typography>
 
           <LayoutGridItem breakPoints={{ xs: 4 }}>
@@ -225,10 +240,10 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([AmortisationCalculatorType.LeaseNovatedLease], type) && (
+      {itemExists([AmortisationCalculatorType.LeaseNovatedLease], type) && lctApplies && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'fuelEfficient'} variant="body2">
-            Fuel Efficient
+            Fuel Efficient?
           </Typography>
 
           <LayoutGridItem breakPoints={{ xs: 4 }}>
