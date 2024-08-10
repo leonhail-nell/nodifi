@@ -114,6 +114,15 @@ class Loan extends Model
         'lender_morris_loan_purpose',
         'lender_morris_credit_history',
         'lender_pepper_risk_tier',
+        'payout_quote',
+        'payout_expiry',
+        'actual_payout_amount',
+        'actual_other_bank_fees',
+        'origination_fee_financed',
+        'risk_fee_financed',
+        'ppsr_fee_financed',
+        'other_bank_fees_financed',
+        'bank_fees_financed',
     ];
 
     /**
@@ -197,6 +206,15 @@ class Loan extends Model
         'lender' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'payout_quote' => 'double',
+        'payout_expiry' => 'datetime',
+        'actual_payout_amount' => 'double',
+        'actual_other_bank_fees' => 'double',
+        'origination_fee_financed' => 'string',
+        'risk_fee_financed' => 'string',
+        'ppsr_fee_financed' => 'string',
+        'other_bank_fees_financed' => 'string',
+        'bank_fees_financed' => 'string',
     ];
 
     /*

@@ -57,6 +57,37 @@ class LoanSpecificDetailsRequest extends FormRequest
             'actual_ppsr_fee' => [
                 'numeric',
             ],
+            'payout_quote' => [
+                'numeric',
+                'nullable',
+            ],
+            'payout_expiry' => [
+                'date_format:Y-m-d',
+                'nullable',
+            ],
+            'actual_payout_amount' => [
+                'numeric',
+                'nullable',
+            ],
+            'actual_other_bank_fees' => [
+                'numeric',
+                'nullable',
+            ],
+            'origination_fee_financed' => [
+                'boolean',
+            ],
+            'risk_fee_financed' => [
+                'boolean',
+            ],
+            'ppsr_fee_financed' => [
+                'boolean',
+            ],
+            'other_bank_fees_financed' => [
+                'boolean',
+            ],
+            'bank_fees_financed' => [
+                'boolean',
+            ],
         ];
     }
 }

@@ -46,6 +46,15 @@ class Factory extends BaseFactory<App.Data.Applications.LoanData> {
       ppsrFee: MoneyDataFactory.create(),
       totalBankFees: MoneyDataFactory.create(),
       personalLoanReason: faker.lorem.paragraph(),
+      payoutQuote: MoneyDataFactory.create(),
+      payoutExpiry: null,
+      actualPayoutAmount: MoneyDataFactory.create(),
+      actualOtherBankFees: MoneyDataFactory.create(),
+      originationFeeFinanced: faker.datatype.boolean(),
+      riskFeeFinanced: faker.datatype.boolean(),
+      ppsrFeeFinanced: faker.datatype.boolean(),
+      otherBankFeesFinanced: faker.datatype.boolean(),
+      bankFeesFinanced: faker.datatype.boolean(),
     };
   }
 

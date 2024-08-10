@@ -35,6 +35,15 @@ class LoanSpecificDetails
             'sale_type',
             'personal_loan_reason',
             'actual_required_loan_amount',
+            'payout_quote',
+            'payout_expiry',
+            'actual_payout_amount',
+            'actual_other_bank_fees',
+            'origination_fee_financed',
+            'risk_fee_financed',
+            'ppsr_fee_financed',
+            'other_bank_fees_financed',
+            'bank_fees_financed',
         ]))->reject(fn ($data) => is_null($data))->toArray())->save();
     }
 }

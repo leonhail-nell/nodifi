@@ -14,6 +14,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
+use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -50,6 +51,15 @@ class LoanData extends Data
         public MoneyData $ppsrFee,
         public MoneyData $totalBankFees,
         public string $personalLoanReason,
+        public MoneyData $payoutQuote,
+        public ?DateTimeImmutable $payoutExpiry,
+        public MoneyData $actualPayoutAmount,
+        public MoneyData $actualOtherBankFees,
+        public bool $originationFeeFinanced,
+        public bool $riskFeeFinanced,
+        public bool $ppsrFeeFinanced,
+        public bool $otherBankFeesFinanced,
+        public bool $bankFeesFinanced,
     ) {}
 
     public static function fromLoan(Loan $loan): self
@@ -94,6 +104,15 @@ class LoanData extends Data
             MoneyData::from($loan->actual_ppsr_fee),
             MoneyData::from($totalBankFees),
             $loan->personal_loan_reason ?: '',
+            MoneyData::from($loan->payout_quote),
+            $loan->payout_expiry ?: null,
+            MoneyData::from($loan->actual_payout_amount),
+            MoneyData::from($loan->actual_other_bank_fees),
+            boolval($loan->origination_fee_financed),
+            boolval($loan->risk_fee_financed),
+            boolval($loan->ppsr_fee_financed),
+            boolval($loan->other_bank_fees_financed),
+            boolval($loan->bank_fees_financed),
         );
     }
 }

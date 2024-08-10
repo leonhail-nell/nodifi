@@ -710,6 +710,68 @@
                     "minLength": 0,
                     "maxLength": 255
                 },
+                "payout-quote": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "format": "double",
+                  "example": 20000.78
+                },
+                "payout-expiry": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
+                  "example": "2022-08-08 12:06:00"
+                },
+                "actual-payout-amount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "format": "double",
+                  "example": 555.44
+                },
+                "actual-other-bank-fees": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "format": "double",
+                  "example": 20000.44
+                },
+                "origination-fee-financed": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "risk-fee-financed": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "ppsr-fee-financed": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "other-bank-fees-financed": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "bank-fees-financed": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
                 "created-at": {
                     "type": "string",
                     "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",

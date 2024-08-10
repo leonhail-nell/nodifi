@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHttp } from '@/Composables';
 import { ApplicationInertia } from '@/Constants';
+import { formatDate } from '@/Services/string';
 import {
   NodifiEnumValuesAppLoanType,
   NodifiEnumValuesFrequency,
@@ -10,8 +11,10 @@ import {
 import { useForm } from '@inertiajs/vue3';
 import useVuelidate from '@vuelidate/core';
 import { helpers, required } from '@vuelidate/validators';
+import VueDatePicker from '@vuepic/vue-datepicker';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
+import Checkbox from 'primevue/checkbox';
 import Dialog from 'primevue/dialog';
 import Divider from 'primevue/divider';
 import Dropdown from 'primevue/dropdown';
@@ -58,6 +61,15 @@ const form = reactive({
   sale_type: props.loan.saleType,
   actual_required_loan_amount: Number(props.loan.requiredLoanAmount.value),
   personal_loan_reason: props.loan.personalLoanReason,
+  payout_quote: Number(props.loan.payoutQuote.value),
+  payout_expiry: props.loan.payoutExpiry ?? '',
+  actual_payout_amount: Number(props.loan.actualPayoutAmount.value),
+  actual_other_bank_fees: Number(props.loan.actualOtherBankFees.value),
+  origination_fee_financed: props.loan.originationFeeFinanced,
+  risk_fee_financed: props.loan.riskFeeFinanced,
+  ppsr_fee_financed: props.loan.ppsrFeeFinanced,
+  other_bank_fees_financed: props.loan.otherBankFeesFinanced,
+  bank_fees_financed: props.loan.bankFeesFinanced,
 });
 
 const v = useVuelidate(
@@ -458,6 +470,133 @@ onMounted(async () => {
           :min="0"
         />
       </div>
+      <div class="flex flex-col">
+        <p class="text-sm font-bold leading-6">Payout Quote</p>
+        <InputNumber
+          v-model="form.payout_quote"
+          type="text"
+          class="w-full"
+          mode="currency"
+          currency="AUD"
+          locale="en-AU"
+          :max="100000"
+          :min="0"
+        />
+      </div>
+      <div class="flex flex-col">
+        <p class="text-sm font-bold leading-6">Payout Expiry</p>
+        <VueDatePicker
+          id="nodifi-datepicker"
+          v-model="form.payout_expiry"
+          format="dd/MM/yyyy"
+          auto-apply
+          :enable-time-picker="false"
+          :min-date="new Date()"
+          @update:model-value="(value: string) => (form.payout_expiry = formatDate('yyyy-MM-dd', value))"
+        >
+        </VueDatePicker>
+      </div>
+      <div class="flex flex-col">
+        <p class="text-sm font-bold leading-6">Actual Payout Amount</p>
+        <InputNumber
+          v-model="form.actual_payout_amount"
+          type="text"
+          class="w-full"
+          mode="currency"
+          currency="AUD"
+          locale="en-AU"
+          :max="100000"
+          :min="0"
+        />
+      </div>
+      <div class="flex flex-col">
+        <p class="text-sm font-bold leading-6">Actual Other Bank Fee</p>
+        <InputNumber
+          v-model="form.actual_other_bank_fees"
+          type="text"
+          class="w-full"
+          mode="currency"
+          currency="AUD"
+          locale="en-AU"
+          :max="100000"
+          :min="0"
+        />
+      </div>
+      <div class="flex flex-row">
+        <Checkbox
+          class="mr-2"
+          @update:model-value="(value: boolean) => (form.origination_fee_financed = value)"
+          input-id="origination_fee_financed"
+          v-model="form.origination_fee_financed"
+          :binary="true"
+          :pt="{
+            input: {
+              class: 'w-6',
+            },
+          }"
+        />
+        <label for="origination_fee_financed" class="cursor-pointer leading-6">Origination Fee Financed </label>
+      </div>
+      <div class="flex flex-row">
+        <Checkbox
+          class="mr-2"
+          @update:model-value="(value: boolean) => (form.risk_fee_financed = value)"
+          input-id="risk_fee_financed"
+          v-model="form.risk_fee_financed"
+          :binary="true"
+          :pt="{
+            input: {
+              class: 'w-6',
+            },
+          }"
+        />
+        <label for="risk_fee_financed" class="cursor-pointer leading-6">Risk Fee Financed </label>
+      </div>
+      <div class="flex flex-row">
+        <Checkbox
+          class="mr-2"
+          @update:model-value="(value: boolean) => (form.ppsr_fee_financed = value)"
+          input-id="ppsr_fee_financed"
+          v-model="form.ppsr_fee_financed"
+          :binary="true"
+          :pt="{
+            input: {
+              class: 'w-6',
+            },
+          }"
+        />
+        <label for="ppsr_fee_financed" class="cursor-pointer leading-6">PPSR Fee Financed </label>
+      </div>
+      <div class="flex flex-row">
+        <Checkbox
+          class="mr-2"
+          @update:model-value="(value: boolean) => (form.other_bank_fees_financed = value)"
+          input-id="other_bank_fees_financed"
+          v-model="form.other_bank_fees_financed"
+          :binary="true"
+          :pt="{
+            input: {
+              class: 'w-6',
+            },
+          }"
+        />
+        <label for="other_bank_fees_financed" class="cursor-pointer leading-6">Other Bank Fees Financed </label>
+      </div>
+      <div class="flex flex-row">
+        <Checkbox
+          class="mr-2"
+          @update:model-value="(value: boolean) => (form.bank_fees_financed = value)"
+          input-id="bank_fees_financed"
+          v-model="form.bank_fees_financed"
+          :binary="true"
+          :pt="{
+            input: {
+              class: 'w-6',
+            },
+          }"
+        />
+        <label for="bank_fees_financed" class="cursor-pointer leading-6">Bank Fees Financed </label>
+      </div>
     </div>
     <template #footer>
       <Divider unstyled />
@@ -468,3 +607,10 @@ onMounted(async () => {
     </template>
   </Dialog>
 </template>
+<style scoped>
+#nodifi-datepicker {
+  --dp-border-radius: 6px;
+  --dp-input-padding: 0.65rem;
+  --dp-input-icon-padding: 12px;
+}
+</style>
