@@ -20,14 +20,14 @@ type AddOwnerOccupiedFormProps = {
 
 export const AddOwnerOccupiedForm = ({ liability, applicants, household = false }: AddOwnerOccupiedFormProps) => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application, person } = useParams();
   const { mutate: createOwnerOccupiedProperty } = useCreateOwnerOccupiedProperty();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema),
     defaultValues: {
-      assignedTo: [],
+      assignedTo: [person],
       value: '',
       ownedOutright: false,
       address: {

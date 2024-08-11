@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 export const individualIncomeRentalAssetDetailsFormSchema = z.object({
   individualIncomeRentalAssetDetails: z.object({
-    assignedTo: z.array(z.string()),
+    assignedTo: z.array(z.string()).min(1, { message: 'Assigned to is required' }),
     assetValue: z.string().transform(removeNonNumeric),
     ownedOutright: z.boolean().nullable(),
     liabilityDetails: z.array(

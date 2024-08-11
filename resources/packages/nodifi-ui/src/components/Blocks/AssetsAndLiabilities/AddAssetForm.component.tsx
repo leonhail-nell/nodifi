@@ -16,14 +16,14 @@ type AssetFormProps = {
 
 export const AddAssetForm = ({ kind, applicants, household = false }: AssetFormProps) => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application, person } = useParams();
   const { mutate: createAsset } = useCreateAsset();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetFormSchema),
     defaultValues: {
-      assignedTo: [],
+      assignedTo: [person],
       kind,
       value: '',
       financialInstitution: null,

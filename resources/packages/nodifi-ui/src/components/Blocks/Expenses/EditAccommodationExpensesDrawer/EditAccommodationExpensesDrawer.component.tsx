@@ -19,7 +19,11 @@ export const EditAccommodationExpensesDrawer = ({
   const [, close, isOpen] = useModal(Modal.EditAccommodationExpenses);
   const { application } = useParams();
   const { addNotification } = useNotifications();
-  const { control, handleSubmit } = useForm<EditAccommodationExpensesFormSchemaType>({
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<EditAccommodationExpensesFormSchemaType>({
     defaultValues: {
       kind: null,
       people: [],
@@ -115,6 +119,8 @@ export const EditAccommodationExpensesDrawer = ({
         <FieldWrapper
           label="Assigned to"
           fieldId="assignedTo"
+          error={!!errors.people}
+          errorMessage={errors.people?.message}
           renderField={() => (
             <CheckButtonField control={control} name={'people'}>
               {applicants.map((applicant) => (

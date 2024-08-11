@@ -1,4 +1,4 @@
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 import { incomeSplitFormSchema } from './IncomeSplitForm.schema';
@@ -31,6 +31,18 @@ export const editIncomeFormSchema = z
     z.object({
       propertyAddress: addressFieldFormSchema,
     })
-  );
+  )
+  .superRefine((data, ctx) => {
+    if (
+      data.kind === NodifiEnumKindsIncome.RentalIncome &&
+      data.individualIncomeRentalAssetDetails.assignedTo.length === 0
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Assigned to is required',
+        path: ['IndividualIncomeRentalAssetDetailsForm.assignedTo'],
+      });
+    }
+  });
 
 export type EditIncomeFormSchemaType = z.infer<typeof editIncomeFormSchema>;

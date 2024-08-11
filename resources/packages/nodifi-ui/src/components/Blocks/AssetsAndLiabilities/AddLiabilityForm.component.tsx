@@ -16,14 +16,14 @@ type AddLiabilityFormProps = {
 
 export const AddLiabilityForm = ({ kind, applicants, household = false }: AddLiabilityFormProps) => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application, person } = useParams();
   const { mutate: addLiability } = useCreateLiability();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesLiabilityFormSchema),
     defaultValues: {
-      assignedTo: [],
+      assignedTo: [person],
       kind,
       description: '',
       amountOwing: '',

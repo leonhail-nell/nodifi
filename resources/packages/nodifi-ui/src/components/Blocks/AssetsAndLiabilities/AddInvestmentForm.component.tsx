@@ -20,14 +20,14 @@ type AddInvestmentFormProps = {
 
 export const AddInvestmentForm = ({ liability, applicants, household = false }: AddInvestmentFormProps) => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application, person } = useParams();
   const { mutate: createInvestmentProperty } = useCreateInvestmentProperty();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesPropertyInvestmentFormSchema),
     defaultValues: {
-      assignedTo: [],
+      assignedTo: [person],
       value: '',
       address: {
         placeId: undefined,

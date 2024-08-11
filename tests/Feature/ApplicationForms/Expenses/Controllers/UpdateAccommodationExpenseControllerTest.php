@@ -62,6 +62,7 @@ it('partially updates data', function () {
             'expense' => $this->expense->id,
         ]),
         data: [
+            'kind' => Kinds\Expense::boarder()->value,
             'paymentAmount' => '123.45',
         ]
     )
@@ -101,6 +102,7 @@ it('sets the assigned people', function (
             'expense' => $this->expense->id,
         ]),
         data: [
+            'kind' => Kinds\Expense::boarder()->value,
             'people' => $updated,
         ]
     )->assertOk();
@@ -144,6 +146,7 @@ it('validates the assigning of people', function (
             'expense' => $this->expense->id,
         ]),
         data: [
+            'kind' => Kinds\Expense::boarder()->value,
             'people' => $updated,
         ]
     )
@@ -217,7 +220,9 @@ it('fails if the expense is not a valid kind', function () {
             'application' => $this->application->guid,
             'expense' => $this->expense->id,
         ]),
-        data: []
+        data: [
+            'kind' => Kinds\Expense::boarder()->value,
+        ]
     )
         ->assertBadRequest()
         ->assertValidationFields(

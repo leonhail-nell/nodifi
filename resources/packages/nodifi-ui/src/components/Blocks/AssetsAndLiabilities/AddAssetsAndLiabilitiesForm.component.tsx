@@ -25,14 +25,14 @@ export const AddAssetAndLiabilitiesForm = ({
   household = false,
 }: AddAssetAndLiabilityFormProps) => {
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application, person } = useParams();
   const { mutate: createAssetWithLiability } = useCreateAssetWithLiability();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),
     defaultValues: {
-      assignedTo: [],
+      assignedTo: [person],
       kind,
       value: '',
       description: '',

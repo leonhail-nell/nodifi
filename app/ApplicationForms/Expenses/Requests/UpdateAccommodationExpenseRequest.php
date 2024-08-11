@@ -20,6 +20,7 @@ class UpdateAccommodationExpenseRequest extends FormRequest implements HasOpenAp
     {
         return [
             'kind' => [
+                'required',
                 Rule::in([
                     Expense::boarder(),
                     Expense::employerProvided(),
@@ -34,6 +35,7 @@ class UpdateAccommodationExpenseRequest extends FormRequest implements HasOpenAp
                 'min:0',
             ],
             'paymentFrequency' => [
+                'nullable',
                 Rule::in([
                     Frequency::weekly(),
                     Frequency::fortnightly(),
@@ -43,6 +45,7 @@ class UpdateAccommodationExpenseRequest extends FormRequest implements HasOpenAp
             ],
             'people' => [
                 'array',
+                'min:1',
                 'max:2',
             ],
             'people.*' => [
