@@ -3,6 +3,7 @@
 namespace App\Http;
 
 use App\Http\Middleware\FeatureFlag;
+use App\Http\Middleware\RequirePassword;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -84,6 +85,7 @@ class Kernel extends HttpKernel
         'feature' => FeatureFlag::class,
         'password.confirm' => \Illuminate\Auth\Middleware\RequirePassword::class,
         'client' => \Laravel\Passport\Http\Middleware\CheckClientCredentials::class,
+        'password.require' => RequirePassword::class,
     ];
 
     /**

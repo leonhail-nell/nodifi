@@ -74,6 +74,7 @@ use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\User\DefaultGroupUsersController;
+use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
@@ -98,6 +99,7 @@ use App\SMS\Controllers\GetSmsMessagesController;
 use App\SMS\Controllers\GetTemplatesController;
 use App\SMS\Controllers\SendSmsMessageController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Http\Controllers\PasswordController;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
 Route::middleware([
@@ -455,6 +457,14 @@ Route::middleware([
             Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
             Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
             Route::get('default-group', DefaultGroupUsersController::class)->name('default-group');
+
+            Route::prefix('/password')->name('password.')->group(function () {
+                Route::post('/update', [PasswordController::class, 'update'])->name('update');
+            });
+
+            Route::prefix('/two-factor')->name('two-factor.')->group(function () {
+                Route::delete('/disable', DisableTwoFactorAuthenticationController::class)->middleware(['password.require'])->name('disable');
+            });
         });
 
         Route::prefix('account-settings')->name('account.settings.')->group(function () {

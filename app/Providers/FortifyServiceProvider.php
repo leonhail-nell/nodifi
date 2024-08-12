@@ -7,6 +7,7 @@ use App\Actions\Fortify\PreventLoginIfMyCrmUser;
 use App\Actions\Fortify\RedirectIfTwoFactorConfirmed;
 use App\Actions\Fortify\RedirectToTwoFactorSetup;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Actions\Fortify\UpdateUserPassword;
 use App\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -107,6 +108,8 @@ class FortifyServiceProvider extends ServiceProvider
                     ]);
             });
         }
+
+        Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
     }
 
     public function register(): void
