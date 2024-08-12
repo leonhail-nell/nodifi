@@ -7,12 +7,16 @@ use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Lead\Created as LeadCreated;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
+use App\Models\Application\ReferralHubAgreementTerms;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\User;
+
+use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -34,6 +38,16 @@ beforeEach(function () {
     $this->referralHub = ReferralHub::factory()
         ->for($this->principal->defaultGroup)
         ->create();
+
+    ReferralHubAgreement::create([
+        'referral_hub_id' => $this->referralHub->id,
+        'referral_hub_agreement_terms_id' => ReferralHubAgreementTerms::factory()->create()->id,
+        'group_id' => $this->principal->defaultGroup->id,
+        'created_by_id' => $this->principal->id,
+        'created_at' => Date::now(),
+        'executed_by_id' => $this->principal->id,
+        'executed_at' => Date::now(),
+    ]);
 });
 
 describe(CreateReferralController::class, function () {
@@ -485,4 +499,177 @@ describe(CreateReferralController::class, function () {
             $this->authenticateAs($this->actor)
         );
     })->throws(RuntimeException::class, 'Referral hub does not have any group app managers.');
+
+    it('will not allow the selected referring person if not belongs to a referring partner', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        expect($this->actor->groups->first()->id)->not()->toBe($this->principal->defaultGroup->id);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+                'employerName' => null,
+                'groupId' => $this->principal->defaultGroup->id,
+                'referredById' => User::factory()->create()->id,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields('referredById');
+    });
+
+    it('will not allow a referring partner that has no agreement with selected referral hub', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+                'employerName' => null,
+                'groupId' => Group::factory()->create()->id,
+                'referredById' => $this->actor->id,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'groupId',
+                'referredById'
+            );
+    });
+
+    it("will allows referring person if belongs to the same referral hub's group", function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        $referrer = User::factory()
+            ->hasAttached($this->principal->defaultGroup)
+            ->create([
+                'default_group_id' => $this->principal->defaultGroup->id,
+            ]);
+
+        $this->actor->groups()->attach($this->principal->defaultGroup);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+                'employerName' => null,
+                'groupId' => $this->principal->defaultGroup->id,
+                'referredById' => $referrer->id,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedBy->id->toBe($referrer->id)
+            );
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    });
+
+    it('throws a runtime error if current user has no access with selected referral hub', function () {
+        withoutExceptionHandling();
+
+        $referrer = User::factory()
+            ->hasAttached($this->principal->defaultGroup)
+            ->create([
+                'default_group_id' => $this->principal->defaultGroup->id,
+            ]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+                'employerName' => null,
+                'groupId' => $this->principal->defaultGroup->id,
+                'referredById' => $referrer->id,
+            ],
+            $this->authenticateAs($this->actor)
+        );
+    })->throws(RuntimeException::class, "You are not allowed to submit to a referral hub you don't manage.");
+
+    it('fails if group id doesnt exist', function () {
+        $referrer = User::factory()
+            ->hasAttached($this->principal->defaultGroup)
+            ->create([
+                'default_group_id' => $this->principal->defaultGroup->id,
+            ]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+                'employerName' => null,
+                'groupId' => '123',
+                'referredById' => $referrer->id,
+            ],
+            $this->authenticateAs($this->actor)
+        )->assertBadRequest()
+            ->assertValidationFields(
+                'groupId',
+                'referredById',
+            );
+    });
 });

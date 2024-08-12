@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\PartnerPortal\Referrals\Http\Requests;
 
 use App\Enums\ReferralType;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
+use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
@@ -22,6 +24,7 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
     public function rules()
     {
         $isForBusiness = $this->boolean('isForBusiness');
+        $referralHub = ReferralHub::find($this->input('referralHubId'));
 
         return [
             'referralHubId' => [
@@ -46,7 +49,7 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
                 new Enum(ReferralType::class),
                 Rule::requiredIf(
                     fn () => $isForBusiness
-                        && ReferralHub::find($this->input('referralHubId'))?->supports_co_pilot
+                        && $referralHub?->supports_co_pilot
                 ),
             ],
             'isNovatedLease' => [
@@ -101,6 +104,39 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'boolean',
                 'accepted',
+            ],
+            'groupId' => [
+                'sometimes',
+                function ($attribute, string $value, $fail) use ($referralHub) {
+                    $group = Group::find($value);
+
+                    if (is_null($group)) {
+                        $fail('Invalid group id.');
+
+                        return;
+                    }
+
+                    if ($referralHub::WithAgreementWithGroup($group)->doesntExist()) {
+                        $fail('Referring partner has no agreement with the selected referral hub.');
+                    }
+                },
+            ],
+            'referredById' => [
+                'sometimes',
+                Rule::exists(User::class, 'id'),
+                function ($attribute, string $value, $fail) {
+                    $user = User::find($value);
+
+                    if (is_null($user)) {
+                        $fail('Invalid user id.');
+
+                        return;
+                    }
+
+                    if ($user?->groups()->where('id', $this->input('groupId'))->doesntExist()) {
+                        $fail('Referring person does not belongs to the selected referring partner.');
+                    }
+                },
             ],
         ];
     }

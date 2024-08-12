@@ -76,7 +76,7 @@ class ReferralData extends Data
                 ? $currentUser->id
                 : $referralHub->group->groupAppManagers()->first()->id,
             referredToId: $referralHub->id,
-            referredById: $currentUser->id,
+            referredById: $request->input('referredById', $currentUser->id),
             isForBusinessPurposes: $isForBusiness,
             loanAmount: Money::makeWhen($request->input('loanAmount')),
             applicationType: $isForBusiness

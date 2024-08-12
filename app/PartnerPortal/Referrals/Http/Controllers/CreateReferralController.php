@@ -39,6 +39,11 @@ class CreateReferralController extends Controller
             ValidationException::withMessages(['referralType' => 'You may not submit co-pilot referrals to this referral hub.'])
         );
 
+        throw_unless(
+            is_null($request->input('referredById')) || $request->user()?->groups()->where('id', $referralHub?->group->id)->exists(),
+            new RuntimeException("You are not allowed to submit to a referral hub you don't manage.")
+        );
+
         return ReferralData::fromApplication(
             $createReferral(
                 Referral::fromCreateReferralRequest($request, $referralHub)
