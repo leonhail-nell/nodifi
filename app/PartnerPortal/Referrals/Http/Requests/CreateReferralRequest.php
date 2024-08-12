@@ -24,11 +24,16 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
     public function rules()
     {
         $isForBusiness = $this->boolean('isForBusiness');
-        $referralHub = ReferralHub::find($this->input('referralHubId'));
+        $referralHub = match (true) {
+            $this->has('referredById') && $this->has('groupId') => $this->user()->defaultGroup?->referralHub,
+            default => ReferralHub::find($this->input('referralHubId')),
+        };
 
         return [
             'referralHubId' => [
-                'required',
+                Rule::requiredIf(
+                    fn () => is_null($this->input('groupId')) || is_null($this->input('referredById'))
+                ),
                 'exists:referral_hubs,id',
             ],
             'isForBusiness' => [
@@ -123,7 +128,6 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
             ],
             'referredById' => [
                 'sometimes',
-                Rule::exists(User::class, 'id'),
                 function ($attribute, string $value, $fail) {
                     $user = User::find($value);
 
@@ -133,7 +137,7 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
                         return;
                     }
 
-                    if ($user?->groups()->where('id', $this->input('groupId'))->doesntExist()) {
+                    if ($user->groups()->where('id', $this->input('groupId'))->doesntExist()) {
                         $fail('Referring person does not belongs to the selected referring partner.');
                     }
                 },

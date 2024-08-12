@@ -27,7 +27,10 @@ class CreateReferralController extends Controller
         CreateReferralRequest $request,
         CreateReferral $createReferral,
     ): ReferralData {
-        $referralHub = ReferralHub::find($request->input('referralHubId'));
+        $referralHub = match (true) {
+            $request->has('referredById') && $request->has('groupId') => $request->user()->defaultGroup?->referralHub,
+            default => ReferralHub::find($request->input('referralHubId')),
+        };
 
         throw_if(
             is_null($referralHub?->group) || $referralHub->group->groupAppManagers()->isEmpty(),
@@ -37,11 +40,6 @@ class CreateReferralController extends Controller
         throw_if(
             ! $referralHub->supports_co_pilot && $request->enum('referralType', ReferralType::class) === ReferralType::CoPilot,
             ValidationException::withMessages(['referralType' => 'You may not submit co-pilot referrals to this referral hub.'])
-        );
-
-        throw_unless(
-            is_null($request->input('referredById')) || $request->user()?->groups()->where('id', $referralHub?->group->id)->exists(),
-            new RuntimeException("You are not allowed to submit to a referral hub you don't manage.")
         );
 
         return ReferralData::fromApplication(
