@@ -73,6 +73,8 @@
           "enum": [
             "Start Quote",
             "Tick n Flick",
+            "AFX Tick Flick",
+            "MyCRM Tick Flick",
             "Scenario",
             "Price My Car",
             "Dealercell",

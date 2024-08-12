@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Application;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\User;
 use Illuminate\Support\Str;
@@ -21,40 +22,28 @@ class CreateApplication extends LixiAction
             $application->tnf = ($this->applicationTarget()?->isAssister() && $this->isReferral()) ? true : null;
 
             if ($referralHub = $this->getReferralHub()) {
-                $groupAppManagers = $referralHub->group->groupAppManagers();
-
                 throw_if(
-                    $groupAppManagers->isEmpty(),
+                    $referralHub->group->groupAppManagers()->isEmpty(),
                     ValidationException::withMessages([
-                        'Referral hub owners should be the a group app manager of the group, but no group app managers exist. Unable to associate this referral.',
+                        'Referral hub owners should be a group app manager for the group, but no group app managers exist. Unable to associate this referral.',
                     ]),
                 );
 
-                $application->group()->associate($referralHub->group);
-
                 // Attach the referring user
+                $application->referredTo()->associate($referralHub);
                 $application->referredBy()->associate(User::findOrFail($this->request->input('users.id')));
-
-                $application->owner()->associate($groupAppManagers->first());
-
-                $application->save();
-
-                return;
             }
-
-            $application->group()->associate($this->request->input('groups.id'));
-
-            $this->attachOwner($application);
+            $this->assignApplicationGroupAndOwner($application, $referralHub);
 
             $application->save();
-
-            // Attach the request user to the application
-            $application->users()->attach($this->request->input('users.id'));
-
-            if ($this->request->user()->userSetting->attach_to_users_on_applications_created === 1) {
-                $application->users()->attach($this->request->user());
-            }
         });
+
+        // Attach the request user to the application
+        $application->users()->attach($this->request->input('users.id'));
+
+        if ($this->request->user()->userSetting->attach_to_users_on_applications_created === 1) {
+            $application->users()->attach($this->request->user());
+        }
 
         $this->setApplication($application);
     }
@@ -86,12 +75,20 @@ class CreateApplication extends LixiAction
         };
     }
 
-    private function attachOwner(Application $application)
+    private function assignApplicationGroupAndOwner(Application $application, ?ReferralHub $referralHub): void
     {
-        $application->owner()->associate(
-            User::query()
-                ->active()
-                ->firstWhere('email', $this->getPackage()->getBroker()->email)
-        );
+        if (is_null($referralHub) || $referralHub->trigger_assister_submission) {
+            $application->group()->associate($this->request->input('groups.id'));
+            $application->owner()->associate(
+                User::query()
+                    ->active()
+                    ->firstWhere('email', $this->getPackage()->getBroker()->email)
+            );
+
+            return;
+        }
+
+        $application->group()->associate($referralHub->group);
+        $application->owner()->associate($referralHub->group->groupAppManagers()->first());
     }
 }

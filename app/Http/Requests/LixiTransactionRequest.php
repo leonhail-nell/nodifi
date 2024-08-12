@@ -6,6 +6,7 @@ use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Lixi\Enum\ReferralType as EnumReferralType;
 use App\Nodifi\Lixi\Enum\SupportedTransactionType;
 use App\Rules\ValidLixiPackage;
 use Illuminate\Foundation\Http\FormRequest;
@@ -80,6 +81,10 @@ class LixiTransactionRequest extends FormRequest
             'loans.application_type' => [
                 'nullable',
                 Rule::in(ApplicationType::toArray()),
+            ],
+            'referralTypeId' => [
+                'nullable',
+                Rule::enum(EnumReferralType::class),
             ],
         ];
     }

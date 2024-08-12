@@ -8,7 +8,6 @@ use App\Events\Lead\Created;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment;
@@ -59,7 +58,7 @@ class AssociateLead extends LixiAction
         tap($this->traveler->getApplication()->leads()->create([
             'application_type' => $this->leadApplicationType(),
             'loan_type' => $this->request->input('loans.type') ?: LoanType::assetFinance()->value,
-            'form' => (string) Form::tickNFlick(),
+            'form' => (string) $this->getReferralType(),
             'form_version' => 1,
             'finance_for_business_purposes' => $this->applicant->isBusiness() ? 'Yes' : 'No',
             'person_1_first_name' => $this->applicant->contactFirstName(),

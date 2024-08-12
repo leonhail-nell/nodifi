@@ -5,6 +5,8 @@ namespace App\Nodifi\Services;
 use App\Http\Requests\LixiTransactionRequest;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
+use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Lixi\Enum\ReferralType;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\TransformLixi;
 use App\Nodifi\Service;
@@ -30,11 +32,17 @@ class LixiTransactionService extends Service
 
     protected ?ReferralHub $referralHub = null;
 
+    protected ?Form $referralType;
+
     protected function runService(): void
     {
         $this->ensureValidPayload();
 
-        $application = TransformLixi::make($this->package, $this->referralHub)->toNodifi();
+        $application = TransformLixi::make(
+            $this->package,
+            $this->referralHub,
+            $this->referralType ?? Form::tickNFlick()
+        )->toNodifi();
 
         $this->responseStatus = Response::HTTP_CREATED;
         $this->responseData = [
@@ -61,6 +69,10 @@ class LixiTransactionService extends Service
 
             $this->package = new LixiPackage(static::$request->json('lixi'));
             $this->group = Group::find(static::$request->json('groups.id'));
+
+            if (static::$request->has('referralTypeId')) {
+                $this->referralType = static::$request->enum('referralTypeId', ReferralType::class)?->toForm();
+            }
 
             if (filled(static::$request->json('referralHubId'))) {
                 $this->referralHub = ReferralHub::find(static::$request->json('referralHubId'));

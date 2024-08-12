@@ -7,6 +7,7 @@ namespace App\Nodifi\Lixi;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Enum\Values\Form;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
@@ -21,6 +22,8 @@ class LixiTraveler
     protected Collection $famResources;
 
     protected ?ReferralHub $referralHub;
+
+    protected Form $referralType;
 
     public function __construct()
     {
@@ -76,6 +79,18 @@ class LixiTraveler
     public function setReferralHub(?ReferralHub $referralHub): self
     {
         $this->referralHub = $referralHub;
+
+        return $this;
+    }
+
+    public function getReferralType(): Form
+    {
+        return $this->referralType;
+    }
+
+    public function setReferralType(Form $referralType): self
+    {
+        $this->referralType = $referralType;
 
         return $this;
     }

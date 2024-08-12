@@ -835,6 +835,103 @@ it('assigns a referral hub referral to that hub', function () {
         ->referred_by_id->toBe($submittingUser->id);
 });
 
+it('will assign the correct referral type to the lead when coming from MyCRM', function (?int $referralTypeId, string $form) {
+    Storage::fake();
+    Event::fake([
+        TriggeredService::class,
+        Created::class,
+    ]);
+
+    $referralHubGroup = Group::factory()->create();
+    $groupAppManager = User::factory()->groupAppManager()->create([
+        'default_group_id' => $referralHubGroup->id,
+    ]);
+    $referralHubGroup->users()->attach($groupAppManager);
+    $hub = ReferralHub::factory()->create([
+        'group_id' => $referralHubGroup->id,
+    ]);
+
+    $submittingGroup = Group::factory()->create([
+        'name' => 'Submitting Group',
+        'can_own_applications' => true,
+    ]);
+
+    $submittingUser = tap(User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]), fn (User $user) => $user->groups()->attach($submittingGroup));
+
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $response = $this
+        ->postJson(route('run-service', 'lixi-transaction'), [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'groups' => [
+                'id' => $submittingGroup->id,
+            ],
+            'users' => [
+                'id' => $submittingUser->id,
+            ],
+            'referralHubId' => $hub->id,
+            'referralTypeId' => $referralTypeId,
+        ])->assertCreated();
+
+    $application = Application::firstWhere('guid', $response->json('application.guid'));
+
+    expect($application)->not->toBeNull()
+        ->group->id->toBe($referralHubGroup->id)
+        ->owner->id->toBe($groupAppManager->id)
+        ->referred_by_id->toBe($submittingUser->id)
+        ->referred_to_id->toBe($hub->id)
+        ->and($application->leads()->first())->not->toBeNull()
+        ->form->value->toBe($form);
+})->with([
+    'Tick Flick' => [1, 'MyCRM Tick Flick'],
+    'Hybrid' => [2, 'Tick n Flick'],
+    'Co-Pilot' => [3, 'MyCRM Co-Pilot'],
+    'Default' => [null, 'Tick n Flick'],
+]);
+
+it('will throw a validation error if a non-expected referral type id is provided', function () {
+    Storage::fake();
+    Event::fake([
+        TriggeredService::class,
+        Created::class,
+    ]);
+
+    $referralHubGroup = Group::factory()->create();
+    $groupAppManager = User::factory()->groupAppManager()->create([
+        'default_group_id' => $referralHubGroup->id,
+    ]);
+    $referralHubGroup->users()->attach($groupAppManager);
+    $hub = ReferralHub::factory()->create([
+        'group_id' => $referralHubGroup->id,
+    ]);
+
+    $submittingGroup = Group::factory()->create([
+        'name' => 'Submitting Group',
+        'can_own_applications' => true,
+    ]);
+
+    $submittingUser = tap(User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]), fn (User $user) => $user->groups()->attach($submittingGroup));
+
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $response = $this
+        ->postJson(route('run-service', 'lixi-transaction'), [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'groups' => [
+                'id' => $submittingGroup->id,
+            ],
+            'users' => [
+                'id' => $submittingUser->id,
+            ],
+            'referralHubId' => $hub->id,
+            'referralTypeId' => 32,
+        ])->assertUnprocessable();
+});
+
 dataset('missingPersonApplicantLeadDetailsProvider', function () {
     yield 'No person applicant' => [
         fn ($lixi) => tap($lixi, function (&$lixi) {

@@ -23,6 +23,7 @@ use Illuminate\Http\Request;
  * @method \App\Nodifi\Lixi\LixiPackage getPackage()
  * @method \App\User getUser()
  * @method \App\Models\Application\ReferralHub|null getReferralHub()
+ * @method \App\Nodifi\Enum\Values\Form getReferralType()
  * @method bool hasFamResource(?string $key)
  */
 abstract class LixiAction extends Action

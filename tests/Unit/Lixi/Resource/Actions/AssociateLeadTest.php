@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Actions\AssociateLead;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -18,7 +19,8 @@ uses(
 it('associates a lead with an application', function () {
     $traveler = LixiTraveler::make()->setApplication(
         Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')));
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+        ->setReferralType(Form::tickNFlick());
 
     $this->invokeAction(AssociateLead::class, $traveler);
 
@@ -28,7 +30,8 @@ it('associates a lead with an application', function () {
 it('correctly sets person part when application is company', function () {
     $traveler = LixiTraveler::make()->setApplication(
         Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')));
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+        ->setReferralType(Form::tickNFlick());
 
     $this->invokeAction(AssociateLead::class, $traveler);
 
@@ -38,7 +41,8 @@ it('correctly sets person part when application is company', function () {
 it('correctly sets person part when application is individual', function () {
     $traveler = LixiTraveler::make()->setApplication(
         Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-tnf')));
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-tnf')))
+        ->setReferralType(Form::tickNFlick());
 
     $this->invokeAction(AssociateLead::class, $traveler);
 
@@ -48,7 +52,8 @@ it('correctly sets person part when application is individual', function () {
 it('handles company applicant only having a mobile office phone', function () {
     $traveler = LixiTraveler::make()->setApplication(
         Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8706-asset-finance-referral')));
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8706-asset-finance-referral')))
+        ->setReferralType(Form::tickNFlick());
 
     $this->invokeAction(AssociateLead::class, $traveler);
 })->throwsNoExceptions();

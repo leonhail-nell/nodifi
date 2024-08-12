@@ -825,6 +825,7 @@ class LeadRelatedDataHelpers
             $application->leads->whereIn('form', [
                 Form::afxTickFlick()->value,
                 Form::tickNFlick()->value,
+                Form::myCrmTickFlick()->value,
                 Form::nodifiCx()->value,
             ])->isNotEmpty()
             || boolval($application->tnf)

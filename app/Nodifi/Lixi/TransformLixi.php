@@ -7,6 +7,7 @@ namespace App\Nodifi\Lixi;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Actions\AssociateAddresses;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicants;
@@ -35,11 +36,15 @@ class TransformLixi
 
     protected LixiTraveler $traveler;
 
-    public function __construct(LixiPackage $package, ?ReferralHub $referralHub = null)
-    {
+    public function __construct(
+        LixiPackage $package,
+        ?ReferralHub $referralHub = null,
+        Form $referralType = new Form('Tick n Flick'),
+    ) {
         $this->traveler = LixiTraveler::make()
             ->setLixiPackage($package)
-            ->setReferralHub($referralHub);
+            ->setReferralHub($referralHub)
+            ->setReferralType($referralType);
     }
 
     public function toNodifi(): Application

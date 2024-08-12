@@ -1176,6 +1176,7 @@ class Application extends Model
             Form::tickNFlick(),
             Form::nodifiCx(),
             Form::afxTickFlick(),
+            Form::myCrmTickFlick()->value,
         ])->isNotEmpty()) {
             return 'Tick n Flick';
         }
@@ -1336,6 +1337,7 @@ class Application extends Model
         return $this->leads()->where(
             fn ($lead) => $lead->where('form', Form::tickNFlick())
                 ->orWhere('form', Form::afxTickFlick())
+                ->orWhere('form', Form::myCrmTickFlick())
         )->exists();
     }
 

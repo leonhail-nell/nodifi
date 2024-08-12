@@ -81,6 +81,7 @@ class SalesforceEventSubscriber implements ShouldQueue
     {
         switch ($event->lead->form) {
             case 'AFX Tick Flick':
+            case 'MyCRM Tick Flick':
             case 'Tick n Flick':
             case 'Quick Quote':
             case 'Price My Car':
