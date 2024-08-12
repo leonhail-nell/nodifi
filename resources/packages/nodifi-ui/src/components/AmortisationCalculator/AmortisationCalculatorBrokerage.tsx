@@ -69,7 +69,7 @@ export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: Amor
             <FieldWrapper
               fieldId={'itcApplies'}
               label={'ITC Applies'}
-              tooltip="ITC applies for ANZ, BOW, Metro, Pepper, NAB and Judo"
+              tooltip="ITC applies for ANZ, BOQ Metro, Pepper, NAB and Judo"
               renderField={(_, id) => (
                 <ToggleButtonField control={control} name={'itcApplies'} id={id}>
                   <ToggleButton value={false}>No</ToggleButton>

@@ -21,8 +21,12 @@ export class NodifiClient implements HttpClientInterface {
     });
   }
 
-  public async get<ResponsePayload, RequestPayload>(endpoint: string, data?: RequestPayload): Promise<ResponsePayload> {
-    return await this.request<ResponsePayload, RequestPayload>('get', endpoint, data);
+  public async get<ResponsePayload, RequestPayload>(
+    endpoint: string,
+    data?: RequestPayload,
+    config?: AxiosRequestConfig
+  ): Promise<ResponsePayload> {
+    return await this.request<ResponsePayload, RequestPayload>('get', endpoint, data, undefined, config);
   }
 
   public async post<ResponsePayload, RequestPayload>(

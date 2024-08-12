@@ -32,6 +32,7 @@ use App\Calculators\StatementsOfPosition\Controllers\CalculateStatementOfPositio
 use App\Calculators\StatementsOfPosition\Controllers\DownloadStatementOfPositionController;
 use App\Calculators\StructuredPayments\Controllers\CalculateStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Controllers\CreateOrUpdateStructuredPaymentsController;
+use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentPeriodsController;
 use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentsController;
 use App\Calculators\WALE\Controllers\CalculateWaleController;
@@ -341,6 +342,9 @@ Route::middleware([
                 ->middleware(AuthorizeApplicationForms::class);
             Route::get('{application:guid}/structured-payments', GetStructuredPaymentsController::class)
                 ->name('structured-payments.show')
+                ->middleware(AuthorizeApplicationForms::class);
+            Route::get('{application:guid}/structured-payments/download', DownloadStructuredPaymentsController::class)
+                ->name('structured-payments.download')
                 ->middleware(AuthorizeApplicationForms::class);
             Route::post('structured-payment-periods', GetStructuredPaymentPeriodsController::class)
                 ->name('structured-payment-periods');

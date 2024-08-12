@@ -10,6 +10,7 @@ use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
+use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -74,6 +75,40 @@ class AmortisationFormData extends CalculatorInput
             brokerage: FixedPayment::fromArray($input['brokerage'] ?? []),
             itcApplies: boolval($input['itcApplies'] ?? ''),
             structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->toArray(),
+        );
+    }
+
+    public function toInput(): Input
+    {
+        return new Input(
+            type: $this->type,
+            annualInterestRate: (float) $this->wholesaleRate,
+            balloonPercentage: (float) $this->balloon->percentage,
+            brokeragePercentage: (float) $this->brokerage->percentage,
+            settlementDate: $this->estimatedSettlementDate,
+            paymentFrequency: $this->paymentFrequency,
+            periods: (int) $this->term,
+            paymentTerm: $this->paymentTerms,
+            balloonMethod: $this->balloon->method,
+            balloonAmount: Money::make($this->balloon->amount),
+            fundingAmount: Money::make($this->purchaseAmount),
+            depositAmount: Money::make($this->cashDeposit),
+            tradeInAmount: Money::make($this->tradeInAmount),
+            payoutAmount: Money::make($this->payoutAmount),
+            upfrontFees: Money::make($this->upfrontFees),
+            financedFees: Money::make($this->financedFees),
+            monthlyFee: Money::make($this->monthlyFee),
+            itcApplicable: $this->itcApplies,
+            brokerageMethod: $this->brokerage->method,
+            brokerageAmount: Money::make($this->brokerage->amount),
+            additionalPayments: collect($this->structuredPayments)->map(AdditionalPayment::fromArray(...)),
+            costOfGoodsSubjectToGst: Money::make($this->purchaseAmount),
+            totalGstFreeAmount: Money::make($this->gstFreeAmount),
+            isCarLoan: $this->isCarLoan,
+            lctApplies: $this->lctApplies,
+            isFuelEfficient: $this->fuelEfficient,
+            purchaseAmountExGst: Money::make($this->purchaseAmountExGst),
+            isGstExempt: $this->isGstExempt,
         );
     }
 }

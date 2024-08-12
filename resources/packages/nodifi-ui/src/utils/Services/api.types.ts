@@ -17,7 +17,11 @@ declare global {
 export type HttpMethod = 'get' | 'post' | 'patch' | 'delete' | 'put';
 
 export interface HttpClientInterface {
-  get<ResponsePayload, RequestPayload = unknown>(endpoint: string, data?: RequestPayload): Promise<ResponsePayload>;
+  get<ResponsePayload, RequestPayload = unknown>(
+    endpoint: string,
+    data?: RequestPayload,
+    config?: AxiosRequestConfig
+  ): Promise<ResponsePayload>;
   post<ResponsePayload, RequestPayload = unknown>(
     endpoint: string,
     data?: RequestPayload,

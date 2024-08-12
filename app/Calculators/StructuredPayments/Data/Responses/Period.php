@@ -20,7 +20,7 @@ final class Period extends Data
     {
         return new self(
             period: $period,
-            formattedDate: $date->format('d-m-Y'),
+            formattedDate: $date->format('d/m/Y'),
         );
     }
 }

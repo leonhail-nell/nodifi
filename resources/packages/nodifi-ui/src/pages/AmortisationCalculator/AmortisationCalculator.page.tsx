@@ -15,6 +15,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleProps,
   StyledTableRow,
 } from '@/components';
 import {
@@ -25,6 +26,7 @@ import {
 import {
   StructuredPaymentPeriodsRequest,
   useAmortisationCalculator,
+  useDownloadAmortisationCalculator,
   useGetAmortisationCalculator,
   useStoreAmortisationCalculator,
   useStructuredPaymentPeriods,
@@ -61,7 +63,7 @@ import {
 import Grid from '@mui/material/Unstable_Grid2';
 import currency from 'currency.js';
 import { t } from 'i18next';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -71,6 +73,7 @@ export const AmortisationCalculator = () => {
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
   const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
   const { data: results, isFetching, isError } = useAmortisationCalculator(formData);
+  const { mutate: downloadCsv, isLoading: downloadCsvIsLoading } = useDownloadAmortisationCalculator();
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
   const {
     data: storedCalculator,
@@ -303,6 +306,25 @@ export const AmortisationCalculator = () => {
     );
   };
 
+  const handleExportCsv = useCallback(async () => {
+    if (!application) return;
+
+    downloadCsv(application, {
+      onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
+    });
+  }, [addNotification, application, downloadCsv]);
+
+  const pageActions: PageTitleProps['actions'] = useMemo(() => {
+    return [
+      {
+        label: 'Export CSV',
+        onClick: handleExportCsv,
+        disabled: downloadCsvIsLoading,
+        variant: 'light',
+      },
+    ];
+  }, [handleExportCsv, downloadCsvIsLoading]);
+
   useEffect(() => {
     const formWatch = watch(
       (
@@ -399,7 +421,7 @@ export const AmortisationCalculator = () => {
           label={'Deal Enablement'}
         />
 
-        <PageTitle title="Loan Calculator" />
+        <PageTitle title="Loan Calculator" actions={pageActions} />
       </PageHeader>
 
       <PageContent isLoading={storedCalculatorIsFetching}>
