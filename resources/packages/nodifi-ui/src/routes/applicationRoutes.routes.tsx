@@ -1,6 +1,7 @@
 import { ErrorBoundary } from '@/components';
 import { NavigationProvider } from '@/providers/NavigationProvider';
 import {
+  ApplicationLoader,
   consumerApplicationRoutes,
   creditPaperRoutes,
   discoveryRoutes,
@@ -8,7 +9,7 @@ import {
   feasibilityRoutes,
   scenariosRoutes,
 } from '@/routes';
-import { Navigate, RouteObject } from 'react-router-dom';
+import { RouteObject } from 'react-router-dom';
 
 export const applicationRoutes = (): RouteObject[] => [
   {
@@ -18,7 +19,7 @@ export const applicationRoutes = (): RouteObject[] => [
     children: [
       {
         index: true,
-        element: <Navigate to={'./enquiry'} />,
+        element: <ApplicationLoader />,
       },
       ...enquiryRoutes(),
       ...discoveryRoutes(),
