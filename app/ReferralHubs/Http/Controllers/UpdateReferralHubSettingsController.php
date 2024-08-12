@@ -36,11 +36,11 @@ class UpdateReferralHubSettingsController extends Controller
         UpdateReferralFee $updateReferralFee,
         UpdateReferralHub $updateReferralHub,
     ) {
-        if (filled($request->input('rates'))) {
+        if ($request->filled('rates')) {
             $updateReferralFee(
                 referralHub: $referralHub,
                 user: $request->user(),
-                referralFees: ReferralFeeData::collection(self::getReferralfee($request))
+                referralFees: ReferralFeeData::collection(self::getReferralFee($request))
             );
         }
 
@@ -71,7 +71,7 @@ class UpdateReferralHubSettingsController extends Controller
         };
     }
 
-    private static function getReferralfee(UpdateReferralSettingsRequest $request): Collection
+    private static function getReferralFee(UpdateReferralSettingsRequest $request): Collection
     {
         return collect($request->input('rates'))->map(fn ($referralFee) => new ReferralFeeData(
             loanType: ReferralHubLoanType::from($referralFee['loanType']),

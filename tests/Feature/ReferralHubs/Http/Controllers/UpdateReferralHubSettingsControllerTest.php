@@ -217,6 +217,6 @@ describe(UpdateReferralHubSettingsController::class, function () {
                 ->fees->{2}->fees->{0}->maximumNaf->value->toBeNull()
             );
 
-        expect(ReferralFeeData::fromReferralHub($this->referralHub))->toHaveCount(3);
+        expect(ReferralFeeData::fromReferralHub($this->referralHub))->toHaveCount(2);
     });
 });

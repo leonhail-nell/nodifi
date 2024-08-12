@@ -26,7 +26,6 @@ class UpdateReferralFee
             [
                 'referral_hub_id' => $referralHub->id,
                 'loan_type' => $referralFee->loanType,
-                'fee_type' => $referralFee->feeType,
             ],
             self::updateFeesPayload($referralFee)
         ));
@@ -37,9 +36,17 @@ class UpdateReferralFee
     private static function updateFeesPayload(ReferralFeeData $referralFee): array
     {
         if ($referralFee->feeType === ReferralHubFeeType::FlatFee) {
-            return ['flat_fees' => $referralFee->fees->toArray()];
+            return [
+                'fee_type' => ReferralHubFeeType::FlatFee,
+                'flat_fees' => $referralFee->fees->toArray(),
+                'percentage_fees' => null,
+            ];
         }
 
-        return ['percentage_fees' => $referralFee->fees->toArray()];
+        return [
+            'fee_type' => ReferralHubFeeType::Percentage,
+            'flat_fees' => null,
+            'percentage_fees' => $referralFee->fees->toArray(),
+        ];
     }
 }

@@ -168,4 +168,61 @@ describe(UpdateReferralFee::class, function () {
             ->amount->toBe(200.5)
             ->maximum->toFloat()->toBe(2000.0);
     });
+
+    it('does not create a new fee structure when switching fee type for same loan type', function () {
+        $this->referralHub->fees()->delete();
+
+        app(UpdateReferralFee::class)
+            ->__invoke(
+                referralHub: $this->referralHub,
+                user: $this->user,
+                referralFees: ReferralFeeData::collection(
+                    [
+                        new ReferralFeeData(
+                            loanType: ReferralHubLoanType::PersonalLoan,
+                            feeType: ReferralHubFeeType::FlatFee,
+                            description: '',
+                            fees: collect([
+                                new FlatFeeData(
+                                    minimumNaf: Money::make(500),
+                                    maximumNaf: Money::make(2000),
+                                    feePaid: Money::make(100)
+                                ),
+                                new FlatFeeData(
+                                    minimumNaf: Money::make(200),
+                                    maximumNaf: Money::make(1000),
+                                    feePaid: Money::make(50)
+                                ),
+                            ])
+                        ),
+                    ]
+                ));
+
+        app(UpdateReferralFee::class)
+            ->__invoke(
+                referralHub: $this->referralHub,
+                user: $this->user,
+                referralFees: ReferralFeeData::collection(
+                    [
+                        new ReferralFeeData(
+                            loanType: ReferralHubLoanType::PersonalLoan,
+                            feeType: ReferralHubFeeType::Percentage,
+                            description: '',
+                            fees: collect([
+                                new PercentageFeeData(
+                                    amount: 200.5,
+                                    maximum: Money::make(2000),
+                                ),
+                            ])
+                        ),
+                    ]
+                ));
+
+        expect($data = ReferralFeeData::fromReferralHub($this->referralHub)->first())
+            ->loanType->toBe(ReferralHubLoanType::PersonalLoan)
+            ->feeType->toBe(ReferralHubFeeType::Percentage)
+            ->and($data->fees->first())
+            ->amount->toBe(200.5)
+            ->maximum->toFloat()->toBe(2000.0);
+    });
 });
