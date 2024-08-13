@@ -121,7 +121,11 @@ final readonly class IncomeAmounts
 
     public function hasAmount(): bool
     {
-        return (bool) rescue(fn () => $this->column(), false);
+        return (bool) rescue(
+            callback: fn () => $this->column(),
+            rescue: false,
+            report: false,
+        );
     }
 
     private function rawAmount(): ?float
