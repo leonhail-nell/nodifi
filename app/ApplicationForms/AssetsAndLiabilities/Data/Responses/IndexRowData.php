@@ -62,7 +62,7 @@ class IndexRowData extends Data
 
         return match (true) {
             $asset?->hasKind(...AssetKindsMap::vehicles()) => sprintf(
-                '%s/%s/%s',
+                '%s %s %s',
                 $asset->year_of_manufacture ?: 'Unknown Year',
                 $asset->make ?: 'Unknown Make',
                 $asset->model ?: 'Unknown Model'

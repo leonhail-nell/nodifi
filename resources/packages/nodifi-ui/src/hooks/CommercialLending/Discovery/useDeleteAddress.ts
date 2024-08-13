@@ -17,6 +17,7 @@ export const useDeleteAddress = () => {
       client.delete(`applications/${application}/forms/people/${person}/addresses/${occupancy}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['usePersonAddresses'] });
+      queryClient.invalidateQueries({ queryKey: ['useAccommodationExpenses'] });
     },
   });
 };

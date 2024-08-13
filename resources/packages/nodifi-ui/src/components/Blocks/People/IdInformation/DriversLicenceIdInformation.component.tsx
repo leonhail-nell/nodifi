@@ -1,9 +1,8 @@
-import { DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
+import { DatePickerField, FieldWrapper, LayoutGrid, StateAutocompleteField } from '@/components';
 import { DateFormat } from '@/constants';
 import { IdInformationSchemaType } from '@/schemas';
-import { NodifiEnumValuesState } from '@/types/enums';
-import { Autocomplete, Box, TextField, Typography } from '@mui/material';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Box, TextField, Typography } from '@mui/material';
+import { useFormContext } from 'react-hook-form';
 export const DriversLicenceIdInformation = () => {
   const {
     control,
@@ -50,21 +49,7 @@ export const DriversLicenceIdInformation = () => {
           error={!!errors.idInformation?.driversLicence?.state}
           errorMessage={errors.idInformation?.driversLicence?.state?.message}
           renderField={(error) => (
-            <Controller
-              control={control}
-              name="idInformation.driversLicence.state"
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id="state"
-                  onChange={(_, data) => {
-                    onChange(data);
-                  }}
-                  value={value ?? null}
-                  options={Object.values(NodifiEnumValuesState)}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
-            />
+            <StateAutocompleteField control={control} name="idInformation.driversLicence.state" error={error} />
           )}
         />
 

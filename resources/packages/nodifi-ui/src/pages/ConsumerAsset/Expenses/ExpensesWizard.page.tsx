@@ -20,7 +20,7 @@ import { useNotifications } from '@/providers';
 import { ExpensesSchemaType, expensesSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -112,6 +112,7 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
   });
   const {
     handleSubmit,
+    setFocus,
     formState: { isDirty, isValid },
   } = methods;
 
@@ -150,7 +151,11 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
     }
 
     stepper.goToNext();
-  }, [navigate, stepper]);
+
+    setTimeout(() => {
+      setFocus('utilitiesAndCommunications.electricity');
+    }, 500);
+  }, [navigate, setFocus, stepper]);
 
   const handleNext = useCallback(async () => {
     if (!application) return;
@@ -181,6 +186,44 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
       )();
     }
   }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);
+
+  useEffect(() => {
+    if (stepper.current.stepName === ExpensesWizardSteps.propertyExpenses) {
+      setTimeout(() => {
+        setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
+      }, 100);
+    }
+
+    if (stepper.current.stepName === ExpensesWizardSteps.utilitiesAndCommunications) {
+      setTimeout(() => {
+        setFocus('utilitiesAndCommunications.electricity');
+      }, 100);
+    }
+
+    if (stepper.current.stepName === ExpensesWizardSteps.insurances) {
+      setTimeout(() => {
+        setFocus('insurances.homeAndContentsInsurance');
+      }, 100);
+    }
+
+    if (stepper.current.stepName === ExpensesWizardSteps.education) {
+      setTimeout(() => {
+        setFocus('education.earlyChildhoodEducation');
+      }, 100);
+    }
+
+    if (stepper.current.stepName === ExpensesWizardSteps.vehicleRunningCosts) {
+      setTimeout(() => {
+        setFocus('vehicleRunningCosts.motorVehicleRegistration');
+      }, 100);
+    }
+
+    if (stepper.current.stepName === ExpensesWizardSteps.otherGeneralLiving) {
+      setTimeout(() => {
+        setFocus('otherGeneralLiving.groceriesFoodAndAlcohol');
+      }, 100);
+    }
+  }, [setFocus, stepper]);
 
   return (
     <PageContainer size={consumer ? 'md' : 'lg'} disableGutters={false}>

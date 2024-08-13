@@ -20,6 +20,7 @@ export const useAddAddress = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['usePersonAddresses'] });
       queryClient.invalidateQueries({ queryKey: ['useCopyableAddresses'] });
+      queryClient.invalidateQueries({ queryKey: ['useAccommodationExpenses'] });
     },
   });
 };

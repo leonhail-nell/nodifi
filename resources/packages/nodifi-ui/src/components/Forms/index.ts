@@ -16,6 +16,7 @@ export * from './MonthYearField';
 export * from './PercentageField';
 export * from './RadioCheckField';
 export * from './SearchField';
+export * from './StateAutocompleteField';
 export * from './TextEditorField';
 export * from './ToggleButtonField';
 export * from './YearField';

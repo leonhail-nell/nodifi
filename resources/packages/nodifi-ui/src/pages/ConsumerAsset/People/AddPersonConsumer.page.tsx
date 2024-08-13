@@ -237,7 +237,7 @@ export const AddPersonConsumer = () => {
 
             <FieldWrapper
               fieldId="phone"
-              label="Mobile Number"
+              label="Phone"
               error={!!errors.personalDetails?.phone}
               errorMessage={errors.personalDetails?.phone?.message}
               renderField={(error) => (

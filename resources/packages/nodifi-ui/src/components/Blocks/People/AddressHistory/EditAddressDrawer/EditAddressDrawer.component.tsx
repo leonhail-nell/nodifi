@@ -111,6 +111,11 @@ export const EditAddressDrawer = ({
     [hasCurrentAddress]
   );
 
+  const handleSuccessfulMutation = useCallback(() => {
+    reset();
+    close();
+  }, [close, reset]);
+
   const handleAddAddress = useCallback(() => {
     handleSubmit((data) =>
       addAddressMutation.mutate(
@@ -120,11 +125,11 @@ export const EditAddressDrawer = ({
           data,
         },
         {
-          onSuccess: () => close(),
+          onSuccess: handleSuccessfulMutation,
         }
       )
     )();
-  }, [handleSubmit, addAddressMutation, application, personId, close]);
+  }, [handleSubmit, addAddressMutation, application, personId, handleSuccessfulMutation]);
 
   const handleUpdateAddress = useCallback(() => {
     handleSubmit((data) =>
@@ -136,11 +141,11 @@ export const EditAddressDrawer = ({
           data,
         },
         {
-          onSuccess: () => close(),
+          onSuccess: handleSuccessfulMutation,
         }
       )
     )();
-  }, [handleSubmit, updateAddressMutation, application, personId, addressId, close]);
+  }, [handleSubmit, updateAddressMutation, application, personId, addressId, handleSuccessfulMutation]);
 
   const handleSave = useCallback(() => {
     if (addAddress) {
