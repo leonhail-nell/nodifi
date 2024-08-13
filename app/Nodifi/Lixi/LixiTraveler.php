@@ -28,6 +28,7 @@ class LixiTraveler
     public function __construct()
     {
         $this->famResources = collect();
+        $this->referralHub = null;
     }
 
     public function setApplication(Application $application): self

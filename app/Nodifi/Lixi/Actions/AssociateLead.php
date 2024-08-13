@@ -22,13 +22,16 @@ class AssociateLead extends LixiAction
 
     public function execute(): void
     {
-        if (is_null(($application = $this->traveler->getPackage()->application())->salesChannel?->introducer)) {
+        $referralHub = $this->traveler->getReferralHub();
+
+        // As the introducer is currently not coming through correctly we need to check if the referral hub is set also to determine if this is a referral.
+        if (is_null(($application = $this->traveler->getPackage()->application())->salesChannel?->introducer) && is_null($referralHub)) {
             return;
         }
 
         // If the introducerID is missing at this point, this is not a Tick and Flick.
         // No need to proceed with associating a lead as this is a full application.
-        if (is_null($application->salesChannel->introducer->introducerID)) {
+        if (is_null($referralHub) && is_null($application->salesChannel->introducer->introducerID)) {
             return;
         }
 
