@@ -49,10 +49,15 @@ class AmortisationFormData extends CalculatorInput
 
     public static function fromArray(array $input): static
     {
+        $estimatedSettlementDate = $input['estimatedSettlementDate'] ?? Date::today();
+
         return new self(
             name: $input['name'] ?? '',
             type: AmortisationCalculatorType::from($input['type'] ?? ''),
-            estimatedSettlementDate: Date::parse($input['estimatedSettlementDate'] ?? today()),
+            estimatedSettlementDate: rescue(
+                callback: fn () => Date::createFromFormat('d/m/Y', $estimatedSettlementDate),
+                rescue: fn () => Date::parse($estimatedSettlementDate),
+            ),
             purchaseAmountExGst: $input['purchaseAmountExGst'] ?? '0.00',
             isGstExempt: boolval($input['isGstExempt'] ?? ''),
             purchaseAmount: $input['purchaseAmount'] ?? '0.00',

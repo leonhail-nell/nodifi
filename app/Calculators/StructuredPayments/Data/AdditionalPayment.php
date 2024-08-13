@@ -36,7 +36,10 @@ final class AdditionalPayment extends Data
     {
         return new self(
             period: $data['period'],
-            date: Date::parse($data['date']),
+            date: rescue(
+                callback: fn () => Date::createFromFormat('d/m/Y', $data['date']),
+                rescue: fn () => Date::parse($data['date'])
+            ),
             amount: Money::make($data['paymentAmount'] ?? 0),
             plusRegularPayment: $data['plusRegularPayment'] ?? false,
         );

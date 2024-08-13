@@ -21,9 +21,14 @@ class ScheduledPayment extends Data
 
     public static function fromArray(array $payment): static
     {
+        $date = $payment['date'] ?? Date::today();
+
         return new static(
             period: intval($payment['period']),
-            date: Date::parse($payment['date'] ?? Date::today()),
+            date: rescue(
+                callback: fn () => Date::createFromFormat('d/m/Y', $date),
+                rescue: fn () => Date::parse($date),
+            ),
             paymentAmount: $payment['paymentAmount'] ?? '0.00',
             plusRegularPayment: boolval($payment['plusRegularPayment'] ?? ''),
         );
