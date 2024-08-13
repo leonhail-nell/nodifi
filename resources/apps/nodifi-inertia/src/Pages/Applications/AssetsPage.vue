@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ApplicationActions, AssetsTable, PageContainer, PersonCards, Tabs, Title } from '@/Components';
+import { ApplicationActions, AssetsTable, PageContainer, PersonCards, ReactWrapper, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages } from '@/Constants';
+import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
 import { Head } from '@inertiajs/vue3';
+import { EnablementContainer } from 'nodifi-ui';
 import { ref } from 'vue';
 
 export type PersonData = App.Data.Applications.PersonData & {
@@ -21,6 +22,7 @@ export type ApplicationData = App.Data.Applications.ApplicationData & {
 };
 
 const props = defineProps<{
+  token: string;
   people: PeopleData;
   application: ApplicationData;
 }>();
@@ -41,6 +43,22 @@ const selectedPerson = ref(props.people.length > 1 ? props.application : (props.
         <ApplicationActions :application="application" />
       </template>
     </Title>
+
+    <div>
+      <ReactWrapper
+        :component="EnablementContainer"
+        :class="{
+          'mb-6 min-h-[26px]': !!application.applicationType
+            ? EnablementIndividualApplicationType.includes(application.applicationType)
+            : false,
+        }"
+        :token="token"
+        :data="{
+          guid: application.guid,
+          applicationType: application.applicationType,
+        }"
+      />
+    </div>
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 

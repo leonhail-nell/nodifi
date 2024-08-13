@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enablement\Enums;
+
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
+enum IndividualDetailsStatus: string
+{
+    case NotSent = 'Not Sent';
+
+    case Sent = 'Sent';
+
+    case Signed = 'Signed';
+
+    case NotSigned = 'Not Signed';
+
+    case Active = 'Active';
+
+    case Disabled = 'Disabled';
+}

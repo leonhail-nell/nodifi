@@ -6,6 +6,7 @@ export * from './Blocks';
 export * from './BrokerHub';
 export * from './Cards';
 export * from './Documents';
+export * from './Enablement';
 export * from './Equifax';
 export * from './FinancialScorecard';
 export * from './Forms';

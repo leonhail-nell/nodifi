@@ -98,26 +98,16 @@ describe('Enquiry', () => {
     });
 
     it('can open the key contacts actions for an existing row', () => {
-      cy.get('[data-testid="key-contacts-table"]')
-        .should('exist')
-        .find('tbody')
-        .find('tr>td')
-        .should('have.length', 5)
-        .last()
-        .click();
+      cy.get('[data-testid="key-contacts-table"]').as('keyContactsTable').should('exist');
+      cy.get('@keyContactsTable').find('tbody tr>td').should('have.length', 5).last().click();
 
       cy.contains('Edit');
       cy.contains('Delete');
     });
 
     it('can open the key contacts delete modal', () => {
-      cy.get('[data-testid="key-contacts-table"]')
-        .should('exist')
-        .find('tbody')
-        .find('tr>td')
-        .should('have.length', 5)
-        .last()
-        .click();
+      cy.get('[data-testid="key-contacts-table"]').as('keyContactsTable').should('exist');
+      cy.get('@keyContactsTable').find('tbody tr>td').should('have.length', 5).last().click();
 
       cy.contains('Delete').click();
 
@@ -173,12 +163,8 @@ describe('Enquiry', () => {
   it('shows the text editor fields which each can be updated with different settings', () => {
     const randomText = '12341912 3adasjl$%#$# @#120sdpzxczz~121 ...!';
 
-    cy.get('[data-testid="questionnaire-initial-requirements"]')
-      .should('exist')
-      .type(randomText)
-      .find('div.tiptap')
-      .find('p')
-      .contains(`${randomText}`);
+    cy.get('[data-testid="questionnaire-initial-requirements"]').as('questionnaireInitialRequirements').should('exist');
+    cy.get('@questionnaireInitialRequirements').type(randomText).find('div.tiptap').find('p').contains(`${randomText}`);
 
     cy.get('[data-testid="questionnaire-customer-background"]').should('exist').find('button').first().click();
 

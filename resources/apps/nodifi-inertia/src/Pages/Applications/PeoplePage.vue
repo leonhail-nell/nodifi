@@ -6,16 +6,19 @@ import {
   PageContainer,
   PersonCards,
   PersonDetails,
+  ReactWrapper,
   Tabs,
   Title,
 } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages, PeopleSubTabs } from '@/Constants';
+import { ApplicationPages, EnablementIndividualApplicationType, PeopleSubTabs } from '@/Constants';
 import { type KeyOfPeopleSubTabs } from '@/Types';
 import { Head } from '@inertiajs/vue3';
+import { EnablementContainer } from 'nodifi-ui';
 import { ref } from 'vue';
 
 const props = defineProps<{
+  token: string;
   people: Array<
     App.Data.Applications.PersonData & {
       incomes: App.Data.Applications.IncomeData[];
@@ -60,6 +63,22 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
         <ApplicationActions :application="application" :people="people" />
       </template>
     </Title>
+
+    <div>
+      <ReactWrapper
+        :component="EnablementContainer"
+        :class="{
+          'mb-6 min-h-[26px]': !!application.applicationType
+            ? EnablementIndividualApplicationType.includes(application.applicationType)
+            : false,
+        }"
+        :token="token"
+        :data="{
+          guid: application.guid,
+          applicationType: application.applicationType,
+        }"
+      />
+    </div>
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 

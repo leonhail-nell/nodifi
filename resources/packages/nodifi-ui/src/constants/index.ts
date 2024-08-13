@@ -9,6 +9,7 @@ export * from './businessActivityStatement';
 export * from './commercialLending';
 export * from './common';
 export * from './discovery';
+export * from './enablement';
 export * from './equifax';
 export * from './expenses';
 export * from './filter';

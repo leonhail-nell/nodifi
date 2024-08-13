@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { ApplicationActions, BoxFiles, PageContainer, Tabs, Title } from '@/Components';
-import ReactWrapper from '@/Components/React/ReactWrapper.vue';
+import { ApplicationActions, BoxFiles, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages, DocumentsSubTabs } from '@/Constants';
+import { ApplicationPages, DocumentsSubTabs, EnablementIndividualApplicationType } from '@/Constants';
 import { EnumsDocument, type TypeOfEnumsDocument, type ValuesOfDocumentsSubTabs } from '@/Types';
 import { Head, router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
-import { ListDocuments } from 'nodifi-ui';
+import { EnablementContainer, ListDocuments } from 'nodifi-ui';
 import { ref } from 'vue';
 
 const props = defineProps<{
@@ -92,6 +91,22 @@ function getTab(label: ValuesOfDocumentsSubTabs) {
         <ApplicationActions :application="application" />
       </template>
     </Title>
+
+    <div>
+      <ReactWrapper
+        :component="EnablementContainer"
+        :class="{
+          'mb-6 min-h-[26px]': !!application.applicationType
+            ? EnablementIndividualApplicationType.includes(application.applicationType)
+            : false,
+        }"
+        :token="token"
+        :data="{
+          guid: application.guid,
+          applicationType: application.applicationType,
+        }"
+      />
+    </div>
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 

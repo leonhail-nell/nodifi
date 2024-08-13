@@ -20,6 +20,7 @@ export * from './useDefaultGroupUsers';
 export * from './useDocuments';
 export * from './useDownloadBlob';
 export * from './useEmbed';
+export * from './useEnablementIndividualDetails';
 export * from './useEquifaxProducts';
 export * from './useFeatureAccess';
 export * from './useGlassesGuide';

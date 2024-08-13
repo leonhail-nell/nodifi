@@ -39,6 +39,7 @@ use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
+use App\Enablement\Http\Controllers\IndividualDetailsController;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
@@ -309,6 +310,10 @@ Route::middleware([
                     Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');
                     Route::delete('{part:id}', RoleTree\RemoveNodeFromRoleTreeController::class)->name('nodes.destroy');
                 });
+            });
+
+            Route::prefix('{application:guid}/enablement')->name('enablement.')->group(function () {
+                Route::get('/individual-details', IndividualDetailsController::class)->name('individual-details');
             });
         });
 

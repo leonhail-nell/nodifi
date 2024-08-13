@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { ApplicationActions, ColumnItem, PageContainer, Tabs, Title } from '@/Components';
+import { ApplicationActions, ColumnItem, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages } from '@/Constants';
+import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
 import { Head } from '@inertiajs/vue3';
+import { EnablementContainer } from 'nodifi-ui';
 import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 
 const props = defineProps<{
+  token: string;
   application: App.Data.Applications.ApplicationData & {
     references: App.Data.Applications.ReferenceData[];
     people: Array<App.Data.Applications.PersonData>;
@@ -26,6 +28,22 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
         <ApplicationActions :application="application" />
       </template>
     </Title>
+
+    <div>
+      <ReactWrapper
+        :component="EnablementContainer"
+        :class="{
+          'mb-6 min-h-[26px]': !!application.applicationType
+            ? EnablementIndividualApplicationType.includes(application.applicationType)
+            : false,
+        }"
+        :token="token"
+        :data="{
+          guid: application.guid,
+          applicationType: application.applicationType,
+        }"
+      />
+    </div>
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 

@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Contracts\Nameable;
 use App\DataTransferObjects\Lender\Person as LenderPerson;
+use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\Person\Title;
@@ -49,6 +50,9 @@ use Illuminate\Support\Str;
  * @property-read \Carbon\CarbonInterval $total_employment_history
  * @property-read \App\Nodifi\Money\Money $total_monthly_income
  * @property-read string $display_name
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $credit_guide_and_quote_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus $fact_find_status
  */
 #[
     LodataIdentifier('People'),
@@ -758,6 +762,38 @@ class Person extends Model implements FamResource, Nameable
                         default => $income->total_monthly_amount,
                     })
             )
+        );
+    }
+
+    protected function privacyDisclosureStatus(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
+                $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
+                default => IndividualDetailsStatus::NotSent
+            }
+        );
+    }
+
+    protected function creditGuideAndQuoteStatus(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                $this->application->isCommercial() => null,
+                $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
+                $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
+                default => IndividualDetailsStatus::NotSent
+            }
+        );
+    }
+
+    protected function factFindStatus(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                return $this->application->users->pluck('email')->contains($this->email) ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
+            }
         );
     }
 }

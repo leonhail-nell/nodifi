@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { ApplicationActions, ColumnItem, GridItem, PageContainer, Tabs, Title } from '@/Components';
+import { ApplicationActions, ColumnItem, GridItem, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages, PurchaseDetails, PurchaseRows } from '@/Constants';
+import { ApplicationPages, EnablementIndividualApplicationType, PurchaseDetails, PurchaseRows } from '@/Constants';
 import { PurchaseConfiguration } from '@/Constants/Applications/purchase';
 import { formatDate } from '@/Services/string';
 import { type KeyOfPurchaseConfiguration } from '@/Types';
 import { Head } from '@inertiajs/vue3';
+import { EnablementContainer } from 'nodifi-ui';
 import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 import { ref } from 'vue';
 
 const props = defineProps<{
+  token: string;
   purchases: App.Data.Applications.PurchaseData[];
   application: App.Data.Applications.ApplicationData & {
     people: Array<App.Data.Applications.PersonData>;
@@ -19,7 +21,6 @@ const props = defineProps<{
 }>();
 
 const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
-
 const expandedRows = ref([]);
 
 const showRowItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
@@ -46,6 +47,22 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
         <ApplicationActions :application="application" />
       </template>
     </Title>
+
+    <div>
+      <ReactWrapper
+        :component="EnablementContainer"
+        :class="{
+          'mb-6 min-h-[26px]': !!application.applicationType
+            ? EnablementIndividualApplicationType.includes(application.applicationType)
+            : false,
+        }"
+        :token="token"
+        :data="{
+          guid: application.guid,
+          applicationType: application.applicationType,
+        }"
+      />
+    </div>
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 

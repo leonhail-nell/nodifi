@@ -199,4 +199,9 @@ class Bid extends Model
             ]
         );
     }
+
+    public function isSent(): bool
+    {
+        return filled($this->document_sent_at);
+    }
 }

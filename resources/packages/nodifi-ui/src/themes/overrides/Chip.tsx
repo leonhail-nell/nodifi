@@ -6,6 +6,7 @@ declare module '@mui/material/Chip' {
     success: true;
     info: true;
     error: true;
+    warning: true;
   }
 }
 
@@ -46,6 +47,13 @@ export const Chip = (theme: Theme) => {
           style: {
             color: theme.palette.error.main,
             backgroundColor: theme.palette.error.lighter,
+          },
+        },
+        {
+          props: { variant: 'warning' },
+          style: {
+            color: theme.palette.warning.main,
+            backgroundColor: theme.palette.warning.lighter,
           },
         },
       ],

@@ -131,4 +131,9 @@ class CreditProposalDisclosure extends Model
             get: fn ($value) => Str::title($value),
         );
     }
+
+    public function isSent(): bool
+    {
+        return filled($this->sent_at);
+    }
 }

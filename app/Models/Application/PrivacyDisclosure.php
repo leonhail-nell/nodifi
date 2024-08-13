@@ -144,4 +144,9 @@ class PrivacyDisclosure extends Model implements FamResource
             get: fn () => Str::of("{$this->first_name} {$this->last_name}")->squish()->toString()
         );
     }
+
+    public function isSent(): bool
+    {
+        return filled($this->sent_at);
+    }
 }

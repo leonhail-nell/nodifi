@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Application as LenderApplication;
+use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\ReferralType;
 use App\Events\Application\UpdatedWebhook;
 use App\Http\Controllers\SalesforceDataController;
@@ -51,6 +52,8 @@ use Illuminate\Support\Str;
  * @property-read \App\Enums\ReferralType $referral_type
  * @property-read \App\User|null $loan_writer
  * @property-read string|null $sms_sender
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $cpdd_status
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -1413,6 +1416,32 @@ class Application extends Model
         return new Attribute(
             get: fn (?CarbonInterface $actualEarlyPayoutDate) => $actualEarlyPayoutDate ?:
                 $this->settlement_date?->addMonths($this->loan->actual_term_months)->setTime(0, 0)
+        );
+    }
+
+    protected function bidStatus(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                if (boolval($this->owner?->userSetting->bid)) {
+                    return $this->bid?->isSent() ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
+                }
+
+                return null;
+            }
+        );
+    }
+
+    protected function cpddStatus(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                if (! boolval($this->owner?->userSetting->bid)) {
+                    return $this->creditProposalDisclosure?->isSent() ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
+                }
+
+                return null;
+            }
         );
     }
 }

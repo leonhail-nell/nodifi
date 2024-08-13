@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { ApplicationActions, PageContainer, Tabs, Title } from '@/Components';
+import { ApplicationActions, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages } from '@/Constants';
+import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
 import { PlusIcon } from '@heroicons/vue/24/outline';
 import { Head, router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
+import { EnablementContainer } from 'nodifi-ui';
 import Button from 'primevue/button';
 
 const props = defineProps<{
+  token: string;
   application: App.Data.Applications.ApplicationData & {
     people: Array<App.Data.Applications.PersonData>;
   };
@@ -29,6 +31,22 @@ const handleClick = () => {
         <ApplicationActions :application="application" />
       </template>
     </Title>
+
+    <div>
+      <ReactWrapper
+        :component="EnablementContainer"
+        :class="{
+          'mb-6 min-h-[26px]': !!application.applicationType
+            ? EnablementIndividualApplicationType.includes(application.applicationType)
+            : false,
+        }"
+        :token="token"
+        :data="{
+          guid: application.guid,
+          applicationType: application.applicationType,
+        }"
+      />
+    </div>
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 

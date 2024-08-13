@@ -1,3 +1,4 @@
+import { NodifiEnumValuesApplicationType, type TypeOfNodifiEnumValuesApplicationType } from '@/Types';
 import { type RouterGlobal } from 'momentum-trail';
 
 export const ApplicationActions = {
@@ -58,6 +59,14 @@ export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof Rou
   SendPrivacyCommercial: 'api.v2.people.privacy-disclosures.store',
   PrintApplication: 'api.v2.run-service',
 };
+
+export const EnablementIndividualApplicationType: TypeOfNodifiEnumValuesApplicationType[] = [
+  NodifiEnumValuesApplicationType.ConsumerIndividual,
+  NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse,
+  NodifiEnumValuesApplicationType.ConsumerJoint,
+  NodifiEnumValuesApplicationType.CommercialSoleTrader,
+  NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee,
+];
 
 export * from './asset';
 export * from './documents';

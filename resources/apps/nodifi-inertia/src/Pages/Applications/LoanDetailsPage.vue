@@ -1,8 +1,18 @@
 <script setup lang="ts">
-import { ApplicationActions, GridItem, LoanDetailsForm, Logo, PageContainer, Tabs, Title } from '@/Components';
+import {
+  ApplicationActions,
+  GridItem,
+  LoanDetailsForm,
+  Logo,
+  PageContainer,
+  ReactWrapper,
+  Tabs,
+  Title,
+} from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import {
   ApplicationPages,
+  EnablementIndividualApplicationType,
   FeesAndInsuranceRows,
   LoanDetailsConfiguration,
   LoanRows,
@@ -16,12 +26,14 @@ import {
 } from '@/Types';
 import { Head, router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
+import { EnablementContainer } from 'nodifi-ui';
 import Button from 'primevue/button';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 import { computed, ref, toRefs } from 'vue';
 
 const props = defineProps<{
+  token: string;
   application: App.Data.Applications.ApplicationData & {
     loan: App.Data.Applications.LoanData;
     people: Array<App.Data.Applications.PersonData>;
@@ -147,6 +159,22 @@ const LoanAmount = computed(() => ({
         <ApplicationActions :application="application" />
       </template>
     </Title>
+
+    <div>
+      <ReactWrapper
+        :component="EnablementContainer"
+        :class="{
+          'mb-6 min-h-[26px]': !!application.applicationType
+            ? EnablementIndividualApplicationType.includes(application.applicationType)
+            : false,
+        }"
+        :token="token"
+        :data="{
+          guid: application.guid,
+          applicationType: application.applicationType,
+        }"
+      />
+    </div>
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
