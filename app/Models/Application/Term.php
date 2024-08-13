@@ -33,6 +33,18 @@ class Term extends Model
         'content' => 'string',
     ];
 
+    public static function getRelated()
+    {
+        return [
+            'termGroups' => 'term-groups',
+        ];
+    }
+
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     public function scopeForGroup($query, string $groupSlug): ?Collection
     {
         return $query->whereHas('termGroups', fn ($q) => $q->where('slug', $groupSlug))->get();
@@ -46,17 +58,5 @@ class Term extends Model
     public function termGroups(): BelongsToMany
     {
         return $this->belongsToMany(TermGroup::class, 'term_term_group');
-    }
-
-    public static function getRelated()
-    {
-        return [
-            'termGroups' => 'term-groups',
-        ];
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 }

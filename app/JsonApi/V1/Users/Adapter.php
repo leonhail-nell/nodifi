@@ -70,33 +70,6 @@ class Adapter extends BaseAdapter
         event(new \App\Events\User\Saved($user));
     }
 
-    private function checkRoles($assignees)
-    {
-        if (is_null($assignees)) {
-            return;
-        }
-
-        /** @var \App\User */
-        $authUser = Auth::user();
-
-        // * CHECKS IF AN AUTH USER CAN ASSIGN A ROLE TO A USER
-
-        $roles = Resources::getClass('roles');
-
-        $assigners = $authUser?->roles()->where('active', 1)->pluck('id')->toArray() ?: [];
-        $assigners[] = '6-1'; //  add base assignables
-
-        foreach ($assignees as $data) {
-            $assignee = $data['id'];
-
-            $roleName = \App\Role::where('id', $data['id'])->first()->name;
-
-            if ($roles::unassignable($assignee, $assigners)) {
-                abort(403, "Forbidden action. You do not have authorisation to assign the '$roleName' role (id {$data['id']}).");
-            }
-        }
-    }
-
     // relationships
     protected function ownedApplications()
     {
@@ -148,5 +121,32 @@ class Adapter extends BaseAdapter
     protected function eventLogs()
     {
         return $this->hasMany();
+    }
+
+    private function checkRoles($assignees)
+    {
+        if (is_null($assignees)) {
+            return;
+        }
+
+        /** @var \App\User */
+        $authUser = Auth::user();
+
+        // * CHECKS IF AN AUTH USER CAN ASSIGN A ROLE TO A USER
+
+        $roles = Resources::getClass('roles');
+
+        $assigners = $authUser?->roles()->where('active', 1)->pluck('id')->toArray() ?: [];
+        $assigners[] = '6-1'; //  add base assignables
+
+        foreach ($assignees as $data) {
+            $assignee = $data['id'];
+
+            $roleName = \App\Role::where('id', $data['id'])->first()->name;
+
+            if ($roles::unassignable($assignee, $assigners)) {
+                abort(403, "Forbidden action. You do not have authorisation to assign the '{$roleName}' role (id {$data['id']}).");
+            }
+        }
     }
 }

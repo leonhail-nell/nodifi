@@ -44,7 +44,7 @@ class BaseAdapter extends AbstractAdapter
     public function __construct(StandardStrategy $paging)
     {
         $model = Resources::getClass($this->resourceType);
-        parent::__construct(new $model, $paging);
+        parent::__construct(new $model(), $paging);
 
         $this->includePaths = Helper::getIncludePaths($this->resourceType);
     }

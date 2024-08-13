@@ -153,6 +153,7 @@ class AppConvertService extends Service
             ]):
                 $loan->kind_id = '2-5'; // Individual
                 $loan->finance_for_business_purposes = 'No';
+
                 break;
 
             case in_array($type, [
@@ -160,6 +161,7 @@ class AppConvertService extends Service
             ]):
                 $loan->kind_id = '2-2'; // Company
                 $loan->finance_for_business_purposes = 'Yes';
+
                 break;
 
             case in_array($type, [
@@ -167,6 +169,7 @@ class AppConvertService extends Service
             ]):
                 $loan->kind_id = '2-3'; // Partnership
                 $loan->finance_for_business_purposes = 'Yes';
+
                 break;
 
             case in_array($type, [
@@ -175,6 +178,7 @@ class AppConvertService extends Service
             ]):
                 $loan->kind_id = '2-4'; // Trust
                 $loan->finance_for_business_purposes = 'Yes';
+
                 break;
 
             case in_array($type, [
@@ -182,6 +186,7 @@ class AppConvertService extends Service
             ]):
                 $loan->kind_id = '2-5'; // Individual
                 $loan->finance_for_business_purposes = 'Yes';
+
                 break;
 
             case in_array($type, [
@@ -189,6 +194,7 @@ class AppConvertService extends Service
             ]):
                 $loan->kind_id = '2-6'; // Sole Trader
                 $loan->finance_for_business_purposes = 'Yes';
+
                 break;
         }
 
@@ -211,6 +217,7 @@ class AppConvertService extends Service
             ]):
                 $person = $application->people->firstWhere('id', $this->data('data.applicant-1-id'));
                 TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $person, ['priority' => 1], 'people');
+
                 break;
 
             case in_array($type, [
@@ -221,6 +228,7 @@ class AppConvertService extends Service
 
                 $secondaryApplicant = $application->people->firstWhere('id', $this->data('data.applicant-2-id'));
                 TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $secondaryApplicant, ['priority' => 2], 'people');
+
                 break;
 
             case in_array($type, [
@@ -231,6 +239,7 @@ class AppConvertService extends Service
 
                 $secondaryApplicant = $application->people->firstWhere('id', $this->data('data.non-borrowing-spouse-1-id'));
                 TemplateHelpers::relateParts($application, self::NON_BORROWING_SPOUSE_PART_KIND_ID, $loan, $secondaryApplicant, ['priority' => 2], 'people');
+
                 break;
 
             case in_array($type, [
@@ -238,6 +247,7 @@ class AppConvertService extends Service
             ]):
                 $business = $application->businesses->firstWhere('id', $this->data('data.applicant-1-id'));
                 TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
+
                 break;
 
             case in_array($type, [
@@ -245,6 +255,7 @@ class AppConvertService extends Service
             ]):
                 $business = $application->businesses->firstWhere('id', $this->data('data.applicant-1-id'));
                 TemplateHelpers::relateParts($application, self::APPLICANT_PART_KIND_ID, $loan, $business, ['priority' => 1], 'business');
+
                 break;
 
             case in_array($type, [
@@ -255,6 +266,7 @@ class AppConvertService extends Service
 
                 $trustee = $application->people->firstWhere('id', $this->data('data.trustee-1-id'));
                 TemplateHelpers::relateParts($application, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
+
                 break;
 
             case in_array($type, [
@@ -265,6 +277,7 @@ class AppConvertService extends Service
 
                 $trustee = $application->businesses->firstWhere('id', $this->data('data.trustee-1-id'));
                 TemplateHelpers::relateParts($application, self::TRUSTEE_PART_KIND_ID, $business, $trustee);
+
                 break;
         }
     }

@@ -32,11 +32,6 @@ class SocietyOne extends Credentials
         ];
     }
 
-    public function makeTester(): BaseCredentialsTester
-    {
-        return new SocietyOneCredentialTester($this);
-    }
-
     public static function default(): Credentials
     {
         return static::make(Arr::only(config('services.society-one'), [
@@ -53,5 +48,10 @@ class SocietyOne extends Credentials
             'broker-id' => ['required'],
             'api-key' => ['required'],
         ];
+    }
+
+    public function makeTester(): BaseCredentialsTester
+    {
+        return new SocietyOneCredentialTester($this);
     }
 }

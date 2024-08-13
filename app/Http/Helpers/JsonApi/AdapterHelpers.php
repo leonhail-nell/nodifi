@@ -153,6 +153,7 @@ class AdapterHelpers
                     // e.g, >=3000;<4050
 
                     $conditions = preg_split(self::LOGICAL_OPERATORS_REGEX, $data, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+
                     /**
                      * [ >=3000, ;, <4050 ].
                      */
@@ -163,6 +164,7 @@ class AdapterHelpers
                     foreach ($conditions as $condition) {
                         $value = '';
                         $operator = '';
+
                         // if condition is a logical operator
                         if (in_array($condition, self::LOGICAL_OPERATORS)) {
                             $logicalOperator = $condition == ',' ? 'or' : 'and';
@@ -175,6 +177,7 @@ class AdapterHelpers
                                     if (str_contains($condition, $_operator)) {
                                         $value = Str::after($condition, $_operator);
                                         $operator = $_operator;
+
                                         break;
                                     }
                                 }
@@ -208,7 +211,8 @@ class AdapterHelpers
     {
         switch ($operator) {
             case 'like':
-                $value = "%$value%";
+                $value = "%{$value}%";
+
                 break;
 
             default: break;

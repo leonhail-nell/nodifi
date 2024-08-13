@@ -85,6 +85,11 @@ class Liability extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Liability::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -165,11 +170,6 @@ class Liability extends Model
         return $this->morphMany(Validation::class, 'validatable');
     }
 
-    public static function foreignKeyName()
-    {
-        return Liability::FOREIGN_KEY_NAME;
-    }
-
     public function isCreditCard(): bool
     {
         return Kinds\Liability::tryFrom($this->kind?->parent?->name)?->equals(
@@ -202,16 +202,6 @@ class Liability extends Model
         return $this->getEnum(Kinds\Liability::class, $this->kind_id);
     }
 
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderLiability => LenderLiability::fromLenderField($attributes),
-            set: fn (LenderLiability|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
-    }
-
     public function monthlyExpensePayment(): float
     {
         return $this->expenses->bcsum(
@@ -237,14 +227,6 @@ class Liability extends Model
         return $this->assets()->exists();
     }
 
-    protected function financialInstitutionName(): Attribute
-    {
-        return Attribute::make(fn ($value) => ($this->financial_institution === FinancialInstitution::other()->value || is_null($this->financial_institution)
-            ? $this->other_institution
-            : $this->financial_institution
-        ) ?: '');
-    }
-
     public function scopeWhereNotOrphaned(Builder $query)
     {
         $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
@@ -256,5 +238,23 @@ class Liability extends Model
             ->where('application_id', $person->application_id)
             ->whereHas('people', fn ($query) => $query->where('id', $person->id))
             ->whereHas('assets', fn ($query) => $query->where('id', $asset?->id));
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderLiability => LenderLiability::fromLenderField($attributes),
+            set: fn (LenderLiability|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
+    }
+
+    protected function financialInstitutionName(): Attribute
+    {
+        return Attribute::make(fn ($value) => ($this->financial_institution === FinancialInstitution::other()->value || is_null($this->financial_institution)
+            ? $this->other_institution
+            : $this->financial_institution
+        ) ?: '');
     }
 }

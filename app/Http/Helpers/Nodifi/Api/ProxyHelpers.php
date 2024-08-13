@@ -45,13 +45,13 @@ class ProxyHelpers
 
                     if (isset($inputs['abn_registered_term'])) {
                         if (! is_numeric($inputs['abn_registered_term']) && $inputs['abn_registered_term'] != null) {
-                            $inputs['abn_registered_term'] = floatval(self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
+                            $inputs['abn_registered_term'] = (float) (self::diff_in_days_from_now($inputs['abn_registered_term'])) / 365;
                         }
                     }
 
                     if (isset($inputs['gst_registered_term'])) {
                         if (! is_numeric($inputs['gst_registered_term']) && $inputs['gst_registered_term'] != null) {
-                            $inputs['gst_registered_term'] = floatval(self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
+                            $inputs['gst_registered_term'] = (float) (self::diff_in_days_from_now($inputs['gst_registered_term'])) / 365;
                         }
                     } else {
                         $inputs['gst_registered_term'] = (data_get($inputs, 'gst_registered_term') == 'Yes') ? null : 0;
@@ -62,6 +62,7 @@ class ProxyHelpers
                     $inputs['electric_vehicle'] = $inputs['electric_vehicle'] ?? 'No';
 
                     return $inputs;
+
                     break;
 
                 case 'glasses-guides':
@@ -75,6 +76,7 @@ class ProxyHelpers
                     ];
 
                     return $inputs;
+
                     break;
 
                 case 'abn-lookups':
@@ -110,6 +112,7 @@ class ProxyHelpers
                     }
 
                     return $inputs;
+
                     break;
 
                 case 'salesforce-account-provision':
@@ -127,10 +130,12 @@ class ProxyHelpers
                     Arr::set($inputs, 'business.partnerName', Str::limit(Arr::get($inputs, 'business.partnerName'), 80, ''));
 
                     return $inputs;
+
                     break;
 
                 default:
                     return;
+
                     break;
             }
         } else {
@@ -145,6 +150,7 @@ class ProxyHelpers
                             ],
                         ],
                     ];
+
                     break;
 
                 default:
@@ -161,6 +167,7 @@ class ProxyHelpers
                             ],
                         ],
                     ];
+
                     break;
             }
         }
@@ -189,14 +196,17 @@ class ProxyHelpers
     {
         $value = '';
         $employment_type = '';
+
         if ($callFunction) {
             switch ($callFunction) {
                 case 'getClientAge':
                     $value = self::{$callFunction}($resource->$field);
+
                     break;
 
                 case 'getKindName':
                     $value = self::{$callFunction}($resource, $field);
+
                     break;
 
                 case 'getCurrentIncome':
@@ -220,7 +230,9 @@ class ProxyHelpers
                     $income = self::getCurrentIncome($resource);
                     $business = $income->businesses()->first();
                     $value = self::{$callFunction}($income, $business);
+
                     break;
+
                     // # updated logic to set previous residential(occupancy)/employment to 0 when current >= 36 months
                 case 'getTimeInPreviousEmploymentMonths':
                 case 'getHowLongWasTheGapWeeks':
@@ -229,6 +241,7 @@ class ProxyHelpers
                     } else {
                         $value = self::{$callFunction}($resource);
                     }
+
                     break;
 
                 case 'getTermPreviousResidential':
@@ -237,10 +250,12 @@ class ProxyHelpers
                     } else {
                         $value = self::{$callFunction}($resource);
                     }
+
                     break;
 
                 default:
                     $value = self::{$callFunction}($resource);
+
                     break;
             }
         } else {
@@ -249,22 +264,27 @@ class ProxyHelpers
             switch ($field) {
                 case 'date_of_birth':
                     $value = $value ? $value->format('Y-m-d') : $value;
+
                     break;
 
                 case 'requested_broker_fee':
                     $value = is_numeric($value) ? $value : 2500;
+
                     break;
 
                 case 'requested_writing_rate':
                     $value = is_numeric($value) ? $value : 30;
+
                     break;
 
                 case 'customer_discount_rate':
                     $value = is_numeric($value) ? $value : 0;
+
                     break;
 
                 default:
                     $value = $value;
+
                     break;
             }
         }
@@ -275,6 +295,7 @@ class ProxyHelpers
     public static function getSumOfPurchases($purchases)
     {
         $sum = 0;
+
         foreach ($purchases as $purchase) {
             $sum += $purchase->required_loan_amount;
         }
@@ -285,14 +306,17 @@ class ProxyHelpers
     public static function getEmploymentTypeMapping($application_type)
     {
         $employment_type = '';
+
         switch ($application_type) {
             case 'Commercial - PAYG Chattel Mortgage':
             case 'Commercial - Sole Trader':
                 $employment_type = 'Self-Employed - Sole-Trader';
+
                 break;
 
             default:
                 $employment_type = 'Self-Employed - Company';
+
                 break;
         }
 
@@ -333,8 +357,9 @@ class ProxyHelpers
 
         if (! empty($current_income->start_date) && ! empty($previous_income->end_date)) {
             $days = self::diff_in_days($previous_income->end_date->toDateString(), $current_income->start_date->toDateString());
+
             if ($days > 0) {
-                return floatval($days) / 7;
+                return (float) $days / 7;
             } else {
                 return 0;
             }
@@ -350,6 +375,7 @@ class ProxyHelpers
     public static function getCurrentIncome($incomes)
     {
         $current_income = $incomes->where('income_situation', 'Current')->first();
+
         if (! empty($current_income)) {
             return $current_income;
         }
@@ -358,6 +384,7 @@ class ProxyHelpers
     public static function getCurrentOccupancy($occupancies)
     {
         $current_occupancy = $occupancies->where('occupancy_situation', 'Current')->first();
+
         if (! empty($current_occupancy)) {
             return $current_occupancy;
         }
@@ -379,7 +406,7 @@ class ProxyHelpers
         if (! empty($previous_income->start_date) && ! empty($previous_income->end_date)) {
             $days = self::diff_in_days($previous_income->start_date->toDateString(), $previous_income->end_date->toDateString());
 
-            return floatval($days) / 30;  //round one month to 30 days;
+            return (float) $days / 30;  //round one month to 30 days;
         }
 
         return data_get($previous_income, 'estimated_term_in_months', 0);
@@ -407,10 +434,11 @@ class ProxyHelpers
     public static function getGstRegisteredTerm($income, $business) //term in year
     {
         if (! empty($business->date_registered_gst)) {
-            return floatval(self::diff_in_days_from_now($business->date_registered_gst)) / 365;
+            return (float) (self::diff_in_days_from_now($business->date_registered_gst)) / 365;
         }
+
         if (! empty($income->self_employed_date_registered_gst)) {
-            return floatval(self::diff_in_days_from_now($income->self_employed_date_registered_gst)) / 365;
+            return (float) (self::diff_in_days_from_now($income->self_employed_date_registered_gst)) / 365;
         }
 
         return 0;
@@ -419,10 +447,11 @@ class ProxyHelpers
     public static function getAbnRegisteredTerm($income, $business)  //term in year
     {
         if (! empty($business->date_registered_abn)) {
-            return floatval(self::diff_in_days_from_now($business->date_registered_abn)) / 365;
+            return (float) (self::diff_in_days_from_now($business->date_registered_abn)) / 365;
         }
+
         if (! empty($income->self_employed_date_registered_abn)) {
-            return floatval(self::diff_in_days_from_now($income->self_employed_date_registered_abn)) / 365;
+            return (float) (self::diff_in_days_from_now($income->self_employed_date_registered_abn)) / 365;
         }
 
         return 0;
@@ -437,7 +466,7 @@ class ProxyHelpers
             $now = date('d/m/Y');
             $days = self::diff_in_days($current_income->start_date, $now);
 
-            return floatval($days) / 30;  //round one month to 30 days;
+            return (float) $days / 30;  //round one month to 30 days;
         }
 
         if (! empty($current_income->estimated_term_in_months)) {
@@ -551,6 +580,7 @@ class ProxyHelpers
         $pv = -$pv;
 
         $rate = $guess;
+
         if (abs($rate) < $financial_precision) {
             $y = $pv * (1 + $nper * $rate) + $pmt * (1 + $rate * $type) * $nper + $fv;
         } else {
@@ -563,6 +593,7 @@ class ProxyHelpers
         // find root by secant method
         $i = $x0 = 0.0;
         $x1 = $rate;
+
         while ((abs($y0 - $y1) > $financial_precision) && ($i < $financial_max_iterations)) {
             $rate = ($y1 * $x0 - $y0 * $x1) / ($y1 - $y0);
             $x0 = $x1;

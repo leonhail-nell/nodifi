@@ -24,7 +24,7 @@ class CommonStrictRulesValidator extends Validator
             $this->$validation($attributes, $resource);
             $this->message = $this->makeMessage($this->passed, $this->errorMessage);
         } else {
-            abort(404, "Error in User Validation. Validation [$validation] does not exist.");
+            abort(404, "Error in User Validation. Validation [{$validation}] does not exist.");
         }
     }
 

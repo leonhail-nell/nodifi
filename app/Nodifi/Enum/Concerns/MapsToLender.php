@@ -31,6 +31,16 @@ trait MapsToLender
         return null;
     }
 
+    protected static function resolveValue(UnitEnum|BaseEnum|string|null $value): ?string
+    {
+        return match (true) {
+            $value instanceof BackedEnum => $value->value,
+            $value instanceof UnitEnum => $value->name,
+            $value instanceof BaseEnum => (string) $value,
+            default => $value ?: ''
+        };
+    }
+
     public function toNodifi(): UnitEnum|Enum|null
     {
         $match = with(array_flip(static::map()), fn ($map) => Arr::get($map, match (true) {
@@ -44,15 +54,5 @@ trait MapsToLender
         }
 
         return call_user_func([$this->nodifiEnum(), 'tryFrom'], $match);
-    }
-
-    protected static function resolveValue(UnitEnum|BaseEnum|string|null $value): ?string
-    {
-        return match (true) {
-            $value instanceof BackedEnum => $value->value,
-            $value instanceof UnitEnum => $value->name,
-            $value instanceof BaseEnum => (string) $value,
-            default => $value ?: ''
-        };
     }
 }

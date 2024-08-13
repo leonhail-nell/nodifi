@@ -112,5 +112,6 @@ dataset('applicationProvider', function () {
 
 dataset('validLenderNameProvider', function () {
     yield 'Capital Finance' => [LenderName::CapitalFinance, LenderSlug::Capital];
+
     yield 'Westpac' => [LenderName::Westpac, LenderSlug::Westpac];
 });

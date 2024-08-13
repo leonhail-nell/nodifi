@@ -68,28 +68,6 @@ final class FinancialExpense extends DataTransferObject
         ]);
     }
 
-    public function toArray(): array
-    {
-        return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
-            'monthlyRentBoard',
-            'generalLiving',
-            'allHouseholdExpensesDeclared',
-            'vehicleRunningCost',
-            'allVehicleCostDeclared',
-            'privateEducationChildcare',
-            'otherExpenses',
-            'spouseNoAdditionalExpenseFlag',
-            'allLiabilitiesDisclosed',
-            'householdReason',
-        ]), [
-            'monthlyRentBoard' => $this->monthlyRentBoard->toDecimal(),
-            'generalLiving' => $this->generalLiving->toDecimal(),
-            'vehicleRunningCost' => $this->vehicleRunningCost->toDecimal(),
-            'privateEducationChildcare' => $this->privateEducationChildcare->toDecimal(),
-            'otherExpenses' => $this->otherExpenses->toDecimal(),
-        ]), 'snake');
-    }
-
     private static function sumLivingExpenses(NodifiExpense $expense): float
     {
         return collect($expense->only([
@@ -114,5 +92,27 @@ final class FinancialExpense extends DataTransferObject
                 )->toMonthly()
             )
             : 0;
+    }
+
+    public function toArray(): array
+    {
+        return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
+            'monthlyRentBoard',
+            'generalLiving',
+            'allHouseholdExpensesDeclared',
+            'vehicleRunningCost',
+            'allVehicleCostDeclared',
+            'privateEducationChildcare',
+            'otherExpenses',
+            'spouseNoAdditionalExpenseFlag',
+            'allLiabilitiesDisclosed',
+            'householdReason',
+        ]), [
+            'monthlyRentBoard' => $this->monthlyRentBoard->toDecimal(),
+            'generalLiving' => $this->generalLiving->toDecimal(),
+            'vehicleRunningCost' => $this->vehicleRunningCost->toDecimal(),
+            'privateEducationChildcare' => $this->privateEducationChildcare->toDecimal(),
+            'otherExpenses' => $this->otherExpenses->toDecimal(),
+        ]), 'snake');
     }
 }

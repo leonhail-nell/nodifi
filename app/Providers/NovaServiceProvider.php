@@ -75,6 +75,23 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     }
 
     /**
+     * Get the tools that should be listed in the Nova sidebar.
+     */
+    public function tools(): array
+    {
+        return collect()
+            ->unless(tenancy()->initialized, fn (Collection $tools) => $tools->merge([
+                new NovaTwoFactor(),
+            ]))
+            ->all();
+    }
+
+    /**
+     * Register any application services.
+     */
+    public function register(): void {}
+
+    /**
      * Register the Nova routes.
      */
     protected function routes(): void
@@ -102,26 +119,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function dashboards(): array
     {
         return [
-            new Main,
+            new Main(),
         ];
     }
-
-    /**
-     * Get the tools that should be listed in the Nova sidebar.
-     */
-    public function tools(): array
-    {
-        return collect()
-            ->unless(tenancy()->initialized, fn (Collection $tools) => $tools->merge([
-                new NovaTwoFactor,
-            ]))
-            ->all();
-    }
-
-    /**
-     * Register any application services.
-     */
-    public function register(): void {}
 
     protected function resources()
     {

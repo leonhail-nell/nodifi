@@ -18,9 +18,11 @@ class LeadToLeadData extends ApplicationData
     {
         $leads = self::$resources['leads'];
         $attributes = null;
+
         foreach ($leads as $key => $value) {
             if ($value['attributes']['form'] == 'Tick n Flick') {
                 $attributes = $value['attributes'];
+
                 break;
             }
         }

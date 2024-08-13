@@ -128,6 +128,58 @@ class User extends Authenticatable implements LodataReadonly
         'saved' => Saved::class,
     ];
 
+    public static function foreignKeyName()
+    {
+        return User::FOREIGN_KEY_NAME;
+    }
+
+    public static function loggedInEvent()
+    {
+        return 'users.loggedIn';
+    }
+
+    public static function registeredEvent()
+    {
+        return 'users.registered';
+    }
+
+    /**
+     * ! ATTENTION:
+     * * This is used by the following resources allAccessible method. Please be aware when updating this function.
+     * * 1. QuoteSetting
+     * * 2. UserSetting.
+     *
+     * * Please search for any other uses of this function.
+     */
+    public static function allAccessible($user): Collection
+    {
+        if (is_null($user)) {
+            return collect([]);
+        }
+
+        if ($user->canRead('all', self::TYPE)) {
+            return collect(self::all());
+        }
+
+        $records = collect([]);
+
+        $groups = $user->groups->pluck('id')->toArray();
+
+        if ($groups && $user->canRead('group', self::TYPE)) {
+            $query = self::whereHas('groups', function ($query) use ($groups) {
+                $query->whereIn('id', $groups);
+            });
+
+            $records = $records->merge($query->get());
+        }
+
+        if ($user->canRead('own', self::TYPE)) {
+            $records = $records->merge([$user]);
+        }
+
+        return $records;
+    }
+
     public function nextId(): int
     {
         return $this->newUniqueId();
@@ -234,21 +286,6 @@ class User extends Authenticatable implements LodataReadonly
         return $this->hasMany(EquifaxReport::class);
     }
 
-    public static function foreignKeyName()
-    {
-        return User::FOREIGN_KEY_NAME;
-    }
-
-    public static function loggedInEvent()
-    {
-        return 'users.loggedIn';
-    }
-
-    public static function registeredEvent()
-    {
-        return 'users.registered';
-    }
-
     public function forgotPasswordEvent()
     {
         return 'users.forgotPassword';
@@ -320,43 +357,6 @@ class User extends Authenticatable implements LodataReadonly
     public function canRead($level, $resource)
     {
         return $this->hasPermission('read', $resource, $level);
-    }
-
-    /**
-     * ! ATTENTION:
-     * * This is used by the following resources allAccessible method. Please be aware when updating this function.
-     * * 1. QuoteSetting
-     * * 2. UserSetting.
-     *
-     * * Please search for any other uses of this function.
-     */
-    public static function allAccessible($user): Collection
-    {
-        if (is_null($user)) {
-            return collect([]);
-        }
-
-        if ($user->canRead('all', self::TYPE)) {
-            return collect(self::all());
-        }
-
-        $records = collect([]);
-
-        $groups = $user->groups->pluck('id')->toArray();
-
-        if ($groups && $user->canRead('group', self::TYPE)) {
-            $query = self::whereHas('groups', function ($query) use ($groups) {
-                $query->whereIn('id', $groups);
-            });
-
-            $records = $records->merge($query->get());
-        }
-
-        if ($user->canRead('own', self::TYPE)) {
-            $records = $records->merge([$user]);
-        }
-
-        return $records;
     }
 
     public function scopeAccessible(Builder $query, User $user)
@@ -475,6 +475,6 @@ class User extends Authenticatable implements LodataReadonly
 
     public function isTwoFactorConfirmed(): bool
     {
-        return $this->isTwoFactorEnabled() && boolval($this->two_factor_confirmed);
+        return $this->isTwoFactorEnabled() && (bool) ($this->two_factor_confirmed);
     }
 }

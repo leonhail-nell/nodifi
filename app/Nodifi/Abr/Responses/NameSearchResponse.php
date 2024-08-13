@@ -14,11 +14,6 @@ class NameSearchResponse extends SearchApiResponse
     #[DataCollectionOf(SearchResult::class)]
     public DataCollection $results;
 
-    protected static function entity(): string
-    {
-        return 'searchResultsList';
-    }
-
     public static function fromAbr(Response $response): self
     {
         $results = static::extractResults($response, static::entity());
@@ -29,6 +24,11 @@ class NameSearchResponse extends SearchApiResponse
                 ->values()
                 ->all(),
         ]);
+    }
+
+    protected static function entity(): string
+    {
+        return 'searchResultsList';
     }
 
     protected static function prepare(array $record): array

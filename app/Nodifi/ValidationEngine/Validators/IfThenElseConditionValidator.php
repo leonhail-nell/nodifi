@@ -213,12 +213,14 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
 
         // Get the comparison value.
         $values = $data['value'];
+
         if (! is_array($values)) {
             $values = [$values];
         }
 
         // Do the operation on each value.
         $bools = [];
+
         foreach ($values as $value) {
             $bools[] = $this->$operator($field, $value);
         }
@@ -234,6 +236,7 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
     {
         // Resolve each condition in the function.
         $conditions = [];
+
         foreach ($data['conditions'] as $condition) {
             $conditions[] = $this->resolveBoolean($condition);
         }
@@ -326,21 +329,21 @@ class IfThenElseConditionValidator extends Validator implements ValidatorInterfa
     {
         Log::debug('Boolean check: '.$field.' > '.$value);
 
-        return floatval($field) > floatval($value);
+        return (float) $field > (float) $value;
     }
 
     private function gteq($field, $value): bool
     {
         Log::debug('Boolean check: '.$field.' >= '.$value);
 
-        return floatval($field) >= floatval($value);
+        return (float) $field >= (float) $value;
     }
 
     private function lt($field, $value): bool
     {
         Log::debug('Boolean check: '.$field.' < '.$value);
 
-        return floatval($field) < floatval($value);
+        return (float) $field < (float) $value;
     }
 
     private function truey($field, $value): bool

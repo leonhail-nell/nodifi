@@ -18,6 +18,9 @@ abstract class ApplicationInfoService extends TenantedTestCase
     public array $expectedResultStructure = [];
 
     /** @test */
+    abstract public function it_handles_invalid_monthly_frequency();
+
+    /** @test */
     public function it_cannot_run_the_service_when_application_id_is_invalid(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -265,9 +268,6 @@ abstract class ApplicationInfoService extends TenantedTestCase
         $this->assertSame('6860.00', data_get($totalExpenses, 'general-expense'));
         $this->assertSame('13000.00', data_get($totalExpenses, 'financial-expense'));
     }
-
-    /** @test */
-    abstract public function it_handles_invalid_monthly_frequency();
 
     private function assertDecimalLength(string $value, int $length)
     {

@@ -28,7 +28,7 @@ class ForgotPasswordRequest extends FormRequest
             'data.attributes.reset-url' => [
                 'sometimes',
                 'url',
-                new NodifiCloudDomain,
+                new NodifiCloudDomain(),
             ],
         ];
     }

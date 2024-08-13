@@ -122,7 +122,10 @@ it('correctly determine if its paid', function (): void {
 
 dataset('financialLogKindProvider', function () {
     yield 'Aggregator Commission' => [fn () => FinancialLogKind::aggregatorCommission(), 'Aggregator Commission'];
+
     yield 'Brokerage' => [fn () => FinancialLogKind::brokerage(), 'Brokerage'];
+
     yield 'Clawback' => [fn () => FinancialLogKind::clawback(), 'Clawback'];
+
     yield 'Origination Fee' => [fn () => FinancialLogKind::originationFee(), 'Origination Fee'];
 });

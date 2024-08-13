@@ -31,7 +31,7 @@ it('maps partner that is a credit licensee', function () {
         Application::factory()->consumerIndividual()->create()
     );
 
-    $privacy = (new PrivacyForApplicant)($application->primaryApplicant())->data();
+    $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
     unset($privacy['logoPath']);
 
@@ -51,7 +51,7 @@ it('maps an introducer that is a credit rep of a license', function () {
     $user = User::factory()->create(['username' => 'PLAN.070541']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    $privacy = (new PrivacyForApplicant)($application->primaryApplicant())->data();
+    $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
     unset($privacy['logoPath']);
 
@@ -71,7 +71,7 @@ it('maps an introducer that is an employee of a credit license', function () {
     $user = User::factory()->create(['username' => 'PLAN.070545']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    $privacy = (new PrivacyForApplicant)($application->primaryApplicant())->data();
+    $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
     unset($privacy['logoPath']);
 

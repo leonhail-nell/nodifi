@@ -34,7 +34,7 @@ class SendSMS
 
         foreach ($requiredFields as $field) {
             if (! isset($this->params[$field])) {
-                abort(400, "Send SMS failed. SMS data insufficient. (Missing required parameter: $field)");
+                abort(400, "Send SMS failed. SMS data insufficient. (Missing required parameter: {$field})");
             }
         }
     }
@@ -74,7 +74,7 @@ class SendSMS
 
     private function post()
     {
-        $client = new Client;
+        $client = new Client();
         $url = config('sms.url').$this->apiRoute;
 
         Log::debug('API Params ', [$this->params]);

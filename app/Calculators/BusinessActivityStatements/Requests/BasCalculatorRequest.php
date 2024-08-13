@@ -15,6 +15,27 @@ class BasCalculatorRequest extends CalculatorInputRequest implements HasOpenApiS
 {
     use ResolvesOpenApiSchema;
 
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(
+            class_basename(static::class),
+            function (PropertiesBuilder $builder) {
+                $builder->body('fiscalQuarters')->min(1)->max(4)->collection()->schema(
+                    OpenApi::schema('', function (PropertiesBuilder $builder) {
+                        $builder->body('endDate')->string()->example('2022-01-01')->required();
+                        $builder->body('totalSalesExGst')->string()->example('100000')->required();
+                        $builder->body('gstOnSales')->string()->example('10000')->required();
+                        $builder->body('totalPurchasesExGst')->string()->example('50000')->required();
+                        $builder->body('gstOnPurchases')->string()->example('5000')->required();
+                        $builder->body('adjustments')->string()->example('12000')->required();
+                        $builder->body('salariesAndWages')->string()->example('42000')->required();
+                    })
+                );
+                $builder->resolve(static::class);
+            }
+        );
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -80,26 +101,5 @@ class BasCalculatorRequest extends CalculatorInputRequest implements HasOpenApiS
                 'max:10000000000',
             ],
         ];
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(
-            class_basename(static::class),
-            function (PropertiesBuilder $builder) {
-                $builder->body('fiscalQuarters')->min(1)->max(4)->collection()->schema(
-                    OpenApi::schema('', function (PropertiesBuilder $builder) {
-                        $builder->body('endDate')->string()->example('2022-01-01')->required();
-                        $builder->body('totalSalesExGst')->string()->example('100000')->required();
-                        $builder->body('gstOnSales')->string()->example('10000')->required();
-                        $builder->body('totalPurchasesExGst')->string()->example('50000')->required();
-                        $builder->body('gstOnPurchases')->string()->example('5000')->required();
-                        $builder->body('adjustments')->string()->example('12000')->required();
-                        $builder->body('salariesAndWages')->string()->example('42000')->required();
-                    })
-                );
-                $builder->resolve(static::class);
-            }
-        );
     }
 }

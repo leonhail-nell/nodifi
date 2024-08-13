@@ -28,6 +28,11 @@ class Mapping extends Model
         'description' => 'string',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -45,11 +50,6 @@ class Mapping extends Model
     public function getCasts()
     {
         return $this->casts;
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 
     public function software(): BelongsTo

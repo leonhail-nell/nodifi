@@ -59,6 +59,16 @@ class FlowStatus extends FlexModel
         return FlowStatus::FOREIGN_KEY_NAME;
     }
 
+    public static function createdEvent()
+    {
+        return 'flows.started';
+    }
+
+    public static function completedEvent()
+    {
+        return 'flows.completed';
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -98,16 +108,6 @@ class FlowStatus extends FlexModel
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');
-    }
-
-    public static function createdEvent()
-    {
-        return 'flows.started';
-    }
-
-    public static function completedEvent()
-    {
-        return 'flows.completed';
     }
 
     public function setDataAttribute($value)

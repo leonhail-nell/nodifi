@@ -8,6 +8,11 @@ class FamAuthFilter extends AuthFilter
 {
     private $hasAppThrough;
 
+    public function setHasAppThrough($relationship)
+    {
+        $this->hasAppThrough = $relationship;
+    }
+
     protected function getRecords()
     { // what type should this return
         $application = Resources::getClass('applications');
@@ -23,10 +28,5 @@ class FamAuthFilter extends AuthFilter
         }
 
         return $this->query->whereIn('application_id', $applications);
-    }
-
-    public function setHasAppThrough($relationship)
-    {
-        $this->hasAppThrough = $relationship;
     }
 }

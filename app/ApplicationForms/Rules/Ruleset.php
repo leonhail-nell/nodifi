@@ -85,7 +85,7 @@ class Ruleset
             ],
             "{$prefix}phone" => [
                 'nullable',
-                new AustralianPhone,
+                new AustralianPhone(),
             ],
         ];
     }
@@ -117,7 +117,7 @@ class Ruleset
                 ],
                 "{$prefix}phone" => [
                     'nullable',
-                    new AustralianPhone,
+                    new AustralianPhone(),
                 ],
             ];
     }

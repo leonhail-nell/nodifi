@@ -52,9 +52,9 @@ class SubmitApplication extends DataTransferObject
 
     public bool $privacyFlag;
 
-    private static TermsAndConditions $terms;
-
     public string $messageToCreditAnalyst;
+
+    private static TermsAndConditions $terms;
 
     public function __construct(array $parameters = [])
     {
@@ -83,31 +83,6 @@ class SubmitApplication extends DataTransferObject
             'brokerDeclaration' => static::$terms->brokerDeclaration,
             'privacyFlag' => static::$terms->privacyFlag,
             'messageToCreditAnalyst' => $application->loan->submission_comments,
-        ]);
-    }
-
-    public function withLoanWriter(string $loanWriter): static
-    {
-        $this->loanWriter = $loanWriter;
-
-        return $this;
-    }
-
-    public function withMerchant(int $merchant): static
-    {
-        $this->merchant = $merchant;
-
-        return $this;
-    }
-
-    public function toArray(): array
-    {
-        return array_of_strings(parent::toArray(), except: [
-            'merchant',
-            'brokerDeclaration',
-            'financialDetails',
-            'paymentDetails',
-            'privacyFlag',
         ]);
     }
 
@@ -146,5 +121,30 @@ class SubmitApplication extends DataTransferObject
                 ->map(fn (Part $part) => AdditionalApplicant::fromPart($part))
                 ->values()
                 ->toArray();
+    }
+
+    public function withLoanWriter(string $loanWriter): static
+    {
+        $this->loanWriter = $loanWriter;
+
+        return $this;
+    }
+
+    public function withMerchant(int $merchant): static
+    {
+        $this->merchant = $merchant;
+
+        return $this;
+    }
+
+    public function toArray(): array
+    {
+        return array_of_strings(parent::toArray(), except: [
+            'merchant',
+            'brokerDeclaration',
+            'financialDetails',
+            'paymentDetails',
+            'privacyFlag',
+        ]);
     }
 }

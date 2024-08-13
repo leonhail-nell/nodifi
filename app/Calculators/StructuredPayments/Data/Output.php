@@ -13,6 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class Output extends Data
 {
     public readonly Money $totalRepayments;
+
     public readonly Money $totalInterestPayable;
 
     /**

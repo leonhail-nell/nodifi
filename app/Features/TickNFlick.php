@@ -10,6 +10,6 @@ class TickNFlick
 {
     public function resolve(User $user): bool
     {
-        return boolval($user->userSetting->can_select_tnf);
+        return (bool) ($user->userSetting->can_select_tnf);
     }
 }

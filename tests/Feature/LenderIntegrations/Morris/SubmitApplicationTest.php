@@ -353,6 +353,7 @@ it('should be able to submit morris lender with application target', function (
         },
         true,
     ];
+
     yield 'Assister' => [
         function () {
             $user = test()->resolveActor('user');
@@ -372,6 +373,7 @@ it('should be able to submit morris lender with application target', function (
         },
         false,
     ];
+
     yield 'null' => [
         function () {
             $user = test()->resolveActor('user');

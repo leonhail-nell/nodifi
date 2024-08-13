@@ -35,6 +35,11 @@ class Event extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -67,10 +72,5 @@ class Event extends Model
     public function webhooks(): BelongsToMany
     {
         return $this->belongsToMany(WebhookSubscription::class);
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 }

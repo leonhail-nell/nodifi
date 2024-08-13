@@ -25,8 +25,8 @@ final class MotorVehicle extends Vehicle
             'make' => $purchase->make,
             'model' => $purchase->model,
             'year' => $purchase->year_of_manufacture,
-            'hasOdometer' => boolval($purchase->odometer > 0),
-            'isUnderFinance' => boolval($purchase->payout_amount > 0),
+            'hasOdometer' => (bool) ($purchase->odometer > 0),
+            'isUnderFinance' => (bool) ($purchase->payout_amount > 0),
             'nvic' => $purchase->nvic,
         ]);
     }

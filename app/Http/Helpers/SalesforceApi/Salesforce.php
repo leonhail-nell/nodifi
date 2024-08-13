@@ -28,14 +28,6 @@ class Salesforce
     }
 
     /**
-     * @return mixed
-     */
-    public function __call($method, $args)
-    {
-        return call_user_func_array([$this->sfh, $method], $args);
-    }
-
-    /**
      * Connect user into salesforce.
      *
      * @throws SalesforceException
@@ -63,5 +55,13 @@ class Salesforce
     public function dump()
     {
         return print_r($this, true);
+    }
+
+    /**
+     * @return mixed
+     */
+    public function __call($method, $args)
+    {
+        return call_user_func_array([$this->sfh, $method], $args);
     }
 }

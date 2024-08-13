@@ -52,6 +52,17 @@ class AcceptedEnum implements ValidationRule
         return $message;
     }
 
+    protected function options(): string
+    {
+        if ($this->isConfigEnum()) {
+            $options = config($this->configKey());
+        } else {
+            $options = array_keys(call_user_func([$this->enum, 'toArray']));
+        }
+
+        return implode('`, `', $options);
+    }
+
     private function isConfigEnum(): bool
     {
         if (is_callable($this->enum)) {
@@ -70,17 +81,6 @@ class AcceptedEnum implements ValidationRule
         }
 
         return in_array($this->value, $values);
-    }
-
-    protected function options(): string
-    {
-        if ($this->isConfigEnum()) {
-            $options = config($this->configKey());
-        } else {
-            $options = array_keys(call_user_func([$this->enum, 'toArray']));
-        }
-
-        return implode('`, `', $options);
     }
 
     private function configKey(): string

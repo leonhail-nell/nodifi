@@ -15,7 +15,7 @@ uses(TenantedTestCase::class)->group('ApplicationForms');
 it('saves new living expenses', function () {
     $expense = Application\Expense::factory()->livingExpenses()->make();
 
-    (new UpdateLivingExpenses)->__invoke(
+    (new UpdateLivingExpenses())->__invoke(
         $expense,
         new LivingExpense(
             frequency: Frequency::monthly(),
@@ -48,7 +48,7 @@ it('saves existing living expenses', function () {
         ->has(Application\LivingExpense::factory()->electricityBill())
         ->create();
 
-    (new UpdateLivingExpenses)->__invoke(
+    (new UpdateLivingExpenses())->__invoke(
         $expense,
         new LivingExpense(
             frequency: Frequency::annual(),
@@ -68,7 +68,7 @@ it('saves existing living expenses', function () {
 it('accurately updates the totals', function () {
     $expense = Application\Expense::factory()->livingExpenses()->make();
 
-    (new UpdateLivingExpenses)->__invoke(
+    (new UpdateLivingExpenses())->__invoke(
         $expense,
         new LivingExpense(
             frequency: Frequency::annual(),
@@ -258,7 +258,7 @@ it('accurately updates the totals', function () {
 });
 
 it('fails if the expense record has an invalid kind', function () {
-    (new UpdateLivingExpenses)->__invoke(Application\Expense::factory()->make());
+    (new UpdateLivingExpenses())->__invoke(Application\Expense::factory()->make());
 })->throws(
     exception: RuntimeException::class,
     exceptionCode: UpdateLivingExpenses::ERROR_NOT_A_LIVING_EXPENSE
@@ -271,7 +271,7 @@ it('normalises the frequencies of living expenses when updating the total', func
 ) {
     $expense = Application\Expense::factory()->livingExpenses()->make();
 
-    (new UpdateLivingExpenses)->__invoke(
+    (new UpdateLivingExpenses())->__invoke(
         $expense,
         new LivingExpense(
             frequency: $frequency1(),
@@ -328,7 +328,7 @@ it('does not update living expenses that are not attached to the expense', funct
         ->has(Application\LivingExpense::factory()->electricityBill())
         ->create();
 
-    (new UpdateLivingExpenses)->__invoke(
+    (new UpdateLivingExpenses())->__invoke(
         $expense,
         new LivingExpense(
             frequency: Frequency::monthly(),

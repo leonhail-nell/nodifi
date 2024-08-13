@@ -36,11 +36,6 @@ class FinanceType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return ApplicationType::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -48,5 +43,10 @@ class FinanceType extends BaseEnum implements Nodifiable
             'chattelMortgage' => 'CHATTEL_MORTGAGE',
             'novatedLease' => 'NOVATED_LEASE',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return ApplicationType::class;
     }
 }

@@ -12,54 +12,6 @@ use Tests\Feature\Services\ConnectorsTest;
 
 class PlentiConnectorsTest extends ConnectorsTest
 {
-    /**
-     * @test
-     *
-     * @dataProvider createWorkingConnectorDataProvider
-     *
-     * @param  class-string|null  $request
-     */
-    public function it_creates_a_working_connector($connectorName, $settingsMap, ?string $request = null): void
-    {
-        Saloon::fake([
-            $request => MockResponse::fixture("plenti/connector-{$connectorName}-successful"),
-        ]);
-
-        parent::it_creates_a_working_connector($connectorName, $settingsMap);
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider failsToCreateConnectorThatDoesntWorkDataProvider
-     *
-     * @param  class-string|null  $request
-     */
-    public function it_fails_to_create_a_connector_that_doesnt_work($connectorTypeSlug, $settings, ?string $request = null): void
-    {
-        Saloon::fake([
-            $request => MockResponse::fixture("plenti/connector-{$connectorTypeSlug}-unsuccessful-create"),
-        ]);
-
-        parent::it_fails_to_create_a_connector_that_doesnt_work($connectorTypeSlug, $settings, $request);
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider updatesWorkingConnectorDataProvider
-     *
-     * @param  class-string|null  $request
-     */
-    public function it_updates_a_working_connector($connectorName, $settings, $settingsMap, ?string $request = null): void
-    {
-        Saloon::fake([
-            $request => MockResponse::fixture("plenti/connector-{$connectorName}-successful"),
-        ]);
-
-        parent::it_updates_a_working_connector($connectorName, $settings, $settingsMap, $request);
-    }
-
     public static function createWorkingConnectorDataProvider(): iterable
     {
         yield 'Plenti - Secured' => [
@@ -238,5 +190,53 @@ class PlentiConnectorsTest extends ConnectorsTest
             ['partner_id' => 'test_id', 'experience' => 'Standard', 'broker_email' => 'test@nodifi.com.au'],
             ['partner-id'],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider createWorkingConnectorDataProvider
+     *
+     * @param  class-string|null  $request
+     */
+    public function it_creates_a_working_connector($connectorName, $settingsMap, ?string $request = null): void
+    {
+        Saloon::fake([
+            $request => MockResponse::fixture("plenti/connector-{$connectorName}-successful"),
+        ]);
+
+        parent::it_creates_a_working_connector($connectorName, $settingsMap);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider failsToCreateConnectorThatDoesntWorkDataProvider
+     *
+     * @param  class-string|null  $request
+     */
+    public function it_fails_to_create_a_connector_that_doesnt_work($connectorTypeSlug, $settings, ?string $request = null): void
+    {
+        Saloon::fake([
+            $request => MockResponse::fixture("plenti/connector-{$connectorTypeSlug}-unsuccessful-create"),
+        ]);
+
+        parent::it_fails_to_create_a_connector_that_doesnt_work($connectorTypeSlug, $settings, $request);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider updatesWorkingConnectorDataProvider
+     *
+     * @param  class-string|null  $request
+     */
+    public function it_updates_a_working_connector($connectorName, $settings, $settingsMap, ?string $request = null): void
+    {
+        Saloon::fake([
+            $request => MockResponse::fixture("plenti/connector-{$connectorName}-successful"),
+        ]);
+
+        parent::it_updates_a_working_connector($connectorName, $settings, $settingsMap, $request);
     }
 }

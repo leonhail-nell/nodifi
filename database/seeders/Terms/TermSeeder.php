@@ -23,6 +23,38 @@ class TermSeeder extends Seeder
     }
 
     /**
+     * Parse contents to the and reconstruct the
+     * data.
+     */
+    protected function parseContentFilesToArrays($termData = [])
+    {
+        $folderPath = resource_path('seeders/terms'); // absolute path is important so we can run this from processes initated from the browser
+        $result = [];
+
+        foreach ($termData as $term) {
+            $filePath = $folderPath.'/'.$term['content'];
+
+            // check if file exits
+            if (! file_exists($filePath)) {
+                Log::debug('TermSeeder: '.$filePath.' does not exist. Skipping');
+
+                continue;
+            }
+
+            $htmlContent = file_get_contents($filePath);
+            $term['content'] = $this->readJsoncContent($htmlContent);
+
+            // lets just log if no content
+            if (empty($term['content'])) {
+                Log::debug('TermSeeder: '.$filePath.' cant read content');
+            }
+            array_push($result, $term);
+        }
+
+        return $result;
+    }
+
+    /**
      * This will associate terms to term group.
      */
     private function attachTermToTermGroup($termGroupData)
@@ -83,36 +115,6 @@ class TermSeeder extends Seeder
     private function removeRelationship($termGroupId)
     {
         DB::table('term_term_group')->where('term_group_id', $termGroupId)->delete();
-    }
-
-    /**
-     * Parse contents to the and reconstruct the
-     * data.
-     */
-    protected function parseContentFilesToArrays($termData = [])
-    {
-        $folderPath = resource_path('seeders/terms'); // absolute path is important so we can run this from processes initated from the browser
-        $result = [];
-
-        foreach ($termData as $term) {
-            $filePath = $folderPath.'/'.$term['content'];
-            // check if file exits
-            if (! file_exists($filePath)) {
-                Log::debug('TermSeeder: '.$filePath.' does not exist. Skipping');
-
-                continue;
-            }
-
-            $htmlContent = file_get_contents($filePath);
-            $term['content'] = $this->readJsoncContent($htmlContent);
-            // lets just log if no content
-            if (empty($term['content'])) {
-                Log::debug('TermSeeder: '.$filePath.' cant read content');
-            }
-            array_push($result, $term);
-        }
-
-        return $result;
     }
 
     /**

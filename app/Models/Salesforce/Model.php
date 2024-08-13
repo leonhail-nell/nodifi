@@ -34,13 +34,13 @@ abstract class Model
         return new static((array) $data);
     }
 
-    public function __get(string $name)
-    {
-        return $this->attributes[$name] ?? null;
-    }
-
     public function getAttributes(): array
     {
         return $this->attributes;
+    }
+
+    public function __get(string $name)
+    {
+        return $this->attributes[$name] ?? null;
     }
 }

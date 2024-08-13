@@ -7,7 +7,7 @@ use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
+return new class() extends Migration
 {
     public function up(): void
     {

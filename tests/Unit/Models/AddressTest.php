@@ -102,7 +102,7 @@ dataset('itReturnsStreetProvider', function () {
     ];
 
     yield 'Null everything' => [
-        new Address, '',
+        new Address(), '',
     ];
 
     yield 'Null street name' => [
@@ -139,7 +139,7 @@ dataset('itReturnsFullAddressProvider', function () {
     ];
 
     yield 'Sad' => [
-        new Address, '',
+        new Address(), '',
     ];
 });
 
@@ -195,16 +195,27 @@ dataset('unitStreetNumberProvider', function () {
 
 dataset('stateCountryProvider', function () {
     yield 'Australian Capital Territory' => ['Australian Capital Territory', null, false];
+
     yield 'New South Wales' => ['New South Wales', null, false];
+
     yield 'Northern Territory' => ['Northern Territory', null, false];
+
     yield 'Queensland' => ['Queensland', null, false];
+
     yield 'South Australia' => ['South Australia', null, false];
+
     yield 'Tasmania' => ['Tasmania', null, false];
+
     yield 'Victoria' => ['Victoria', null, false];
+
     yield 'Western Australia' => ['Western Australia', null, false];
+
     yield 'Florida' => ['Florida', null, true];
+
     yield 'Outside Australia (Country)' => ['Outside Australia', null, true];
+
     yield 'Outside Australia (State)' => [null, 'Outside Australia', true];
+
     yield 'Null' => [null, null, true];
 });
 
@@ -247,7 +258,7 @@ dataset('completeAddressProvider', function () {
     ];
 
     yield 'Empty Address' => [
-        new Address, '',
+        new Address(), '',
     ];
 });
 
@@ -303,6 +314,6 @@ dataset('addressLine2Provider', function () {
     ];
 
     yield 'Empty Address' => [
-        new Address, '',
+        new Address(), '',
     ];
 });

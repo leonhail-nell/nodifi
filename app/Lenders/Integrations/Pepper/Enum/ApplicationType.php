@@ -23,16 +23,16 @@ class ApplicationType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
             'fastTrack' => 'FastTrack',
             'fullDoc' => 'FullDoc',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

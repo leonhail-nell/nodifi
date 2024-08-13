@@ -52,11 +52,11 @@ class Resources
 
     public static function getConfig($name)
     {
-        $configPath = "models.tenants.$name";
+        $configPath = "models.tenants.{$name}";
         $config = config($configPath);
 
         if (! isset($config) && ! App::runningUnitTests()) {
-            dd("Resource [$name] not found in config. Please check model.php file.");
+            dd("Resource [{$name}] not found in config. Please check model.php file.");
         }
 
         return $configPath;
@@ -76,7 +76,7 @@ class Resources
         $foreignKey = config(self::getConfig($name).'.foreign_key');
 
         if (! isset($foreignKey)) {
-            dd("Model Foreign Key for [$name] not found in config. Please check model.php file.");
+            dd("Model Foreign Key for [{$name}] not found in config. Please check model.php file.");
         }
 
         return $foreignKey;
@@ -89,7 +89,7 @@ class Resources
 
     public static function getModel($name): Model
     {
-        return with(self::getClass($name), fn ($model) => new $model);
+        return with(self::getClass($name), fn ($model) => new $model());
     }
 
     public static function getRelated($name)
@@ -147,7 +147,8 @@ class Resources
 
         // Check if Table Has the field
         if (! in_array($field, self::getTableColumns($name))) {
-            Console::alert("Field [$field] not found in table [$table]");
+            Console::alert("Field [{$field}] not found in table [{$table}]");
+
             exit();
         }
 

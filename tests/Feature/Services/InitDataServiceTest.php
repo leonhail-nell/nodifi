@@ -391,25 +391,37 @@ it('will return 422 when flow slug is in config but the flow is not seeded', fun
 
 dataset('defaultFlowProvider', function () {
     yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-now-finance-4'];
+
     yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-3'];
+
     yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-3'];
+
     yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-1'];
+
     yield 'Money 3' => ['lender-submission-money-3', 'lender-submission-money-3-1'];
 });
 
 dataset('termGroupProvider', function () {
     yield 'Now Finance' => ['api-personal-now-finance', 'now-pl-submission-individual', 'Unsecured'];
+
     yield 'Society One' => ['api-personal-society-one', 'society-pl-submission', 'Unsecured'];
+
     yield 'Plenti Unsecured' => ['api-personal-plenti', 'plenti-personal-submission', 'Unsecured'];
+
     yield 'Plenti Secured' => ['nod-asset-plenti', 'plenti-asset-submission', 'Asset Finance'];
+
     yield 'Wisr Secured' => ['nod-asset-wisr-auto', 'wisr-asset-submission', 'Asset Finance'];
+
     yield 'Wisr Unsecured' => ['nod-personal-wisr', 'wisr-personal-submission', 'Unsecured'];
 });
 
 dataset('termAndTermGroupProvider', function () {
     yield 'Now Finance' => ['api-personal-now-finance', 'now-accuracy-001'];
+
     yield 'Society One' => ['api-personal-society-one', 'society-credit-check-001'];
+
     yield 'Plenti' => ['api-personal-plenti', 'plenti-privacy-001'];
+
     yield 'Wisr' => ['nod-personal-wisr', 'wisr-meets-eligibility-001'];
 });
 

@@ -19,6 +19,7 @@ class LeadToRelatedData extends ApplicationData
         foreach ($leads as $key => $value) {
             if ($value['attributes']['form'] == 'Tick n Flick') {
                 $attributes = $value['attributes'];
+
                 break;
             }
         }

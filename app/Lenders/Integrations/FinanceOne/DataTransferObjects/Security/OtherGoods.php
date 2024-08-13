@@ -17,7 +17,7 @@ final class OtherGoods extends DataTransferObject
     {
         return new self([
             'description' => $purchase->formatted_description,
-            'isUnderFinance' => boolval($purchase->payout_amount > 0),
+            'isUnderFinance' => (bool) ($purchase->payout_amount > 0),
         ]);
     }
 

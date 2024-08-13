@@ -28,6 +28,11 @@ class UploadFile extends BoxRequest implements HasBody
         return '/files/content';
     }
 
+    public function createDtoFromResponse(Response $response): mixed
+    {
+        return File::make(Arr::only($response->json('entries.0'), ['id', 'name']));
+    }
+
     protected function defaultBody(): array
     {
         return [
@@ -46,10 +51,5 @@ class UploadFile extends BoxRequest implements HasBody
                 filename: $this->fileName,
             ),
         ];
-    }
-
-    public function createDtoFromResponse(Response $response): mixed
-    {
-        return File::make(Arr::only($response->json('entries.0'), ['id', 'name']));
     }
 }

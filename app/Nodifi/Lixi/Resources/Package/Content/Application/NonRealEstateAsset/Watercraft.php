@@ -14,6 +14,7 @@ use App\Nodifi\Lixi\Resources\Contracts\AssetDescriptor;
 class Watercraft extends LixiDataTransferObject implements AssetDescriptor
 {
     use HasDescription;
+
     public ?Condition $condition;
 
     public ?ExcessUsageCalculationMethod $excessUsageCalculationMethod;

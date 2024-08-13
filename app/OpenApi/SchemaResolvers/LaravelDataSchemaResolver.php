@@ -102,6 +102,7 @@ class LaravelDataSchemaResolver
         $name = $property->getName();
 
         $reflectionEnum = new ReflectionEnum($typeName);
+
         if (! $reflectionEnum->isBacked()) {
             return null;
         }

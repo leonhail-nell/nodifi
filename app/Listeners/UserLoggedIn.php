@@ -15,7 +15,7 @@ class UserLoggedIn
      */
     public function handle(object $event): void
     {
-        $eventLog = new EventLogController;
+        $eventLog = new EventLogController();
 
         $user = ! isset($event->userId) ? 0 : User::find($event->userId); // if no user_id (guest), set it to 0
         $client = $event->clientId;

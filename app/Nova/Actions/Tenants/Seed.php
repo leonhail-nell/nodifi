@@ -49,6 +49,14 @@ class Seed extends Action
         });
     }
 
+    /**
+     * Get the fields available on the action.
+     */
+    public function fields(NovaRequest $request): array
+    {
+        return [];
+    }
+
     private function getTenantDomain($id): string
     {
         return (string) Str::of($this->getTenant($id)->domains->first()?->domain)
@@ -60,13 +68,5 @@ class Seed extends Action
     private function getTenant($id): ?Tenant
     {
         return tenancy()->model()->with('domains')->find($id);
-    }
-
-    /**
-     * Get the fields available on the action.
-     */
-    public function fields(NovaRequest $request): array
-    {
-        return [];
     }
 }

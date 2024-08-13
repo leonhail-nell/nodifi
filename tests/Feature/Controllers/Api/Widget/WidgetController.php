@@ -19,12 +19,6 @@ abstract class WidgetController extends TenantedTestCase
 
     protected int $statusCode = Response::HTTP_OK;
 
-    protected function beforeInitialisingUniversalTenant(): void
-    {
-        // Get the global route URL before we go into tenant-land.
-        $this->route = route($this->routeName);
-    }
-
     /** @test */
     public function it_allows_valid_secret()
     {
@@ -181,6 +175,12 @@ abstract class WidgetController extends TenantedTestCase
         $this->postJson($this->route, [], [
             'Authorization' => 'Bearer aksljfdhg',
         ])->assertUnauthorized();
+    }
+
+    protected function beforeInitialisingUniversalTenant(): void
+    {
+        // Get the global route URL before we go into tenant-land.
+        $this->route = route($this->routeName);
     }
 
     protected function resolveSecret(string|int ...$ids): string

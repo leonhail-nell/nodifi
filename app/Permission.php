@@ -45,6 +45,13 @@ class Permission extends Model
         'updated_at' => 'datetime',
     ];
 
+    // * ------------------------------------------------
+
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -104,12 +111,5 @@ class Permission extends Model
             $condition = is_array($data) ? 'whereIn' : 'where';
             $query->$condition($type, $data);
         });
-    }
-
-    // * ------------------------------------------------
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 }

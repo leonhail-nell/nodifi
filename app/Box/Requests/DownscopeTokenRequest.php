@@ -35,6 +35,11 @@ class DownscopeTokenRequest extends Request implements HasBody
         return '/';
     }
 
+    public function createDtoFromResponse(Response $response): mixed
+    {
+        return $response->json('access_token');
+    }
+
     protected function defaultBody(): array
     {
         $payload = [
@@ -49,10 +54,5 @@ class DownscopeTokenRequest extends Request implements HasBody
         }
 
         return $payload;
-    }
-
-    public function createDtoFromResponse(Response $response): mixed
-    {
-        return $response->json('access_token');
     }
 }

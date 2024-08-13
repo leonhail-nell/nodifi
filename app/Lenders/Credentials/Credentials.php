@@ -52,16 +52,12 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
 
     private static ?Connector $connector;
 
-    abstract public static function default(): self;
-
     public function __construct(array $credentials = [])
     {
         Validator::validate($credentials, static::rules(), [], static::attributes());
 
         $this->setCredentials($credentials);
     }
-
-    abstract public static function rules(): array;
 
     public static function attributes(): array
     {
@@ -145,19 +141,11 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         };
     }
 
-    public function makeTester(): CredentialsTester
+    public static function forApplicationQuote(Application $application, ConnectorType $connectorType): self
     {
-        return new NullCredentialsTester;
-    }
-
-    public function toArray()
-    {
-        return $this->credentials;
-    }
-
-    public function toJson($options = 0)
-    {
-        return json_encode($this->toArray(), $options);
+        return $application->userConnector?->ownedConnectors
+            ->first(fn (Connector $connector) => $connector->type->is($connectorType))
+            ->settings ?? call_user_func([Credentials::forConnectorType($connectorType), 'default']);
     }
 
     /**
@@ -217,6 +205,67 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
             ?->first(fn (Connector $connector) => $connector->type->lender->is($application->loan->actualLender) && $connector->type->supports($features));
     }
 
+    abstract public static function default(): self;
+
+    abstract public static function rules(): array;
+
+    public function makeTester(): CredentialsTester
+    {
+        return new NullCredentialsTester();
+    }
+
+    public function toArray()
+    {
+        return $this->credentials;
+    }
+
+    public function toJson($options = 0)
+    {
+        return json_encode($this->toArray(), $options);
+    }
+
+    protected function resolveInteger(array $credentials, string $key): ?int
+    {
+        $value = Arr::get($credentials, $key);
+
+        if (! $value) {
+            return null;
+        }
+
+        if (is_numeric($value)) {
+            return (int) $value;
+        }
+
+        return 0;
+    }
+
+    /**
+     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
+     */
+    private function setCredentials(array $credentials)
+    {
+        $this->credentials = collect($credentials)
+            // Remap the credential keys such that they can be accessed with the magic __get
+            ->mapWithKeys(fn ($value, $key) => [
+                Str::replaceArray('-', ['_'], $key) => $value,
+            ])
+            ->each(function ($value, $name) {
+                // Map the credentials to properties defined on the class.
+                // This allows for typed-property access to real values.
+                $name = Str::camel($name);
+
+                // Throw to prompt developers to ensure that keys being passed via
+                // the constructor ar also be set as protected class properties.
+                throw_unless(
+                    property_exists($this, $name),
+                    CredentialsException::undefinedProperty($name, static::class)
+                );
+
+                $this->{$name} = $value;
+            })
+            ->toArray();
+    }
+
     /**
      * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
      */
@@ -266,54 +315,5 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     public function __toString(): string
     {
         return $this->lock();
-    }
-
-    /**
-     * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
-     */
-    private function setCredentials(array $credentials)
-    {
-        $this->credentials = collect($credentials)
-            // Remap the credential keys such that they can be accessed with the magic __get
-            ->mapWithKeys(fn ($value, $key) => [
-                Str::replaceArray('-', ['_'], $key) => $value,
-            ])
-            ->each(function ($value, $name) {
-                // Map the credentials to properties defined on the class.
-                // This allows for typed-property access to real values.
-                $name = Str::camel($name);
-
-                // Throw to prompt developers to ensure that keys being passed via
-                // the constructor ar also be set as protected class properties.
-                throw_unless(
-                    property_exists($this, $name),
-                    CredentialsException::undefinedProperty($name, static::class)
-                );
-
-                $this->{$name} = $value;
-            })
-            ->toArray();
-    }
-
-    public static function forApplicationQuote(Application $application, ConnectorType $connectorType): self
-    {
-        return $application->userConnector?->ownedConnectors
-            ->first(fn (Connector $connector) => $connector->type->is($connectorType))
-            ->settings ?? call_user_func([Credentials::forConnectorType($connectorType), 'default']);
-    }
-
-    protected function resolveInteger(array $credentials, string $key): ?int
-    {
-        $value = Arr::get($credentials, $key);
-
-        if (! $value) {
-            return null;
-        }
-
-        if (is_numeric($value)) {
-            return (int) $value;
-        }
-
-        return 0;
     }
 }

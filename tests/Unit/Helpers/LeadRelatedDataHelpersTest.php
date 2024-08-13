@@ -9,109 +9,65 @@ use Tests\TenantedTestCase;
 
 class LeadRelatedDataHelpersTest extends TenantedTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider leadChannelDataProvider
-     */
-    public function it_correctly_identifies_the_lead_channel(string $domain, string $channel): void
-    {
-        $originalDomain = tenant()->domains->first()->domain;
-
-        $this->setTenantDomain("{$domain}.localhost");
-
-        $this->assertSame($channel, LeadRelatedDataHelpers::getChannel());
-
-        $this->setTenantDomain($originalDomain);
-    }
-
     public static function leadChannelDataProvider(): iterable
     {
         yield 'Online Loans' => ['onlineloans', 'OLOANS'];
+
         yield 'Loan Market' => ['loanmarket', 'LMAF'];
+
         yield 'Plan' => ['plan', 'LMAF'];
+
         yield 'Choice' => ['choice', 'LMAF'];
+
         yield 'Fast' => ['fast', 'LMAF'];
+
         yield 'Nodifi' => ['nodifi', 'NODIFI'];
+
         yield 'Totally Random' => ['totallyrandom', 'NODIFI'];
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider loanTypeProvider
-     */
-    public function it_should_return_correct_record_type_id_for_loan_type(?string $loan_type, string $record_type_id): void
-    {
-        $this->assertSame($record_type_id, LeadRelatedDataHelpers::getLeadRecordType($loan_type));
-    }
-
-    /** @test */
-    public function it_handles_invalid_record_type(): void
-    {
-        $this->assertNull(LeadRelatedDataHelpers::getRecordTypeId('lkjhsdf', 'sdkjh'));
     }
 
     public static function loanTypeProvider(): iterable
     {
         yield 'Asset Finance' => ['Asset Finance', '0122e0000004Na2AAE'];
+
         yield 'Property Finance' => ['Property Finance', '0122e0000004Na3AAE'];
+
         yield 'Unsecured' => ['Unsecured', '0122e0000004Na4AAE'];
+
         yield 'Novated Lease' => ['Novated Lease', '0122e0000004Na2AAE'];
+
         yield 'Null' => [null, '0122e0000004Na2AAE'];
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider submissionTypeProvider
-     */
-    public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData): void
-    {
-        /** @var \App\Models\Application\Person $application */
-        $application = Application::factory()->create([
-            'hybrid_tnf' => data_get($applicationData, 'hybrid-tnf'),
-            'tnf' => data_get($applicationData, 'tnf'),
-        ]);
-
-        $application->leads()->save(
-            Lead::factory()->make([
-                'form' => $form,
-            ])
-        );
-
-        $this->assertSame($expected, LeadRelatedDataHelpers::setSubmissionType($application));
     }
 
     public static function submissionTypeProvider(): iterable
     {
         yield 'Lead Hybrid TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 1, 'tnf' => 1]];
-        yield 'Lead Hybrid TnF w/o form' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
-        yield 'Lead TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 1]];
-        yield 'Lead TnF no flags' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
-        yield 'Full Application' => ['Full Application', null, ['hybrid-tnf' => 0, 'tnf' => 0]];
-        yield 'Full Application w/ Hybrid is actually a lead' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
-        yield 'Full Application w/ TnF is actually a lead' => ['Lead', null, ['hybrid-tnf' => 0, 'tnf' => 1]];
-        yield 'Full Application w/ Hybrid TnF is actually a lead' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 1]];
-        yield 'Lead from Widget w/ Hybrid' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 1, 'tnf' => 0]];
-        yield 'Lead from Widget w/ Hybrid TnF' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 1, 'tnf' => 1]];
-        yield 'Lead from Widget w/ TnF' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 0, 'tnf' => 1]];
-        yield 'Lead from Widget no flags' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 0, 'tnf' => 0]];
-        yield 'Lead from AFX Referrals' => ['Lead', 'AFX Tick Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
-        yield 'Lead from MyCRM Referrals' => ['Lead', 'MyCRM Tick Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
-    }
 
-    /**
-     * @test
-     *
-     * @dataProvider childProvider
-     */
-    public function it_should_return_related_relationship_id(
-        int $partID,
-        array $resource,
-        $response,
-    ) {
-        $this->assertSame($response, LeadRelatedDataHelpers::getRelatedRelationshipId($partID, 'child', $resource));
+        yield 'Lead Hybrid TnF w/o form' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
+
+        yield 'Lead TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 1]];
+
+        yield 'Lead TnF no flags' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
+
+        yield 'Full Application' => ['Full Application', null, ['hybrid-tnf' => 0, 'tnf' => 0]];
+
+        yield 'Full Application w/ Hybrid is actually a lead' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
+
+        yield 'Full Application w/ TnF is actually a lead' => ['Lead', null, ['hybrid-tnf' => 0, 'tnf' => 1]];
+
+        yield 'Full Application w/ Hybrid TnF is actually a lead' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 1]];
+
+        yield 'Lead from Widget w/ Hybrid' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 1, 'tnf' => 0]];
+
+        yield 'Lead from Widget w/ Hybrid TnF' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 1, 'tnf' => 1]];
+
+        yield 'Lead from Widget w/ TnF' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 0, 'tnf' => 1]];
+
+        yield 'Lead from Widget no flags' => ['Lead', 'NodifiCX', ['hybrid-tnf' => 0, 'tnf' => 0]];
+
+        yield 'Lead from AFX Referrals' => ['Lead', 'AFX Tick Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
+
+        yield 'Lead from MyCRM Referrals' => ['Lead', 'MyCRM Tick Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
     }
 
     public static function childProvider(): array
@@ -146,5 +102,72 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
                 false,
             ],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider leadChannelDataProvider
+     */
+    public function it_correctly_identifies_the_lead_channel(string $domain, string $channel): void
+    {
+        $originalDomain = tenant()->domains->first()->domain;
+
+        $this->setTenantDomain("{$domain}.localhost");
+
+        $this->assertSame($channel, LeadRelatedDataHelpers::getChannel());
+
+        $this->setTenantDomain($originalDomain);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider loanTypeProvider
+     */
+    public function it_should_return_correct_record_type_id_for_loan_type(?string $loan_type, string $record_type_id): void
+    {
+        $this->assertSame($record_type_id, LeadRelatedDataHelpers::getLeadRecordType($loan_type));
+    }
+
+    /** @test */
+    public function it_handles_invalid_record_type(): void
+    {
+        $this->assertNull(LeadRelatedDataHelpers::getRecordTypeId('lkjhsdf', 'sdkjh'));
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider submissionTypeProvider
+     */
+    public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData): void
+    {
+        /** @var \App\Models\Application\Person $application */
+        $application = Application::factory()->create([
+            'hybrid_tnf' => data_get($applicationData, 'hybrid-tnf'),
+            'tnf' => data_get($applicationData, 'tnf'),
+        ]);
+
+        $application->leads()->save(
+            Lead::factory()->make([
+                'form' => $form,
+            ])
+        );
+
+        $this->assertSame($expected, LeadRelatedDataHelpers::setSubmissionType($application));
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider childProvider
+     */
+    public function it_should_return_related_relationship_id(
+        int $partID,
+        array $resource,
+        $response,
+    ) {
+        $this->assertSame($response, LeadRelatedDataHelpers::getRelatedRelationshipId($partID, 'child', $resource));
     }
 }

@@ -231,15 +231,26 @@ it('handles valid user credentials', function () {
 
 dataset('itCanTransformGetDataRequestProvider', function () {
     yield 'Example from Docs' => ['example'];
+
     yield 'Punch Drunk Love (Private Company)' => ['punch-drunk-love'];
+
     yield 'A Fine Balance (Private Company)' => ['a-fine-balance'];
+
     yield 'American Express (Private Company)' => ['american-express'];
+
     yield 'Artay (Private Company)' => ['artay'];
+
     yield 'Illion Risk Solutions (Huge Private Company)' => ['illion-risk-solutions'];
+
     yield 'AK Attenborough (Partnership)' => ['ak-attenborough'];
+
     yield 'Australian Federation of Business... (Registered Body)' => ['australian-federation-of-business'];
+
     yield 'Department of Justice (Trust)' => ['department-of-justice'];
+
     yield 'Department of Defence (Government Body)' => ['dod'];
+
     yield 'Heartbeat Centre (Charity)' => ['heartbeat-center'];
+
     yield 'Rosa Veritas (Not for Profit Charity)' => ['rosa-veritas'];
 });

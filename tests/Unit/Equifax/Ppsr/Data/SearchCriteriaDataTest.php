@@ -13,7 +13,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps search criteria data correctly', function () {
-    expect($dto = SearchCriteriaData::fromPpsrFormRequest(new FakePpsrRequest))
+    expect($dto = SearchCriteriaData::fromPpsrFormRequest(new FakePpsrRequest()))
         ->customersRequestMessageId->toBe('123')
         ->customersUserDefinedFields->toBeEmpty()
         ->and($dto->searchCriteria)

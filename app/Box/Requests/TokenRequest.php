@@ -28,6 +28,11 @@ class TokenRequest extends Request implements HasBody
         return '/';
     }
 
+    public function createDtoFromResponse(Response $response): mixed
+    {
+        return $response->json('access_token');
+    }
+
     protected function defaultBody(): array
     {
         $boxConfiguration = config('boxapi');
@@ -50,10 +55,5 @@ class TokenRequest extends Request implements HasBody
             'client_secret' => $boxConfiguration['au_client_secret'],
             'assertion' => $assertion->toString(),
         ];
-    }
-
-    public function createDtoFromResponse(Response $response): mixed
-    {
-        return $response->json('access_token');
     }
 }

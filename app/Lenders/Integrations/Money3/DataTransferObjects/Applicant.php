@@ -124,26 +124,6 @@ final class Applicant extends DataTransferObject
         ]);
     }
 
-    public function toArray(): array
-    {
-        return collect(array_merge(array_of_strings(parent::toArray(), except: [
-            'addresses',
-            'dateOfBirth',
-            'dateEnterBankruptcy',
-            'dependants',
-            'employments',
-            'identifications',
-            'isAustralianPermanentResident',
-            'references',
-            'spouse',
-        ]), [
-            'dateEnterBankruptcy' => $this->dateEnterBankruptcy->format('Y-m-d'),
-            'dateOfBirth' => $this->dateOfBirth->format('Y-m-d'),
-        ]))
-            ->when(empty($this->dependants), fn (Collection $fields) => $fields->except('dependantsAge'))
-            ->toArray();
-    }
-
     /**
      * @return \App\Lenders\Integrations\Money3\DataTransferObjects\Applicant\Identification[]
      */
@@ -164,6 +144,26 @@ final class Applicant extends DataTransferObject
         return $application->references
             ->map(fn (ApplicationReference $reference) => Reference::fromModel($reference))
             ->values()
+            ->toArray();
+    }
+
+    public function toArray(): array
+    {
+        return collect(array_merge(array_of_strings(parent::toArray(), except: [
+            'addresses',
+            'dateOfBirth',
+            'dateEnterBankruptcy',
+            'dependants',
+            'employments',
+            'identifications',
+            'isAustralianPermanentResident',
+            'references',
+            'spouse',
+        ]), [
+            'dateEnterBankruptcy' => $this->dateEnterBankruptcy->format('Y-m-d'),
+            'dateOfBirth' => $this->dateOfBirth->format('Y-m-d'),
+        ]))
+            ->when(empty($this->dependants), fn (Collection $fields) => $fields->except('dependantsAge'))
             ->toArray();
     }
 }

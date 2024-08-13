@@ -259,7 +259,7 @@ class GlobalHelpersTest extends TenantedTestCase
     /** @test */
     public function it_does_not_cast_objects(): void
     {
-        $object = new class
+        $object = new class()
         {
             public string $greet = 'Hello';
         };
@@ -270,7 +270,7 @@ class GlobalHelpersTest extends TenantedTestCase
     /** @test */
     public function it_casts_stringables(): void
     {
-        $object = new class implements Stringable
+        $object = new class() implements Stringable
         {
             private string $greet = 'Hello';
 

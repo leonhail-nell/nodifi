@@ -95,21 +95,6 @@ final class SubmitApplication extends DataTransferObject
         ]);
     }
 
-    public function withBroker(User $broker, Money3 $credentials): static
-    {
-        $this->broker = Broker::fromUser($broker)->withCredentials($credentials);
-
-        return $this;
-    }
-
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'loanAmount' => $this->loanAmount->toFloat(),
-            'loanType' => (string) $this->loanType,
-        ]);
-    }
-
     /**
      * @return \App\Lenders\Integrations\Money3\DataTransferObjects\Applicant[]
      */
@@ -213,7 +198,7 @@ final class SubmitApplication extends DataTransferObject
                 ->setId($livingExpense->id, $type)
                 ->setAmount($amounts->filter()->bcsum())
                 ->setExpenseType($type))
-            ->merge(static::mapExpenses($application))
+            ->merge(self::mapExpenses($application))
             ->values()
             ->toArray();
     }
@@ -227,5 +212,20 @@ final class SubmitApplication extends DataTransferObject
         return $application->loan->isSecured()
             ? LoanType::fromNodifi($application->purchases->first()->kind->id)
             : LoanType::fromNodifi($application->loan->personal_loan_reason);
+    }
+
+    public function withBroker(User $broker, Money3 $credentials): static
+    {
+        $this->broker = Broker::fromUser($broker)->withCredentials($credentials);
+
+        return $this;
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'loanAmount' => $this->loanAmount->toFloat(),
+            'loanType' => (string) $this->loanType,
+        ]);
     }
 }

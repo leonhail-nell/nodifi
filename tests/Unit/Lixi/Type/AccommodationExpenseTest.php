@@ -13,6 +13,35 @@ use PHPUnit\Framework\TestCase;
  */
 class AccommodationExpenseTest extends TestCase
 {
+    public static function accommodationExpenseProvider(): iterable
+    {
+        yield 'Board' => [OtherCommitmentCategory::board(), true];
+
+        yield 'Boarding' => [HousingStatus::boarding(), true];
+
+        yield 'Caravan' => [HousingStatus::caravan(), true];
+
+        yield 'Child Maintenance' => [OtherCommitmentCategory::childMaintenance(), false];
+
+        yield 'Child and Spousal Maintenance' => [OtherCommitmentCategory::childAndSpousalMaintenance(), false];
+
+        yield 'Other committment' => [OtherCommitmentCategory::other(), false];
+
+        yield 'Other housing status' => [HousingStatus::other(), true];
+
+        yield 'Own Home Mortgage' => [HousingStatus::ownHomeMortgage(), true];
+
+        yield 'Own Home' => [HousingStatus::ownHome(), true];
+
+        yield 'Rent' => [OtherCommitmentCategory::rent(), true];
+
+        yield 'Renting' => [HousingStatus::renting(), true];
+
+        yield 'Supplied by Employer' => [HousingStatus::suppliedByEmployer(), true];
+
+        yield 'With Parents' => [HousingStatus::withParents(), true];
+    }
+
     /**
      * @test
      *
@@ -21,22 +50,5 @@ class AccommodationExpenseTest extends TestCase
     public function it_identifies_an_accommodation_expense(ExpenseIdentifier $type, bool $expectation): void
     {
         $this->assertSame($expectation, $type->isAccommodationExpense());
-    }
-
-    public static function accommodationExpenseProvider(): iterable
-    {
-        yield 'Board' => [OtherCommitmentCategory::board(), true];
-        yield 'Boarding' => [HousingStatus::boarding(), true];
-        yield 'Caravan' => [HousingStatus::caravan(), true];
-        yield 'Child Maintenance' => [OtherCommitmentCategory::childMaintenance(), false];
-        yield 'Child and Spousal Maintenance' => [OtherCommitmentCategory::childAndSpousalMaintenance(), false];
-        yield 'Other committment' => [OtherCommitmentCategory::other(), false];
-        yield 'Other housing status' => [HousingStatus::other(), true];
-        yield 'Own Home Mortgage' => [HousingStatus::ownHomeMortgage(), true];
-        yield 'Own Home' => [HousingStatus::ownHome(), true];
-        yield 'Rent' => [OtherCommitmentCategory::rent(), true];
-        yield 'Renting' => [HousingStatus::renting(), true];
-        yield 'Supplied by Employer' => [HousingStatus::suppliedByEmployer(), true];
-        yield 'With Parents' => [HousingStatus::withParents(), true];
     }
 }

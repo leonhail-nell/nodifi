@@ -18,7 +18,10 @@ it('identifies b2c flows', function (string $flow, bool $expected): void {
 
 dataset('flowsProvider', function () {
     yield 'B2C correct flow' => ['b2c-test-flow', true];
+
     yield 'B2C incorrect flow' => ['test-b2c-flow', false];
+
     yield 'B2B Flow' => ['b2b-test-flow', false];
+
     yield 'Lender Submission Flow' => ['lender-submission-test-flow', false];
 });

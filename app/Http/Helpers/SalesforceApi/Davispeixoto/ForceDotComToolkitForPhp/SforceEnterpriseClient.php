@@ -58,9 +58,11 @@ class SforceEnterpriseClient extends SforceBaseClient
     public function create(array $sObjects, $type): SaveResult
     {
         $arg = [];
+
         foreach ($sObjects as $sObject) {
             // FIX for fieldsToNull issue - allow array in fieldsToNull (STEP #1)
             $xmlStr = '';
+
             if (isset($sObject->fieldsToNull) && is_array($sObject->fieldsToNull)) {
                 foreach ($sObject->fieldsToNull as $fieldToNull) {
                     $xmlStr .= '<fieldsToNull>'.$fieldToNull.'</fieldsToNull>';
@@ -88,11 +90,13 @@ class SforceEnterpriseClient extends SforceBaseClient
      */
     public function update($sObjects, $type, ?AssignmentRuleHeader $assignment_header = null, ?MruHeader $mru_header = null): UpdateResult
     {
-        $arg = new stdClass;
+        $arg = new stdClass();
         $arg->sObjects = [];
+
         foreach ($sObjects as $sObject) {
             // FIX for fieldsToNull issue - allow array in fieldsToNull (STEP #1)
             $xmlStr = '';
+
             if (isset($sObject->fieldsToNull) && is_array($sObject->fieldsToNull)) {
                 foreach ($sObject->fieldsToNull as $fieldToNull) {
                     $xmlStr .= '<fieldsToNull>'.$fieldToNull.'</fieldsToNull>';
@@ -123,13 +127,14 @@ class SforceEnterpriseClient extends SforceBaseClient
      */
     public function upsert(string $ext_Id, array $sObjects, string $type = 'Contact'): UpsertResult
     {
-        $arg = new stdClass;
+        $arg = new stdClass();
         $arg->sObjects = [];
         $arg->externalIDFieldName = new SoapVar($ext_Id, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
 
         foreach ($sObjects as $sObject) {
             // FIX for fieldsToNull issue - allow array in fieldsToNull (STEP #1)
             $xmlStr = '';
+
             if (isset($sObject->fieldsToNull) && is_array($sObject->fieldsToNull)) {
                 foreach ($sObject->fieldsToNull as $fieldToNull) {
                     $xmlStr .= '<fieldsToNull>'.$fieldToNull.'</fieldsToNull>';
@@ -155,7 +160,7 @@ class SforceEnterpriseClient extends SforceBaseClient
     {
         $mergeRequest->masterRecord = new SoapVar($mergeRequest->masterRecord, SOAP_ENC_OBJECT, $type,
             $this->namespace);
-        $arg = new stdClass;
+        $arg = new stdClass();
         $arg->request = new SoapVar($mergeRequest, SOAP_ENC_OBJECT, 'MergeRequest', $this->namespace);
 
         return parent::_merge($arg);

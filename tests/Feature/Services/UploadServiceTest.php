@@ -145,18 +145,28 @@ test('should not allow invalid mimetype when running upload service', function (
 
 dataset('validFileCustomMimeTypeDataProvider', function () {
     yield 'application/pdf' => [fn () => UploadedFile::fake()->create('sample.pdf')];
+
     yield 'image/png' => [fn () => UploadedFile::fake()->image('image.png')];
+
     yield 'image/jpeg jpeg' => [fn () => UploadedFile::fake()->image('image.jpeg')];
+
     yield 'image/jpeg jpg' => [fn () => UploadedFile::fake()->image('image.jpg')];
+
     yield 'application/xml xml' => [fn () => UploadedFile::fake()->create('sample.xml')];
 });
 
 dataset('invalidFileCustomMimeTypeDataProvider', function () {
     yield 'application/x-msdownload exe' => [fn () => UploadedFile::fake()->create('sample.exe')];
+
     yield 'application/x-msdownload dll' => [fn () => UploadedFile::fake()->create('sample.dll')];
+
     yield 'application/x-msdownload com' => [fn () => UploadedFile::fake()->create('sample.com')];
+
     yield 'image/gif' => [fn () => UploadedFile::fake()->image('image.gif')];
+
     yield 'video/mp4 mp4' => [fn () => UploadedFile::fake()->create('image.mp4')];
+
     yield 'video/quicktime mov' => [fn () => UploadedFile::fake()->create('image.mov')];
+
     yield 'audio/mpeg mp3' => [fn () => UploadedFile::fake()->create('image.mp3')];
 });

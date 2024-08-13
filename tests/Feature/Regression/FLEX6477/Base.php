@@ -34,11 +34,6 @@ abstract class Base extends TenantedTestCase
         Passport::actingAs($this->actor());
     }
 
-    public function groupName(int $groupId): string
-    {
-        return "g{$groupId}";
-    }
-
     abstract protected function actor(): User;
 
     abstract public function it_returns_correct_application_owner_options();
@@ -51,6 +46,11 @@ abstract class Base extends TenantedTestCase
      * i.e. yield ['username', 1, true];
      */
     abstract public static function userProvider(): iterable;
+
+    public function groupName(int $groupId): string
+    {
+        return "g{$groupId}";
+    }
 
     /**
      * @test

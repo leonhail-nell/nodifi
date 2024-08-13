@@ -38,11 +38,6 @@ class ResidentialStatus extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return ResidentialSituation::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -52,5 +47,10 @@ class ResidentialStatus extends BaseEnum implements Nodifiable
             'boarding' => 'BOARDING',
             'renting' => 'RENTING',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return ResidentialSituation::class;
     }
 }

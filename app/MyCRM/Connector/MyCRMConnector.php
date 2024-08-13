@@ -49,15 +49,6 @@ class MyCRMConnector extends Connector
         ];
     }
 
-    protected function defaultOauthConfig(): OAuthConfig
-    {
-        return OAuthConfig::make()
-            ->setClientId(config('services.mycrm.nodifi.client_id'))
-            ->setClientSecret(config('services.mycrm.nodifi.client_secret'))
-            ->setDefaultScopes(['nodifi.integrations.api'])
-            ->setTokenEndpoint(config('services.mycrm.auth.url'));
-    }
-
     public function creditLicense(): CreditLicenseResource
     {
         return new CreditLicenseResource($this);
@@ -71,5 +62,14 @@ class MyCRMConnector extends Connector
     public function topLenders(): TopLendersResource
     {
         return new TopLendersResource($this);
+    }
+
+    protected function defaultOauthConfig(): OAuthConfig
+    {
+        return OAuthConfig::make()
+            ->setClientId(config('services.mycrm.nodifi.client_id'))
+            ->setClientSecret(config('services.mycrm.nodifi.client_secret'))
+            ->setDefaultScopes(['nodifi.integrations.api'])
+            ->setTokenEndpoint(config('services.mycrm.auth.url'));
     }
 }

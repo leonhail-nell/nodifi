@@ -70,6 +70,7 @@ class BidPDFHelpers
                     'Secondary' => [],
                     'Previous' => [],
                 ];
+
                 break;
 
             default:

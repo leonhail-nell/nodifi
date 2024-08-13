@@ -14,11 +14,6 @@ class Unsecured extends Plenti
 
     protected string $experience = 'PersonalLoanBroker';
 
-    public function makeTester(): BaseCredentialsTester
-    {
-        return new UnsecuredCredentialsTester($this);
-    }
-
     public static function default(): Credentials
     {
         $credentials = config('services.plenti');
@@ -27,5 +22,10 @@ class Unsecured extends Plenti
             'partner-id' => Arr::get($credentials, 'partner-personal-id'),
             'broker-email' => Arr::get($credentials, 'email'),
         ]);
+    }
+
+    public function makeTester(): BaseCredentialsTester
+    {
+        return new UnsecuredCredentialsTester($this);
     }
 }

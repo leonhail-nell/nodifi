@@ -53,34 +53,6 @@ class RelatedRequiredValidator extends Validator
         $this->message = $this->makeMessage($this->passed, "{$this->resource} must have {$this->descMinMax()} {$this->relationship}(s)");
     }
 
-    private function setData($rule)
-    {
-        $this->resource = $rule->resource;
-        $this->data = $rule->data;
-
-        $this->related = $this->data['related'];
-
-        $this->relationship = $this->related['relationship'];
-        $this->min = $this->min();
-        $this->max = $this->max();
-    }
-
-    private function withinMinCount($records)
-    {
-        $count = count($records);
-        $min = $this->min ?? 0;
-
-        return $count >= $min;
-    }
-
-    private function withinMaxCount($records)
-    {
-        $count = count($records);
-
-        // if max is null, then there is no maximum limit
-        return is_null($this->max) || $count <= $this->max;
-    }
-
     // overwritable - defaults to just getting the relationship
     // depends on the related {resource e.g. kinds} property
     // if validator rule data has related {resource}, we will filter relationship.
@@ -127,5 +99,33 @@ class RelatedRequiredValidator extends Validator
     protected function max(): ?int
     {
         return $this->related['max'];
+    }
+
+    private function setData($rule)
+    {
+        $this->resource = $rule->resource;
+        $this->data = $rule->data;
+
+        $this->related = $this->data['related'];
+
+        $this->relationship = $this->related['relationship'];
+        $this->min = $this->min();
+        $this->max = $this->max();
+    }
+
+    private function withinMinCount($records)
+    {
+        $count = count($records);
+        $min = $this->min ?? 0;
+
+        return $count >= $min;
+    }
+
+    private function withinMaxCount($records)
+    {
+        $count = count($records);
+
+        // if max is null, then there is no maximum limit
+        return is_null($this->max) || $count <= $this->max;
     }
 }

@@ -148,7 +148,7 @@ class SaveIncomeRequest extends FormRequest implements HasOpenApiSchema
                 'present',
                 'nullable',
                 'string',
-                new Abn,
+                new Abn(),
             ],
             'individualIncomeEmployerDetails.natureOfBusiness' => [
                 'present',
@@ -206,7 +206,7 @@ class SaveIncomeRequest extends FormRequest implements HasOpenApiSchema
             'individualIncomeBusinessDetails.abn' => [
                 'present',
                 'nullable',
-                new Abn,
+                new Abn(),
             ],
             'individualIncomeBusinessDetails.gstRegistered' => [
                 'present',

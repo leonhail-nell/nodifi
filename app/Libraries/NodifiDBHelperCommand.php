@@ -71,6 +71,7 @@ class NodifiDBHelperCommand
         if ($this->driver == 'mysql') {
             DB::statement('SET foreign_key_checks=0');
             $dbTables = DB::select('SELECT TABLE_NAME as "table_name" FROM information_schema.tables WHERE table_schema = "'.$args['database'].'"');
+
             foreach ($dbTables as $table) {
                 DB::statement('TRUNCATE TABLE `'.$args['database'].'`.'.$table->table_name);
             }
@@ -88,6 +89,7 @@ class NodifiDBHelperCommand
     {
         if (strtolower($this->driver) == 'mysql') {
             $rec = DB::select('SELECT SUM(ROUND(((DATA_LENGTH + INDEX_LENGTH) / 1024 / 1024), 2)) AS "size"  FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = ?', [$database]);
+
             // make sure it has value
             if (empty($rec)) {
                 return;
@@ -132,22 +134,6 @@ class NodifiDBHelperCommand
     }
 
     /**
-     * Check if zip php ext is installed.
-     */
-    private function hasZipLibary()
-    {
-        try {
-            $zip = new ZipArchive;
-
-            return true;
-        } catch (\Throwable $e) {
-            $this->errorMessage = 'php ext-zip is not installed. Please check package dependencies';
-
-            return false;
-        }
-    }
-
-    /**
      * Execute dump script and zip.
      */
     public function executeDumpAndZip($args = [])
@@ -163,9 +149,10 @@ class NodifiDBHelperCommand
         }
 
         // lets zip the dump file
-        $zip = new ZipArchive;
+        $zip = new ZipArchive();
         $dumpFile = $args['path'].DIRECTORY_SEPARATOR.$args['filename'];
         $zipFile = $dumpFile.'.zip';
+
         if ($zip->open($zipFile, ZipArchive::CREATE) === true) {
             $zip->addFile($dumpFile, $args['filename']);
             $zip->close();
@@ -189,7 +176,7 @@ class NodifiDBHelperCommand
         }
 
         // lets start unzipping
-        $zip = new ZipArchive;
+        $zip = new ZipArchive();
 
         if ($zip->open($args['fullpath']) !== true) {
             $this->errorMessage = 'Unable to open zip file';
@@ -223,6 +210,7 @@ class NodifiDBHelperCommand
             // just to make sure to empty tables though sql dump has drop tables already
             DB::statement('SET foreign_key_checks=0');
             $dbTables = DB::select('SELECT TABLE_NAME as "table_name" FROM information_schema.tables WHERE table_schema = "'.$args['database'].'"');
+
             foreach ($dbTables as $table) {
                 DB::statement('TRUNCATE TABLE `'.$args['database'].'`.'.$table->table_name);
             }
@@ -263,5 +251,21 @@ class NodifiDBHelperCommand
     public function getError()
     {
         return $this->errorMessage;
+    }
+
+    /**
+     * Check if zip php ext is installed.
+     */
+    private function hasZipLibary()
+    {
+        try {
+            $zip = new ZipArchive();
+
+            return true;
+        } catch (\Throwable $e) {
+            $this->errorMessage = 'php ext-zip is not installed. Please check package dependencies';
+
+            return false;
+        }
     }
 }

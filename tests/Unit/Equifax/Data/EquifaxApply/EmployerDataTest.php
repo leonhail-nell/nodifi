@@ -11,7 +11,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps employer data correctly', function () {
-    $request = new FakeEquifaxApplyRequest;
+    $request = new FakeEquifaxApplyRequest();
     expect(EmployerData::from($request->only('employerName')))
         ->name->toBe('DATA FISH PTY LTD')
         ->type->toBe(EmploymentType::Current);

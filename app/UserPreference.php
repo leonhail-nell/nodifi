@@ -39,6 +39,23 @@ class UserPreference extends Model
         'user_id' => 'integer',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
+    public static function allAccessible($user): Collection
+    {
+        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
+        $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
+
+        $records = collect(self::whereHas('user', function ($query) use ($accessibleUsers) {
+            $query->whereIn('id', $accessibleUsers);
+        })->get());
+
+        return $records;
+    }
+
     public function getRelated()
     {
         return [
@@ -52,11 +69,6 @@ class UserPreference extends Model
         return $this->casts;
     }
 
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
-    }
-
     public function activeGroup()
     {
         return $this->belongsTo(Group::class, 'active_group_id');
@@ -65,17 +77,5 @@ class UserPreference extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
-    }
-
-    public static function allAccessible($user): Collection
-    {
-        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
-        $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
-
-        $records = collect(self::whereHas('user', function ($query) use ($accessibleUsers) {
-            $query->whereIn('id', $accessibleUsers);
-        })->get());
-
-        return $records;
     }
 }

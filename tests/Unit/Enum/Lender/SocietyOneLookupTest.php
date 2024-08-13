@@ -18,6 +18,21 @@ use Spatie\Enum\Phpunit\EnumAssertions;
  */
 class SocietyOneLookupTest extends Lookup
 {
+    public static function lenderLookupProvider(): array
+    {
+        return [
+            'debt_type' => ['debt_type', DebtType::class],
+            'employment_type' => ['employment_type', EmploymentType::class],
+            'frequency' => ['frequency', Frequency::class],
+            'income_type' => ['income_type', IncomeType::class],
+            'loan_type' => ['loan_type', LoanType::class],
+            'marital_status' => ['marital_status', MaritalStatus::class],
+            'purpose' => ['purpose', Purpose::class],
+            'state' => ['state', State::class],
+            'term' => ['term', Term::class],
+        ];
+    }
+
     /**
      * @test
      *
@@ -37,20 +52,5 @@ class SocietyOneLookupTest extends Lookup
         EnumAssertions::assertSameEnumValue(IncomeType::fromNodifi('does not exist'), 'Other');
         EnumAssertions::assertSameEnumValue(MaritalStatus::fromNodifi('does not exist'), 'Single');
         EnumAssertions::assertSameEnumValue(Purpose::fromNodifi('does not exist'), 'Other purposes');
-    }
-
-    public static function lenderLookupProvider(): array
-    {
-        return [
-            'debt_type' => ['debt_type', DebtType::class],
-            'employment_type' => ['employment_type', EmploymentType::class],
-            'frequency' => ['frequency', Frequency::class],
-            'income_type' => ['income_type', IncomeType::class],
-            'loan_type' => ['loan_type', LoanType::class],
-            'marital_status' => ['marital_status', MaritalStatus::class],
-            'purpose' => ['purpose', Purpose::class],
-            'state' => ['state', State::class],
-            'term' => ['term', Term::class],
-        ];
     }
 }

@@ -19,6 +19,6 @@ class DisableTwoFactor extends Action
 
     public function handle(ActionFields $fields, Collection $models)
     {
-        $models->each(fn ($model) => (new FortifyDisableTwoFactor)->__invoke($model));
+        $models->each(fn ($model) => (new FortifyDisableTwoFactor())->__invoke($model));
     }
 }

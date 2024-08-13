@@ -21,6 +21,37 @@ use Tests\TenantedTestCase;
  */
 class SubmitApplicationTest extends TenantedTestCase
 {
+    public static function submissionScenarioProvider(): array
+    {
+        return [
+            // Capital submissions
+            'Capital - Sole Trader - Motor Vehicle - 404533' => [
+                Scenarios\SoleTraderWithDealerMotorVehicleSale::class,
+            ],
+
+            'Capital - Company Trustee - Industrial Bending Machine' => [
+                Scenarios\CompanyTrusteeApplicantWithAnIndustrialBendingMachine::class,
+            ],
+
+            'Capital - Individual Trustee - Yellow Goods' => [
+                Scenarios\IndividualTrusteeWithYellowGoods::class,
+            ],
+
+            'Capital - Company Trustee - Motor Vehicle' => [
+                Scenarios\TrustApplicantWithPrivateMotorVehicle::class,
+            ],
+
+            // Westpac submissions
+            'Westpac - Company - Motor Vehicle - 399988' => [
+                Scenarios\CompanyWithPrivateMotorVehicleSale::class,
+            ],
+
+            'Westpac - Self Employed Partnership - Computer Hardware - 404549' => [
+                Scenarios\IndividualPartnershipWithPrivateToolsOfTradeSale::class,
+            ],
+        ];
+    }
+
     /**
      * @test
      *
@@ -71,36 +102,5 @@ class SubmitApplicationTest extends TenantedTestCase
 
         EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->fresh()->status);
         EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->fresh()->stage);
-    }
-
-    public static function submissionScenarioProvider(): array
-    {
-        return [
-            // Capital submissions
-            'Capital - Sole Trader - Motor Vehicle - 404533' => [
-                Scenarios\SoleTraderWithDealerMotorVehicleSale::class,
-            ],
-
-            'Capital - Company Trustee - Industrial Bending Machine' => [
-                Scenarios\CompanyTrusteeApplicantWithAnIndustrialBendingMachine::class,
-            ],
-
-            'Capital - Individual Trustee - Yellow Goods' => [
-                Scenarios\IndividualTrusteeWithYellowGoods::class,
-            ],
-
-            'Capital - Company Trustee - Motor Vehicle' => [
-                Scenarios\TrustApplicantWithPrivateMotorVehicle::class,
-            ],
-
-            // Westpac submissions
-            'Westpac - Company - Motor Vehicle - 399988' => [
-                Scenarios\CompanyWithPrivateMotorVehicleSale::class,
-            ],
-
-            'Westpac - Self Employed Partnership - Computer Hardware - 404549' => [
-                Scenarios\IndividualPartnershipWithPrivateToolsOfTradeSale::class,
-            ],
-        ];
     }
 }

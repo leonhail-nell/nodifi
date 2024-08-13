@@ -21,7 +21,7 @@ it('saves the income data', function () {
         'job_title' => 'Software Engineer',
     ]));
 
-    $traveller = (new SaveIncomeOverview)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeOverview())->__invoke(new IncomeFormTraveller(
         Income::factory()->create(),
         $data
     ));

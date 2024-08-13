@@ -62,11 +62,6 @@ class FinancialLiabilityType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiLiability::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -83,5 +78,10 @@ class FinancialLiabilityType extends BaseEnum implements Nodifiable
             'debtAgreement' => 'DEBT_AGREEMENT',
             'taxDebt' => 'TAX_DEBT',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiLiability::class;
     }
 }

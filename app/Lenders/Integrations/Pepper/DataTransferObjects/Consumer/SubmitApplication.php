@@ -92,6 +92,27 @@ final class SubmitApplication extends DataTransferObject
         ]);
     }
 
+    /**
+     * @return \App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Asset[]
+     */
+    private static function getAssets(Application $application): array
+    {
+        return $application
+            ->purchases
+            ->map(fn (Purchase $purchase) => Asset::fromModel($purchase))
+            ->values()
+            ->toArray();
+    }
+
+    private static function getApplicationNo(Application $application): ?string
+    {
+        return $application
+            ->lenderSubmissions
+            ->where('active', 1)
+            ->last()
+            ?->external_reference;
+    }
+
     public function withLoanWriter(string $loanWriter): static
     {
         $this->loanWriter = $loanWriter;
@@ -118,26 +139,5 @@ final class SubmitApplication extends DataTransferObject
             'primaryIndividualApplicant',
             'serviceability',
         ]);
-    }
-
-    /**
-     * @return \App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Asset[]
-     */
-    private static function getAssets(Application $application): array
-    {
-        return $application
-            ->purchases
-            ->map(fn (Purchase $purchase) => Asset::fromModel($purchase))
-            ->values()
-            ->toArray();
-    }
-
-    private static function getApplicationNo(Application $application): ?string
-    {
-        return $application
-            ->lenderSubmissions
-            ->where('active', 1)
-            ->last()
-            ?->external_reference;
     }
 }

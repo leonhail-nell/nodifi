@@ -62,6 +62,25 @@ class Period extends Data
         }
     }
 
+    public static function blank(): static
+    {
+        return new static(
+            year: (string) Date::today()->year,
+            dataType: DataType::Draft,
+            numberOfMonths: '12',
+            operatingRevenue: Money::make(0),
+            costOfGoodsSold: Money::make(0),
+            netProfitBeforeTax: Money::make(0),
+            taxPaid: Money::make(0),
+            interestPaid: Money::make(0),
+            depreciationAmount: Money::make(0),
+            totalIncomeExpenseAdjustments: Money::make(0),
+            ownersSalaryAdjustments: Money::make(0),
+            dividends: Money::make(0),
+            balanceSheet: BalanceSheet::blank(),
+        );
+    }
+
     public function annualise(bool $forAggregation = false): static
     {
         if ($this->alreadyAnnualised()) {
@@ -89,25 +108,6 @@ class Period extends Data
         );
     }
 
-    public static function blank(): static
-    {
-        return new static(
-            year: (string) Date::today()->year,
-            dataType: DataType::Draft,
-            numberOfMonths: '12',
-            operatingRevenue: Money::make(0),
-            costOfGoodsSold: Money::make(0),
-            netProfitBeforeTax: Money::make(0),
-            taxPaid: Money::make(0),
-            interestPaid: Money::make(0),
-            depreciationAmount: Money::make(0),
-            totalIncomeExpenseAdjustments: Money::make(0),
-            ownersSalaryAdjustments: Money::make(0),
-            dividends: Money::make(0),
-            balanceSheet: BalanceSheet::blank(),
-        );
-    }
-
     public function aggregate(Period $period): static
     {
         if ($period->numberOfMonths !== '12') {
@@ -130,6 +130,16 @@ class Period extends Data
             balanceSheet: $this->balanceSheet?->aggregate($period->balanceSheet) ?: $period->balanceSheet,
             lending: $this->lending?->aggregate($period->lending) ?: $period->lending,
         );
+    }
+
+    public function operatingExpenses(): Money
+    {
+        return $this->grossMargin->minus($this->ebitdao);
+    }
+
+    public function isAnnualised(): bool
+    {
+        return $this->dataType === DataType::Annualised;
     }
 
     private function numberOfDays(): float
@@ -157,16 +167,6 @@ class Period extends Data
     private function grossMargin(): Money
     {
         return $this->operatingRevenue->minus($this->costOfGoodsSold);
-    }
-
-    public function operatingExpenses(): Money
-    {
-        return $this->grossMargin->minus($this->ebitdao);
-    }
-
-    public function isAnnualised(): bool
-    {
-        return $this->dataType === DataType::Annualised;
     }
 
     private function toAnnual(Money $value): Money

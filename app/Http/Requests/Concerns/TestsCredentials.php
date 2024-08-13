@@ -9,6 +9,10 @@ use Illuminate\Contracts\Validation\Validator;
 
 trait TestsCredentials
 {
+    abstract private function credentialsSettings(): array;
+
+    abstract private function credentialsConnectorType(): ConnectorType;
+
     public function withValidator(Validator $validator)
     {
         $this->testCredentialsWithValidator($validator);
@@ -28,8 +32,4 @@ trait TestsCredentials
         return $validator->errors()->isEmpty()
             && ! $this->credentialsConnectorType()->makeCredentials($this->credentialsSettings())->makeTester()->test();
     }
-
-    abstract private function credentialsSettings(): array;
-
-    abstract private function credentialsConnectorType(): ConnectorType;
 }

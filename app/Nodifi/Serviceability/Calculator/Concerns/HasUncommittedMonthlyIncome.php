@@ -21,14 +21,17 @@ trait HasUncommittedMonthlyIncome
         switch (true) {
             case $this->applicableCalculation()->isPrimary():
                 $uncommittedMonthlyIncome = $this->uncommittedMonthlyIncomePrimary();
+
                 break;
 
             case $this->applicableCalculation()->isJoint():
                 $uncommittedMonthlyIncome = $this->uncommittedMonthlyIncomeWithJoint();
+
                 break;
 
             case $this->applicableCalculation()->isNBS():
                 $uncommittedMonthlyIncome = $this->uncommittedMonthlyIncomeWithNonBorrowingSpouse();
+
                 break;
 
             default:

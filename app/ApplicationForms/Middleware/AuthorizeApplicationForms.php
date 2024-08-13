@@ -27,7 +27,7 @@ class AuthorizeApplicationForms
 
         throw_unless(
             $this->isAuthorised($request, $application),
-            new AuthorizationException
+            new AuthorizationException()
         );
 
         return $next($request);

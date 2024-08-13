@@ -34,11 +34,6 @@ class WaterCraftType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return PurchaseKind::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -48,5 +43,10 @@ class WaterCraftType extends Enum implements Nodifiable
             'skiBoat' => 'ski_boat',
             'sail' => 'sail',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return PurchaseKind::class;
     }
 }

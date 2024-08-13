@@ -33,12 +33,12 @@ class PendingSubmission
 
     public readonly Lender $lender;
 
-    protected ?LenderSubmission $lenderSubmission;
-
     public readonly Loan $loan;
 
     /** @var class-string<\App\Lenders\SubmitsApplications> */
     public readonly string $submissionClass;
+
+    protected ?LenderSubmission $lenderSubmission;
 
     protected ?User $user;
 

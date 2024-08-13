@@ -23,7 +23,7 @@ class UpdateReferralHubsRequest extends FormRequest implements HasOpenApiSchema
             ],
             'phone' => [
                 'nullable',
-                new AustralianPhone,
+                new AustralianPhone(),
             ],
             'email' => [
                 'nullable',

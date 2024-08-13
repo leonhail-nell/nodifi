@@ -51,7 +51,7 @@ class Array2XML
         // BUG 008 - Support <!DOCTYPE>
         if ($docType) {
             $xml->appendChild(
-                (new DOMImplementation)
+                (new DOMImplementation())
                     ->createDocumentType(
                         $docType['name'] ?? '',
                         $docType['publicId'] ?? '',
@@ -71,7 +71,7 @@ class Array2XML
      */
     public static function init(string $version = '1.0', string $encoding = 'utf-8', bool $standalone = false, bool $format_output = true)
     {
-        self::$xml = new DOMDocument;
+        self::$xml = new DOMDocument();
         // self::$xml->xmlStandalone = $standalone;
         self::$xml->formatOutput = true;
         // self::$encoding = $encoding;
@@ -163,6 +163,7 @@ class Array2XML
                         throw new Exception('[Array2XML] Illegal character in tag name. tag: '.$key.' in node: '.$node_name);
                     }
                 }
+
                 if (is_array($value) && is_numeric(key($value))) {
                     // print_r($value); echo "<br>";
                     // MORE THAN ONE NODE OF ITS KIND;

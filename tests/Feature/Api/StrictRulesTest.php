@@ -21,6 +21,81 @@ class StrictRulesTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
+    public static function assetDescriptionProvider(): array
+    {
+        return [
+            'Empty string' => ['', 422],
+            'Space only' => [' ', 422],
+            'Spaces only' => ['  ', 422],
+            'Null' => [null, 422],
+        ];
+    }
+
+    public static function bankAccountNameProvider(): array
+    {
+        return [
+            'Banco De Oro' => ['Banco De Oro', 201],
+            'Security Bank' => ['Security Bank', 201],
+            'Bank of Dyrynda' => ['Bank of Dyrynda', 422],
+            'Null' => [null, 201],
+        ];
+    }
+
+    public static function applicationCreateStatusProvider(): array
+    {
+        return [
+            'Draft' => ['Draft', 201],
+            'Status 1' => ['Status 1', 422],
+            'Null' => [null, 201],
+        ];
+    }
+
+    public static function applicationUpdateStatusProvider(): array
+    {
+        return [
+            'Submitted' => ['Submitted', 200],
+            'Status 2' => ['Status 2', 422],
+            'Null' => [null, 200],
+        ];
+    }
+
+    public static function applicationCreateStageProvider(): array
+    {
+        return [
+            'Active' => ['Active', 201],
+            'Stage 1' => ['Stage 1', 422],
+            'Null' => [null, 201],
+        ];
+    }
+
+    public static function applicationUpdateStageProvider(): array
+    {
+        return [
+            'Submitting to Target' => ['Submitting to Target', 200],
+            'Stage 2' => ['Stage 2', 422],
+            'Null' => [null, 200],
+        ];
+    }
+
+    public static function applicationTargetProvider(): array
+    {
+        return [
+            'Assister' => ['Assister', 200],
+            'Enemy Target Locked' => ['Enemy Target Locked', 422],
+            'Null' => [null, 200],
+        ];
+    }
+
+    public static function primaryCountryOfCitizenshipProvider(): array
+    {
+        return [
+            'Korea, North' => ['Korea, North', 201],
+            'Korea, South' => ['Korea, South', 201],
+            'Non Existing' => ['Non Existing Value', 422],
+            'Null' => [null, 201],
+        ];
+    }
+
     /**
      * @test
      *
@@ -282,80 +357,5 @@ class StrictRulesTest extends TenantedTestCase
                 ],
             ])
             ->assertStatus($statusCode);
-    }
-
-    public static function assetDescriptionProvider(): array
-    {
-        return [
-            'Empty string' => ['', 422],
-            'Space only' => [' ', 422],
-            'Spaces only' => ['  ', 422],
-            'Null' => [null, 422],
-        ];
-    }
-
-    public static function bankAccountNameProvider(): array
-    {
-        return [
-            'Banco De Oro' => ['Banco De Oro', 201],
-            'Security Bank' => ['Security Bank', 201],
-            'Bank of Dyrynda' => ['Bank of Dyrynda', 422],
-            'Null' => [null, 201],
-        ];
-    }
-
-    public static function applicationCreateStatusProvider(): array
-    {
-        return [
-            'Draft' => ['Draft', 201],
-            'Status 1' => ['Status 1', 422],
-            'Null' => [null, 201],
-        ];
-    }
-
-    public static function applicationUpdateStatusProvider(): array
-    {
-        return [
-            'Submitted' => ['Submitted', 200],
-            'Status 2' => ['Status 2', 422],
-            'Null' => [null, 200],
-        ];
-    }
-
-    public static function applicationCreateStageProvider(): array
-    {
-        return [
-            'Active' => ['Active', 201],
-            'Stage 1' => ['Stage 1', 422],
-            'Null' => [null, 201],
-        ];
-    }
-
-    public static function applicationUpdateStageProvider(): array
-    {
-        return [
-            'Submitting to Target' => ['Submitting to Target', 200],
-            'Stage 2' => ['Stage 2', 422],
-            'Null' => [null, 200],
-        ];
-    }
-
-    public static function applicationTargetProvider(): array
-    {
-        return [
-            'Assister' => ['Assister', 200],
-            'Enemy Target Locked' => ['Enemy Target Locked', 422],
-            'Null' => [null, 200],
-        ];
-    }
-
-    public static function primaryCountryOfCitizenshipProvider(): array
-    {
-        return [
-            'Korea, North' => ['Korea, North', 201],
-            'Korea, South' => ['Korea, South', 201],
-            'Non Existing' => ['Non Existing Value', 422],
-            'Null' => [null, 201],
-        ];
     }
 }

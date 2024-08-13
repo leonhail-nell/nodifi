@@ -71,14 +71,6 @@ final class Company extends Business
         ]);
     }
 
-    public function toArray(): array
-    {
-        return DataHelpers::arrayKeysToCase(array_of_strings(parent::toArray(), except: [
-            'businessPersons',
-            'accountantContactPhone',
-        ]), 'snake');
-    }
-
     private static function mapDirectors(Application $application)
     {
         return $application->people
@@ -95,5 +87,13 @@ final class Company extends Business
             ->map(fn (Person $person) => IndividualBeneficialOwner::fromPerson($person))
             ->values()
             ->toArray();
+    }
+
+    public function toArray(): array
+    {
+        return DataHelpers::arrayKeysToCase(array_of_strings(parent::toArray(), except: [
+            'businessPersons',
+            'accountantContactPhone',
+        ]), 'snake');
     }
 }

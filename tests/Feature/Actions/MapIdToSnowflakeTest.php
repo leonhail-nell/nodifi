@@ -56,24 +56,24 @@ beforeEach(function () {
 
 describe('MapIdToSnowflake', function () {
     it('maps old user id to snowflakes', function () {
-        expect((new MapIdToSnowflake)->__invoke('user', 22))
+        expect((new MapIdToSnowflake())->__invoke('user', 22))
             ->toBe(882045035728855040);
     });
 
     it('maps old group id to snowflakes', function () {
-        expect((new MapIdToSnowflake)->__invoke('group', 46))
+        expect((new MapIdToSnowflake())->__invoke('group', 46))
             ->toBe(882045045774213120);
     });
 
     it('maps old application id to snowflakes', function () {
-        expect((new MapIdToSnowflake)->__invoke('application', 69))
+        expect((new MapIdToSnowflake())->__invoke('application', 69))
             ->toBe(882045054846492672);
     });
 
     it('gracefully fails with bad data', function () {
         Storage::put('snowflakes/applications.csv', 'asjhkdgf');
 
-        expect((new MapIdToSnowflake)->__invoke('application', 69))
+        expect((new MapIdToSnowflake())->__invoke('application', 69))
             ->toBe(69);
     });
 
@@ -82,23 +82,23 @@ describe('MapIdToSnowflake', function () {
 60,fsdgasd',
         );
 
-        expect((new MapIdToSnowflake)->__invoke('application', 60))
+        expect((new MapIdToSnowflake())->__invoke('application', 60))
             ->toBe(60);
     });
 
     it('explodes with bad resource', function () {
-        (new MapIdToSnowflake)->__invoke('notaresource', 69);
+        (new MapIdToSnowflake())->__invoke('notaresource', 69);
     })->expectException(RuntimeException::class);
 
     it('gracefully fails with bad filename', function () {
         Storage::delete('snowflakes/applications.csv');
 
-        expect((new MapIdToSnowflake)->__invoke('application', 69))
+        expect((new MapIdToSnowflake())->__invoke('application', 69))
             ->toBe(69);
     });
 
     it('returns a snowflake if a snowflake is given', function () {
-        expect((new MapIdToSnowflake)->__invoke('user', 882045035728855040))
+        expect((new MapIdToSnowflake())->__invoke('user', 882045035728855040))
             ->toBe(882045035728855040);
     });
 });

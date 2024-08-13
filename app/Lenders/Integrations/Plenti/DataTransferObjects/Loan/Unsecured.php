@@ -40,17 +40,6 @@ class Unsecured extends Loan
         ]);
     }
 
-    public function toArray(): array
-    {
-        return collect([
-            'amount' => $this->amount->toInteger(),
-            'purpose' => (string) $this->purpose,
-            'term' => (string) $this->term,
-        ])->when($this->purpose->isOther(), fn (Collection $parameters) => $parameters->merge([
-            'purposeReason' => $this->purposeReason,
-        ]))->toArray();
-    }
-
     protected static function rules(): array
     {
         return array_merge(parent::rules(), [
@@ -64,5 +53,16 @@ class Unsecured extends Loan
                 },
             ],
         ]);
+    }
+
+    public function toArray(): array
+    {
+        return collect([
+            'amount' => $this->amount->toInteger(),
+            'purpose' => (string) $this->purpose,
+            'term' => (string) $this->term,
+        ])->when($this->purpose->isOther(), fn (Collection $parameters) => $parameters->merge([
+            'purposeReason' => $this->purposeReason,
+        ]))->toArray();
     }
 }

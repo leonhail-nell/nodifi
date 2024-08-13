@@ -18,6 +18,68 @@ class PlentiTest extends TestCase
 {
     use HasPayloads;
 
+    public static function transformsRunQuoteRequestFromPlentiProvider(): iterable
+    {
+        yield [
+            'payloads/lender-integrations/requests/run-quote-request-response-plenti',
+            48,
+            [
+                'baseRate' => 22.79,
+                'customerRate' => 22.79,
+                'termInMonths' => 48,
+                'monthlyPayment' => 1012.04,
+                'commissionIncGst' => 600.00,
+                'bankFees' => 699.00,
+                'brokerFee' => 990.00,
+                'naf' => 31689.00,
+                'balloon' => 0.00,
+                'accountFee' => 0.00,
+                'comparisonRate' => 22.79,
+                'monthlyAccountFee' => 0.00,
+                'setupRiskFee' => 0.00,
+                'ppsr' => 0.00,
+            ],
+        ];
+
+        yield [
+            'payloads/lender-integrations/requests/run-quote-request-response-plenti',
+            84,
+            [
+                'baseRate' => 23.29,
+                'customerRate' => 23.29,
+                'termInMonths' => 84,
+                'monthlyPayment' => 767.78,
+                'commissionIncGst' => 600.00,
+                'bankFees' => 699.00,
+                'brokerFee' => 990.00,
+                'naf' => 31689.00,
+                'balloon' => 0.00,
+                'accountFee' => 0.00,
+                'comparisonRate' => 23.29,
+                'monthlyAccountFee' => 0.00,
+                'setupRiskFee' => 0.00,
+                'ppsr' => 0.00,
+            ],
+        ];
+    }
+
+    public static function lessThanOneRatePlentiProvider(): iterable
+    {
+        yield '<= 1 base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-low-base-rate'];
+
+        yield '<= 1 customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-low-annual-rate'];
+
+        yield 'No product quotes' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-product-quotes'];
+
+        yield 'No base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-base-rate'];
+
+        yield 'No customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-annual-rate'];
+
+        yield 'Null base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-null-base-rate'];
+
+        yield 'Null customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-null-annual-rate'];
+    }
+
     /**
      * @test
      *
@@ -105,61 +167,5 @@ class PlentiTest extends TestCase
         $this->assertInstanceOf(RunQuoteResponse::class, $dto);
         $this->assertInstanceOf(RunQuote::class, $dto);
         $this->assertFalse($dto->quotable);
-    }
-
-    public static function transformsRunQuoteRequestFromPlentiProvider(): iterable
-    {
-        yield [
-            'payloads/lender-integrations/requests/run-quote-request-response-plenti',
-            48,
-            [
-                'baseRate' => 22.79,
-                'customerRate' => 22.79,
-                'termInMonths' => 48,
-                'monthlyPayment' => 1012.04,
-                'commissionIncGst' => 600.00,
-                'bankFees' => 699.00,
-                'brokerFee' => 990.00,
-                'naf' => 31689.00,
-                'balloon' => 0.00,
-                'accountFee' => 0.00,
-                'comparisonRate' => 22.79,
-                'monthlyAccountFee' => 0.00,
-                'setupRiskFee' => 0.00,
-                'ppsr' => 0.00,
-            ],
-        ];
-
-        yield [
-            'payloads/lender-integrations/requests/run-quote-request-response-plenti',
-            84,
-            [
-                'baseRate' => 23.29,
-                'customerRate' => 23.29,
-                'termInMonths' => 84,
-                'monthlyPayment' => 767.78,
-                'commissionIncGst' => 600.00,
-                'bankFees' => 699.00,
-                'brokerFee' => 990.00,
-                'naf' => 31689.00,
-                'balloon' => 0.00,
-                'accountFee' => 0.00,
-                'comparisonRate' => 23.29,
-                'monthlyAccountFee' => 0.00,
-                'setupRiskFee' => 0.00,
-                'ppsr' => 0.00,
-            ],
-        ];
-    }
-
-    public static function lessThanOneRatePlentiProvider(): iterable
-    {
-        yield '<= 1 base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-low-base-rate'];
-        yield '<= 1 customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-low-annual-rate'];
-        yield 'No product quotes' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-product-quotes'];
-        yield 'No base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-base-rate'];
-        yield 'No customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-no-annual-rate'];
-        yield 'Null base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-null-base-rate'];
-        yield 'Null customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-null-annual-rate'];
     }
 }

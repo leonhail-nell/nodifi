@@ -26,7 +26,7 @@ it('saves the business details for self employed income', function () {
             'self_employed_date_registered_gst' => '1994-06-24',
         ]));
 
-    $traveller = (new SaveIncomeBusinessDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeBusinessDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()
             ->for(Application::factory())
             ->current()
@@ -66,7 +66,7 @@ it('updates an existing address', function () {
             'self_employed_date_registered_gst' => '1994-06-24',
         ]));
 
-    $traveller = (new SaveIncomeBusinessDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeBusinessDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()
             ->for(Application::factory())
             ->for($address = Address::factory()->create())

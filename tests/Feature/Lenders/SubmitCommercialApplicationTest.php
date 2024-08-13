@@ -54,7 +54,7 @@ it('submits a commercial application', function (
     }
 
     if ($fileName) {
-        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("$fileName.pdf", $fileName), "$fileName.pdf");
+        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("{$fileName}.pdf", $fileName), "{$fileName}.pdf");
     }
 
     $response = $this

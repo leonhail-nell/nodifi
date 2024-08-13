@@ -31,7 +31,7 @@ const SIGNATURE_VALIDATOR_TEST_HEADERS_WITH_INVALID_SIGNATURE = [
 const SIGNATURE_VALIDATOR_TEST_PRIMARY_SIGNATURE_KEY = 'SamplePrimaryKey';
 
 it('validates a signed request', function () {
-    $signatureValidator = new BoxSignatureValidator;
+    $signatureValidator = new BoxSignatureValidator();
 
     $webhookConfig = new WebhookConfig([
         'signing_secret' => SIGNATURE_VALIDATOR_TEST_PRIMARY_SIGNATURE_KEY,
@@ -50,7 +50,7 @@ it('validates a signed request', function () {
 });
 
 it('fails a badly signed request', function () {
-    $signatureValidator = new BoxSignatureValidator;
+    $signatureValidator = new BoxSignatureValidator();
 
     $webhookConfig = new WebhookConfig([
         'signing_secret' => SIGNATURE_VALIDATOR_TEST_PRIMARY_SIGNATURE_KEY,

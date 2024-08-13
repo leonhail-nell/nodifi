@@ -20,6 +20,19 @@ class MyAppsTest extends TenantedTestCase
         Passport::actingAs($this->actor = $this->resolveActor('admin'));
     }
 
+    public static function filterProvider(): array
+    {
+        return [
+            'drafts' => [['draft', 'withLoan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1]', ['submitted', 'settled', 'lost', 'archive', 'scenario']],
+            'submitted' => [['submitted'], '[archived-at=null;sub.sf-lead!=null;sub.status!=Closed;sub.status!=Closed - Lost;sub.status!=Closed - Won;sub.stage!=Won;sub.stage!=Lost;owner.active=1]', []],
+            'settled' => [['settled'], '[[sub.sf-opportunity!=null;sub.status=Closed;sub.stage=Won],sub.status=Closed - Won;archived-at=null;owner.active=1]', []],
+            'lost' => [['lost'], '[[sub.sf-lead!=null;sub.status=Closed;sub.stage=Lost],sub.status=Closed - Lost;archived-at=null;owner.active=1]', []],
+            'archive' => [['archived'], '[archived-at!=null;owner.active=1]', []],
+            'scenario' => [['scenario'], '[archived-at=null;sub.sf-scenario!=null;loan=null;owner.active=1]', []],
+            'filter' => [['whereIsBarney', 'owned', 'withLoan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1;[leads.name~barney,businesses.business-legal-name~barney,businesses.registered-business-name~barney,people.first-name~barney,people.last-name~barney,leads.person-1-first-name~barney,leads.person-1-last-name~barney]]', []],
+        ];
+    }
+
     /**
      * @test
      *
@@ -47,18 +60,5 @@ class MyAppsTest extends TenantedTestCase
             ->doReadRelated($this->actor, 'applications', ['filter' => [$filter]])
             ->willSeeType('applications')
             ->assertFetchedMany($application);
-    }
-
-    public static function filterProvider(): array
-    {
-        return [
-            'drafts' => [['draft', 'withLoan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1]', ['submitted', 'settled', 'lost', 'archive', 'scenario']],
-            'submitted' => [['submitted'], '[archived-at=null;sub.sf-lead!=null;sub.status!=Closed;sub.status!=Closed - Lost;sub.status!=Closed - Won;sub.stage!=Won;sub.stage!=Lost;owner.active=1]', []],
-            'settled' => [['settled'], '[[sub.sf-opportunity!=null;sub.status=Closed;sub.stage=Won],sub.status=Closed - Won;archived-at=null;owner.active=1]', []],
-            'lost' => [['lost'], '[[sub.sf-lead!=null;sub.status=Closed;sub.stage=Lost],sub.status=Closed - Lost;archived-at=null;owner.active=1]', []],
-            'archive' => [['archived'], '[archived-at!=null;owner.active=1]', []],
-            'scenario' => [['scenario'], '[archived-at=null;sub.sf-scenario!=null;loan=null;owner.active=1]', []],
-            'filter' => [['whereIsBarney', 'owned', 'withLoan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1;[leads.name~barney,businesses.business-legal-name~barney,businesses.registered-business-name~barney,people.first-name~barney,people.last-name~barney,leads.person-1-first-name~barney,leads.person-1-last-name~barney]]', []],
-        ];
     }
 }

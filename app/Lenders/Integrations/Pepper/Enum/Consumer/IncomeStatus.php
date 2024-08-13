@@ -30,11 +30,6 @@ class IncomeStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiIncomeSituation::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -42,5 +37,10 @@ class IncomeStatus extends Enum implements Nodifiable
             'previous' => 'Previous',
             'secondary' => 'Secondary',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiIncomeSituation::class;
     }
 }

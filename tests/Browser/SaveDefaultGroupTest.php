@@ -28,7 +28,7 @@ class SaveDefaultGroupTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($user) {
             $browser
                 ->loginAs($user)
-                ->visit(new HomePage);
+                ->visit(new HomePage());
         });
 
         $this->assertEquals(1, $user->refresh()->default_group_id);
@@ -51,8 +51,8 @@ class SaveDefaultGroupTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($user) {
             $browser
                 ->loginAs($user)
-                ->visit(new HomePage)
-                ->within(new DefaultGroupModal, fn (Browser $browser) => $browser
+                ->visit(new HomePage())
+                ->within(new DefaultGroupModal(), fn (Browser $browser) => $browser
                     ->selectGroup('Second Group')
                     ->confirm()
                 );

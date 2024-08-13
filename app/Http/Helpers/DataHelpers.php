@@ -22,7 +22,9 @@ class DataHelpers
             switch ($case) {
                 case 'camel':
                     $key = Str::camel($key);
+
                     break;
+
                 default: //Kebab Case
                     if (is_string($key)) {
                         $key = (strpos($key, ' ') !== false || strpos($key, '_') !== false) ? strtolower($key) : $key;
@@ -33,6 +35,7 @@ class DataHelpers
 
                         $key = $newKey;
                     }
+
                     break;
             }
 
@@ -66,12 +69,17 @@ class DataHelpers
             switch ($case) {
                 case 'kebab':
                     $output[$key] = self::toKebabCase($value);
+
                     break;
+
                 case 'snake':
                     $output[$key] = self::toSnakeCase($value);
+
                     break;
+
                 case 'title':
                     $output[$key] = self::toTitleCase($value);
+
                     break;
             }
         }
@@ -87,12 +95,17 @@ class DataHelpers
             switch ($case) {
                 case 'kebab':
                     $output[self::toKebabCase($key)] = $value;
+
                     break;
+
                 case 'snake':
                     $output[self::toSnakeCase($key)] = $value;
+
                     break;
+
                 case 'title':
                     $output[self::toTitleCase($key)] = $value;
+
                     break;
             }
         }
@@ -169,6 +182,7 @@ class DataHelpers
         ];
 
         $max = $length / 2;
+
         for ($i = 1; $i <= $max; $i++) {
             $string .= $consonants[rand(0, 19)];
             $string .= $vowels[rand(0, 4)];
@@ -348,7 +362,7 @@ class DataHelpers
 
         if (file_exists($path)) {
             file_put_contents($path, str_replace(
-                "$key=".$old, "$key=".$value, file_get_contents($path)
+                "{$key}=".$old, "{$key}=".$value, file_get_contents($path)
             ));
         }
     }

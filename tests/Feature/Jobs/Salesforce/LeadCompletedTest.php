@@ -474,7 +474,9 @@ it('should not expand scenario lead', function () {
 
 dataset('leadFormSourceProvider', function () {
     yield 'Price My Car' => ['Price My Car'];
+
     yield 'Leadify' => ['Leadify'];
+
     yield 'Car Buyers' => ['Car Buyers'];
 });
 
@@ -486,17 +488,26 @@ dataset('assisterProvider', function () {
 
 dataset('leadFormTypeProvider', function () {
     yield 'Start Quote' => ['Start Quote', null];
+
     yield 'Tick N Flick' => ['Tick n Flick', 'Assister'];
 });
 
 dataset('leadTypeAndExpandedValueProvider', function () {
     yield 'AFX Tick Flick' => ['AFX Tick Flick', 1];
+
     yield 'MyCRM Tick Flick' => ['MyCRM Tick Flick', 1];
+
     yield 'Tick N Flick' => ['Tick n Flick', 1];
+
     yield 'Price My Car' => ['Price My Car', 1];
+
     yield 'Leadify' => ['Leadify', 1];
+
     yield 'Car Buyers' => ['Car Buyers', 1];
+
     yield 'Dealercell' => ['Dealercell', 0];
+
     yield 'Agility Referral' => ['Agility Referral', 1];
+
     yield 'Scenario' => ['Scenario', 0];
 });

@@ -184,99 +184,154 @@ it('sets valid previous bankrupt enum values', function (?string $boolean): void
 
 dataset('loanProductProvider', function () {
     yield 'Consumer Asset' => ['Consumer Asset'];
+
     yield 'Consumer Unsecured' => ['Consumer Unsecured'];
+
     yield 'Commercial Asset' => ['Commercial Asset'];
+
     yield 'Null' => [null];
 });
 
 dataset('termRequestedProvider', function () {
     yield 'Twelve' => ['12'];
+
     yield 'Twenty Four' => ['24'];
+
     yield 'Thirty Six' => ['36'];
+
     yield 'Forty Eight' => ['48'];
+
     yield 'Sixty' => ['60'];
+
     yield 'Seventy Two' => ['72'];
+
     yield 'Eighty Four' => ['84'];
+
     yield 'Null' => [null];
 });
 
 dataset('paymentTermsProvider', function () {
     yield 'In Arrears' => ['In Arrears'];
+
     yield 'In Advance' => ['In Advance'];
+
     yield 'Null' => [null];
 });
 
 dataset('residentialStatusProvider', function () {
     yield 'Boarder' => ['Boarder'];
+
     yield 'Employer Provided' => ['Employer Provided'];
+
     yield 'Living With Parents' => ['Living With Parents'];
+
     yield 'Mortgage - Owner Occupied' => ['Mortgage - Owner Occupied'];
+
     yield 'Own Outright' => ['Own Outright'];
+
     yield 'Renter - Agent' => ['Renter - Agent'];
+
     yield 'Renter - Private' => ['Renter - Private'];
+
     yield 'Null' => [null];
 });
 
 dataset('employmentTypeProvider', function () {
     yield 'Full-Time' => ['Full-Time'];
+
     yield 'Part-Time' => ['Part-Time'];
+
     yield 'Casual' => ['Casual'];
+
     yield 'Contract' => ['Contract'];
+
     yield 'Self-Employed - Sole-Trader' => ['Self-Employed - Sole-Trader'];
+
     yield 'Self-Employed - Company' => ['Self-Employed - Company'];
+
     yield 'Self-Employed - Other' => ['Self-Employed - Other'];
+
     yield 'Not Gainfully Employed' => ['Not Gainfully Employed'];
+
     yield 'Other Income' => ['Other Income'];
+
     yield 'Null' => [null];
 });
 
 dataset('creditHistoryProvider', function () {
     yield 'No Infringements' => ['No Infringements'];
+
     yield 'Paid Infringements' => ['Paid Infringements'];
+
     yield 'Unpaid Infringements' => ['Unpaid Infringements'];
+
     yield 'Unsure' => ['Unsure'];
+
     yield 'Null' => [null];
 });
 
 dataset('businessIncomeVerificationMethodProvider', function () {
     yield 'Full Documentation' => ['Full Documentation'];
+
     yield 'No Documentation' => ['No Documentation'];
+
     yield 'Self Declaration' => ['Self Declaration'];
+
     yield 'Lite Documentation' => ['Lite Documentation'];
+
     yield 'Null' => [null];
 });
 
 dataset('assetTypeProvider', function () {
     yield 'Motor Vehicle' => ['Motor Vehicle'];
+
     yield 'Leisure Goods' => ['Leisure Goods'];
+
     yield 'Heavy Vehicles' => ['Heavy Vehicles'];
+
     yield 'Agricultural Machinery' => ['Agricultural Machinery'];
+
     yield 'Yellow Goods' => ['Yellow Goods'];
+
     yield 'Other Equipment' => ['Other Equipment'];
+
     yield 'Null' => [null];
 });
 
 dataset('vendorTypeProvider', function () {
     yield 'Dealer' => ['Dealer'];
+
     yield 'Private Sale' => ['Private Sale'];
+
     yield 'Refinance' => ['Refinance'];
+
     yield 'Sale & Buyback' => ['Sale & Buyback'];
+
     yield 'Pre-Approval' => ['Pre-Approval'];
+
     yield 'Purchase' => ['Purchase'];
+
     yield 'Top up' => ['Top up'];
+
     yield 'Variation' => ['Variation'];
+
     yield 'Null' => [null];
 });
 
 dataset('vehicleConditionProvider', function () {
     yield 'New' => ['New'];
+
     yield 'Demo' => ['Demo'];
+
     yield 'Used' => ['Used'];
+
     yield 'Null' => [null];
 });
 
 dataset('booleanDataProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });

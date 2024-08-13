@@ -48,7 +48,7 @@ class SubmitRequest extends FormRequest
             'mobile_number' => [
                 'required',
                 'string',
-                new MobilePhone,
+                new MobilePhone(),
             ],
             'email' => [
                 'required',

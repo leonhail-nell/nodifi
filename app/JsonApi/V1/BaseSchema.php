@@ -39,6 +39,11 @@ abstract class BaseSchema extends SchemaProvider
         return [];
     }
 
+    public function getResourceLinks($resource)
+    {
+        return config('json-api-v1.schema.resource.links') ? parent::getResourceLinks($resource) : null;
+    }
+
     protected function formatRelationships($resource, $relationships)
     {
         foreach ($relationships as $alias => &$data) {
@@ -91,17 +96,12 @@ abstract class BaseSchema extends SchemaProvider
         return $relationships;
     }
 
-    public function getResourceLinks($resource)
-    {
-        return config('json-api-v1.schema.resource.links') ? parent::getResourceLinks($resource) : null;
-    }
-
     private function getRelationship($resource, $alias, $relationship)
     {
         $relationship = $relationship ?? str_replace('-', '', lcfirst(ucwords($alias, '-')));
 
         if (! method_exists(get_class($resource), $relationship)) {
-            abort(500, "Relationship does not exist [$relationship]. Check resource schema.");
+            abort(500, "Relationship does not exist [{$relationship}]. Check resource schema.");
         }
 
         return $relationship;

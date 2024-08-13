@@ -40,6 +40,11 @@ class Validation extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Validation::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -79,10 +84,5 @@ class Validation extends Model
     public function validatable(): MorphTo
     {
         return $this->morphTo();
-    }
-
-    public static function foreignKeyName()
-    {
-        return Validation::FOREIGN_KEY_NAME;
     }
 }

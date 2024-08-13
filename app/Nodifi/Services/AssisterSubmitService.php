@@ -87,15 +87,6 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
     }
 
-    private function isPushApplication(): bool
-    {
-        if ($this->flow->tags()->where('name', 'invite')->doesntExist()) {
-            return true;
-        }
-
-        return $this->application->hasTickFlick();
-    }
-
     protected function submit(): void
     {
         if ($this->shouldSetTargetOnly()) {
@@ -153,6 +144,15 @@ class AssisterSubmitService extends ApplicationSubmitService
             'target' => $this->application->target->value,
             'request' => $this->data(),
         ]);
+    }
+
+    private function isPushApplication(): bool
+    {
+        if ($this->flow->tags()->where('name', 'invite')->doesntExist()) {
+            return true;
+        }
+
+        return $this->application->hasTickFlick();
     }
 
     private function getJobClass()

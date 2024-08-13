@@ -47,6 +47,11 @@ class Visa extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Visa::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -62,10 +67,5 @@ class Visa extends Model
     public function getCasts()
     {
         return $this->casts;
-    }
-
-    public static function foreignKeyName()
-    {
-        return Visa::FOREIGN_KEY_NAME;
     }
 }

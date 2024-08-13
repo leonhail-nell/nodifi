@@ -56,10 +56,6 @@ use Illuminate\Support\Str;
  */
 class FinancialLog extends NodifiFinancialLog
 {
-    protected $casts = [
-        'type' => LodataEnumsType::class,
-    ];
-
     public $writeable = [
         'application_id',
         'kind_id',
@@ -71,6 +67,10 @@ class FinancialLog extends NodifiFinancialLog
         'paid_value_inc_gst',
         'variance_inc_gst',
         'type',
+    ];
+
+    protected $casts = [
+        'type' => LodataEnumsType::class,
     ];
 
     #[LodataRelationship(name: 'Application')]

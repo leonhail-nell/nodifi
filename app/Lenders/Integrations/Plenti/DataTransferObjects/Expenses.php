@@ -42,7 +42,7 @@ class Expenses extends PlentiSubmitApplicationRequest
         return new static([
             'netLivingExpenses' => data_get($livingExpense, 'payment_amount'),
             'netLivingExpensesFrequency' => 'Monthly',
-            'forseeRepaymentAbilityChange' => boolval(data_get($person, 'lender_plenti_forsee_repayment')),
+            'forseeRepaymentAbilityChange' => (bool) (data_get($person, 'lender_plenti_forsee_repayment')),
             'foodAndGroceries' => [
                 'amount' => data_get($livingExpense, 'living_food_and_clothing'),
                 'frequency' => 'Monthly',
@@ -66,14 +66,6 @@ class Expenses extends PlentiSubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'netLivingExpenses' => (string) $this->netLivingExpenses->toInteger(),
-            'netLivingExpensesFrequency' => (string) $this->netLivingExpensesFrequency,
-        ]);
-    }
-
     private static function otherLivingExpenses(?ExpenseModel $livingExpense): int
     {
         if (! $livingExpense) {
@@ -88,5 +80,13 @@ class Expenses extends PlentiSubmitApplicationRequest
             'living_insurance',
             'living_other_living_expenses',
         ]));
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'netLivingExpenses' => (string) $this->netLivingExpenses->toInteger(),
+            'netLivingExpensesFrequency' => (string) $this->netLivingExpensesFrequency,
+        ]);
     }
 }

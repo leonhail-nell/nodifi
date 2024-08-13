@@ -58,13 +58,18 @@ it('sets valid tmd client fit enum values', function (?string $tmdClientFit): vo
 
 dataset('tmdClientRecommendationReasonProvider', function () {
     yield 'Client Best Interest' => ['Client Best Interest'];
+
     yield 'Client Requested' => ['Client Requested'];
+
     yield 'Other' => ['Other'];
+
     yield 'Null' => [null];
 });
 
 dataset('tmdClientFitProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });

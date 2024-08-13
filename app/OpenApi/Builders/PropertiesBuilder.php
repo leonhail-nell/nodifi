@@ -62,7 +62,7 @@ class PropertiesBuilder
         $this->saveCurrentProperty();
 
         foreach (self::SCHEMA_RESOLVERS as $resolverClass) {
-            $resolver = new $resolverClass;
+            $resolver = new $resolverClass();
 
             if ($resolver->supports($class)) {
                 array_push($this->properties, ...$resolver->resolve($class));

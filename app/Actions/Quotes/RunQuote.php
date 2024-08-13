@@ -32,7 +32,7 @@ class RunQuote
     ) {
         $request->replace([
             'abn_registered_term' => $request->abnRegisteredTerm()
-                ? floatval(Date::now()->diffInDays($request->abnRegisteredTerm())) / 365
+                ? (float) (Date::now()->diffInDays($request->abnRegisteredTerm())) / 365
                 : null,
             'active' => 1,
             'amount_required' => (string) $request->amountRequired(),
@@ -51,7 +51,7 @@ class RunQuote
             'employment_type' => $this->employmentStatus($request->employmentStatus()),
             'gap_between_jobs' => null,
             'gst_registered_term' => $request->gstRegisteredTerm
-                ? floatval(Date::now()->diffInDays($request->gstRegisteredTerm())) / 365
+                ? (float) (Date::now()->diffInDays($request->gstRegisteredTerm())) / 365
                 : 0,
             'loan_product' => $request->loanProduct()->value,
             'name' => $request->name(),
@@ -60,7 +60,7 @@ class RunQuote
             'payout_amount' => $request->payoutAmount(),
             'previous_bankrupt' => filled($request->previouslyBankrupt()) ? YesNo::fromBooleanValue($request->previouslyBankrupt())?->value : YesNo::No->value,
             'brokerage_amount' => $request->brokerageMethod()?->value === BrokerageMethod::Percentage?->value
-                ? floatval(bcmul(bcdiv((string) $request->vehiclePurchasePrice(), '100'), (string) $request->brokerageAmount()))
+                ? (float) (bcmul(bcdiv((string) $request->vehiclePurchasePrice(), '100'), (string) $request->brokerageAmount()))
                 : $request->brokerageAmount(),
             'requested_broker_fee' => $request->requestedBrokerFee(),
             'requested_writing_rate' => $request->preferredRate() ?? '0',

@@ -27,6 +27,14 @@ abstract class Plenti extends Credentials
         ];
     }
 
+    public static function rules(): array
+    {
+        return [
+            'partner-id' => ['required'],
+            'broker-email' => ['required', 'email'],
+        ];
+    }
+
     public function experience(): string
     {
         throw_unless(
@@ -35,14 +43,6 @@ abstract class Plenti extends Credentials
         );
 
         return $this->experience;
-    }
-
-    public static function rules(): array
-    {
-        return [
-            'partner-id' => ['required'],
-            'broker-email' => ['required', 'email'],
-        ];
     }
 
     public function toArray()

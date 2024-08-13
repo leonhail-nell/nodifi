@@ -58,11 +58,6 @@ class LiabilitiesExpenses extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiExpense::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -75,5 +70,10 @@ class LiabilitiesExpenses extends Enum implements Nodifiable
             'other' => 'Other',
             'overdraft' => 'Overdraft',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiExpense::class;
     }
 }

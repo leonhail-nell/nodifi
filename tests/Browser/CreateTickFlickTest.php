@@ -34,7 +34,7 @@ class CreateTickFlickTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($otherGroup) {
             $browser
                 ->loginAs($this->resolveActor('user'))
-                ->visit(new CreateTicknFlickPage)
+                ->visit(new CreateTicknFlickPage())
                 ->waitForTransition()
                 ->assertSee('New Tick’n’Flick')
                 ->assertSee('Application Owner')
@@ -127,7 +127,7 @@ class CreateTickFlickTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($otherGroup) {
             $browser
                 ->loginAs($this->resolveActor('user'))
-                ->visit(new CreateTicknFlickPage)
+                ->visit(new CreateTicknFlickPage())
                 ->waitForTransition()
                 ->assertSee('New Tick’n’Flick')
                 ->assertSee('Application Owner')
@@ -230,7 +230,7 @@ class CreateTickFlickTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($otherGroup, $otherUser) {
             $browser
                 ->loginAs($this->resolveActor('admin'))
-                ->visit(new CreateTicknFlickPage)
+                ->visit(new CreateTicknFlickPage())
                 ->waitForTransition()
                 ->assertSee('New Tick’n’Flick')
                 ->assertSee('Application Owner')

@@ -29,7 +29,7 @@ class RelatedKindsRequiredByKindsTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->validator = new RelatedKindsRequiredByKindsValidator;
+        $this->validator = new RelatedKindsRequiredByKindsValidator();
 
         $this->rule = tap(ValidationRule::make()->forceFill([
             'id' => 'test-29',

@@ -67,8 +67,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ]
 class Application extends NodifiApplication
 {
-    protected $with = ['loan', 'calculation'];
-
     public $writeable = [
         'status',
         'stage',
@@ -81,6 +79,8 @@ class Application extends NodifiApplication
         'owner_user_id',
         'source_application_id',
     ];
+
+    protected $with = ['loan', 'calculation'];
 
     public static function boot()
     {
@@ -99,6 +99,7 @@ class Application extends NodifiApplication
             }
         });
     }
+
     public function financeForBusinessPurposes(): Attribute
     {
         return Attribute::make(

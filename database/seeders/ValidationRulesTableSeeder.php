@@ -62,7 +62,8 @@ class ValidationRulesTableSeeder extends Seeder
         $field = $this->fields::find($id);
 
         if (empty($field)) {
-            Console::alert("Field ID: $id does not exist for Resource: {$record['resource']}. Please check its validators data file.");
+            Console::alert("Field ID: {$id} does not exist for Resource: {$record['resource']}. Please check its validators data file.");
+
             exit();
         }
     }

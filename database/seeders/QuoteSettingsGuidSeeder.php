@@ -8,6 +8,15 @@ use Illuminate\Support\Str;
 
 class QuoteSettingsGuidSeeder extends Seeder
 {
+    public static function setGuid($qsArr)
+    {
+        foreach ($qsArr as $qs) {
+            $qs->guid = (string) Str::uuid();
+
+            $qs->save();
+        }
+    }
+
     /**
      * Run the database seeds.
      */
@@ -19,14 +28,5 @@ class QuoteSettingsGuidSeeder extends Seeder
     public function getNoGuidQuoteSettings()
     {
         return QuoteSetting::where('guid', null)->get();
-    }
-
-    public static function setGuid($qsArr)
-    {
-        foreach ($qsArr as $qs) {
-            $qs->guid = (string) Str::uuid();
-
-            $qs->save();
-        }
     }
 }

@@ -23,17 +23,6 @@ class Source extends Enum implements Nodifiable
 {
     use MapsToLender;
 
-    protected static function labels(): array
-    {
-        return [
-            'investmentsInterest' => 'investments-interest',
-            'investmentsDividends' => 'investments-dividends',
-            'rentalIncome' => 'rental-income',
-            'selfEmployedBusinessIncome' => 'self-employed-business-income',
-            'governmentBenefits' => 'government-benefits',
-        ];
-    }
-
     public static function map(): array
     {
         return [
@@ -59,9 +48,15 @@ class Source extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
+    protected static function labels(): array
     {
-        return Income::class;
+        return [
+            'investmentsInterest' => 'investments-interest',
+            'investmentsDividends' => 'investments-dividends',
+            'rentalIncome' => 'rental-income',
+            'selfEmployedBusinessIncome' => 'self-employed-business-income',
+            'governmentBenefits' => 'government-benefits',
+        ];
     }
 
     protected static function values(): array
@@ -73,5 +68,10 @@ class Source extends Enum implements Nodifiable
             'selfEmployedBusinessIncome' => 'self-employed-business-income',
             'governmentBenefits' => 'government-benefits',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Income::class;
     }
 }

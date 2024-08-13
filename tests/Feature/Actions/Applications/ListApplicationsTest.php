@@ -39,6 +39,29 @@ class ListApplicationsTest extends TenantedTestCase
         $this->action = $this->app->get(ListApplications::class);
     }
 
+    public static function applicationListDataProvider(): iterable
+    {
+        yield 'Drafts' => [
+            'drafts',
+            'draft',
+        ];
+
+        yield 'Settled' => [
+            'settled',
+            'settled',
+        ];
+
+        yield 'Lost' => [
+            'lost',
+            'lost',
+        ];
+
+        yield 'Archived' => [
+            'archived',
+            'archived',
+        ];
+    }
+
     /**
      * @test
      *
@@ -401,29 +424,6 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(2, $applications->count());
         $this->assertEquals(12, $applications->items()->perPage());
         $this->assertEquals(2, $applications->toArray()['meta']['last_page']);
-    }
-
-    public static function applicationListDataProvider(): iterable
-    {
-        yield 'Drafts' => [
-            'drafts',
-            'draft',
-        ];
-
-        yield 'Settled' => [
-            'settled',
-            'settled',
-        ];
-
-        yield 'Lost' => [
-            'lost',
-            'lost',
-        ];
-
-        yield 'Archived' => [
-            'archived',
-            'archived',
-        ];
     }
 
     private function configureRequest(array $data, User $user): self

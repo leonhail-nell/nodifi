@@ -221,6 +221,21 @@ class EstimateOffer extends DataTransferObject
         ]);
     }
 
+    private static function hasDriversLicence(Person $person): bool
+    {
+        if (! $person->hasDriversLicence()) {
+            return false;
+        }
+
+        // MoneyPlace only considers a licence from Australia for applicants
+        // so if the state is outside Australia, they consider this false.
+        if (NodifiState::from($person->drivers_licence_state)->equals(NodifiState::outsideAustralia())) {
+            return false;
+        }
+
+        return true;
+    }
+
     public function toArray(): array
     {
         return DataHelpers::arrayKeysToCase(
@@ -270,20 +285,5 @@ class EstimateOffer extends DataTransferObject
         $this->brokerCode = $brokerCode;
 
         return $this;
-    }
-
-    private static function hasDriversLicence(Person $person): bool
-    {
-        if (! $person->hasDriversLicence()) {
-            return false;
-        }
-
-        // MoneyPlace only considers a licence from Australia for applicants
-        // so if the state is outside Australia, they consider this false.
-        if (NodifiState::from($person->drivers_licence_state)->equals(NodifiState::outsideAustralia())) {
-            return false;
-        }
-
-        return true;
     }
 }

@@ -37,6 +37,16 @@ class Calculation extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Calculation::FOREIGN_KEY_NAME;
+    }
+
+    public static function createdEvent()
+    {
+        return 'run.calculate';
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -58,16 +68,6 @@ class Calculation extends Model
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
-    }
-
-    public static function foreignKeyName()
-    {
-        return Calculation::FOREIGN_KEY_NAME;
-    }
-
-    public static function createdEvent()
-    {
-        return 'run.calculate';
     }
 
     /**

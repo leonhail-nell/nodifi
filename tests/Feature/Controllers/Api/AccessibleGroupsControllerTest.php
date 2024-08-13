@@ -87,7 +87,10 @@ it('handles invalid user', function (): void {
 
 dataset('itReturnsAccessibleGroupsForUserProvider', function () {
     yield 'user can access groups attached to them' => ['user'];
+
     yield 'group manager can access groups attached to them' => ['group_app_manager'];
+
     yield 'tenant manager can access all groups' => ['tenant_app_manager'];
+
     yield 'admin can access all groups' => ['admin'];
 });

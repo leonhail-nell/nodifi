@@ -27,13 +27,6 @@ class MaritalStatus extends Enum implements Nodifiable
 {
     use MapsToLender;
 
-    protected static function labels(): array
-    {
-        return [
-            'deFacto' => 'de-facto',
-        ];
-    }
-
     public static function map(): array
     {
         return [
@@ -47,9 +40,11 @@ class MaritalStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
+    protected static function labels(): array
     {
-        return NodifiMaritalStatus::class;
+        return [
+            'deFacto' => 'de-facto',
+        ];
     }
 
     protected static function values(): array
@@ -57,5 +52,10 @@ class MaritalStatus extends Enum implements Nodifiable
         return [
             'deFacto' => 'de-facto',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiMaritalStatus::class;
     }
 }

@@ -108,6 +108,12 @@ abstract class Quote extends DataTransferObject
         ]));
     }
 
+    public static function hasPropertyOwnership(Application $application): bool
+    {
+        return $application->people()->has('parentParts')->get()
+            ->filter(fn (Person $person) => $person?->assets->first->isProperty())->isNotEmpty();
+    }
+
     public function toArray(): array
     {
         return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
@@ -135,11 +141,5 @@ abstract class Quote extends DataTransferObject
             'payoutAmount' => $this->payoutAmount->toDecimal(),
             'customerRateDiscount' => $this->customerRateDiscount->toDecimal(),
         ]), 'snake');
-    }
-
-    public static function hasPropertyOwnership(Application $application): bool
-    {
-        return $application->people()->has('parentParts')->get()
-            ->filter(fn (Person $person) => $person?->assets->first->isProperty())->isNotEmpty();
     }
 }

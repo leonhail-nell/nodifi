@@ -46,18 +46,25 @@ class State extends Value
         switch ($state) {
             case 'ACT':
                 return self::australianCapitalTerritory();
+
             case 'NSW':
                 return self::newSouthWales();
+
             case 'NT':
                 return self::northernTerritory();
+
             case 'QLD':
                 return self::queensland();
+
             case 'SA':
                 return self::southAustralia();
+
             case 'TAS':
                 return self::tasmania();
+
             case 'VIC':
                 return self::victoria();
+
             case 'WA':
                 return self::westernAustralia();
         }

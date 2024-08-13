@@ -21,6 +21,13 @@ class SalesforceEventSubscriberNonQueueTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
+    public static function sfExternalDataProvider(): iterable
+    {
+        yield 'Oppurnity Id only' => [['sf-opportunity' => 'oppurnity-id']];
+
+        yield 'Lead Id only' => [['sf-lead' => 'lead-id']];
+    }
+
     /** @test */
     public function it_wont_create_file_not_if_any_lead_opportunity_id_doesnt_exist(): void
     {
@@ -86,11 +93,5 @@ class SalesforceEventSubscriberNonQueueTest extends TenantedTestCase
                 ],
             ])
             ->assertStatus(Response::HTTP_CREATED);
-    }
-
-    public static function sfExternalDataProvider(): iterable
-    {
-        yield 'Oppurnity Id only' => [['sf-opportunity' => 'oppurnity-id']];
-        yield 'Lead Id only' => [['sf-lead' => 'lead-id']];
     }
 }

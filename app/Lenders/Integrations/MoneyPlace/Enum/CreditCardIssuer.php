@@ -81,11 +81,6 @@ class CreditCardIssuer extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiFinancialInstitution::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -94,5 +89,10 @@ class CreditCardIssuer extends Enum implements Nodifiable
         return [
             'stGeorge' => 'st. george',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiFinancialInstitution::class;
     }
 }

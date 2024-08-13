@@ -11,10 +11,6 @@ abstract class Enum extends BaseEnum
 {
     private static array $definitionCache = [];
 
-    abstract protected static function source(): string;
-
-    abstract protected static function definitions(): Collection;
-
     public function __construct($value)
     {
         if (is_object($value) && method_exists($value, '__toString')) {
@@ -68,6 +64,10 @@ abstract class Enum extends BaseEnum
 
         return static::$definitionCache[$className] ??= $definition;
     }
+
+    abstract protected static function source(): string;
+
+    abstract protected static function definitions(): Collection;
 
     private function findDefinition($input): ?EnumDefinition
     {

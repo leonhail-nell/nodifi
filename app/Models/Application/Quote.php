@@ -38,6 +38,11 @@ class Quote extends Model
         'results' => 'object',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -59,10 +64,5 @@ class Quote extends Model
     public function source(): MorphTo
     {
         return $this->morphTo('quoteable');
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 }

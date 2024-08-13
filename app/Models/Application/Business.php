@@ -125,6 +125,11 @@ class Business extends Model implements FamResource
         'notes' => 'string',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Business::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -271,11 +276,6 @@ class Business extends Model implements FamResource
         });
     }
 
-    public static function foreignKeyName()
-    {
-        return Business::FOREIGN_KEY_NAME;
-    }
-
     public function name(): ?string
     {
         return Str::of($this->business_legal_name)->trim()->__toString() ?: null;
@@ -304,30 +304,6 @@ class Business extends Model implements FamResource
     public function scopeAttached(Builder $query)
     {
         $query->whereHas('parentParts');
-    }
-
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderBusiness => LenderBusiness::fromLenderField($attributes),
-            set: fn (LenderBusiness|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
-    }
-
-    protected function yearsActive(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->diffDates($this->date_registered_abn),
-        );
-    }
-
-    protected function monthsActive(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->diffDates($this->date_registered_abn, isMonths: true),
-        );
     }
 
     public function isApplicant(): bool
@@ -377,6 +353,30 @@ class Business extends Model implements FamResource
     public function hasABNorACN(): bool
     {
         return Str::of(data_get($this->attributes, 'abn_number'))->isNotEmpty() || Str::of($this->acn_number)->isNotEmpty();
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderBusiness => LenderBusiness::fromLenderField($attributes),
+            set: fn (LenderBusiness|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
+    }
+
+    protected function yearsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->diffDates($this->date_registered_abn),
+        );
+    }
+
+    protected function monthsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->diffDates($this->date_registered_abn, isMonths: true),
+        );
     }
 
     protected function abnNumber(): Attribute

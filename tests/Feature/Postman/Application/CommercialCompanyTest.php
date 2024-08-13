@@ -23,7 +23,7 @@ class CommercialCompanyTest extends Application
 
     public function makeApplicant(): void
     {
-        $applicant = new Business;
+        $applicant = new Business();
         $applicant->id = $this->makeResource('businesses', 'business', [
             'kindId' => '5-2',
         ]);
@@ -37,13 +37,34 @@ class CommercialCompanyTest extends Application
         $this->applicants->push($applicant);
     }
 
+    public function validateApplication(AssertApplication $application): void
+    {
+        $application->hasRelatedCount(7, 'addresses');
+        $application->hasRelatedCount(0, 'assets');
+        $application->hasRelatedCount(0, 'expenses');
+        $application->hasRelatedCount(3, 'incomes');
+        $application->hasRelatedCount(0, 'liabilities');
+        $application->hasRelatedCount(4, 'occupancies');
+        $application->hasRelatedCount(4, 'people');
+        $application->hasRelatedCount(2, 'purchases');
+        $application->hasRelatedCount(3, 'references');
+        $application->hasRelatedCount(8, 'parts');
+
+        $application->relationIs($this->actor->getKey(), 'owner');
+        $application->relationIs($this->loan->id, 'loan');
+
+        $application->hasRelation('calculation');
+
+        $application->hasRelated($this->purchases->pluck('id')->all(), 'purchases');
+    }
+
     protected function arrangeApplication(): self
     {
         foreach ([
             ['9-17', 29000, 1000, 19000, '2020', 'Titanium', 'T5', 'X29'],
             ['9-17', 29000, 1000, 19000, '2020', 'Titanium', 'T5', 'X29'],
         ] as $template) {
-            $this->purchases->push(tap(new Purchase, function (Purchase $purchase) use ($template) {
+            $this->purchases->push(tap(new Purchase(), function (Purchase $purchase) use ($template) {
                 $purchase->id = $this->makePurchase(array_combine(
                     ['kindId', 'purchasePrice', 'cashDeposit', 'requiredLoanAmount', 'yearOfManufacture', 'make', 'model', 'variant'],
                     $template
@@ -95,26 +116,5 @@ class CommercialCompanyTest extends Application
         }
 
         return $this;
-    }
-
-    public function validateApplication(AssertApplication $application): void
-    {
-        $application->hasRelatedCount(7, 'addresses');
-        $application->hasRelatedCount(0, 'assets');
-        $application->hasRelatedCount(0, 'expenses');
-        $application->hasRelatedCount(3, 'incomes');
-        $application->hasRelatedCount(0, 'liabilities');
-        $application->hasRelatedCount(4, 'occupancies');
-        $application->hasRelatedCount(4, 'people');
-        $application->hasRelatedCount(2, 'purchases');
-        $application->hasRelatedCount(3, 'references');
-        $application->hasRelatedCount(8, 'parts');
-
-        $application->relationIs($this->actor->getKey(), 'owner');
-        $application->relationIs($this->loan->id, 'loan');
-
-        $application->hasRelation('calculation');
-
-        $application->hasRelated($this->purchases->pluck('id')->all(), 'purchases');
     }
 }

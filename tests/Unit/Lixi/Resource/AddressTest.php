@@ -28,7 +28,7 @@ it('identifies the address details', function (AddressType $type, string $detail
 })->with('addressDetailsProvider');
 
 it('supports no address details', function (AddressType $type) {
-    $address = new Address;
+    $address = new Address();
 
     expect($address->details())->toBeNull();
 })->with('addressDetailsProvider');
@@ -47,7 +47,10 @@ it('identifies valid address', function (string $address, bool $valid) {
 
 dataset('addressDetailsProvider', function () {
     yield 'DXBox' => [AddressType::DXBox(), DXBox::class];
+
     yield 'Non-standard' => [AddressType::nonStandard(), NonStandard::class];
+
     yield 'PO Box or Bag' => [AddressType::POBoxOrBag(), POBox::class];
+
     yield 'Standard' => [AddressType::standard(), Standard::class];
 });

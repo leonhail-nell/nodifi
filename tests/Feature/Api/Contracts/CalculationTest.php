@@ -77,21 +77,34 @@ it('sets valid app loan type enum values', function (?string $appLoanType): void
 
 dataset('applicationTypeProvider', function () {
     yield 'Consumer - Individual' => ['Consumer - Individual'];
+
     yield 'Consumer - Individual - Non Borrowing Spouse' => ['Consumer - Individual - Non Borrowing Spouse'];
+
     yield 'Consumer - Joint' => ['Consumer - Joint'];
+
     yield 'Commercial - Company' => ['Commercial - Company'];
+
     yield 'Commercial - Partnership' => ['Commercial - Partnership'];
+
     yield 'Commercial - PAYG Chattel Mortgage' => ['Commercial - PAYG Chattel Mortgage'];
+
     yield 'Commercial - Sole Trader' => ['Commercial - Sole Trader'];
+
     yield 'Commercial - Trust - Individual Trustee' => ['Commercial - Trust - Individual Trustee'];
+
     yield 'Commercial - Trust - Company Trustee' => ['Commercial - Trust - Company Trustee'];
+
     yield 'null' => [null];
 });
 
 dataset('appLoanTypeProvider', function () {
     yield 'Commercial Asset' => ['Commercial Asset'];
+
     yield 'Consumer Asset' => ['Consumer Asset'];
+
     yield 'Business Funding' => ['Business Funding'];
+
     yield 'Personal Loan' => ['Personal Loan'];
+
     yield 'null' => [null];
 });

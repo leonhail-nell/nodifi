@@ -49,16 +49,6 @@ class Unsecured extends Debt
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_filter(array_merge(parent::toArray(), [
-            'interestRate' => (float) $this->interestRate,
-            'isClosed' => $this->isClosed,
-            'isConsolidated' => $this->isConsolidated,
-            'provider' => (string) $this->provider?->value,
-        ]), fn ($value) => ! blank($value));
-    }
-
     protected static function rules(): array
     {
         return array_merge(parent::rules(), [
@@ -68,5 +58,15 @@ class Unsecured extends Debt
                 'min:0',
             ],
         ]);
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(array_merge(parent::toArray(), [
+            'interestRate' => (float) $this->interestRate,
+            'isClosed' => $this->isClosed,
+            'isConsolidated' => $this->isConsolidated,
+            'provider' => (string) $this->provider?->value,
+        ]), fn ($value) => ! blank($value));
     }
 }

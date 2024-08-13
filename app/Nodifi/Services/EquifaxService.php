@@ -65,14 +65,6 @@ class EquifaxService extends Service
 
     private $streetTypes;
 
-    protected function runService()
-    {
-        $response = $this->getCreditScore();
-
-        $this->responseData = $response['data'];
-        $this->responseStatus = $response['status'];
-    }
-
     public function getCreditScore()
     {
         // * Prepare data -------------------------------------------------------------------------------------------------------------------
@@ -250,6 +242,14 @@ class EquifaxService extends Service
         }
     }
 
+    protected function runService()
+    {
+        $response = $this->getCreditScore();
+
+        $this->responseData = $response['data'];
+        $this->responseStatus = $response['status'];
+    }
+
     private function callApi()
     {
         // * Prepare payload -------------------------------------------------------------------------------------------------------------------
@@ -268,7 +268,7 @@ class EquifaxService extends Service
             return;
         }
 
-        $client = new Client;
+        $client = new Client();
         $url = config('equifax.score-seeker.url');
         $request = [
             'headers' => [
@@ -431,6 +431,7 @@ class EquifaxService extends Service
     private function addressArr()
     {
         $addreses = [];
+
         foreach ($this->occupancies as $key => $value) {
             $address = $value->address;
 

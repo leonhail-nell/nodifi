@@ -107,7 +107,7 @@ final readonly class Input
         public bool $lctApplies = false,
         public bool $isFuelEfficient = false,
 
-        public Collection $additionalPayments = new Collection,
+        public Collection $additionalPayments = new Collection(),
 
         public Money $purchaseAmount = new Money(0),
         public Money $purchaseAmountExGst = new Money(0),

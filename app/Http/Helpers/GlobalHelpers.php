@@ -49,7 +49,7 @@ if (! function_exists('setMiddlewareData')) {
         $middleware = Str::afterLast($class, '\\');
 
         config([
-            "middleware.$middleware.$property" => $data,
+            "middleware.{$middleware}.{$property}" => $data,
         ]);
     }
 }
@@ -57,7 +57,7 @@ if (! function_exists('setMiddlewareData')) {
 if (! function_exists('getMiddlewareData')) {
     function getMiddlewareData($middleware, $property = 'data')
     {
-        return config("middleware.$middleware.$property");
+        return config("middleware.{$middleware}.{$property}");
     }
 }
 
@@ -94,7 +94,7 @@ if (! function_exists('getNodifiDataUrl')) {
         $subDomain = getCurrentTenantSubDomain();
         $domain = Arr::last(config('tenancy.central_domains'));
 
-        return "$protocol://$subDomain.$domain";
+        return "{$protocol}://{$subDomain}.{$domain}";
     }
 }
 
@@ -218,7 +218,7 @@ if (! function_exists('getDefaultAssister')) {
     {
         $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
 
-        return Assister::tryFrom(config("tenants.$tenant.assisters.default"));
+        return Assister::tryFrom(config("tenants.{$tenant}.assisters.default"));
     }
 }
 

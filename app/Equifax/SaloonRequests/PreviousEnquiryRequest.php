@@ -17,16 +17,16 @@ class PreviousEnquiryRequest extends EquifaxSoapRequest
 
     public const NS_PREV = 'http://vedaxml.com/vxml2/previous-enquiry-v1-0.xsd';
 
-    public function resolveEndpoint(): string
-    {
-        return '/previous-enquiry-v1';
-    }
-
     public function __construct(
         public PreviousEnquiryData $request,
         bool $isInternalUser = false,
     ) {
         parent::__construct($isInternalUser);
+    }
+
+    public function resolveEndpoint(): string
+    {
+        return '/previous-enquiry-v1';
     }
 
     public function defaultData(): array

@@ -38,6 +38,15 @@ class ExistingSimpleKyc extends SimpleKyc
         ]);
     }
 
+    protected function retrieveData(): self
+    {
+        $this->getApplicationDataResponse = $this->client->getApplicationData(
+            $this->kycLookup->external_reference
+        );
+
+        return $this;
+    }
+
     private function createApplication(): void
     {
         $this->application = tap($this->kycLookup->owner->ownedApplications()->create([
@@ -62,14 +71,5 @@ class ExistingSimpleKyc extends SimpleKyc
 
             $application->load($this->relationships);
         });
-    }
-
-    protected function retrieveData(): self
-    {
-        $this->getApplicationDataResponse = $this->client->getApplicationData(
-            $this->kycLookup->external_reference
-        );
-
-        return $this;
     }
 }

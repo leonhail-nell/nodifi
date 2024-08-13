@@ -34,11 +34,6 @@ class PaymentFrequency extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return Frequency::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -48,5 +43,10 @@ class PaymentFrequency extends BaseEnum implements Nodifiable
             'semiAnnually' => 'SEMIANNUALLY',
             'annually' => 'ANNUALLY',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Frequency::class;
     }
 }

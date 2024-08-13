@@ -50,6 +50,15 @@ class Address extends FlexibleDataTransferObject
         ]);
     }
 
+    private static function getState(Occupancy $occupancy)
+    {
+        if ($occupancy->isPrevious() && $occupancy->address->isOutsideAustralia()) {
+            return $occupancy->application->primaryApplicant()->current_occupancy->address->state;
+        }
+
+        return $occupancy->address->state;
+    }
+
     public function toArray(): array
     {
         return array_merge(parent::toArray(), [
@@ -63,14 +72,5 @@ class Address extends FlexibleDataTransferObject
     private function yearsAtAddress(int $years): int
     {
         return DataHelpers::getTheNearestNumber([0, 1, 2, 3, 4, 5, 10], $years);
-    }
-
-    private static function getState(Occupancy $occupancy)
-    {
-        if ($occupancy->isPrevious() && $occupancy->address->isOutsideAustralia()) {
-            return $occupancy->application->primaryApplicant()->current_occupancy->address->state;
-        }
-
-        return $occupancy->address->state;
     }
 }

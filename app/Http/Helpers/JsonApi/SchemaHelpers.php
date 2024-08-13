@@ -11,6 +11,7 @@ class SchemaHelpers
         $fields = Resources::getSchemaFields($resourceType);
 
         $fieldsValues = [];
+
         foreach ($fields as $name => $type) {
             $value = $resource->$name;
             $name = str_replace('_', '-', $name);
@@ -39,6 +40,7 @@ class SchemaHelpers
             case 'timestamp':
             case 'datetime:Y-m-d': // I don't know how to fix this yet, from model $casts
                 $value = $value ? self::dateFieldFormat($type, $value) : null;
+
                 break;
         }
 

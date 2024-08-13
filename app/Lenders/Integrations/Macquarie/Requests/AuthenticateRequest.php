@@ -45,13 +45,13 @@ final class AuthenticateRequest extends Request implements HasBody
         return '/macquarie/v1/oauth20/token';
     }
 
-    protected function defaultBody(): array
-    {
-        return [];
-    }
-
     public function createDtoFromResponse(Response $response): mixed
     {
         return Authenticate::fromSaloon($response);
+    }
+
+    protected function defaultBody(): array
+    {
+        return [];
     }
 }

@@ -39,8 +39,8 @@ final class Secrets
 
         return new self(
             $parts->get(0),
-            intval($parts->get(1)),
-            intval($parts->get(2))
+            (int) ($parts->get(1)),
+            (int) ($parts->get(2))
         );
     }
 
@@ -104,7 +104,7 @@ final class Secrets
         // Some widget secrets use old IDs from before we migrated to snowflake
         // IDs. Here we ensure the IDs in this value object are the correct
         // snowflake IDs.
-        tap(new MapIdToSnowflake, function ($mapToSnowflake) {
+        tap(new MapIdToSnowflake(), function ($mapToSnowflake) {
             $this->userId = $mapToSnowflake('user', $this->userId);
             $this->groupId = $mapToSnowflake('group', $this->groupId);
         });

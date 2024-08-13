@@ -138,57 +138,86 @@ it('sets valid same industry enum values', function (?string $sameIndustry): voi
 
 dataset('employmentJobStatusDataProvider', function () {
     yield 'Full-Time' => ['Full-Time'];
+
     yield 'Part-Time' => ['Part-Time'];
+
     yield 'Casual' => ['Casual'];
+
     yield 'Contract' => ['Contract'];
+
     yield 'Self-Employed - Sole-Trader' => ['Self-Employed - Sole-Trader'];
+
     yield 'Self-Employed - Company' => ['Self-Employed - Company'];
+
     yield 'Self-Employed - Other' => ['Self-Employed - Other'];
+
     yield 'Not Gainfully Employed' => ['Not Gainfully Employed'];
+
     yield 'Other Income' => ['Other Income'];
+
     yield 'Null' => [null];
 });
 
 dataset('employmentOnProbationDataProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });
 
 dataset('incomePeriodDataProvider', function () {
     yield 'Weekly' => ['Weekly'];
+
     yield 'Fortnightly' => ['Fortnightly'];
+
     yield 'Monthly' => ['Monthly'];
+
     yield 'Annual' => ['Annual'];
+
     yield 'Null' => [null];
 });
 
 dataset('incomeSituationProvider', function () {
     yield 'Current' => ['Current'];
+
     yield 'Secondary' => ['Secondary'];
+
     yield 'Previous' => ['Previous'];
+
     yield 'Null' => [null];
 });
 
 dataset('noIncomeReasonDataProvider', function () {
     yield 'Student' => ['Student'];
+
     yield 'Travel' => ['Travel'];
+
     yield 'Illness' => ['Illness'];
+
     yield 'Prison' => ['Prison'];
+
     yield 'Unpaid Maternity Leave' => ['Unpaid Maternity Leave'];
+
     yield 'Other Reason' => ['Other Reason'];
+
     yield 'Null' => [null];
 });
 
 dataset('reportingPeriodDataProvider', function () {
     yield 'Previous FY' => ['Previous FY'];
+
     yield 'Current FY YTD' => ['Current FY YTD'];
+
     yield 'Projected' => ['Projected'];
+
     yield 'Null' => [null];
 });
 
 dataset('sameIndustryDataProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });

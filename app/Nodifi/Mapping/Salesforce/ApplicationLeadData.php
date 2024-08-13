@@ -13,7 +13,7 @@ class ApplicationLeadData extends ApplicationData
 
     public function mapData()
     {
-        $leadData = new LeadDataList;
+        $leadData = new LeadDataList();
         $leadDataJSON = $leadData->getList();
 
         return json_encode($leadDataJSON);

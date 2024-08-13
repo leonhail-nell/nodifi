@@ -29,11 +29,6 @@ class LvrBand extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
@@ -42,5 +37,10 @@ class LvrBand extends BaseEnum implements Nodifiable
             'bandC' => 'BAND_C',
             'bandD' => 'BAND_D',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

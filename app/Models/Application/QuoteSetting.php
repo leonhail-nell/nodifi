@@ -169,6 +169,28 @@ class QuoteSetting extends Model
         });
     }
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
+    public static function allAccessible($user): Collection
+    {
+        $records = collect([]);
+
+        if (is_null($user)) {
+            return $records;
+        }
+
+        $users = Resources::getClass('users')::allAccessible($user)->pluck('id')->toArray();
+
+        $records = $records->merge(self::whereHas('owner', function ($query) use ($users) {
+            $query->whereIn('id', $users);
+        })->get());
+
+        return $records;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -198,28 +220,6 @@ class QuoteSetting extends Model
         return $this->morphOne(Quote::class, 'quoteable');
     }
 
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
-    }
-
-    public static function allAccessible($user): Collection
-    {
-        $records = collect([]);
-
-        if (is_null($user)) {
-            return $records;
-        }
-
-        $users = Resources::getClass('users')::allAccessible($user)->pluck('id')->toArray();
-
-        $records = $records->merge(self::whereHas('owner', function ($query) use ($users) {
-            $query->whereIn('id', $users);
-        })->get());
-
-        return $records;
-    }
-
     public function scopeAccessible(Builder $query, User $user)
     {
         $query->whereHas(
@@ -238,6 +238,6 @@ class QuoteSetting extends Model
 
     protected function calculateBrokeragePercentage(): float
     {
-        return floatval(bcmul(bcdiv((string) $this->vehicle_purchase_price, '100'), (string) $this->brokerage_amount));
+        return (float) (bcmul(bcdiv((string) $this->vehicle_purchase_price, '100'), (string) $this->brokerage_amount));
     }
 }

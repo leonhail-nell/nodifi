@@ -31,8 +31,6 @@ abstract class FamResource extends TenantedTestCase
     /** @var callable[] */
     protected array $applicationScaffolds = [];
 
-    abstract public function actor(): User;
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -63,6 +61,8 @@ abstract class FamResource extends TenantedTestCase
                 ->andReturn('abc123');
         });
     }
+
+    abstract public function actor(): User;
 
     /**
      * @param  (callable(\App\Models\Application\Application, \App\User): void)  $callback

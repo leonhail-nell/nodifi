@@ -27,6 +27,7 @@ class ProofOfIdentity extends LixiDataTransferObject
     public const AUSTRALIAN_DRIVERS_LICENCE = 'Drivers Licence Australia';
 
     public const AUSTRALIAN_PASSPORT = 'Passport Australia';
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity\Attachment[]|null */
     public ?array $attachment;
 

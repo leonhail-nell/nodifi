@@ -48,6 +48,18 @@ final class SubmitApplication extends DataTransferObject
         ]);
     }
 
+    /**
+     * @return \App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual[]
+     */
+    private static function mapIndividuals(Application $application)
+    {
+        return $application->people
+            ->filter->isApplicant()
+            ->map(fn (Person $person) => Individual::fromPerson($person))
+            ->values()
+            ->toArray();
+    }
+
     public function toArray(): array
     {
         return array_merge(parent::toArray(), [
@@ -60,17 +72,5 @@ final class SubmitApplication extends DataTransferObject
         $this->uploadedDocuments = $documentId;
 
         return $this;
-    }
-
-    /**
-     * @return \App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual[]
-     */
-    private static function mapIndividuals(Application $application)
-    {
-        return $application->people
-            ->filter->isApplicant()
-            ->map(fn (Person $person) => Individual::fromPerson($person))
-            ->values()
-            ->toArray();
     }
 }

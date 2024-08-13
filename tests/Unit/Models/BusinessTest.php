@@ -290,16 +290,24 @@ it('resolves a display name', function (array $attributes, string $displayName) 
 
 dataset('abnProvider', function () {
     yield 'No spaces' => ['89105230019'];
+
     yield 'With spaces in between' => ['89 105 230 019'];
+
     yield 'With front spaces' => [' 89 105230019'];
+
     yield 'With back spaces' => ['89 105230 019 '];
+
     yield 'With non-numeric values' => [' ab89 cde 105 fg230 019hi j'];
 });
 
 dataset('acnProvider', function () {
     yield 'No spaces' => ['105230019'];
+
     yield 'With spaces in between' => ['105 230 019'];
+
     yield 'With front spaces' => [' 105230019'];
+
     yield 'With back spaces' => [' 105230 019 '];
+
     yield 'With non-numeric values' => [' cde 105 fg230 019hi j'];
 });

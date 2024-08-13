@@ -57,6 +57,11 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         return filled($amount) ? self::make($amount, $roundingMode) : null;
     }
 
+    public static function openApiSchema(): Schema
+    {
+        return MoneyData::openApiSchema();
+    }
+
     public function add(Money ...$addends): Money
     {
         return static::make(array_reduce($addends, function (BigDecimal $amount, Money $addend) {
@@ -184,10 +189,5 @@ class Money extends AbstractMoney implements HasOpenApiSchema
             Frequency::annual() => $normaliser->toAnnual(),
             default => new RuntimeException("Cannot normalise unsupported frequency `{$new}`.")
         });
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return MoneyData::openApiSchema();
     }
 }

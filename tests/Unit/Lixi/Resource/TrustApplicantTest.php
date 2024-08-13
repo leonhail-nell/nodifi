@@ -79,11 +79,11 @@ it('identifies trust applicant contact other', function () {
 });
 
 it('identifies trust applicant contact home', function () {
-    $applicant = new TrustApplicant;
+    $applicant = new TrustApplicant();
 
     expect($applicant->contactHome())->toBeNull();
 });
 
 it('identifies as business applicant', function () {
-    expect((new TrustApplicant)->isBusiness())->toBeTrue();
+    expect((new TrustApplicant())->isBusiness())->toBeTrue();
 });

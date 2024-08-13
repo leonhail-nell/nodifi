@@ -20,27 +20,27 @@ class UpdateGroupThemeRequest extends FormRequest
             'primary_colour' => [
                 'string',
                 'nullable',
-                new ValidHex,
+                new ValidHex(),
             ],
             'secondary_colour' => [
                 'string',
                 'nullable',
-                new ValidHex,
+                new ValidHex(),
             ],
             'tertiary_colour' => [
                 'string',
                 'nullable',
-                new ValidHex,
+                new ValidHex(),
             ],
             'sidebar_colour' => [
                 'string',
                 'nullable',
-                new ValidHex,
+                new ValidHex(),
             ],
             'sidebar_text_colour' => [
                 'string',
                 'nullable',
-                new ValidHex,
+                new ValidHex(),
             ],
         ];
     }

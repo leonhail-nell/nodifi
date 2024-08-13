@@ -30,6 +30,120 @@ class GlassGuideClientTest extends TestCase
         $this->client = $this->app->get(Client::class);
     }
 
+    public static function invalidManufacturersProvider(): iterable
+    {
+        yield 'Old' => [
+            '1872',
+        ];
+
+        yield 'Junk' => [
+            'dsfgd',
+        ];
+    }
+
+    public static function invalidModelsProvider(): iterable
+    {
+        yield 'Old Year' => [
+            '1872',
+            'TOY',
+        ];
+
+        yield 'Junk Year' => [
+            'dsfgd',
+            'TOY',
+        ];
+
+        yield 'Junk Manufacturer' => [
+            'dsfgd',
+            'fdsgdfg',
+        ];
+    }
+
+    public static function invalidVariantsProvider(): iterable
+    {
+        yield 'Old Year' => [
+            '1872',
+            'TOY',
+            'CAM',
+        ];
+
+        yield 'Junk Year' => [
+            'dsfgd',
+            'TOY',
+            'CAM',
+        ];
+
+        yield 'Junk Manufacturer' => [
+            '2022',
+            'fdsgdfg',
+            'CAM',
+        ];
+
+        yield 'Junk Model' => [
+            '2022',
+            'TOY',
+            'adsf',
+        ];
+
+        yield 'Mismatched Model' => [
+            '2022',
+            'KIA',
+            'CAM',
+        ];
+    }
+
+    public static function invalidAutoDetailsProvider(): iterable
+    {
+        yield 'Old Year' => [
+            '1872',
+            'TOY',
+            'CAM',
+            'ASCENT',
+        ];
+
+        yield 'Junk Year' => [
+            'dsfgd',
+            'TOY',
+            'CAM',
+            'ASCENT',
+        ];
+
+        yield 'Junk Manufacturer' => [
+            '2022',
+            'fdsgdfg',
+            'CAM',
+            'ASCENT',
+        ];
+
+        yield 'Junk Model' => [
+            '2022',
+            'TOY',
+            'adsf',
+            'ASCENT',
+        ];
+
+        yield 'Mismatched Model' => [
+            '2022',
+            'KIA',
+            'CAM',
+            'ASCENT',
+        ];
+
+        yield 'Junk Variant' => [
+            '2022',
+            'KIA',
+            'CAM',
+            '   fds ff ',
+        ];
+    }
+
+    public static function invalidAutoDetailsSpecificationProvider(): iterable
+    {
+        yield 'Junk' => [
+            'ertwiy',
+        ];
+    }
+
     /** @test */
     public function it_can_get_years()
     {
@@ -203,120 +317,6 @@ class GlassGuideClientTest extends TestCase
         $response = $this->client->getKilometersAdjustment('08XI22', 12, 15);
 
         $this->assertMatchesSnapshot($response->toArray());
-    }
-
-    public static function invalidManufacturersProvider(): iterable
-    {
-        yield 'Old' => [
-            '1872',
-        ];
-
-        yield 'Junk' => [
-            'dsfgd',
-        ];
-    }
-
-    public static function invalidModelsProvider(): iterable
-    {
-        yield 'Old Year' => [
-            '1872',
-            'TOY',
-        ];
-
-        yield 'Junk Year' => [
-            'dsfgd',
-            'TOY',
-        ];
-
-        yield 'Junk Manufacturer' => [
-            'dsfgd',
-            'fdsgdfg',
-        ];
-    }
-
-    public static function invalidVariantsProvider(): iterable
-    {
-        yield 'Old Year' => [
-            '1872',
-            'TOY',
-            'CAM',
-        ];
-
-        yield 'Junk Year' => [
-            'dsfgd',
-            'TOY',
-            'CAM',
-        ];
-
-        yield 'Junk Manufacturer' => [
-            '2022',
-            'fdsgdfg',
-            'CAM',
-        ];
-
-        yield 'Junk Model' => [
-            '2022',
-            'TOY',
-            'adsf',
-        ];
-
-        yield 'Mismatched Model' => [
-            '2022',
-            'KIA',
-            'CAM',
-        ];
-    }
-
-    public static function invalidAutoDetailsProvider(): iterable
-    {
-        yield 'Old Year' => [
-            '1872',
-            'TOY',
-            'CAM',
-            'ASCENT',
-        ];
-
-        yield 'Junk Year' => [
-            'dsfgd',
-            'TOY',
-            'CAM',
-            'ASCENT',
-        ];
-
-        yield 'Junk Manufacturer' => [
-            '2022',
-            'fdsgdfg',
-            'CAM',
-            'ASCENT',
-        ];
-
-        yield 'Junk Model' => [
-            '2022',
-            'TOY',
-            'adsf',
-            'ASCENT',
-        ];
-
-        yield 'Mismatched Model' => [
-            '2022',
-            'KIA',
-            'CAM',
-            'ASCENT',
-        ];
-
-        yield 'Junk Variant' => [
-            '2022',
-            'KIA',
-            'CAM',
-            '   fds ff ',
-        ];
-    }
-
-    public static function invalidAutoDetailsSpecificationProvider(): iterable
-    {
-        yield 'Junk' => [
-            'ertwiy',
-        ];
     }
 
     private function fakeSoapRequest(string $fixture): void

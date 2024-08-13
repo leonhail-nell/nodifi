@@ -40,9 +40,9 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
             $listsClass = self::LISTS_PATH.$listsClass;
 
             if (! class_exists($listsClass)) {
-                throw new Exception("$listsClass does not exist.");
+                throw new Exception("{$listsClass} does not exist.");
             }
-            $lists = new $listsClass;
+            $lists = new $listsClass();
 
             switch ($className) {
                 case 'accountRoleList':
@@ -57,32 +57,40 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
                     }
 
                     break;
+
                 case 'assetList':
                     $asset_list = $lists->getList($role_list);
+
                     if (! empty($asset_list)) {
                         array_push($finalJSONList, ['assetList' => $asset_list]);
                     }
+
                     break;
 
                 case 'roleAddressList':
                     $listData = $lists->getList($role_list);
+
                     break;
 
                 case 'opportunityList':
                     $listData = $lists->getList($asset_list);
+
                     break;
 
                 case 'purchaseList':
                     $listData = $lists->getList($purchase_list);
+
                     break;
 
                 case 'incomeList':
                     $income_list = $lists->getList($role_list);
                     $listData = array_values(DataHelpers::removeItemByKeyFromArray('relationships', $income_list));
+
                     break;
 
                 default:
                     $listData = $lists->getList();
+
                     break;
             }
 
@@ -90,7 +98,7 @@ class ApplicationToUnbounceRelatedData extends ApplicationData
                 if ($className == 'opportunityList') {
                     array_push($finalJSONList, $listData);
                 } else {
-                    array_push($finalJSONList, ["$className" => $listData]);
+                    array_push($finalJSONList, ["{$className}" => $listData]);
                 }
             }
         }

@@ -27,9 +27,21 @@ class EvaluateStepStatesService extends Service
 
     private $currentStep;
 
-    protected function runService()
+    public static function getStepWithStates(Flow $flow): Collection
     {
-        $this->process();
+        $flowConfig = $flow->config;
+        $flowSteps = $flowConfig['flow']['steps'];
+
+        $steps = array_filter($flowSteps, function ($step) {
+            return $step['states'] ?? false;
+        });
+
+        return collect(array_map(function ($step) {
+            return [
+                'id' => $step['id'],
+                'data' => $step['states'],
+            ];
+        }, $steps));
     }
 
     public function process()
@@ -38,6 +50,20 @@ class EvaluateStepStatesService extends Service
         $flowStatus->flow->load('stepStatuses.flowStatus.stepStatuses.step', 'stepStatuses.step');
 
         $this->processInitialStates($flowStatus->flow, $flowStatus->application);
+    }
+
+    public function processInitialStates(Flow $flow, Application $app): void
+    {
+        $this->app = $app;
+        $stepsWithStates = self::getStepWithStates($flow);
+
+        $stepStatuses = $this->stepStatusesForApplicationAndFlow($app, $flow);
+        $this->evaluateStepStatuses($stepStatuses, $stepsWithStates);
+    }
+
+    protected function runService()
+    {
+        $this->process();
     }
 
     private function evaluateStepStatuses($stepStatuses, $stepsWithStates)
@@ -61,32 +87,6 @@ class EvaluateStepStatesService extends Service
     private function stepStatusesForApplicationAndFlow(Application $application, Flow $flow)
     {
         return StepStatus::with('step', 'flowStatus.stepStatuses.step')->whereHas('flowStatus', fn ($q) => $q->where('application_id', $application->id)->where('flow_id', $flow->id))->get();
-    }
-
-    public function processInitialStates(Flow $flow, Application $app): void
-    {
-        $this->app = $app;
-        $stepsWithStates = self::getStepWithStates($flow);
-
-        $stepStatuses = $this->stepStatusesForApplicationAndFlow($app, $flow);
-        $this->evaluateStepStatuses($stepStatuses, $stepsWithStates);
-    }
-
-    public static function getStepWithStates(Flow $flow): Collection
-    {
-        $flowConfig = $flow->config;
-        $flowSteps = $flowConfig['flow']['steps'];
-
-        $steps = array_filter($flowSteps, function ($step) {
-            return $step['states'] ?? false;
-        });
-
-        return collect(array_map(function ($step) {
-            return [
-                'id' => $step['id'],
-                'data' => $step['states'],
-            ];
-        }, $steps));
     }
 
     private function evaluateStates($stepStatus, $states)

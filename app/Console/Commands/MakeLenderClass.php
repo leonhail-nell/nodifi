@@ -67,14 +67,6 @@ class MakeLenderClass extends GeneratorCommand
     }
 
     /**
-     * Set lender name.
-     */
-    private function setLenderName(): void
-    {
-        $this->lenderName = ucwords(strtolower($this->option('lender')));
-    }
-
-    /**
      * Replace the class name for the given stub.
      */
     protected function replaceClass($stub, $name): string
@@ -139,5 +131,13 @@ class MakeLenderClass extends GeneratorCommand
         }
 
         return $path;
+    }
+
+    /**
+     * Set lender name.
+     */
+    private function setLenderName(): void
+    {
+        $this->lenderName = ucwords(strtolower($this->option('lender')));
     }
 }

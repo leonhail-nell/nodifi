@@ -165,6 +165,11 @@ class Income extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Income::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -243,11 +248,6 @@ class Income extends Model
     public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);
-    }
-
-    public static function foreignKeyName()
-    {
-        return Income::FOREIGN_KEY_NAME;
     }
 
     public function entityName(): ?string
@@ -330,16 +330,6 @@ class Income extends Model
         return IncomeKind::tryFrom($this->kind?->parent?->name)?->equals(IncomeKind::otherIncome()) ?: false;
     }
 
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderIncome => LenderIncome::fromLenderField($attributes),
-            set: fn (LenderIncome|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
-    }
-
     public function isSelfEmployed(): bool
     {
         return $this->income_kind?->equals(IncomeKind::selfEmployed()) ?: false;
@@ -376,17 +366,6 @@ class Income extends Model
         );
     }
 
-    protected function contactPhone(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => Str::of(match (true) {
-                $this->isSelfEmployed() => $this->people->first()->mobile_phone,
-                default => $this->employer_contact_phone
-            }
-                ?: '')->toAustralianPhoneNumber(false)->toString() ?: null
-        );
-    }
-
     public function isNoIncome(): bool
     {
         return IncomeKind::tryFrom($this->income_kind)?->equals(IncomeKind::noIncome()) ?: false;
@@ -402,17 +381,38 @@ class Income extends Model
         return $this->people->filter->isApplicant()->isNotEmpty();
     }
 
+    public function isSecondaryNonEmployed(): bool
+    {
+        return ! $this->isEmployed() && $this->isSecondary();
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderIncome => LenderIncome::fromLenderField($attributes),
+            set: fn (LenderIncome|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
+    }
+
+    protected function contactPhone(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Str::of(match (true) {
+                $this->isSelfEmployed() => $this->people->first()->mobile_phone,
+                default => $this->employer_contact_phone
+            }
+                ?: '')->toAustralianPhoneNumber(false)->toString() ?: null
+        );
+    }
+
     protected function abn(): Attribute
     {
         return Attribute::make(
             get: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null,
             set: fn ($abn) => Str::of($abn)->toAbn()->toString() ?: null
         );
-    }
-
-    public function isSecondaryNonEmployed(): bool
-    {
-        return ! $this->isEmployed() && $this->isSecondary();
     }
 
     protected function incomeAmount(): Attribute

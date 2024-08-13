@@ -25,46 +25,6 @@ class StoreScenarioTest extends TenantedTestCase
     use MatchesSnapshots;
     use MocksSnowflakes;
 
-    /**
-     * @test
-     *
-     * @dataProvider itStoresAScenarioFromRequestProvider
-     */
-    public function it_stores_a_scenario_from_request(array $payload, array $expected): void
-    {
-        Event::fake();
-        Date::setTestNow('2022-06-24');
-
-        $user = $this->resolveActor('admin');
-        $this->app->bind('request',
-            fn () => Request::create('/', 'POST', $payload)->setUserResolver(fn () => $user)
-        );
-
-        $request = $this->app->get(StoreScenarioRequest::class);
-        $scenario = $this->app->get(StoreScenario::class)->__invoke($request);
-
-        $this->assertInstanceOf(Application::class, $scenario);
-        $this->assertEquals(1, $scenario->owner_user_id);
-        $this->assertEquals(1, $scenario->group_id);
-        $this->assertCount(1, $scenario->leads);
-
-        $lead = $scenario->leads->first();
-        $this->assertEquals(Form::scenario()->value, $lead->form);
-        $this->assertEquals(1, $lead->form_version);
-        $this->assertEquals($payload['name'], $lead->name);
-        $this->assertEquals($payload['description'], $lead->description);
-        $this->assertEquals($payload['strengths'], $lead->strengths);
-        $this->assertEquals($payload['concerns'], $lead->concerns);
-        $this->assertEquals($payload['notes'], $lead->notes);
-        $this->assertEquals($expected['finance_for_business_purposes'], $lead->finance_for_business_purposes);
-        $this->assertEquals($expected['financials_available'], $lead->financials_available);
-        $this->assertEquals($expected['business_1_abn_number'], $lead->business_1_abn_number);
-        $this->assertEquals($expected['business_1_gst_registered'], $lead->business_1_gst_registered);
-
-        Event::assertDispatched(fn (ApplicationCreated $event) => $event->application->id === $scenario->id);
-        Event::assertDispatched(fn (LeadCreated $event) => $event->lead->id === $lead->id);
-    }
-
     public static function itStoresAScenarioFromRequestProvider(): iterable
     {
         yield 'Standard Consumer Payload' => [
@@ -126,5 +86,45 @@ class StoreScenarioTest extends TenantedTestCase
                 'financials_available' => 'The available finances for a test scenario.',
             ],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider itStoresAScenarioFromRequestProvider
+     */
+    public function it_stores_a_scenario_from_request(array $payload, array $expected): void
+    {
+        Event::fake();
+        Date::setTestNow('2022-06-24');
+
+        $user = $this->resolveActor('admin');
+        $this->app->bind('request',
+            fn () => Request::create('/', 'POST', $payload)->setUserResolver(fn () => $user)
+        );
+
+        $request = $this->app->get(StoreScenarioRequest::class);
+        $scenario = $this->app->get(StoreScenario::class)->__invoke($request);
+
+        $this->assertInstanceOf(Application::class, $scenario);
+        $this->assertEquals(1, $scenario->owner_user_id);
+        $this->assertEquals(1, $scenario->group_id);
+        $this->assertCount(1, $scenario->leads);
+
+        $lead = $scenario->leads->first();
+        $this->assertEquals(Form::scenario()->value, $lead->form);
+        $this->assertEquals(1, $lead->form_version);
+        $this->assertEquals($payload['name'], $lead->name);
+        $this->assertEquals($payload['description'], $lead->description);
+        $this->assertEquals($payload['strengths'], $lead->strengths);
+        $this->assertEquals($payload['concerns'], $lead->concerns);
+        $this->assertEquals($payload['notes'], $lead->notes);
+        $this->assertEquals($expected['finance_for_business_purposes'], $lead->finance_for_business_purposes);
+        $this->assertEquals($expected['financials_available'], $lead->financials_available);
+        $this->assertEquals($expected['business_1_abn_number'], $lead->business_1_abn_number);
+        $this->assertEquals($expected['business_1_gst_registered'], $lead->business_1_gst_registered);
+
+        Event::assertDispatched(fn (ApplicationCreated $event) => $event->application->id === $scenario->id);
+        Event::assertDispatched(fn (LeadCreated $event) => $event->lead->id === $lead->id);
     }
 }

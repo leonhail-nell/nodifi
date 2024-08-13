@@ -26,14 +26,6 @@ abstract class EquifaxSoapRequest extends Request implements HasBody
 
     protected Method $method = Method::POST;
 
-    abstract public function soapTo(): string;
-
-    abstract public function soapAction(): string;
-
-    abstract public function defaultData(): array;
-
-    abstract public function headerAttributes(): array;
-
     protected readonly array $credentials;
 
     protected string $password;
@@ -51,25 +43,13 @@ abstract class EquifaxSoapRequest extends Request implements HasBody
         ] = $this->credentials;
     }
 
-    private function resolveCredentials(): void
-    {
-        $this->credentials = Arr::get(
-            config('equifax.credentials'),
-            $this->isInternalUser === true ? 'internal' : 'default',
-        );
-    }
+    abstract public function soapTo(): string;
 
-    protected function defaultBody(): ?string
-    {
-        return (new ArrayToXml([
-            '_attributes' => $this->headerAttributes(),
-            'soapenv:Header' => $this->soapHeaders(),
-            'soapenv:Body' => $this->defaultData(),
-        ], rootElement: 'soapenv:Envelope'))
-            ->dropXmlDeclaration()
-            ->prettify()
-            ->toXml();
-    }
+    abstract public function soapAction(): string;
+
+    abstract public function defaultData(): array;
+
+    abstract public function headerAttributes(): array;
 
     public function soapHeaders(): array
     {
@@ -89,5 +69,25 @@ abstract class EquifaxSoapRequest extends Request implements HasBody
             'wsa:To' => $this->soapTo(),
             'wsa:Action' => $this->soapAction(),
         ];
+    }
+
+    protected function defaultBody(): ?string
+    {
+        return (new ArrayToXml([
+            '_attributes' => $this->headerAttributes(),
+            'soapenv:Header' => $this->soapHeaders(),
+            'soapenv:Body' => $this->defaultData(),
+        ], rootElement: 'soapenv:Envelope'))
+            ->dropXmlDeclaration()
+            ->prettify()
+            ->toXml();
+    }
+
+    private function resolveCredentials(): void
+    {
+        $this->credentials = Arr::get(
+            config('equifax.credentials'),
+            $this->isInternalUser === true ? 'internal' : 'default',
+        );
     }
 }

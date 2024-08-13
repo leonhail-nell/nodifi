@@ -73,7 +73,7 @@ class LeadDataList
 
         [$current_address, $current_occupancy] = Helpers::getCurrentOccupancy($this->occupancies, $this->addresses, $primary_people_id);
 
-        $purchaseList = new PurchaseList;
+        $purchaseList = new PurchaseList();
 
         $this->partition = $partition;
         $this->channel = $channel;
@@ -127,7 +127,7 @@ class LeadDataList
 
     public function getLeadBusinessMapping($attributes)
     {
-        $salesforce = new SalesforceDataController;
+        $salesforce = new SalesforceDataController();
 
         return [
             // 'ABN__c'                             =>      $attributes['abn-number'],
@@ -146,7 +146,7 @@ class LeadDataList
 
     public function getLeadPrimaryPersonMapping($attributes)
     {
-        $salesforce = new SalesforceDataController;
+        $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
         // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
         $visa_expiry_date = (! empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
@@ -186,7 +186,7 @@ class LeadDataList
 
     public function getSecondaryLeadMapping($id, $attributes)
     {
-        $salesforce = new SalesforceDataController;
+        $salesforce = new SalesforceDataController();
         date_default_timezone_set('Australia/Adelaide');
         // $visa_expiry_date =  (!empty($attributes['visa-expiry-date'])) ? date('Y-m-d\TH:i:sP', strtotime($attributes['visa-expiry-date'])) : null;
         $visa_expiry_date = (! empty($attributes['visa-expiry-date'])) ? date('Y-m-d', strtotime($attributes['visa-expiry-date'])) : null;
@@ -250,7 +250,7 @@ class LeadDataList
             'Partition__c' => $this->partition,
             'NODIFI_Submission_Type__c' => ($this->partition == 'Nodifi' && is_null($otherLeadSource)) ? $nod_submission_type : null,
             'Is_FullApp__c' => ($nod_submission_type == 'Full Application'),
-            'Is_Hybrid_TnF__c' => boolval($this->app->hybrid_tnf),
+            'Is_Hybrid_TnF__c' => (bool) ($this->app->hybrid_tnf),
             'RecordTypeId' => Helpers::getLeadRecordType($attributes['loan-type']),
             'Closed_Reason__c' => null,
             'From_Positive_Path__c' => false,
@@ -308,6 +308,7 @@ class LeadDataList
             $terms .= '<b>Terms and Conditions: </b>';
             $commTerms = $commitment->terms()->pluck('content')->toArray();
             $terms .= '<ul>';
+
             foreach ($commTerms as $content) {
                 $terms .= '<li>'.$content.'</li><br>';
             }
@@ -323,9 +324,11 @@ class LeadDataList
         if ($this->app->leads()->form(Form::priceMyCar())->exists()) {
             return Form::priceMyCar()->value;
         }
+
         if ($this->app->leads()->form(Form::leadify())->exists()) {
             return Form::leadify()->value;
         }
+
         if ($this->app->leads()->form(Form::carBuyers())->exists()) {
             return Form::carBuyers()->value;
         }

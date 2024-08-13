@@ -86,7 +86,7 @@ class LenderSubmission extends Resource
 
                     return Code::make("{$filename->toString()} payload", fn () => match ($extension->toString()) {
                         'json' => json_encode(json_decode($payload), JSON_PRETTY_PRINT),
-                        'xml' => with(new DOMDocument, function (DOMDocument $dom) use ($payload) {
+                        'xml' => with(new DOMDocument(), function (DOMDocument $dom) use ($payload) {
                             $dom->preserveWhiteSpace = false;
                             $dom->formatOutput = true;
 

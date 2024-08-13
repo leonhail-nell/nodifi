@@ -10,13 +10,6 @@ use Spatie\DataTransferObject\DataTransferObject as BaseDataTransferObject;
 
 class DataTransferObject extends BaseDataTransferObject
 {
-    public function toArray(): array
-    {
-        return DataHelpers::removeEmptyItemsFromArray(
-            parent::toArray()
-        );
-    }
-
     /**
      * Array of applicantIds from the Applicant object
      */
@@ -25,5 +18,12 @@ class DataTransferObject extends BaseDataTransferObject
         return $people->filter->isApplicant()->pluck('external_identifier')
             ->map(fn ($id) => '{'.$id.'}')
             ->toArray();
+    }
+
+    public function toArray(): array
+    {
+        return DataHelpers::removeEmptyItemsFromArray(
+            parent::toArray()
+        );
     }
 }

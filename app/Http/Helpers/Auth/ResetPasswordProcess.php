@@ -36,6 +36,19 @@ class ResetPasswordProcess extends Password
     }
 
     /**
+     * Determine if a token record exists and is valid.
+     */
+    public function checkTokenExists(User $user, string $token): bool
+    {
+        $record = (array) $this->getTable()->where('email', $user->email)
+            ->first();
+
+        return $record &&
+               ! $this->tokenExpired($record['created_at']) &&
+               Hash::check($token, $record['token']);
+    }
+
+    /**
      * Validate a password reset for the given credentials.
      *
      * @return \App\User|string
@@ -65,19 +78,6 @@ class ResetPasswordProcess extends Password
     {
         return $this->getTable()->where('email', $user->email)
             ->delete();
-    }
-
-    /**
-     * Determine if a token record exists and is valid.
-     */
-    public function checkTokenExists(User $user, string $token): bool
-    {
-        $record = (array) $this->getTable()->where('email', $user->email)
-            ->first();
-
-        return $record &&
-               ! $this->tokenExpired($record['created_at']) &&
-               Hash::check($token, $record['token']);
     }
 
     /**

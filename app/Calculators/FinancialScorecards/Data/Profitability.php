@@ -37,17 +37,16 @@ class Profitability extends Data
         $this->ebitdao = $period2->ebitdao;
     }
 
-    private function netProfitMarginPercentage(): float
+    /**
+     * @return DataCollection<self>
+     */
+    public static function fromPeriods(Period ...$periods): DataCollection
     {
-        if ($this->period2->operatingRevenue->isZero()) {
-            return 100.0;
-        }
-
-        return $this->period2->netProfitBeforeTax->toRational()
-            ->dividedBy($this->period2->operatingRevenue)
-            ->multipliedBy(100)
-            ->toMoney()
-            ->toFloat();
+        // we need to prepend null here to ensure the previousPeriod is null for the first iteration
+        return self::collection(collect($periods)->prepend(null)->sliding(2)->map(fn ($periods) => new self(
+            period1: $periods->first(),
+            period2: $periods->last()
+        )));
     }
 
     public function grossProfitMarginPercentage(): float
@@ -57,6 +56,19 @@ class Profitability extends Data
         }
 
         return $this->period2->grossMargin->toRational()
+            ->dividedBy($this->period2->operatingRevenue)
+            ->multipliedBy(100)
+            ->toMoney()
+            ->toFloat();
+    }
+
+    private function netProfitMarginPercentage(): float
+    {
+        if ($this->period2->operatingRevenue->isZero()) {
+            return 100.0;
+        }
+
+        return $this->period2->netProfitBeforeTax->toRational()
             ->dividedBy($this->period2->operatingRevenue)
             ->multipliedBy(100)
             ->toMoney()
@@ -133,17 +145,5 @@ class Profitability extends Data
             ->multipliedBy(100)
             ->toMoney()
             ->toFloat();
-    }
-
-    /**
-     * @return DataCollection<self>
-     */
-    public static function fromPeriods(Period ...$periods): DataCollection
-    {
-        // we need to prepend null here to ensure the previousPeriod is null for the first iteration
-        return self::collection(collect($periods)->prepend(null)->sliding(2)->map(fn ($periods) => new self(
-            period1: $periods->first(),
-            period2: $periods->last()
-        )));
     }
 }

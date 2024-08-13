@@ -10,18 +10,6 @@ use Tests\TestCase;
  */
 class ResponseCodeTest extends TestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider responseCodeProvider
-     */
-    public function it_resolves_enum_from_response_code_string(
-        string $responseCode,
-        ?ResponseCode $enum,
-    ) {
-        $this->assertSame($enum, ResponseCode::fromResponseCode($responseCode));
-    }
-
     public static function responseCodeProvider(): array
     {
         return [
@@ -34,5 +22,17 @@ class ResponseCodeTest extends TestCase
             'SK-400-26' => ['SK-400-26', ResponseCode::SK_400_26],
             'Unmatched' => ['SK-400-99', null],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider responseCodeProvider
+     */
+    public function it_resolves_enum_from_response_code_string(
+        string $responseCode,
+        ?ResponseCode $enum,
+    ) {
+        $this->assertSame($enum, ResponseCode::fromResponseCode($responseCode));
     }
 }

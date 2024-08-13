@@ -42,7 +42,7 @@ class ProposedFacilities extends Component
                 ->get()
                 ->filter->isForBusiness();
 
-        $debtServicingRatios = (new CalculateDebtServicingRatios)->__invoke(
+        $debtServicingRatios = (new CalculateDebtServicingRatios())->__invoke(
             scenario: $scenario,
             scorecards: $scorecards->map->input
         );

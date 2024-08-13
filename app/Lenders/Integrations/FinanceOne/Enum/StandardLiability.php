@@ -53,11 +53,6 @@ class StandardLiability extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return Liability::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -74,5 +69,10 @@ class StandardLiability extends Enum implements Nodifiable
             'vehicleLoan' => 'vehicle_loan',
             'otherLiability' => 'other_liability',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Liability::class;
     }
 }

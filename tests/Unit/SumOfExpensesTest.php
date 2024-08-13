@@ -10,6 +10,7 @@ use Tests\TenantedTestCase;
 class SumOfExpensesTest extends TenantedTestCase
 {
     protected $applicationWithExpenses;
+
     protected $applicationWithoutExpenses;
 
     protected function setUp(): void

@@ -12,7 +12,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps serial number search objects correctly', function () {
-    expect($dto = SerialNumberSearchData::fromPpsrFormRequest(new FakePpsrRequest))
+    expect($dto = SerialNumberSearchData::fromPpsrFormRequest(new FakePpsrRequest()))
         ->toBeInstanceOf(SerialNumberSearchData::class)
         ->and($dto->searchBySerialNumberRequestType)
         ->toBeInstanceOf(SearchCriteriaData::class)
@@ -23,7 +23,7 @@ it('maps serial number search objects correctly', function () {
 });
 
 it('matches serial number search array correctly', function () {
-    expect($dto = SerialNumberSearchData::fromPpsrFormRequest(new FakePpsrRequest))
+    expect($dto = SerialNumberSearchData::fromPpsrFormRequest(new FakePpsrRequest()))
         ->toArray()
         ->toMatchSnapshot();
 });

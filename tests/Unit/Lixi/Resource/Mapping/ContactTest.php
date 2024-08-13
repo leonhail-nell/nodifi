@@ -42,6 +42,8 @@ it('handles no contact details present', function () {
 
 dataset('preferredContactProvider', function () {
     yield 'Mobile' => ['mobile', '0498765432'];
+
     yield 'Work' => ['workPhone', '0881234567'];
+
     yield 'Home' => ['homePhone', '0887654321'];
 });

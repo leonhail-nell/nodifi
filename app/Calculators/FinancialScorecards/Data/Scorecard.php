@@ -53,6 +53,21 @@ class Scorecard extends CalculatorInput
         );
     }
 
+    public static function blank(): static
+    {
+        return new static(
+            businessName: '',
+            businessId: '',
+            numberOfPeriods: '1',
+            periodType: PeriodType::Financial,
+            description: '',
+            toYear: (string) Date::today()->year,
+            periods: Period::collection([
+                Period::blank(),
+            ]),
+        );
+    }
+
     public function aggregate(Scorecard $scorecard): static
     {
         $periods = $this->periods->toCollection()
@@ -75,21 +90,6 @@ class Scorecard extends CalculatorInput
                     Period::blank()
                 ))->values()
             ),
-        );
-    }
-
-    public static function blank(): static
-    {
-        return new static(
-            businessName: '',
-            businessId: '',
-            numberOfPeriods: '1',
-            periodType: PeriodType::Financial,
-            description: '',
-            toYear: (string) Date::today()->year,
-            periods: Period::collection([
-                Period::blank(),
-            ]),
         );
     }
 }

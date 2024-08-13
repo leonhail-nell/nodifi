@@ -23,7 +23,7 @@ class AsConstTransformedType extends TransformedType
             $class,
             $name,
             $transformed,
-            $missingSymbols ?? new MissingSymbolsCollection,
+            $missingSymbols ?? new MissingSymbolsCollection(),
             $inline,
             $keyword,
             $trailingSemicolon
@@ -54,15 +54,15 @@ class AsConstTransformedType extends TransformedType
         return $this->formatTypes($const, $keyOf, $typeOf).PHP_EOL;
     }
 
+    public function getTypeScriptName($fullyQualified = true): string
+    {
+        return sprintf('import("./enums").TypeOf%s', $this->name);
+    }
+
     private function formatTypes(string ...$types)
     {
         return collect($types)
             ->map(fn (string $type) => implode('', [$type, ($this->trailingSemicolon ? ';' : '')]))
             ->implode(PHP_EOL);
-    }
-
-    public function getTypeScriptName($fullyQualified = true): string
-    {
-        return sprintf('import("./enums").TypeOf%s', $this->name);
     }
 }

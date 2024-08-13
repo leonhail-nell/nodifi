@@ -55,6 +55,31 @@ enum EquifaxApplyScorecardId: string
         };
     }
 
+    /**
+     * @return \App\Equifax\Enums\EquifaxApplyScorecardId[]
+     */
+    public static function fromCollection(Collection $collection): array
+    {
+        $permissionType = PermissionType::from($collection['permissionType']);
+
+        $consentAndReport = ConsentAndReport::fromCollection($collection);
+
+        $scorecard = match ($permissionType) {
+            PermissionType::Commercial => $consentAndReport->toCommercialScorecard(),
+            default => $collection['scorecardId'],
+        };
+
+        return collect($scorecard)
+            ->map(fn (string $scorecard) => InterfaceScoreCard::from($scorecard))
+            ->map(fn (InterfaceScoreCard $scorecard) => self::resolvePermissionType(
+                $scorecard,
+                $consentAndReport,
+                $permissionType
+            ))
+            ->map(fn (EquifaxApplyScorecardId $id) => $id->value)
+            ->toArray();
+    }
+
     protected static function resolveConsumerCommercialFromScorecard(InterfaceScoreCard $scorecard): self
     {
         return match ($scorecard) {
@@ -109,30 +134,5 @@ enum EquifaxApplyScorecardId: string
             self::CommercialConsumerVeda => InterfaceScoreCard::Veda,
             default => InterfaceScoreCard::Veda,
         };
-    }
-
-    /**
-     * @return \App\Equifax\Enums\EquifaxApplyScorecardId[]
-     */
-    public static function fromCollection(Collection $collection): array
-    {
-        $permissionType = PermissionType::from($collection['permissionType']);
-
-        $consentAndReport = ConsentAndReport::fromCollection($collection);
-
-        $scorecard = match ($permissionType) {
-            PermissionType::Commercial => $consentAndReport->toCommercialScorecard(),
-            default => $collection['scorecardId'],
-        };
-
-        return collect($scorecard)
-            ->map(fn (string $scorecard) => InterfaceScoreCard::from($scorecard))
-            ->map(fn (InterfaceScoreCard $scorecard) => self::resolvePermissionType(
-                $scorecard,
-                $consentAndReport,
-                $permissionType
-            ))
-            ->map(fn (EquifaxApplyScorecardId $id) => $id->value)
-            ->toArray();
     }
 }

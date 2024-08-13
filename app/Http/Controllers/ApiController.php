@@ -15,6 +15,7 @@ class ApiController extends Controller
     protected function mapInputToModelFields(Model $model, $input)
     {
         $fields = Schema::getColumnListing($model->getTable());
+
         foreach ($input as $k => $v) {
             if (in_array($k, $fields)) {
                 if ($k == 'password') {

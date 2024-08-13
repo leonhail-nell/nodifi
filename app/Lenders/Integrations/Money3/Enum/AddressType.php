@@ -39,11 +39,6 @@ class AddressType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return OccupancySituation::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -59,5 +54,10 @@ class AddressType extends Enum implements Nodifiable
             'previous4' => 'Previous 4',
             'previous5' => 'Previous 5',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return OccupancySituation::class;
     }
 }

@@ -70,31 +70,6 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
         );
     }
 
-    private static function success($equifax): ?Data
-    {
-        if ($equifax->status !== Status::Complete) {
-            return null;
-        }
-
-        return match ($equifax->report_type) {
-            ReportType::ScoreSeeker => ScoreSeekerData::from($equifax),
-            ReportType::PpsrSearch => PpsrDetailData::from($equifax),
-            default => null
-        };
-    }
-
-    private static function failed($equifax): ?Data
-    {
-        if ($equifax->status !== Status::Failed) {
-            return null;
-        }
-
-        return match ($equifax->report_type) {
-            ReportType::PpsrSearch => FailedPpsrData::from($equifax),
-            default => FailedEquifaxData::from($equifax)
-        };
-    }
-
     public static function openApiSchema(): Schema
     {
         return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
@@ -164,5 +139,30 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
             ]));
             $builder->body('createdAt')->example('2024-03-24 16:23:24');
         });
+    }
+
+    private static function success($equifax): ?Data
+    {
+        if ($equifax->status !== Status::Complete) {
+            return null;
+        }
+
+        return match ($equifax->report_type) {
+            ReportType::ScoreSeeker => ScoreSeekerData::from($equifax),
+            ReportType::PpsrSearch => PpsrDetailData::from($equifax),
+            default => null
+        };
+    }
+
+    private static function failed($equifax): ?Data
+    {
+        if ($equifax->status !== Status::Failed) {
+            return null;
+        }
+
+        return match ($equifax->report_type) {
+            ReportType::PpsrSearch => FailedPpsrData::from($equifax),
+            default => FailedEquifaxData::from($equifax)
+        };
     }
 }

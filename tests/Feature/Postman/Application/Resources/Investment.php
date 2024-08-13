@@ -18,10 +18,10 @@ class Investment
 
     public function __construct()
     {
-        $this->address = new Address;
-        $this->asset = new Asset;
-        $this->expense = new Expense;
-        $this->income = new Income;
-        $this->liability = new Liability;
+        $this->address = new Address();
+        $this->asset = new Asset();
+        $this->expense = new Expense();
+        $this->income = new Income();
+        $this->liability = new Liability();
     }
 }

@@ -7,16 +7,6 @@ use Tests\TestCase;
 
 class LenderHelpersTest extends TestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider flowSlugProvider
-     */
-    public function it_can_get_base_flow_slug_correctly($flowSlug, $expected): void
-    {
-        $this->assertSame($expected, LenderHelpers::getBaseFlowSlug($flowSlug));
-    }
-
     public static function flowSlugProvider(): iterable
     {
         yield 'Now Finance' => [
@@ -38,5 +28,15 @@ class LenderHelpersTest extends TestCase
             'this-is-not-exisiting-flow', null,
             'lender-submission-flow-version-2', null,
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider flowSlugProvider
+     */
+    public function it_can_get_base_flow_slug_correctly($flowSlug, $expected): void
+    {
+        $this->assertSame($expected, LenderHelpers::getBaseFlowSlug($flowSlug));
     }
 }

@@ -68,6 +68,13 @@ class AmortisationCalculator
         return $this->additionalPayments->isNotEmpty();
     }
 
+    protected function calculateTotalAmountPayable(): void
+    {
+        $this->totalAmountPayable = $this->balancedPayment
+            ->multipliedBy($this->periodCount)
+            ->plus($this->input->balloon->amount);
+    }
+
     private function aggregateAdditionalPayments()
     {
         $this->additionalPayments = $this->input->additionalPayments
@@ -163,12 +170,5 @@ class AmortisationCalculator
         if ($this->balancedPayment->isZero()) {
             $this->balancedPayment = $this->standardPayment;
         }
-    }
-
-    protected function calculateTotalAmountPayable(): void
-    {
-        $this->totalAmountPayable = $this->balancedPayment
-            ->multipliedBy($this->periodCount)
-            ->plus($this->input->balloon->amount);
     }
 }

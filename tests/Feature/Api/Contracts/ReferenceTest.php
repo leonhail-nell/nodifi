@@ -58,17 +58,26 @@ it('sets valid is business enum values', function (?string $isBusiness): void {
 
 dataset('relationshipDataProvider', function () {
     yield 'Friend' => ['Friend'];
+
     yield 'Family Member' => ['Family Member'];
+
     yield 'Accountant' => ['Accountant'];
+
     yield 'Landlord - RE Agent' => ['Landlord - RE Agent'];
+
     yield 'Landlord - Private' => ['Landlord - Private'];
+
     yield 'Trade' => ['Trade'];
+
     yield 'Work Colleague' => ['Work Colleague'];
+
     yield 'Null' => [null];
 });
 
 dataset('isBusinessDataProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });

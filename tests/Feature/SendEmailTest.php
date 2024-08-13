@@ -89,7 +89,7 @@ class SendEmailTest extends TenantedTestCase
             'app.nodifi_cloud_domain' => 'nodifi.test',
         ]);
 
-        $data = (new EmailSender)('welcomeUsers', 'michael.dyrynda@nodifi.com.au');
+        $data = (new EmailSender())('welcomeUsers', 'michael.dyrynda@nodifi.com.au');
 
         (new EmailController($data))->sendMail();
 
@@ -108,7 +108,7 @@ class SendEmailTest extends TenantedTestCase
         $data = (object) [
             'to' => ['salessupport@nodifi.com.au', 'salesforcesupport@nodifi.com.au'],
             'subject' => 'A fild note error appears',
-            'body' => (new EmailSender)->getErrorFileNoteBody((object) [
+            'body' => (new EmailSender())->getErrorFileNoteBody((object) [
                 'Id' => 'sfFileNoteId',
                 'Lead__c' => 'leadId',
                 'Body__c' => 'file note body',
@@ -139,7 +139,7 @@ class SendEmailTest extends TenantedTestCase
         $data = (object) [
             'to' => $user->email,
             'subject' => 'Password Setup',
-            'body' => (new EmailSender)->getForgotPasswordUserEmailBody((object) [
+            'body' => (new EmailSender())->getForgotPasswordUserEmailBody((object) [
                 'token' => 'reset-token',
                 'user' => $user,
                 'url' => 'https://resetpasswo.rd',
@@ -173,7 +173,7 @@ class SendEmailTest extends TenantedTestCase
             'to' => $user->email,
             'bcc' => 'websupport@nodifi.com.au',
             'subject' => 'Welcome to testing',
-            'body' => (new EmailSender)->getInviteApplicantEmailBody((object) [
+            'body' => (new EmailSender())->getInviteApplicantEmailBody((object) [
                 'application' => $application,
                 'user' => $user,
             ]),
@@ -208,7 +208,7 @@ class SendEmailTest extends TenantedTestCase
         $data = (object) [
             'to' => 'michael.dyrynda@nodifi.com.au',
             'subject' => 'App form complete',
-            'body' => (new EmailSender)->getFlowCompletedByApplicantBody($application, $applicant, $person),
+            'body' => (new EmailSender())->getFlowCompletedByApplicantBody($application, $applicant, $person),
             'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
         ];
 
@@ -233,7 +233,7 @@ class SendEmailTest extends TenantedTestCase
         $data = (object) [
             'to' => 'michael.dyrynda@nodifi.com.au',
             'subject' => 'App form complete',
-            'body' => (new EmailSender)->getFlowCompletedByApplicantBody($application, null, null),
+            'body' => (new EmailSender())->getFlowCompletedByApplicantBody($application, null, null),
             'template' => 'emails/templates/users/staff/flow-completed-by-applicant',
         ];
 

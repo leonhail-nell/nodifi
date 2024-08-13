@@ -17,6 +17,37 @@ use Tests\TenantedTestCase;
  */
 class SupportingDocumentsTest extends TenantedTestCase
 {
+    public static function personDocumentTypeProvider(): array
+    {
+        return [
+            'Centrelink Statement' => ['Centrelink Statements', 'bank_statement', 'Centrelink Statements', 'centrelink_statement'],
+            'Bank Statement' => ['Bank Statements', 'bank_statement', 'Bank Statements', 'bank_statement'],
+            'Drivers Licence' => ['Drivers Licence', 'proof_of_identity', 'Drivers Licence', 'drivers_licence'],
+            'Medicare Card' => ['Medicare Card', 'proof_of_identity', 'Medicare Card', 'medicare_card'],
+            'Passport' => ['Passport', 'proof_of_identity', 'Passport', 'passport'],
+            'Vevo Visa Documentation' => ['Vevo Visa Documentation', 'proof_of_identity', 'Vevo Visa Documentation', 'vevo_visa_documentation'],
+            'PAYG Payslip' => ['PAYG Payslip', 'proof_of_income', 'PAYG Payslip', 'payg_payslip'],
+            'Rental Income' => ['Rental Income Statement', 'proof_of_income', 'Rental Income Statement', 'rental_income_statement'],
+            'Individual Tax Return' => ['Individual Tax Return', 'proof_of_income', 'Individual Tax Return', 'individual_tax_return'],
+            'Notice Of Assessment' => ['Notice of Assessment', 'proof_of_income', 'Notice of Assessment', 'notice_of_assessment'],
+            'Certified Trust Deed' => ['Certified Trust Deed', 'proof_of_income', 'Certified Trust Deed', 'certified_trust_deed'],
+        ];
+    }
+
+    public static function assetDocumentTypeProvider(): array
+    {
+        return [
+            'Rates notice' => ['Council Rates Notice', 'proof_of_property', 'Council Rates Notice', 'council_rates_notice'],
+        ];
+    }
+
+    public static function applicationDocumentTypeProvider(): array
+    {
+        return [
+            'Other Documents' => ['Other Documents', 'other_documents', 'Other Documents', 'other_document'],
+        ];
+    }
+
     /**
      * @test
      *
@@ -168,36 +199,5 @@ class SupportingDocumentsTest extends TenantedTestCase
             $uploaded,
             $documents->toResponse(request())->getData(assoc: true)['data']["application_{$application->id}"]['requirements'][$documentCategory]['paths']
         ));
-    }
-
-    public static function personDocumentTypeProvider(): array
-    {
-        return [
-            'Centrelink Statement' => ['Centrelink Statements', 'bank_statement', 'Centrelink Statements', 'centrelink_statement'],
-            'Bank Statement' => ['Bank Statements', 'bank_statement', 'Bank Statements', 'bank_statement'],
-            'Drivers Licence' => ['Drivers Licence', 'proof_of_identity', 'Drivers Licence', 'drivers_licence'],
-            'Medicare Card' => ['Medicare Card', 'proof_of_identity', 'Medicare Card', 'medicare_card'],
-            'Passport' => ['Passport', 'proof_of_identity', 'Passport', 'passport'],
-            'Vevo Visa Documentation' => ['Vevo Visa Documentation', 'proof_of_identity', 'Vevo Visa Documentation', 'vevo_visa_documentation'],
-            'PAYG Payslip' => ['PAYG Payslip', 'proof_of_income', 'PAYG Payslip', 'payg_payslip'],
-            'Rental Income' => ['Rental Income Statement', 'proof_of_income', 'Rental Income Statement', 'rental_income_statement'],
-            'Individual Tax Return' => ['Individual Tax Return', 'proof_of_income', 'Individual Tax Return', 'individual_tax_return'],
-            'Notice Of Assessment' => ['Notice of Assessment', 'proof_of_income', 'Notice of Assessment', 'notice_of_assessment'],
-            'Certified Trust Deed' => ['Certified Trust Deed', 'proof_of_income', 'Certified Trust Deed', 'certified_trust_deed'],
-        ];
-    }
-
-    public static function assetDocumentTypeProvider(): array
-    {
-        return [
-            'Rates notice' => ['Council Rates Notice', 'proof_of_property', 'Council Rates Notice', 'council_rates_notice'],
-        ];
-    }
-
-    public static function applicationDocumentTypeProvider(): array
-    {
-        return [
-            'Other Documents' => ['Other Documents', 'other_documents', 'Other Documents', 'other_document'],
-        ];
     }
 }

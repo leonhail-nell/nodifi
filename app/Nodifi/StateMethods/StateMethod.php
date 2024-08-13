@@ -59,13 +59,13 @@ class StateMethod
     public function run($method, $args)
     {
         if (! method_exists($this, $method)) {
-            abort(500, "StateMethod Error: Method does not exist. [$method]");
+            abort(500, "StateMethod Error: Method does not exist. [{$method}]");
         }
 
         $result = $this->$method($args);
 
         if (! in_array($result, self::VALID_RESULTS)) {
-            abort(500, "StateMethod Error: Result is invalid for $method. [$result]");
+            abort(500, "StateMethod Error: Result is invalid for {$method}. [{$result}]");
         }
 
         return $result;

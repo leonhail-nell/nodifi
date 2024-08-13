@@ -30,7 +30,7 @@ final readonly class PasswordDigest
         string $password,
         ?callable $generator = null,
     ) {
-        $this->nonce = $generator ? $generator() : (new Secure)->generate();
+        $this->nonce = $generator ? $generator() : (new Secure())->generate();
         $this->timestamp = $this->generateCreatedTimestamp();
         $this->token = sprintf('UsernameToken-%s', Str::ulid()->toBase32());
 

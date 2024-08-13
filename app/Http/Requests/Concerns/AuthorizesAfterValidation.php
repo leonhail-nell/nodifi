@@ -4,6 +4,8 @@ namespace App\Http\Requests\Concerns;
 
 trait AuthorizesAfterValidation
 {
+    abstract public function authorizeValidated();
+
     public function authorize(): bool
     {
         return true;
@@ -22,6 +24,4 @@ trait AuthorizesAfterValidation
             }
         });
     }
-
-    abstract public function authorizeValidated();
 }

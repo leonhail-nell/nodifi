@@ -31,11 +31,6 @@ class LicenceType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
@@ -45,5 +40,10 @@ class LicenceType extends BaseEnum implements Nodifiable
             'heavyVehicle' => 'HEAVY_VEHICLE',
             'none' => 'NONE',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

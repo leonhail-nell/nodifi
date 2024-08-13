@@ -3,7 +3,7 @@
 use App\Models\Application\Application;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
+return new class() extends Migration
 {
     public function up(): void
     {

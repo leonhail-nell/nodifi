@@ -38,7 +38,7 @@ class TenantsDatabaseImport extends Command
      */
     public function handle(): void
     {
-        $nodifiHelper = new NodifiDBHelperCommand;
+        $nodifiHelper = new NodifiDBHelperCommand();
         $config = $nodifiHelper->getConfig();
         $dbPrefix = $config['db_prefix'];
         $path = $config['path'];
@@ -93,6 +93,7 @@ class TenantsDatabaseImport extends Command
 
             $files = scandir($path);
             $backups = [];
+
             foreach ($files as $file) {
                 // lets just get those files related to backup. start from 18 to ignore datetime prefix
                 if (substr($file, 18, strlen($dbPrefix)) == $dbPrefix) {
@@ -130,6 +131,7 @@ class TenantsDatabaseImport extends Command
 
         $this->warn("\n".sprintf('Warning! This will replace all tables and existing data in the database %s', $dbName));
         $choice = $this->confirm('Are you sure?', false);
+
         if (! $choice) {
             return;
         }

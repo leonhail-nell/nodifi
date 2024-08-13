@@ -44,7 +44,7 @@ abstract class Amortise
      */
     public function __construct(
         protected AmortisationCalculator $calculator,
-        public Collection $schedule = new Collection,
+        public Collection $schedule = new Collection(),
     ) {
         $this->interestRatePerPeriod = $this->calculator->input->interestRatePerPeriod;
         $this->balancedPayment = $this->calculator->balancedPayment->toRational();

@@ -11,7 +11,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps current name data correctly', function () {
-    expect(CurrentNameData::from(new FakeEquifaxApplyRequest))
+    expect(CurrentNameData::from(new FakeEquifaxApplyRequest()))
         ->familyName->toBe('Hunt')
         ->firstGivenName->toBe('Anne')
         ->otherGivenName->toBe('Smith');

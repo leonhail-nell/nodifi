@@ -396,6 +396,7 @@ dataset('listDataProvider', function () {
 function createApplicationData(TenantedTestCase $test): void
 {
     $lists = ['draft', 'submitted', 'settled', 'lost', 'archived'];
+
     foreach ($lists as $list) {
         // For testing pagination
         Application::factory()->$list()->withLoan()->owned()->count(20)->create();

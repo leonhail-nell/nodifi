@@ -58,13 +58,18 @@ it('sets valid active enum values for lender submission', function (?string $act
 
 dataset('statusDataProvider', function () {
     yield 'Lender Submission Dispatched' => ['Lender Submission Dispatched'];
+
     yield 'Lender Submission Successful' => ['Lender Submission Successful'];
+
     yield 'Lender Submission Failed' => ['Lender Submission Failed'];
+
     yield 'Null' => [null];
 });
 
 dataset('activeDataProvider', function () {
     yield 'One' => ['1'];
+
     yield 'Zero' => ['0'];
+
     yield 'Null' => [null];
 });

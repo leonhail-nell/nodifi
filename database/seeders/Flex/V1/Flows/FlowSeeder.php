@@ -171,6 +171,7 @@ class FlowSeeder extends Seeder
 
                 $layout = Layout::where('name', $stepData['layout']['name'])->firstOr(function () use ($data, $stepData) {
                     $message = $this->errorLayoutNotFoundInData($stepData['layout']['name'], $data);
+
                     throw new Exception($message);
                 });
                 $layout->steps()->save($step);
@@ -181,6 +182,7 @@ class FlowSeeder extends Seeder
                 foreach ($stepData['layout']['spaces'] as $spaceData) {
                     $space = Space::where('name', $spaceData['name'])->firstOr(function () use ($data, $spaceData) {
                         $message = $this->errorSpaceNotFoundInData($spaceData['name'], $data);
+
                         throw new Exception($message);
                     });
 
@@ -198,6 +200,7 @@ class FlowSeeder extends Seeder
 
                         $component = Component::where('name', $blockData['component']['name'])->firstOr(function () use ($data, $blockData) {
                             $message = $this->errorComponentNotFoundInData($blockData['component']['name'], $data);
+
                             throw new Exception($message);
                         });
                         $component->blocks()->save($block);
@@ -253,6 +256,79 @@ class FlowSeeder extends Seeder
         }
     }
 
+    protected function parseConfigJsonFilesToArrays()
+    {
+        $this->data = collect($this->data)->transform(function ($flow) {
+            $flow['config'] = json_decode(
+                file_get_contents(resource_path("seeders/flex/V1/flows/json/{$flow['config']}")),
+                true
+            );
+
+            return $flow;
+        })->toArray();
+    }
+
+    /*
+     *
+     * error functions
+     *
+     */
+
+    protected function errorLayoutNotFoundInData($name, $data)
+    {
+        return $this->errorRecordNotFoundInData('Layout', $name, $data);
+    }
+
+    protected function errorSpaceNotFoundInData($name, $data)
+    {
+        return $this->errorRecordNotFoundInData('Space', $name, $data);
+    }
+
+    protected function errorComponentNotFoundInData($name, $data)
+    {
+        return $this->errorRecordNotFoundInData('Component', $name, $data);
+    }
+
+    protected function errorRecordNotFoundInData($record, $name, $data)
+    {
+        return "Error: {$record} with name '{$name}' not found in database.";
+
+        //$jsonData = json_encode($data, JSON_PRETTY_PRINT);
+
+        //dd($message, $jsonData);
+    }
+
+    /*
+     *
+     * handleError
+     *
+     * Called when an error is hit during the seed.
+     * This deletes the flow from the database (which cascade deletes any of the supporting records - steps, blocks etc)
+     * Leaving the database in the same state before the seed attempt (other than the auto increments being incremented for the records that were created and now removed)
+     *
+     */
+
+    protected function handleError($flow, $error)
+    {
+        $flowId = $flow->id;
+        $flowSlug = $flow->slug;
+
+        $flow->delete();
+
+        $cleanUpMessage = "FlowSeeder: An error occurred while running FlowSeeder. The attempted flows record creation (id: '{$flowId}', slug: '{$flowSlug}') and all of its supporting records, have been cleaned up (deleted from the database). Note: The auto increment for the affected tables will shift from the initial creation of the now removed records. See details of the error below.";
+
+        report($error); // writes error to log
+
+        if (App::runningInConsole()) {
+            Console::alert($cleanUpMessage);
+            Console::log($error->getMessage());
+        } else {
+            echo $cleanUpMessage;
+
+            dd($error);
+        }
+    }
+
     /**
      * This will check if value have event config
      * and reconstruct the value as needed.
@@ -264,6 +340,7 @@ class FlowSeeder extends Seeder
         }
 
         $valueConfig = [];
+
         foreach ($settingValue as $value) {
             // one property tha has event listener it should be array of data
             if (empty($value['listeners']) || ! is_array($value['listeners'])) {
@@ -295,6 +372,7 @@ class FlowSeeder extends Seeder
     private function processListenersEventsData($data, $flow, $listnerableId, $listenerableType, $configType = 'listener')
     {
         $listenerIds = [];
+
         try {
             // we are expecting array of object
             if (! is_array($data['listeners']) || count($data['listeners']) < 1) {
@@ -363,6 +441,7 @@ class FlowSeeder extends Seeder
 
         if (! empty($configParentFlow['slug'])) {
             $pFlow = Flow::where('slug', $configParentFlow['slug'])->first();
+
             if (empty($pFlow)) {
                 Log::warning("FlowSeeder: Flow with slug '{$data['slug']}' has parent flow '{$configParentFlow['slug']}' that is not yet created.");
 
@@ -383,79 +462,6 @@ class FlowSeeder extends Seeder
 
             $flow->parent_flow_id = $parentFlowId;
             $flow->save();
-        }
-    }
-
-    protected function parseConfigJsonFilesToArrays()
-    {
-        $this->data = collect($this->data)->transform(function ($flow) {
-            $flow['config'] = json_decode(
-                file_get_contents(resource_path("seeders/flex/V1/flows/json/{$flow['config']}")),
-                true
-            );
-
-            return $flow;
-        })->toArray();
-    }
-
-    /*
-     *
-     * error functions
-     *
-     */
-
-    protected function errorLayoutNotFoundInData($name, $data)
-    {
-        return $this->errorRecordNotFoundInData('Layout', $name, $data);
-    }
-
-    protected function errorSpaceNotFoundInData($name, $data)
-    {
-        return $this->errorRecordNotFoundInData('Space', $name, $data);
-    }
-
-    protected function errorComponentNotFoundInData($name, $data)
-    {
-        return $this->errorRecordNotFoundInData('Component', $name, $data);
-    }
-
-    protected function errorRecordNotFoundInData($record, $name, $data)
-    {
-        return "Error: $record with name '$name' not found in database.";
-
-        //$jsonData = json_encode($data, JSON_PRETTY_PRINT);
-
-        //dd($message, $jsonData);
-    }
-
-    /*
-     *
-     * handleError
-     *
-     * Called when an error is hit during the seed.
-     * This deletes the flow from the database (which cascade deletes any of the supporting records - steps, blocks etc)
-     * Leaving the database in the same state before the seed attempt (other than the auto increments being incremented for the records that were created and now removed)
-     *
-     */
-
-    protected function handleError($flow, $error)
-    {
-        $flowId = $flow->id;
-        $flowSlug = $flow->slug;
-
-        $flow->delete();
-
-        $cleanUpMessage = "FlowSeeder: An error occurred while running FlowSeeder. The attempted flows record creation (id: '{$flowId}', slug: '{$flowSlug}') and all of its supporting records, have been cleaned up (deleted from the database). Note: The auto increment for the affected tables will shift from the initial creation of the now removed records. See details of the error below.";
-
-        report($error); // writes error to log
-
-        if (App::runningInConsole()) {
-            Console::alert($cleanUpMessage);
-            Console::log($error->getMessage());
-        } else {
-            echo $cleanUpMessage;
-
-            dd($error);
         }
     }
 }

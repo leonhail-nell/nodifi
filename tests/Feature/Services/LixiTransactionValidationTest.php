@@ -487,8 +487,11 @@ it('allows missing introducer if loanwriter is present', function () {
 
 dataset('invalidPackageProvider', function () {
     yield 'Empty' => [[]];
+
     yield 'No content' => [['Package' => []]];
+
     yield 'No application' => [['Package' => ['Content' => []]]];
+
     yield 'Invalid data' => [
         [
             'Package' => [

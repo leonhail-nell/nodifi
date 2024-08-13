@@ -32,7 +32,7 @@ trait MocksSnowflakes
                 datacenter_id: 1,
                 worker_id: $this->snowflakeWorkerId,
                 config: $app->make(SnowflakesConfig::class),
-                sequence: new InMemorySequenceResolver
+                sequence: new InMemorySequenceResolver()
             );
         });
     }

@@ -19,8 +19,8 @@ class KilometersAdjustmentData extends Data
     public static function fromXml(SimpleXMLElement $element)
     {
         return static::from([
-            'adjustmentAmount' => intval((string) $element->AdjustmentAmount),
-            'adjustedActual' => intval((string) $element->AdjustedActualKM),
+            'adjustmentAmount' => (int) ((string) $element->AdjustmentAmount),
+            'adjustedActual' => (int) ((string) $element->AdjustedActualKM),
         ]);
     }
 }

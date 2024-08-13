@@ -59,16 +59,6 @@ class Applicant extends SubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'dateOfBirth' => $this->dateOfBirth->format('d/m/Y'),
-            'dependants' => (string) $this->dependants,
-            'relationshipStatus' => (string) $this->relationshipStatus,
-            'visaStatus' => (string) $this->visaStatus,
-        ]);
-    }
-
     public static function rules(): array
     {
         return [
@@ -89,5 +79,15 @@ class Applicant extends SubmitApplicationRequest
                 'filled',
             ],
         ];
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'dateOfBirth' => $this->dateOfBirth->format('d/m/Y'),
+            'dependants' => (string) $this->dependants,
+            'relationshipStatus' => (string) $this->relationshipStatus,
+            'visaStatus' => (string) $this->visaStatus,
+        ]);
     }
 }

@@ -95,6 +95,7 @@ class EloquentEntitySet extends BaseEloquentEntitySet
             default => $this->getModel()->newQuery(),
         };
     }
+
     /**
      * Apply the provided property values to the provided model
      *

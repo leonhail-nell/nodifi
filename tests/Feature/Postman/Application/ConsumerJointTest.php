@@ -27,18 +27,18 @@ class ConsumerJointTest extends Application
     {
         parent::setUp();
 
-        $this->creditCard = new CreditCard;
-        $this->investment = new Investment;
-        $this->savings = new Savings;
+        $this->creditCard = new CreditCard();
+        $this->investment = new Investment();
+        $this->savings = new Savings();
     }
 
     public function makeApplicant(): void
     {
-        $address = new Address;
+        $address = new Address();
         $address->id = $this->makeResource('addresses', 'address', []);
 
         for ($i = 0; $i < 2; $i++) {
-            $applicant = new Person;
+            $applicant = new Person();
             $applicant->id = $this->makeResource('people', 'person', [
                 'applicationId' => $this->application->id,
                 'kindId' => '4-2',
@@ -58,7 +58,7 @@ class ConsumerJointTest extends Application
                 'personId' => $applicant->id,
             ]);
 
-            $applicant->incomes->push(tap(new Income, function (Income $income) use ($applicant) {
+            $applicant->incomes->push(tap(new Income(), function (Income $income) use ($applicant) {
                 $income->id = $this->makeResource('incomes', 'income', [
                     'kindId' => '12-28',
                     'people' => [$applicant->id],
@@ -69,7 +69,7 @@ class ConsumerJointTest extends Application
         }
 
         // The second joint applicant has two incomes
-        $applicant->incomes->push(tap(new Income, function (Income $income) use ($applicant) {
+        $applicant->incomes->push(tap(new Income(), function (Income $income) use ($applicant) {
             $income->id = $this->makeResource('incomes', 'income', [
                 'kindId' => '12-28',
                 'people' => [$applicant->id],
@@ -86,56 +86,6 @@ class ConsumerJointTest extends Application
             ->arrangeSavings()
             ->arrangeRent()
             ->arrangeReferences();
-    }
-
-    protected function arrangeApplication(): self
-    {
-        $this->loan->id = $this->makeResource('loans', 'loan', [
-            'kindId' => '2-5',
-        ]);
-
-        $priority = 1;
-
-        foreach ($this->applicants as $applicant) {
-            $this->makeResource('parts', 'part', [
-                'kindId' => '3-2',
-                'parentType' => 'loans',
-                'parentId' => $this->loan->id,
-                'childType' => 'people',
-                'childId' => $applicant->id,
-                'priority' => $priority++,
-            ]);
-        }
-
-        return $this;
-    }
-
-    protected function arrangeInvestmentProperty(): self
-    {
-        $this->investment->expense->id = $this->makeResource('expenses', 'expense', [
-            'kindId' => '11-30',
-            'people' => $applicants = $this->applicants->pluck('id')->all(),
-        ]);
-
-        $this->investment->liability->id = $this->makeResource('liabilities', 'liability', [
-            'kindId' => '13-20',
-            'expenses' => [$this->investment->expense->id],
-            'people' => $applicants,
-        ]);
-
-        $this->investment->income->id = $this->makeResource('incomes', 'income', [
-            'kindId' => '12-21',
-            'people' => $applicants,
-        ]);
-
-        $this->investment->asset->id = $this->makeResource('assets', 'asset', [
-            'kindId' => '10-14',
-            'expenses' => [$this->investment->expense->id],
-            'liabilities' => [$this->investment->liability->id],
-            'people' => $applicants,
-        ]);
-
-        return $this;
     }
 
     public function arrangeCreditCard(): self
@@ -221,5 +171,55 @@ class ConsumerJointTest extends Application
         $application->hasRelation('calculation');
 
         $application->hasRelated([$this->investment->asset->id, $this->savings->asset->id], 'assets');
+    }
+
+    protected function arrangeApplication(): self
+    {
+        $this->loan->id = $this->makeResource('loans', 'loan', [
+            'kindId' => '2-5',
+        ]);
+
+        $priority = 1;
+
+        foreach ($this->applicants as $applicant) {
+            $this->makeResource('parts', 'part', [
+                'kindId' => '3-2',
+                'parentType' => 'loans',
+                'parentId' => $this->loan->id,
+                'childType' => 'people',
+                'childId' => $applicant->id,
+                'priority' => $priority++,
+            ]);
+        }
+
+        return $this;
+    }
+
+    protected function arrangeInvestmentProperty(): self
+    {
+        $this->investment->expense->id = $this->makeResource('expenses', 'expense', [
+            'kindId' => '11-30',
+            'people' => $applicants = $this->applicants->pluck('id')->all(),
+        ]);
+
+        $this->investment->liability->id = $this->makeResource('liabilities', 'liability', [
+            'kindId' => '13-20',
+            'expenses' => [$this->investment->expense->id],
+            'people' => $applicants,
+        ]);
+
+        $this->investment->income->id = $this->makeResource('incomes', 'income', [
+            'kindId' => '12-21',
+            'people' => $applicants,
+        ]);
+
+        $this->investment->asset->id = $this->makeResource('assets', 'asset', [
+            'kindId' => '10-14',
+            'expenses' => [$this->investment->expense->id],
+            'liabilities' => [$this->investment->liability->id],
+            'people' => $applicants,
+        ]);
+
+        return $this;
     }
 }

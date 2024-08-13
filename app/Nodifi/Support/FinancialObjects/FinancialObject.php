@@ -26,14 +26,14 @@ final readonly class FinancialObject
 
     public function __construct(
         public ?Asset $asset = null,
-        public Collection $liabilities = new Collection,
-        public Collection $expenses = new Collection,
+        public Collection $liabilities = new Collection(),
+        public Collection $expenses = new Collection(),
         public ?Income $income = null,
     ) {}
 
     public static function empty(): self
     {
-        return new self;
+        return new self();
     }
 
     public static function from(Asset|Liability|Expense|Income $entity): self

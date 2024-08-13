@@ -134,7 +134,7 @@ class User extends Resource
     public function actions(NovaRequest $request): array
     {
         return [
-            new DisableTwoFactor,
+            new DisableTwoFactor(),
         ];
     }
 }

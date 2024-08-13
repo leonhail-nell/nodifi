@@ -8,6 +8,6 @@ class Savings
 
     public function __construct()
     {
-        $this->asset = new Asset;
+        $this->asset = new Asset();
     }
 }

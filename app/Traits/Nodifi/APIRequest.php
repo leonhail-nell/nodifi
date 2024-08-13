@@ -8,7 +8,7 @@ trait APIRequest
 {
     public function get($url, $token)
     {
-        $client = new Client;
+        $client = new Client();
         $url = $this->api_url.'/api/v1/'.$this->apiRouteNOD;
 
         $response = $client->request(

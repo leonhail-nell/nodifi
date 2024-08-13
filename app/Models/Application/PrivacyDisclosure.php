@@ -131,6 +131,11 @@ class PrivacyDisclosure extends Model implements FamResource
             ->where('expires_at', '<', Date::today());
     }
 
+    public function isSent(): bool
+    {
+        return filled($this->sent_at);
+    }
+
     protected function expiration(): Attribute
     {
         return Attribute::make(
@@ -143,10 +148,5 @@ class PrivacyDisclosure extends Model implements FamResource
         return Attribute::make(
             get: fn () => Str::of("{$this->first_name} {$this->last_name}")->squish()->toString()
         );
-    }
-
-    public function isSent(): bool
-    {
-        return filled($this->sent_at);
     }
 }

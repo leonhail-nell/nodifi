@@ -403,6 +403,7 @@ function assertApplication(Application $application): void
         'addresses' => $application->addresses->count(),
     ])->toMatchSnapshot();
 }
+
 /**
  * Generates an associative array of the testable data in the role tree. this
  * allows us to test the recursive data.

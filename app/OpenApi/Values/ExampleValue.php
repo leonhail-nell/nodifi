@@ -50,16 +50,16 @@ readonly class ExampleValue
 
     private function generateInteger(): int
     {
-        $min = intval($this->property->minimum ?: 0);
-        $max = intval($this->property->maximum ?: $min + 12);
+        $min = (int) ($this->property->minimum ?: 0);
+        $max = (int) ($this->property->maximum ?: $min + 12);
 
-        return intval($min + (($max - $min) / 2));
+        return (int) ($min + (($max - $min) / 2));
     }
 
     private function generateFloat(): float
     {
-        $min = intval($this->property->minimum ?: 0);
-        $max = intval($this->property->maximum ?: $min + 12);
+        $min = (int) ($this->property->minimum ?: 0);
+        $max = (int) ($this->property->maximum ?: $min + 12);
 
         return (float) ($min + ($max - $min + 0.5) / 2);
     }
@@ -68,7 +68,7 @@ readonly class ExampleValue
     {
         $lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
 
-        return trim(Str::take($lorem, intval($this->property->minimum) ?: intval($this->property->maximum) ?: 11));
+        return trim(Str::take($lorem, (int) ($this->property->minimum) ?: (int) ($this->property->maximum) ?: 11));
     }
 
     private function generateBoolean(): bool

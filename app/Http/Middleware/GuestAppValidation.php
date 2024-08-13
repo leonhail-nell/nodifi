@@ -125,14 +125,14 @@ class GuestAppValidation
     private function userHasPermissions($request, $resourceType, $id)
     {
         try {
-            (new BaseAuthorizer)->authenticate();
+            (new BaseAuthorizer())->authenticate();
 
             $user = Auth::user();
             $method = strtolower($request->method());
             $action = Permission::HTTP_METHOD_ACTIONS[$method] ?? null;
 
             if (is_null($action)) {
-                abort(400, "Undefined HTTP Method [$action]");
+                abort(400, "Undefined HTTP Method [{$action}]");
             }
 
             $resource = Resources::getClass($resourceType)::find($id);

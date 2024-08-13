@@ -32,7 +32,7 @@ final class CreditCard extends DataTransferObject
     {
         return new self([
             'balance' => $liability->amount_owing,
-            'closeAccount' => boolval($liability->lender_wisr_close_account),
+            'closeAccount' => (bool) ($liability->lender_wisr_close_account),
             'financialInstitution' => $liability->financial_institution,
             'isForConsolidation' => filter_var($liability->to_be_paid_out, FILTER_VALIDATE_BOOLEAN),
             'limit' => $liability->credit_limit,

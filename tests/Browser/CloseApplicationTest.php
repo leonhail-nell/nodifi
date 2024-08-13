@@ -40,7 +40,7 @@ class CloseApplicationTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($application1, $application2) {
             $browser
                 ->loginAs($this->resolveActor('admin'))
-                ->visit(new ListSubmissionsPage)
+                ->visit(new ListSubmissionsPage())
                 ->clickActionOnApplication($application1->guid, 'Close as Won')
                 ->waitForInertia()
                 ->waitForTransition()
@@ -49,10 +49,10 @@ class CloseApplicationTest extends TenantedDuskTestCase
                 ->waitForInertia()
                 ->waitForTransition()
                 ->assertSee(sprintf('Application %s Closed', $application2->applicationName()))
-                ->visit(new ListSettledPage)
+                ->visit(new ListSettledPage())
                 ->assertSee($application1->applicationName())
                 ->assertDontSee($application2->applicationName())
-                ->visit(new ListLostPage)
+                ->visit(new ListLostPage())
                 ->assertSee($application2->applicationName())
                 ->assertDontSee($application1->applicationName());
         });

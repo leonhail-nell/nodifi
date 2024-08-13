@@ -94,6 +94,40 @@ class AddLender extends Command
     }
 
     /**
+     * Replace the namespace for the given stub.
+     */
+    protected function replaceNamespace(string &$stub, string $name): static
+    {
+        if (CommonHelpers::isWindows()) {
+            $namespace = $this->getNamespace($name);
+        } else {
+            $namespace = str_replace(['app', '/'], ['App', '\\'], $this->getNamespace($name));
+        }
+
+        $stub = str_replace('DummyNamespace', $namespace.'\\'.$this->getNameInput(), $stub);
+
+        return $this;
+    }
+
+    /**
+     * Replace the class name for the given stub.
+     */
+    protected function replaceClass(string &$stub, string $className): static
+    {
+        $stub = str_replace('DummyClass', $className, $stub);
+
+        return $this;
+    }
+
+    /**
+     * Replace the trait name for the given stub.
+     */
+    protected function replaceTrait(string $stub): string
+    {
+        return str_replace('DummyTrait', $this->getNameInput(), $stub);
+    }
+
+    /**
      * Build the class.
      *
      *
@@ -196,7 +230,7 @@ class AddLender extends Command
 
         $fp = fopen($path, 'c');
         fseek($fp, -($seekNumber), SEEK_END);
-        fwrite($fp, "    'api-$loanType-$lenderKey'  => ['lender-logo-$lenderLogo', '$lenderName', 'SubmitApplication'],\r\n];\r\n");
+        fwrite($fp, "    'api-{$loanType}-{$lenderKey}'  => ['lender-logo-{$lenderLogo}', '{$lenderName}', 'SubmitApplication'],\r\n];\r\n");
         fclose($fp);
 
         $this->info('Lender Config updated successfully.');
@@ -212,40 +246,6 @@ class AddLender extends Command
         $path = CommonHelpers::isWindows() ? 'Console\Commands\Stubs\lenders\create-'.Str::kebab($type).'.stub' : 'Console/Commands/Stubs/lenders/create-'.Str::kebab($type).'.stub';
 
         return app_path($path);
-    }
-
-    /**
-     * Replace the namespace for the given stub.
-     */
-    protected function replaceNamespace(string &$stub, string $name): static
-    {
-        if (CommonHelpers::isWindows()) {
-            $namespace = $this->getNamespace($name);
-        } else {
-            $namespace = str_replace(['app', '/'], ['App', '\\'], $this->getNamespace($name));
-        }
-
-        $stub = str_replace('DummyNamespace', $namespace.'\\'.$this->getNameInput(), $stub);
-
-        return $this;
-    }
-
-    /**
-     * Replace the class name for the given stub.
-     */
-    protected function replaceClass(string &$stub, string $className): static
-    {
-        $stub = str_replace('DummyClass', $className, $stub);
-
-        return $this;
-    }
-
-    /**
-     * Replace the trait name for the given stub.
-     */
-    protected function replaceTrait(string $stub): string
-    {
-        return str_replace('DummyTrait', $this->getNameInput(), $stub);
     }
 
     /**

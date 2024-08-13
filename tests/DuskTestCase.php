@@ -27,7 +27,7 @@ abstract class DuskTestCase extends BaseTestCase
 
     protected function driver(): RemoteWebDriver
     {
-        $options = (new ChromeOptions)->addArguments(collect([
+        $options = (new ChromeOptions())->addArguments(collect([
             $this->shouldStartMaximized() ? '--start-maximized' : '--window-size=1366,768',
         ])->unless($this->hasHeadlessDisabled(), function (Collection $items) {
             return $items->merge([

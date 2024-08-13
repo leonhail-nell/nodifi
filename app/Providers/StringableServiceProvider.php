@@ -29,8 +29,8 @@ class StringableServiceProvider extends ServiceProvider
             $phone = (new Stringable($this->value))->toPhoneNumber(); // @phpstan-ignore-line
 
             return match (true) {
-                $phone->length() < 6 => new Stringable,
-                $phone->startsWith('04') && $disallowMobile => new Stringable,
+                $phone->length() < 6 => new Stringable(),
+                $phone->startsWith('04') && $disallowMobile => new Stringable(),
                 $phone->startsWith('04') && $phone->length() !== 10 => $phone->substr(0, 10),
                 $phone->startsWith(['02', '03', '07', '08']) => $phone->substr(0, 10),
                 $phone->startsWith(['1300', '1800']) => $phone->substr(0, 10),
@@ -44,10 +44,10 @@ class StringableServiceProvider extends ServiceProvider
             return (new Stringable($this->value)) // @phpstan-ignore-line
                 ->toPhoneNumber()
                 ->whenStartsWith('61', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('61', '0') : $phone)
-                ->whenStartsWith('04', fn (Stringable $phone) => $phone->substr(0, 10), fn () => new Stringable)
+                ->whenStartsWith('04', fn (Stringable $phone) => $phone->substr(0, 10), fn () => new Stringable())
                 ->unless(
                     fn (Stringable $value) => $value->length() === 10,
-                    fn () => new Stringable,
+                    fn () => new Stringable(),
                     fn (Stringable $value) => $value
                 );
         });
@@ -55,7 +55,7 @@ class StringableServiceProvider extends ServiceProvider
         Stringable::macro('toISO3166', function (string $key = ISO3166::KEY_ALPHA3): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
             if (blank($this->value)) { // @phpstan-ignore-line
-                return new Stringable;
+                return new Stringable();
             }
 
             return new Stringable(
@@ -74,8 +74,8 @@ class StringableServiceProvider extends ServiceProvider
             /** @var \Illuminate\Support\Stringable $this */
             return (new Stringable(preg_replace('/[^0-9]+/', '', $this->value))) // @phpstan-ignore-line
                 ->when(
-                    Validator::make(['abn' => $this->value], ['abn' => new Abn])->fails(), // @phpstan-ignore-line
-                    fn () => new Stringable
+                    Validator::make(['abn' => $this->value], ['abn' => new Abn()])->fails(), // @phpstan-ignore-line
+                    fn () => new Stringable()
                 );
         });
 
@@ -83,8 +83,8 @@ class StringableServiceProvider extends ServiceProvider
             /** @var \Illuminate\Support\Stringable $this */
             return (new Stringable(preg_replace('/[^0-9]+/', '', $this->value))) // @phpstan-ignore-line
                 ->when(
-                    Validator::make(['acn' => $this->value], ['acn' => new Acn])->fails(), // @phpstan-ignore-line
-                    fn () => new Stringable
+                    Validator::make(['acn' => $this->value], ['acn' => new Acn()])->fails(), // @phpstan-ignore-line
+                    fn () => new Stringable()
                 );
         });
     }

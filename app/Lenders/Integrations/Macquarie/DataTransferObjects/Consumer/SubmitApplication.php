@@ -45,17 +45,6 @@ final class SubmitApplication extends BaseSubmitApplication
         ]);
     }
 
-    public function toArray(): array
-    {
-        return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
-            'applicants',
-            'financialStatementApplication',
-            'assets',
-            'quotation',
-            'commentTexts',
-        ])), 'snake');
-    }
-
     /**
      * @return \App\Lenders\Integrations\Macquarie\DataTransferObjects\Consumer\Applicant[]
      */
@@ -78,5 +67,16 @@ final class SubmitApplication extends BaseSubmitApplication
                 ->values()
                 ->toArray(),
         };
+    }
+
+    public function toArray(): array
+    {
+        return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
+            'applicants',
+            'financialStatementApplication',
+            'assets',
+            'quotation',
+            'commentTexts',
+        ])), 'snake');
     }
 }

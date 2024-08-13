@@ -42,7 +42,7 @@ class TemplateHelpers
 
             if ($appResourceKind->id != $kind->id) {
                 $appResourceType = ucwords(Str::plural($appResourceType));
-                abort(400, "Cannot build template. Incorrect $appResourceType [$appResource->id] - Kind ($appResourceKind->name).");
+                abort(400, "Cannot build template. Incorrect {$appResourceType} [{$appResource->id}] - Kind ({$appResourceKind->name}).");
             } else {
                 return $appResource;
             }

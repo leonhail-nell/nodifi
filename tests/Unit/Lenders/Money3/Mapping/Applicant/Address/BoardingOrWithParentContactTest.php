@@ -52,5 +52,6 @@ it('returns null when occupancy is not current', function () {
 
 dataset('residentialSituationProvider', function () {
     yield 'Boarder' => ['Boarder'];
+
     yield 'Living With Parents' => ['Living With Parents'];
 });

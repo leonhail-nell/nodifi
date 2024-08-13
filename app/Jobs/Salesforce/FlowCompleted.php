@@ -76,7 +76,7 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
         $fileNoteData = [
             'Lead__c' => $sfLeadId,
-            'Body__c' => "$fileNoteBody",
+            'Body__c' => "{$fileNoteBody}",
             'IsPublic__c' => true,
             'PathNotes__c' => true,
         ];

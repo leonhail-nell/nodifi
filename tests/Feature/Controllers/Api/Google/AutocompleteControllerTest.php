@@ -73,6 +73,7 @@ dataset('autocompleteExamples', function () {
         'address_fragment' => 'Fake Street No Returns',
         [],
     ];
+
     yield 'street_with_suffix_results' => [
         'address_fragment' => '88 Beardow Street',
         [
@@ -90,6 +91,7 @@ dataset('autocompleteExamples', function () {
             ],
         ],
     ];
+
     yield 'street_with_subpremise_results' => [
         'address_fragment' => 'Unit 1 262 Marion Road',
         [
@@ -115,6 +117,7 @@ dataset('autocompleteExamples', function () {
             ],
         ],
     ];
+
     yield 'street_with_mixed_country_results' => [
         'address_fragment' => '22 First Street Wellington',
         [

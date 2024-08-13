@@ -90,6 +90,16 @@ class Bid extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Bid::FOREIGN_KEY_NAME;
+    }
+
+    public static function generatedPdfEvent()
+    {
+        return 'run.bid';
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -128,11 +138,6 @@ class Bid extends Model
         return $this->morphMany(Validation::class, 'validatable');
     }
 
-    public static function foreignKeyName()
-    {
-        return Bid::FOREIGN_KEY_NAME;
-    }
-
     public function getFileUrlAttribute(): ?string
     {
         if (! isset($this->attributes['file_url']) || blank($this->attributes['file_url'])) {
@@ -146,11 +151,6 @@ class Bid extends Model
         }
 
         return asset($this->attributes['file_url']);
-    }
-
-    public static function generatedPdfEvent()
-    {
-        return 'run.bid';
     }
 
     public function bidFilename(): Attribute
@@ -173,6 +173,11 @@ class Bid extends Model
     {
         return $this->application->people
             ->filter->isBorrower();
+    }
+
+    public function isSent(): bool
+    {
+        return filled($this->document_sent_at);
     }
 
     protected function customerPriorities(): Attribute
@@ -198,10 +203,5 @@ class Bid extends Model
                     ),
             ]
         );
-    }
-
-    public function isSent(): bool
-    {
-        return filled($this->document_sent_at);
     }
 }

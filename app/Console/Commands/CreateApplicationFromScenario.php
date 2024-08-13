@@ -57,7 +57,7 @@ class CreateApplicationFromScenario extends Command
 
             $seeder = "\\Database\\Seeders\\Scenarios\\{$this->scenario}";
 
-            tap(new $seeder, function (SubmissionScenarioSeeder $seeder) use ($owner) {
+            tap(new $seeder(), function (SubmissionScenarioSeeder $seeder) use ($owner) {
                 $seeder->__invoke([$this->lender, User::find($owner)]);
 
                 $this->info("Created new application {$seeder->application()->guid} ({$seeder->application()->id})");

@@ -20,7 +20,7 @@ it('saves the additional package data for current payg income', function () {
         'work_allowance_net_monthly' => 444.44,
     ]));
 
-    $traveller = (new SaveIncomeAdditionalPackage)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeAdditionalPackage())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => Kinds\Income::PAYGEmployment()->value,
             'overtime_pay_monthly_net' => null,

@@ -8,22 +8,6 @@ use Tests\TestCase as TestsTestCase;
 
 class AustralianPhoneTest extends TestsTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider australianPhoneProvider
-     */
-    public function it_requires_a_valid_australian_phone(?string $phone, bool $passes, ?callable $failure = null): void
-    {
-        $rule = Validator::make(['phone' => $phone], ['phone' => new AustralianPhone]);
-
-        $this->assertSame($passes, $rule->passes());
-
-        if ($rule->fails()) {
-            $this->assertSame($failure(), $rule->errors()->get('phone')[0]);
-        }
-    }
-
     public static function australianPhoneProvider(): array
     {
         return [
@@ -78,5 +62,21 @@ class AustralianPhoneTest extends TestsTestCase
                 null,
             ],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider australianPhoneProvider
+     */
+    public function it_requires_a_valid_australian_phone(?string $phone, bool $passes, ?callable $failure = null): void
+    {
+        $rule = Validator::make(['phone' => $phone], ['phone' => new AustralianPhone()]);
+
+        $this->assertSame($passes, $rule->passes());
+
+        if ($rule->fails()) {
+            $this->assertSame($failure(), $rule->errors()->get('phone')[0]);
+        }
     }
 }

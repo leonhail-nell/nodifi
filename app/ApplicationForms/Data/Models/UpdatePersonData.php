@@ -82,7 +82,7 @@ class UpdatePersonData extends Data
             marital_status: $request->optional('personalDetails.maritalStatus'),
             number_of_dependants: $request->optional(
                 'dependants.numberOfDependants',
-                fn ($val) => intval($val)
+                fn ($val) => (int) $val
             ),
             age_of_dependants: $request->has('dependants.ageOfDependants')
                 ? (collect($request->input('dependants.ageOfDependants'))->pluck('age')->join(',') ?: null)
@@ -122,19 +122,19 @@ class UpdatePersonData extends Data
             proof_of_age_card_state: $request->optional('idInformation.proofOfAge.state'),
             comprehensive_credit_score: $request->optional(
                 'creditInformation.comprehensiveCreditScore',
-                fn ($val) => intval($val)
+                fn ($val) => (int) $val
             ),
             one_score: $request->optional(
                 'creditInformation.oneScore',
-                fn ($val) => intval($val)
+                fn ($val) => (int) $val
             ),
             one_to_one_score: $request->optional(
                 'creditInformation.oneToOneScore',
-                fn ($val) => intval($val)
+                fn ($val) => (int) $val
             ),
             negative_data_score: $request->optional(
                 'creditInformation.negativeDataScore',
-                fn ($val) => intval($val)
+                fn ($val) => (int) $val
             ),
             credit_status: $request->optional('creditInformation.creditDefaults'),
             bankruptcy_declared_date: $request->optional(

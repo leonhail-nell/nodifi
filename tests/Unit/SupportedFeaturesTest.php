@@ -140,6 +140,7 @@ dataset('supportedFeatureProvider', function () {
         [ConnectorType::class, ConnectorTypeFeature::class],
     ] as $featureset) {
         [$model, $features] = $featureset;
+
         foreach ($features::cases() as $feature) {
             yield vsprintf('%s - %s', [
                 class_basename($model),

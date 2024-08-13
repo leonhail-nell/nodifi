@@ -42,8 +42,8 @@ readonly class Content
     private static function fromBusiness(BusinessEntityData $business, string $kindName = ''): self
     {
         $text = collect()
-            ->pushWhen($business->abn, "ABN: $business->abn")
-            ->pushWhen($business->acn, "ACN: $business->acn")
+            ->pushWhen($business->abn, "ABN: {$business->abn}")
+            ->pushWhen($business->acn, "ACN: {$business->acn}")
             ->join('<br/>');
 
         return new self(

@@ -21,159 +21,6 @@ use Tests\TenantedTestCase;
  */
 class RequirementTest extends TenantedTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider personRequirementCategoryProvider
-     *
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
-     */
-    public function it_correctly_resolves_person_requirement_name_category_and_prefix(
-        string $requirement,
-        string $name,
-        string $category,
-    ) {
-        $person = Person::factory()
-            ->withoutIdentification()
-            ->for(Application::factory()->has(Loan::factory()))
-            ->create();
-
-        tap($requirement::make($person), function (Requirement $requirement) use ($name, $category) {
-            $this->assertSame($name, $requirement->name());
-            $this->assertSame($category, $requirement->category());
-            $this->assertFalse($requirement->requiresDocuments());
-        });
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider assetRequirementCategoryProvider
-     *
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
-     */
-    public function it_correctly_resolves_asset_requirement_name_and_category(
-        string $requirement,
-        string $name,
-        string $category,
-    ) {
-        $asset = Asset::factory()->create();
-
-        tap($requirement::make($asset), function (Requirement $requirement) use ($name, $category) {
-            $this->assertSame($name, $requirement->name());
-            $this->assertSame($category, $requirement->category());
-            $this->assertFalse($requirement->requiresDocuments());
-        });
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider requiredPersonProvider
-     *
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
-     */
-    public function it_returns_keys_when_person_documents_are_required(
-        string $requirement,
-        callable $person,
-        string $languageKey,
-        string $prefix,
-    ) {
-        $person = $person();
-
-        tap($requirement::make($person, primaryPerson: $person), function (Requirement $requirement) use ($languageKey, $prefix) {
-            $label = __("supportingDocuments.label.{$languageKey}");
-
-            $this->assertTrue(
-                $requirement->requirements()->where(fn (RequiredDocument $document) => $document->label() === $label)->isNotEmpty()
-            );
-
-            $this->assertTrue($requirement->requiresDocuments());
-
-            $this->assertEqualsCanonicalizing([
-                'upload_prefix' => __($prefix, [
-                    'person' => $requirement->owner->id,
-                ]),
-                'description' => __("supportingDocuments.description.{$languageKey}"),
-                'paths' => [],
-            ], $requirement->toArray()[$label]);
-        });
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider requiredAssetProvider
-     *
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
-     */
-    public function it_returns_keys_when_asset_documents_are_required(
-        string $requirement,
-        callable $asset,
-        string $languageKey,
-        string $prefix,
-    ) {
-        $asset = $asset();
-
-        tap($requirement::make($asset), function (Requirement $requirement) use ($languageKey, $prefix) {
-            $label = __("supportingDocuments.label.{$languageKey}");
-
-            $this->assertTrue(
-                $requirement->requirements()->where(fn (RequiredDocument $document) => $document->label() === $label)->isNotEmpty()
-            );
-
-            $this->assertEqualsCanonicalizing([
-                'upload_prefix' => __($prefix, [
-                    'asset' => $requirement->owner->id,
-                ]),
-                'description' => __("supportingDocuments.description.{$languageKey}"),
-                'paths' => [],
-            ], $requirement->toArray()[$label]);
-        });
-    }
-
-    /**
-     *  @test
-     *
-     *  @dataProvider omissionPersonProvider
-     *
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
-     */
-    public function it_omits_keys_when_person_documents_are_not_required(
-        string $requirement,
-        callable $person,
-        string $languageKey,
-    ) {
-        $label = __("supportingDocuments.label.{$languageKey}");
-
-        tap($requirement::make($person = $person(), primaryPerson: $person), function (Requirement $requirement) use ($label) {
-            $this->assertFalse($requirement->requirements()->has($label));
-
-            $this->assertArrayNotHasKey($label, $requirement->toArray());
-        });
-    }
-
-    /**
-     *  @test
-     *
-     *  @dataProvider omissionAssetProvider
-     *
-     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
-     */
-    public function it_omits_keys_when_asset_documents_are_not_required(
-        string $requirement,
-        callable $asset,
-        string $languageKey,
-    ) {
-        $label = __("supportingDocuments.label.{$languageKey}");
-
-        tap($requirement::make($asset = $asset()), function (Requirement $requirement) use ($label) {
-            $this->assertFalse($requirement->requirements()->has($label));
-
-            $this->assertArrayNotHasKey($label, $requirement->toArray());
-        });
-    }
-
     public static function requiredPersonProvider(): iterable
     {
         // Bank statements
@@ -532,5 +379,158 @@ class RequirementTest extends TenantedTestCase
                 'proof_of_property',
             ],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider personRequirementCategoryProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_correctly_resolves_person_requirement_name_category_and_prefix(
+        string $requirement,
+        string $name,
+        string $category,
+    ) {
+        $person = Person::factory()
+            ->withoutIdentification()
+            ->for(Application::factory()->has(Loan::factory()))
+            ->create();
+
+        tap($requirement::make($person), function (Requirement $requirement) use ($name, $category) {
+            $this->assertSame($name, $requirement->name());
+            $this->assertSame($category, $requirement->category());
+            $this->assertFalse($requirement->requiresDocuments());
+        });
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider assetRequirementCategoryProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_correctly_resolves_asset_requirement_name_and_category(
+        string $requirement,
+        string $name,
+        string $category,
+    ) {
+        $asset = Asset::factory()->create();
+
+        tap($requirement::make($asset), function (Requirement $requirement) use ($name, $category) {
+            $this->assertSame($name, $requirement->name());
+            $this->assertSame($category, $requirement->category());
+            $this->assertFalse($requirement->requiresDocuments());
+        });
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider requiredPersonProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_returns_keys_when_person_documents_are_required(
+        string $requirement,
+        callable $person,
+        string $languageKey,
+        string $prefix,
+    ) {
+        $person = $person();
+
+        tap($requirement::make($person, primaryPerson: $person), function (Requirement $requirement) use ($languageKey, $prefix) {
+            $label = __("supportingDocuments.label.{$languageKey}");
+
+            $this->assertTrue(
+                $requirement->requirements()->where(fn (RequiredDocument $document) => $document->label() === $label)->isNotEmpty()
+            );
+
+            $this->assertTrue($requirement->requiresDocuments());
+
+            $this->assertEqualsCanonicalizing([
+                'upload_prefix' => __($prefix, [
+                    'person' => $requirement->owner->id,
+                ]),
+                'description' => __("supportingDocuments.description.{$languageKey}"),
+                'paths' => [],
+            ], $requirement->toArray()[$label]);
+        });
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider requiredAssetProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_returns_keys_when_asset_documents_are_required(
+        string $requirement,
+        callable $asset,
+        string $languageKey,
+        string $prefix,
+    ) {
+        $asset = $asset();
+
+        tap($requirement::make($asset), function (Requirement $requirement) use ($languageKey, $prefix) {
+            $label = __("supportingDocuments.label.{$languageKey}");
+
+            $this->assertTrue(
+                $requirement->requirements()->where(fn (RequiredDocument $document) => $document->label() === $label)->isNotEmpty()
+            );
+
+            $this->assertEqualsCanonicalizing([
+                'upload_prefix' => __($prefix, [
+                    'asset' => $requirement->owner->id,
+                ]),
+                'description' => __("supportingDocuments.description.{$languageKey}"),
+                'paths' => [],
+            ], $requirement->toArray()[$label]);
+        });
+    }
+
+    /**
+     *  @test
+     *
+     *  @dataProvider omissionPersonProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_omits_keys_when_person_documents_are_not_required(
+        string $requirement,
+        callable $person,
+        string $languageKey,
+    ) {
+        $label = __("supportingDocuments.label.{$languageKey}");
+
+        tap($requirement::make($person = $person(), primaryPerson: $person), function (Requirement $requirement) use ($label) {
+            $this->assertFalse($requirement->requirements()->has($label));
+
+            $this->assertArrayNotHasKey($label, $requirement->toArray());
+        });
+    }
+
+    /**
+     *  @test
+     *
+     *  @dataProvider omissionAssetProvider
+     *
+     * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
+     */
+    public function it_omits_keys_when_asset_documents_are_not_required(
+        string $requirement,
+        callable $asset,
+        string $languageKey,
+    ) {
+        $label = __("supportingDocuments.label.{$languageKey}");
+
+        tap($requirement::make($asset = $asset()), function (Requirement $requirement) use ($label) {
+            $this->assertFalse($requirement->requirements()->has($label));
+
+            $this->assertArrayNotHasKey($label, $requirement->toArray());
+        });
     }
 }

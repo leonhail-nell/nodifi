@@ -15,7 +15,7 @@ uses(TenantedTestCase::class)
 
 it('maps enquiry data correctly', function (
 ) {
-    $enquiryData = EnquiryData::from(new FakeEquifaxApplyRequest);
+    $enquiryData = EnquiryData::from(new FakeEquifaxApplyRequest());
     expect($enquiryData)
         ->individual->toBeInstanceOf(IndividualData::class)
         ->and($enquiryData->enquiry)

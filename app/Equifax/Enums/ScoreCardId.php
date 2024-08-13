@@ -76,21 +76,6 @@ enum ScoreCardId: string
         };
     }
 
-    public function toInterfaceScoreCard(): InterfaceScoreCard
-    {
-        return match ($this) {
-            self::ConsumerCommercialOneScore => InterfaceScoreCard::OneScore,
-            self::ConsumerCommercialComprehensive => InterfaceScoreCard::Comprehensive,
-            self::ConsumerCommercialNegative => InterfaceScoreCard::Negative,
-            self::ConsumerCommercialVeda => InterfaceScoreCard::Veda,
-            self::CommercialConsumerComprehensive => InterfaceScoreCard::Comprehensive,
-            self::CommercialConsumerNegative => InterfaceScoreCard::Negative,
-            self::CommercialConsumerVeda => InterfaceScoreCard::Veda,
-            self::ConsumerCommercialBehaviouralOneScore => InterfaceScoreCard::OneScore,
-            default => InterfaceScoreCard::Comprehensive,
-        };
-    }
-
     protected static function resolveConsumerCommercialFromScorecard(InterfaceScoreCard $scorecard): self
     {
         return match ($scorecard) {
@@ -108,6 +93,21 @@ enum ScoreCardId: string
             InterfaceScoreCard::Comprehensive => self::CommercialConsumerComprehensive,
             InterfaceScoreCard::Negative => self::CommercialConsumerNegative,
             InterfaceScoreCard::Veda => self::CommercialConsumerVeda,
+        };
+    }
+
+    public function toInterfaceScoreCard(): InterfaceScoreCard
+    {
+        return match ($this) {
+            self::ConsumerCommercialOneScore => InterfaceScoreCard::OneScore,
+            self::ConsumerCommercialComprehensive => InterfaceScoreCard::Comprehensive,
+            self::ConsumerCommercialNegative => InterfaceScoreCard::Negative,
+            self::ConsumerCommercialVeda => InterfaceScoreCard::Veda,
+            self::CommercialConsumerComprehensive => InterfaceScoreCard::Comprehensive,
+            self::CommercialConsumerNegative => InterfaceScoreCard::Negative,
+            self::CommercialConsumerVeda => InterfaceScoreCard::Veda,
+            self::ConsumerCommercialBehaviouralOneScore => InterfaceScoreCard::OneScore,
+            default => InterfaceScoreCard::Comprehensive,
         };
     }
 }

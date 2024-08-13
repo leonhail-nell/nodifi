@@ -48,57 +48,6 @@ class UpdateBrandForTenantTest extends TestCase
         parent::tearDown();
     }
 
-    /** @test */
-    public function it_updates_a_tenant()
-    {
-        $this
-            ->artisan('tenants:update-brand onlineloans #000000 #bbbbbb #ffffff')
-            ->expectsQuestion('For which tenant do you need to update the brand?', $this->tenant->id)
-            ->assertExitCode(0);
-
-        tap($this->tenant->fresh(), function (Tenant $tenant) {
-            $this->assertEquals('onlineloans', data_get($tenant, 'theme.logo'));
-            $this->assertEquals('#000000', data_get($tenant, 'theme.primary_colour'));
-            $this->assertEquals('#bbbbbb', data_get($tenant, 'theme.secondary_colour'));
-            $this->assertEquals('#ffffff', data_get($tenant, 'theme.tertiary_colour'));
-        });
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider itErrorsWhenInvalidProvider
-     */
-    public function it_errors_when_invalid(string $logo, string $primary, string $secondary, string $tertiary)
-    {
-        $this
-            ->artisan(sprintf('tenants:update-brand %s %s %s %s', $logo, $primary, $secondary, $tertiary))
-            ->expectsQuestion('For which tenant do you need to update the brand?', $this->tenant->id)
-            ->assertExitCode(1);
-
-        with($this->tenant->fresh(), function ($tenant) {
-            $this->assertEquals(null, data_get($tenant, 'theme'));
-        });
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider itErrorsWithInvalidArgsProvider
-     */
-    public function it_errors_with_invalid_args(string $logo, string $primary, string $secondary, string $tertiary)
-    {
-        $this->expectException(RuntimeException::class);
-
-        $this
-            ->artisan(sprintf('tenants:update-brand %s %s %s %s', $logo, $primary, $secondary, $tertiary))
-            ->expectsQuestion('For which tenant do you need to update the brand?', $this->tenant->id);
-
-        with($this->tenant->fresh(), function ($tenant) {
-            $this->assertEquals(null, data_get($tenant, 'theme'));
-        });
-    }
-
     public static function itErrorsWhenInvalidProvider(): iterable
     {
         yield [
@@ -159,5 +108,56 @@ class UpdateBrandForTenantTest extends TestCase
             '',
             '',
         ];
+    }
+
+    /** @test */
+    public function it_updates_a_tenant()
+    {
+        $this
+            ->artisan('tenants:update-brand onlineloans #000000 #bbbbbb #ffffff')
+            ->expectsQuestion('For which tenant do you need to update the brand?', $this->tenant->id)
+            ->assertExitCode(0);
+
+        tap($this->tenant->fresh(), function (Tenant $tenant) {
+            $this->assertEquals('onlineloans', data_get($tenant, 'theme.logo'));
+            $this->assertEquals('#000000', data_get($tenant, 'theme.primary_colour'));
+            $this->assertEquals('#bbbbbb', data_get($tenant, 'theme.secondary_colour'));
+            $this->assertEquals('#ffffff', data_get($tenant, 'theme.tertiary_colour'));
+        });
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider itErrorsWhenInvalidProvider
+     */
+    public function it_errors_when_invalid(string $logo, string $primary, string $secondary, string $tertiary)
+    {
+        $this
+            ->artisan(sprintf('tenants:update-brand %s %s %s %s', $logo, $primary, $secondary, $tertiary))
+            ->expectsQuestion('For which tenant do you need to update the brand?', $this->tenant->id)
+            ->assertExitCode(1);
+
+        with($this->tenant->fresh(), function ($tenant) {
+            $this->assertEquals(null, data_get($tenant, 'theme'));
+        });
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider itErrorsWithInvalidArgsProvider
+     */
+    public function it_errors_with_invalid_args(string $logo, string $primary, string $secondary, string $tertiary)
+    {
+        $this->expectException(RuntimeException::class);
+
+        $this
+            ->artisan(sprintf('tenants:update-brand %s %s %s %s', $logo, $primary, $secondary, $tertiary))
+            ->expectsQuestion('For which tenant do you need to update the brand?', $this->tenant->id);
+
+        with($this->tenant->fresh(), function ($tenant) {
+            $this->assertEquals(null, data_get($tenant, 'theme'));
+        });
     }
 }

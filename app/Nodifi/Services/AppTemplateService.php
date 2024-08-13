@@ -11,16 +11,6 @@ class AppTemplateService extends Service
 {
     protected $name = 'template';
 
-    protected function runService()
-    {
-        $application = $this->data();
-        $template = $this->paramValue();
-
-        self::makeTemplate($application, $template);
-
-        event(new Template($application, $template));
-    }
-
     /**
      * @throws \InvalidArgumentException
      */
@@ -40,5 +30,15 @@ class AppTemplateService extends Service
         $build = require $filename;
 
         $build($application);
+    }
+
+    protected function runService()
+    {
+        $application = $this->data();
+        $template = $this->paramValue();
+
+        self::makeTemplate($application, $template);
+
+        event(new Template($application, $template));
     }
 }

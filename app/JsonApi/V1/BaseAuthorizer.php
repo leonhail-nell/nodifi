@@ -20,97 +20,6 @@ class BaseAuthorizer extends AbstractAuthorizer
 
     protected $guards = ['api'];
 
-    // * PARENT ATTRIBUTES / HELPERS
-
-    protected function accessible()
-    {
-        return true;
-    }
-
-    protected function forbidden($message = null)
-    {
-        abort(403, $message ?? $this->forbiddenMessage);
-    }
-
-    protected function isGuest()
-    {
-        $isGuest = is_null($this->authUser);
-
-        return $isGuest;
-    }
-
-    protected function authUser()
-    {
-        $this->authenticate();
-
-        $this->authUser = Auth::user();
-    }
-
-    protected function hasPermission($action, $resource, $record = null, $request = null)
-    {
-        $action = ($action == 'index') ? 'read' : $action;
-
-        if ($record) {
-            $hasPermission = $this->hasRecordPermission($record, $action, $resource);
-        } else {
-            $hasPermission = $this->checkPermissions($action, $resource);
-        }
-
-        if ($hasPermission && in_array($action, ['create', 'update'])) {
-            $this->checkAttributesPermissions($request, $action, $resource);
-        }
-
-        return $hasPermission ? $this->accessible() : $this->forbidden();
-    }
-
-    /**
-     * note:
-     * * DEFAULT: Specific records can only be accessed by admins, forbidden access to guests
-     * * this function MUST be overwritten if a record should be given access to a user.
-     *
-     * * By default, if a user doesn't have 'action' permission on resource, show forbidden.
-     */
-    protected function hasRecordPermission($record, $action, $resource)
-    {
-        $hasResourcePermission = $this->checkPermissions($action, $resource);
-
-        return $hasResourcePermission ? $this->checkPermissions($action, $resource, 'all') : $this->forbidden();
-    }
-
-    protected function checkAttributesPermissions($request, $action, $resource)
-    {
-        // - TEMPORARY LOGIC. Convert to be database driven.
-        $guardedAttrs = config("api.guarded-attributes.$resource.$action") ?? [];
-
-        [$attributes, $exempted] = array_pad($guardedAttrs, 2, null);
-
-        $requestAttrs = $request->input()['data']['attributes'] ?? null;
-
-        if (is_null($attributes) || is_null($requestAttrs) ||
-             (! empty($exempted) && $hasPermission = $this->checkPermissions($action, $resource, $exempted))
-        ) {
-            return $this->accessible();
-        }
-
-        foreach ($attributes as $name) {
-            if (array_key_exists($name, $requestAttrs)) {
-                $this->forbidden("$this->forbiddenMessage. Cannot update attribute. [$name]");
-            }
-        }
-    }
-
-    protected function checkPermissions($actions, $resources, $levels = null)
-    {
-        return $this->isGuest() ?
-                $this->hasBasePermissions($actions, $resources, $levels) :
-                $this->authUser->hasPermission($actions, $resources, $levels);
-    }
-
-    protected function hasBasePermissions($actions, $resources, $levels = null)
-    {
-        return Resources::hasBasePermissions($actions, $resources, $levels);
-    }
-
     /**
      * NOTE:
      * * BELOW ARE REQUIRED ABSTRACT CLASSES.
@@ -255,5 +164,96 @@ class BaseAuthorizer extends AbstractAuthorizer
         }
 
         throw new AuthenticationException('Unauthenticated.', $this->guards);
+    }
+
+    // * PARENT ATTRIBUTES / HELPERS
+
+    protected function accessible()
+    {
+        return true;
+    }
+
+    protected function forbidden($message = null)
+    {
+        abort(403, $message ?? $this->forbiddenMessage);
+    }
+
+    protected function isGuest()
+    {
+        $isGuest = is_null($this->authUser);
+
+        return $isGuest;
+    }
+
+    protected function authUser()
+    {
+        $this->authenticate();
+
+        $this->authUser = Auth::user();
+    }
+
+    protected function hasPermission($action, $resource, $record = null, $request = null)
+    {
+        $action = ($action == 'index') ? 'read' : $action;
+
+        if ($record) {
+            $hasPermission = $this->hasRecordPermission($record, $action, $resource);
+        } else {
+            $hasPermission = $this->checkPermissions($action, $resource);
+        }
+
+        if ($hasPermission && in_array($action, ['create', 'update'])) {
+            $this->checkAttributesPermissions($request, $action, $resource);
+        }
+
+        return $hasPermission ? $this->accessible() : $this->forbidden();
+    }
+
+    /**
+     * note:
+     * * DEFAULT: Specific records can only be accessed by admins, forbidden access to guests
+     * * this function MUST be overwritten if a record should be given access to a user.
+     *
+     * * By default, if a user doesn't have 'action' permission on resource, show forbidden.
+     */
+    protected function hasRecordPermission($record, $action, $resource)
+    {
+        $hasResourcePermission = $this->checkPermissions($action, $resource);
+
+        return $hasResourcePermission ? $this->checkPermissions($action, $resource, 'all') : $this->forbidden();
+    }
+
+    protected function checkAttributesPermissions($request, $action, $resource)
+    {
+        // - TEMPORARY LOGIC. Convert to be database driven.
+        $guardedAttrs = config("api.guarded-attributes.{$resource}.{$action}") ?? [];
+
+        [$attributes, $exempted] = array_pad($guardedAttrs, 2, null);
+
+        $requestAttrs = $request->input()['data']['attributes'] ?? null;
+
+        if (is_null($attributes) || is_null($requestAttrs) ||
+             (! empty($exempted) && $hasPermission = $this->checkPermissions($action, $resource, $exempted))
+        ) {
+            return $this->accessible();
+        }
+
+        foreach ($attributes as $name) {
+            if (array_key_exists($name, $requestAttrs)) {
+                $this->forbidden("{$this->forbiddenMessage}. Cannot update attribute. [{$name}]");
+            }
+        }
+    }
+
+    protected function checkPermissions($actions, $resources, $levels = null)
+    {
+        return $this->isGuest() ?
+                $this->hasBasePermissions($actions, $resources, $levels) :
+                $this->authUser->hasPermission($actions, $resources, $levels);
+    }
+
+    protected function hasBasePermissions($actions, $resources, $levels = null)
+    {
+        return Resources::hasBasePermissions($actions, $resources, $levels);
     }
 }

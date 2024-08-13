@@ -16,13 +16,15 @@ class CommonHelpers
         $limit = is_null($limit) ? count($data) : min(count($data), $limit);
 
         if ($min > $limit) {
-            Console::alert("Min - $min cannot be greater than limit - $limit (CommonHelpers::randomize())");
+            Console::alert("Min - {$min} cannot be greater than limit - {$limit} (CommonHelpers::randomize())");
+
             exit();
         }
 
         $count = mt_rand($min, $limit);
 
         $randomData = [];
+
         while ($count > 0) {
             $randIdx = mt_rand(0, count($data) - 1);
 
@@ -52,9 +54,10 @@ class CommonHelpers
     public static function buildParams($data)
     {
         $parameters = [];
+
         foreach ($data as $param => $args) {
             $args = self::parseArgs($args);
-            $parameters[] = "$param=$args";
+            $parameters[] = "{$param}={$args}";
         }
 
         return implode('&', $parameters);
@@ -65,6 +68,7 @@ class CommonHelpers
         $arrArgs = explode(',', $args);
 
         $formattedArgs = [];
+
         foreach ($arrArgs as $value) {
             $formattedArgs[] = urlencode($value);
         }
@@ -164,6 +168,7 @@ class CommonHelpers
     {
         if (! $staticIdSeeder && config('app.env') === 'production') {
             Console::alert('Cannot truncate in production!!');
+
             exit();
         }
 

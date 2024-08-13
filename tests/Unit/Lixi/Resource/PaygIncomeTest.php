@@ -110,7 +110,7 @@ it('calculates gross annual income', function () {
 });
 
 it('handles null income inputs', function (string $method, string $field) {
-    $income = new Income;
+    $income = new Income();
 
     expect($income->{$method}())->toBe(0.00);
 
@@ -121,8 +121,12 @@ it('handles null income inputs', function (string $method, string $field) {
 
 dataset('nullIncomeInputProvider', function () {
     yield 'Work allowance' => ['netMonthlyWorkAllowance', 'work_allowance_net_monthly'];
+
     yield 'Salary' => ['netMonthlyAmount', 'net_monthly_amount'];
+
     yield 'Bonus' => ['netMonthlyBonus', 'bonus_monthly_net'];
+
     yield 'Commission' => ['netMonthlyCommission', 'commission_monthly_net'];
+
     yield 'Overtime' => ['netMonthlyOvertime', 'commission_monthly_net'];
 });

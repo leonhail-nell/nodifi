@@ -19,7 +19,7 @@ class CurrentAddress extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct([
-            'mailingAsResidential' => boolval($parameters['mailingAsResidential'] ?? null),
+            'mailingAsResidential' => (bool) ($parameters['mailingAsResidential'] ?? null),
             'residentialStatus' => ResidentialStatus::tryFrom($parameters['residentialStatus'] ?? null),
             'timeAtAddressInMonths' => (int) ($parameters['timeAtAddressInMonths'] ?? 0),
         ]);

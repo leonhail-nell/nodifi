@@ -82,6 +82,11 @@ class LenderSubmission extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
     * ****************************************
     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -144,11 +149,6 @@ class LenderSubmission extends Model
     public function getCasts()
     {
         return $this->casts;
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 
     public function setExternalDataAttribute($value)

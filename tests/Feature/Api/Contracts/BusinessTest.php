@@ -98,6 +98,8 @@ it('sets valid for cash flow forecast available enum values', function (?string 
 
 dataset('booleanDataProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });

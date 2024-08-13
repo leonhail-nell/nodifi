@@ -38,19 +38,23 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
         // Get all types for this rule, then check if the resource has one of those types.
         $kinds = Kind::whereIn('id', $allKinds)->get();
         $resourceKind = false;
+
         foreach ($kinds as $kind) {
             if ($kind->id === $resource->kind_id) {
                 $resourceKind = $kind;
+
                 break;
             }
         }
 
         $this->message = 'Validation passed.';
         $field = $validation_rule->field->name;
+
         // If the resource has the kind, check to see if the field is set.
         if ($resourceKind) {
             if (in_array($resourceKind->id, $kindsRequired)) {
                 $assertField = (! isset($resource->$field) || $resource->$field === '') ? true : false;
+
                 if ($assertField) {
                     $this->message = $this->makeMessage(false, "{$validation_rule->resource} of kind '{$resourceKind->name}' require the field '{$field}'.");
 
@@ -60,6 +64,7 @@ class RequiredByKindsValidator extends Validator implements ValidatorInterface
         } else {
             $kind = Kind::find($resource->kind_id)->name ?? null;
             $assertField = (! isset($resource->$field) || $resource->$field === '') ? true : false;
+
             if (! $assertField) {
                 $this->message = $this->makeMessage(false, "The field '{$field}' must be null for {$validation_rule->resource} of kind '{$kind}'");
 

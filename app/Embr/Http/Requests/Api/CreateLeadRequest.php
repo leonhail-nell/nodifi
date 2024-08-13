@@ -22,6 +22,26 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;
 
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
+            $builder->resolve(static::class);
+
+            $builder->body('first_name')->example('Jane');
+            $builder->body('last_name')->example('Smith');
+            $builder->body('mobile')->example('0423 456 789');
+            $builder->body('email')->example('doc.brown@october1985.test');
+            $builder->body('city')->example('Netley');
+            $builder->body('state')->example('South Australia');
+            $builder->body('postcode')->string()->example('5037');
+            $builder->body('vehicle_make')->example('DeLorean')->optional();
+            $builder->body('vehicle_model')->example('DMC-12')->optional();
+            $builder->body('vehicle_type')->example('')->optional();
+            $builder->body('borrow_amount')->example(50000);
+            $builder->body('submission_ip')->example('127.0.0.1');
+        });
+    }
+
     public function rules(): array
     {
         return [
@@ -45,7 +65,7 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
             'mobile' => [
                 'required',
                 'string',
-                new MobilePhone,
+                new MobilePhone(),
             ],
             'city' => [
                 'required',
@@ -123,25 +143,5 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
     public function dto(): LeadData
     {
         return LeadData::fromCreateLeadRequest($this);
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
-            $builder->resolve(static::class);
-
-            $builder->body('first_name')->example('Jane');
-            $builder->body('last_name')->example('Smith');
-            $builder->body('mobile')->example('0423 456 789');
-            $builder->body('email')->example('doc.brown@october1985.test');
-            $builder->body('city')->example('Netley');
-            $builder->body('state')->example('South Australia');
-            $builder->body('postcode')->string()->example('5037');
-            $builder->body('vehicle_make')->example('DeLorean')->optional();
-            $builder->body('vehicle_model')->example('DMC-12')->optional();
-            $builder->body('vehicle_type')->example('')->optional();
-            $builder->body('borrow_amount')->example(50000);
-            $builder->body('submission_ip')->example('127.0.0.1');
-        });
     }
 }

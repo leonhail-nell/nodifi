@@ -46,16 +46,6 @@ class BalloonPayment extends PlentiSubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'balloonPaymentAmount' => (string) $this->balloonPaymentAmount->toInteger(),
-            'customerReason' => (string) $this->customerReason,
-            'customerReasonExplanation' => (string) $this->customerReasonExplanation,
-            'customerPaidMethodWhenLoanDue' => (string) $this->customerPaidMethodWhenLoanDue,
-        ]);
-    }
-
     private static function balloonPaymentPercentage(Loan $loan): int
     {
         $loanTerm = min($loan->lender_submission_fields->termMonths, 60);
@@ -77,5 +67,15 @@ class BalloonPayment extends PlentiSubmitApplicationRequest
         }
 
         return 35;
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'balloonPaymentAmount' => (string) $this->balloonPaymentAmount->toInteger(),
+            'customerReason' => (string) $this->customerReason,
+            'customerReasonExplanation' => (string) $this->customerReasonExplanation,
+            'customerPaidMethodWhenLoanDue' => (string) $this->customerPaidMethodWhenLoanDue,
+        ]);
     }
 }

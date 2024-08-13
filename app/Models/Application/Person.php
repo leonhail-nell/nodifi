@@ -240,6 +240,11 @@ class Person extends Model implements FamResource, Nameable
         'commercial_role' => 'string',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Person::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -408,11 +413,6 @@ class Person extends Model implements FamResource, Nameable
         return $this->morphToMany(Calculator::class, 'calculatable');
     }
 
-    public static function foreignKeyName()
-    {
-        return Person::FOREIGN_KEY_NAME;
-    }
-
     public function scopeOrphaned(Builder $query)
     {
         $query->whereDoesntHave('parentParts');
@@ -562,13 +562,6 @@ class Person extends Model implements FamResource, Nameable
         return $this->liabilities->filter->isUnsecuredPersonalLoan()->isNotEmpty();
     }
 
-    protected function previousEmployment(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isPrevious() && $income->isEmployed())->first(),
-        );
-    }
-
     public function isSpouse(): bool
     {
         return $this->isNonPrimaryApplicant() && in_array($this->marital_status, [
@@ -612,16 +605,6 @@ class Person extends Model implements FamResource, Nameable
         return $this->parentParts->contains('kind_id', Kinds\Part::partner());
     }
 
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderPerson => LenderPerson::fromLenderField($attributes),
-            set: fn (LenderPerson|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
-    }
-
     public function isUnemployed(): bool
     {
         return $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->isNotEmpty();
@@ -655,13 +638,6 @@ class Person extends Model implements FamResource, Nameable
         return $this->parentParts?->contains('kind_id', Kinds\Part::guarantor());
     }
 
-    protected function currentUnemployedIncome(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->first(),
-        );
-    }
-
     public function hasAssetsOrLiabilities(): bool
     {
         return $this->assets->isNotEmpty() || $this->liabilities->isNotEmpty();
@@ -670,6 +646,37 @@ class Person extends Model implements FamResource, Nameable
     public function ownsProperty(): bool
     {
         return $this->assets->filter->isProperty()->isNotEmpty();
+    }
+
+    public function hasThreeYearsEmployment(): bool
+    {
+        return $this->incomes
+            ->filter->isEmployed()
+            ->sum(fn ($income) => $income->years) >= 3;
+    }
+
+    protected function previousEmployment(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isPrevious() && $income->isEmployed())->first(),
+        );
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderPerson => LenderPerson::fromLenderField($attributes),
+            set: fn (LenderPerson|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
+    }
+
+    protected function currentUnemployedIncome(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->incomes->filter(fn (Income $income) => $income->isCurrent() && ! $income->isEmployed())->first(),
+        );
     }
 
     protected function currentAddress(): Attribute
@@ -682,13 +689,6 @@ class Person extends Model implements FamResource, Nameable
                 ->first()
                 ?->address
         );
-    }
-
-    public function hasThreeYearsEmployment(): bool
-    {
-        return $this->incomes
-            ->filter->isEmployed()
-            ->sum(fn ($income) => $income->years) >= 3;
     }
 
     protected function bankruptcyClaimed(): Attribute

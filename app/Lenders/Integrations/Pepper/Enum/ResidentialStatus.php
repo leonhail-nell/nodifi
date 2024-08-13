@@ -46,11 +46,6 @@ class ResidentialStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiResidentialSituation::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -64,5 +59,10 @@ class ResidentialStatus extends Enum implements Nodifiable
             'rentFree' => 'RentFree',
             'renter' => 'Renter',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiResidentialSituation::class;
     }
 }

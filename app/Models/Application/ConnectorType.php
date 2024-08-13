@@ -63,11 +63,6 @@ class ConnectorType extends Model
         'active' => 'boolean',
     ];
 
-    public function lender(): BelongsTo
-    {
-        return $this->belongsTo(Lender::class);
-    }
-
     /**
      * @param  \App\Models\Application\LenderQuoteAlgorithm|string  $lenderQuoteAlgorithm
      */
@@ -78,6 +73,11 @@ class ConnectorType extends Model
             : LenderQuoteAlgorithm::firstWhere('slug', $lenderQuoteAlgorithm);
 
         return $lenderQuoteAlgorithm->lenderSubmissionConnectorType ?? null;
+    }
+
+    public function lender(): BelongsTo
+    {
+        return $this->belongsTo(Lender::class);
     }
 
     public function scopeActive(Builder $query): void

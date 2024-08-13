@@ -29,15 +29,15 @@ class Frequency extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiFrequency::class;
-    }
-
     protected static function values(): array
     {
         return [
             'monthly' => 'Monthly',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiFrequency::class;
     }
 }

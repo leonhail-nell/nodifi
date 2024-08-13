@@ -30,6 +30,64 @@ class LenderQuoteTest extends TenantedTestCase
 {
     use MocksGuzzle;
 
+    public static function incomeProvider(): iterable
+    {
+        yield 'Unemployed - Centrelink' => [fn () => IncomeKind::childCareBenefit()];
+
+        yield 'Unemployed - Investment' => [fn () => IncomeKind::otherInvestment()];
+
+        yield 'Unemployed - Child Support' => [fn () => IncomeKind::childSupport()];
+
+        yield 'Unemployed - Other Income' => [fn () => IncomeKind::otherIncome()];
+    }
+
+    public static function lenderProvider(): iterable
+    {
+        yield 'Money Place' => ['api-money-place', 'money-place-response-consumer-individual', [
+            'base-rate' => 0,
+            'customer-rate' => 8.74,
+            'term-in-months' => 60,
+            'monthly-payment' => 742.56,
+            'bank-fees' => 0,
+            'broker-fee' => 990,
+            'naf' => 35990,
+            'account-fee' => 0,
+        ]];
+
+        yield 'Society One' => ['api-personal-society-one', 'society-one-response-consumer-individual', [
+            'base-rate' => 0,
+            'customer-rate' => 11.99,
+            'term-in-months' => 36,
+            'monthly-payment' => 1943.98,
+            'bank-fees' => 0,
+            'broker-fee' => 300,
+            'naf' => 32300,
+            'account-fee' => 0,
+        ]];
+
+        yield 'Now Finance' => ['api-personal-now-finance', 'now-finance-response-consumer-individual', [
+            'base-rate' => 0,
+            'customer-rate' => 11.99,
+            'term-in-months' => 36,
+            'monthly-payment' => 934.72,
+            'bank-fees' => 0,
+            'broker-fee' => 1650,
+            'naf' => 33650,
+            'account-fee' => 0,
+        ]];
+
+        yield 'Plenti' => ['api-personal-plenti', 'plenti-response-consumer-individual', [
+            'base-rate' => 11.99,
+            'customer-rate' => 11.99,
+            'term-in-months' => 36,
+            'monthly-payment' => 917.33,
+            'bank-fees' => 700,
+            'broker-fee' => 0,
+            'naf' => 32000,
+            'account-fee' => 9,
+        ]];
+    }
+
     /**
      * @test
      *
@@ -353,60 +411,5 @@ class LenderQuoteTest extends TenantedTestCase
                 $this->assertSame('No', data_get($json, 'quotable'));
             })
             ->assertOk();
-    }
-
-    public static function incomeProvider(): iterable
-    {
-        yield 'Unemployed - Centrelink' => [fn () => IncomeKind::childCareBenefit()];
-        yield 'Unemployed - Investment' => [fn () => IncomeKind::otherInvestment()];
-        yield 'Unemployed - Child Support' => [fn () => IncomeKind::childSupport()];
-        yield 'Unemployed - Other Income' => [fn () => IncomeKind::otherIncome()];
-    }
-
-    public static function lenderProvider(): iterable
-    {
-        yield 'Money Place' => ['api-money-place', 'money-place-response-consumer-individual', [
-            'base-rate' => 0,
-            'customer-rate' => 8.74,
-            'term-in-months' => 60,
-            'monthly-payment' => 742.56,
-            'bank-fees' => 0,
-            'broker-fee' => 990,
-            'naf' => 35990,
-            'account-fee' => 0,
-        ]];
-
-        yield 'Society One' => ['api-personal-society-one', 'society-one-response-consumer-individual', [
-            'base-rate' => 0,
-            'customer-rate' => 11.99,
-            'term-in-months' => 36,
-            'monthly-payment' => 1943.98,
-            'bank-fees' => 0,
-            'broker-fee' => 300,
-            'naf' => 32300,
-            'account-fee' => 0,
-        ]];
-
-        yield 'Now Finance' => ['api-personal-now-finance', 'now-finance-response-consumer-individual', [
-            'base-rate' => 0,
-            'customer-rate' => 11.99,
-            'term-in-months' => 36,
-            'monthly-payment' => 934.72,
-            'bank-fees' => 0,
-            'broker-fee' => 1650,
-            'naf' => 33650,
-            'account-fee' => 0,
-        ]];
-
-        yield 'Plenti' => ['api-personal-plenti', 'plenti-response-consumer-individual', [
-            'base-rate' => 11.99,
-            'customer-rate' => 11.99,
-            'term-in-months' => 36,
-            'monthly-payment' => 917.33,
-            'bank-fees' => 700,
-            'broker-fee' => 0,
-            'naf' => 32000,
-            'account-fee' => 9,
-        ]];
     }
 }

@@ -68,6 +68,19 @@ class IncomeType extends Enum implements Nodifiable
         ];
     }
 
+    protected static function values(): array
+    {
+        return [
+            'centrelink' => 'Centrelink',
+            'dividends' => 'Dividends',
+            'other' => 'Other',
+            'pension' => 'Pension',
+            'rental' => 'Rental',
+            'salary' => 'Salary',
+            'superannuation' => 'Superannuation',
+        ];
+    }
+
     public function nodifiEnum(): string
     {
         return NodifiIncome::class;
@@ -81,18 +94,5 @@ class IncomeType extends Enum implements Nodifiable
             static::dividends(),
             static::other(),
         ]);
-    }
-
-    protected static function values(): array
-    {
-        return [
-            'centrelink' => 'Centrelink',
-            'dividends' => 'Dividends',
-            'other' => 'Other',
-            'pension' => 'Pension',
-            'rental' => 'Rental',
-            'salary' => 'Salary',
-            'superannuation' => 'Superannuation',
-        ];
     }
 }

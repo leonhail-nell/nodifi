@@ -217,6 +217,11 @@ class Loan extends Model
         'bank_fees_financed' => 'string',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Loan::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -285,11 +290,6 @@ class Loan extends Model
         return $this->morphMany(Part::class, 'parent_partable');
     }
 
-    public static function foreignKeyName()
-    {
-        return Loan::FOREIGN_KEY_NAME;
-    }
-
     public function getTargetPrefixAttribute(): string
     {
         return $this->application->targetField();
@@ -354,16 +354,6 @@ class Loan extends Model
             ),
             sprintf('to%s', $this->actual_payment_frequency ?? 'Monthly'),
         ]) : 0;
-    }
-
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderLoan => LenderLoan::fromLenderField($attributes),
-            set: fn (LenderLoan|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
     }
 
     public function hasBankDetails(): bool
@@ -438,6 +428,16 @@ class Loan extends Model
             ->isNotEmpty();
     }
 
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderLoan => LenderLoan::fromLenderField($attributes),
+            set: fn (LenderLoan|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
+    }
+
     protected function totalCommissions(): Attribute
     {
         return Attribute::make(
@@ -454,14 +454,14 @@ class Loan extends Model
         return Attribute::make(
             get: function () {
                 Log::warning('`Something is getting `actual_naf`: {backtrace}', [
-                    'backtrace' => (new Exception)->getTraceAsString(),
+                    'backtrace' => (new Exception())->getTraceAsString(),
                 ]);
 
                 return $this->actual_total_amount_financed;
             },
             set: function (?float $actualNaf) {
                 Log::warning('`Something is setting `actual_naf`: {backtrace}', [
-                    'backtrace' => (new Exception)->getTraceAsString(),
+                    'backtrace' => (new Exception())->getTraceAsString(),
                 ]);
 
                 $this->update([

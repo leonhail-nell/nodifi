@@ -11,6 +11,14 @@ use Spatie\Enum\Phpunit\EnumAssertions;
  */
 class NowFinanceLookupTest extends Lookup
 {
+    public static function lenderLookupProvider(): array
+    {
+        return [
+            'billing_frequency' => ['billing_frequency', BillingFrequency::class],
+            'loan_purpose' => ['loan_purpose', LoanPurpose::class],
+        ];
+    }
+
     /**
      * @test
      *
@@ -21,13 +29,5 @@ class NowFinanceLookupTest extends Lookup
         foreach ($this->lookup($key) as $nodifi => $plenti) {
             EnumAssertions::assertSameEnum($enum::from($plenti), $enum::fromNodifi($nodifi));
         }
-    }
-
-    public static function lenderLookupProvider(): array
-    {
-        return [
-            'billing_frequency' => ['billing_frequency', BillingFrequency::class],
-            'loan_purpose' => ['loan_purpose', LoanPurpose::class],
-        ];
     }
 }

@@ -72,6 +72,11 @@ class Address extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Address::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -146,11 +151,6 @@ class Address extends Model
         return $this->morphMany(Validation::class, 'validatable');
     }
 
-    public static function foreignKeyName()
-    {
-        return Address::FOREIGN_KEY_NAME;
-    }
-
     public function getStreetAttribute(): string
     {
         return trim(vsprintf('%s %s', [
@@ -161,7 +161,7 @@ class Address extends Model
 
     public function getAddressLine1Attribute(): string
     {
-        return (new Stringable)
+        return (new Stringable())
             ->when(filled($this->unit_number), fn (Stringable $string) => $string->append("{$this->unit_number}/"))
             ->when(filled($this->street_number), fn (Stringable $string) => $string->append($this->street_number))
             ->append(" {$this->street_name} {$this->street_type}")
@@ -193,6 +193,15 @@ class Address extends Model
         );
     }
 
+    public function isOutsideAustralia(): bool
+    {
+        if (is_null($state = State::tryFrom($this->state))) {
+            return true;
+        }
+
+        return $state->equals(State::outsideAustralia()) || Country::outsideAustralia($this->country);
+    }
+
     protected function streetNumber(): Attribute
     {
         return Attribute::make(
@@ -219,14 +228,5 @@ class Address extends Model
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
         );
-    }
-
-    public function isOutsideAustralia(): bool
-    {
-        if (is_null($state = State::tryFrom($this->state))) {
-            return true;
-        }
-
-        return $state->equals(State::outsideAustralia()) || Country::outsideAustralia($this->country);
     }
 }

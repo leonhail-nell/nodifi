@@ -10,7 +10,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps employer data correctly', function () {
-    expect(EmployerData::from(new FakeScoreSeekerRequest))
+    expect(EmployerData::from(new FakeScoreSeekerRequest()))
         ->toArray()->toMatchSnapshot()
 
         ->employerName->toBe('DATA FISH PTY LTD');

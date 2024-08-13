@@ -58,7 +58,7 @@ class FamAdapter extends BaseAdapter
             $id = $this->hasAppThrough ? $record->id : $application->id;
             $type = Str::plural($this->hasAppThrough ?? 'application');
 
-            abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: $type, id: $id).");
+            abort(403, "Forbidden action. You do not have authorisation to relate to this record (type: {$type}, id: {$id}).");
         }
     }
 }

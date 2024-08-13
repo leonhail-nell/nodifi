@@ -64,6 +64,22 @@ class Kind extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Kind::FOREIGN_KEY_NAME;
+    }
+
+    public static function resource($name, $id)
+    {
+        $prefix = Resources::getReferencePrefix($name);
+        $id = "{$prefix}-".(string) $id;
+
+        return static::firstWhere([
+            'id' => $id,
+            'resource' => $name,
+        ]);
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -163,21 +179,5 @@ class Kind extends Model
     public function children(): HasMany
     {
         return $this->hasMany(Kind::class, 'parent_kind_id');
-    }
-
-    public static function foreignKeyName()
-    {
-        return Kind::FOREIGN_KEY_NAME;
-    }
-
-    public static function resource($name, $id)
-    {
-        $prefix = Resources::getReferencePrefix($name);
-        $id = "$prefix-".strval($id);
-
-        return static::firstWhere([
-            'id' => $id,
-            'resource' => $name,
-        ]);
     }
 }

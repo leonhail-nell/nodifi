@@ -55,6 +55,11 @@ class Reference extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Reference::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -111,11 +116,6 @@ class Reference extends Model
     public function parentParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'child_partable');
-    }
-
-    public static function foreignKeyName()
-    {
-        return Reference::FOREIGN_KEY_NAME;
     }
 
     public function isAccountant(): bool

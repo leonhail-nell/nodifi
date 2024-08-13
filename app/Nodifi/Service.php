@@ -113,6 +113,59 @@ abstract class Service
         return $classes;
     }
 
+    /**
+     * @param  \App\Nodifi\Service[]  $services
+     */
+    public static function runMany(array $services)
+    {
+        foreach ($services as $service) {
+            $service->run();
+        }
+    }
+
+    /**
+     * @required in your service implementation. This is where your service logic will be located in.
+     */
+    abstract protected function runService();
+
+    public function name()
+    {
+        if (! isset($this->name)) {
+            throw new Exception('Service Name not set in your Service Class ['.class_basename($this).']');
+        }
+
+        return $this->isQueryService() ? self::PARAM_PREFIX.$this->name : $this->name;
+    }
+
+    public function isQueryService()
+    {
+        return $this->isQueryService;
+    }
+
+    public function isMethodForbidden()
+    {
+        return ! in_array(strtolower(self::$request->route()->getActionMethod()), $this->allowedActions);
+    }
+
+    public function cannotRun()
+    {
+        return $this->isQueryService() ? $this->cantRunQueryService() : $this->cantRunRouteService();
+    }
+
+    // * This is what the service instance uses to run your service logic.
+    public function run()
+    {
+        if ($this->cannotRun()) {
+            return false;
+        }
+
+        $this->runService();
+
+        $this->serviceTriggered();
+
+        return true;
+    }
+
     // * get your service data through this function
     protected function data(?string $key = null)
     {
@@ -122,18 +175,10 @@ abstract class Service
     protected function meta()
     {
         $body = request()->input();
+
         if (isset($body['meta']['service']['data'])) {
             return $body['meta']['service']['data'];
         }
-    }
-
-    public function name()
-    {
-        if (! isset($this->name)) {
-            throw new Exception('Service Name not set in your Service Class ['.class_basename($this).']');
-        }
-
-        return $this->isQueryService() ? self::PARAM_PREFIX.$this->name : $this->name;
     }
 
     // * Gets the query param's value. Not found will return -> null
@@ -176,75 +221,6 @@ abstract class Service
         return self::$request->query();
     }
 
-    public function isQueryService()
-    {
-        return $this->isQueryService;
-    }
-
-    public function isMethodForbidden()
-    {
-        return ! in_array(strtolower(self::$request->route()->getActionMethod()), $this->allowedActions);
-    }
-
-    private function cantRunQueryService()
-    {
-        $allowedHttpMethods = [];
-
-        // * DOES NOT run service if it is a Query Service and doesn't have the Service's Query Param i.e. $this->paramName
-        $inQueryParams = array_key_exists($this->name(), $this->queryParams());
-
-        if ($inQueryParams && $this->isMethodForbidden()) {
-            foreach ($this->allowedActions as $action) {
-                $allowedHttpMethods[] = self::ACTION_METHODS_ALIAS[$action];
-            }
-
-            $allowedHttpMethods = implode(', ', $allowedHttpMethods);
-
-            abort(400, "Query service '{$this->name()}' failed. This can only run on $allowedHttpMethods request(s).");
-        }
-
-        return $inQueryParams == false;
-    }
-
-    private function cantRunRouteService()
-    {
-        return $this->name() != self::$routeName;
-    }
-
-    public function cannotRun()
-    {
-        return $this->isQueryService() ? $this->cantRunQueryService() : $this->cantRunRouteService();
-    }
-
-    // * This is what the service instance uses to run your service logic.
-    public function run()
-    {
-        if ($this->cannotRun()) {
-            return false;
-        }
-
-        $this->runService();
-
-        $this->serviceTriggered();
-
-        return true;
-    }
-
-    /**
-     * @param  \App\Nodifi\Service[]  $services
-     */
-    public static function runMany(array $services)
-    {
-        foreach ($services as $service) {
-            $service->run();
-        }
-    }
-
-    /**
-     * @required in your service implementation. This is where your service logic will be located in.
-     */
-    abstract protected function runService();
-
     protected function serviceTriggered(): void
     {
         if (! $this->dispatchEvent) {
@@ -261,5 +237,30 @@ abstract class Service
     protected function requestId(): string
     {
         return static::$request->header('X-Request-ID');
+    }
+
+    private function cantRunQueryService()
+    {
+        $allowedHttpMethods = [];
+
+        // * DOES NOT run service if it is a Query Service and doesn't have the Service's Query Param i.e. $this->paramName
+        $inQueryParams = array_key_exists($this->name(), $this->queryParams());
+
+        if ($inQueryParams && $this->isMethodForbidden()) {
+            foreach ($this->allowedActions as $action) {
+                $allowedHttpMethods[] = self::ACTION_METHODS_ALIAS[$action];
+            }
+
+            $allowedHttpMethods = implode(', ', $allowedHttpMethods);
+
+            abort(400, "Query service '{$this->name()}' failed. This can only run on {$allowedHttpMethods} request(s).");
+        }
+
+        return $inQueryParams == false;
+    }
+
+    private function cantRunRouteService()
+    {
+        return $this->name() != self::$routeName;
     }
 }

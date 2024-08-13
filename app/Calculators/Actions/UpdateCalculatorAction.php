@@ -15,8 +15,8 @@ class UpdateCalculatorAction
     public function __invoke(
         Calculator $calculator,
         ?array $input = null,
-        ?Collection $aggregateChildren = new Collection,
-        Collection $parties = new Collection,
+        ?Collection $aggregateChildren = new Collection(),
+        Collection $parties = new Collection(),
     ): Calculator {
         $calculator->fill([
             'input' => CalculatorInput::fromCalculatorInputRequest($input, $calculator->type) ?: $calculator->input,

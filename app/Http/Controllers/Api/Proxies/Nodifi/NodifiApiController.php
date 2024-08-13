@@ -96,6 +96,42 @@ abstract class NodifiApiController extends Controller
         $this->post_params = $inputs;
     }
 
+    public function nodAPICall()
+    {
+        /** @var \GuzzleHttp\Client $client */
+        $client = App::make(Client::class);
+        $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
+
+        $req = $client->request('POST', $url, [
+            'headers' => array_filter(array_merge($this->headers, [
+                'X-Request-ID' => request()->header('X-Request-ID'),
+            ])),
+            'form_params' => $this->post_params,
+        ]);
+
+        $response = json_decode($req->getBody()->getContents(), true);
+
+        $payloadData = ProxyHelpers::standardPayload($response, false, $this->apiRouteNOD);
+
+        if ($payloadData['data']['type'] == 'quotes') {
+            $payloadData['data']['attributes']['output']['lenders'] = $this->filterRestrictedLenders($payloadData['data']['attributes']['output']['lenders']);
+        }
+
+        return $payloadData;
+    }
+
+    public function filterRestrictedLenders($lenders)
+    {
+        $hasRestrictedLenders = auth()->user()?->userSetting?->restrict_to_lightning_lenders;
+
+        if (! $hasRestrictedLenders) {
+            return $lenders;
+        }
+
+        return collect($lenders)
+            ->filter(fn ($lender, $key) => in_array($key, $hasRestrictedLenders));
+    }
+
     private function getAuthToken()
     {
         $client = App::make(Client::class);
@@ -125,46 +161,10 @@ abstract class NodifiApiController extends Controller
         Config::set($configData);
     }
 
-    public function nodAPICall()
-    {
-        /** @var \GuzzleHttp\Client $client */
-        $client = App::make(Client::class);
-        $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
-
-        $req = $client->request('POST', $url, [
-            'headers' => array_filter(array_merge($this->headers, [
-                'X-Request-ID' => request()->header('X-Request-ID'),
-            ])),
-            'form_params' => $this->post_params,
-        ]);
-
-        $response = json_decode($req->getBody()->getContents(), true);
-
-        $payloadData = ProxyHelpers::standardPayload($response, false, $this->apiRouteNOD);
-
-        if ($payloadData['data']['type'] == 'quotes') {
-            $payloadData['data']['attributes']['output']['lenders'] = $this->filterRestrictedLenders($payloadData['data']['attributes']['output']['lenders']);
-        }
-
-        return $payloadData;
-    }
-
     private function serviceTriggered()
     {
         $service = $this->serviceName ?: Str::camel($this->apiRouteNOD);
 
         event(new TriggeredService("run.{$service}"));
-    }
-
-    public function filterRestrictedLenders($lenders)
-    {
-        $hasRestrictedLenders = auth()->user()?->userSetting?->restrict_to_lightning_lenders;
-
-        if (! $hasRestrictedLenders) {
-            return $lenders;
-        }
-
-        return collect($lenders)
-            ->filter(fn ($lender, $key) => in_array($key, $hasRestrictedLenders));
     }
 }

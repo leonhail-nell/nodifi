@@ -436,8 +436,11 @@ it('resolves the correct redirect target for the main salesforce organisation', 
     $tenant->delete();
 })->with(function () {
     yield 'Online Loans' => ['onlineloans', 'snapshot'];
+
     yield 'Nodifi' => ['nodifi', 'snapshot'];
+
     yield 'Plan' => ['plan', 'snapshot'];
+
     yield 'Anything' => ['anything', 'snapshot'];
 });
 

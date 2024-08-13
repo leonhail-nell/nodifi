@@ -36,13 +36,13 @@ class Finances extends PlentiSubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
+    public static function numberOfDependants(Person $primaryPerson): int
     {
-        return array_merge(parent::toArray(), [
-            'employment' => $this->employment->value,
-            'income' => (string) $this->income->toInteger(),
-            'numberOfDependants' => (string) $this->numberOfDependants,
-        ]);
+        if (! $dependants = data_get($primaryPerson, 'number_of_dependants')) {
+            return 0;
+        }
+
+        return min($dependants, 10);
     }
 
     protected static function rules(): array
@@ -63,12 +63,12 @@ class Finances extends PlentiSubmitApplicationRequest
         return (int) $applicant->incomes->reject->isPrevious()->sum('gross_annual_income');
     }
 
-    public static function numberOfDependants(Person $primaryPerson): int
+    public function toArray(): array
     {
-        if (! $dependants = data_get($primaryPerson, 'number_of_dependants')) {
-            return 0;
-        }
-
-        return min($dependants, 10);
+        return array_merge(parent::toArray(), [
+            'employment' => $this->employment->value,
+            'income' => (string) $this->income->toInteger(),
+            'numberOfDependants' => (string) $this->numberOfDependants,
+        ]);
     }
 }

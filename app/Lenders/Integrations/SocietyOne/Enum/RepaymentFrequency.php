@@ -27,16 +27,16 @@ class RepaymentFrequency extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiFrequency::class;
-    }
-
     protected static function values(): array
     {
         return [
             'fortnightly' => 'Fortnightly',
             'monthly' => 'Monthly',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiFrequency::class;
     }
 }

@@ -45,11 +45,6 @@ class EmploymentStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return EmploymentJobStatus::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -65,5 +60,10 @@ class EmploymentStatus extends Enum implements Nodifiable
             'selfEmployed' => 'Self-Employed',
             'agedPensioner' => 'Aged Pensioner',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return EmploymentJobStatus::class;
     }
 }

@@ -30,7 +30,7 @@ class WithdrawApplicationTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($application) {
             $browser
                 ->loginAs($this->resolveActor('admin'))
-                ->visit(new ListSubmissionsPage)
+                ->visit(new ListSubmissionsPage())
                 ->clickActionOnApplication($application->guid, 'Withdraw')
                 ->waitForInertia()
                 ->on(new WithdrawApplicationPage($application))
@@ -39,7 +39,7 @@ class WithdrawApplicationTest extends TenantedDuskTestCase
                 ->fillMessage('I want to withdraw for some reason.')
                 ->clickWithdraw()
                 ->waitForInertia()
-                ->on(new ListSubmissionsPage)
+                ->on(new ListSubmissionsPage())
                 ->waitForTransition()
                 ->assertSee(sprintf('A request to withdraw application %s has been sent to the referral hub.', $application->applicationName()));
         });

@@ -48,10 +48,10 @@ class ApplicationToRelatedData extends ApplicationData
             $listsClass = self::LISTS_PATH.$listsClass;
 
             if (! class_exists($listsClass)) {
-                throw new Exception("$listsClass does not exist.");
+                throw new Exception("{$listsClass} does not exist.");
             }
 
-            $lists = new $listsClass;
+            $lists = new $listsClass();
 
             switch ($className) {
                 case 'accountRoleList':
@@ -71,8 +71,9 @@ class ApplicationToRelatedData extends ApplicationData
                     $listData = $lists->getList($foLinks);
 
                     if (! empty($listData)) {
-                        array_push($finalJSONList, ["$className" => $listData]);
+                        array_push($finalJSONList, ["{$className}" => $listData]);
                     }
+
                     break;
 
                 case 'opportunityList':
@@ -82,6 +83,7 @@ class ApplicationToRelatedData extends ApplicationData
                     if (! empty($listData)) {
                         array_push($finalJSONList, $listData);
                     }
+
                     break;
 
                 case 'expenseList':
@@ -98,9 +100,9 @@ class ApplicationToRelatedData extends ApplicationData
                             $key = strtolower(Str::plural(str_replace('List', '', $className)));
                             $foLinks[$key] = $listData;
 
-                            array_push($finalJSONList, ["$className" => array_values(DataHelpers::removeItemByKeyFromArray('relationships', $listData))]);
+                            array_push($finalJSONList, ["{$className}" => array_values(DataHelpers::removeItemByKeyFromArray('relationships', $listData))]);
                         } else {
-                            array_push($finalJSONList, ["$className" => $listData]);
+                            array_push($finalJSONList, ["{$className}" => $listData]);
                         }
                     }
 
@@ -110,8 +112,9 @@ class ApplicationToRelatedData extends ApplicationData
                     $listData = $lists->getList();
 
                     if (! empty($listData)) {
-                        array_push($finalJSONList, ["$className" => $listData]);
+                        array_push($finalJSONList, ["{$className}" => $listData]);
                     }
+
                     break;
             }
         }

@@ -93,12 +93,12 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
             'mobileNumber' => [
                 'required',
                 'string',
-                new MobilePhone,
+                new MobilePhone(),
             ],
             'otherContactNumber' => [
                 'nullable',
                 'string',
-                new AustralianPhone,
+                new AustralianPhone(),
             ],
             'email' => [
                 'required',

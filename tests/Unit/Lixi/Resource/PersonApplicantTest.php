@@ -181,5 +181,5 @@ it('identifies person applicant contact other', function () {
 });
 
 it('does not identify as business', function () {
-    expect((new PersonApplicant)->isBusiness())->toBeFalse();
+    expect((new PersonApplicant())->isBusiness())->toBeFalse();
 });

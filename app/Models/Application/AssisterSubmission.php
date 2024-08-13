@@ -42,6 +42,11 @@ class AssisterSubmission extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! ADD RELATIONSHIPS IN getRelated Function
@@ -69,11 +74,6 @@ class AssisterSubmission extends Model
     public function getCasts()
     {
         return $this->casts;
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 
     public function scopeActive($query)

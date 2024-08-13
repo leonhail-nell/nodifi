@@ -83,11 +83,6 @@ class SforceBaseClient
     // Otherwise, leave this value as 'phpClient/1.0'.
     protected $client_id;
 
-    protected function getSoapClient($wsdl, $options)
-    {
-        return new SoapClient($wsdl, $options);
-    }
-
     public function getNamespace()
     {
         return $this->namespace;
@@ -99,6 +94,7 @@ class SforceBaseClient
         echo 'Current PHP version: '.PHP_VERSION;
         echo PHP_EOL;
         echo 'SOAP enabled: ';
+
         if (extension_loaded('soap')) {
             echo 'True';
         } else {
@@ -106,6 +102,7 @@ class SforceBaseClient
         }
         echo PHP_EOL;
         echo 'OpenSSL enabled: ';
+
         if (extension_loaded('openssl')) {
             echo 'True';
         } else {
@@ -173,9 +170,11 @@ class SforceBaseClient
     public function login(string $username, string $password): LoginResult
     {
         $this->sforce->__setSoapHeaders(null);
+
         if ($this->callOptions != null) {
             $this->sforce->__setSoapHeaders([$this->callOptions]);
         }
+
         if ($this->loginScopeHeader != null) {
             $this->sforce->__setSoapHeaders([$this->loginScopeHeader]);
         }
@@ -195,7 +194,7 @@ class SforceBaseClient
     public function logout(): LogoutResult
     {
         $this->setHeaders('logout');
-        $arg = new stdClass;
+        $arg = new stdClass();
 
         return $this->sforce->logout();
     }
@@ -206,22 +205,10 @@ class SforceBaseClient
     public function invalidateSessions(): invalidateSessionsResult
     {
         $this->setHeaders('invalidateSessions');
-        $arg = new stdClass;
+        $arg = new stdClass();
         $this->logout();
 
         return $this->sforce->invalidateSessions();
-    }
-
-    /**
-     * Specifies the session ID returned from the login server after a successful
-     * login.
-     */
-    protected function _setLoginHeader($loginResult)
-    {
-        $this->sessionId = $loginResult->sessionId;
-        $this->setSessionHeader($this->sessionId);
-        $serverURL = $loginResult->serverUrl;
-        $this->setEndPoint($serverURL);
     }
 
     /**
@@ -233,134 +220,6 @@ class SforceBaseClient
     {
         $this->location = $location;
         $this->sforce->__setLocation($location);
-    }
-
-    private function setHeaders($call = null)
-    {
-        $this->sforce->__setSoapHeaders(null);
-
-        $header_array = [
-            $this->sessionHeader,
-        ];
-
-        $header = $this->callOptions;
-        if ($header != null) {
-            array_push($header_array, $header);
-        }
-
-        if ($call == 'create' ||
-            $call == 'merge' ||
-            $call == 'update' ||
-            $call == 'upsert'
-        ) {
-            $header = $this->assignmentRuleHeader;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        if ($call == 'login') {
-            $header = $this->loginScopeHeader;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        if ($call == 'create' ||
-            $call == 'resetPassword' ||
-            $call == 'update' ||
-            $call == 'upsert'
-        ) {
-            $header = $this->emailHeader;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        if ($call == 'create' ||
-            $call == 'merge' ||
-            $call == 'query' ||
-            $call == 'retrieve' ||
-            $call == 'update' ||
-            $call == 'upsert'
-        ) {
-            $header = $this->mruHeader;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        if ($call == 'delete') {
-            $header = $this->userTerritoryDeleteHeader;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        if ($call == 'query' ||
-            $call == 'queryMore' ||
-            $call == 'retrieve'
-        ) {
-            $header = $this->queryHeader;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        // try to add allowFieldTruncationHeader
-        $allowFieldTruncationHeaderCalls = [
-            'convertLead',
-            'create',
-            'merge',
-            'process',
-            'undelete',
-            'update',
-            'upsert',
-        ];
-        if (in_array($call, $allowFieldTruncationHeaderCalls)) {
-            $header = $this->allowFieldTruncationHeader;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        // try to add localeOptions
-        if ($call == 'describeSObject' || $call == 'describeSObjects') {
-            $header = $this->localeOptions;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        // try to add PackageVersionHeader
-        $packageVersionHeaderCalls = [
-            'convertLead',
-            'create',
-            'delete',
-            'describeGlobal',
-            'describeLayout',
-            'describeSObject',
-            'describeSObjects',
-            'describeSoftphoneLayout',
-            'describeTabs',
-            'merge',
-            'process',
-            'query',
-            'retrieve',
-            'search',
-            'undelete',
-            'update',
-            'upsert',
-        ];
-
-        if (in_array($call, $packageVersionHeaderCalls)) {
-            $header = $this->packageVersionHeader;
-            if ($header != null) {
-                array_push($header_array, $header);
-            }
-        }
-
-        $this->sforce->__setSoapHeaders($header_array);
     }
 
     public function setAssignmentRuleHeader($header)
@@ -538,9 +397,459 @@ class SforceBaseClient
         return $this->sforce->__getLastResponseHeaders();
     }
 
+    // public function sendSingleEmail($request)
+    // {
+    //     if (is_array($request)) {
+    //         $messages = array();
+    //         foreach ($request as $r) {
+    //             $email = new SoapVar($r, SOAP_ENC_OBJECT, 'SingleEmailMessage', $this->namespace);
+    //             array_push($messages, $email);
+    //         }
+    //         $arg = new stdClass();
+    //         $arg->messages = $messages;
+
+    //         return $this->_sendEmail($arg);
+    //     } else {
+    //         $backtrace = debug_backtrace();
+    //         error_log('Please pass in array to this function:  ' . $backtrace[0]['function']);
+    //         return false;
+    //     }
+    // }
+
+    public function sendMassEmail($request)
+    {
+        if (is_array($request)) {
+            $messages = [];
+
+            foreach ($request as $r) {
+                $email = new SoapVar($r, SOAP_ENC_OBJECT, 'MassEmailMessage', $this->namespace);
+                array_push($messages, $email);
+            }
+            $arg = new stdClass();
+            $arg->messages = $messages;
+
+            return $this->_sendEmail($arg);
+        } else {
+            $backtrace = debug_backtrace();
+            error_log('Please pass in array to this function:  '.$backtrace[0]['function']);
+
+            return false;
+        }
+    }
+
+    /**
+     * Converts a Lead into an Account, Contact, or (optionally) an Opportunity.
+     *
+     * @param  array  $leadConverts  Array of LeadConvert
+     */
+    public function convertLead(array $leadConverts): LeadConvertResult
+    {
+        $this->setHeaders('convertLead');
+        $arg = new stdClass();
+
+        foreach ($leadConverts as $k => $lc) {
+            if (isset($lc->contactRecord) && ! $lc->contactRecord instanceof SoapVar) {
+                $lc->contactRecord = new SoapVar($lc->contactRecord, SOAP_ENC_OBJECT, 'Contact', $this->namespace);
+            }
+
+            if (isset($lc->opportunityRecord) && ! $lc->opportunityRecord instanceof SoapVar) {
+                $lc->opportunityRecord = new SoapVar($lc->opportunityRecord, SOAP_ENC_OBJECT, 'Opportunity', $this->namespace);
+            }
+
+            if (isset($lc->accountRecord) && ! $lc->accountRecord instanceof SoapVar) {
+                $lc->accountRecord = new SoapVar($lc->accountRecord, SOAP_ENC_OBJECT, 'Account', $this->namespace);
+            }
+
+            $leadConverts[$k] = $lc;
+        }
+
+        $arg->leadConverts = $leadConverts;
+
+        return $this->sforce->convertLead($arg);
+    }
+
+    /**
+     * Deletes one or more new individual objects to your organization's data.
+     *
+     * @param  array  $ids  Array of fields
+     */
+    public function delete(array $ids): DeleteResult
+    {
+        $this->setHeaders('delete');
+        $arg = new stdClass();
+        $arg->ids = $ids;
+
+        return $this->sforce->delete($arg)->result;
+    }
+
+    /**
+     * Deletes one or more new individual objects to your organization's data.
+     *
+     * @param  array  $ids  Array of fields
+     */
+    public function undelete(array $ids): DeleteResult
+    {
+        $this->setHeaders('undelete');
+        $arg = new stdClass();
+        $arg->ids = $ids;
+
+        return $this->sforce->undelete($arg)->result;
+    }
+
+    /**
+     * Deletes one or more new individual objects to your organization's data.
+     *
+     * @param  array  $ids  Array of fields
+     */
+    public function emptyRecycleBin(array $ids): DeleteResult
+    {
+        $this->setHeaders();
+        $arg = new stdClass();
+        $arg->ids = $ids;
+
+        return $this->sforce->emptyRecycleBin($arg)->result;
+    }
+
+    /**
+     * Process Submit Request for Approval.
+     */
+    public function processSubmitRequest(array $processRequestArray): ProcessResult
+    {
+        if (is_array($processRequestArray)) {
+            foreach ($processRequestArray as &$process) {
+                $process = new SoapVar($process, SOAP_ENC_OBJECT, 'ProcessSubmitRequest', $this->namespace);
+            }
+            $arg = new stdClass();
+            $arg->actions = $processRequestArray;
+
+            return $this->_process($arg);
+        } else {
+            $backtrace = debug_backtrace();
+            error_log('Please pass in array to this function:  '.$backtrace[0]['function']);
+
+            return false;
+        }
+    }
+
+    /**
+     * Process Work Item Request for Approval.
+     */
+    public function processWorkitemRequest(array $processRequestArray): ProcessResult
+    {
+        if (is_array($processRequestArray)) {
+            foreach ($processRequestArray as &$process) {
+                $process = new SoapVar($process, SOAP_ENC_OBJECT, 'ProcessWorkitemRequest', $this->namespace);
+            }
+            $arg = new stdClass();
+            $arg->actions = $processRequestArray;
+
+            return $this->_process($arg);
+        } else {
+            $backtrace = debug_backtrace();
+            error_log('Please pass in array to this function:  '.$backtrace[0]['function']);
+
+            return false;
+        }
+    }
+
+    /**
+     * Retrieves a list of available objects for your organization's data.
+     */
+    public function describeGlobal(): DescribeGlobalResult
+    {
+        $this->setHeaders('describeGlobal');
+
+        return $this->sforce->describeGlobal()->result;
+    }
+
+    /**
+     * Use describeLayout to retrieve information about the layout (presentation
+     * of data to users) for a given object type. The describeLayout call returns
+     * metadata about a given page layout, including layouts for edit and
+     * display-only views and record type mappings. Note that field-level security
+     * and layout editability affects which fields appear in a layout.
+     *
+     * @param string Type   Object Type
+     */
+    public function describeLayout($type, ?array $recordTypeIds = null): DescribeLayoutResult
+    {
+        $this->setHeaders('describeLayout');
+        $arg = new stdClass();
+        $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+
+        if (isset($recordTypeIds) && count($recordTypeIds)) {
+            $arg->recordTypeIds = $recordTypeIds;
+        }
+
+        return $this->sforce->describeLayout($arg)->result;
+    }
+
+    /**
+     * Describes metadata (field list and object properties) for the specified
+     * object.
+     *
+     * @param  string  $type  Object type
+     */
+    public function describeSObject(string $type): DescribsSObjectResult
+    {
+        $this->setHeaders('describeSObject');
+        $arg = new stdClass();
+        $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+
+        return $this->sforce->describeSObject($arg)->result;
+    }
+
+    /**
+     * An array-based version of describeSObject; describes metadata (field list
+     * and object properties) for the specified object or array of objects.
+     *
+     * @param  array  $arrayOfTypes  Array of object types.
+     */
+    public function describeSObjects(array $arrayOfTypes): DescribsSObjectResult
+    {
+        $this->setHeaders('describeSObjects');
+
+        return $this->sforce->describeSObjects($arrayOfTypes)->result;
+    }
+
+    /**
+     * The describeTabs call returns information about the standard apps and
+     * custom apps, if any, available for the user who sends the call, including
+     * the list of tabs defined for each app.
+     */
+    public function describeTabs(): DescribeTabSetResult
+    {
+        $this->setHeaders('describeTabs');
+
+        return $this->sforce->describeTabs()->result;
+    }
+
+    /**
+     * To enable data categories groups you must enable Answers or Knowledge Articles module in
+     * admin panel, after adding category group and assign it to Answers or Knowledge Articles.
+     *
+     * @param  string  $sObjectType  sObject Type
+     */
+    public function describeDataCategoryGroups(string $sObjectType): DescribeDataCategoryGroupResult
+    {
+        $this->setHeaders('describeDataCategoryGroups');
+        $arg = new stdClass();
+        $arg->sObjectType = new SoapVar($sObjectType, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+
+        return $this->sforce->describeDataCategoryGroups($arg)->result;
+    }
+
+    /**
+     * Retrieves available category groups along with their data category structure for objects specified in the request.
+     *
+     * @param  DataCategoryGroupSobjectTypePair  $pairs
+     * @param  bool  $topCategoriesOnly  Object Type
+     */
+    public function describeDataCategoryGroupStructures(array $pairs, bool $topCategoriesOnly): DescribeLayoutResult
+    {
+        $this->setHeaders('describeDataCategoryGroupStructures');
+        $arg = new stdClass();
+        $arg->pairs = $pairs;
+        $arg->topCategoriesOnly = new SoapVar($topCategoriesOnly, XSD_BOOLEAN, 'boolean',
+            'http://www.w3.org/2001/XMLSchema');
+
+        return $this->sforce->describeDataCategoryGroupStructures($arg)->result;
+    }
+
+    /**
+     * Retrieves the list of individual objects that have been deleted within the
+     * given timespan for the specified object.
+     *
+     * @param  string  $type  Ojbect type
+     * @param  string  $startDate  Start date
+     * @param  string  $endDate  End Date
+     */
+    public function getDeleted(string $type, string $startDate, string $endDate): GetDeletedResult
+    {
+        $this->setHeaders('getDeleted');
+        $arg = new stdClass();
+        $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+        $arg->startDate = $startDate;
+        $arg->endDate = $endDate;
+
+        return $this->sforce->getDeleted($arg)->result;
+    }
+
+    /**
+     * Retrieves the list of individual objects that have been updated (added or
+     * changed) within the given timespan for the specified object.
+     *
+     * @param  string  $type  Ojbect type
+     * @param  string  $startDate  Start date
+     * @param  string  $endDate  End Date
+     */
+    public function getUpdated(string $type, string $startDate, string $endDate): GetUpdatedResult
+    {
+        $this->setHeaders('getUpdated');
+        $arg = new stdClass();
+        $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+        $arg->startDate = $startDate;
+        $arg->endDate = $endDate;
+
+        return $this->sforce->getUpdated($arg)->result;
+    }
+
+    /**
+     * Executes a query against the specified object and returns data that matches
+     * the specified criteria.
+     *
+     * @param  string  $query  Query String
+     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
+     */
+    public function query(string $query): QueryResult
+    {
+        $this->setHeaders('query');
+        $raw = $this->sforce->query([
+            'queryString' => $query,
+        ])->result;
+        $QueryResult = new QueryResult($raw);
+        $QueryResult->setSf($this); // Dependency Injection
+
+        return $QueryResult;
+    }
+
+    /**
+     * Retrieves the next batch of objects from a query.
+     *
+     * @param  string  $queryLocator  Represents the server-side cursor that tracks the current processing location in the query result set.
+     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
+     */
+    public function queryMore(string $queryLocator): QueryResult
+    {
+        $this->setHeaders('queryMore');
+        $arg = new stdClass();
+        $arg->queryLocator = $queryLocator;
+        $raw = $this->sforce->queryMore($arg)->result;
+        $QueryResult = new QueryResult($raw);
+        $QueryResult->setSf($this); // Dependency Injection
+
+        return $QueryResult;
+    }
+
+    /**
+     * Retrieves data from specified objects, whether or not they have been deleted.
+     *
+     * @param  string  $query  Query String
+     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
+     */
+    public function queryAll(string $query, ?QueryOptions $queryOptions = null): QueryResult
+    {
+        $this->setHeaders('queryAll');
+        $raw = $this->sforce->queryAll([
+            'queryString' => $query,
+        ])->result;
+        $QueryResult = new QueryResult($raw);
+        $QueryResult->setSf($this); // Dependency Injection
+
+        return $QueryResult;
+    }
+
+    /**
+     * Retrieves one or more objects based on the specified object IDs.
+     *
+     * @param  string  $fieldList  One or more fields separated by commas.
+     * @param  string  $sObjectType  Object from which to retrieve data.
+     * @param  array  $ids  Array of one or more IDs of the objects to retrieve.
+     * @return sObject[]
+     */
+    public function retrieve(string $fieldList, string $sObjectType, array $ids): array
+    {
+        $this->setHeaders('retrieve');
+        $arg = new stdClass();
+        $arg->fieldList = $fieldList;
+        $arg->sObjectType = new SoapVar($sObjectType, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+        $arg->ids = $ids;
+
+        return $this->sforce->retrieve($arg)->result;
+    }
+
+    /**
+     * Executes a text search in your organization's data.
+     *
+     * @param  string  $searchString  Search string that specifies the text expression to search for.
+     */
+    public function search(string $searchString): SearchResult
+    {
+        $this->setHeaders('search');
+        $arg = new stdClass();
+        $arg->searchString = new SoapVar($searchString, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+
+        return new SforceSearchResult($this->sforce->search($arg)->result);
+    }
+
+    /**
+     * Retrieves the current system timestamp (GMT) from the Web service.
+     */
+    public function getServerTimestamp(): timestamp
+    {
+        $this->setHeaders('getServerTimestamp');
+
+        return $this->sforce->getServerTimestamp()->result;
+    }
+
+    public function getUserInfo()
+    {
+        $this->setHeaders('getUserInfo');
+
+        return $this->sforce->getUserInfo()->result;
+    }
+
+    /**
+     * Sets the specified user's password to the specified value.
+     *
+     * @param  string  $userId  ID of the User.
+     * @param  string  $password  New password
+     */
+    public function setPassword(string $userId, string $password)
+    {
+        $this->setHeaders('setPassword');
+        $arg = new stdClass();
+        $arg->userId = new SoapVar($userId, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+        $arg->password = $password;
+
+        return $this->sforce->setPassword($arg);
+    }
+
+    /**
+     * Changes a user's password to a system-generated value.
+     *
+     * @param  string  $userId  Id of the User
+     */
+    public function resetPassword(string $userId): password
+    {
+        $this->setHeaders('resetPassword');
+        $arg = new stdClass();
+        $arg->userId = new SoapVar($userId, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+
+        return $this->sforce->resetPassword($arg)->result;
+    }
+
+    protected function getSoapClient($wsdl, $options)
+    {
+        return new SoapClient($wsdl, $options);
+    }
+
+    /**
+     * Specifies the session ID returned from the login server after a successful
+     * login.
+     */
+    protected function _setLoginHeader($loginResult)
+    {
+        $this->sessionId = $loginResult->sessionId;
+        $this->setSessionHeader($this->sessionId);
+        $serverURL = $loginResult->serverUrl;
+        $this->setEndPoint($serverURL);
+    }
+
     protected function _convertToAny($fields)
     {
         $anyString = '';
+
         foreach ($fields as $key => $value) {
             $anyString = $anyString.'<'.$key.'>'.$value.'</'.$key.'>';
         }
@@ -583,45 +892,6 @@ class SforceBaseClient
         return $this->sforce->upsert($arg)->result;
     }
 
-    // public function sendSingleEmail($request)
-    // {
-    //     if (is_array($request)) {
-    //         $messages = array();
-    //         foreach ($request as $r) {
-    //             $email = new SoapVar($r, SOAP_ENC_OBJECT, 'SingleEmailMessage', $this->namespace);
-    //             array_push($messages, $email);
-    //         }
-    //         $arg = new stdClass();
-    //         $arg->messages = $messages;
-
-    //         return $this->_sendEmail($arg);
-    //     } else {
-    //         $backtrace = debug_backtrace();
-    //         error_log('Please pass in array to this function:  ' . $backtrace[0]['function']);
-    //         return false;
-    //     }
-    // }
-
-    public function sendMassEmail($request)
-    {
-        if (is_array($request)) {
-            $messages = [];
-            foreach ($request as $r) {
-                $email = new SoapVar($r, SOAP_ENC_OBJECT, 'MassEmailMessage', $this->namespace);
-                array_push($messages, $email);
-            }
-            $arg = new stdClass;
-            $arg->messages = $messages;
-
-            return $this->_sendEmail($arg);
-        } else {
-            $backtrace = debug_backtrace();
-            error_log('Please pass in array to this function:  '.$backtrace[0]['function']);
-
-            return false;
-        }
-    }
-
     protected function _sendEmail($arg)
     {
         $this->setHeaders();
@@ -629,394 +899,142 @@ class SforceBaseClient
         return $this->sforce->sendEmail($arg)->result;
     }
 
-    /**
-     * Converts a Lead into an Account, Contact, or (optionally) an Opportunity.
-     *
-     * @param  array  $leadConverts  Array of LeadConvert
-     */
-    public function convertLead(array $leadConverts): LeadConvertResult
+    private function setHeaders($call = null)
     {
-        $this->setHeaders('convertLead');
-        $arg = new stdClass;
+        $this->sforce->__setSoapHeaders(null);
 
-        foreach ($leadConverts as $k => $lc) {
-            if (isset($lc->contactRecord) && ! $lc->contactRecord instanceof SoapVar) {
-                $lc->contactRecord = new SoapVar($lc->contactRecord, SOAP_ENC_OBJECT, 'Contact', $this->namespace);
-            }
+        $header_array = [
+            $this->sessionHeader,
+        ];
 
-            if (isset($lc->opportunityRecord) && ! $lc->opportunityRecord instanceof SoapVar) {
-                $lc->opportunityRecord = new SoapVar($lc->opportunityRecord, SOAP_ENC_OBJECT, 'Opportunity', $this->namespace);
-            }
+        $header = $this->callOptions;
 
-            if (isset($lc->accountRecord) && ! $lc->accountRecord instanceof SoapVar) {
-                $lc->accountRecord = new SoapVar($lc->accountRecord, SOAP_ENC_OBJECT, 'Account', $this->namespace);
-            }
-
-            $leadConverts[$k] = $lc;
+        if ($header != null) {
+            array_push($header_array, $header);
         }
 
-        $arg->leadConverts = $leadConverts;
+        if ($call == 'create' ||
+            $call == 'merge' ||
+            $call == 'update' ||
+            $call == 'upsert'
+        ) {
+            $header = $this->assignmentRuleHeader;
 
-        return $this->sforce->convertLead($arg);
-    }
-
-    /**
-     * Deletes one or more new individual objects to your organization's data.
-     *
-     * @param  array  $ids  Array of fields
-     */
-    public function delete(array $ids): DeleteResult
-    {
-        $this->setHeaders('delete');
-        $arg = new stdClass;
-        $arg->ids = $ids;
-
-        return $this->sforce->delete($arg)->result;
-    }
-
-    /**
-     * Deletes one or more new individual objects to your organization's data.
-     *
-     * @param  array  $ids  Array of fields
-     */
-    public function undelete(array $ids): DeleteResult
-    {
-        $this->setHeaders('undelete');
-        $arg = new stdClass;
-        $arg->ids = $ids;
-
-        return $this->sforce->undelete($arg)->result;
-    }
-
-    /**
-     * Deletes one or more new individual objects to your organization's data.
-     *
-     * @param  array  $ids  Array of fields
-     */
-    public function emptyRecycleBin(array $ids): DeleteResult
-    {
-        $this->setHeaders();
-        $arg = new stdClass;
-        $arg->ids = $ids;
-
-        return $this->sforce->emptyRecycleBin($arg)->result;
-    }
-
-    /**
-     * Process Submit Request for Approval.
-     */
-    public function processSubmitRequest(array $processRequestArray): ProcessResult
-    {
-        if (is_array($processRequestArray)) {
-            foreach ($processRequestArray as &$process) {
-                $process = new SoapVar($process, SOAP_ENC_OBJECT, 'ProcessSubmitRequest', $this->namespace);
+            if ($header != null) {
+                array_push($header_array, $header);
             }
-            $arg = new stdClass;
-            $arg->actions = $processRequestArray;
-
-            return $this->_process($arg);
-        } else {
-            $backtrace = debug_backtrace();
-            error_log('Please pass in array to this function:  '.$backtrace[0]['function']);
-
-            return false;
         }
-    }
 
-    /**
-     * Process Work Item Request for Approval.
-     */
-    public function processWorkitemRequest(array $processRequestArray): ProcessResult
-    {
-        if (is_array($processRequestArray)) {
-            foreach ($processRequestArray as &$process) {
-                $process = new SoapVar($process, SOAP_ENC_OBJECT, 'ProcessWorkitemRequest', $this->namespace);
+        if ($call == 'login') {
+            $header = $this->loginScopeHeader;
+
+            if ($header != null) {
+                array_push($header_array, $header);
             }
-            $arg = new stdClass;
-            $arg->actions = $processRequestArray;
-
-            return $this->_process($arg);
-        } else {
-            $backtrace = debug_backtrace();
-            error_log('Please pass in array to this function:  '.$backtrace[0]['function']);
-
-            return false;
-        }
-    }
-
-    /**
-     * Retrieves a list of available objects for your organization's data.
-     */
-    public function describeGlobal(): DescribeGlobalResult
-    {
-        $this->setHeaders('describeGlobal');
-
-        return $this->sforce->describeGlobal()->result;
-    }
-
-    /**
-     * Use describeLayout to retrieve information about the layout (presentation
-     * of data to users) for a given object type. The describeLayout call returns
-     * metadata about a given page layout, including layouts for edit and
-     * display-only views and record type mappings. Note that field-level security
-     * and layout editability affects which fields appear in a layout.
-     *
-     * @param string Type   Object Type
-     */
-    public function describeLayout($type, ?array $recordTypeIds = null): DescribeLayoutResult
-    {
-        $this->setHeaders('describeLayout');
-        $arg = new stdClass;
-        $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
-        if (isset($recordTypeIds) && count($recordTypeIds)) {
-            $arg->recordTypeIds = $recordTypeIds;
         }
 
-        return $this->sforce->describeLayout($arg)->result;
-    }
+        if ($call == 'create' ||
+            $call == 'resetPassword' ||
+            $call == 'update' ||
+            $call == 'upsert'
+        ) {
+            $header = $this->emailHeader;
 
-    /**
-     * Describes metadata (field list and object properties) for the specified
-     * object.
-     *
-     * @param  string  $type  Object type
-     */
-    public function describeSObject(string $type): DescribsSObjectResult
-    {
-        $this->setHeaders('describeSObject');
-        $arg = new stdClass;
-        $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+            if ($header != null) {
+                array_push($header_array, $header);
+            }
+        }
 
-        return $this->sforce->describeSObject($arg)->result;
-    }
+        if ($call == 'create' ||
+            $call == 'merge' ||
+            $call == 'query' ||
+            $call == 'retrieve' ||
+            $call == 'update' ||
+            $call == 'upsert'
+        ) {
+            $header = $this->mruHeader;
 
-    /**
-     * An array-based version of describeSObject; describes metadata (field list
-     * and object properties) for the specified object or array of objects.
-     *
-     * @param  array  $arrayOfTypes  Array of object types.
-     */
-    public function describeSObjects(array $arrayOfTypes): DescribsSObjectResult
-    {
-        $this->setHeaders('describeSObjects');
+            if ($header != null) {
+                array_push($header_array, $header);
+            }
+        }
 
-        return $this->sforce->describeSObjects($arrayOfTypes)->result;
-    }
+        if ($call == 'delete') {
+            $header = $this->userTerritoryDeleteHeader;
 
-    /**
-     * The describeTabs call returns information about the standard apps and
-     * custom apps, if any, available for the user who sends the call, including
-     * the list of tabs defined for each app.
-     */
-    public function describeTabs(): DescribeTabSetResult
-    {
-        $this->setHeaders('describeTabs');
+            if ($header != null) {
+                array_push($header_array, $header);
+            }
+        }
 
-        return $this->sforce->describeTabs()->result;
-    }
+        if ($call == 'query' ||
+            $call == 'queryMore' ||
+            $call == 'retrieve'
+        ) {
+            $header = $this->queryHeader;
 
-    /**
-     * To enable data categories groups you must enable Answers or Knowledge Articles module in
-     * admin panel, after adding category group and assign it to Answers or Knowledge Articles.
-     *
-     * @param  string  $sObjectType  sObject Type
-     */
-    public function describeDataCategoryGroups(string $sObjectType): DescribeDataCategoryGroupResult
-    {
-        $this->setHeaders('describeDataCategoryGroups');
-        $arg = new stdClass;
-        $arg->sObjectType = new SoapVar($sObjectType, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+            if ($header != null) {
+                array_push($header_array, $header);
+            }
+        }
 
-        return $this->sforce->describeDataCategoryGroups($arg)->result;
-    }
+        // try to add allowFieldTruncationHeader
+        $allowFieldTruncationHeaderCalls = [
+            'convertLead',
+            'create',
+            'merge',
+            'process',
+            'undelete',
+            'update',
+            'upsert',
+        ];
 
-    /**
-     * Retrieves available category groups along with their data category structure for objects specified in the request.
-     *
-     * @param  DataCategoryGroupSobjectTypePair  $pairs
-     * @param  bool  $topCategoriesOnly  Object Type
-     */
-    public function describeDataCategoryGroupStructures(array $pairs, bool $topCategoriesOnly): DescribeLayoutResult
-    {
-        $this->setHeaders('describeDataCategoryGroupStructures');
-        $arg = new stdClass;
-        $arg->pairs = $pairs;
-        $arg->topCategoriesOnly = new SoapVar($topCategoriesOnly, XSD_BOOLEAN, 'boolean',
-            'http://www.w3.org/2001/XMLSchema');
+        if (in_array($call, $allowFieldTruncationHeaderCalls)) {
+            $header = $this->allowFieldTruncationHeader;
 
-        return $this->sforce->describeDataCategoryGroupStructures($arg)->result;
-    }
+            if ($header != null) {
+                array_push($header_array, $header);
+            }
+        }
 
-    /**
-     * Retrieves the list of individual objects that have been deleted within the
-     * given timespan for the specified object.
-     *
-     * @param  string  $type  Ojbect type
-     * @param  string  $startDate  Start date
-     * @param  string  $endDate  End Date
-     */
-    public function getDeleted(string $type, string $startDate, string $endDate): GetDeletedResult
-    {
-        $this->setHeaders('getDeleted');
-        $arg = new stdClass;
-        $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
-        $arg->startDate = $startDate;
-        $arg->endDate = $endDate;
+        // try to add localeOptions
+        if ($call == 'describeSObject' || $call == 'describeSObjects') {
+            $header = $this->localeOptions;
 
-        return $this->sforce->getDeleted($arg)->result;
-    }
+            if ($header != null) {
+                array_push($header_array, $header);
+            }
+        }
 
-    /**
-     * Retrieves the list of individual objects that have been updated (added or
-     * changed) within the given timespan for the specified object.
-     *
-     * @param  string  $type  Ojbect type
-     * @param  string  $startDate  Start date
-     * @param  string  $endDate  End Date
-     */
-    public function getUpdated(string $type, string $startDate, string $endDate): GetUpdatedResult
-    {
-        $this->setHeaders('getUpdated');
-        $arg = new stdClass;
-        $arg->sObjectType = new SoapVar($type, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
-        $arg->startDate = $startDate;
-        $arg->endDate = $endDate;
+        // try to add PackageVersionHeader
+        $packageVersionHeaderCalls = [
+            'convertLead',
+            'create',
+            'delete',
+            'describeGlobal',
+            'describeLayout',
+            'describeSObject',
+            'describeSObjects',
+            'describeSoftphoneLayout',
+            'describeTabs',
+            'merge',
+            'process',
+            'query',
+            'retrieve',
+            'search',
+            'undelete',
+            'update',
+            'upsert',
+        ];
 
-        return $this->sforce->getUpdated($arg)->result;
-    }
+        if (in_array($call, $packageVersionHeaderCalls)) {
+            $header = $this->packageVersionHeader;
 
-    /**
-     * Executes a query against the specified object and returns data that matches
-     * the specified criteria.
-     *
-     * @param  string  $query  Query String
-     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
-     */
-    public function query(string $query): QueryResult
-    {
-        $this->setHeaders('query');
-        $raw = $this->sforce->query([
-            'queryString' => $query,
-        ])->result;
-        $QueryResult = new QueryResult($raw);
-        $QueryResult->setSf($this); // Dependency Injection
+            if ($header != null) {
+                array_push($header_array, $header);
+            }
+        }
 
-        return $QueryResult;
-    }
-
-    /**
-     * Retrieves the next batch of objects from a query.
-     *
-     * @param  string  $queryLocator  Represents the server-side cursor that tracks the current processing location in the query result set.
-     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
-     */
-    public function queryMore(string $queryLocator): QueryResult
-    {
-        $this->setHeaders('queryMore');
-        $arg = new stdClass;
-        $arg->queryLocator = $queryLocator;
-        $raw = $this->sforce->queryMore($arg)->result;
-        $QueryResult = new QueryResult($raw);
-        $QueryResult->setSf($this); // Dependency Injection
-
-        return $QueryResult;
-    }
-
-    /**
-     * Retrieves data from specified objects, whether or not they have been deleted.
-     *
-     * @param  string  $query  Query String
-     * @param  QueryOptions  $queryOptions  Batch size limit.  OPTIONAL
-     */
-    public function queryAll(string $query, ?QueryOptions $queryOptions = null): QueryResult
-    {
-        $this->setHeaders('queryAll');
-        $raw = $this->sforce->queryAll([
-            'queryString' => $query,
-        ])->result;
-        $QueryResult = new QueryResult($raw);
-        $QueryResult->setSf($this); // Dependency Injection
-
-        return $QueryResult;
-    }
-
-    /**
-     * Retrieves one or more objects based on the specified object IDs.
-     *
-     * @param  string  $fieldList  One or more fields separated by commas.
-     * @param  string  $sObjectType  Object from which to retrieve data.
-     * @param  array  $ids  Array of one or more IDs of the objects to retrieve.
-     * @return sObject[]
-     */
-    public function retrieve(string $fieldList, string $sObjectType, array $ids): array
-    {
-        $this->setHeaders('retrieve');
-        $arg = new stdClass;
-        $arg->fieldList = $fieldList;
-        $arg->sObjectType = new SoapVar($sObjectType, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
-        $arg->ids = $ids;
-
-        return $this->sforce->retrieve($arg)->result;
-    }
-
-    /**
-     * Executes a text search in your organization's data.
-     *
-     * @param  string  $searchString  Search string that specifies the text expression to search for.
-     */
-    public function search(string $searchString): SearchResult
-    {
-        $this->setHeaders('search');
-        $arg = new stdClass;
-        $arg->searchString = new SoapVar($searchString, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
-
-        return new SforceSearchResult($this->sforce->search($arg)->result);
-    }
-
-    /**
-     * Retrieves the current system timestamp (GMT) from the Web service.
-     */
-    public function getServerTimestamp(): timestamp
-    {
-        $this->setHeaders('getServerTimestamp');
-
-        return $this->sforce->getServerTimestamp()->result;
-    }
-
-    public function getUserInfo()
-    {
-        $this->setHeaders('getUserInfo');
-
-        return $this->sforce->getUserInfo()->result;
-    }
-
-    /**
-     * Sets the specified user's password to the specified value.
-     *
-     * @param  string  $userId  ID of the User.
-     * @param  string  $password  New password
-     */
-    public function setPassword(string $userId, string $password)
-    {
-        $this->setHeaders('setPassword');
-        $arg = new stdClass;
-        $arg->userId = new SoapVar($userId, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
-        $arg->password = $password;
-
-        return $this->sforce->setPassword($arg);
-    }
-
-    /**
-     * Changes a user's password to a system-generated value.
-     *
-     * @param  string  $userId  Id of the User
-     */
-    public function resetPassword(string $userId): password
-    {
-        $this->setHeaders('resetPassword');
-        $arg = new stdClass;
-        $arg->userId = new SoapVar($userId, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
-
-        return $this->sforce->resetPassword($arg)->result;
+        $this->sforce->__setSoapHeaders($header_array);
     }
 }

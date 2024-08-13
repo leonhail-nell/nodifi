@@ -91,10 +91,12 @@ class SalesforceEventSubscriber implements ShouldQueue
             case 'Car Buyers':
             case Form::nodifiCx()->value:
                 LeadCompleted::dispatch($event);
+
                 break;
 
             case 'Scenario':
                 ScenarioCompleted::dispatch($event);
+
                 break;
 
             default:

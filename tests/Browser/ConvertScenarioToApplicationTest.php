@@ -39,7 +39,7 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($scenario) {
             $browser
                 ->loginAs($this->resolveActor('admin'))
-                ->visit(new ListScenariosPage)
+                ->visit(new ListScenariosPage())
                 ->pause(50000)
                 ->clickConvertScenario($scenario->guid)
                 ->on(new ConvertScenarioPage($scenario))
@@ -63,7 +63,7 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
                 ->fillMobile('0400 000 000')
                 ->clickConvert()
                 ->waitForInertia()
-                ->on(new ListDraftsPage)
+                ->on(new ListDraftsPage())
                 ->waitForTransition()
                 ->assertSee('Scenario "Test Scenario" Converted to Application')
                 ->assertSee('Barney Rubble')
@@ -93,7 +93,7 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($scenario) {
             $browser
                 ->loginAs($this->resolveActor('admin'))
-                ->visit(new ListScenariosPage)
+                ->visit(new ListScenariosPage())
                 ->clickConvertScenario($scenario->guid)
                 ->on(new ConvertScenarioPage($scenario))
                 ->clickConvert()
@@ -120,7 +120,7 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
                 ->fillPersonType('Beneficial Owner')
                 ->clickConvert()
                 ->waitForInertia()
-                ->on(new ListDraftsPage)
+                ->on(new ListDraftsPage())
                 ->waitForTransition()
                 ->assertSee('Scenario "Test Scenario" Converted to Application')
                 ->assertSee('CO-PILOT');

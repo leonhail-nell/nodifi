@@ -19,16 +19,6 @@ use Spatie\Enum\Enum;
  */
 class NumberOfDependants extends Enum
 {
-    protected static function values(): array
-    {
-        return [
-            'zero' => '0',
-            'one' => '1',
-            'two' => '2',
-            'threeOrMore' => '3 or more',
-        ];
-    }
-
     public static function fromPerson(Person $person): NumberOfDependants
     {
         $dependants = $person->number_of_dependants ?: 0;
@@ -38,5 +28,15 @@ class NumberOfDependants extends Enum
             1 => static::one(),
             2 => static::two(),
         ][$dependants] ?? static::threeOrMore();
+    }
+
+    protected static function values(): array
+    {
+        return [
+            'zero' => '0',
+            'one' => '1',
+            'two' => '2',
+            'threeOrMore' => '3 or more',
+        ];
     }
 }

@@ -164,14 +164,17 @@ dataset('maxYearProvider', function () {
         Frequency::Weekly,
         '27083.33',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '27083.33',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '25000.00',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '25000.00',
@@ -183,14 +186,17 @@ dataset('maxYearProviderForMidYearStartDate', function () {
         Frequency::Weekly,
         '39393.94',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '36111.12',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '33333.34',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '33333.33',
@@ -202,14 +208,17 @@ dataset('zeroDaysProvider', function () {
         Frequency::Weekly,
         '21666.67',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '10833.33',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '416.66',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '416.67',
@@ -223,18 +232,21 @@ dataset('frequencyProviderWithResults', function () {
         '61694.88',
         '5141.24',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '2333.33',
         '60666.58',
         '5055.55',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '23333.33',
         '559999.92',
         '46666.66',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '35000.00',
@@ -250,18 +262,21 @@ dataset('frequencyProviderWithResultsForMidYearStartDate', function () {
         '17333.16',
         '1444.43',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '625.00',
         '16250.00',
         '1354.17',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '714.29',
         '17142.96',
         '1428.58',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '1250.00',

@@ -20,38 +20,6 @@ use Tests\TenantedTestCase;
 
 class PendingSubmissionTest extends TenantedTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider submissionClassProvider
-     *
-     * @param  class-string<\App\Lenders\SubmitsApplications>  $loanType
-     */
-    public function it_resolves_the_correct_submission_class(
-        LenderSlug $lender,
-        string $applicantType,
-        string $loanType,
-        string $submissionClass,
-    ) {
-        $application = Application::factory()
-            ->targetLender()
-            ->has(Loan::factory([
-                'actual_lender_id' => Lender::where('slug', $lender->value)->value('id'),
-            ])->{$applicantType}()->{$loanType}())
-            ->create();
-
-        $this->assertSame(
-            $submissionClass,
-            (new PendingSubmission($application))->submissionClass
-        );
-
-        // This is really a wrapper to the underlying factory class, but good to test the access path
-        $this->assertSame(
-            $submissionClass,
-            Submit::loan($application)->submissionClass
-        );
-    }
-
     public static function submissionClassProvider(): iterable
     {
         //
@@ -131,5 +99,37 @@ class PendingSubmissionTest extends TenantedTestCase
             'unsecured',
             SubmitMoneyPlace::class,
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider submissionClassProvider
+     *
+     * @param  class-string<\App\Lenders\SubmitsApplications>  $loanType
+     */
+    public function it_resolves_the_correct_submission_class(
+        LenderSlug $lender,
+        string $applicantType,
+        string $loanType,
+        string $submissionClass,
+    ) {
+        $application = Application::factory()
+            ->targetLender()
+            ->has(Loan::factory([
+                'actual_lender_id' => Lender::where('slug', $lender->value)->value('id'),
+            ])->{$applicantType}()->{$loanType}())
+            ->create();
+
+        $this->assertSame(
+            $submissionClass,
+            (new PendingSubmission($application))->submissionClass
+        );
+
+        // This is really a wrapper to the underlying factory class, but good to test the access path
+        $this->assertSame(
+            $submissionClass,
+            Submit::loan($application)->submissionClass
+        );
     }
 }

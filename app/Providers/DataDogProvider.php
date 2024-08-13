@@ -23,7 +23,7 @@ class DataDogProvider extends ServiceProvider
 
     private function getJsonFormatter(): JsonFormatter
     {
-        return tap(new JsonFormatter, function (JsonFormatter $formatter) {
+        return tap(new JsonFormatter(), function (JsonFormatter $formatter) {
             $formatter->includeStacktraces();
         });
     }

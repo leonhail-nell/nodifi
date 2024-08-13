@@ -140,10 +140,16 @@ it('correctly returns a users', function (
 
 dataset('usernameDataProvider', function () {
     yield 'All null' => [null, null, null, 'michael.scott'];
+
     yield 'All empty' => ['', '', '', 'michael.scott'];
+
     yield 'Null preferred, empty parts' => [null, '', '', 'michael.scott'];
+
     yield 'Null preferred, empty-ish parts' => [null, ' ', ' ', 'michael.scott'];
+
     yield 'Preferred set' => ['Michael Scott', null, null, 'Michael Scott'];
+
     yield 'Null preferred, first name set, last name null' => [null, 'Michael', null, 'Michael'];
+
     yield 'Null preferred, first name null, last name set' => [null, null, 'Scott', 'Scott'];
 });

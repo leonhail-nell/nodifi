@@ -12,23 +12,6 @@ use Tests\TestCase;
  */
 class FeatureDataTest extends TestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider itBuildsFeatureDataFromConfigDataProvider
-     */
-    public function it_builds_feature_data_from_config(array $featureConfig, array $expected): void
-    {
-        config(['features' => $featureConfig]);
-
-        $data = FeatureData::fromConfig();
-
-        $this->assertEquals($expected['brokerBible'], $data->brokerBible);
-        $this->assertEquals($expected['serviceabilityCalculator'], $data->serviceabilityCalculator);
-        $this->assertEquals($expected['fillApplication'], $data->fillApplication);
-        $this->assertEquals($expected['loginWithMyCrm'], $data->loginWithMyCrm);
-    }
-
     public static function itBuildsFeatureDataFromConfigDataProvider(): iterable
     {
         yield 'false values' => [
@@ -83,5 +66,22 @@ class FeatureDataTest extends TestCase
                 'loginWithMyCrm' => true,
             ],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider itBuildsFeatureDataFromConfigDataProvider
+     */
+    public function it_builds_feature_data_from_config(array $featureConfig, array $expected): void
+    {
+        config(['features' => $featureConfig]);
+
+        $data = FeatureData::fromConfig();
+
+        $this->assertEquals($expected['brokerBible'], $data->brokerBible);
+        $this->assertEquals($expected['serviceabilityCalculator'], $data->serviceabilityCalculator);
+        $this->assertEquals($expected['fillApplication'], $data->fillApplication);
+        $this->assertEquals($expected['loginWithMyCrm'], $data->loginWithMyCrm);
     }
 }

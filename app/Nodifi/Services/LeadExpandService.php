@@ -92,19 +92,6 @@ class LeadExpandService extends Service
 
     protected $name = 'expand';
 
-    protected function runService()
-    {
-        $data = $this->data();
-        $resource = $data['resource'];
-        $leadRecord = $data['record'];
-
-        if ($resource != 'leads') {
-            return;
-        }
-
-        $this->expandTo($leadRecord);
-    }
-
     /**
      * Expands the lead to a corresponding full app type.
      */
@@ -127,6 +114,19 @@ class LeadExpandService extends Service
         Log::info('Lead `{lead}` has been successfully expanded.', [
             'lead' => $lead->id,
         ]);
+    }
+
+    protected function runService()
+    {
+        $data = $this->data();
+        $resource = $data['resource'];
+        $leadRecord = $data['record'];
+
+        if ($resource != 'leads') {
+            return;
+        }
+
+        $this->expandTo($leadRecord);
     }
 
     private function getApplicationType(Lead $lead)

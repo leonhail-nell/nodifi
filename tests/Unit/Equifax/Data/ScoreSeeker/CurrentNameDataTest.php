@@ -11,7 +11,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps current name data correctly', function () {
-    expect(CurrentNameData::from(new FakeScoreSeekerRequest))
+    expect(CurrentNameData::from(new FakeScoreSeekerRequest()))
         ->toArray()->toMatchSnapshot()
 
         ->familyName->toBe('Hunt')

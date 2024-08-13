@@ -88,12 +88,13 @@ class PartKindValidator extends RelatedRequiredValidator implements ValidatorInt
 
         $kinds = Kind::class;
         $relatedKinds = [];
+
         foreach ($this->data['related']['kinds'] as $kindId) {
             $name = $kinds::find($kindId)->name;
-            $relatedKinds[] = "'$name'";
+            $relatedKinds[] = "'{$name}'";
         }
         $relatedKinds = implode(', ', $relatedKinds);
 
-        return "$resource of kind '$recordKind' must have $range $relationship of kind(s) $relatedKinds.";
+        return "{$resource} of kind '{$recordKind}' must have {$range} {$relationship} of kind(s) {$relatedKinds}.";
     }
 }

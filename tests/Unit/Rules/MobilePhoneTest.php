@@ -8,22 +8,6 @@ use Tests\TestCase as TestsTestCase;
 
 class MobilePhoneTest extends TestsTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider mobilePhoneProvider
-     */
-    public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes, ?callable $failure = null): void
-    {
-        $rule = Validator::make(['mobile-phone' => $mobile], ['mobile-phone' => new MobilePhone]);
-
-        $this->assertSame($passes, $rule->passes());
-
-        if ($rule->fails()) {
-            $this->assertSame($failure(), $rule->errors()->get('mobile-phone')[0]);
-        }
-    }
-
     public static function mobilePhoneProvider(): array
     {
         return [
@@ -83,5 +67,21 @@ class MobilePhoneTest extends TestsTestCase
                 fn () => __(MobilePhone::TOO_LONG, ['attribute' => 'mobile-phone']),
             ],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider mobilePhoneProvider
+     */
+    public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes, ?callable $failure = null): void
+    {
+        $rule = Validator::make(['mobile-phone' => $mobile], ['mobile-phone' => new MobilePhone()]);
+
+        $this->assertSame($passes, $rule->passes());
+
+        if ($rule->fails()) {
+            $this->assertSame($failure(), $rule->errors()->get('mobile-phone')[0]);
+        }
     }
 }

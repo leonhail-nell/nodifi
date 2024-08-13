@@ -102,11 +102,6 @@ class AssetType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return Purchase::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -140,5 +135,10 @@ class AssetType extends BaseEnum implements Nodifiable
             'otherBusinessEquipment' => 'OTHER BUSINESS EQUIPMENT',
             'photocopiers' => 'PHOTOCOPIERS',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Purchase::class;
     }
 }

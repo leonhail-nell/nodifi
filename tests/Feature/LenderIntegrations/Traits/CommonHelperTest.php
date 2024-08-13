@@ -13,6 +13,32 @@ class CommonHelperTest extends TenantedTestCase
 {
     use CommonHelper;
 
+    public static function titleProvider(): iterable
+    {
+        yield 'Single Male' => ['Mr', 'Male', 'Single'];
+
+        yield 'Married Male' => ['Mr', 'Male', 'Single'];
+
+        yield 'Single Female' => ['Ms', 'Female', 'Single'];
+
+        yield 'Married Female' => ['Mrs', 'Female', 'Married'];
+
+        yield 'No gender' => ['Mr', null, null];
+
+        yield 'No marital status' => ['Ms', 'Female', null];
+    }
+
+    public static function countryProvider(): iterable
+    {
+        yield 'Australia' => ['AUS', 'Australia'];
+
+        yield 'Philippines' => ['PHL', 'Philippines'];
+
+        yield 'Saudi Arabia' => ['SAU', 'Saudi Arabia'];
+
+        yield 'Null' => ['AUS', null];
+    }
+
     /**
      * @test
      *
@@ -42,23 +68,5 @@ class CommonHelperTest extends TenantedTestCase
             'marital_status' => $maritalStatus,
         ]);
         $this->assertSame($expected, $person->title);
-    }
-
-    public static function titleProvider(): iterable
-    {
-        yield 'Single Male' => ['Mr', 'Male', 'Single'];
-        yield 'Married Male' => ['Mr', 'Male', 'Single'];
-        yield 'Single Female' => ['Ms', 'Female', 'Single'];
-        yield 'Married Female' => ['Mrs', 'Female', 'Married'];
-        yield 'No gender' => ['Mr', null, null];
-        yield 'No marital status' => ['Ms', 'Female', null];
-    }
-
-    public static function countryProvider(): iterable
-    {
-        yield 'Australia' => ['AUS', 'Australia'];
-        yield 'Philippines' => ['PHL', 'Philippines'];
-        yield 'Saudi Arabia' => ['SAU', 'Saudi Arabia'];
-        yield 'Null' => ['AUS', null];
     }
 }

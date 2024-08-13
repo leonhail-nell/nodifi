@@ -11,6 +11,34 @@ use Tests\TenantedTestCase;
 
 class ProxyHelpersTest extends TenantedTestCase
 {
+    public static function britishAmericanProvider(): iterable
+    {
+        yield 'Australian Credit Licence' => ['Australian Credit License', 'Australian Credit Licence'];
+
+        yield 'Authorised Credit Representative' => ['Authorised Credit Representative', 'Authorised Credit Representative'];
+
+        yield 'Unlicenced' => ['Unlicensed', 'Unlicenced'];
+
+        yield 'Other Licence' => ['Other License', 'Other Licence'];
+    }
+
+    public static function clientAgeProvider(): array
+    {
+        return [
+            'Date instance' => [Date::parse('2005-02-24'), 18],
+            'String' => ['2005-02-24', 18],
+            'Null' => [null, 0],
+        ];
+    }
+
+    public static function datesProvider(): array
+    {
+        return [
+            'Over years' => ['2016-08-01', '2019-08-01', 36.5],
+            'Within a year' => ['2019-10-01', '2019-11-30', 2.0],
+        ];
+    }
+
     /**
      * @test
      *
@@ -32,14 +60,6 @@ class ProxyHelpersTest extends TenantedTestCase
         $inputs = ProxyHelpers::standardPayload($payload);
 
         $this->assertSame($american, $inputs['business']['creditAuthorityType']);
-    }
-
-    public static function britishAmericanProvider(): iterable
-    {
-        yield 'Australian Credit Licence' => ['Australian Credit License', 'Australian Credit Licence'];
-        yield 'Authorised Credit Representative' => ['Authorised Credit Representative', 'Authorised Credit Representative'];
-        yield 'Unlicenced' => ['Unlicensed', 'Unlicenced'];
-        yield 'Other Licence' => ['Other License', 'Other Licence'];
     }
 
     /** @test */
@@ -134,22 +154,5 @@ class ProxyHelpersTest extends TenantedTestCase
         );
 
         $this->assertSame(0, ProxyHelpers::getTimeInPreviousEmploymentMonths($application->incomes));
-    }
-
-    public static function clientAgeProvider(): array
-    {
-        return [
-            'Date instance' => [Date::parse('2005-02-24'), 18],
-            'String' => ['2005-02-24', 18],
-            'Null' => [null, 0],
-        ];
-    }
-
-    public static function datesProvider(): array
-    {
-        return [
-            'Over years' => ['2016-08-01', '2019-08-01', 36.5],
-            'Within a year' => ['2019-10-01', '2019-11-30', 2.0],
-        ];
     }
 }

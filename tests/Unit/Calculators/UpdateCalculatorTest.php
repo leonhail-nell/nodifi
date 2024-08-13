@@ -22,7 +22,7 @@ describe(UpdateCalculatorAction::class, function () {
 
         $child->input->periods->last()->operatingRevenue = Money::make(100_000);
 
-        (new UpdateCalculatorAction)->__invoke(
+        (new UpdateCalculatorAction())->__invoke(
             input: $child->input->toArray(),
             calculator: $child
         );
@@ -44,7 +44,7 @@ describe(UpdateCalculatorAction::class, function () {
 
         $child->input->periods->last()->operatingRevenue = Money::make(100_000);
 
-        (new UpdateCalculatorAction)->__invoke(
+        (new UpdateCalculatorAction())->__invoke(
             input: $child->input->toArray(),
             calculator: $child
         );
@@ -56,7 +56,7 @@ describe(UpdateCalculatorAction::class, function () {
 
         $child2 = Calculator::find($parent->aggregate_children[1]);
 
-        (new UpdateCalculatorAction)->__invoke(
+        (new UpdateCalculatorAction())->__invoke(
             input: $child->input->toArray(),
             calculator: $child2
         );

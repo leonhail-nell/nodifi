@@ -30,6 +30,7 @@ class QuotePdf
         $quoteResult = ($qs->quote->results) ? self::sanitizeEmptyString(json_decode($qs->quote->results, true)) : '';
 
         $quoteLenders = [];
+
         if ($quoteResult) {
             $quoteLenders = collect($quoteResult['lenders'])
                 ->reject(function ($lender) use ($selectedLenders) {
@@ -45,17 +46,23 @@ class QuotePdf
         $pdfData['Quote ID'] = '#000'.$qs->id.' - '.$qs->name;
 
         $val = null;
+
         foreach ($labels as $key => $lb) {
             foreach ($fields['Quote PDF'][$lb] as $key => $field) {
                 switch ($field['type']) {
                     case 'date':
                         $val = ! blank(data_get($qs, $key)) ? self::formatDate(Date::parse(data_get($qs, $key))) : data_get($qs, $key);
+
                         break;
+
                     case 'money':
                         $val = self::formatMoney(data_get($qs, $key));
+
                         break;
+
                     default:
                         $val = data_get($qs, $key);
+
                         break;
                 }
 

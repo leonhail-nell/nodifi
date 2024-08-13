@@ -32,6 +32,7 @@ class BoxTest extends TenantedTestCase
     use MatchesSnapshots;
 
     const BOX_SIGN_TEST_FILE = 1226356990681;
+
     const BOX_TEST_FOLDER = 203635431518;
 
     protected function setUp(): void
@@ -39,7 +40,7 @@ class BoxTest extends TenantedTestCase
         parent::setUp();
 
         $this->app->singleton(Configuration::class, fn () => Configuration::forSymmetricSigner(
-            new Blake2b,
+            new Blake2b(),
             InMemory::base64Encoded('MXQwTUJIMTdnTzBsRGpVcHhDVmpNcE1JSnB4VkJkMjg=') // This was generated with base64_encode(Str::random(32))
         ));
     }

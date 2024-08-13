@@ -7,16 +7,6 @@ use Tests\TestCase;
 
 class DataHelpersTest extends TestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider emptyItemsArrayProvider
-     */
-    public function it_removes_empty_items_from_an_array($input, $expected): void
-    {
-        $this->assertEqualsCanonicalizing($expected, DataHelpers::removeEmptyItemsFromArray($input));
-    }
-
     public static function emptyItemsArrayProvider(): iterable
     {
         yield 'All empty items' => [
@@ -48,5 +38,15 @@ class DataHelpersTest extends TestCase
             ['first' => ' ', 'second' => false, 'third' => 0, 'fourth' => true, 'fifth' => 1, 'sixth' => '       '],
             ['second' => false, 'third' => 0, 'fourth' => true, 'fifth' => 1],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider emptyItemsArrayProvider
+     */
+    public function it_removes_empty_items_from_an_array($input, $expected): void
+    {
+        $this->assertEqualsCanonicalizing($expected, DataHelpers::removeEmptyItemsFromArray($input));
     }
 }

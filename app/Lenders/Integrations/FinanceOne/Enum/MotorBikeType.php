@@ -33,11 +33,6 @@ class MotorBikeType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return PurchaseKind::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -47,5 +42,10 @@ class MotorBikeType extends Enum implements Nodifiable
             'dirtBike' => 'dirt_bike',
             'sxsOrUtv' => 'sxs_or_utv',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return PurchaseKind::class;
     }
 }

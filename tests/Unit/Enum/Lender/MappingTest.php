@@ -13,6 +13,54 @@ use Tests\Unit\Enum\Lender\BasicFrequency as TestBasicFrequency;
 
 class MappingTest extends TestCase
 {
+    public static function fromNativeEnumProvider(): iterable
+    {
+        yield 'Basic - Weekly' => [TestBasicFrequency::Weekly, fn () => Mappable::firstValue()];
+
+        yield 'Basic - Fortnightly' => [TestBasicFrequency::Fortnightly, fn () => Mappable::secondValue()];
+
+        yield 'Basic - Monthly' => [TestBasicFrequency::Monthly, fn () => Mappable::thirdValue()];
+
+        yield 'Backed - Weekly' => [TestBackedFrequency::Weekly, fn () => Mappable::firstValue()];
+
+        yield 'Backed - Fortnightly' => [TestBackedFrequency::Fortnightly, fn () => Mappable::secondValue()];
+
+        yield 'Backed - Monthly' => [TestBackedFrequency::Monthly, fn () => Mappable::thirdValue()];
+    }
+
+    public static function toNativeEnumProvider(): iterable
+    {
+        yield 'Basic - Weekly' => [fn () => BasicMappable::firstValue(), TestBasicFrequency::Weekly];
+
+        yield 'Basic - Fortnightly' => [fn () => BasicMappable::secondValue(), TestBasicFrequency::Fortnightly];
+
+        yield 'Basic - Monthly' => [fn () => BasicMappable::thirdValue(), TestBasicFrequency::Monthly];
+
+        yield 'Backed - Weekly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
+
+        yield 'Backed - Fortnightly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
+
+        yield 'Backed - Monthly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
+    }
+
+    public static function reverseLenderMappingProvider(): iterable
+    {
+        yield 'First value - weekly' => ['firstValue', 'Weekly'];
+
+        yield 'Second value - fortnightly' => ['secondValue', 'fortnightly'];
+
+        yield 'Third value - monthly' => ['thirdValue', 'Monthly'];
+    }
+
+    public static function lenderMappingProvider(): iterable
+    {
+        yield 'first-value - weekly' => ['first-value', 'Weekly'];
+
+        yield 'second-value - fortnightly' => ['second-value', 'Fortnightly'];
+
+        yield 'third-value - monthly' => ['third-value', 'Monthly'];
+    }
+
     /** @test */
     public function it_maps_a_string_to_the_correct_lender_value(): void
     {
@@ -94,42 +142,6 @@ class MappingTest extends TestCase
     ) {
         $this->assertSame($nodifi, $lender()->toNodifi());
     }
-
-    public static function fromNativeEnumProvider(): iterable
-    {
-        yield 'Basic - Weekly' => [TestBasicFrequency::Weekly, fn () => Mappable::firstValue()];
-        yield 'Basic - Fortnightly' => [TestBasicFrequency::Fortnightly, fn () => Mappable::secondValue()];
-        yield 'Basic - Monthly' => [TestBasicFrequency::Monthly, fn () => Mappable::thirdValue()];
-
-        yield 'Backed - Weekly' => [TestBackedFrequency::Weekly, fn () => Mappable::firstValue()];
-        yield 'Backed - Fortnightly' => [TestBackedFrequency::Fortnightly, fn () => Mappable::secondValue()];
-        yield 'Backed - Monthly' => [TestBackedFrequency::Monthly, fn () => Mappable::thirdValue()];
-    }
-
-    public static function toNativeEnumProvider(): iterable
-    {
-        yield 'Basic - Weekly' => [fn () => BasicMappable::firstValue(), TestBasicFrequency::Weekly];
-        yield 'Basic - Fortnightly' => [fn () => BasicMappable::secondValue(), TestBasicFrequency::Fortnightly];
-        yield 'Basic - Monthly' => [fn () => BasicMappable::thirdValue(), TestBasicFrequency::Monthly];
-
-        yield 'Backed - Weekly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
-        yield 'Backed - Fortnightly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
-        yield 'Backed - Monthly' => [fn () => BackedMappable::firstValue(), TestBackedFrequency::Weekly];
-    }
-
-    public static function reverseLenderMappingProvider(): iterable
-    {
-        yield 'First value - weekly' => ['firstValue', 'Weekly'];
-        yield 'Second value - fortnightly' => ['secondValue', 'fortnightly'];
-        yield 'Third value - monthly' => ['thirdValue', 'Monthly'];
-    }
-
-    public static function lenderMappingProvider(): iterable
-    {
-        yield 'first-value - weekly' => ['first-value', 'Weekly'];
-        yield 'second-value - fortnightly' => ['second-value', 'Fortnightly'];
-        yield 'third-value - monthly' => ['third-value', 'Monthly'];
-    }
 }
 
 /**
@@ -155,11 +167,6 @@ class Mappable extends BaseEnum implements Nodifiable
         return static::thirdValue();
     }
 
-    public function nodifiEnum(): string
-    {
-        return Frequency::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -167,6 +174,11 @@ class Mappable extends BaseEnum implements Nodifiable
             'secondValue' => 'second-value',
             'thirdValue' => 'third-value',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Frequency::class;
     }
 }
 

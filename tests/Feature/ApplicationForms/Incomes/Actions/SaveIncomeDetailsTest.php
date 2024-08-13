@@ -23,7 +23,7 @@ it('saves the income detals data', function () {
         'other_benefit_description' => 'The other benefits description.',
     ]));
 
-    $traveller = (new SaveIncomeDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => (string) Kinds\Income::otherIncome(),
         ]),
@@ -49,7 +49,7 @@ it('does not save data if income is self employed', function () {
         'other_benefit_description' => 'The other benefits description.',
     ]));
 
-    $traveller = (new SaveIncomeDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => Kinds\Income::selfEmployed()->value,
             'net_standard_pay' => 0.0,
@@ -79,7 +79,7 @@ it('does not save data if income is payg employment', function () {
         'other_benefit_description' => 'The other benefits description.',
     ]));
 
-    $traveller = (new SaveIncomeDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => Kinds\Income::PAYGEmployment()->value,
             'net_standard_pay' => 0.0,
@@ -109,7 +109,7 @@ it('saves previous employments', function () {
         'other_benefit_description' => 'The other benefits description.',
     ]));
 
-    $traveller = (new SaveIncomeDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()->previous()->create([
             'kind_id' => Kinds\Income::otherIncome()->value,
             'net_income' => 0.0,
@@ -135,7 +135,7 @@ it('saves the investment amount for rental incomes', function () {
         'net_income' => 123.45,
     ]));
 
-    $traveller = (new SaveIncomeDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => Kinds\Income::rentalIncome()->value,
             'net_standard_pay' => null,

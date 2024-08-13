@@ -31,11 +31,6 @@ final readonly class Abn implements Stringable
         return $formatted ? $this->formatted : $this->value;
     }
 
-    public function __toString(): string
-    {
-        return $this->value;
-    }
-
     private function validate(): void
     {
         // Validation of the ABN input happens in the toAbn macro,
@@ -43,5 +38,10 @@ final readonly class Abn implements Stringable
         if (blank($this->value)) {
             throw new InvalidArgumentException("The ABN `{$this->value}` is invalid.");
         }
+    }
+
+    public function __toString(): string
+    {
+        return $this->value;
     }
 }

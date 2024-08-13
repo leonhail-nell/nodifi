@@ -66,6 +66,27 @@ abstract class TenantedTestCase extends TestCase
         parent::tearDown();
     }
 
+    public function prepareTenantDatabase(?Tenant $tenant = null): void
+    {
+        if (! TenantDatabaseState::shouldMigrate($tenant)) {
+            return;
+        }
+
+        $this->artisan('tenants:migrate-fresh', [
+            '--tenants' => [$tenant->id ?? tenant()->id],
+        ]);
+
+        foreach ([
+            DatabaseSeeder::class,
+            TestingSeeder::class,
+        ] as $seeder) {
+            $this->artisan('tenants:seed', [
+                '--tenants' => [$tenant->id ?? tenant()->id],
+                '--class' => $seeder,
+            ]);
+        }
+    }
+
     protected function initUniversalTenant(): Tenant
     {
         if (! isset(TenantDatabaseState::$tenant) ||
@@ -100,27 +121,6 @@ abstract class TenantedTestCase extends TestCase
         $domain = tenant()->domains->first()?->domain;
 
         App::make('url')->forceRootUrl("http://{$domain}");
-    }
-
-    public function prepareTenantDatabase(?Tenant $tenant = null): void
-    {
-        if (! TenantDatabaseState::shouldMigrate($tenant)) {
-            return;
-        }
-
-        $this->artisan('tenants:migrate-fresh', [
-            '--tenants' => [$tenant->id ?? tenant()->id],
-        ]);
-
-        foreach ([
-            DatabaseSeeder::class,
-            TestingSeeder::class,
-        ] as $seeder) {
-            $this->artisan('tenants:seed', [
-                '--tenants' => [$tenant->id ?? tenant()->id],
-                '--class' => $seeder,
-            ]);
-        }
     }
 
     protected function beginTenantDatabaseTransaction(): void
@@ -198,7 +198,7 @@ abstract class TenantedTestCase extends TestCase
      */
     protected function seedScenario(string $seeder, ?LenderSlug $target = null): Application
     {
-        return tap(new $seeder, function (SubmissionScenarioSeeder $seeder) use ($target) {
+        return tap(new $seeder(), function (SubmissionScenarioSeeder $seeder) use ($target) {
             $seeder->__invoke([$target]);
         })->application();
     }

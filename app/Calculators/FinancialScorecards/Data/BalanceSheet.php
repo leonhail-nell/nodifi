@@ -30,6 +30,22 @@ class BalanceSheet extends Data
         $this->netPosition = $this->netPosition();
     }
 
+    public static function blank(): static
+    {
+        return new static(
+            numberOfMonths: '12',
+            cash: Money::make(0),
+            accountsReceivable: Money::make(0),
+            inventory: Money::make(0),
+            fixedAssets: Money::make(0),
+            totalAssets: Money::make(0),
+            totalCurrentAssets: Money::make(0),
+            accountsPayable: Money::make(0),
+            totalLiabilities: Money::make(0),
+            totalCurrentLiabilities: Money::make(0),
+        );
+    }
+
     public function aggregate(?BalanceSheet $balanceSheet): static
     {
         if (! $balanceSheet) {
@@ -47,22 +63,6 @@ class BalanceSheet extends Data
             accountsPayable: $this->accountsPayable->add($balanceSheet->accountsPayable),
             totalLiabilities: $this->totalLiabilities->add($balanceSheet->totalLiabilities),
             totalCurrentLiabilities: $this->totalCurrentLiabilities->add($balanceSheet->totalCurrentLiabilities),
-        );
-    }
-
-    public static function blank(): static
-    {
-        return new static(
-            numberOfMonths: '12',
-            cash: Money::make(0),
-            accountsReceivable: Money::make(0),
-            inventory: Money::make(0),
-            fixedAssets: Money::make(0),
-            totalAssets: Money::make(0),
-            totalCurrentAssets: Money::make(0),
-            accountsPayable: Money::make(0),
-            totalLiabilities: Money::make(0),
-            totalCurrentLiabilities: Money::make(0),
         );
     }
 

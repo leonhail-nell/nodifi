@@ -8,6 +8,11 @@ class Adapter extends FamAdapter
 {
     protected $resourceType = 'businesses';
 
+    public function kind()
+    {
+        return $this->belongsTo();
+    }
+
     // Relationships
     protected function application()
     {
@@ -82,11 +87,6 @@ class Adapter extends FamAdapter
     protected function childParts()
     {
         return $this->hasMany();
-    }
-
-    public function kind()
-    {
-        return $this->belongsTo();
     }
 
     protected function validations()

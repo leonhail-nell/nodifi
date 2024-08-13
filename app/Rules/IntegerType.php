@@ -9,7 +9,7 @@ class IntegerType implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (intval($value) !== $value) {
+        if ((int) $value !== $value) {
             $fail(':attribute must be an integer.');
         }
     }

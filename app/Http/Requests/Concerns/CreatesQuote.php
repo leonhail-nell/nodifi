@@ -255,6 +255,13 @@ trait CreatesQuote
         return $this->input('template') === true ? 1 : 0;
     }
 
+    public function electricVehicle(): ?ElectricVehicle
+    {
+        return $this->input('electricVehicle')
+            ? ElectricVehicle::tryFrom($this->input('electricVehicle'))
+            : null;
+    }
+
     private function getBrokerageMethod(?string $method): ?BrokerageMethod
     {
         return match ($method) {
@@ -263,12 +270,5 @@ trait CreatesQuote
             '$' => BrokerageMethod::from($method),
             default => null,
         };
-    }
-
-    public function electricVehicle(): ?ElectricVehicle
-    {
-        return $this->input('electricVehicle')
-            ? ElectricVehicle::tryFrom($this->input('electricVehicle'))
-            : null;
     }
 }

@@ -31,6 +31,410 @@ class ConnectorsTest extends TenantedTestCase
         $this->actor = $this->resolveActor('admin');
     }
 
+    public static function createWorkingConnectorDataProvider(): iterable
+    {
+        yield 'SimpleKYC' => [
+            'simple-kyc',
+            fn ($credentials) => [
+                'username' => $credentials->username,
+                'password' => $credentials->password,
+                'subscription-key' => $credentials->subscriptionKey,
+            ],
+        ];
+
+        yield 'Pepper - Consumer' => [
+            'pepper-consumer',
+            fn ($credentials) => [
+                'loan-writer' => $credentials->loanWriter,
+                'merchant' => $credentials->merchant,
+            ],
+        ];
+
+        yield 'Pepper - Commercial' => [
+            'pepper-commercial',
+            fn ($credentials) => [
+                'loan-writer' => $credentials->loanWriter,
+                'merchant' => $credentials->merchant,
+            ],
+        ];
+
+        yield 'Finance One' => [
+            'finance-one',
+            fn ($credentials) => [
+                'broker-id' => $credentials->brokerId,
+            ],
+        ];
+
+        yield 'Society One' => [
+            'society-one',
+            fn ($credentials) => [
+                'aggregator-id' => $credentials->aggregatorId,
+                'broker-id' => $credentials->brokerId,
+                'api-key' => $credentials->apiKey,
+            ],
+        ];
+    }
+
+    public static function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
+    {
+        yield 'Society One' => [
+            'connector-submission-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+        ];
+
+        yield 'SimpleKYC' => [
+            'connector-simple-kyc',
+            ['username' => 'fake user', 'password' => 'fakepassword', 'subscription-key' => 'fake-subscription-key'],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'bar@baz', 'merchant' => '1234'],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['broker-id' => 'invalidbrokerid'],
+        ];
+    }
+
+    public static function createConnectorDataProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'connector-submission-now-finance',
+            ['token-key' => 'test_id'],
+            ['token_key' => 'test_id'],
+        ];
+
+        yield 'Society One' => [
+            'connector-submission-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
+
+        yield 'SimpleKYC' => [
+            'connector-simple-kyc',
+            ['username' => 'the-username', 'password' => 'the-password', 'subscription-key' => 'the-subscription-key'],
+            ['username' => 'the-username', 'password' => 'the-password', 'subscription_key' => 'the-subscription-key'],
+            ['response' => 200, 'message' => '', 'token' => ''],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
+            ['loan_writer' => 'test@nodifi.com.au', 'merchant' => 123],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['broker-id' => 'broker id'],
+            ['aggregator' => Aggregator::Nodifi->value, 'broker-id' => 'broker id'],
+            ['data' => [['name' => 'testing', 'brokerId' => 'broker id']]],
+        ];
+    }
+
+    public static function createInvalidConnectorDataProvider(): iterable
+    {
+        yield 'Society One - Invalid settings' => [
+            [
+                'connector-type' => 'connector-submission-society-one',
+                'settings' => ['invalid-setting' => 'invalid'],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['aggregator-id', 'broker-id', 'api-key'],
+        ];
+
+        yield 'Plenti - Secured - Missing partner' => [
+            [
+                'connector-type' => 'connector-submission-plenti-secured',
+                'settings' => ['invalid-setting' => 'invalid', 'broker-email' => 'test@nodifi.com.au'],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['partner-id'],
+        ];
+
+        yield 'Invalid connector type' => [
+            [
+                'connector-type' => 'not-a-connector-type',
+                'settings' => ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['connector-type'],
+        ];
+
+        yield 'SimpleKYC - Invalid settings' => [
+            [
+                'connector-type' => 'connector-simple-kyc',
+                'settings' => ['username' => '', 'password' => '', 'subscription-key' => ''],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['username', 'password', 'subscription-key'],
+        ];
+
+        yield 'Pepper - Invalid settings' => [
+            [
+                'connector-type' => 'connector-submission-pepper',
+                'settings' => ['loan-writer' => '', 'mechant' => ''],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['loan-writer', 'merchant'],
+        ];
+
+        yield 'Finance One - Invalid settings' => [
+            [
+                'connector-type' => 'connector-submission-finance-one',
+                'settings' => ['aggregator' => 'invalid', 'broker-id' => ''],
+                'users' => [static::ACTOR_ID],
+            ],
+            ['broker-id'],
+        ];
+    }
+
+    public static function updatesWorkingConnectorDataProvider(): iterable
+    {
+        yield 'Society One' => [
+            'society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            fn ($credentials) => [
+                'aggregator-id' => $credentials->aggregatorId,
+                'broker-id' => $credentials->brokerId,
+                'api-key' => $credentials->apiKey,
+            ],
+        ];
+
+        yield 'SimpleKYC' => [
+            'simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+            fn ($credentials) => [
+                'username' => $credentials->username,
+                'password' => $credentials->password,
+                'subscription-key' => $credentials->subscriptionKey,
+            ],
+        ];
+
+        yield 'Pepper - Consumer' => [
+            'pepper-consumer',
+            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
+            fn ($credentials) => [
+                'loan-writer' => $credentials->loanWriter,
+                'merchant' => $credentials->merchant,
+            ],
+        ];
+
+        yield 'Pepper - Commercial' => [
+            'pepper-commercial',
+            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
+            fn ($credentials) => [
+                'loan-writer' => $credentials->loanWriter,
+                'merchant' => $credentials->merchant,
+            ],
+        ];
+
+        yield 'Finance One' => [
+            'finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'some broker'],
+            fn ($credentials) => [
+                'aggregator' => $credentials->aggregator,
+                'broker-id' => $credentials->brokerId,
+            ],
+        ];
+    }
+
+    public static function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
+    {
+        yield 'Society One' => [
+            'connector-submission-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator-id' => 'test_aggregator_updated', 'broker-id' => 'test_broker_updated', 'api-key' => 'test_api_key_updated'],
+            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+        ];
+
+        yield 'SimpleKYC' => [
+            'connector-simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
+            ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
+            ['loan-writer' => 'bar_updated@baz', 'merchant' => '1234'],
+            ['loan_writer' => 'bar@baz', 'merchant' => 123],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'broker'],
+            ['aggregator' => 'nodifi', 'broker-id' => 'another broker'],
+            ['aggregator' => 'nodifi', 'broker-id' => 'broker'],
+        ];
+    }
+
+    public static function updateConnectorDataProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'connector-submission-now-finance',
+            ['token-key' => 'test_key'],
+            ['token-key' => 'updated_test_key'],
+            ['token_key' => 'updated_test_key'],
+        ];
+
+        yield 'Society One' => [
+            'connector-submission-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator-id' => 'updated_test_aggregator', 'broker-id' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
+            ['aggregator_id' => 'updated_test_aggregator', 'broker_id' => 'updated_test_broker', 'api_key' => 'updated_test_api_key'],
+        ];
+
+        yield 'SimpleKYC' => [
+            'connector-simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
+            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription_key' => 'baz_updated'],
+            ['response' => 200, 'message' => '', 'token' => ''],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
+            ['loan-writer' => 'test_updated@nodifi.com.au', 'merchant' => '1234'],
+            ['loan_writer' => 'test_updated@nodifi.com.au', 'merchant' => 1234],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
+            ['aggregator' => 'lmg', 'broker-id' => 'another broker'],
+            ['aggregator' => 'lmg', 'broker-id' => 'another broker'],
+            ['data' => [['name' => '', 'brokerId' => 'another broker']]],
+        ];
+    }
+
+    public static function deleteConnectorDataProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'connector-submission-now-finance',
+            ['token-key' => 'test_key'],
+        ];
+
+        yield 'Society One' => [
+            'connector-submission-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+        ];
+
+        yield 'SimpleKYC' => [
+            'connector-simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
+        ];
+    }
+
+    public static function updateInvalidConnectorDataProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'connector-submission-now-finance',
+            ['token-key' => 'test_key'],
+            ['token-keys' => 'updated_test_key'],
+            ['token_key' => 'test_key'],
+            ['token-key'],
+        ];
+
+        yield 'Society One' => [
+            'connector-submission-society-one',
+            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
+            ['aggregator-id' => 'updated_test_aggregator', 'broker-ids' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
+            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
+            ['broker-id'],
+        ];
+
+        yield 'SimpleKYC' => [
+            'connector-simple-kyc',
+            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
+            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => ''],
+            ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
+            ['subscription-key'],
+        ];
+
+        yield 'Pepper' => [
+            'connector-submission-pepper',
+            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
+            ['loan-writer' => 'bar@baz', 'merchant' => ''],
+            ['loan_writer' => 'bar@baz', 'merchant' => 123],
+            ['merchant'],
+        ];
+
+        yield 'Finance One' => [
+            'connector-submission-finance-one',
+            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
+            ['aggregator' => 'lmg', 'broker-id' => ''],
+            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
+            ['broker-id'],
+        ];
+    }
+
+    public static function displayConnectorsInvalidRequestProvider(): iterable
+    {
+        yield 'Only one user allowed' => [
+            ['users' => [1, 2]],
+            ['users'],
+        ];
+
+        yield 'Non-existent user' => [
+            ['users' => [10]],
+            ['users'],
+        ];
+
+        yield 'No user provided' => [
+            ['users' => []],
+            ['users'],
+        ];
+
+        yield 'Nothing provided' => [
+            [],
+            ['users'],
+        ];
+
+        yield 'Non-numeric user provided' => [
+            ['users' => ['foo']],
+            ['users', 'users.0'],
+        ];
+
+        yield 'Missing user field' => [
+            ['foo'],
+            ['users'],
+        ];
+    }
+
+    public static function unauthorisedUserProvider(): iterable
+    {
+        yield 'User cannot access admin' => ['user', 'admin'];
+
+        yield 'User cannot access tenant app manager' => ['user', 'tenant_app_manager'];
+    }
+
+    public static function authorisedUserProvider(): iterable
+    {
+        yield 'User can access self' => ['user', 'user'];
+
+        yield 'Admin can access user' => ['admin', 'user'];
+
+        yield 'Tenant app manager can access admin' => ['tenant_app_manager', 'admin'];
+
+        yield 'Tenant app manager can access user' => ['tenant_app_manager', 'user'];
+
+        yield 'Admin can access admin' => ['admin', 'admin'];
+    }
+
     /**
      * @test
      *
@@ -718,405 +1122,6 @@ class ConnectorsTest extends TenantedTestCase
             ->assertUnauthorized();
 
         $this->assertDatabaseCount(Connector::class, 1);
-    }
-
-    public static function createWorkingConnectorDataProvider(): iterable
-    {
-        yield 'SimpleKYC' => [
-            'simple-kyc',
-            fn ($credentials) => [
-                'username' => $credentials->username,
-                'password' => $credentials->password,
-                'subscription-key' => $credentials->subscriptionKey,
-            ],
-        ];
-
-        yield 'Pepper - Consumer' => [
-            'pepper-consumer',
-            fn ($credentials) => [
-                'loan-writer' => $credentials->loanWriter,
-                'merchant' => $credentials->merchant,
-            ],
-        ];
-
-        yield 'Pepper - Commercial' => [
-            'pepper-commercial',
-            fn ($credentials) => [
-                'loan-writer' => $credentials->loanWriter,
-                'merchant' => $credentials->merchant,
-            ],
-        ];
-
-        yield 'Finance One' => [
-            'finance-one',
-            fn ($credentials) => [
-                'broker-id' => $credentials->brokerId,
-            ],
-        ];
-
-        yield 'Society One' => [
-            'society-one',
-            fn ($credentials) => [
-                'aggregator-id' => $credentials->aggregatorId,
-                'broker-id' => $credentials->brokerId,
-                'api-key' => $credentials->apiKey,
-            ],
-        ];
-    }
-
-    public static function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
-    {
-        yield 'Society One' => [
-            'connector-submission-society-one',
-            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'fake user', 'password' => 'fakepassword', 'subscription-key' => 'fake-subscription-key'],
-        ];
-
-        yield 'Pepper' => [
-            'connector-submission-pepper',
-            ['loan-writer' => 'bar@baz', 'merchant' => '1234'],
-        ];
-
-        yield 'Finance One' => [
-            'connector-submission-finance-one',
-            ['broker-id' => 'invalidbrokerid'],
-        ];
-    }
-
-    public static function createConnectorDataProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            'connector-submission-now-finance',
-            ['token-key' => 'test_id'],
-            ['token_key' => 'test_id'],
-        ];
-
-        yield 'Society One' => [
-            'connector-submission-society-one',
-            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'the-username', 'password' => 'the-password', 'subscription-key' => 'the-subscription-key'],
-            ['username' => 'the-username', 'password' => 'the-password', 'subscription_key' => 'the-subscription-key'],
-            ['response' => 200, 'message' => '', 'token' => ''],
-        ];
-
-        yield 'Pepper' => [
-            'connector-submission-pepper',
-            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
-            ['loan_writer' => 'test@nodifi.com.au', 'merchant' => 123],
-        ];
-
-        yield 'Finance One' => [
-            'connector-submission-finance-one',
-            ['broker-id' => 'broker id'],
-            ['aggregator' => Aggregator::Nodifi->value, 'broker-id' => 'broker id'],
-            ['data' => [['name' => 'testing', 'brokerId' => 'broker id']]],
-        ];
-    }
-
-    public static function createInvalidConnectorDataProvider(): iterable
-    {
-        yield 'Society One - Invalid settings' => [
-            [
-                'connector-type' => 'connector-submission-society-one',
-                'settings' => ['invalid-setting' => 'invalid'],
-                'users' => [static::ACTOR_ID],
-            ],
-            ['aggregator-id', 'broker-id', 'api-key'],
-        ];
-
-        yield 'Plenti - Secured - Missing partner' => [
-            [
-                'connector-type' => 'connector-submission-plenti-secured',
-                'settings' => ['invalid-setting' => 'invalid', 'broker-email' => 'test@nodifi.com.au'],
-                'users' => [static::ACTOR_ID],
-            ],
-            ['partner-id'],
-        ];
-
-        yield 'Invalid connector type' => [
-            [
-                'connector-type' => 'not-a-connector-type',
-                'settings' => ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
-                'users' => [static::ACTOR_ID],
-            ],
-            ['connector-type'],
-        ];
-
-        yield 'SimpleKYC - Invalid settings' => [
-            [
-                'connector-type' => 'connector-simple-kyc',
-                'settings' => ['username' => '', 'password' => '', 'subscription-key' => ''],
-                'users' => [static::ACTOR_ID],
-            ],
-            ['username', 'password', 'subscription-key'],
-        ];
-
-        yield 'Pepper - Invalid settings' => [
-            [
-                'connector-type' => 'connector-submission-pepper',
-                'settings' => ['loan-writer' => '', 'mechant' => ''],
-                'users' => [static::ACTOR_ID],
-            ],
-            ['loan-writer', 'merchant'],
-        ];
-
-        yield 'Finance One - Invalid settings' => [
-            [
-                'connector-type' => 'connector-submission-finance-one',
-                'settings' => ['aggregator' => 'invalid', 'broker-id' => ''],
-                'users' => [static::ACTOR_ID],
-            ],
-            ['broker-id'],
-        ];
-    }
-
-    public static function updatesWorkingConnectorDataProvider(): iterable
-    {
-        yield 'Society One' => [
-            'society-one',
-            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-            fn ($credentials) => [
-                'aggregator-id' => $credentials->aggregatorId,
-                'broker-id' => $credentials->brokerId,
-                'api-key' => $credentials->apiKey,
-            ],
-        ];
-
-        yield 'SimpleKYC' => [
-            'simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-            fn ($credentials) => [
-                'username' => $credentials->username,
-                'password' => $credentials->password,
-                'subscription-key' => $credentials->subscriptionKey,
-            ],
-        ];
-
-        yield 'Pepper - Consumer' => [
-            'pepper-consumer',
-            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
-            fn ($credentials) => [
-                'loan-writer' => $credentials->loanWriter,
-                'merchant' => $credentials->merchant,
-            ],
-        ];
-
-        yield 'Pepper - Commercial' => [
-            'pepper-commercial',
-            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
-            fn ($credentials) => [
-                'loan-writer' => $credentials->loanWriter,
-                'merchant' => $credentials->merchant,
-            ],
-        ];
-
-        yield 'Finance One' => [
-            'finance-one',
-            ['aggregator' => 'nodifi', 'broker-id' => 'some broker'],
-            fn ($credentials) => [
-                'aggregator' => $credentials->aggregator,
-                'broker-id' => $credentials->brokerId,
-            ],
-        ];
-    }
-
-    public static function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
-    {
-        yield 'Society One' => [
-            'connector-submission-society-one',
-            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-            ['aggregator-id' => 'test_aggregator_updated', 'broker-id' => 'test_broker_updated', 'api-key' => 'test_api_key_updated'],
-            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
-            ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
-        ];
-
-        yield 'Pepper' => [
-            'connector-submission-pepper',
-            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
-            ['loan-writer' => 'bar_updated@baz', 'merchant' => '1234'],
-            ['loan_writer' => 'bar@baz', 'merchant' => 123],
-        ];
-
-        yield 'Finance One' => [
-            'connector-submission-finance-one',
-            ['aggregator' => 'nodifi', 'broker-id' => 'broker'],
-            ['aggregator' => 'nodifi', 'broker-id' => 'another broker'],
-            ['aggregator' => 'nodifi', 'broker-id' => 'broker'],
-        ];
-    }
-
-    public static function updateConnectorDataProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            'connector-submission-now-finance',
-            ['token-key' => 'test_key'],
-            ['token-key' => 'updated_test_key'],
-            ['token_key' => 'updated_test_key'],
-        ];
-
-        yield 'Society One' => [
-            'connector-submission-society-one',
-            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-            ['aggregator-id' => 'updated_test_aggregator', 'broker-id' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
-            ['aggregator_id' => 'updated_test_aggregator', 'broker_id' => 'updated_test_broker', 'api_key' => 'updated_test_api_key'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
-            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription_key' => 'baz_updated'],
-            ['response' => 200, 'message' => '', 'token' => ''],
-        ];
-
-        yield 'Pepper' => [
-            'connector-submission-pepper',
-            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
-            ['loan-writer' => 'test_updated@nodifi.com.au', 'merchant' => '1234'],
-            ['loan_writer' => 'test_updated@nodifi.com.au', 'merchant' => 1234],
-        ];
-
-        yield 'Finance One' => [
-            'connector-submission-finance-one',
-            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
-            ['aggregator' => 'lmg', 'broker-id' => 'another broker'],
-            ['aggregator' => 'lmg', 'broker-id' => 'another broker'],
-            ['data' => [['name' => '', 'brokerId' => 'another broker']]],
-        ];
-    }
-
-    public static function deleteConnectorDataProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            'connector-submission-now-finance',
-            ['token-key' => 'test_key'],
-        ];
-
-        yield 'Society One' => [
-            'connector-submission-society-one',
-            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-        ];
-
-        yield 'Pepper' => [
-            'connector-submission-pepper',
-            ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
-        ];
-
-        yield 'Finance One' => [
-            'connector-submission-finance-one',
-            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
-        ];
-    }
-
-    public static function updateInvalidConnectorDataProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            'connector-submission-now-finance',
-            ['token-key' => 'test_key'],
-            ['token-keys' => 'updated_test_key'],
-            ['token_key' => 'test_key'],
-            ['token-key'],
-        ];
-
-        yield 'Society One' => [
-            'connector-submission-society-one',
-            ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-            ['aggregator-id' => 'updated_test_aggregator', 'broker-ids' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
-            ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
-            ['broker-id'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => ''],
-            ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
-            ['subscription-key'],
-        ];
-
-        yield 'Pepper' => [
-            'connector-submission-pepper',
-            ['loan-writer' => 'bar@baz', 'merchant' => '123'],
-            ['loan-writer' => 'bar@baz', 'merchant' => ''],
-            ['loan_writer' => 'bar@baz', 'merchant' => 123],
-            ['merchant'],
-        ];
-
-        yield 'Finance One' => [
-            'connector-submission-finance-one',
-            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
-            ['aggregator' => 'lmg', 'broker-id' => ''],
-            ['aggregator' => 'nodifi', 'broker-id' => 'the broker'],
-            ['broker-id'],
-        ];
-    }
-
-    public static function displayConnectorsInvalidRequestProvider(): iterable
-    {
-        yield 'Only one user allowed' => [
-            ['users' => [1, 2]],
-            ['users'],
-        ];
-
-        yield 'Non-existent user' => [
-            ['users' => [10]],
-            ['users'],
-        ];
-
-        yield 'No user provided' => [
-            ['users' => []],
-            ['users'],
-        ];
-
-        yield 'Nothing provided' => [
-            [],
-            ['users'],
-        ];
-
-        yield 'Non-numeric user provided' => [
-            ['users' => ['foo']],
-            ['users', 'users.0'],
-        ];
-
-        yield 'Missing user field' => [
-            ['foo'],
-            ['users'],
-        ];
-    }
-
-    public static function unauthorisedUserProvider(): iterable
-    {
-        yield 'User cannot access admin' => ['user', 'admin'];
-        yield 'User cannot access tenant app manager' => ['user', 'tenant_app_manager'];
-    }
-
-    public static function authorisedUserProvider(): iterable
-    {
-        yield 'User can access self' => ['user', 'user'];
-        yield 'Admin can access user' => ['admin', 'user'];
-        yield 'Tenant app manager can access admin' => ['tenant_app_manager', 'admin'];
-        yield 'Tenant app manager can access user' => ['tenant_app_manager', 'user'];
-        yield 'Admin can access admin' => ['admin', 'admin'];
     }
 
     private function assertConnector(Connector $connector, ConnectorType $connectorType, array $settings, $ownerId = ConnectorsTest::ACTOR_ID)

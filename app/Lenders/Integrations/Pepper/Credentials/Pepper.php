@@ -42,17 +42,17 @@ class Pepper extends Credentials
         ]));
     }
 
-    public function makeTester(): CredentialsTester
-    {
-        return new CredentialsTester($this);
-    }
-
     public static function rules(): array
     {
         return [
             'loan-writer' => ['required', 'email'],
-            'merchant' => ['required', 'integer', new IntegerType],
+            'merchant' => ['required', 'integer', new IntegerType()],
         ];
+    }
+
+    public function makeTester(): CredentialsTester
+    {
+        return new CredentialsTester($this);
     }
 
     public function toArray()

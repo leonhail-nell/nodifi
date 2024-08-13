@@ -59,7 +59,7 @@ it('saves rental details', function () {
         ]
     );
 
-    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate,
         $data
     ));
@@ -126,7 +126,7 @@ it('does not save liability details if owned outright', function () {
         ]
     );
 
-    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate,
         $data
     ));
@@ -183,7 +183,7 @@ it('does not save rental details for another kind', function () {
         ]
     );
 
-    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate,
         $data
     ));
@@ -227,7 +227,7 @@ it('associates people to the asset', function () {
         ]
     );
 
-    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate,
         $data
     ));
@@ -280,17 +280,17 @@ it('updates existing rental details', function () {
     );
 
     // Run the action twice and ensure it doesn't create multiple financial objects.
-    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate,
         $data
     ));
 
-    $secondTraveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $secondTraveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate->refresh(),
         IncomeFormData::fromIncome($incomeToUpdate->refresh())
     ));
 
-    $secondTraveller = (new SaveIncomeRentalDetails)->__invoke($secondTraveller);
+    $secondTraveller = (new SaveIncomeRentalDetails())->__invoke($secondTraveller);
 
     expect($application->assets->count())->toBeOne();
     expect($application->liabilities->count())->toBeOne();
@@ -356,7 +356,7 @@ it('removes existing liabilities if they are not in the payload', function () {
     );
 
     // Run the action twice and ensure it doesn't create multiple financial objects.
-    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate,
         $data
     ));
@@ -364,12 +364,12 @@ it('removes existing liabilities if they are not in the payload', function () {
     expect(Liability::count())->toBe(1);
     expect(Expense::count())->toBe(1);
 
-    $secondTraveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $secondTraveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate->refresh(),
         $secondData
     ));
 
-    $secondTraveller = (new SaveIncomeRentalDetails)->__invoke($secondTraveller);
+    $secondTraveller = (new SaveIncomeRentalDetails())->__invoke($secondTraveller);
 
     expect(Liability::count())->toBe(0);
     expect(Expense::count())->toBe(0);
@@ -417,7 +417,7 @@ it('detaches people from the financial object', function () {
         ]
     );
 
-    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
         $incomeToUpdate->refresh(),
         $data
     ));

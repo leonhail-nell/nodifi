@@ -56,6 +56,8 @@ it('sets valid payment terms enum values', function (?string $paymentTerms): voi
 
 dataset('paymentTermsDataProvider', function () {
     yield 'In Arrears' => ['In Arrears'];
+
     yield 'In Advance' => ['In Advance'];
+
     yield 'Null' => [null];
 });

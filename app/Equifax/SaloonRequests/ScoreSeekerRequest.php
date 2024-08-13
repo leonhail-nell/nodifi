@@ -17,16 +17,16 @@ class ScoreSeekerRequest extends EquifaxSoapRequest
 
     public const NS_SCOR = 'http://vedaxml.com/vxml2/score-seeker-v1-0.xsd';
 
-    public function resolveEndpoint(): string
-    {
-        return '/soap11/score-seeker-v1-0';
-    }
-
     public function __construct(
         public ScoreSeekerData $request,
         bool $isInternalUser = false,
     ) {
         parent::__construct($isInternalUser);
+    }
+
+    public function resolveEndpoint(): string
+    {
+        return '/soap11/score-seeker-v1-0';
     }
 
     public function defaultData(): array

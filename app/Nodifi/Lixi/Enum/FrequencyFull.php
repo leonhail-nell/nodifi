@@ -29,21 +29,6 @@ use App\Nodifi\Lixi\Enum;
  */
 class FrequencyFull extends Enum implements AnnualisedFrequency
 {
-    public function annualMultiplier(): int
-    {
-        return [
-            'daily' => 365,
-            'fortnightly' => 26,
-            'halfYearly' => 2,
-            'monthly' => 12,
-            'oneOff' => 1,
-            'quarterly' => 4,
-            'seasonal' => 1,
-            'weekly' => 52,
-            'yearly' => 1,
-        ][$this->label] ?? 1;
-    }
-
     protected static function values(): array
     {
         return [
@@ -57,6 +42,21 @@ class FrequencyFull extends Enum implements AnnualisedFrequency
             'weekly' => 'Weekly',
             'yearly' => 'Yearly',
         ];
+    }
+
+    public function annualMultiplier(): int
+    {
+        return [
+            'daily' => 365,
+            'fortnightly' => 26,
+            'halfYearly' => 2,
+            'monthly' => 12,
+            'oneOff' => 1,
+            'quarterly' => 4,
+            'seasonal' => 1,
+            'weekly' => 52,
+            'yearly' => 1,
+        ][$this->label] ?? 1;
     }
 
     public function toNodifi(): ?string

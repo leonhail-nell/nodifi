@@ -7,6 +7,17 @@ use Tests\TestCase;
 
 class LookupStatusTest extends TestCase
 {
+    public static function lookupStatusProvider(): array
+    {
+        return [
+            'Pending' => [LookupStatus::Pending, false],
+            'In Progress' => [LookupStatus::InProgress, false],
+            'Complete' => [LookupStatus::Complete, true],
+            'Failed' => [LookupStatus::Failed, true],
+            'Expired' => [LookupStatus::Expired, true],
+        ];
+    }
+
     /**
      * @test
      *
@@ -17,16 +28,5 @@ class LookupStatusTest extends TestCase
         bool $isFinal,
     ) {
         $this->assertSame($isFinal, $status->isFinal());
-    }
-
-    public static function lookupStatusProvider(): array
-    {
-        return [
-            'Pending' => [LookupStatus::Pending, false],
-            'In Progress' => [LookupStatus::InProgress, false],
-            'Complete' => [LookupStatus::Complete, true],
-            'Failed' => [LookupStatus::Failed, true],
-            'Expired' => [LookupStatus::Expired, true],
-        ];
     }
 }

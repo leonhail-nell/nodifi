@@ -197,7 +197,7 @@ it('can identify the correct asset element', function (string $type) {
 })->with('assetTypeProvider');
 
 it('handles asset type not set', function () {
-    $asset = new NonRealEstateAsset;
+    $asset = new NonRealEstateAsset();
 
     expect($asset->asset())->toBeNull();
 });
@@ -213,7 +213,7 @@ it('handles asset value', function () {
 });
 
 it('handles asset value not set', function () {
-    $asset = new NonRealEstateAsset;
+    $asset = new NonRealEstateAsset();
 
     expect($asset->estimatedValue())->toBeNull();
 

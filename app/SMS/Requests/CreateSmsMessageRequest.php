@@ -27,7 +27,7 @@ class CreateSmsMessageRequest extends FormRequest
             'mobileNumber' => [
                 'required_without:recipientId',
                 'string',
-                new MobilePhone,
+                new MobilePhone(),
             ],
             'message' => [
                 'required',

@@ -33,9 +33,12 @@ abstract class PassportClientSeeder extends Seeder
         $this->clientRepository = $clientRepository;
     }
 
+    // Data that will feed CLIENTS
+    abstract protected function clients(): array;
+
     public function run(): void
     {
-        $clientRepository = new ClientRepository;
+        $clientRepository = new ClientRepository();
 
         $clients = array_merge(self::DEFAULT_PASSWORD_GRANT_CLIENTS, $this->clients());
 
@@ -44,6 +47,7 @@ abstract class PassportClientSeeder extends Seeder
 
             if (is_array($name)) {
                 $personalAccess = ($name['personal_access_client'] ?? 0) == 1;
+
                 if (! array_key_exists('name', $name)) {
                     dd('Error. Unable to run the ClientSeeder. Attribute name is required.');
                 }
@@ -61,7 +65,4 @@ abstract class PassportClientSeeder extends Seeder
             }
         }
     }
-
-    // Data that will feed CLIENTS
-    abstract protected function clients(): array;
 }

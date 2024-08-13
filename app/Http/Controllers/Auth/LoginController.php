@@ -23,9 +23,9 @@ class LoginController extends Controller
 
     use AuthenticatesUsers;
 
-    private $defaultDb;
-
     protected $redirectTo = RouteServiceProvider::HOME;
+
+    private $defaultDb;
 
     /**
      * Create a new controller instance.
@@ -35,6 +35,35 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->defaultDb = config('database.default');
+    }
+
+    private static function preAuthoriseTenantUser($request)
+    {
+        $preAuthorised = true;
+
+        $user = User::where('username', $request['username'])->first();
+
+        if (! $user) {
+            // no user - deny
+
+            $preAuthorised = false;
+        } else {
+            $userSetting = $user->userSetting()->first();
+
+            if (! $userSetting) {
+                // no user setting - deny
+
+                $preAuthorised = false;
+            } else {
+                if ($userSetting['b2b'] != 1) {
+                    // user is not b2b - deny
+
+                    $preAuthorised = false;
+                }
+            }
+        }
+
+        return $preAuthorised;
     }
 
     /**
@@ -108,6 +137,11 @@ class LoginController extends Controller
         return $this->loggedOut($request) ?: redirect('/');
     }
 
+    public function username()
+    {
+        return 'username';
+    }
+
     /**
      * The user has been authenticated.
      *
@@ -129,9 +163,13 @@ class LoginController extends Controller
         }
     }
 
-    public function username()
+    protected function redirectTo()
     {
-        return 'username';
+        if (in_array(request()->getHost(), config('tenancy.central_domains'))) {
+            return '/admin';
+        }
+
+        return '/api/docs/v1';
     }
 
     private function setDefaultDb($request, $reset = true)
@@ -144,43 +182,5 @@ class LoginController extends Controller
     private function isCentral($request)
     {
         return in_array($request->getHost(), config('tenancy.central_domains'));
-    }
-
-    private static function preAuthoriseTenantUser($request)
-    {
-        $preAuthorised = true;
-
-        $user = User::where('username', $request['username'])->first();
-
-        if (! $user) {
-            // no user - deny
-
-            $preAuthorised = false;
-        } else {
-            $userSetting = $user->userSetting()->first();
-
-            if (! $userSetting) {
-                // no user setting - deny
-
-                $preAuthorised = false;
-            } else {
-                if ($userSetting['b2b'] != 1) {
-                    // user is not b2b - deny
-
-                    $preAuthorised = false;
-                }
-            }
-        }
-
-        return $preAuthorised;
-    }
-
-    protected function redirectTo()
-    {
-        if (in_array(request()->getHost(), config('tenancy.central_domains'))) {
-            return '/admin';
-        }
-
-        return '/api/docs/v1';
     }
 }

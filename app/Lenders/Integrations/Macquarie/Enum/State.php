@@ -48,11 +48,6 @@ class State extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiState::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -66,5 +61,10 @@ class State extends BaseEnum implements Nodifiable
             'northernTerritory' => 'NORTHERN_TERRITORY',
             'overseas' => 'OVERSEAS',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiState::class;
     }
 }

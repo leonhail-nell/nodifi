@@ -147,11 +147,6 @@ class LoanType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiPurchase::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -203,5 +198,10 @@ class LoanType extends Enum implements Nodifiable
             'workExpenses' => 'Work Expenses',
             'xmasLoan' => 'Xmas Loan',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiPurchase::class;
     }
 }

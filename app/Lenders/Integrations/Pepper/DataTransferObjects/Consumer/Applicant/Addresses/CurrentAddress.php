@@ -20,7 +20,7 @@ final class CurrentAddress extends Address
     {
         return new self([
             'addressId' => $occupancy->address->id,
-            'mailingAsResidential' => boolval($occupancy->lender_pepper_is_mailing_residential),
+            'mailingAsResidential' => (bool) ($occupancy->lender_pepper_is_mailing_residential),
             'format' => Format::nonStandard(),
             'addressLine1' => $occupancy->address->address_line1,
             'suburb' => $occupancy->address->suburb,

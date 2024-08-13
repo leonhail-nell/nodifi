@@ -40,16 +40,19 @@ class HasMany extends JsonApiHasMany
                 case 'replace':
                     // note: ticket requirement's "replace" behavior matches the "detach" behavior of Laravel
                     $relation->sync($related);
+
                     break;
 
                     // adds the resource relationships from the request payload to the current ones
                 case 'attach':
                     $relation->syncWithoutDetaching($related);
+
                     break;
 
                     // removes resource relationships found in the request payload from the current ones
                 case 'detach':
                     $this->detachBelongsToMany($relation, $related);
+
                     break;
 
                 default: break;
@@ -59,28 +62,6 @@ class HasMany extends JsonApiHasMany
         } else {
             $this->sync($relation, $record->{$this->key}, $related, $strategy);
         }
-    }
-
-    private function meta(&$relationship, $property = null)
-    {
-        $meta = $relationship['meta'] ?? [];
-
-        if ($meta) {
-            unset($relationship['meta']);
-        }
-
-        return is_null($property) ? $meta : $this->$property($meta);
-    }
-
-    private function strategy($meta)
-    {
-        $strategy = 'attach'; // default
-
-        if ($meta && $strategy = $meta['strategy']) {
-            $strategy = strtolower($strategy);
-        }
-
-        return $strategy;
     }
 
     // HELPERS
@@ -124,6 +105,28 @@ class HasMany extends JsonApiHasMany
         foreach ($remove as $model) {
             $model->setAttribute($relation->getForeignKeyName(), null)->save();
         }
+    }
+
+    private function meta(&$relationship, $property = null)
+    {
+        $meta = $relationship['meta'] ?? [];
+
+        if ($meta) {
+            unset($relationship['meta']);
+        }
+
+        return is_null($property) ? $meta : $this->$property($meta);
+    }
+
+    private function strategy($meta)
+    {
+        $strategy = 'attach'; // default
+
+        if ($meta && $strategy = $meta['strategy']) {
+            $strategy = strtolower($strategy);
+        }
+
+        return $strategy;
     }
 
     // adapted from Illuminate\Database\Eloquent\Relations\Concerns\InteractsWithPivotTable::detach()

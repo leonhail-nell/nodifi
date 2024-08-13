@@ -12,6 +12,27 @@ use Tests\TestCase;
  */
 class DashboardTest extends TestCase
 {
+    public static function intervalFormatProvider(): array
+    {
+        return [
+            '0 days' => [0, 'days', '0 days', 'Days'],
+            '1 day' => [1, 'days', '1 day', 'Days'],
+            '10 days' => [10, 'days', '10 days', 'Days'],
+            '1 week' => [1, 'weeks', '1 week', 'Weeks'],
+            '5 weeks' => [5, 'weeks', '5 weeks', 'Weeks'],
+            '1 year' => [1, 'years', '1 year', 'Years'],
+            '2 years' => [2, 'years', '2 years', 'Years'],
+        ];
+    }
+
+    public static function metricFormatProvider(): array
+    {
+        return [
+            'Integer' => [1, '1'],
+            'String' => ['3.5%', '3.5%'],
+        ];
+    }
+
     /**
      * @test
      *
@@ -52,26 +73,5 @@ class DashboardTest extends TestCase
         ]);
 
         $this->assertSame($serialised, $metric->toArray()['label']);
-    }
-
-    public static function intervalFormatProvider(): array
-    {
-        return [
-            '0 days' => [0, 'days', '0 days', 'Days'],
-            '1 day' => [1, 'days', '1 day', 'Days'],
-            '10 days' => [10, 'days', '10 days', 'Days'],
-            '1 week' => [1, 'weeks', '1 week', 'Weeks'],
-            '5 weeks' => [5, 'weeks', '5 weeks', 'Weeks'],
-            '1 year' => [1, 'years', '1 year', 'Years'],
-            '2 years' => [2, 'years', '2 years', 'Years'],
-        ];
-    }
-
-    public static function metricFormatProvider(): array
-    {
-        return [
-            'Integer' => [1, '1'],
-            'String' => ['3.5%', '3.5%'],
-        ];
     }
 }

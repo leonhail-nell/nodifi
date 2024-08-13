@@ -57,11 +57,6 @@ class BodyType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
@@ -84,5 +79,10 @@ class BodyType extends BaseEnum implements Nodifiable
             'trailer' => 'TRAILER',
             'utility' => 'UTILITY',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

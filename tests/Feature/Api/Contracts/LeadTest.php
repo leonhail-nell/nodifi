@@ -86,40 +86,64 @@ it('sets valid for business 1 gst registered enum values', function (?string $bo
 
 dataset('applicationTypeDataProvider', function () {
     yield 'Consumer - Individual' => ['Consumer - Individual'];
+
     yield 'Consumer - Individual - Non Borrowing Spouse' => ['Consumer - Individual - Non Borrowing Spouse'];
+
     yield 'Consumer - Joint' => ['Consumer - Joint'];
+
     yield 'Commercial - Company' => ['Commercial - Company'];
+
     yield 'Commercial - Partnership' => ['Commercial - Partnership'];
+
     yield 'Commercial - PAYG Chattel Mortgage' => ['Commercial - PAYG Chattel Mortgage'];
+
     yield 'Commercial - Sole Trader' => ['Commercial - Sole Trader'];
+
     yield 'Commercial - Trust - Individual Trustee' => ['Commercial - Trust - Individual Trustee'];
+
     yield 'Commercial - Trust - Company Trustee' => ['Commercial - Trust - Company Trustee'];
+
     yield 'Null' => [null];
 });
 
 dataset('loanTypeDataProvider', function () {
     yield 'Asset Finance' => ['Asset Finance'];
+
     yield 'Property Finance' => ['Property Finance'];
+
     yield 'Unsecured' => ['Unsecured'];
+
     yield 'Novated Lease' => ['Novated Lease'];
+
     yield 'Null' => [null];
 });
 
 dataset('formDataProvider', function () {
     yield 'Start Quote' => ['Start Quote'];
+
     yield 'Tick n Flick' => ['Tick n Flick'];
+
     yield 'AFX Tick Flick' => ['AFX Tick Flick'];
+
     yield 'MyCRM Tick Flick' => ['MyCRM Tick Flick'];
+
     yield 'Scenario' => ['Scenario'];
+
     yield 'Price My Car' => ['Price My Car'];
+
     yield 'Dealercell' => ['Dealercell'];
+
     yield 'Car Buyers' => ['Car Buyers'];
+
     yield 'Leadify' => ['Leadify'];
+
     yield 'Null' => [null];
 });
 
 dataset('booleanProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });

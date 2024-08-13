@@ -83,16 +83,21 @@ abstract class BaseApi
         $this->authenticatedUser = $authenticatedUser;
     }
 
-    protected function data()
-    {
-        return $this->application;
-    }
-
     abstract protected function runLender();
 
     abstract protected function setRequest();
 
     abstract protected function setPayload();
+
+    public function run()
+    {
+        return $this->runLender();
+    }
+
+    protected function data()
+    {
+        return $this->application;
+    }
 
     protected function failed(string $reason, array $context = []): void
     {
@@ -137,11 +142,6 @@ abstract class BaseApi
             'actual-payment' => [],
             'variables' => [],
         ];
-    }
-
-    public function run()
-    {
-        return $this->runLender();
     }
 
     /**
@@ -269,6 +269,22 @@ abstract class BaseApi
         ]);
     }
 
+    protected function commit(Application $application, string $termGroupSlug, array $termSlugs): array
+    {
+        $committedTermSlugs = $application->getCommittedTermsFromGroupSlug($termGroupSlug);
+
+        return LenderHelpers::getCommitmentTerms($committedTermSlugs, $termSlugs);
+    }
+
+    protected function loadRelatedEnums(): void
+    {
+        if (! $this->lender) {
+            return;
+        }
+
+        $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lender->name));
+    }
+
     private function sendNotification(string $endpoint, string $message): void
     {
         if (App::isLocal()) {
@@ -286,13 +302,6 @@ abstract class BaseApi
         ], $this->lender->slug);
     }
 
-    protected function commit(Application $application, string $termGroupSlug, array $termSlugs): array
-    {
-        $committedTermSlugs = $application->getCommittedTermsFromGroupSlug($termGroupSlug);
-
-        return LenderHelpers::getCommitmentTerms($committedTermSlugs, $termSlugs);
-    }
-
     private function updateApplication()
     {
         $this->application->update(
@@ -307,14 +316,5 @@ abstract class BaseApi
                     ])
                 )->toArray()
         );
-    }
-
-    protected function loadRelatedEnums(): void
-    {
-        if (! $this->lender) {
-            return;
-        }
-
-        $this->enums = LenderHelpers::getEnumValues(str_replace(' ', '', $this->lender->name));
     }
 }

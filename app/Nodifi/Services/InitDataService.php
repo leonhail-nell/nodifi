@@ -40,6 +40,7 @@ class InitDataService extends Service
 
         // lets loop on init data to be procecessed
         $response = [];
+
         foreach ($data as $input) {
             if (strtolower($input['type']) == 'init-flow') {
                 $response['data'][] = $this->initProcessInitFlow($input);
@@ -66,6 +67,7 @@ class InitDataService extends Service
         // lets get the owner and user setting
         $owner = null;
         $user_setting = null;
+
         if (! empty($this->application->owner_user_id)) {
             // get the included owner and user setting
             $owner = $this->attributesToFields($this->application->owner, ['password'], 'users');
@@ -125,6 +127,7 @@ class InitDataService extends Service
         }
 
         $flow_statuses = [];
+
         foreach ($flowStatusData as $fs) {
             $flow_statuses[] = $this->attributesToFields($fs, ['application_id', 'entity_type', 'created_at', 'updated_at'], 'flow-statuses');
         }
@@ -132,6 +135,7 @@ class InitDataService extends Service
         // get the included loan
         $loan_resource = $this->application->loan;
         $loan = [];
+
         if ($loan_resource) {
             $loan = $this->attributesToFields($loan_resource, ['application_id', 'created_at', 'updated_at'], 'loans');
             $loan['relationships'] = $this->getModelRelationship($loan_resource, 'loans');
@@ -139,10 +143,12 @@ class InitDataService extends Service
 
         // process step status
         $step_statuses = [];
+
         if (count($flowStatusData) < 1) {
             $step_statuses = 'error: No flow statuses created';
         } else {
             $stepStatusData = $this->application->stepStatuses;
+
             foreach ($stepStatusData as $ss) {
                 $step_statuses[] = $this->attributesToFields($ss, ['application_id', 'created_at', 'updated_at', 'laravel_through_key'], 'step-statuses');
             }
@@ -166,7 +172,7 @@ class InitDataService extends Service
         }
 
         $attr = $this->attributesToFields($this->application, ['type', 'actual_early_payout_date'], 'applications');
-        $id = strval($attr['id']);
+        $id = (string) ($attr['id']);
         $attributes = $attr['attributes'];
 
         $relationships = $this->getApplicationRelationships();
@@ -174,6 +180,7 @@ class InitDataService extends Service
 
         $included = [];
         $included_list = [$owner, $user_setting, $loan, $calculation, $flow_statuses, $step_statuses];
+
         foreach ($included_list as $included_resources) {
             if (! blank($included_resources)) {
                 array_push($included, $included_resources);
@@ -204,7 +211,7 @@ class InitDataService extends Service
 
     private function getRelationshipType($relationshipClass)
     {
-        return (new $relationshipClass)->type;
+        return (new $relationshipClass())->type;
     }
 
     /**
@@ -257,7 +264,7 @@ class InitDataService extends Service
         return array_merge($result, [
             'type' => 'boxes',
             'data' => [
-                'id' => strval($data['id']),
+                'id' => (string) ($data['id']),
                 'attributes' => $data['attributes'],
             ],
         ]);
@@ -291,6 +298,7 @@ class InitDataService extends Service
         $resultData = [];
 
         $relatedResource = Resources::getRelatedAliases('applications');
+
         foreach ($relatedResource as $resourceName => $resource) {
             $data['data'] = in_array($resourceName, $forceToObject) ? null : [];
 
@@ -314,6 +322,7 @@ class InitDataService extends Service
 
             $filter = new RelationshipAuthFilter($this->application, $resource);
             $filter->run();
+
             if ($filter->isFiltered()) {
                 $resultData[$resourceName] = [
                     'data' => null,
@@ -335,7 +344,7 @@ class InitDataService extends Service
 
                 $dataTmp = [
                     'type' => $type,
-                    'id' => strval($item->id),
+                    'id' => (string) ($item->id),
                 ];
 
                 if (in_array($type, $forceToObject)) {
@@ -447,7 +456,7 @@ class InitDataService extends Service
             }
 
             $key = str_replace('_', '-', $k);
-            $attributes[$key] = in_array($k, $fieldValueToString) && ! empty($v) ? strval($v) : $v;
+            $attributes[$key] = in_array($k, $fieldValueToString) && ! empty($v) ? (string) $v : $v;
         }
 
         //lets modify the result if flow status
@@ -484,7 +493,7 @@ class InitDataService extends Service
 
         $result = [
             'type' => $resourceType,
-            'id' => strval($id),
+            'id' => (string) $id,
             'attributes' => $attributes,
         ];
 
@@ -629,7 +638,7 @@ class InitDataService extends Service
             }
 
             $result[] = [
-                "$relationship" => [
+                "{$relationship}" => [
                     'data' => $data,
                 ],
             ];

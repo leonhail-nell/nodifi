@@ -32,6 +32,11 @@ class TermGroup extends Model
         'source' => 'string',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     public function getRelated()
     {
         return [
@@ -47,10 +52,5 @@ class TermGroup extends Model
     public function getCasts()
     {
         return $this->casts;
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 }

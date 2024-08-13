@@ -22,6 +22,18 @@ class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;
 
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
+            $builder->resolve(static::class);
+
+            $builder->body('input')->example(json_encode([
+                'some' => 'data',
+                'for' => 'persistence',
+            ]));
+        });
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -68,17 +80,5 @@ class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 ];
             }),
         ];
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
-            $builder->resolve(static::class);
-
-            $builder->body('input')->example(json_encode([
-                'some' => 'data',
-                'for' => 'persistence',
-            ]));
-        });
     }
 }

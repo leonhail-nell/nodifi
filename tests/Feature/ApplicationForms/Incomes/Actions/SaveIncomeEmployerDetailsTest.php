@@ -26,7 +26,7 @@ it('saves the employer details for current payg income', function () {
             'contact_person_direct_mobile' => '0400 000 000',
         ]));
 
-    $traveller = (new SaveIncomeEmployerDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeEmployerDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()
             ->for(Application::factory())
             ->current()
@@ -71,7 +71,7 @@ it('updates an existing address', function () {
             'contact_person_direct_mobile' => '0400 000 000',
         ]));
 
-    $traveller = (new SaveIncomeEmployerDetails)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeEmployerDetails())->__invoke(new IncomeFormTraveller(
         Income::factory()
             ->for(Application::factory())
             ->for($address = Address::factory()->create())

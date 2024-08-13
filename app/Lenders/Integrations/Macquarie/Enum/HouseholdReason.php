@@ -31,11 +31,6 @@ class HouseholdReason extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
@@ -45,5 +40,10 @@ class HouseholdReason extends BaseEnum implements Nodifiable
             'ruralResidence' => 'RURAL_RESIDENCE',
             'other' => 'OTHER',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

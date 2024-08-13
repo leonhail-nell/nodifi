@@ -25,7 +25,7 @@ trait TestLogging
     public function description($data = '')
     {
         self::$scenarioCount = 1; // reset to 1
-        Console::h1("DESCRIPTION: $data", $this->show);
+        Console::h1("DESCRIPTION: {$data}", $this->show);
 
         return $this->getOrSet('description', $data);
     }
@@ -35,10 +35,10 @@ trait TestLogging
         $this->require('description');
 
         $this->require('scenario');
-        Console::h2('SCENARIO '.self::$scenarioCount++.": $this->scenario", $this->show);
+        Console::h2('SCENARIO '.self::$scenarioCount++.": {$this->scenario}", $this->show);
 
         $this->require('result');
-        Console::assertion('Result', boolval($this->result), $this->show);
+        Console::assertion('Result', (bool) ($this->result), $this->show);
 
         $this->require('expected');
         Console::log("Expected: {$this->expected}", $this->show);
@@ -82,7 +82,8 @@ trait TestLogging
     {
         // must be boolean
         if (! is_null($data) && ! is_bool($data)) {
-            Console::alert("Result value MUST be boolean (true or false). Value passed => $data. Please check code.");
+            Console::alert("Result value MUST be boolean (true or false). Value passed => {$data}. Please check code.");
+
             exit();
         }
 
@@ -94,7 +95,7 @@ trait TestLogging
     private function require($name)
     {
         if (! is_bool($this->$name) && empty($this->$name)) {
-            Console::alert("$name not set. Please add the said data for test clarity. Thank you.");
+            Console::alert("{$name} not set. Please add the said data for test clarity. Thank you.");
         }
     }
 
@@ -121,7 +122,7 @@ trait TestLogging
             $name = str_replace('_', ' ', ucwords($name, '_'));
             $value = is_array($value) ? json_encode($value, JSON_PRETTY_PRINT) : $value;
 
-            Console::info("$name: ", $this->show);
+            Console::info("{$name}: ", $this->show);
             Console::log($value, $this->show);
 
             Console::log('', $this->show);

@@ -30,11 +30,6 @@ class MaritalStatus extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiMaritalStatus::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -42,5 +37,10 @@ class MaritalStatus extends BaseEnum implements Nodifiable
             'married' => 'MARRIED',
             'defacto' => 'DEFACTO',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiMaritalStatus::class;
     }
 }

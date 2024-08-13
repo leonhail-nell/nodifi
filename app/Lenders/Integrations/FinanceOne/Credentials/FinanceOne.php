@@ -15,11 +15,11 @@ use Illuminate\Validation\Rule;
  */
 class FinanceOne extends Credentials
 {
+    public const LENDER_QUOTE_ALGORITHM = 'api-finance-one';
+
     protected Aggregator $aggregator;
 
     protected string $brokerId;
-
-    public const LENDER_QUOTE_ALGORITHM = 'api-finance-one';
 
     public function __construct(array $credentials = [])
     {
@@ -43,17 +43,17 @@ class FinanceOne extends Credentials
         ]));
     }
 
-    public function makeTester(): CredentialsTester
-    {
-        return new CredentialsTester($this);
-    }
-
     public static function rules(): array
     {
         return [
             'broker-id' => ['required', 'string'],
             'aggregator' => [Rule::enum(Aggregator::class)],
         ];
+    }
+
+    public function makeTester(): CredentialsTester
+    {
+        return new CredentialsTester($this);
     }
 
     public function toArray()

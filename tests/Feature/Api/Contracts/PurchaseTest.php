@@ -96,26 +96,40 @@ it('sets valid registration state enum values', function (?string $registrationS
 
 dataset('purchaseKnownDataProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });
 
 dataset('conditionDataProvider', function () {
     yield 'New' => ['New'];
+
     yield 'Demo' => ['Demo'];
+
     yield 'Used' => ['Used'];
+
     yield 'Null' => [null];
 });
 
 dataset('registrationStateDataProvider', function () {
     yield 'Australian Capital Territory' => ['Australian Capital Territory'];
+
     yield 'New South Wales' => ['New South Wales'];
+
     yield 'Northern Territory' => ['Northern Territory'];
+
     yield 'Queensland' => ['Queensland'];
+
     yield 'South Australia' => ['South Australia'];
+
     yield 'Tasmania' => ['Tasmania'];
+
     yield 'Victoria' => ['Victoria'];
+
     yield 'Western Australia' => ['Western Australia'];
+
     yield 'Outside Australia' => ['Outside Australia'];
+
     yield 'Null' => [null];
 });

@@ -65,25 +65,6 @@ abstract class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
         ];
     }
 
-    protected function defaultBody(): ?string
-    {
-        return (new ArrayToXml([
-            '_attributes' => [
-                'xmlns:soap' => self::NAMESPACE_SOAP,
-                'xmlns:v' => self::NAMESPACE_V,
-                'xmlns:data' => self::NAMESPACE_DATA,
-                'xmlns:veda' => self::NAMESPACE_VEDA,
-                'xmlns:wsa' => self::NAMESPACE_WSA,
-                'xmlns:wsse' => self::NAMESPACE_WSSE,
-            ],
-            'soap:Header' => $this->soapHeaders(),
-            'soap:Body' => $this->defaultData(),
-        ], rootElement: 'soap:Envelope'))
-            ->dropXmlDeclaration()
-            ->prettify()
-            ->toXml();
-    }
-
     public function soapHeaders(): array
     {
         return [
@@ -131,5 +112,24 @@ abstract class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
     public function headerAttributes(): array
     {
         return [];
+    }
+
+    protected function defaultBody(): ?string
+    {
+        return (new ArrayToXml([
+            '_attributes' => [
+                'xmlns:soap' => self::NAMESPACE_SOAP,
+                'xmlns:v' => self::NAMESPACE_V,
+                'xmlns:data' => self::NAMESPACE_DATA,
+                'xmlns:veda' => self::NAMESPACE_VEDA,
+                'xmlns:wsa' => self::NAMESPACE_WSA,
+                'xmlns:wsse' => self::NAMESPACE_WSSE,
+            ],
+            'soap:Header' => $this->soapHeaders(),
+            'soap:Body' => $this->defaultData(),
+        ], rootElement: 'soap:Envelope'))
+            ->dropXmlDeclaration()
+            ->prettify()
+            ->toXml();
     }
 }

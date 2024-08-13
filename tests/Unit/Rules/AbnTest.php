@@ -10,19 +10,6 @@ use Tests\TenantedTestCase;
 
 class AbnTest extends TenantedTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider abnProvider
-     */
-    public function it_requires_a_valid_abn_number(?string $abn, bool $passes): void
-    {
-        $this->assertSame(
-            $passes,
-            Validator::make(['abn' => $abn], ['abn' => new Abn])->passes()
-        );
-    }
-
     public static function abnProvider(): array
     {
         return [
@@ -34,5 +21,18 @@ class AbnTest extends TenantedTestCase
             'null' => [null, true],
             'Valid' => ['69974629773', true],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider abnProvider
+     */
+    public function it_requires_a_valid_abn_number(?string $abn, bool $passes): void
+    {
+        $this->assertSame(
+            $passes,
+            Validator::make(['abn' => $abn], ['abn' => new Abn()])->passes()
+        );
     }
 }

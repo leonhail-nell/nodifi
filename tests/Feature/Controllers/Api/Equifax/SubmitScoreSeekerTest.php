@@ -243,7 +243,7 @@ it('allows internal user', function () {
     });
 
     $response = $this
-        ->postJson(route('api.v2.equifax-reports.score-seeker'), (new FakeScoreSeekerRequest)->all())
+        ->postJson(route('api.v2.equifax-reports.score-seeker'), (new FakeScoreSeekerRequest())->all())
         ->assertCreated();
 
     Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($response) {

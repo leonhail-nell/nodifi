@@ -18,6 +18,16 @@ use Tests\TenantedTestCase;
  */
 class ShowCreditProposalDisclosureTest extends TenantedTestCase
 {
+    public static function permissionProvider(): array
+    {
+        return [
+            'Admin' => ['admin', Response::HTTP_OK],
+            'Tenant App Manager' => ['tenant_app_manager', Response::HTTP_OK],
+            'Group App Manager' => ['group_app_manager', Response::HTTP_FORBIDDEN],
+            'User' => ['user', Response::HTTP_FORBIDDEN],
+        ];
+    }
+
     /** @test */
     public function it_shows_the_current_credit_proposal_disclosure_for_a_person()
     {
@@ -73,6 +83,7 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
                 $this->assertArrayNotHasKey('referral', $response->json('data'));
             });
     }
+
     /** @test */
     public function it_returns_not_found_if_there_is_no_current_credit_proposal_disclosure()
     {
@@ -178,15 +189,5 @@ class ShowCreditProposalDisclosureTest extends TenantedTestCase
         $this
             ->getJson(route('applications.credit-proposal-disclosures.show', $application))
             ->assertOk();
-    }
-
-    public static function permissionProvider(): array
-    {
-        return [
-            'Admin' => ['admin', Response::HTTP_OK],
-            'Tenant App Manager' => ['tenant_app_manager', Response::HTTP_OK],
-            'Group App Manager' => ['group_app_manager', Response::HTTP_FORBIDDEN],
-            'User' => ['user', Response::HTTP_FORBIDDEN],
-        ];
     }
 }

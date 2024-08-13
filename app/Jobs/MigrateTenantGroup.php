@@ -68,7 +68,7 @@ class MigrateTenantGroup implements ShouldQueue
 
             $this->group->original_tenant_id = $this->source->id;
 
-            if ($this->group->slug == intval($this->group->slug)) {
+            if ($this->group->slug == (int) ($this->group->slug)) {
                 $this->group->slug = $this->group->id;
             }
 

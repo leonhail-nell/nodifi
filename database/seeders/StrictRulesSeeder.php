@@ -56,16 +56,17 @@ class StrictRulesSeeder extends Seeder
                 $ruleName = explode(':', $fieldRule)[0];
 
                 $blacklist = ['nullable'];
+
                 if (in_array($ruleName, $blacklist)) {
                     continue;
                 }
 
                 $output[] = [
-                    'id' => "$id\",//",
+                    'id' => "{$id}\",//",
                     'resource' => '$resource",//',
                     'strict' => '1",//',
                     'level' => 'field",//',
-                    'field_id' => $fieldId."\", // $field", // 'being_sold_traded'
+                    'field_id' => $fieldId."\", // {$field}", // 'being_sold_traded'
                     'validator' => 'Laravel",//',
                     'data' => [
                         'rule' => $fieldRule,
@@ -89,7 +90,8 @@ class StrictRulesSeeder extends Seeder
         ])->first();
 
         if (is_null($record)) {
-            Console::alert("Table [$resource] - Field [$field] does not exist in Fields Table");
+            Console::alert("Table [{$resource}] - Field [{$field}] does not exist in Fields Table");
+
             exit();
         }
 

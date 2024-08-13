@@ -14,6 +14,14 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoService
 {
     public string $summariseService = 'application-snapshot';
 
+    public static function commercialIndividualAppTypeProvider()
+    {
+        return [
+            'PAYG Chattel Mortgage' => ['2-5'],
+            'Sole Trader' => ['2-6'],
+        ];
+    }
+
     /** @test */
     public function it_cannot_run_the_service_when_application_id_is_invalid(): void
     {
@@ -270,13 +278,5 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoService
             ->json('data.finance-position.servicing.total-income');
 
         $this->assertSame(1, count($people));
-    }
-
-    public static function commercialIndividualAppTypeProvider()
-    {
-        return [
-            'PAYG Chattel Mortgage' => ['2-5'],
-            'Sole Trader' => ['2-6'],
-        ];
     }
 }

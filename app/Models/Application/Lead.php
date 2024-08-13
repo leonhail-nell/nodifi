@@ -135,6 +135,11 @@ class Lead extends Model implements FamResource
         return Lead::FOREIGN_KEY_NAME;
     }
 
+    public static function createdEvent()
+    {
+        return 'leads.created';
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -159,11 +164,6 @@ class Lead extends Model implements FamResource
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
-    }
-
-    public static function createdEvent()
-    {
-        return 'leads.created';
     }
 
     public function scopeForm($query, ?Form $form): void

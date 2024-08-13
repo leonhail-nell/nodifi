@@ -10,11 +10,6 @@ class GreetingService extends Service
 
     protected $allowedActions = ['read', 'index'];
 
-    private function isNotLocalEnv()
-    {
-        return config('app.env') != 'local';
-    }
-
     // * Query
     // protected function runService()
     // {
@@ -53,6 +48,11 @@ class GreetingService extends Service
         }
     }
 
+    private function isNotLocalEnv()
+    {
+        return config('app.env') != 'local';
+    }
+
     private function runQueryService()
     {
         $greeting = $this->data();
@@ -73,6 +73,6 @@ class GreetingService extends Service
 
     private function greet($greeting, $name, $source)
     {
-        dd("$greeting $name. I'm a $source service!");
+        dd("{$greeting} {$name}. I'm a {$source} service!");
     }
 }

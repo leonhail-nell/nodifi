@@ -145,6 +145,11 @@ class Expense extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Expense::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -239,11 +244,6 @@ class Expense extends Model
         return $this->hasMany(LivingExpense::class);
     }
 
-    public static function foreignKeyName()
-    {
-        return Expense::FOREIGN_KEY_NAME;
-    }
-
     /**
      * @param  \App\Models\Application\Person|int  $person
      */
@@ -285,16 +285,6 @@ class Expense extends Model
         return $this->getEnum(ExpenseEnum::class, $this->kind_id);
     }
 
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderExpense => LenderExpense::fromLenderField($attributes),
-            set: fn (LenderExpense|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
-    }
-
     public function isMortgageInvestment(): bool
     {
         return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::mortgageInvestment()) ?: false;
@@ -323,6 +313,21 @@ class Expense extends Model
         return $this->kind_id === ExpenseEnum::livingExpenses()->value;
     }
 
+    public function doesntHaveLiability(): bool
+    {
+        return $this->liabilities->isEmpty();
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderExpense => LenderExpense::fromLenderField($attributes),
+            set: fn (LenderExpense|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
+    }
+
     protected function sharedPaymentAmount(): Attribute
     {
         return Attribute::make(
@@ -332,11 +337,6 @@ class Expense extends Model
                 ->toMoney()
                 ->toFloat()
         );
-    }
-
-    public function doesntHaveLiability(): bool
-    {
-        return $this->liabilities->isEmpty();
     }
 
     protected function monthlyAmount(): Attribute

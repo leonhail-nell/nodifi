@@ -42,16 +42,6 @@ class AdditionalIncome extends FlexibleDataTransferObject
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'type' => (string) $this->type,
-            'name' => $this->name,
-            'amount' => $this->amount->toInteger(),
-            'frequency' => (string) $this->frequency,
-        ]);
-    }
-
     private static function incomeType(Person $primaryPerson, Income $currentIncome): IncomeType
     {
         if (! blank($currentIncome->employment_job_status)) {
@@ -65,5 +55,15 @@ class AdditionalIncome extends FlexibleDataTransferObject
         }
 
         return IncomeType::other();
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'type' => (string) $this->type,
+            'name' => $this->name,
+            'amount' => $this->amount->toInteger(),
+            'frequency' => (string) $this->frequency,
+        ]);
     }
 }

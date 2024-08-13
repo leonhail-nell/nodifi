@@ -13,13 +13,13 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps serial number body array correctly', function () {
-    expect($dto = SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest))
+    expect($dto = SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest()))
         ->toArray()
         ->toMatchSnapshot();
 });
 
 it('maps serial number body objects correctly', function () {
-    expect($dto = SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest))
+    expect($dto = SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest()))
         ->toBeInstanceOf(SerialNumberBodyData::class)
         ->serialNumberSearchRequest->toBeInstanceOf(SerialNumberSearchData::class)
         ->and($dto->serialNumberSearchRequest->searchBySerialNumberRequestType)

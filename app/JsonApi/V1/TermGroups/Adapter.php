@@ -13,14 +13,14 @@ class Adapter extends BaseAdapter
         $this->setSourceToApi($record);
     }
 
+    protected function terms()
+    {
+        return $this->hasMany();
+    }
+
     private function setSourceToApi($record)
     {
         $record->source = 'api';
         $record->save();
-    }
-
-    protected function terms()
-    {
-        return $this->hasMany();
     }
 }

@@ -13,12 +13,12 @@ abstract class Validator implements ValidatorInterface
 
     protected $passed = true;
 
+    abstract public function validate($resource, $rule): bool;
+
     public function message(): string
     {
         return $this->message;
     }
-
-    abstract public function validate($resource, $rule): bool;
 
     public function validateRequest(RequestResource $resource, ValidationRule $rule): void {}
 

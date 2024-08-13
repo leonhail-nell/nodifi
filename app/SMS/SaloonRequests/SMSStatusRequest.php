@@ -42,13 +42,6 @@ class SMSStatusRequest extends Request implements HasBody
         return '/sms/status';
     }
 
-    protected function defaultBody(): array
-    {
-        return [
-            'sms_id_list' => [$this->id],
-        ];
-    }
-
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\SMS\Data\SaloonResponses\SmsMagicStatusData>
      */
@@ -65,6 +58,13 @@ class SMSStatusRequest extends Request implements HasBody
         $smsMagicResponse = $response->dto()[0];
 
         return $smsMagicResponse->smsStatus() === SmsStatus::Sending;
+    }
+
+    protected function defaultBody(): array
+    {
+        return [
+            'sms_id_list' => [$this->id],
+        ];
     }
 
     protected function defaultDelay(): ?int

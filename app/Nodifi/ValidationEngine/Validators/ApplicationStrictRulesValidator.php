@@ -54,7 +54,7 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
             $this->passed = $accessibleUsers->where('id', $id)->isNotEmpty();
 
             if ($this->passed === false) {
-                $this->errorMessage = "Forbidden Access. Cannot relate user ($id) to application.";
+                $this->errorMessage = "Forbidden Access. Cannot relate user ({$id}) to application.";
 
                 break;
             }
@@ -77,7 +77,7 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
 
         [$type, $id] = collect($group)->first();
 
-        $this->errorMessage = "Forbidden Access. Cannot relate group ($id) to application.";
+        $this->errorMessage = "Forbidden Access. Cannot relate group ({$id}) to application.";
         $this->passed = $this->authUser->groups->where('id', $id)->isNotEmpty();
     }
 
@@ -108,7 +108,7 @@ class ApplicationStrictRulesValidator extends StrictRulesValidator
         [$type, $id] = collect($group)->first();
         $group = Group::find($id);
 
-        $this->errorMessage = "Cannot relate. Group ($id) cannot have applications.";
+        $this->errorMessage = "Cannot relate. Group ({$id}) cannot have applications.";
         $this->passed = $group->canOwnApps();
     }
 }

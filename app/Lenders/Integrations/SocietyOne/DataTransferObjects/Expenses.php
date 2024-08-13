@@ -37,15 +37,6 @@ class Expenses extends SubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'rentAmount' => $this->rentAmount->toInteger(),
-            'rentFrequency' => (string) $this->rentFrequency,
-            'livingExpenses' => $this->livingExpenses->toInteger(),
-        ]);
-    }
-
     private static function sumRental(Collection $expenses): Money
     {
         return Money::make(
@@ -67,5 +58,14 @@ class Expenses extends SubmitApplicationRequest
                     ->sum()
                 )
         );
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'rentAmount' => $this->rentAmount->toInteger(),
+            'rentFrequency' => (string) $this->rentFrequency,
+            'livingExpenses' => $this->livingExpenses->toInteger(),
+        ]);
     }
 }

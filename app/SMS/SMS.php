@@ -38,10 +38,10 @@ class SMS
 
         $smsQueue = $queueResponse->dto();
 
-        $response = (new MagicSMSConnector)->sendAndRetry(
+        $response = (new MagicSMSConnector())->sendAndRetry(
             new SMSStatusRequest($smsQueue->id),
-            maxAttempts: intval(Config::get('services.smsmagic.polling_attempts')),
-            interval: intval(Config::get('services.smsmagic.polling_interval')),
+            maxAttempts: (int) (Config::get('services.smsmagic.polling_attempts')),
+            interval: (int) (Config::get('services.smsmagic.polling_interval')),
             throw: false
         );
 

@@ -29,6 +29,7 @@ use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
 class HousingStatus extends Enum implements ExpenseIdentifier
 {
     use IdentifiesExpenseTypes;
+
     protected static function values(): array
     {
         return [

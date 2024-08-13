@@ -8,6 +8,27 @@ use Tests\TestCase;
 
 class AcnTest extends TestCase
 {
+    public static function validAcnProvider(): array
+    {
+        return [
+            'No spaces' => ['619419028'],
+            'Spaces' => ['619 419 028'],
+            'Spaces before' => ['  619419028'],
+            'Spaces after' => ['619419028  '],
+            'Additional characters' => ['cd619 efg 419 028&^$ '],
+        ];
+    }
+
+    public static function invalidAcnProvider(): array
+    {
+        return [
+            'Empty' => [''],
+            'Null' => [null],
+            'Too short' => ['61941902'],
+            'Too long' => ['6194190289'],
+        ];
+    }
+
     /**
      * @test
      *
@@ -35,26 +56,5 @@ class AcnTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         new Acn($value);
-    }
-
-    public static function validAcnProvider(): array
-    {
-        return [
-            'No spaces' => ['619419028'],
-            'Spaces' => ['619 419 028'],
-            'Spaces before' => ['  619419028'],
-            'Spaces after' => ['619419028  '],
-            'Additional characters' => ['cd619 efg 419 028&^$ '],
-        ];
-    }
-
-    public static function invalidAcnProvider(): array
-    {
-        return [
-            'Empty' => [''],
-            'Null' => [null],
-            'Too short' => ['61941902'],
-            'Too long' => ['6194190289'],
-        ];
     }
 }

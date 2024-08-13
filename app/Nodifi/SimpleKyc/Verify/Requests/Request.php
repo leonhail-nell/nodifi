@@ -17,9 +17,9 @@ abstract class Request extends BaseRequest implements HasBody
     use HasConnector;
     use HasJsonBody;
 
-    private string $token = '';
-
     protected Method $method = Method::POST;
+
+    private string $token = '';
 
     public function setToken(string $token): self
     {

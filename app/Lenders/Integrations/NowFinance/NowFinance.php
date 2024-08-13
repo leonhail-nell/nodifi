@@ -25,23 +25,28 @@ trait NowFinance
         switch ($amount) {
             case $amount >= 5000 && $amount <= 7999:
                 return 550;
+
                 break;
 
             case $amount >= 8000 && $amount <= 9999:
                 return 880;
+
                 break;
 
             case $amount >= 10000 && $amount <= 19999:
                 return 990;
+
                 break;
 
             case $amount >= 20000 && $amount <= 50000:
                 return 1650;
+
                 break;
 
                 // 50001+
             default:
                 return 1990;
+
                 break;
         }
     }
@@ -103,6 +108,7 @@ trait NowFinance
     public function getApplicantEmployerDetails($applicants, $enums)
     {
         $applicantEmployerDetails = [];
+
         foreach ($applicants as $applicant) {
             $prefix = $applicant->isPrimaryApplicant() ? '' : 'partner_';
             $incomes = $applicant->incomes->sortByDesc('start_date');
@@ -227,15 +233,6 @@ trait NowFinance
         return $livingExpenses->merge(['monthly_rental_repayments' => $monthlyRentalExpenses])->toArray();
     }
 
-    private function getSharedLivingExpenseAmount($sharedCount, $sumLivingExpenses): int
-    {
-        return (int) ceil(Money::make($sumLivingExpenses)
-            ->toRational()
-            ->dividedBy($sharedCount)
-            ->toMoney()
-            ->toFloat());
-    }
-
     public function getAccommodationExpensesDetails($liabilities, $enums)
     {
         $details = [
@@ -315,15 +312,6 @@ trait NowFinance
             })->all());
     }
 
-    private function getState(Occupancy $occupancy, array $states)
-    {
-        if ($occupancy->isPrevious() && $occupancy->address->isOutsideAustralia()) {
-            return $states[$occupancy->application->primaryApplicant()->current_occupancy->address->state];
-        }
-
-        return data_get($states, $occupancy->address->state);
-    }
-
     public function getLengthResidence($occupancies)
     {
         return $occupancies->first->isCurrent()->monthsActive ?: 1;
@@ -357,5 +345,23 @@ trait NowFinance
         }
 
         return [];
+    }
+
+    private function getSharedLivingExpenseAmount($sharedCount, $sumLivingExpenses): int
+    {
+        return (int) ceil(Money::make($sumLivingExpenses)
+            ->toRational()
+            ->dividedBy($sharedCount)
+            ->toMoney()
+            ->toFloat());
+    }
+
+    private function getState(Occupancy $occupancy, array $states)
+    {
+        if ($occupancy->isPrevious() && $occupancy->address->isOutsideAustralia()) {
+            return $states[$occupancy->application->primaryApplicant()->current_occupancy->address->state];
+        }
+
+        return data_get($states, $occupancy->address->state);
     }
 }

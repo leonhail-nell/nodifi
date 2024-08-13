@@ -75,7 +75,7 @@ class ApplicationData extends Data
             $application->getSalesforceReferralTypeAttribute(),
             $application->getActiveAssisterSubmission()?->referralNumber ?: '',
             $application->getActiveLenderSubmission()?->lender?->slug ?: '',
-            boolval($application->edited),
+            (bool) ($application->edited),
             $application->status ?: ApplicationStatus::draft(),
             $application->stage ?: ApplicationStage::active(),
             $application->created_at,

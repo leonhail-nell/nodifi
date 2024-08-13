@@ -15,6 +15,16 @@ use Tests\TenantedTestCase;
  */
 class ViewPrivacyDisclosuresTest extends TenantedTestCase
 {
+    public static function permissionProvider(): array
+    {
+        return [
+            'Admin' => ['admin', Response::HTTP_OK],
+            'Tenant App Manager' => ['tenant_app_manager', Response::HTTP_OK],
+            'Group App Manager' => ['group_app_manager', Response::HTTP_FORBIDDEN],
+            'User' => ['user', Response::HTTP_FORBIDDEN],
+        ];
+    }
+
     /** @test */
     public function it_lists_all_privacy_disclosures_for_a_person()
     {
@@ -173,15 +183,5 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
                 $person,
             ]))
             ->assertOk();
-    }
-
-    public static function permissionProvider(): array
-    {
-        return [
-            'Admin' => ['admin', Response::HTTP_OK],
-            'Tenant App Manager' => ['tenant_app_manager', Response::HTTP_OK],
-            'Group App Manager' => ['group_app_manager', Response::HTTP_FORBIDDEN],
-            'User' => ['user', Response::HTTP_FORBIDDEN],
-        ];
     }
 }

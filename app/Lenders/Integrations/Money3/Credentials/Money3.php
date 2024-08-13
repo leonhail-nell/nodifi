@@ -69,10 +69,10 @@ class Money3 extends Credentials
     public static function rules(): array
     {
         return [
-            'broker-id' => ['required', 'integer', new IntegerType],
+            'broker-id' => ['required', 'integer', new IntegerType()],
             'broker-firstname' => ['nullable'],
             'broker-lastname' => ['nullable'],
-            'company-id' => ['required', 'integer', new IntegerType],
+            'company-id' => ['required', 'integer', new IntegerType()],
             'company-name' => ['required'],
         ];
     }

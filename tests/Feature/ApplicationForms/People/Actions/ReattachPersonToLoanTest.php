@@ -11,11 +11,11 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)->group('ApplicationForms');
 
 it('fails if the person is not related to an application', function () {
-    (new ReattachPersonToLoan)->__invoke(Person::factory()->create());
+    (new ReattachPersonToLoan())->__invoke(Person::factory()->create());
 })->expectException(RuntimeException::class);
 
 it('fails if the application has no loan', function () {
-    (new ReattachPersonToLoan)->__invoke(Person::factory()->withApplication()->create());
+    (new ReattachPersonToLoan())->__invoke(Person::factory()->withApplication()->create());
 })->expectException(RuntimeException::class);
 
 it('fails if the new role is invalid', function () {
@@ -23,7 +23,7 @@ it('fails if the new role is invalid', function () {
 
     $person = $application->primaryApplicant();
 
-    (new ReattachPersonToLoan)->__invoke($person, Part::specialPurposeVehicle());
+    (new ReattachPersonToLoan())->__invoke($person, Part::specialPurposeVehicle());
 })->expectException(RuntimeException::class);
 
 it('fails if the reattaching would result in more than two people on the loan', function () {
@@ -31,7 +31,7 @@ it('fails if the reattaching would result in more than two people on the loan', 
 
     $person = $application->people()->save(Person::factory()->make());
 
-    (new ReattachPersonToLoan)->__invoke($person, Part::applicant());
+    (new ReattachPersonToLoan())->__invoke($person, Part::applicant());
 })->expectException(RuntimeException::class);
 
 it('noop if the person is already attached as the given role', function () {
@@ -39,7 +39,7 @@ it('noop if the person is already attached as the given role', function () {
 
     $person = $application->primaryApplicant();
 
-    (new ReattachPersonToLoan)->__invoke($person, Part::applicant());
+    (new ReattachPersonToLoan())->__invoke($person, Part::applicant());
 
     expect($person->refresh()->parentParts)
         ->toHaveCount(1)
@@ -51,7 +51,7 @@ it('removes a person from the loan', function () {
 
     $person = $application->primaryApplicant();
 
-    (new ReattachPersonToLoan)->__invoke($person);
+    (new ReattachPersonToLoan())->__invoke($person);
 
     expect($person->refresh()->parentParts)
         ->toHaveCount(0);
@@ -62,7 +62,7 @@ it('changes the persons role on a loan', function () {
 
     $person = $application->primaryApplicant();
 
-    (new ReattachPersonToLoan)->__invoke($person, Part::nonBorrowingSpouse());
+    (new ReattachPersonToLoan())->__invoke($person, Part::nonBorrowingSpouse());
 
     expect($person->refresh()->parentParts)
         ->toHaveCount(1)

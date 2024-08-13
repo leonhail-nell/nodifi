@@ -13,6 +13,23 @@ use Tests\TenantedTestCase;
  */
 class UpdateBrandConfigTest extends TenantedTestCase
 {
+    public static function itThrowsWhenInvalidProvider(): iterable
+    {
+        yield [
+            'nodifi',
+            '#0000000',
+            '#000000',
+            '#000000',
+        ];
+
+        yield [
+            'lmg',
+            '#000000',
+            'yeet',
+            '#000000',
+        ];
+    }
+
     /** @test */
     public function it_updates_brand_config()
     {
@@ -48,22 +65,5 @@ class UpdateBrandConfigTest extends TenantedTestCase
             $secondary,
             $tertiary
         );
-    }
-
-    public static function itThrowsWhenInvalidProvider(): iterable
-    {
-        yield [
-            'nodifi',
-            '#0000000',
-            '#000000',
-            '#000000',
-        ];
-
-        yield [
-            'lmg',
-            '#000000',
-            'yeet',
-            '#000000',
-        ];
     }
 }

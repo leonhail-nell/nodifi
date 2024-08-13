@@ -17,10 +17,16 @@ class AuthScope
         $this->middlewares = $this->setMiddlewares();
     }
 
+    public function middlewares()
+    {
+        return $this->middlewares;
+    }
+
     private function haveCustomConfig()
     {
         if ($this->origin) {
             $originScope = Config::get('business.authscope.api.'.$this->origin);
+
             if ($originScope) {
                 return true;
             }
@@ -53,6 +59,7 @@ class AuthScope
     private function getCustomMiddlewares()
     {
         $originScope = Config::get('business.authscope.api.'.$this->origin);
+
         if (isset($originScope['noauth'])) {
             $noauthRoutes = $originScope['noauth'][strtolower(request()->method())];
             $route = explode('*', Route::currentRouteName())[0];
@@ -65,10 +72,5 @@ class AuthScope
         }
 
         return 'auth:api';
-    }
-
-    public function middlewares()
-    {
-        return $this->middlewares;
     }
 }

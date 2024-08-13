@@ -25,16 +25,16 @@ class FinancialStatementApplication extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
             'individualPayg' => 'INDIVIDUAL PAYG',
             'individualSoleTrader' => 'INDIVIDUALSOLE TRADER',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

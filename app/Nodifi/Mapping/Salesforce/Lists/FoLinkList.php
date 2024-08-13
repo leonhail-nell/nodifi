@@ -76,6 +76,7 @@ class FoLinkList
             $sf_object = $fo['attributes']['type'];
             $source_resource = ucfirst(str_replace('1__c', '', $sf_object));
             $external_ids = [];
+
             if (! empty($fo['relationships'])) {
                 foreach ($fo['relationships'] as $resource => $data) {
                     foreach ($data as $key => $value) {

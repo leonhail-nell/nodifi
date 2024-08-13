@@ -67,7 +67,7 @@ class Adapter extends FamAdapter
             if (in_array($source, $flow::SOURCE_NAMES)) {
                 $flow->source_name = $source;
             } else {
-                abort(400, "Source '$source' name not found. It m not yet set in the Flow model");
+                abort(400, "Source '{$source}' name not found. It m not yet set in the Flow model");
             }
         }
 

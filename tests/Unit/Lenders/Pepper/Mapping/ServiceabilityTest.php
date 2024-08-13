@@ -79,10 +79,15 @@ it('maps housing expenses', function (callable $kind) {
 
 dataset('housingExpenseProvider', function () {
     yield 'Boarder' => [fn () => ExpenseKind::boarder()->value];
+
     yield 'Employer provided' => [fn () => ExpenseKind::employerProvided()->value];
+
     yield 'Living with parents' => [fn () => ExpenseKind::livingWithParents()->value];
+
     yield 'Own outright' => [fn () => ExpenseKind::ownOutright()->value];
+
     yield 'Renter - Agent' => [fn () => ExpenseKind::renterAgent()->value];
+
     yield 'Renter - Private' => [fn () => ExpenseKind::renterPrivate()->value];
 });
 

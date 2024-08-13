@@ -16,9 +16,9 @@ class Console
     public static function assertion($string, $result, $alwaysOutput = true)
     {
         if ($result) {
-            Console::success("$string: Passed", $alwaysOutput);
+            Console::success("{$string}: Passed", $alwaysOutput);
         } else {
-            Console::alert("$string: Failed", $alwaysOutput);
+            Console::alert("{$string}: Failed", $alwaysOutput);
         }
     }
 
@@ -94,7 +94,7 @@ class Console
 
     public static function logRule($resource, $rule, $debug = false)
     {
-        self::info("Rule Resource: $resource", $debug);
+        self::info("Rule Resource: {$resource}", $debug);
         self::info('Rule data:', $debug);
         self::log(json_encode($rule->toArray()['data'], JSON_PRETTY_PRINT), $debug);
     }
@@ -117,8 +117,8 @@ class Console
 
         self::info('Validatable:', $debug);
         self::log(json_encode($record, JSON_PRETTY_PRINT), $debug);
-        self::info("Validator Result: $result", $debug);
-        self::info("Expected Result: $expectedResult", $debug);
+        self::info("Validator Result: {$result}", $debug);
+        self::info("Expected Result: {$expectedResult}", $debug);
         self::assertion('Unit Test Result', ($result == $expectedResult), $debug);
     }
 
@@ -137,16 +137,16 @@ class Console
         }
 
         self::info('validations.passed', $debug);
-        self::info(" - Expected Result: $expectedResult", $debug);
-        self::info(" - Validator Result: $result", $debug);
+        self::info(" - Expected Result: {$expectedResult}", $debug);
+        self::info(" - Validator Result: {$result}", $debug);
         self::assertion(' - Unit Test Result: ', ($result == $expectedResult), $debug);
     }
 
     public static function logValidationsMessageResult($resultMessage, $expectedMessage, $debug = false)
     {
         self::info('validations.message', $debug);
-        self::info(" - Expected Result: $expectedMessage", $debug);
-        self::info(" - Validator Result: $resultMessage", $debug);
+        self::info(" - Expected Result: {$expectedMessage}", $debug);
+        self::info(" - Validator Result: {$resultMessage}", $debug);
         self::assertion(' - Unit Test Result: ', ($resultMessage === $expectedMessage), $debug);
     }
 }

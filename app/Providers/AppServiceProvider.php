@@ -34,8 +34,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Password::defaults(fn () => Password::min(12)->mixedCase()->letters()->numbers()->symbols()->uncompromised());
 
-        $this->app->singleton('nodifi.data', fn () => new NodifiData);
-        $this->app->singleton('sms.sender', fn () => new SendSMS);
+        $this->app->singleton('nodifi.data', fn () => new NodifiData());
+        $this->app->singleton('sms.sender', fn () => new SendSMS());
 
         if (! $this->app->environment('production', 'staging', 'review')) {
             $this->app->register(DuskServiceProvider::class);
@@ -118,6 +118,7 @@ class AppServiceProvider extends ServiceProvider
             $data['domain'] = getCurrentTenantDomain();
 
             $env = ucfirst(config('app.env'));
+
             if ($env == 'Production' || $env == 'Dev') {
                 $body = json_decode($event->job->getRawBody());
 

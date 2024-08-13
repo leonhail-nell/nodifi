@@ -40,14 +40,17 @@ dataset('amountPerCycleProvider', function () {
         Frequency::Weekly,
         '2777.78',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '5555.56',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '5555.56',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '10000.00',
@@ -59,14 +62,17 @@ dataset('amountPerCycleProviderForMidYearStartDate', function () {
         Frequency::Weekly,
         '3571.43',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '7142.86',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '7142.86',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '12500.00',
@@ -78,14 +84,17 @@ dataset('annualisedAmountProvider', function () {
         Frequency::Weekly,
         '144444.56',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '144444.56',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '133333.44',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '120000.00',
@@ -97,14 +106,17 @@ dataset('annualisedAmountProviderForMidYearStartDate', function () {
         Frequency::Weekly,
         '185714.36',
     ];
+
     yield 'Fortnightly' => [
         Frequency::Fortnightly,
         '185714.36',
     ];
+
     yield 'Bi-Monthly' => [
         Frequency::BiMonthly,
         '171428.64',
     ];
+
     yield 'Monthly' => [
         Frequency::Monthly,
         '150000.00',

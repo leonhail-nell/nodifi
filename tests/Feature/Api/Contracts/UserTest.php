@@ -52,6 +52,8 @@ it('sets valid active enum values', function (?int $active): void {
 
 dataset('activeDataProvider', function () {
     yield 'Active' => [1];
+
     yield 'Inactive' => [0];
+
     yield 'Null' => [null];
 });

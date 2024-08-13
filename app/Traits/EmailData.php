@@ -6,32 +6,27 @@ use Illuminate\Support\Facades\Password;
 
 trait EmailData
 {
+    public static function getErrorPushtoSF($data)
+    {
+        return [
+            'application-id' => $data->record,
+            'sf-error-message' => $data->message,
+            'sf-object' => $data->objectAPI,
+            'tenant' => getCurrentTenantSubDomain(),
+        ];
+    }
+
     /**
      * note: MOVING FORWARD, please use this function to generate email data.
      */
     public function getEmailData($template, ...$args)
     {
         if (! method_exists($this, $template)) {
-            abort(500, "Email Template Function [$template] does not exist.");
+            abort(500, "Email Template Function [{$template}] does not exist.");
         }
 
         // - $template is the emaildata function
         return $this->$template($args);
-    }
-
-    private function welcomeUsers($data)
-    {
-        [$to] = $data;
-
-        return [
-            'to' => $to,
-            'subject' => 'Welcome!',
-            'body' => [
-                'tenant' => getCurrentTenant(),
-                'url' => getNodifiCloudUrl(),
-            ],
-            'template' => 'emails/templates/users/welcome',
-        ];
     }
 
     // note: OLD System below. For Refactoring. Must return whole email data, not just the body.
@@ -119,7 +114,7 @@ trait EmailData
     public function getFlowCompletedByApplicantBody($application, $applicant, $applicantPerson)
     {
         $applicantName = $applicantPerson ?
-                        "$applicantPerson->first_name $applicantPerson->middle_name $applicantPerson->last_name" :
+                        "{$applicantPerson->first_name} {$applicantPerson->middle_name} {$applicantPerson->last_name}" :
                         'Guest User';
 
         $nodifiCloudUrl = getNodifiCloudUrl();
@@ -133,17 +128,7 @@ trait EmailData
                 'username' => $applicant->username ?? 'N/A',
                 'email' => $applicant->email ?? 'N/A',
             ],
-            'url' => "$nodifiCloudUrl/$slug/applications/invite-completed-landing?app=".$application->guid,
-        ];
-    }
-
-    public static function getErrorPushtoSF($data)
-    {
-        return [
-            'application-id' => $data->record,
-            'sf-error-message' => $data->message,
-            'sf-object' => $data->objectAPI,
-            'tenant' => getCurrentTenantSubDomain(),
+            'url' => "{$nodifiCloudUrl}/{$slug}/applications/invite-completed-landing?app=".$application->guid,
         ];
     }
 
@@ -154,6 +139,21 @@ trait EmailData
             'sf-lead-id' => $data->Lead__c,
             'application-id' => $data->Application_Id,
             'tenant' => getCurrentTenantSubDomain(),
+        ];
+    }
+
+    private function welcomeUsers($data)
+    {
+        [$to] = $data;
+
+        return [
+            'to' => $to,
+            'subject' => 'Welcome!',
+            'body' => [
+                'tenant' => getCurrentTenant(),
+                'url' => getNodifiCloudUrl(),
+            ],
+            'template' => 'emails/templates/users/welcome',
         ];
     }
 }

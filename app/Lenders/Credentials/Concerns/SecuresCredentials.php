@@ -32,13 +32,6 @@ trait SecuresCredentials
         static::$encrypter = $encrypter;
     }
 
-    public function lock(): string
-    {
-        return with(static::$encrypter ?: App::make(Encrypter::class), function (IlluminateEncrypter $encrypter): string {
-            return $encrypter->encrypt(serialize($this));
-        });
-    }
-
     /**
      * @throws \RuntimeException
      */
@@ -101,5 +94,12 @@ trait SecuresCredentials
         }
 
         return $credentials;
+    }
+
+    public function lock(): string
+    {
+        return with(static::$encrypter ?: App::make(Encrypter::class), function (IlluminateEncrypter $encrypter): string {
+            return $encrypter->encrypt(serialize($this));
+        });
     }
 }

@@ -182,22 +182,31 @@ it('can create a people resource with first name and last name only', function (
 
 dataset('invalidCreditScoreDataProvider', function () {
     yield 'Invalid Negative Integer' => [-1000];
+
     yield 'Invalid Positive Integer' => [1201];
+
     yield 'String' => ['Average'];
+
     yield 'Float' => [1.20];
 });
 
 dataset('validCreditScoreDataProvider', function () {
     yield 'Negative Integer' => [-999];
+
     yield 'Positive Integer' => [1200];
+
     yield 'Value between -999 and 1200' => [850];
+
     yield 'Null' => [null];
 });
 
 dataset('medicareColourOfCardProvider', function () {
     yield 'Green' => ['Green'];
+
     yield 'Blue' => ['Blue'];
+
     yield 'Yellow' => ['Yellow'];
+
     yield 'Null' => [null];
 });
 

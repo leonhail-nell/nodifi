@@ -11,6 +11,21 @@ abstract class Lookup extends Value
 {
     protected static Collection $source;
 
+    public static function fromNodifi($enum = null)
+    {
+        if (blank($enum)) {
+            return;
+        }
+
+        if ($enum instanceof Enum) {
+            $enum = $enum->label;
+        }
+
+        static::definitions();
+
+        return static::tryFrom(static::$source->get($enum));
+    }
+
     protected static function source(): string
     {
         return Str::snake(class_basename(static::class));
@@ -33,20 +48,5 @@ abstract class Lookup extends Value
         );
 
         return static::$source->values()->combine(static::$source->values())->filter();
-    }
-
-    public static function fromNodifi($enum = null)
-    {
-        if (blank($enum)) {
-            return;
-        }
-
-        if ($enum instanceof Enum) {
-            $enum = $enum->label;
-        }
-
-        static::definitions();
-
-        return static::tryFrom(static::$source->get($enum));
     }
 }

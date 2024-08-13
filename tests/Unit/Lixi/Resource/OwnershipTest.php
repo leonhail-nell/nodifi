@@ -10,7 +10,7 @@ uses(TestCase::class)
     ->group('Lixi', 'Lixi-Resource');
 
 it('identifies owners', function () {
-    tap(new Ownership, function (Ownership $ownership) {
+    tap(new Ownership(), function (Ownership $ownership) {
         expect($ownership->ownership([
             new Owner([
                 'x_Party' => 'First',

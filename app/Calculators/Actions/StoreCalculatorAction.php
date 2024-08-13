@@ -19,8 +19,8 @@ class StoreCalculatorAction
         CalculatorType $type,
         Application $application,
         ?array $input = null,
-        Collection $aggregateChildren = new Collection,
-        Collection $parties = new Collection,
+        Collection $aggregateChildren = new Collection(),
+        Collection $parties = new Collection(),
     ): Calculator {
         if ($type === CalculatorType::AmortisationCalculator) {
             throw_if($application->calculators()->amortisationSchedule()->exists());

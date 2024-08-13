@@ -66,6 +66,7 @@ class ModelActions
 
                     if (isset($configModel::find($toFind)->$relationshipField)) {
                         $fieldValue = $configModel::find($toFind)->$relationshipField;
+
                         if (! in_array($fieldValue, $v)) {
                             return false;
                         }
@@ -105,6 +106,7 @@ class ModelActions
         foreach ($applicableRules as $ar) {
             $arBag = explode('=', $ar);
             $arValues = explode(',', $arBag[1]);
+
             foreach ($arValues as $av) {
                 $rules[$arBag[0]][] = $av;
             }
@@ -130,12 +132,16 @@ class ModelActions
     {
         $arfBag = explode('=', $actorRuleField);
         $field = $arfBag[0];
+
         switch ($field) {
             case '*':
                 return true;
+
                 break;
+
             default:
                 $value = $arfBag[1];
+
                 if (strpos($field, '_r_') !== false) {
                     $fieldBag = explode('_r_', $field);
                     $relationship = $fieldBag[0];
@@ -145,6 +151,7 @@ class ModelActions
                 }
 
                 return $value == $this->actor->$field;
+
                 break;
         }
     }

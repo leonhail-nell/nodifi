@@ -16,16 +16,6 @@ class Adapter extends BaseAdapter
         $this->attachOwner($quoteSetting);
     }
 
-    private function attachOwner($quoteSetting)
-    {
-        $userInPayload = $quoteSetting->owner();
-        $user = (config('app.env') == 'testing') ? User::first() : Auth::user();
-
-        if ($userInPayload->doesntExist() && $user) {
-            $quoteSetting->owner()->associate($user)->save();
-        }
-    }
-
     // RELATIONSHIPS
 
     protected function owner()
@@ -36,5 +26,15 @@ class Adapter extends BaseAdapter
     protected function quote()
     {
         return $this->hasOne();
+    }
+
+    private function attachOwner($quoteSetting)
+    {
+        $userInPayload = $quoteSetting->owner();
+        $user = (config('app.env') == 'testing') ? User::first() : Auth::user();
+
+        if ($userInPayload->doesntExist() && $user) {
+            $quoteSetting->owner()->associate($user)->save();
+        }
     }
 }

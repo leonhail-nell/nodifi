@@ -61,70 +61,6 @@ class Flow extends FlexModel
         return Flow::FOREIGN_KEY_NAME;
     }
 
-    /*
-     * ****************************************
-     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
-     'relationshipName' => 'relationship-name'
-     * ****************************************
-     */
-    public function getRelated()
-    {
-        return [
-            'steps' => null,
-            'statuses' => null,
-            'stepStatuses' => 'step-statuses',
-            'eventLogs' => 'event-logs',
-        ];
-    }
-
-    public function parentFlow(): BelongsTo
-    {
-        return $this->belongsTo(Flow::class, 'parent_flow_id');
-    }
-
-    public function steps(): HasMany
-    {
-        return $this->hasMany(Step::class);
-    }
-
-    public function statuses(): HasMany
-    {
-        return $this->hasMany(FlowStatus::class);
-    }
-
-    public function stepStatuses(): HasManyThrough
-    {
-        return $this->hasManyThrough(StepStatus::class, Step::class);
-    }
-
-    public function validationRules(): BelongsToMany
-    {
-        return $this->belongsToMany(ValidationRule::class, 'flx1_flow_validation_rule');
-    }
-
-    public function fields(): BelongsToMany
-    {
-        return $this->belongsToMany(Field::class, 'field_flx1_flow');
-    }
-
-    public function eventLogs(): HasMany
-    {
-        return $this->hasMany(EventLog::class);
-    }
-
-    public function redirect(): HasOne
-    {
-        return $this->hasOne(Redirect::class);
-    }
-
-    public function tags(): BelongsToMany
-    {
-        return $this->belongsToMany(Tag::class, vsprintf('%s_%s', [
-            $this->prefix('flow'),
-            $this->prefix('tag'),
-        ]));
-    }
-
     public static function configuration($id = null): array
     {
         $config = [];
@@ -194,6 +130,7 @@ class Flow extends FlexModel
                 // steps.listeners
                 if ($step->listeners->isNotEmpty()) {
                     $step_config['listeners'] = [];
+
                     foreach ($step->listeners as $stepListener) {
                         $listenerConfig = self::constructListenerConfig($step, $stepListener->id);
                         $step_config['listeners'][] = $listenerConfig;
@@ -236,6 +173,7 @@ class Flow extends FlexModel
                             // lets check the value for listeners then overwrite
                             $values = json_decode($settingValue, true);
                             $settingConfig = [];
+
                             if (is_array($values) && count($values) > 0) {
                                 foreach ($values as $key => $value) {
                                     // if $key is integer meaning its an array of json objects but if not its  a direct json object
@@ -245,10 +183,11 @@ class Flow extends FlexModel
 
                                     if (! is_int($key)) {
                                         $settingConfig = $values;
+
                                         break;
                                     }
 
-                                    if (! empty($value['listeners']) && intval($value['listeners']) > 0) {
+                                    if (! empty($value['listeners']) && (int) ($value['listeners']) > 0) {
                                         $listenerConfig = self::constructListenerConfig($setting, $value['listeners']);
                                         $value['listeners'] = $listenerConfig;
                                     }
@@ -328,6 +267,70 @@ class Flow extends FlexModel
         }
 
         return $listenersConfig;
+    }
+
+    /*
+     * ****************************************
+     ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
+     'relationshipName' => 'relationship-name'
+     * ****************************************
+     */
+    public function getRelated()
+    {
+        return [
+            'steps' => null,
+            'statuses' => null,
+            'stepStatuses' => 'step-statuses',
+            'eventLogs' => 'event-logs',
+        ];
+    }
+
+    public function parentFlow(): BelongsTo
+    {
+        return $this->belongsTo(Flow::class, 'parent_flow_id');
+    }
+
+    public function steps(): HasMany
+    {
+        return $this->hasMany(Step::class);
+    }
+
+    public function statuses(): HasMany
+    {
+        return $this->hasMany(FlowStatus::class);
+    }
+
+    public function stepStatuses(): HasManyThrough
+    {
+        return $this->hasManyThrough(StepStatus::class, Step::class);
+    }
+
+    public function validationRules(): BelongsToMany
+    {
+        return $this->belongsToMany(ValidationRule::class, 'flx1_flow_validation_rule');
+    }
+
+    public function fields(): BelongsToMany
+    {
+        return $this->belongsToMany(Field::class, 'field_flx1_flow');
+    }
+
+    public function eventLogs(): HasMany
+    {
+        return $this->hasMany(EventLog::class);
+    }
+
+    public function redirect(): HasOne
+    {
+        return $this->hasOne(Redirect::class);
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class, vsprintf('%s_%s', [
+            $this->prefix('flow'),
+            $this->prefix('tag'),
+        ]));
     }
 
     public function hasInviteTag(): bool

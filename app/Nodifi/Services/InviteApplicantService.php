@@ -79,7 +79,7 @@ class InviteApplicantService extends Service
             ],
             'redirect-url' => [
                 'sometimes',
-                new NodifiCloudDomain,
+                new NodifiCloudDomain(),
             ],
             'email-template' => [
                 'nullable',
@@ -94,7 +94,7 @@ class InviteApplicantService extends Service
             'mobile-phone' => [
                 'nullable',
                 'required_with:sms-template',
-                new MobilePhone,
+                new MobilePhone(),
             ],
         ], [
             'email-template.required_without' => 'You must specify either the email-template or sms-template fields',

@@ -33,9 +33,23 @@ class CreateSignRequest extends BoxRequest implements HasBody
     ) {
         $this->emails = Arr::wrap($email);
     }
+
     public function resolveEndpoint(): string
     {
         return '/sign_requests';
+    }
+
+    public function createDtoFromResponse(Response $response): mixed
+    {
+        if ($response->successful()) {
+            return new SignRequest(
+                id: $response->json('id'),
+                url: $response->json('signers.1.embed_url'),
+                status: $response->json('status')
+            );
+        }
+
+        throw new Exception(sprintf('Unable to create sign request. %s', json_encode($response->json('context_info')['errors'])));
     }
 
     protected function defaultBody(): array
@@ -63,19 +77,6 @@ class CreateSignRequest extends BoxRequest implements HasBody
             'email' => $email,
             'embed_url_external_user_id' => $this->externalId,
         ]);
-    }
-
-    public function createDtoFromResponse(Response $response): mixed
-    {
-        if ($response->successful()) {
-            return new SignRequest(
-                id: $response->json('id'),
-                url: $response->json('signers.1.embed_url'),
-                status: $response->json('status')
-            );
-        }
-
-        throw new Exception(sprintf('Unable to create sign request. %s', json_encode($response->json('context_info')['errors'])));
     }
 
     private function recipients(): Collection

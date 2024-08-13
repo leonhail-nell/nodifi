@@ -52,6 +52,7 @@ class QuoteController extends NodifiApiController
 
         if ($flow_statuses) {
             $flow = $flow_statuses->flow;
+
             if ($flow->slug == 'flow-5-5' || $flow->slug == 'flow-5-6') {
                 $is_unbounce = true;
             }
@@ -69,6 +70,7 @@ class QuoteController extends NodifiApiController
                     } else {
                         $resource = $application->primaryBusiness()->{$relationship}()->get();
                     }
+
                     break;
 
                 case 'occupancies':
@@ -93,6 +95,7 @@ class QuoteController extends NodifiApiController
                             $resource = null;
                         }
                     }
+
                     break;
 
                 case 'people':
@@ -112,18 +115,22 @@ class QuoteController extends NodifiApiController
                             $resource = null;
                         }
                     }
+
                     break;
 
                 case 'assets':
                     $resource = $application->assets;
+
                     break;
 
                 case 'user_settings':
                     $resource = $application;
+
                     break;
 
                 default:
                     $resource = $application->{$relationship}()->first();
+
                     break;
             }
 
@@ -292,9 +299,10 @@ class QuoteController extends NodifiApiController
     private function checkExistLenders($includedLenders)
     {
         $lenderSlugs = LenderQuoteAlgorithm::pluck('slug')->toArray();
+
         foreach ($includedLenders as $lender) {
             if (! in_array($lender, $lenderSlugs)) {
-                abort(404, "$lender key does not exist. Please check your lender keys.");
+                abort(404, "{$lender} key does not exist. Please check your lender keys.");
             }
         }
     }

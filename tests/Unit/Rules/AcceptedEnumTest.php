@@ -11,6 +11,33 @@ use Tests\TenantedTestCase;
 
 class AcceptedEnumTest extends TenantedTestCase
 {
+    public static function validatorRuleProvider(): array
+    {
+        return [
+            'class' => [Country::class],
+            'config' => ['config:values.countries'],
+        ];
+    }
+
+    public static function blankRuleProvider(): array
+    {
+        return [
+            'Empty' => [''],
+            'Empty-ish' => [' '],
+            'Null' => [null],
+        ];
+    }
+
+    public static function otherEnumValuesProvider(): array
+    {
+        return [
+            'Gender values - invalid' => ['config:values.genders', 'Unacceptable', false],
+            'Gender enum - invalid' => [Gender::class, 'Something else', false],
+            'Gender values - valid' => ['config:values.genders', 'Male', true],
+            'Gender enum - valid' => [Gender::class, 'Other', true],
+        ];
+    }
+
     /**
      * @test
      *
@@ -114,33 +141,6 @@ class AcceptedEnumTest extends TenantedTestCase
                 ['gender' => new AcceptedEnum($rule)],
             )->passes()
         );
-    }
-
-    public static function validatorRuleProvider(): array
-    {
-        return [
-            'class' => [Country::class],
-            'config' => ['config:values.countries'],
-        ];
-    }
-
-    public static function blankRuleProvider(): array
-    {
-        return [
-            'Empty' => [''],
-            'Empty-ish' => [' '],
-            'Null' => [null],
-        ];
-    }
-
-    public static function otherEnumValuesProvider(): array
-    {
-        return [
-            'Gender values - invalid' => ['config:values.genders', 'Unacceptable', false],
-            'Gender enum - invalid' => [Gender::class, 'Something else', false],
-            'Gender values - valid' => ['config:values.genders', 'Male', true],
-            'Gender enum - valid' => [Gender::class, 'Other', true],
-        ];
     }
 }
 

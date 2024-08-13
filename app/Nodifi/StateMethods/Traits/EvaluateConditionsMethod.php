@@ -107,7 +107,8 @@ trait EvaluateConditionsMethod
                 break;
 
             default:
-                abort(500, "EvaluateConditions error: Record-keyword not found $name");
+                abort(500, "EvaluateConditions error: Record-keyword not found {$name}");
+
                 break;
         }
 

@@ -12,7 +12,7 @@ class EnumWriter extends BaseWriter
 {
     public function format(TypesCollection $collection): string
     {
-        return (new ModuleWriter)->format($this->filterTypes(
+        return (new ModuleWriter())->format($this->filterTypes(
             $collection,
             fn ($type) => $type instanceof AsConstTransformedType)
         );

@@ -192,11 +192,6 @@ class Financier extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiFinancialInstitution::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -268,5 +263,10 @@ class Financier extends BaseEnum implements Nodifiable
             'zipmoney' => 'ZIPMONEY',
             'other' => 'OTHER',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiFinancialInstitution::class;
     }
 }

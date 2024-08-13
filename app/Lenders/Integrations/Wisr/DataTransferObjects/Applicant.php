@@ -50,16 +50,6 @@ abstract class Applicant extends DataTransferObject
         ));
     }
 
-    abstract public static function fromModel(Person $person): self;
-
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'title' => (string) $this->title,
-            'totalIncomeBeforeTax' => $this->totalIncomeBeforeTax->toFloat(),
-        ]);
-    }
-
     protected static function rules(): array
     {
         return [
@@ -70,5 +60,15 @@ abstract class Applicant extends DataTransferObject
                 'filled',
             ],
         ];
+    }
+
+    abstract public static function fromModel(Person $person): self;
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'title' => (string) $this->title,
+            'totalIncomeBeforeTax' => $this->totalIncomeBeforeTax->toFloat(),
+        ]);
     }
 }

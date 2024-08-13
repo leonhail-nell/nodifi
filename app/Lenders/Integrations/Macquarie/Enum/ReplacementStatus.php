@@ -25,16 +25,16 @@ class ReplacementStatus extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
             'additional' => 'ADDITIONAL',
             'replacement' => 'REPLACEMENT',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

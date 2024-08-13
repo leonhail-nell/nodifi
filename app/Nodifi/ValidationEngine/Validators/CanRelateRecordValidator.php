@@ -53,6 +53,11 @@ class CanRelateRecordValidator extends Validator
         $this->message = $this->makeMessage($this->passed, 'Forbidden Access. Cannot relate to this user.');
     }
 
+    public function message(): string
+    {
+        return $this->message;
+    }
+
     private function setData($record, $rule)
     {
         $this->authUser = Auth::user() ?? null;
@@ -106,6 +111,7 @@ class CanRelateRecordValidator extends Validator
         if ($groups && $user->canRead('group', $resource)) {
             foreach ($this->recordIds as $userKey => $userId) {
                 $groupUser = User::where('id', $userId)->first()->groups()->pluck('id')->toArray();
+
                 if ($groupUser) {
                     foreach ($groupUser as $groupKey => $groupId) {
                         if (! in_array($groupId, $groups)) {
@@ -128,7 +134,7 @@ class CanRelateRecordValidator extends Validator
         $relationship = $relationship ?? str_replace('-', '', lcfirst(ucwords($alias, '-')));
 
         if (! method_exists(get_class($resource), $relationship)) {
-            abort(500, "Relationship does not exist [$relationship]. Check resource schema.");
+            abort(500, "Relationship does not exist [{$relationship}]. Check resource schema.");
         }
 
         return $relationship;
@@ -149,10 +155,5 @@ class CanRelateRecordValidator extends Validator
         $resource = array_pop($resource);
 
         return $resource;
-    }
-
-    public function message(): string
-    {
-        return $this->message;
     }
 }

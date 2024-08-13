@@ -44,6 +44,7 @@ final class DocumentGenerationFailed extends RuntimeException
     {
         return new self("No licensee for application {$application->guid}", self::NO_LICENSEE);
     }
+
     /**
      * @param  class-string<\App\Documents\Document\Document>  $document
      */

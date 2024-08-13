@@ -46,6 +46,29 @@ class EventLog extends Model
         'updated_at' => 'datetime',
     ];
 
+    protected $dispatchesEvents = [
+        'created' => Created::class,
+    ];
+
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
+    public static function log(string $eventName, array $metadata): void
+    {
+        if (! ($event = Event::firstWhere('name', $eventName))) {
+            return;
+        }
+
+        static::create([
+            'user_id' => auth()->id(),
+            'event_id' => $event->id,
+            'ip' => request()->getClientIp(),
+            'meta' => $metadata,
+        ]);
+    }
+
     public function getRelated()
     {
         return [
@@ -62,10 +85,6 @@ class EventLog extends Model
     {
         return $this->casts;
     }
-
-    protected $dispatchesEvents = [
-        'created' => Created::class,
-    ];
 
     /**
      * Return users attached.
@@ -98,24 +117,5 @@ class EventLog extends Model
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'group_id');
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
-    }
-
-    public static function log(string $eventName, array $metadata): void
-    {
-        if (! ($event = Event::firstWhere('name', $eventName))) {
-            return;
-        }
-
-        static::create([
-            'user_id' => auth()->id(),
-            'event_id' => $event->id,
-            'ip' => request()->getClientIp(),
-            'meta' => $metadata,
-        ]);
     }
 }

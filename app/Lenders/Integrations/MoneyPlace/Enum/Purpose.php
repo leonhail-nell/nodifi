@@ -96,11 +96,6 @@ class Purpose extends Enum implements Nodifiable
         return static::fromNodifi($purchaseKind);
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiPersonalLoanReason::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -118,5 +113,10 @@ class Purpose extends Enum implements Nodifiable
             'solarAndRenewableEnergy' => 'solar and renewable energy',
             'vehicleMaintenance' => 'vehicle maintenance',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiPersonalLoanReason::class;
     }
 }

@@ -13,7 +13,7 @@ class BoxApiServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(Configuration::class, function (Application $app) {
-            return Configuration::forSymmetricSigner(new Sha256, InMemory::file(
+            return Configuration::forSymmetricSigner(new Sha256(), InMemory::file(
                 $app['config']->get('boxapi.private_key_file'),
                 $app['config']->get('boxapi.passphrase'),
             ));

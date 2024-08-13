@@ -7,6 +7,9 @@ use Illuminate\Database\Seeder;
 
 abstract class OrganisationSeeder extends Seeder
 {
+    // Data that will feed THEME resource
+    abstract protected function data(): array;
+
     /**
      * Run the database seeds.
      */
@@ -23,7 +26,4 @@ abstract class OrganisationSeeder extends Seeder
             );
         }
     }
-
-    // Data that will feed THEME resource
-    abstract protected function data(): array;
 }

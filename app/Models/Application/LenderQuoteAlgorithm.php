@@ -46,6 +46,16 @@ class LenderQuoteAlgorithm extends Model
         'slug' => 'string',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
+    public static function fromLenderSlug(string $slug): Collection
+    {
+        return static::whereHas('lender', fn ($query) => $query->where('slug', $slug))->get();
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -64,11 +74,6 @@ class LenderQuoteAlgorithm extends Model
         return $this->casts;
     }
 
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
-    }
-
     public function lenderSubmissionConnectorType(): BelongsTo
     {
         return $this->belongsTo(ConnectorType::class);
@@ -82,10 +87,5 @@ class LenderQuoteAlgorithm extends Model
     public function scopeSlug($query, $slug)
     {
         return $query->firstWhere('slug', $slug);
-    }
-
-    public static function fromLenderSlug(string $slug): Collection
-    {
-        return static::whereHas('lender', fn ($query) => $query->where('slug', $slug))->get();
     }
 }

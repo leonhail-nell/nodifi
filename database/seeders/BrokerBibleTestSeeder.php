@@ -114,6 +114,7 @@ class BrokerBibleTestSeeder extends Seeder
                 LenderContact::factory()->count(5)->create([
                     'lender_id' => $lender->id,
                 ]);
+
                 foreach (static::CONSUMER_SECURED_FACETS as $type) {
                     LenderFacet::factory()->create([
                         'lender_id' => $lender->id,
@@ -130,6 +131,7 @@ class BrokerBibleTestSeeder extends Seeder
                 LenderContact::factory()->count(3)->create([
                     'lender_id' => $lender->id,
                 ]);
+
                 foreach (static::COMMERCIAL_SECURED_FACETS as $type) {
                     LenderFacet::factory()->create([
                         'lender_id' => $lender->id,
@@ -146,6 +148,7 @@ class BrokerBibleTestSeeder extends Seeder
                 LenderContact::factory()->count(4)->create([
                     'lender_id' => $lender->id,
                 ]);
+
                 foreach (static::CONSUMER_UNSECURED_FACETS as $type) {
                     LenderFacet::factory()->create([
                         'lender_id' => $lender->id,
@@ -162,6 +165,7 @@ class BrokerBibleTestSeeder extends Seeder
                 LenderContact::factory()->count(5)->create([
                     'lender_id' => $lender->id,
                 ]);
+
                 foreach (static::COMMERCIAL_UNSECURED_FACETS as $type) {
                     LenderFacet::factory()->create([
                         'lender_id' => $lender->id,

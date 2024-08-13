@@ -27,16 +27,16 @@ class Basis extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return PaymentTerm::class;
-    }
-
     protected static function values(): array
     {
         return [
             'advanced' => 'ADVANCED',
             'arrears' => 'ARREARS',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return PaymentTerm::class;
     }
 }

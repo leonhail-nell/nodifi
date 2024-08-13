@@ -46,6 +46,11 @@ class Part extends Model
         'metadata' => PartMetaData::class.':default',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -86,11 +91,6 @@ class Part extends Model
     public function child(): MorphTo
     {
         return $this->morphTo('child_partable');
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 
     public function validations(): MorphMany

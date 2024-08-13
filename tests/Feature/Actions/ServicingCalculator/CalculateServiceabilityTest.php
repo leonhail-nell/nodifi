@@ -16,24 +16,6 @@ use Tests\TenantedTestCase;
  */
 class CalculateServiceabilityTest extends TenantedTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider itCalculatesFromRequestProvider
-     */
-    public function it_returns_lender_results(array $payload)
-    {
-        $user = $this->resolveActor('admin');
-        $this->app->bind('request',
-            fn () => Request::create('/', 'POST', $payload)->setUserResolver(fn () => $user)
-        );
-        $request = $this->app->get(LoanServiceabilityRequest::class);
-        $results = $this->app->get(CalculateServiceability::class)->__invoke($request);
-        $this->assertInstanceOf(DataCollection::class, $results);
-        $this->assertEquals(16, $results->count());
-        $this->assertContainsOnlyInstancesOf(LenderData::class, $results);
-    }
-
     public static function itCalculatesFromRequestProvider(): iterable
     {
         yield 'Calculate for a single applicant' => [
@@ -69,5 +51,23 @@ class CalculateServiceabilityTest extends TenantedTestCase
                 'new_commitment_monthly_payment' => 300,
             ],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider itCalculatesFromRequestProvider
+     */
+    public function it_returns_lender_results(array $payload)
+    {
+        $user = $this->resolveActor('admin');
+        $this->app->bind('request',
+            fn () => Request::create('/', 'POST', $payload)->setUserResolver(fn () => $user)
+        );
+        $request = $this->app->get(LoanServiceabilityRequest::class);
+        $results = $this->app->get(CalculateServiceability::class)->__invoke($request);
+        $this->assertInstanceOf(DataCollection::class, $results);
+        $this->assertEquals(16, $results->count());
+        $this->assertContainsOnlyInstancesOf(LenderData::class, $results);
     }
 }

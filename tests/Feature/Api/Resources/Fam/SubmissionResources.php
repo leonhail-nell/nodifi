@@ -28,6 +28,15 @@ abstract class SubmissionResources extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
+    public static function externalDataProvider()
+    {
+        return [
+            'Array' => [['test' => '123'], 201, ['test' => '123']],
+            'Empty Array' => [[], 201, null],
+            'Null' => [null, 201, null],
+        ];
+    }
+
     /**
      * @test
      *
@@ -115,14 +124,5 @@ abstract class SubmissionResources extends TenantedTestCase
 
         $this->assertTrue(Resources::getModel($this->submissionResource)->active()->where('id', $active->id)->exists());
         $this->assertTrue(Resources::getModel($this->submissionResource)->active()->where('id', $inactive->id)->doesntExist());
-    }
-
-    public static function externalDataProvider()
-    {
-        return [
-            'Array' => [['test' => '123'], 201, ['test' => '123']],
-            'Empty Array' => [[], 201, null],
-            'Null' => [null, 201, null],
-        ];
     }
 }

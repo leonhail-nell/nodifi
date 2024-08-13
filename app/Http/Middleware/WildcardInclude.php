@@ -29,9 +29,9 @@ class WildcardInclude
 
         // this code updates the request passed before it is processed
         $request->query->set('include', $includeStr);
-        $request->server->set('REQUEST_URI', '/api/v1/'.$resourceType."?include=$includeStr");
-        $request->server->set('REDIRECT_QUERY_STRING', "include=$includeStr");
-        $request->server->set('QUERY_STRING', "include=$includeStr");
+        $request->server->set('REQUEST_URI', '/api/v1/'.$resourceType."?include={$includeStr}");
+        $request->server->set('REDIRECT_QUERY_STRING', "include={$includeStr}");
+        $request->server->set('QUERY_STRING', "include={$includeStr}");
 
         return $next($request);
     }

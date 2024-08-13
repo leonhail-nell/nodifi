@@ -25,16 +25,16 @@ class IndividualApplicantType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
             'individual' => 'INDIVIDUAL',
             'nonBorrowerSpouse' => 'NON_BORROWER_SPOUSE',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

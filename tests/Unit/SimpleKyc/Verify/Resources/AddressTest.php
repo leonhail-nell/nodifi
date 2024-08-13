@@ -10,6 +10,15 @@ use Tests\TestCase;
  */
 class AddressTest extends TestCase
 {
+    public static function emptySuburbProvider(): array
+    {
+        return [
+            'Null' => [null],
+            'Empty' => [''],
+            'Spaces' => ['    '],
+        ];
+    }
+
     /** @test */
     public function it_uses_suburb_when_present()
     {
@@ -78,14 +87,5 @@ class AddressTest extends TestCase
         ]);
 
         $this->assertSame('', $address->sanitisedSuburb());
-    }
-
-    public static function emptySuburbProvider(): array
-    {
-        return [
-            'Null' => [null],
-            'Empty' => [''],
-            'Spaces' => ['    '],
-        ];
     }
 }

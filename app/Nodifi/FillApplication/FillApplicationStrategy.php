@@ -40,12 +40,6 @@ abstract class FillApplicationStrategy
             ->firstOrFail();
     }
 
-    abstract protected function strategy(): void;
-
-    abstract protected function log(): void;
-
-    abstract protected function rules(): array;
-
     public static function fromStrategy(
         string $fillStrategy,
         string $applicationGuid,
@@ -63,6 +57,12 @@ abstract class FillApplicationStrategy
             default => throw FillApplicationException::missingStrategy($fillStrategy),
         };
     }
+
+    abstract protected function strategy(): void;
+
+    abstract protected function log(): void;
+
+    abstract protected function rules(): array;
 
     public function fill(): void
     {

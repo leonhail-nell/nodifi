@@ -78,11 +78,6 @@ class IncomeType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiIncome::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -106,5 +101,10 @@ class IncomeType extends Enum implements Nodifiable
             'internationalPension' => 'international_pension',
             'fosterIncome' => 'foster_income',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiIncome::class;
     }
 }

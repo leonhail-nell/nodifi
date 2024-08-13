@@ -14,11 +14,6 @@ use Spatie\Enum\Phpunit\EnumAssertions;
  */
 class LibertyTest extends CalculatorTestCase
 {
-    protected function calculator(ServiceabilityInput $input): Calculator
-    {
-        return Liberty::make($input);
-    }
-
     /** @test */
     public function it_identifies_calculator_defaults(): void
     {
@@ -188,5 +183,10 @@ class LibertyTest extends CalculatorTestCase
         EnumAssertions::assertSameEnum(ApplicableCalculation::primary(), $calculator->applicableCalculation());
 
         $this->assertTrue($calculator->serviceable());
+    }
+
+    protected function calculator(ServiceabilityInput $input): Calculator
+    {
+        return Liberty::make($input);
     }
 }

@@ -28,17 +28,6 @@ class CreateFolder extends BoxRequest implements HasBody
         return '/folders';
     }
 
-    protected function defaultBody(): array
-    {
-        return [
-            'name' => $this->name,
-            'type' => 'folder',
-            'parent' => [
-                'id' => $this->parentFolderId,
-            ],
-        ];
-    }
-
     public function createDtoFromResponse(Response $response): mixed
     {
         if ($response->status() == IlluminateResponse::HTTP_CONFLICT) {
@@ -50,5 +39,16 @@ class CreateFolder extends BoxRequest implements HasBody
         }
 
         throw new Exception(sprintf('Unable to create Box folder. %s', $response->json()));
+    }
+
+    protected function defaultBody(): array
+    {
+        return [
+            'name' => $this->name,
+            'type' => 'folder',
+            'parent' => [
+                'id' => $this->parentFolderId,
+            ],
+        ];
     }
 }

@@ -110,10 +110,10 @@ class ComplexFilter extends Filter
         return function ($query) use ($field, $operator, $value) {
             if ($operator == '~') {
                 $operator = 'like';
-                $value = "%$value%";
+                $value = "%{$value}%";
             } elseif ($operator == '!~') {
                 $operator = 'not like';
-                $value = "%$value%";
+                $value = "%{$value}%";
             }
 
             $query->where($field, $operator, $value);
@@ -132,11 +132,11 @@ class ComplexFilter extends Filter
         if ($field) {
             $field = $this->formatField($field);
 
-            $resourceInstance = new $this->resourceClass;
+            $resourceInstance = new $this->resourceClass();
             $relatedResourceTable = $resourceInstance->{$relationship}()->getRelated()->getTable();
 
             if (! in_array($field, Schema::getColumnListing($relatedResourceTable))) {
-                abort(400, "Related resource's [$alias] field [$field] does not exist. Filter: $alias.$field");
+                abort(400, "Related resource's [{$alias}] field [{$field}] does not exist. Filter: {$alias}.{$field}");
             }
         }
 
@@ -227,6 +227,7 @@ class ComplexFilter extends Filter
         $LOGICAL_OPERATORS_REGEX = '/(,|;)/';
 
         $filters = [];
+
         foreach ($arrFilters as $strData) {
             $isNested = ! in_array($strData[0], [',', ';']); // string DOES NOT begin with an operational character (, or ;) means it's a nested filter
             $filter = preg_split($LOGICAL_OPERATORS_REGEX, $strData, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
@@ -287,12 +288,17 @@ class ComplexFilter extends Filter
         switch ($data) {
             case ';':
                 $operator = 'and';
+
                 break;
+
             case ',':
                 $operator = 'or';
+
                 break;
+
             default:
                 $operator = false;
+
                 break;
         }
 
@@ -309,7 +315,7 @@ class ComplexFilter extends Filter
             if (in_array($relationship, array_keys($this->resourceRelationships))) {
                 return 'relationship';
             } else {
-                abort(400, "Filter [$value] is neither a field or relationship of {$this->resourceType}");
+                abort(400, "Filter [{$value}] is neither a field or relationship of {$this->resourceType}");
             }
         }
     }
@@ -331,11 +337,11 @@ class ComplexFilter extends Filter
         } elseif (is_null($operator)) {
             $errMsg = 'Missing operator';
         } elseif (is_null($compareTo)) {
-            $errMsg = "Missing value to be compared from $compareFrom";
+            $errMsg = "Missing value to be compared from {$compareFrom}";
         }
 
         if (isset($errMsg)) {
-            abort(400, "Malformed Complex Filter: $errMsg.");
+            abort(400, "Malformed Complex Filter: {$errMsg}.");
         }
     }
 }

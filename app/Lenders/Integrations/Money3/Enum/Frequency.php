@@ -39,11 +39,6 @@ class Frequency extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiFrequency::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -57,5 +52,10 @@ class Frequency extends Enum implements Nodifiable
             'semiAnnual' => 'Semiannual',
             'annual' => 'Annual',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiFrequency::class;
     }
 }

@@ -163,6 +163,19 @@ final class PersonApplicantType extends DataTransferObject
         ]);
     }
 
+    private static function resolvePartnershipReference(Person $person): ?string
+    {
+        $business = $person->parentParts?->filter(function (Part $part) {
+            return Kinds\Part::tryFrom($part->kind_id)?->equals(Kinds\Part::partner());
+        })->first()?->parent;
+
+        if (! $business) {
+            return null;
+        }
+
+        return ModelStore::remember($business);
+    }
+
     public function toArray(): array
     {
         return array_filter(array_of_strings(array_merge(parent::toArray(), [
@@ -176,18 +189,5 @@ final class PersonApplicantType extends DataTransferObject
             'driversLicence',
             'maritalStatus',
         ]));
-    }
-
-    private static function resolvePartnershipReference(Person $person): ?string
-    {
-        $business = $person->parentParts?->filter(function (Part $part) {
-            return Kinds\Part::tryFrom($part->kind_id)?->equals(Kinds\Part::partner());
-        })->first()?->parent;
-
-        if (! $business) {
-            return null;
-        }
-
-        return ModelStore::remember($business);
     }
 }

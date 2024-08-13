@@ -25,14 +25,14 @@ class ConsumerIndividualTest extends Application
     {
         parent::setUp();
 
-        $this->creditCard = new CreditCard;
-        $this->investment = new Investment;
-        $this->savings = new Savings;
+        $this->creditCard = new CreditCard();
+        $this->investment = new Investment();
+        $this->savings = new Savings();
     }
 
     public function makeApplicant(): void
     {
-        $applicant = new Person;
+        $applicant = new Person();
         $applicant->id = $this->makeResource('people', 'person', [
             'kindId' => '4-2',
         ]);
@@ -55,6 +55,27 @@ class ConsumerIndividualTest extends Application
             ->arrangeSavings()
             ->arrangeRent()
             ->arrangeReferences();
+    }
+
+    public function validateApplication(AssertApplication $application): void
+    {
+        $application->hasRelatedCount(5, 'addresses');
+        $application->hasRelatedCount(2, 'assets');
+        $application->hasRelatedCount(3, 'expenses');
+        $application->hasRelatedCount(2, 'incomes');
+        $application->hasRelatedCount(2, 'liabilities');
+        $application->hasRelatedCount(1, 'occupancies');
+        $application->hasRelatedCount(1, 'people');
+        $application->hasRelatedCount(1, 'purchases');
+        $application->hasRelatedCount(3, 'references');
+        $application->hasRelatedCount(4, 'parts');
+
+        $application->relationIs($this->actor->getKey(), 'owner');
+        $application->relationIs($this->loan->id, 'loan');
+
+        $application->hasRelation('calculation');
+
+        $application->hasRelated([$this->investment->asset->id, $this->savings->asset->id], 'assets');
     }
 
     protected function arrangeApplication(): self
@@ -166,26 +187,5 @@ class ConsumerIndividualTest extends Application
         }
 
         return $this;
-    }
-
-    public function validateApplication(AssertApplication $application): void
-    {
-        $application->hasRelatedCount(5, 'addresses');
-        $application->hasRelatedCount(2, 'assets');
-        $application->hasRelatedCount(3, 'expenses');
-        $application->hasRelatedCount(2, 'incomes');
-        $application->hasRelatedCount(2, 'liabilities');
-        $application->hasRelatedCount(1, 'occupancies');
-        $application->hasRelatedCount(1, 'people');
-        $application->hasRelatedCount(1, 'purchases');
-        $application->hasRelatedCount(3, 'references');
-        $application->hasRelatedCount(4, 'parts');
-
-        $application->relationIs($this->actor->getKey(), 'owner');
-        $application->relationIs($this->loan->id, 'loan');
-
-        $application->hasRelation('calculation');
-
-        $application->hasRelated([$this->investment->asset->id, $this->savings->asset->id], 'assets');
     }
 }

@@ -24,11 +24,6 @@ class PpsrException extends InvalidArgumentException
         $this->response = $response;
     }
 
-    public function getResponse(): string
-    {
-        return $this->response;
-    }
-
     public static function invalidRequest(array $error, int $code, string $response)
     {
         $message = match (true) {
@@ -42,5 +37,10 @@ class PpsrException extends InvalidArgumentException
             code: $code,
             response: $response,
         );
+    }
+
+    public function getResponse(): string
+    {
+        return $this->response;
     }
 }

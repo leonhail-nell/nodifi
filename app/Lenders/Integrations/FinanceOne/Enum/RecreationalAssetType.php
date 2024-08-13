@@ -46,11 +46,6 @@ class RecreationalAssetType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return PurchaseKind::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -62,5 +57,10 @@ class RecreationalAssetType extends Enum implements Nodifiable
             'motorHome' => 'motor_home',
             'camperVan' => 'camper_van',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return PurchaseKind::class;
     }
 }

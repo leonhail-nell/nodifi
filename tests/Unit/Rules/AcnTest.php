@@ -10,29 +10,6 @@ use Tests\TenantedTestCase;
 
 class AcnTest extends TenantedTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider acnProvider
-     */
-    public function it_requires_a_valid_acn_number(?string $acn, bool $passes): void
-    {
-        $this->assertSame(
-            $passes,
-            Validator::make(['acn' => $acn], ['acn' => new Acn])->passes()
-        );
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider validAcnProvider
-     */
-    public function it_validates_acn_number(string $acn)
-    {
-        $this->assertTrue(Validator::make(compact('acn'), ['acn' => new Acn])->passes());
-    }
-
     public static function acnProvider(): array
     {
         return [
@@ -63,5 +40,28 @@ class AcnTest extends TenantedTestCase
             'Valid 9' => ['001 999 999'],
             'Valid 10' => ['002 249 998'],
         ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider acnProvider
+     */
+    public function it_requires_a_valid_acn_number(?string $acn, bool $passes): void
+    {
+        $this->assertSame(
+            $passes,
+            Validator::make(['acn' => $acn], ['acn' => new Acn()])->passes()
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider validAcnProvider
+     */
+    public function it_validates_acn_number(string $acn)
+    {
+        $this->assertTrue(Validator::make(compact('acn'), ['acn' => new Acn()])->passes());
     }
 }

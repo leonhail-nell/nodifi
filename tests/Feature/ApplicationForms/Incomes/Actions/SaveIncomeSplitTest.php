@@ -19,7 +19,7 @@ it('saves the income split', function () {
             'primary_income_split' => '30.0',
         ]));
 
-    $traveller = (new SaveIncomeSplit)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeSplit())->__invoke(new IncomeFormTraveller(
         Income::factory()
             ->current()
             ->for(Application::factory()->consumerNonBorrowingSpouse())
@@ -42,7 +42,7 @@ it('ignores the split percentage when there is not two people on the application
             'primary_income_split' => 30,
         ]));
 
-    $traveller = (new SaveIncomeSplit)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeSplit())->__invoke(new IncomeFormTraveller(
         Income::factory()
             ->current()
             ->for(Application::factory()->consumerIndividual())
@@ -65,7 +65,7 @@ it('ignores the split if the income is not a rental', function () {
             'primary_income_split' => 30,
         ]));
 
-    $traveller = (new SaveIncomeSplit)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeSplit())->__invoke(new IncomeFormTraveller(
         Income::factory()
             ->current()
             ->for(Application::factory()->consumerIndividual())
@@ -88,7 +88,7 @@ it('saves a previously split income', function () {
             'primary_income_split' => 100,
         ]));
 
-    $traveller = (new SaveIncomeSplit)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeSplit())->__invoke(new IncomeFormTraveller(
         Income::factory()
             ->current()
             ->for(Application::factory()->consumerJoint())

@@ -40,201 +40,6 @@ class ApiDocsController extends Controller
         self::$SERVICES_FIELDS = config('api.docs.services-fields');
     }
 
-    /**
-     * Show the docs.
-     *
-     * @return Response
-     */
-    public function index(): RedirectResponse
-    {
-        //return view('api-docs.index');
-
-        return redirect('/api/docs/v1/introduction');
-    }
-
-    public function page($page): View
-    {
-        $data = [
-            'menu' => $this->getMenuWithClass(self::$MENU, $page),
-            'path' => self::$PATH,
-            'page' => 'api-docs.pages.'.$page,
-            'next-page' => self::getNextPage($page),
-            'prev-page' => self::getPrevPage($page),
-            'values' => self::getValues(),
-            'reference-resource-values' => self::getReferenceResourceValues(),
-            'tenant-url' => URL::to('/'),
-            'api-url' => URL::to('/api/'.config('api.version')),
-        ];
-
-        $data['resource'] = $this->getResourceForPage($page);
-
-        if ($data['resource']) {
-            if ($data['resource']['build-examples']) {
-                $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
-            }
-            $data['resource']['auto-set-fields'] = $this->getAutoSetFields($page);
-        }
-
-        return view('api-docs.index', compact(['data']));
-    }
-
-    protected function getMenuWithClass($menu, $page)
-    {
-        foreach ($menu as &$menuBlock) {
-            $menuBlock = $this->getMenuBlock($menuBlock, $page);
-        }
-
-        return $menu;
-    }
-
-    protected function getMenuBlock($menuBlock, $page)
-    {
-        foreach ($menuBlock['items'] as &$menuItem) {
-            if (isset($menuItem['url'])) {
-                if ($menuItem['url'] == $page) {
-                    $menuItem['class'] = 'active';
-                } else {
-                    $menuItem['class'] = '';
-                }
-            } else {
-                $menuItem = $this->getMenuBlock($menuItem, $page);
-            }
-        }
-
-        return $menuBlock;
-    }
-
-    protected function getExamples($page, $keys)
-    {
-        $resource = $this->getResourceForPage($page);
-
-        $examples = [];
-
-        if (in_array('post', $keys)) {
-            $examples['post'] = [
-                'id' => 'example-post',
-                'method' => 'Post',
-                'endpoint-dynamic' => $resource['plural'],
-                'endpoint' => $resource['plural'],
-                'description' => 'Creates a '.$resource['singular'].' record.',
-                'request' => $resource['plural'].'/post-request.json',
-                'response' => $resource['plural'].'/response-one.json',
-                'status' => '201 Created',
-            ];
-        }
-
-        if (in_array('get-all', $keys)) {
-            $examples['get-all'] = [
-                'id' => 'example-get-all',
-                'method' => 'Get',
-                'endpoint-dynamic' => $resource['plural'],
-                'endpoint' => $resource['plural'],
-                'description' => 'Gets all '.$resource['singular'].' records.',
-                'request' => null,
-                'response' => $resource['plural'].'/response-many.json',
-                'status' => '200 OK',
-            ];
-        }
-
-        if (in_array('get-one', $keys)) {
-            $examples['get-one'] = [
-                'id' => 'example-get-one',
-                'method' => 'Get',
-                'endpoint-dynamic' => $resource['plural'].'/{id}',
-                'endpoint' => $resource['plural'].'/1',
-                'description' => 'Gets a '.$resource['singular'].' record specified by {id}.',
-                'request' => null,
-                'response' => $resource['plural'].'/response-one.json',
-                'status' => '200 OK',
-            ];
-        }
-
-        if (in_array('patch', $keys)) {
-            $examples['patch'] = [
-                'id' => 'example-patch',
-                'method' => 'Patch',
-                'endpoint-dynamic' => $resource['plural'].'/{id}',
-                'endpoint' => $resource['plural'].'/1',
-                'description' => 'Updates a '.$resource['singular'].' record specified by {id}.',
-                'request' => $resource['plural'].'/patch-request.json',
-                'response' => $resource['plural'].'/response-one.json',
-                'status' => '200 OK',
-            ];
-        }
-
-        if (in_array('delete', $keys)) {
-            $examples['delete'] = [
-                'id' => 'example-delete',
-                'method' => 'Delete',
-                'endpoint-dynamic' => $resource['plural'].'/{id}',
-                'endpoint' => $resource['plural'].'/1',
-                'description' => 'Deletes a '.$resource['singular'].' record specified by {id}.',
-                'request' => null,
-                'response' => null,
-                'status' => '204 No Content',
-            ];
-        }
-
-        $path = CommonHelpers::isWindows() ? self::DATA_PATH_WINDOWS : self::DATA_PATH_LINUX;
-
-        foreach ($examples as &$example) {
-            // get request json
-            if ($example['request']) {
-                $fullPath = base_path($path).'/'.$example['request'];
-
-                $example['request'] = file_get_contents($fullPath);
-            }
-
-            // get response json
-
-            if ($example['response']) {
-                $fullPath = base_path($path).'/'.$example['response'];
-
-                $example['response'] = file_get_contents($fullPath);
-            }
-        }
-
-        //$json = json_decode($jsonContents, true);
-
-        return $examples;
-    }
-
-    protected function getResourceForPage($page)
-    {
-        $resources = collect(self::$RESOURCES);
-
-        return $resources->where('page', $page)->first();
-    }
-
-    /**
-     * NOTE: we can update this method whenever we'll have another auto set field values in other resources.
-     */
-    protected function getAutoSetFields(string $page): array
-    {
-        switch ($page) {
-            case 'resource-applications':
-                return [
-                    [
-                        'field-name' => 'guid',
-                        'value' => 'e89082c4-6297-4f49-ae14-dd8b2b61aa5d',
-                        'when' => 'Upon creation but <strong>CANNOT BE</strong> edited in all application process.',
-                    ],
-                    [
-                        'field-name' => 'status',
-                        'value' => ApplicationStatus::draft()->value,
-                        'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
-                    ],
-                    [
-                        'field-name' => 'stage',
-                        'value' => ApplicationStage::active()->value,
-                        'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
-                    ],
-                ];
-            default:
-                return [];
-        }
-    }
-
     /*
      *
      * helpers - menu items and pages
@@ -431,5 +236,201 @@ class ApiDocsController extends Controller
             'lenders' => Lender::all(),
             'lender-slugs' => LenderQuoteAlgorithm::pluck('slug'),
         ];
+    }
+
+    /**
+     * Show the docs.
+     *
+     * @return Response
+     */
+    public function index(): RedirectResponse
+    {
+        //return view('api-docs.index');
+
+        return redirect('/api/docs/v1/introduction');
+    }
+
+    public function page($page): View
+    {
+        $data = [
+            'menu' => $this->getMenuWithClass(self::$MENU, $page),
+            'path' => self::$PATH,
+            'page' => 'api-docs.pages.'.$page,
+            'next-page' => self::getNextPage($page),
+            'prev-page' => self::getPrevPage($page),
+            'values' => self::getValues(),
+            'reference-resource-values' => self::getReferenceResourceValues(),
+            'tenant-url' => URL::to('/'),
+            'api-url' => URL::to('/api/'.config('api.version')),
+        ];
+
+        $data['resource'] = $this->getResourceForPage($page);
+
+        if ($data['resource']) {
+            if ($data['resource']['build-examples']) {
+                $data['examples'] = $this->getExamples($page, $data['resource']['build-examples']);
+            }
+            $data['resource']['auto-set-fields'] = $this->getAutoSetFields($page);
+        }
+
+        return view('api-docs.index', compact(['data']));
+    }
+
+    protected function getMenuWithClass($menu, $page)
+    {
+        foreach ($menu as &$menuBlock) {
+            $menuBlock = $this->getMenuBlock($menuBlock, $page);
+        }
+
+        return $menu;
+    }
+
+    protected function getMenuBlock($menuBlock, $page)
+    {
+        foreach ($menuBlock['items'] as &$menuItem) {
+            if (isset($menuItem['url'])) {
+                if ($menuItem['url'] == $page) {
+                    $menuItem['class'] = 'active';
+                } else {
+                    $menuItem['class'] = '';
+                }
+            } else {
+                $menuItem = $this->getMenuBlock($menuItem, $page);
+            }
+        }
+
+        return $menuBlock;
+    }
+
+    protected function getExamples($page, $keys)
+    {
+        $resource = $this->getResourceForPage($page);
+
+        $examples = [];
+
+        if (in_array('post', $keys)) {
+            $examples['post'] = [
+                'id' => 'example-post',
+                'method' => 'Post',
+                'endpoint-dynamic' => $resource['plural'],
+                'endpoint' => $resource['plural'],
+                'description' => 'Creates a '.$resource['singular'].' record.',
+                'request' => $resource['plural'].'/post-request.json',
+                'response' => $resource['plural'].'/response-one.json',
+                'status' => '201 Created',
+            ];
+        }
+
+        if (in_array('get-all', $keys)) {
+            $examples['get-all'] = [
+                'id' => 'example-get-all',
+                'method' => 'Get',
+                'endpoint-dynamic' => $resource['plural'],
+                'endpoint' => $resource['plural'],
+                'description' => 'Gets all '.$resource['singular'].' records.',
+                'request' => null,
+                'response' => $resource['plural'].'/response-many.json',
+                'status' => '200 OK',
+            ];
+        }
+
+        if (in_array('get-one', $keys)) {
+            $examples['get-one'] = [
+                'id' => 'example-get-one',
+                'method' => 'Get',
+                'endpoint-dynamic' => $resource['plural'].'/{id}',
+                'endpoint' => $resource['plural'].'/1',
+                'description' => 'Gets a '.$resource['singular'].' record specified by {id}.',
+                'request' => null,
+                'response' => $resource['plural'].'/response-one.json',
+                'status' => '200 OK',
+            ];
+        }
+
+        if (in_array('patch', $keys)) {
+            $examples['patch'] = [
+                'id' => 'example-patch',
+                'method' => 'Patch',
+                'endpoint-dynamic' => $resource['plural'].'/{id}',
+                'endpoint' => $resource['plural'].'/1',
+                'description' => 'Updates a '.$resource['singular'].' record specified by {id}.',
+                'request' => $resource['plural'].'/patch-request.json',
+                'response' => $resource['plural'].'/response-one.json',
+                'status' => '200 OK',
+            ];
+        }
+
+        if (in_array('delete', $keys)) {
+            $examples['delete'] = [
+                'id' => 'example-delete',
+                'method' => 'Delete',
+                'endpoint-dynamic' => $resource['plural'].'/{id}',
+                'endpoint' => $resource['plural'].'/1',
+                'description' => 'Deletes a '.$resource['singular'].' record specified by {id}.',
+                'request' => null,
+                'response' => null,
+                'status' => '204 No Content',
+            ];
+        }
+
+        $path = CommonHelpers::isWindows() ? self::DATA_PATH_WINDOWS : self::DATA_PATH_LINUX;
+
+        foreach ($examples as &$example) {
+            // get request json
+            if ($example['request']) {
+                $fullPath = base_path($path).'/'.$example['request'];
+
+                $example['request'] = file_get_contents($fullPath);
+            }
+
+            // get response json
+
+            if ($example['response']) {
+                $fullPath = base_path($path).'/'.$example['response'];
+
+                $example['response'] = file_get_contents($fullPath);
+            }
+        }
+
+        //$json = json_decode($jsonContents, true);
+
+        return $examples;
+    }
+
+    protected function getResourceForPage($page)
+    {
+        $resources = collect(self::$RESOURCES);
+
+        return $resources->where('page', $page)->first();
+    }
+
+    /**
+     * NOTE: we can update this method whenever we'll have another auto set field values in other resources.
+     */
+    protected function getAutoSetFields(string $page): array
+    {
+        switch ($page) {
+            case 'resource-applications':
+                return [
+                    [
+                        'field-name' => 'guid',
+                        'value' => 'e89082c4-6297-4f49-ae14-dd8b2b61aa5d',
+                        'when' => 'Upon creation but <strong>CANNOT BE</strong> edited in all application process.',
+                    ],
+                    [
+                        'field-name' => 'status',
+                        'value' => ApplicationStatus::draft()->value,
+                        'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
+                    ],
+                    [
+                        'field-name' => 'stage',
+                        'value' => ApplicationStage::active()->value,
+                        'when' => 'Upon creation but <strong>CAN BE</strong> edited throughout the application process.',
+                    ],
+                ];
+
+            default:
+                return [];
+        }
     }
 }

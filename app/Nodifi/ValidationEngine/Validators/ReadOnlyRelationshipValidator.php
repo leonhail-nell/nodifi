@@ -38,15 +38,15 @@ class ReadOnlyRelationshipValidator extends Validator
         $this->message = $this->makeMessage($this->passed, "The {$this->relationship} relationship is read only.");
     }
 
+    public function message(): string
+    {
+        return $this->message;
+    }
+
     private function setData($rule)
     {
         $this->resource = $rule->resource;
         $this->data = $rule->data;
         $this->relationship = $this->data['relationship'];
-    }
-
-    public function message(): string
-    {
-        return $this->message;
     }
 }

@@ -48,11 +48,6 @@ class State extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiState::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -61,5 +56,10 @@ class State extends Enum implements Nodifiable
         return [
             'outsideAustralia' => 'outside_australia',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiState::class;
     }
 }

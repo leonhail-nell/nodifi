@@ -10,6 +10,11 @@ class Adapter extends FamAdapter
 {
     protected $resourceType = 'people';
 
+    public function kind()
+    {
+        return $this->belongsTo();
+    }
+
     protected function updated($person)
     {
         parent::updated($person);
@@ -78,11 +83,6 @@ class Adapter extends FamAdapter
     protected function parentParts()
     {
         return $this->hasMany();
-    }
-
-    public function kind()
-    {
-        return $this->belongsTo();
     }
 
     protected function validations()

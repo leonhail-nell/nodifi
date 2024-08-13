@@ -29,11 +29,6 @@ class ContractType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
@@ -42,5 +37,10 @@ class ContractType extends BaseEnum implements Nodifiable
             'masterAgreement' => 'MASTER_AGREEMENT',
             'masterDrawdown' => 'MASTER_DRAWDOWN',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

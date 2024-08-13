@@ -49,6 +49,11 @@ class Commitment extends Model
             ->first();
     }
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! ADD RELATIONSHIPS IN getRelated Function
@@ -104,10 +109,5 @@ class Commitment extends Model
     public function getCasts()
     {
         return $this->casts;
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 }

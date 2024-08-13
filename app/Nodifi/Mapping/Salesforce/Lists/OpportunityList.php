@@ -13,28 +13,6 @@ class OpportunityList
 {
     private ?AssisterSubmission $sub;
 
-    private function getProp($asset_list, $residential_situation)
-    {
-        $has_owner_occupied = false;
-        $has_investment_prop = false;
-
-        if ($asset_list) {
-            foreach ($asset_list as $key => $value) {
-                if ($value['Asset_Type__c'] == 'Investment Property') {
-                    $has_investment_prop = true;
-                }
-            }
-        }
-
-        if ($residential_situation != null) {
-            if ($residential_situation == 'Mortgage - Owner Occupied' || $residential_situation == 'Own Outright') {
-                $has_owner_occupied = true;
-            }
-        }
-
-        return [$has_owner_occupied, $has_investment_prop];
-    }
-
     public function getList($asset_list)
     {
         $resources = ApplicationData::$resources;
@@ -42,6 +20,7 @@ class OpportunityList
         $occupancies = ($resources['occupancies']) ?? null;
         $addresses = ($resources['addresses']) ?? null;
         $application = ApplicationData::$application;
+
         /** @var \App\Models\Application\Application */
         $app = Application::findOrFail($application['id']);
         $this->sub = $app->assisterSubmissions->first->isActive();
@@ -95,5 +74,27 @@ class OpportunityList
                 'Scenario__c' => data_get($this->sub?->external_data, 'sf-case'),
             ],
         ];
+    }
+
+    private function getProp($asset_list, $residential_situation)
+    {
+        $has_owner_occupied = false;
+        $has_investment_prop = false;
+
+        if ($asset_list) {
+            foreach ($asset_list as $key => $value) {
+                if ($value['Asset_Type__c'] == 'Investment Property') {
+                    $has_investment_prop = true;
+                }
+            }
+        }
+
+        if ($residential_situation != null) {
+            if ($residential_situation == 'Mortgage - Owner Occupied' || $residential_situation == 'Own Outright') {
+                $has_owner_occupied = true;
+            }
+        }
+
+        return [$has_owner_occupied, $has_investment_prop];
     }
 }

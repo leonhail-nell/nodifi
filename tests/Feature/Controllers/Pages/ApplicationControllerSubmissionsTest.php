@@ -274,6 +274,7 @@ function createApplicationSubmissionData(TenantedTestCase $test): void
 
     // ... And some we can filter.
     $lists = ['review', 'submitted', 'approved', 'committed'];
+
     foreach ($lists as $list) {
         // For testing name filters.
         Application::factory()->$list()->consumerIndividual()->owned()

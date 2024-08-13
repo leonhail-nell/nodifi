@@ -32,7 +32,7 @@ class PermissionsTableSeeder extends Seeder
             $prefix = Resources::getReferencePrefix($resourceType);
 
             foreach ($data as $record) {
-                $record['id'] = "$prefix-{$record['id']}";
+                $record['id'] = "{$prefix}-{$record['id']}";
                 $record['resource'] = $resourceType;
 
                 $class::create($record);

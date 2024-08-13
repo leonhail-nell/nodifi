@@ -67,160 +67,6 @@ class RunQuoteControllerTest extends WidgetController
         ]);
     }
 
-    /** @test */
-    public function it_runs_a_quote()
-    {
-        $this->postJson($this->route, static::$params, [
-            'Authorization' => 'Bearer '.$this->resolveSecret(
-                tenant()->id,
-                $this->user->groups->first()->id,
-                $this->user->id
-            ),
-        ])
-            ->assertCreated()
-            ->assertJsonStructure([
-                'id',
-                'user',
-                'name',
-                'type',
-                'results',
-            ])
-            ->tap(fn ($response) => $this->assertMatchesJsonSnapshot($response->json()['results']));
-
-        with(QuoteSetting::with('quote')->first(), function ($quoteSetting) {
-            $this->assertNotNull($quoteSetting);
-            $this->assertEquals('MyLeadGenerator Asset Finance Widget', $quoteSetting->name);
-            $this->assertNotNull($quoteSetting->quote);
-        });
-    }
-
-    /** @test */
-    public function it_reads_widget_settings()
-    {
-        $group = $this->user->groups->first();
-
-        $group->settings->widget->originationFee = 1234;
-        $group->settings->widget->customerDiscountRate = 30;
-
-        $group->save();
-
-        $this->postJson($this->route, static::$params, [
-            'Authorization' => 'Bearer '.$this->resolveSecret(
-                tenant()->id,
-                $this->user->groups->first()->id,
-                $this->user->id
-            ),
-        ])
-            ->assertCreated();
-
-        with(QuoteSetting::first(), function ($quoteSetting) {
-            $this->assertEquals(1234, $quoteSetting->requested_broker_fee);
-            $this->assertEquals(30, $quoteSetting->customer_discount_rate);
-        });
-    }
-
-    /** @test */
-    public function it_runs_with_no_widget_settings()
-    {
-        $this->user->defaultGroup()->associate(null);
-        $this->user->save();
-
-        $this->postJson($this->route, static::$params, [
-            'Authorization' => 'Bearer '.$this->resolveSecret(
-                tenant()->id,
-                $this->user->groups->first()->id,
-                $this->user->id
-            ),
-        ])
-            ->assertCreated();
-
-        with(QuoteSetting::first(), function ($quoteSetting) {
-            $this->assertEquals(0, $quoteSetting->requested_broker_fee);
-            $this->assertEquals(0, $quoteSetting->customer_discount_rate);
-        });
-    }
-
-    /** @test */
-    public function it_converts_loan_term()
-    {
-        $this->postJson($this->route, static::$params, [
-            'Authorization' => 'Bearer '.$this->resolveSecret(
-                tenant()->id,
-                $this->user->groups->first()->id,
-                $this->user->id
-            ),
-        ])
-            ->assertCreated();
-
-        $this->assertEquals(72, QuoteSetting::first()->term_requested);
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider itValidatesAQuoteRequestDataProvider
-     */
-    public function it_validates_a_quote_request($params, $errorFields)
-    {
-        $this->postJson($this->route, $params, [
-            'Authorization' => 'Bearer '.$this->resolveSecret(
-                tenant()->id,
-                $this->user->groups->first()->id,
-                $this->user->id
-            ),
-        ])
-            ->assertBadRequest()
-            ->tap(fn ($response) => $this->assertEqualsCanonicalizing($errorFields, $response->json()['fields']));
-    }
-
-    /**
-     * @test
-     */
-    public function it_sets_customer_discount_percentage_to_widget_settings_value(): void
-    {
-        $this->user->userSetting->update([
-            'bid' => 0,
-            'locked_discount' => null,
-        ]);
-
-        $group = $this->user->groups->first();
-        $group->settings->widget->customerDiscountRate = 1.2;
-        $group->save();
-
-        $this->postJson($this->route, static::$params, [
-            'Authorization' => 'Bearer '.$this->resolveSecret(
-                tenant()->id,
-                $this->user->groups->first()->id,
-                $this->user->id
-            ),
-        ])
-            ->assertCreated();
-
-        $this->assertEquals(1.2, QuoteSetting::first()->customer_discount_rate);
-    }
-
-    /**
-     * @test
-     */
-    public function it_sets_customer_discount_percentage_to_locked_discount_for_bid(): void
-    {
-        $this->user->userSetting->forceFill([
-            'bid' => 1,
-            'locked_discount' => 2.0,
-        ])->save();
-
-        $this->postJson($this->route, static::$params, [
-            'Authorization' => 'Bearer '.$this->resolveSecret(
-                tenant()->id,
-                $this->user->groups->first()->id,
-                $this->user->id
-            ),
-        ])
-            ->assertCreated();
-
-        $this->assertEquals(2.0, QuoteSetting::first()->customer_discount_rate);
-    }
-
     public static function itValidatesAQuoteRequestDataProvider(): iterable
     {
         yield 'Negative Amount' => [
@@ -473,5 +319,159 @@ class RunQuoteControllerTest extends WidgetController
                 'date_of_birth',
             ],
         ];
+    }
+
+    /** @test */
+    public function it_runs_a_quote()
+    {
+        $this->postJson($this->route, static::$params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertCreated()
+            ->assertJsonStructure([
+                'id',
+                'user',
+                'name',
+                'type',
+                'results',
+            ])
+            ->tap(fn ($response) => $this->assertMatchesJsonSnapshot($response->json()['results']));
+
+        with(QuoteSetting::with('quote')->first(), function ($quoteSetting) {
+            $this->assertNotNull($quoteSetting);
+            $this->assertEquals('MyLeadGenerator Asset Finance Widget', $quoteSetting->name);
+            $this->assertNotNull($quoteSetting->quote);
+        });
+    }
+
+    /** @test */
+    public function it_reads_widget_settings()
+    {
+        $group = $this->user->groups->first();
+
+        $group->settings->widget->originationFee = 1234;
+        $group->settings->widget->customerDiscountRate = 30;
+
+        $group->save();
+
+        $this->postJson($this->route, static::$params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertCreated();
+
+        with(QuoteSetting::first(), function ($quoteSetting) {
+            $this->assertEquals(1234, $quoteSetting->requested_broker_fee);
+            $this->assertEquals(30, $quoteSetting->customer_discount_rate);
+        });
+    }
+
+    /** @test */
+    public function it_runs_with_no_widget_settings()
+    {
+        $this->user->defaultGroup()->associate(null);
+        $this->user->save();
+
+        $this->postJson($this->route, static::$params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertCreated();
+
+        with(QuoteSetting::first(), function ($quoteSetting) {
+            $this->assertEquals(0, $quoteSetting->requested_broker_fee);
+            $this->assertEquals(0, $quoteSetting->customer_discount_rate);
+        });
+    }
+
+    /** @test */
+    public function it_converts_loan_term()
+    {
+        $this->postJson($this->route, static::$params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertCreated();
+
+        $this->assertEquals(72, QuoteSetting::first()->term_requested);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider itValidatesAQuoteRequestDataProvider
+     */
+    public function it_validates_a_quote_request($params, $errorFields)
+    {
+        $this->postJson($this->route, $params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertBadRequest()
+            ->tap(fn ($response) => $this->assertEqualsCanonicalizing($errorFields, $response->json()['fields']));
+    }
+
+    /**
+     * @test
+     */
+    public function it_sets_customer_discount_percentage_to_widget_settings_value(): void
+    {
+        $this->user->userSetting->update([
+            'bid' => 0,
+            'locked_discount' => null,
+        ]);
+
+        $group = $this->user->groups->first();
+        $group->settings->widget->customerDiscountRate = 1.2;
+        $group->save();
+
+        $this->postJson($this->route, static::$params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertCreated();
+
+        $this->assertEquals(1.2, QuoteSetting::first()->customer_discount_rate);
+    }
+
+    /**
+     * @test
+     */
+    public function it_sets_customer_discount_percentage_to_locked_discount_for_bid(): void
+    {
+        $this->user->userSetting->forceFill([
+            'bid' => 1,
+            'locked_discount' => 2.0,
+        ])->save();
+
+        $this->postJson($this->route, static::$params, [
+            'Authorization' => 'Bearer '.$this->resolveSecret(
+                tenant()->id,
+                $this->user->groups->first()->id,
+                $this->user->id
+            ),
+        ])
+            ->assertCreated();
+
+        $this->assertEquals(2.0, QuoteSetting::first()->customer_discount_rate);
     }
 }

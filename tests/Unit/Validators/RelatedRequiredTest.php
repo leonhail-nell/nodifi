@@ -19,7 +19,7 @@ class RelatedRequiredTest extends TenantedTestCase
     {
         parent::setUp();
 
-        $this->validator = new RelatedRequiredValidator;
+        $this->validator = new RelatedRequiredValidator();
 
         $this->rule = tap(ValidationRule::factory()->create([
             'id' => 'test-29',

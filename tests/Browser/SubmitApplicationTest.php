@@ -29,7 +29,7 @@ class SubmitApplicationTest extends TenantedDuskTestCase
             $browser
                 ->loginAs($user)
                 ->visit(new ApplicationPeoplePage($application))
-                ->within(new ApplicationActions, fn (Browser $browser) => $browser
+                ->within(new ApplicationActions(), fn (Browser $browser) => $browser
                     ->assertSubmitToHubNotVisible()
                     ->assertSubmitToLenderVisible());
         });
@@ -47,7 +47,7 @@ class SubmitApplicationTest extends TenantedDuskTestCase
             $browser
                 ->loginAs($user)
                 ->visit(new ApplicationRolesPage($application))
-                ->within(new ApplicationActions, fn (Browser $browser) => $browser
+                ->within(new ApplicationActions(), fn (Browser $browser) => $browser
                     ->assertSubmitToHubNotVisible()
                     ->assertSubmitToLenderVisible());
         });
@@ -69,7 +69,7 @@ class SubmitApplicationTest extends TenantedDuskTestCase
             $browser
                 ->loginAs($user)
                 ->visit(new ApplicationPeoplePage($application))
-                ->within(new ApplicationActions, fn (Browser $browser) => $browser
+                ->within(new ApplicationActions(), fn (Browser $browser) => $browser
                     ->assertSubmitToHubNotVisible()
                     ->assertSubmitToLenderVisible());
         });

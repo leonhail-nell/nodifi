@@ -171,6 +171,7 @@ abstract class SalesforcePush
     public function createFrontendSubmission()
     {
         $this->assisterSub->fresh();
+
         if (is_null($this->assisterSub->external_reference)) {
             $this->failed('Create FE Submission Record Error');
 
@@ -198,18 +199,6 @@ abstract class SalesforcePush
                 'sf-frontend-submission' => $sf_fe_submission_id,
             ],
         ]);
-    }
-
-    private function getSFApplicationNumber(?string $sfObjectId, string $salesforceObj = 'Lead'): string
-    {
-        switch ($salesforceObj) {
-            case 'Opportunity':
-                return $this->salesforce->fetchOppNumber($sfObjectId);
-            case 'Case':
-                return $this->salesforce->fetchCaseApplicationNumber($sfObjectId);
-            default:
-                return $this->salesforce->fetchLeadEnquiryNumber($sfObjectId);
-        }
     }
 
     public function success(?string $sfObjectId, string $salesforceObj = 'Lead')
@@ -270,7 +259,7 @@ abstract class SalesforcePush
 
         $sf_file_note_id = $this->salesforce->insertSalesforceObj('File_Note__c', [
             'Lead__c' => $sfLeadId,
-            'Body__c' => "$fileNoteBody",
+            'Body__c' => "{$fileNoteBody}",
             'IsPublic__c' => true,
             'PathNotes__c' => true,
         ], $this->application);
@@ -281,6 +270,20 @@ abstract class SalesforcePush
                     'sf-file-note' => $sf_file_note_id,
                 ],
             ]);
+        }
+    }
+
+    private function getSFApplicationNumber(?string $sfObjectId, string $salesforceObj = 'Lead'): string
+    {
+        switch ($salesforceObj) {
+            case 'Opportunity':
+                return $this->salesforce->fetchOppNumber($sfObjectId);
+
+            case 'Case':
+                return $this->salesforce->fetchCaseApplicationNumber($sfObjectId);
+
+            default:
+                return $this->salesforce->fetchLeadEnquiryNumber($sfObjectId);
         }
     }
 }

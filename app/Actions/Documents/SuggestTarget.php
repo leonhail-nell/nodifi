@@ -39,8 +39,10 @@ class SuggestTarget
             case LenderSlug::FlexiCommercial:
             case LenderSlug::Capital:
                 return BrokerageAndOriginationInvoiceTarget::Lender;
+
             case LenderSlug::Macquarie:
                 return $this->ifCommercialTargetLenderElseTargetCustomer($application);
+
             default:
                 return BrokerageAndOriginationInvoiceTarget::Customer;
         }
@@ -56,8 +58,10 @@ class SuggestTarget
             case LenderSlug::Capital:
             case LenderSlug::FirstMac:
                 return BrokerageAndOriginationInvoiceTarget::Lender;
+
             case LenderSlug::Macquarie:
                 return $this->ifCommercialTargetLenderElseTargetCustomer($application);
+
             default:
                 return BrokerageAndOriginationInvoiceTarget::Customer;
         }

@@ -36,6 +36,131 @@ class FLEX1_6477Seeder extends Seeder
         $this->command->info('Success. Batch prefix: '.$this->batchPrefix);
     }
 
+    protected function makeIntroducerUser($username = 'sf_introducer')
+    {
+        $user = $this->usersClass::updateOrCreate([
+            'active' => 1,
+            'username' => $username,
+            'email' => "{$username}@email.com",
+        ], ['password' => Hash::make('s3crEt')]);
+
+        $user->roles()->sync(['5-1']);
+
+        $this->addUserSetting($user, [
+            'b2b' => 1,
+            'can_submit_app_own' => 1,
+            'can_submit_app_others' => 0,
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 0,
+            'attach_to_users_on_applications_created' => 0,
+            'attach_to_users_on_applications_updated' => 0,
+        ]);
+
+        return $user;
+    }
+
+    protected function makeSupportUser($username = 'sf_support')
+    {
+        $user = $this->usersClass::updateOrCreate([
+            'active' => 1,
+            'username' => $username,
+            'email' => "{$username}@email.com",
+        ], ['password' => Hash::make('s3crEt')]);
+
+        $user->roles()->sync(['5-1', '4-4']);
+
+        $this->addUserSetting($user, [
+            'b2b' => 1,
+            'can_submit_app_own' => 0,
+            'can_submit_app_others' => 1,
+            'can_select_app_owner_own' => 0,
+            'can_select_app_owner_others' => 1,
+            'attach_to_users_on_applications_created' => 1,
+            'attach_to_users_on_applications_updated' => 1,
+        ]);
+
+        return $user;
+    }
+
+    protected function makeIntroducerSupportUser($username = 'sf_introducer_support')
+    {
+        $user = $this->usersClass::updateOrCreate([
+            'active' => 1,
+            'username' => $username,
+            'email' => "{$username}@email.com",
+        ], ['password' => Hash::make('s3crEt')]);
+
+        $user->roles()->sync(['5-1', '4-4']);
+
+        $this->addUserSetting($user, [
+            'b2b' => 1,
+            'can_submit_app_own' => 1,
+            'can_submit_app_others' => 1,
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 1,
+            'attach_to_users_on_applications_created' => 1,
+            'attach_to_users_on_applications_updated' => 1,
+        ]);
+
+        return $user;
+    }
+
+    protected function makeGroupAppManagerUser($username = 'sf_gam')
+    {
+        $user = $this->usersClass::updateOrCreate([
+            'active' => 1,
+            'username' => $username,
+            'email' => "{$username}@email.com",
+        ], ['password' => Hash::make('s3crEt')]);
+
+        $user->roles()->sync(['5-1', '4-1']);
+
+        $this->addUserSetting($user, [
+            'b2b' => 1,
+            'can_submit_app_own' => 0,
+            'can_submit_app_others' => 0,
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 1,
+            'attach_to_users_on_applications_created' => 1,
+            'attach_to_users_on_applications_updated' => 1,
+        ]);
+
+        return $user;
+    }
+
+    protected function makeTenantAppManagerUser($username = 'sf_tam')
+    {
+        $user = $this->usersClass::updateOrCreate([
+            'active' => 1,
+            'username' => $username,
+            'email' => 'tam@email.com',
+        ], ['password' => Hash::make('s3crEt')]);
+
+        $user->roles()->sync(['5-1', '2-1']);
+
+        $this->addUserSetting($user, [
+            'b2b' => 1,
+            'can_submit_app_own' => 0,
+            'can_submit_app_others' => 0,
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 1,
+            'attach_to_users_on_applications_created' => 1,
+            'attach_to_users_on_applications_updated' => 1,
+        ]);
+
+        return $user;
+    }
+
+    protected function addUserSetting($user, $data)
+    {
+        $user->userSetting()->updateOrCreate(
+            [
+                'settingable_id' => $user->id,
+                'settingable_type' => 'users',
+            ], $data
+        );
+    }
+
     private function createGroups()
     {
         $groups = Resources::getClass('groups');
@@ -69,13 +194,13 @@ class FLEX1_6477Seeder extends Seeder
         $_addSlug($this->groups['g3']);
 
         for ($idx = 4; $idx <= 7; $idx++) {
-            $this->groups["g$idx"] = $groups::updateOrCreate([
-                'name' => "g$idx",
+            $this->groups["g{$idx}"] = $groups::updateOrCreate([
+                'name' => "g{$idx}",
                 'group_type' => 'Site',
             ], [
                 'can_own_applications' => 1,
             ]);
-            $_addSlug($this->groups["g$idx"]);
+            $_addSlug($this->groups["g{$idx}"]);
         }
     }
 
@@ -149,131 +274,6 @@ class FLEX1_6477Seeder extends Seeder
         $_associateParent('g3', 'g5');
         $_associateParent('g3', 'g6');
         $_associateParent('g2', 'g7');
-    }
-
-    protected function makeIntroducerUser($username = 'sf_introducer')
-    {
-        $user = $this->usersClass::updateOrCreate([
-            'active' => 1,
-            'username' => $username,
-            'email' => "$username@email.com",
-        ], ['password' => Hash::make('s3crEt')]);
-
-        $user->roles()->sync(['5-1']);
-
-        $this->addUserSetting($user, [
-            'b2b' => 1,
-            'can_submit_app_own' => 1,
-            'can_submit_app_others' => 0,
-            'can_select_app_owner_own' => 1,
-            'can_select_app_owner_others' => 0,
-            'attach_to_users_on_applications_created' => 0,
-            'attach_to_users_on_applications_updated' => 0,
-        ]);
-
-        return $user;
-    }
-
-    protected function makeSupportUser($username = 'sf_support')
-    {
-        $user = $this->usersClass::updateOrCreate([
-            'active' => 1,
-            'username' => $username,
-            'email' => "$username@email.com",
-        ], ['password' => Hash::make('s3crEt')]);
-
-        $user->roles()->sync(['5-1', '4-4']);
-
-        $this->addUserSetting($user, [
-            'b2b' => 1,
-            'can_submit_app_own' => 0,
-            'can_submit_app_others' => 1,
-            'can_select_app_owner_own' => 0,
-            'can_select_app_owner_others' => 1,
-            'attach_to_users_on_applications_created' => 1,
-            'attach_to_users_on_applications_updated' => 1,
-        ]);
-
-        return $user;
-    }
-
-    protected function makeIntroducerSupportUser($username = 'sf_introducer_support')
-    {
-        $user = $this->usersClass::updateOrCreate([
-            'active' => 1,
-            'username' => $username,
-            'email' => "$username@email.com",
-        ], ['password' => Hash::make('s3crEt')]);
-
-        $user->roles()->sync(['5-1', '4-4']);
-
-        $this->addUserSetting($user, [
-            'b2b' => 1,
-            'can_submit_app_own' => 1,
-            'can_submit_app_others' => 1,
-            'can_select_app_owner_own' => 1,
-            'can_select_app_owner_others' => 1,
-            'attach_to_users_on_applications_created' => 1,
-            'attach_to_users_on_applications_updated' => 1,
-        ]);
-
-        return $user;
-    }
-
-    protected function makeGroupAppManagerUser($username = 'sf_gam')
-    {
-        $user = $this->usersClass::updateOrCreate([
-            'active' => 1,
-            'username' => $username,
-            'email' => "$username@email.com",
-        ], ['password' => Hash::make('s3crEt')]);
-
-        $user->roles()->sync(['5-1', '4-1']);
-
-        $this->addUserSetting($user, [
-            'b2b' => 1,
-            'can_submit_app_own' => 0,
-            'can_submit_app_others' => 0,
-            'can_select_app_owner_own' => 1,
-            'can_select_app_owner_others' => 1,
-            'attach_to_users_on_applications_created' => 1,
-            'attach_to_users_on_applications_updated' => 1,
-        ]);
-
-        return $user;
-    }
-
-    protected function makeTenantAppManagerUser($username = 'sf_tam')
-    {
-        $user = $this->usersClass::updateOrCreate([
-            'active' => 1,
-            'username' => $username,
-            'email' => 'tam@email.com',
-        ], ['password' => Hash::make('s3crEt')]);
-
-        $user->roles()->sync(['5-1', '2-1']);
-
-        $this->addUserSetting($user, [
-            'b2b' => 1,
-            'can_submit_app_own' => 0,
-            'can_submit_app_others' => 0,
-            'can_select_app_owner_own' => 1,
-            'can_select_app_owner_others' => 1,
-            'attach_to_users_on_applications_created' => 1,
-            'attach_to_users_on_applications_updated' => 1,
-        ]);
-
-        return $user;
-    }
-
-    protected function addUserSetting($user, $data)
-    {
-        $user->userSetting()->updateOrCreate(
-            [
-                'settingable_id' => $user->id,
-                'settingable_type' => 'users',
-            ], $data
-        );
     }
 }
 

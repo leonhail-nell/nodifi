@@ -73,15 +73,6 @@ final class RateEstimate extends DataTransferObject
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'brokerFee' => (float) $this->brokerFee->toInteger(),
-            'loanAmount' => (float) $this->loanAmount->toInteger(),
-            'loanPurpose' => (string) $this->loanPurpose,
-        ]);
-    }
-
     private static function getRateDiscount(float $discount): float
     {
         return Arr::last(self::ALLOWED_DISCOUNTS, fn ($number) => $number <= $discount) ?? Arr::last(self::ALLOWED_DISCOUNTS);
@@ -92,5 +83,14 @@ final class RateEstimate extends DataTransferObject
         return $loan->isUnsecured()
             ? $loan->personal_loan_reason
             : (string) PersonalLoanReason::motorOrLeisureVehicle();
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'brokerFee' => (float) $this->brokerFee->toInteger(),
+            'loanAmount' => (float) $this->loanAmount->toInteger(),
+            'loanPurpose' => (string) $this->loanPurpose,
+        ]);
     }
 }

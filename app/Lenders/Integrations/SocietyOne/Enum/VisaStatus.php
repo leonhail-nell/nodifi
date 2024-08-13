@@ -24,18 +24,6 @@ use Spatie\Enum\Enum;
  */
 class VisaStatus extends Enum
 {
-    protected static function values(): array
-    {
-        return [
-            'australianCitizen' => 'Australian Citizen',
-            'newZealandCitizen' => 'New Zealand Citizen',
-            'permanentResident' => 'Permanent Resident',
-            'studentVisa' => 'Student Visa',
-            'workingVisa' => 'Working Visa',
-            'other' => 'Other',
-        ];
-    }
-
     public static function fromPerson(Person $person): VisaStatus
     {
         if (! empty($person->lender_society_one_visa_status)) {
@@ -50,5 +38,17 @@ class VisaStatus extends Enum
         }
 
         return static::permanentResident();
+    }
+
+    protected static function values(): array
+    {
+        return [
+            'australianCitizen' => 'Australian Citizen',
+            'newZealandCitizen' => 'New Zealand Citizen',
+            'permanentResident' => 'Permanent Resident',
+            'studentVisa' => 'Student Visa',
+            'workingVisa' => 'Working Visa',
+            'other' => 'Other',
+        ];
     }
 }

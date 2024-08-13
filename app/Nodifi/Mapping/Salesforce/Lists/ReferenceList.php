@@ -49,7 +49,7 @@ class ReferenceList
             'attributes' => [
                 'type' => 'Reference__c',
             ],
-            'Application__c' => "levin-$this->levin-Application__c-0",
+            'Application__c' => "levin-{$this->levin}-Application__c-0",
             'RecordTypeId' => $recordType,
             'Reference_Type__c' => $kindName,
             'Business_Name__c' => $attributes['business-name'],

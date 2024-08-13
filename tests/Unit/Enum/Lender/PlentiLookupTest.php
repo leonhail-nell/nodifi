@@ -19,6 +19,22 @@ use Spatie\Enum\Phpunit\EnumAssertions;
  */
 class PlentiLookupTest extends Lookup
 {
+    public static function lenderLookupProvider(): array
+    {
+        return [
+            'debt_type' => ['debt_type', DebtType::class],
+            'employment_type' => ['employment_type', EmploymentType::class],
+            'finance_type' => ['finance_type', FinanceType::class],
+            'income_type' => ['income_type', IncomeType::class],
+            'marital_status' => ['marital_status', MaritalStatus::class],
+            'ownership_status' => ['ownership_status', OwnershipStatus::class],
+            'provider' => ['provider', Provider::class],
+            'purpose' => ['purpose', Purpose::class],
+            'sale_type' => ['sale_type', SaleType::class],
+            'state' => ['state', State::class],
+        ];
+    }
+
     /**
      * @test
      *
@@ -47,21 +63,5 @@ class PlentiLookupTest extends Lookup
         EnumAssertions::assertSameEnumValue(MaritalStatus::fromNodifi('does not exist'), 'Other');
         EnumAssertions::assertSameEnumValue(Provider::fromNodifi('does not exist'), 'Other');
         EnumAssertions::assertSameEnumValue(Purpose::fromNodifi('does not exist'), 'Other');
-    }
-
-    public static function lenderLookupProvider(): array
-    {
-        return [
-            'debt_type' => ['debt_type', DebtType::class],
-            'employment_type' => ['employment_type', EmploymentType::class],
-            'finance_type' => ['finance_type', FinanceType::class],
-            'income_type' => ['income_type', IncomeType::class],
-            'marital_status' => ['marital_status', MaritalStatus::class],
-            'ownership_status' => ['ownership_status', OwnershipStatus::class],
-            'provider' => ['provider', Provider::class],
-            'purpose' => ['purpose', Purpose::class],
-            'sale_type' => ['sale_type', SaleType::class],
-            'state' => ['state', State::class],
-        ];
     }
 }

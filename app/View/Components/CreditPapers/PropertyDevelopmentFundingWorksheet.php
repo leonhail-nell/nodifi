@@ -20,7 +20,7 @@ class PropertyDevelopmentFundingWorksheet extends Component
         private ?string $calculatorId = null,
         private ?string $logoPath = null,
     ) {
-        $this->output = (new PropertyDevelopmentFundingWorksheetCalculator)->__invoke($input);
+        $this->output = (new PropertyDevelopmentFundingWorksheetCalculator())->__invoke($input);
     }
 
     public function render(): View

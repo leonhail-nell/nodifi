@@ -22,6 +22,7 @@ class SubmitApplicationController extends Controller
         $this->authorize('update', $application);
 
         $result = $request->input('lenderSubmission') ? $submitToLender($request, $application) : $submitToAssister($application);
+
         if (! $result) {
             return back()->withNotification(
                 NotificationType::Error,

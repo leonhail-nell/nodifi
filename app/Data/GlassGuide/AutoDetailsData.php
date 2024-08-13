@@ -48,9 +48,9 @@ class AutoDetailsData extends Data
             'classCode' => (string) $element->ClassCode,
             'className' => (string) $element->ClassName,
             'releaseDate' => (string) $element->ReleaseDate,
-            'averageKilometers' => intval((string) $element->AVERAGEKM),
-            'averageKilometersFor' => intval((string) $element->AVERAGEKMFOR),
-            'averageKilometersThen' => intval((string) $element->AVERAGEKMTHEN),
+            'averageKilometers' => (int) ((string) $element->AVERAGEKM),
+            'averageKilometersFor' => (int) ((string) $element->AVERAGEKMFOR),
+            'averageKilometersThen' => (int) ((string) $element->AVERAGEKMTHEN),
         ])->setCalculatedKilometers();
     }
 

@@ -64,6 +64,17 @@ final class FinancialIncome extends DataTransferObject
         ]);
     }
 
+    private static function getOtherIncome(Person $person): float
+    {
+        return $person->incomes->reject->isPrevious()->sum(
+            fn (NodifiIncome $income) => ! in_array(IncomeKind::tryFrom($income->income_kind), [
+                IncomeKind::superannuation(),
+                IncomeKind::rentalIncome(),
+                IncomeKind::investmentIncome(),
+            ]) ? $income->net_monthly_amount : 0
+        );
+    }
+
     public function toArray(): array
     {
         return DataHelpers::arrayKeysToCase(array_merge(array_of_strings(parent::toArray(), except: [
@@ -85,16 +96,5 @@ final class FinancialIncome extends DataTransferObject
             'spouseGrossIncome' => $this->spouseGrossIncome->toDecimal(),
             'spouseNetIncome' => $this->spouseNetIncome->toDecimal(),
         ]), 'snake');
-    }
-
-    private static function getOtherIncome(Person $person): float
-    {
-        return $person->incomes->reject->isPrevious()->sum(
-            fn (NodifiIncome $income) => ! in_array(IncomeKind::tryFrom($income->income_kind), [
-                IncomeKind::superannuation(),
-                IncomeKind::rentalIncome(),
-                IncomeKind::investmentIncome(),
-            ]) ? $income->net_monthly_amount : 0
-        );
     }
 }

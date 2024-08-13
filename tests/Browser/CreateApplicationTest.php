@@ -26,7 +26,7 @@ class CreateApplicationTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) {
             $browser
                 ->loginAs($this->resolveActor('user'))
-                ->visit(new CreateApplicationPage)
+                ->visit(new CreateApplicationPage())
                 ->assertSee('New Application')
                 ->assertSee('Application Owner')
                 ->assertSee('Owner')
@@ -72,7 +72,7 @@ class CreateApplicationTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) {
             $browser
                 ->loginAs($this->resolveActor('user'))
-                ->visit(new CreateApplicationPage)
+                ->visit(new CreateApplicationPage())
                 ->assertSee('New Application')
                 ->assertSee('Application Owner')
                 ->assertSee('Owner')
@@ -120,7 +120,7 @@ class CreateApplicationTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) {
             $browser
                 ->loginAs($this->resolveActor('user'))
-                ->visit(new CreateApplicationPage)
+                ->visit(new CreateApplicationPage())
                 ->assertSee('New Application')
                 ->assertSee('Application Owner')
                 ->assertSee('Owner')

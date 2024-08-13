@@ -14,6 +14,16 @@ trait Sortable
 
     abstract protected function sortFields(): array;
 
+    public function sortField(string $default = ''): string
+    {
+        return $this->input($this->sortParameter, $default);
+    }
+
+    public function sortOrder(): string
+    {
+        return $this->integer($this->sortOrderParameter, 0) > 0 ? 'asc' : 'desc';
+    }
+
     protected function sortingRules(): array
     {
         return [
@@ -26,15 +36,5 @@ trait Sortable
                 Rule::in(-1, 0, 1),
             ],
         ];
-    }
-
-    public function sortField(string $default = ''): string
-    {
-        return $this->input($this->sortParameter, $default);
-    }
-
-    public function sortOrder(): string
-    {
-        return $this->integer($this->sortOrderParameter, 0) > 0 ? 'asc' : 'desc';
     }
 }

@@ -45,15 +45,17 @@ class SforceSoapClient extends \SoapClient
             return $response;
         }
 
-        $dom = new \DOMDocument;
+        $dom = new \DOMDocument();
         $dom->loadXML($response);
 
         $nodeList = $dom->getElementsByTagName('NewValue');
+
         foreach ($nodeList as $key => $node) {
             $node->removeAttributeNS('http://www.w3.org/2001/XMLSchema-instance', 'type');
         }
 
         $nodeList = $dom->getElementsByTagName('OldValue');
+
         foreach ($nodeList as $key => $node) {
             $node->removeAttributeNS('http://www.w3.org/2001/XMLSchema-instance', 'type');
         }

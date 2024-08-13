@@ -29,11 +29,6 @@ class ResidualMode extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
@@ -42,5 +37,10 @@ class ResidualMode extends BaseEnum implements Nodifiable
             'refinance' => 'REFINANCE',
             'others' => 'OTHERS',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

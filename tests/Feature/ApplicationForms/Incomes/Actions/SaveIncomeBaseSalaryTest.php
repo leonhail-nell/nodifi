@@ -21,7 +21,7 @@ it('saves the base salary data for current payg income', function () {
         'net_monthly_amount' => 1234.56,
     ]));
 
-    $traveller = (new SaveIncomeBaseSalary)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeBaseSalary())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => Kinds\Income::PAYGEmployment()->value,
             'revenue' => null,
@@ -47,7 +47,7 @@ it('saves the base salary data for current self employed income', function () {
         'net_monthly_amount' => 1234.56,
     ]));
 
-    $traveller = (new SaveIncomeBaseSalary)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeBaseSalary())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => Kinds\Income::selfEmployed()->value,
             'revenue' => null,
@@ -73,7 +73,7 @@ it('does not save for previous incomes', function () {
         'net_monthly_amount' => 1234.56,
     ]));
 
-    $traveller = (new SaveIncomeBaseSalary)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeBaseSalary())->__invoke(new IncomeFormTraveller(
         Income::factory()->previous()->create([
             'kind_id' => Kinds\Income::selfEmployed()->value,
             'revenue' => null,
@@ -102,7 +102,7 @@ it('only saves for payg employment and self employed', function (callable $kind)
         'net_monthly_amount' => 1234.56,
     ]));
 
-    $traveller = (new SaveIncomeBaseSalary)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeBaseSalary())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => (string) $kind(),
             'revenue' => null,
@@ -138,7 +138,7 @@ it('calculates the net monthly amount if not provided', function () {
         'net_monthly_amount' => null,
     ]));
 
-    $traveller = (new SaveIncomeBaseSalary)->__invoke(new IncomeFormTraveller(
+    $traveller = (new SaveIncomeBaseSalary())->__invoke(new IncomeFormTraveller(
         Income::factory()->current()->create([
             'kind_id' => Kinds\Income::PAYGEmployment()->value,
         ]),

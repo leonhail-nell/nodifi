@@ -33,6 +33,7 @@ class EventLogController extends Controller
             case Group::EVENTS['deleted']:
 
                 $this->store(['group' => $event->record]);
+
                 break;
 
             case Application::EVENTS['created']:
@@ -46,10 +47,13 @@ class EventLogController extends Controller
             case AssisterSubmission::EVENTS['submitted']:
             case LenderSubmission::EVENTS['submitted']:
                 $this->store(['application' => $event->application]);
+
                 break;
+
             case Application::EVENTS['submitted']:
 
                 $this->store(['application' => $event->application, 'flow' => $event->flow, 'user' => $event->user, 'client' => $event->client, 'ip' => $event->ip]);
+
                 break;
 
             case FlowStatus::createdEvent():
@@ -80,6 +84,7 @@ class EventLogController extends Controller
                 $this->store(['application' => $application, 'user' => $event->user, 'ip' => $event->ip]);
 
                 break;
+
             case User::loggedInEvent():
 
                 $this->store(['user' => $event, 'client' => $data['client']]);
@@ -139,7 +144,7 @@ class EventLogController extends Controller
 
         $events = Event::where('name', $this->eventName)->first();
 
-        $eventLogs = new EventLog;
+        $eventLogs = new EventLog();
 
         //group
         if (! empty($group)) {

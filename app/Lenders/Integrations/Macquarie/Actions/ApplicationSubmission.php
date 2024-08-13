@@ -13,8 +13,6 @@ abstract class ApplicationSubmission extends Action
 
     protected SubmissionTraveler $traveler;
 
-    abstract public function execute(): void;
-
     /**
      * @param  callable(\App\Lenders\Integrations\Macquarie\Travelers\SubmissionTraveler)  $next
      */
@@ -28,6 +26,8 @@ abstract class ApplicationSubmission extends Action
 
         return $next($traveler);
     }
+
+    abstract public function execute(): void;
 
     /**
      * @throws \Throwable

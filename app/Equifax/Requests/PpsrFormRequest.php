@@ -49,16 +49,6 @@ class PpsrFormRequest extends FormRequest implements HasOpenApiSchema
         ];
     }
 
-    private function isRegistrationNumberReport(): bool
-    {
-        return $this->enum('searchMethod', SearchMethod::class) === SearchMethod::RegistrationNumber;
-    }
-
-    private function isSerialNumberReport(): bool
-    {
-        return $this->enum('searchMethod', SearchMethod::class) === SearchMethod::SerialNumber;
-    }
-
     public function description(): string
     {
         if ($this->isRegistrationNumberReport()) {
@@ -70,5 +60,15 @@ class PpsrFormRequest extends FormRequest implements HasOpenApiSchema
             $this->numberType,
             $this->searchTerm,
         ]);
+    }
+
+    private function isRegistrationNumberReport(): bool
+    {
+        return $this->enum('searchMethod', SearchMethod::class) === SearchMethod::RegistrationNumber;
+    }
+
+    private function isSerialNumberReport(): bool
+    {
+        return $this->enum('searchMethod', SearchMethod::class) === SearchMethod::SerialNumber;
     }
 }

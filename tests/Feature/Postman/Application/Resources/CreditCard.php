@@ -10,7 +10,7 @@ class CreditCard
 
     public function __construct()
     {
-        $this->expense = new Expense;
-        $this->liability = new Liability;
+        $this->expense = new Expense();
+        $this->liability = new Liability();
     }
 }

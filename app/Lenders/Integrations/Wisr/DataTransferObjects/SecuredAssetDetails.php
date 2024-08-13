@@ -55,15 +55,6 @@ final class SecuredAssetDetails extends DataTransferObject
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'condition' => (string) $this->condition,
-            'registrationState' => $this->registrationState?->value,
-            'saleType' => (string) $this->saleType,
-        ]);
-    }
-
     private static function approximateAge(?int $yearOfManufacture): int
     {
         if (is_null($yearOfManufacture)) {
@@ -71,5 +62,14 @@ final class SecuredAssetDetails extends DataTransferObject
         }
 
         return Date::parse("01-01-{$yearOfManufacture}")->diffInYears();
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'condition' => (string) $this->condition,
+            'registrationState' => $this->registrationState?->value,
+            'saleType' => (string) $this->saleType,
+        ]);
     }
 }

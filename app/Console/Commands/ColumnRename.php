@@ -91,7 +91,7 @@ class ColumnRename extends Command
         $this->info("\n".Resources::getClass($this->resource, true).' columns succesfully renamed. Please commit and push changes after checking for issues.');
 
         for ($idx = 0; $idx < count($this->origColumns); $idx++) {
-            Console::info("[$tableName] {$this->origColumns[$idx]} => {$this->newColumns[$idx]}");
+            Console::info("[{$tableName}] {$this->origColumns[$idx]} => {$this->newColumns[$idx]}");
         }
 
         return static::SUCCESS;
@@ -103,7 +103,7 @@ class ColumnRename extends Command
 
         $name = "{$this->resource}_rename_columns";
 
-        Artisan::call("make:migration-rename $name $tableName $oldCols $newCols");
+        Artisan::call("make:migration-rename {$name} {$tableName} {$oldCols} {$newCols}");
 
         if ($tenant) {
             Artisan::call('tenants:migrate', ['--tenants' => $tenant]);
@@ -126,7 +126,7 @@ class ColumnRename extends Command
         $fileName = $model.'Validators';
 
         $emptyAlertFn = function () use ($fileName) {
-            Console::info("Validator data file [$fileName] not found. Skipping file update.");
+            Console::info("Validator data file [{$fileName}] not found. Skipping file update.");
             Console::info("Naming convention is [#][validatorName].php. It searches the file that contains the name above.\n");
         };
 
@@ -141,7 +141,7 @@ class ColumnRename extends Command
         $fileName = $model.'Factory';
 
         $emptyAlertFn = function () use ($fileName) {
-            Console::info("Resource factory [$fileName] not found. Skipping file update.");
+            Console::info("Resource factory [{$fileName}] not found. Skipping file update.");
         };
 
         $this->updateRelatedFile($path, $fileName, $emptyAlertFn);
@@ -154,7 +154,7 @@ class ColumnRename extends Command
         $model = Resources::getClass($this->resource, true);
 
         $emptyAlertFn = function () use ($model) {
-            Console::info("Resource model [$model] not found. Skipping file update.");
+            Console::info("Resource model [{$model}] not found. Skipping file update.");
         };
 
         $this->updateRelatedFile($path, $model, $emptyAlertFn);
@@ -184,7 +184,7 @@ class ColumnRename extends Command
         fwrite($fileStream, $fileString);
         fclose($fileStream);
 
-        Console::warning("\n$filePath has been modified. Please check.");
+        Console::warning("\n{$filePath} has been modified. Please check.");
     }
 
     // recursive
@@ -199,7 +199,7 @@ class ColumnRename extends Command
         $nestedFile = null;
 
         foreach ($files as $file) {
-            $dir = "$filePath\\$file";
+            $dir = "{$filePath}\\{$file}";
 
             if (is_dir(base_path($dir))) {
                 if ($nestedFile = $this->getFile($dir, $fileName)) {

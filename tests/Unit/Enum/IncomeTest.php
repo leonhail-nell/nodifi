@@ -8,26 +8,6 @@ use Tests\TestCase;
 
 class IncomeTest extends TestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider propertyIncomeProvider
-     */
-    public function it_identifies_property_income(callable $kind, bool $expected): void
-    {
-        $this->assertSame($expected, $kind()->isProperty());
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider constructsFromEmploymentJobStatusProvider
-     */
-    public function it_constructs_from_employment_job_status($expected, $employmentJobStatus): void
-    {
-        $this->assertEquals($expected(), Income::fromEmploymentJobStatus($employmentJobStatus()));
-    }
-
     public static function constructsFromEmploymentJobStatusProvider(): iterable
     {
         yield [
@@ -84,8 +64,31 @@ class IncomeTest extends TestCase
     public static function propertyIncomeProvider(): iterable
     {
         yield 'Rental' => [fn () => Income::rentalIncome(), true];
+
         yield 'Investment' => [fn () => Income::investmentIncome(), true];
+
         yield 'PAYG' => [fn () => Income::PAYGEmployment(), false];
+
         yield 'Centrelink' => [fn () => Income::centrelink(), false];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider propertyIncomeProvider
+     */
+    public function it_identifies_property_income(callable $kind, bool $expected): void
+    {
+        $this->assertSame($expected, $kind()->isProperty());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider constructsFromEmploymentJobStatusProvider
+     */
+    public function it_constructs_from_employment_job_status($expected, $employmentJobStatus): void
+    {
+        $this->assertEquals($expected(), Income::fromEmploymentJobStatus($employmentJobStatus()));
     }
 }

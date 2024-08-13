@@ -36,6 +36,11 @@ class ValidationRule extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return ValidationRule::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -69,11 +74,6 @@ class ValidationRule extends Model
     public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, 'flx1_flow_validation_rule');
-    }
-
-    public static function foreignKeyName()
-    {
-        return ValidationRule::FOREIGN_KEY_NAME;
     }
 
     public function isLaravel(): bool

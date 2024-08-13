@@ -71,6 +71,7 @@ class RoleAddressList
                 if (! empty($addreses)) {
                     $x = 1;
                     $address_key = 0;
+
                     while ($x <= count($addreses)) {
                         $sf_address = Helpers::getRelatedAddress($addreses[$address_key]['id'], $address_list, 1);
 
@@ -99,7 +100,7 @@ class RoleAddressList
                 'type' => 'Role_Address__c',
             ],
             'Role__c' => $role,
-            'Application__c' => "levin-$this->levin-Application__c-0",
+            'Application__c' => "levin-{$this->levin}-Application__c-0",
             'Address__c' => (is_array($sf_address)) ? $sf_address['sf_address_id'] : null,
             'Active_Address__c' => ($isbusiness) ? null : $attributes['occupancy-situation'],
             'Residential_Situation__c' => ($isbusiness) ? null : $attributes['residential-situation'],

@@ -45,15 +45,6 @@ final class HouseholdExpenses extends DataTransferObject
         ]);
     }
 
-    public function toArray(): array
-    {
-        return collect(array_merge(parent::toArray(), [
-            'livingExpenses' => (string) $this->livingExpenses->toDecimal(),
-        ]))
-            ->unless($this->sharesLivingExpenses, fn (Collection $fields) => $fields->except('livingExpensePercentage'))
-            ->toArray();
-    }
-
     private static function sumLivingExpenses(?NodifiExpense $expense): float
     {
         if (is_null($expense)) {
@@ -72,5 +63,14 @@ final class HouseholdExpenses extends DataTransferObject
             'living_education',
             'living_other_living_expenses',
         ]))->sum();
+    }
+
+    public function toArray(): array
+    {
+        return collect(array_merge(parent::toArray(), [
+            'livingExpenses' => (string) $this->livingExpenses->toDecimal(),
+        ]))
+            ->unless($this->sharesLivingExpenses, fn (Collection $fields) => $fields->except('livingExpensePercentage'))
+            ->toArray();
     }
 }

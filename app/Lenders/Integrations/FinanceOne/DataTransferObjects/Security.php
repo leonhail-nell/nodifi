@@ -51,7 +51,7 @@ final class Security extends DataTransferObject
             'watercraft' => $purchase->isWatercraft()
                 ? [Watercraft::fromPurchase($purchase)]
                 : [],
-            'allPAAP' => (new AllPAAP)->toArray(),
+            'allPAAP' => (new AllPAAP())->toArray(),
             'otherGoods' => self::isOtherSecurity($purchase)
                 ? [OtherGoods::fromPurchase($purchase)]
                 : [],

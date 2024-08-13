@@ -16,6 +16,38 @@ use Illuminate\Support\Collection;
 
 trait InteractsWithCreditPaperReports
 {
+    public function consolidatedGroupScorecard(CreditPaper $creditPaper): ?Calculator
+    {
+        return Calculator::query()
+            ->financialScorecards()
+            ->forConsolidatedGroup()
+            ->forApplication($creditPaper->application)
+            ->first();
+    }
+
+    public function shouldDisplayEntityStructures(CreditPaper $creditPaper, PartTree $partTree): bool
+    {
+        return $creditPaper->report_data->structure->treeStructure
+            && $partTree->primaryStructure();
+    }
+
+    public function shouldDisplayConsolidatedGroup(CreditPaper $creditPaper): bool
+    {
+        return
+            $creditPaper->application->loan->hasConsolidatedGroup()
+            && $this->consolidatedGroupScorecard($creditPaper)?->input
+            && (
+                $creditPaper->report_data->structure->scorecard
+                || $creditPaper->report_data->structure->annualisedDataComments
+                || $creditPaper->report_data->structure->financialAnalysis
+            );
+    }
+
+    public function shouldDisplayIntroduction(CreditPaper $creditPaper): bool
+    {
+        return $creditPaper->report_data->introduction->enabled;
+    }
+
     protected function displayableCalculators(CreditPaper $creditPaper): Collection
     {
         return $creditPaper->report_data->businessFeasibilities->toCollection()
@@ -37,15 +69,6 @@ trait InteractsWithCreditPaperReports
         return $creditPaper->application->commercialScenarios->find(
             $creditPaper->report_data->proposedScenario->id
         );
-    }
-
-    public function consolidatedGroupScorecard(CreditPaper $creditPaper): ?Calculator
-    {
-        return Calculator::query()
-            ->financialScorecards()
-            ->forConsolidatedGroup()
-            ->forApplication($creditPaper->application)
-            ->first();
     }
 
     protected function shouldDisplayCalculators(CreditPaper $creditPaper): bool
@@ -77,28 +100,5 @@ trait InteractsWithCreditPaperReports
     protected function shouldDisplayProposedFacilities(CreditPaper $creditPaper): bool
     {
         return $creditPaper->report_data->proposedScenario->includeScenario && $this->displayableScenario($creditPaper);
-    }
-
-    public function shouldDisplayEntityStructures(CreditPaper $creditPaper, PartTree $partTree): bool
-    {
-        return $creditPaper->report_data->structure->treeStructure
-            && $partTree->primaryStructure();
-    }
-
-    public function shouldDisplayConsolidatedGroup(CreditPaper $creditPaper): bool
-    {
-        return
-            $creditPaper->application->loan->hasConsolidatedGroup()
-            && $this->consolidatedGroupScorecard($creditPaper)?->input
-            && (
-                $creditPaper->report_data->structure->scorecard
-                || $creditPaper->report_data->structure->annualisedDataComments
-                || $creditPaper->report_data->structure->financialAnalysis
-            );
-    }
-
-    public function shouldDisplayIntroduction(CreditPaper $creditPaper): bool
-    {
-        return $creditPaper->report_data->introduction->enabled;
     }
 }

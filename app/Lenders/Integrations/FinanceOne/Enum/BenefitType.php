@@ -51,11 +51,6 @@ class BenefitType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiIncome::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -71,5 +66,10 @@ class BenefitType extends Enum implements Nodifiable
             'benefitNewstartFamily' => 'benefit_newstart_family',
             'benefitDsp' => 'benefit_dsp',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiIncome::class;
     }
 }

@@ -33,6 +33,11 @@ class Assister extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     public function getCasts()
     {
         return $this->casts;
@@ -41,11 +46,6 @@ class Assister extends Model
     public function assisterSubmissions(): HasMany
     {
         return $this->hasMany(AssisterSubmission::class);
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 
     public function getRelated()

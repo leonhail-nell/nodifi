@@ -66,6 +66,11 @@ class Lender extends Model implements LodataReadonly
             ->first();
     }
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -83,11 +88,6 @@ class Lender extends Model implements LodataReadonly
     public function getCasts()
     {
         return $this->casts;
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 
     public function lenderQuoteAlgorithms(): HasMany
@@ -110,6 +110,14 @@ class Lender extends Model implements LodataReadonly
         return $query->firstWhere('slug', $slug);
     }
 
+    public function scopeForPrivacy(Builder $query): void
+    {
+        $query
+            ->whereNot('website_url', '')
+            ->where('active', true)
+            ->orderBy('name');
+    }
+
     protected function features(): Attribute
     {
         return Attribute::make(
@@ -119,13 +127,5 @@ class Lender extends Model implements LodataReadonly
                 ->values()
                 ->all()
         );
-    }
-
-    public function scopeForPrivacy(Builder $query): void
-    {
-        $query
-            ->whereNot('website_url', '')
-            ->where('active', true)
-            ->orderBy('name');
     }
 }

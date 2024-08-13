@@ -17,16 +17,16 @@ class EquifaxApplyRequest extends EquifaxSoapRequest
 
     public const NS_APPLY = 'http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd';
 
-    public function resolveEndpoint(): string
-    {
-        return '/soap11/vedascore-apply-v2-0';
-    }
-
     public function __construct(
         public EquifaxApplyData $request,
         bool $isInternalUser = false,
     ) {
         parent::__construct($isInternalUser);
+    }
+
+    public function resolveEndpoint(): string
+    {
+        return '/soap11/vedascore-apply-v2-0';
     }
 
     public function defaultData(): array

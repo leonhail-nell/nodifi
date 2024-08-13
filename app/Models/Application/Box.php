@@ -45,6 +45,11 @@ class Box extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Box::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -75,11 +80,6 @@ class Box extends Model
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
-    }
-
-    public static function foreignKeyName()
-    {
-        return Box::FOREIGN_KEY_NAME;
     }
 
     public function token(): Attribute

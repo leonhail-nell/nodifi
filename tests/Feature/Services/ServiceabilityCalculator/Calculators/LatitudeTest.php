@@ -15,11 +15,6 @@ use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Latitude as
  */
 class LatitudeTest extends LatitudeHems
 {
-    protected function calculator(ServiceabilityInput $input): Calculator
-    {
-        return Latitude::make($input);
-    }
-
     /** @test */
     public function it_identifies_calculator_defaults(): void
     {
@@ -33,5 +28,10 @@ class LatitudeTest extends LatitudeHems
         $this->assertSameAmount(0, $calculator->minimumGeneralLivingJoint());
 
         $this->assertSameAmount(0, $calculator->dependantAddition());
+    }
+
+    protected function calculator(ServiceabilityInput $input): Calculator
+    {
+        return Latitude::make($input);
     }
 }

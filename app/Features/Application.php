@@ -10,6 +10,6 @@ class Application
 {
     public function resolve(User $user): bool
     {
-        return boolval($user->userSetting->can_select_application);
+        return (bool) ($user->userSetting->can_select_application);
     }
 }

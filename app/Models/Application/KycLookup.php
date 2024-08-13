@@ -16,10 +16,10 @@ use Illuminate\Support\Str;
 
 class KycLookup extends Model
 {
-    public const EXPIRE_IN_MINUTES = 5;
-
     use HasFactory;
     use HasSnowflakes;
+
+    public const EXPIRE_IN_MINUTES = 5;
 
     protected $guarded = [];
 

@@ -50,7 +50,7 @@ class NodifiServicesController extends Controller
             $serviceClass = self::SERVICES_PATH.$serviceClass;
 
             if (! class_exists($serviceClass)) {
-                throw new Exception("$serviceClass does not exist.");
+                throw new Exception("{$serviceClass} does not exist.");
             }
 
             $data = $request->all();
@@ -65,6 +65,6 @@ class NodifiServicesController extends Controller
             }
         }
 
-        abort(404, "Service $serviceName not found. It may not yet be implemented for the route service.");
+        abort(404, "Service {$serviceName} not found. It may not yet be implemented for the route service.");
     }
 }

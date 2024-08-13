@@ -53,11 +53,6 @@ class LoanType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiLiabilityKind::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -70,5 +65,10 @@ class LoanType extends Enum implements Nodifiable
             'familyMembers' => 'family members',
             'carFinance' => 'car finance',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiLiabilityKind::class;
     }
 }

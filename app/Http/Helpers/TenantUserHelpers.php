@@ -18,9 +18,43 @@ class TenantUserHelpers
 
     private ?User $user;
 
+    public static function randomPassword($length = 16)
+    {
+        $alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()_+{}:<>?[];,.~`-=';
+        $pass = []; //remember to declare $pass as an array
+        $alphaLength = strlen($alphabet) - 1; //put the length -1 in cache
+
+        for ($i = 0; $i < $length; $i++) {
+            $n = rand(0, $alphaLength);
+            $pass[] = $alphabet[$n];
+        }
+
+        return implode($pass); //turn the array into a string
+    }
+
+    public static function createUsername(?string $firstName = null, ?string $lastName = null): string
+    {
+        $nextId = User::make()->nextId();
+
+        if (blank($firstName) || blank($lastName)) {
+            return sprintf('%s.%d', Str::random(6), $nextId);
+        }
+
+        [$firstName, $lastName] = array_map(function ($name) {
+            // Remove unwanted characters from names and convert to lowercase
+            return strtolower(preg_replace('/[^a-z0-9\.]+/i', '', $name));
+        }, func_get_args());
+
+        return vsprintf('%s.%s.%s', [
+            $firstName,
+            $lastName,
+            $nextId,
+        ]);
+    }
+
     public function createUser($url, $params)
     {
-        $client = new Client;
+        $client = new Client();
         $res = $client->request('POST', $url.'/user', [
             'headers' => [
                 'Authorization' => 'Bearer '.Config::get('dat.admin_passport_token'),
@@ -54,37 +88,9 @@ class TenantUserHelpers
         return $oauthBag;
     }
 
-    private function getDomainUrl($url)
-    {
-        $url_arr = explode('//', $url);
-        $base_arr = explode('/', $url_arr[1]);
-
-        return $url_arr[0].'//'.$base_arr[0];
-    }
-
-    private function curlOAuth($domain, $credentials)
-    {
-        $client = new Client;
-        $res = $client->request('POST', $domain.'/oauth/token', [
-            'headers' => [
-                'Accept' => 'application/json',
-                'Contant-Type' => 'application/x-www-form-urlencoded',
-            ],
-            'form_params' => [
-                'client_id' => $credentials->client_id,
-                'client_secret' => $credentials->client_secret,
-                'grant_type' => 'password',
-                'username' => $credentials->username,
-                'password' => $credentials->password,
-            ],
-        ]);
-
-        return $res->getBody()->getContents();
-    }
-
     public function getApiUrls($token, $url)
     {
-        $client = new Client;
+        $client = new Client();
 
         $res = $client->request('GET', $url.'/api/v1/urls', [
             'headers' => [
@@ -100,36 +106,31 @@ class TenantUserHelpers
         return $res->getBody()->getContents();
     }
 
-    public static function randomPassword($length = 16)
+    private function getDomainUrl($url)
     {
-        $alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()_+{}:<>?[];,.~`-=';
-        $pass = []; //remember to declare $pass as an array
-        $alphaLength = strlen($alphabet) - 1; //put the length -1 in cache
-        for ($i = 0; $i < $length; $i++) {
-            $n = rand(0, $alphaLength);
-            $pass[] = $alphabet[$n];
-        }
+        $url_arr = explode('//', $url);
+        $base_arr = explode('/', $url_arr[1]);
 
-        return implode($pass); //turn the array into a string
+        return $url_arr[0].'//'.$base_arr[0];
     }
 
-    public static function createUsername(?string $firstName = null, ?string $lastName = null): string
+    private function curlOAuth($domain, $credentials)
     {
-        $nextId = User::make()->nextId();
-
-        if (blank($firstName) || blank($lastName)) {
-            return sprintf('%s.%d', Str::random(6), $nextId);
-        }
-
-        [$firstName, $lastName] = array_map(function ($name) {
-            // Remove unwanted characters from names and convert to lowercase
-            return strtolower(preg_replace('/[^a-z0-9\.]+/i', '', $name));
-        }, func_get_args());
-
-        return vsprintf('%s.%s.%s', [
-            $firstName,
-            $lastName,
-            $nextId,
+        $client = new Client();
+        $res = $client->request('POST', $domain.'/oauth/token', [
+            'headers' => [
+                'Accept' => 'application/json',
+                'Contant-Type' => 'application/x-www-form-urlencoded',
+            ],
+            'form_params' => [
+                'client_id' => $credentials->client_id,
+                'client_secret' => $credentials->client_secret,
+                'grant_type' => 'password',
+                'username' => $credentials->username,
+                'password' => $credentials->password,
+            ],
         ]);
+
+        return $res->getBody()->getContents();
     }
 }

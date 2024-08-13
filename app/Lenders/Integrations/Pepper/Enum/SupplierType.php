@@ -30,11 +30,6 @@ class SupplierType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiSaleType::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -42,5 +37,10 @@ class SupplierType extends Enum implements Nodifiable
             'privateSale' => 'PrivateSale',
             'refinance' => 'Refinance',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiSaleType::class;
     }
 }

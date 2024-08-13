@@ -36,7 +36,7 @@ class Withdraw
         return <<<MESSAGE
 A request to withraw this application has been made with the following message:
 
-$message
+{$message}
 MESSAGE;
     }
 }

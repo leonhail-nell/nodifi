@@ -40,6 +40,17 @@ class UpdateCommercialScenarioEntityData extends Data
         );
     }
 
+    public static function securitiesFromRequest(UpdateScenarioEntityRequest $request)
+    {
+        return SecurityData::collection($request
+            ->collect('securities')
+            ->map(fn ($security) => new SecurityData(
+                key: data_get($security, 'key'),
+                description: data_get($security, 'description') ?: ''
+            ))
+        );
+    }
+
     private static function facilitiesFromRequest(UpdateScenarioEntityRequest $request): DataCollection
     {
         return FacilityData::collection($request
@@ -61,17 +72,6 @@ class UpdateCommercialScenarioEntityData extends Data
                     : null,
                 lender: data_get($facility, 'lender') ?: '',
                 securedBy: data_get($facility, 'securedBy') ?: [],
-            ))
-        );
-    }
-
-    public static function securitiesFromRequest(UpdateScenarioEntityRequest $request)
-    {
-        return SecurityData::collection($request
-            ->collect('securities')
-            ->map(fn ($security) => new SecurityData(
-                key: data_get($security, 'key'),
-                description: data_get($security, 'description') ?: ''
             ))
         );
     }

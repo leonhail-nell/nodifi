@@ -40,11 +40,6 @@ class OwnershipStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return ResidentialSituation::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -55,5 +50,10 @@ class OwnershipStatus extends Enum implements Nodifiable
             'livingWithParents' => 'LivingWithParents',
             'boarder' => 'Boarder',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return ResidentialSituation::class;
     }
 }

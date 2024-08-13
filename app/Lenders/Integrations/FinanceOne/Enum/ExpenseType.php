@@ -39,11 +39,6 @@ class ExpenseType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return Expense::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -57,5 +52,10 @@ class ExpenseType extends Enum implements Nodifiable
             'taxationExpense' => 'taxation_expense',
             'childSupport' => 'child_support',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Expense::class;
     }
 }

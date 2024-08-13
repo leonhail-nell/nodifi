@@ -18,6 +18,14 @@ enum ConsentAndReport: string
 
     case ConsumerCommercial = 'Consent obtained to include consumer and commercial data';
 
+    public static function fromCollection(Collection $collection): self
+    {
+        return match (true) {
+            in_array(self::ConsumerCommercial->value, $collection['consentAndReport']) => self::ConsumerCommercial,
+            default => self::Default,
+        };
+    }
+
     public function toCode(PermissionType $permissionType): PermissionTypeCode
     {
         if ($permissionType === PermissionType::Commercial) {
@@ -40,13 +48,5 @@ enum ConsentAndReport: string
             InterfaceScoreCard::Veda->value,
             InterfaceScoreCard::Comprehensive->value,
         ];
-    }
-
-    public static function fromCollection(Collection $collection): self
-    {
-        return match (true) {
-            in_array(self::ConsumerCommercial->value, $collection['consentAndReport']) => self::ConsumerCommercial,
-            default => self::Default,
-        };
     }
 }

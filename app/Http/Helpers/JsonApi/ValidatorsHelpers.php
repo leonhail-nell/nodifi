@@ -15,6 +15,7 @@ class ValidatorsHelpers
         $related = Resources::getRelated($resource);
 
         $allowedIncludePaths = [];
+
         foreach ($related as $resource => $alias) {
             $allowedIncludePaths[] = is_null($alias) ? $resource : $alias;
         }

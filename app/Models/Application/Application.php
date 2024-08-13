@@ -167,6 +167,63 @@ class Application extends Model
         });
     }
 
+    public static function foreignKeyName()
+    {
+        return Application::FOREIGN_KEY_NAME;
+    }
+
+    /**************************************************
+     * ! ATTENTION:
+     * * These functions are used by other classes.
+     * * Please be aware when updating these functions.
+     *
+     * * Please search for any other uses of these.
+     */
+    public static function allAccessible($user): Collection
+    {
+        $records = collect();
+
+        if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
+            Resources::hasBasePermissions('read', 'applications', 'guest')
+        ) {
+            $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());
+        }
+
+        if (is_null($user)) {
+            return $records;
+        }
+
+        if ($user->canRead('all', self::TYPE)) {
+            return $records->merge(self::all());
+        }
+
+        $groups = [];
+
+        if ($user->canRead('group', self::TYPE)) {
+            $groups = $user->groups->pluck('id')->toArray();
+        }
+
+        if ($groups) {
+            $_filterByGroups = function ($query) use ($groups) {
+                $query->whereIn('id', $groups);
+            };
+
+            $records = $records->merge(self::whereHas('group', $_filterByGroups)->get());
+        }
+
+        if ($user->canRead('own', self::TYPE)) {
+            $records = $records->merge(self::whereHas('owner', function ($query) use ($user) {
+                $query->where('id', $user->id);
+            })->get());
+
+            $records = $records->merge(self::whereHas('users', function ($query) use ($user) {
+                $query->where('id', $user->id);
+            })->get());
+        }
+
+        return $records;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -547,6 +604,7 @@ class Application extends Model
 
         if (in_array('loans', $filter)) {
             $loans = $this->loan()->get();
+
             foreach ($loans as $attributes) {
                 $members->add($this->formatMember('loans', $attributes));
             }
@@ -556,6 +614,7 @@ class Application extends Model
 
         if (in_array('businesses', $filter)) {
             $businesses = $this->businesses()->get();
+
             foreach ($businesses as $attributes) {
                 $members->add($this->formatMember('businesses', $attributes));
             }
@@ -565,6 +624,7 @@ class Application extends Model
 
         if (in_array('people', $filter)) {
             $people = $this->people()->get();
+
             foreach ($people as $attributes) {
                 $members->add($this->formatMember('people', $attributes));
             }
@@ -574,6 +634,7 @@ class Application extends Model
 
         if (in_array('references', $filter)) {
             $references = $this->references()->get();
+
             foreach ($references as $attributes) {
                 $members->add($this->formatMember('references', $attributes));
             }
@@ -583,6 +644,7 @@ class Application extends Model
 
         if (in_array('boxes', $filter)) {
             $boxes = $this->box()->get();
+
             foreach ($boxes as $attributes) {
                 $members->add($this->formatMember('boxes', $attributes));
             }
@@ -592,6 +654,7 @@ class Application extends Model
 
         if (in_array('purchases', $filter)) {
             $purchases = $this->purchases()->get();
+
             foreach ($purchases as $attributes) {
                 $members->add($this->formatMember('purchases', $attributes));
             }
@@ -601,6 +664,7 @@ class Application extends Model
 
         if (in_array('occupancies', $filter)) {
             $occupancies = $this->occupancies()->get();
+
             foreach ($occupancies as $attributes) {
                 $members->add($this->formatMember('occupancies', $attributes));
             }
@@ -610,6 +674,7 @@ class Application extends Model
 
         if (in_array('addresses', $filter)) {
             $addresses = $this->addresses()->get();
+
             foreach ($addresses as $attributes) {
                 $members->add($this->formatMember('addresses', $attributes));
             }
@@ -619,6 +684,7 @@ class Application extends Model
 
         if (in_array('assets', $filter)) {
             $assets = $this->assets()->get();
+
             foreach ($assets as $attributes) {
                 $members->add($this->formatMember('assets', $attributes));
             }
@@ -628,6 +694,7 @@ class Application extends Model
 
         if (in_array('liabilities', $filter)) {
             $liabilities = $this->liabilities()->get();
+
             foreach ($liabilities as $attributes) {
                 $members->add($this->formatMember('liabilities', $attributes));
             }
@@ -637,6 +704,7 @@ class Application extends Model
 
         if (in_array('incomes', $filter)) {
             $incomes = $this->incomes()->get();
+
             foreach ($incomes as $attributes) {
                 $members->add($this->formatMember('incomes', $attributes));
             }
@@ -646,26 +714,13 @@ class Application extends Model
 
         if (in_array('expenses', $filter)) {
             $expenses = $this->expenses()->get();
+
             foreach ($expenses as $attributes) {
                 $members->add($this->formatMember('expenses', $attributes));
             }
         }
 
         return $members;
-    }
-
-    public static function foreignKeyName()
-    {
-        return Application::FOREIGN_KEY_NAME;
-    }
-
-    private function formatMember($type, $attributes)
-    {
-        return [
-            'id' => $attributes->id,
-            'type' => $type,
-            'attributes' => $attributes,
-        ];
     }
 
     // gets the primary application (person) through a person's priority in part
@@ -786,6 +841,7 @@ class Application extends Model
 
             if ($name) {
                 $people = $this->people()->with('parentParts')->get();
+
                 foreach ($people as $person) {
                     if (($person->isNonPrimaryApplicant() || $person->isNonBorrower()) && $person->name()) {
                         $name .= ' and '.$person->name();
@@ -819,8 +875,10 @@ class Application extends Model
                 case 'Novated Lease':
                 case 'Property Finance':
                     return 'Commercial Asset';
+
                 case 'Unsecured':
                     return 'Business Funding';
+
                 case 'Commercial Lending':
                     return 'Commercial Lending';
             }
@@ -831,6 +889,7 @@ class Application extends Model
             case 'Novated Lease':
             case 'Property Finance':
                 return 'Consumer Asset';
+
             case 'Unsecured':
                 return 'Personal Loan';
         }
@@ -1058,58 +1117,6 @@ class Application extends Model
             });
     }
 
-    /**************************************************
-     * ! ATTENTION:
-     * * These functions are used by other classes.
-     * * Please be aware when updating these functions.
-     *
-     * * Please search for any other uses of these.
-     */
-    public static function allAccessible($user): Collection
-    {
-        $records = collect();
-
-        if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
-            Resources::hasBasePermissions('read', 'applications', 'guest')
-        ) {
-            $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());
-        }
-
-        if (is_null($user)) {
-            return $records;
-        }
-
-        if ($user->canRead('all', self::TYPE)) {
-            return $records->merge(self::all());
-        }
-
-        $groups = [];
-
-        if ($user->canRead('group', self::TYPE)) {
-            $groups = $user->groups->pluck('id')->toArray();
-        }
-
-        if ($groups) {
-            $_filterByGroups = function ($query) use ($groups) {
-                $query->whereIn('id', $groups);
-            };
-
-            $records = $records->merge(self::whereHas('group', $_filterByGroups)->get());
-        }
-
-        if ($user->canRead('own', self::TYPE)) {
-            $records = $records->merge(self::whereHas('owner', function ($query) use ($user) {
-                $query->where('id', $user->id);
-            })->get());
-
-            $records = $records->merge(self::whereHas('users', function ($query) use ($user) {
-                $query->where('id', $user->id);
-            })->get());
-        }
-
-        return $records;
-    }
-
     public function getCreatedAttribute()
     {
         return $this->attributes['created_at'];
@@ -1246,6 +1253,7 @@ class Application extends Model
 
         return $this->owner();
     }
+
     public function lixiId(): ?string
     {
         if (! ($lixiId = Str::of($this->source_external_reference))->startsWith('Lixi-')) {
@@ -1305,16 +1313,6 @@ class Application extends Model
         return $this->lenderSubmissions()?->active()->first();
     }
 
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderApplication => LenderApplication::fromLenderField($attributes),
-            set: fn (LenderApplication|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
-    }
-
     public function accessibleToUser(User|string $user): bool
     {
         $id = $user instanceof User ? $user->id : $user;
@@ -1342,13 +1340,6 @@ class Application extends Model
                 ->orWhere('form', Form::afxTickFlick())
                 ->orWhere('form', Form::myCrmTickFlick())
         )->exists();
-    }
-
-    protected function referralType(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => ReferralType::from($this->getSalesforceReferralTypeAttribute())
-        );
     }
 
     public function lixiPayload(): string
@@ -1389,6 +1380,23 @@ class Application extends Model
         return $this->belongsTo(User::class);
     }
 
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderApplication => LenderApplication::fromLenderField($attributes),
+            set: fn (LenderApplication|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
+    }
+
+    protected function referralType(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => ReferralType::from($this->getSalesforceReferralTypeAttribute())
+        );
+    }
+
     protected function type(): Attribute
     {
         return Attribute::make(
@@ -1423,7 +1431,7 @@ class Application extends Model
     {
         return Attribute::make(
             get: function () {
-                if (boolval($this->owner?->userSetting->bid)) {
+                if ((bool) ($this->owner?->userSetting->bid)) {
                     return $this->bid?->isSent() ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
                 }
 
@@ -1436,12 +1444,21 @@ class Application extends Model
     {
         return Attribute::make(
             get: function () {
-                if (! boolval($this->owner?->userSetting->bid)) {
+                if (! (bool) ($this->owner?->userSetting->bid)) {
                     return $this->creditProposalDisclosure?->isSent() ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
                 }
 
                 return null;
             }
         );
+    }
+
+    private function formatMember($type, $attributes)
+    {
+        return [
+            'id' => $attributes->id,
+            'type' => $type,
+            'attributes' => $attributes,
+        ];
     }
 }

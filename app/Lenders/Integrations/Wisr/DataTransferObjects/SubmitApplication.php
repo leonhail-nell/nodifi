@@ -68,14 +68,6 @@ final class SubmitApplication extends DataTransferObject
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'loanAmount' => $this->loanAmount->toFloat(),
-            'loanPurpose' => (string) $this->loanPurpose,
-        ]);
-    }
-
     private static function mapApplicants(Application $application)
     {
         return $application->people
@@ -90,5 +82,13 @@ final class SubmitApplication extends DataTransferObject
         return $loan->isUnsecured()
             ? $loan->personal_loan_reason
             : (string) PersonalLoanReason::motorOrLeisureVehicle();
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'loanAmount' => $this->loanAmount->toFloat(),
+            'loanPurpose' => (string) $this->loanPurpose,
+        ]);
     }
 }

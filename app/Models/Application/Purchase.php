@@ -140,6 +140,11 @@ class Purchase extends Model
         'vendor_email' => 'string',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Purchase::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -181,31 +186,9 @@ class Purchase extends Model
         return $this->morphMany(Validation::class, 'validatable');
     }
 
-    public static function foreignKeyName()
-    {
-        return Purchase::FOREIGN_KEY_NAME;
-    }
-
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderPurchase => LenderPurchase::fromLenderField($attributes),
-            set: fn (LenderPurchase|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
-    }
-
     public function isNew(): bool
     {
         return Condition::from($this->condition)->equals(Condition::new()) ?: false;
-    }
-
-    protected function getKind(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->getEnum(PurchaseKind::class, $this->kind_id),
-        );
     }
 
     public function isVendorKnown(): bool
@@ -316,6 +299,23 @@ class Purchase extends Model
     {
         return Attribute::make(
             get: fn ($value) => ($this->purchase_price + $this->payout_amount) - ($this->cash_deposit + $this->trade_in_amount)
+        );
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderPurchase => LenderPurchase::fromLenderField($attributes),
+            set: fn (LenderPurchase|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
+        );
+    }
+
+    protected function getKind(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->getEnum(PurchaseKind::class, $this->kind_id),
         );
     }
 }

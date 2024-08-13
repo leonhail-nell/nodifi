@@ -16,6 +16,27 @@ use Illuminate\Support\Str;
  */
 class CentralUserSeeder extends Seeder
 {
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $users = $this->users();
+
+        $this->integrityCheckUsers($users);
+
+        foreach ($users as $user) {
+            $existingUser = DB::connection('central')->table('users')->where('username', $user['username'])->first();
+
+            if (! $existingUser) {
+                DB::table('users')->insert(array_merge($user, [
+                    // On localhost, set the password to secret, otherwise seed a random password
+                    'password' => Hash::make(App::isLocal() ? 'secret' : Str::random()),
+                ]));
+            }
+        }
+    }
+
     private function users()
     {
         /*
@@ -55,27 +76,6 @@ class CentralUserSeeder extends Seeder
         ];
     }
 
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
-    {
-        $users = $this->users();
-
-        $this->integrityCheckUsers($users);
-
-        foreach ($users as $user) {
-            $existingUser = DB::connection('central')->table('users')->where('username', $user['username'])->first();
-
-            if (! $existingUser) {
-                DB::table('users')->insert(array_merge($user, [
-                    // On localhost, set the password to secret, otherwise seed a random password
-                    'password' => Hash::make(App::isLocal() ? 'secret' : Str::random()),
-                ]));
-            }
-        }
-    }
-
     private function integrityCheckUsers($users)
     {
         foreach ($users as $user) {
@@ -84,6 +84,7 @@ class CentralUserSeeder extends Seeder
             if (! $user['email']) {
                 throw new Exception('Error: no email for user. See CentralUserSeeder.');
             }
+
             if (! $user['username']) {
                 throw new Exception('Error: no username for user. See CentralUserSeeder.');
             }

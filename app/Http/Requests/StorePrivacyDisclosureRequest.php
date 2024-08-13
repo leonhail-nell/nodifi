@@ -37,7 +37,7 @@ class StorePrivacyDisclosureRequest extends FormRequest
             'first_name' => ['required', 'string', 'min:2'],
             'last_name' => ['required', 'string', 'min:2'],
             'email' => ['required', 'email'],
-            'phone' => ['required', new AustralianPhone],
+            'phone' => ['required', new AustralianPhone()],
         ];
     }
 }

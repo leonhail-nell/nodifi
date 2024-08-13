@@ -18,6 +18,8 @@ abstract class ApplicationSubmitService extends Service
 
     abstract protected function submit();
 
+    abstract protected function validate(): self;
+
     protected function runService()
     {
         $this->validate();
@@ -36,8 +38,6 @@ abstract class ApplicationSubmitService extends Service
 
         $this->submit();
     }
-
-    abstract protected function validate(): self;
 
     private function setApplication(): void
     {

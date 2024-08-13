@@ -15,7 +15,7 @@ final readonly class FinancialObjectMapping
 {
     public function __construct(
         public Asset|Income|Expense|Liability|null $fromEntity,
-        public Collection $toEntities = new Collection,
+        public Collection $toEntities = new Collection(),
         private bool $throwUnlessValid = false,
     ) {}
 

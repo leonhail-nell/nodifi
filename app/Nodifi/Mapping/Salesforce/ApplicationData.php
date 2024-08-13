@@ -38,6 +38,13 @@ abstract class ApplicationData extends AuthenticateController
         self::$levin = time();
     }
 
+    abstract protected function mapData();
+
+    public function map()
+    {
+        return $this->mapData();
+    }
+
     // * get your application data through this function
     private function data()
     {
@@ -59,17 +66,22 @@ abstract class ApplicationData extends AuthenticateController
                 case 'businesses':
                 case 'people':
                     $resources['accounts'][] = $value;
+
                     if ($value['type'] == 'people') {
                         $resources['people'][] = $value;
                     }
+
                     break;
+
                 case 'calculations':
                 case 'loans':
                     $resources[$value['type']] = $value;
+
                     break;
 
                 default:
                     $resources[$value['type']][] = $value;
+
                     break;
             }
         }
@@ -78,11 +90,4 @@ abstract class ApplicationData extends AuthenticateController
 
         return $resources ?? [];
     }
-
-    public function map()
-    {
-        return $this->mapData();
-    }
-
-    abstract protected function mapData();
 }

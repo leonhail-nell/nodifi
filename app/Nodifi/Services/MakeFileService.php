@@ -34,12 +34,17 @@ class MakeFileService extends Service
         switch ($request['file']) {
             case 'application-pdf':
                 $response = ApplicationPdf::pdf($request);
+
                 break;
+
             case 'quote-pdf':
                 $response = QuotePdf::pdf($request);
+
                 break;
+
             default:
                 abort(400, 'File type is not supported of this service.');
+
                 break;
         }
 
@@ -64,7 +69,9 @@ class MakeFileService extends Service
                         if (! is_numeric($request['application-id'])) {
                             abort(400, 'Application id must be a number');
                         }
+
                         break;
+
                     case 'quote-pdf':
                         if (! array_key_exists('quote-setting-id', $request)) {
                             abort(400, 'Must contain data.quote-setting-id attribute.');
@@ -77,6 +84,7 @@ class MakeFileService extends Service
                         if (! array_key_exists('selected-lenders', $request)) {
                             abort(400, 'Must contain data.selected-lenders attribute.');
                         }
+
                         break;
                 }
             }

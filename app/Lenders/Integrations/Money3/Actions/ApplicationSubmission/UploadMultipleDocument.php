@@ -34,6 +34,12 @@ final class UploadMultipleDocument extends ApplicationSubmission
         return $this;
     }
 
+    protected function collectFiles(): Collection
+    {
+        return collect(Storage::allFiles("files/{$this->traveler->getApplication()->guid}"))
+            ->filter(fn ($file) => Str::startsWith(basename($file), 'money-3'));
+    }
+
     /**
      * @throws \App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException
      */
@@ -64,11 +70,5 @@ final class UploadMultipleDocument extends ApplicationSubmission
 
             throw LoanApplicationException::unableToUploadDocument($error);
         }
-    }
-
-    protected function collectFiles(): Collection
-    {
-        return collect(Storage::allFiles("files/{$this->traveler->getApplication()->guid}"))
-            ->filter(fn ($file) => Str::startsWith(basename($file), 'money-3'));
     }
 }

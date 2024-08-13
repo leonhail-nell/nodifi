@@ -37,11 +37,6 @@ class ApplicationType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiApplicationType::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -52,5 +47,10 @@ class ApplicationType extends BaseEnum implements Nodifiable
             'individualPayg' => 'INDIVIDUAL PAYG',
             'individualSoleTrader' => 'INDIVIDUAL_SOLE_TRADER',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiApplicationType::class;
     }
 }

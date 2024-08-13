@@ -23,11 +23,6 @@ class RelationshipModificationTest extends TenantedTestCase
         famRelatedResourceProvider as baseFamRelatedResourceProvider;
     }
 
-    public function actor(): User
-    {
-        return $this->resolveActor('admin');
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -35,25 +30,29 @@ class RelationshipModificationTest extends TenantedTestCase
         Passport::actingAs($this->actor());
     }
 
-    protected function createValidationRule(string $resource): void
+    public static function famRelatedResourceProvider(): iterable
     {
-        ValidationRule::factory()->create([
-            'id' => 'test-29',
-            'active' => 1,
-            'resource' => 'applications',
-            'strict' => '1',
-            'level' => 'record',
-            'value' => 'validator',
-            'name' => 'strict_related_required_unit_test',
-            'validator' => 'RelatedRequired',
-            'data' => [
-                'related' => [
-                    'relationship' => $resource,
-                    'min' => 1,
-                    'max' => 1,
-                ],
-            ],
-        ]);
+        foreach (static::baseFamRelatedResourceProvider() as $resource => $details) {
+            $status = Response::HTTP_FORBIDDEN;
+
+            if (in_array($resource, ['boxes', 'loans', 'bids'])) {
+                $status = Response::HTTP_METHOD_NOT_ALLOWED;
+            }
+
+            yield $resource => array_merge([$status], $details);
+        }
+    }
+
+    public static function replaceFamRelatedResourceProvider(): iterable
+    {
+        foreach (static::famRelatedResourceProvider() as $resource => $details) {
+            yield $resource => array_merge([Response::HTTP_FORBIDDEN], Arr::except($details, 0));
+        }
+    }
+
+    public function actor(): User
+    {
+        return $this->resolveActor('admin');
     }
 
     /**
@@ -201,23 +200,24 @@ class RelationshipModificationTest extends TenantedTestCase
         );
     }
 
-    public static function famRelatedResourceProvider(): iterable
+    protected function createValidationRule(string $resource): void
     {
-        foreach (static::baseFamRelatedResourceProvider() as $resource => $details) {
-            $status = Response::HTTP_FORBIDDEN;
-
-            if (in_array($resource, ['boxes', 'loans', 'bids'])) {
-                $status = Response::HTTP_METHOD_NOT_ALLOWED;
-            }
-
-            yield $resource => array_merge([$status], $details);
-        }
-    }
-
-    public static function replaceFamRelatedResourceProvider(): iterable
-    {
-        foreach (static::famRelatedResourceProvider() as $resource => $details) {
-            yield $resource => array_merge([Response::HTTP_FORBIDDEN], Arr::except($details, 0));
-        }
+        ValidationRule::factory()->create([
+            'id' => 'test-29',
+            'active' => 1,
+            'resource' => 'applications',
+            'strict' => '1',
+            'level' => 'record',
+            'value' => 'validator',
+            'name' => 'strict_related_required_unit_test',
+            'validator' => 'RelatedRequired',
+            'data' => [
+                'related' => [
+                    'relationship' => $resource,
+                    'min' => 1,
+                    'max' => 1,
+                ],
+            ],
+        ]);
     }
 }

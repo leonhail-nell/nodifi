@@ -159,7 +159,10 @@ it('returns empty users for invalid group filter', function () {
 
 dataset('itReturnsAccessibleUsersForUserProvider', function () {
     yield 'user can access themselves' => ['user'];
+
     yield 'group manager can access users in their groups' => ['group_app_manager'];
+
     yield 'tenant manager can access all' => ['tenant_app_manager'];
+
     yield 'admin can access all' => ['admin'];
 });

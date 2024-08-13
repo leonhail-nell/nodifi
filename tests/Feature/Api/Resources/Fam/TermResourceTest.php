@@ -361,12 +361,20 @@ test('seeded term group should have seed value for source field', function (stri
 
 dataset('termGroupProvider', function () {
     yield 'term-group-test-1' => ['term-group-test-1'];
+
     yield 'term-group-test-2' => ['term-group-test-2'];
+
     yield 'plenti-asset-submission' => ['plenti-asset-submission'];
+
     yield 'now-pl-submission-individual' => ['now-pl-submission-individual'];
+
     yield 'now-pl-submission-joint' => ['now-pl-submission-joint'];
+
     yield 'society-pl-submission' => ['society-pl-submission'];
+
     yield 'b2c-summary-individual' => ['b2c-summary-individual'];
+
     yield 'b2c-summary-joint' => ['b2c-summary-joint'];
+
     yield 'plenti-personal-submission' => ['plenti-personal-submission'];
 });

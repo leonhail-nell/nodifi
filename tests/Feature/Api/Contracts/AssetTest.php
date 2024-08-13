@@ -86,46 +86,84 @@ it('sets valid for covered by insurance enum values', function (?string $boolean
 
 dataset('financialInstitutionProvider', function () {
     yield 'AdelaideBank' => ['AdelaideBank'];
+
     yield 'Afterpay' => ['Afterpay'];
+
     yield 'AMP' => ['AMP'];
+
     yield 'AMS' => ['AMS'];
+
     yield 'ANZ' => ['ANZ'];
+
     yield 'AXA' => ['AXA'];
+
     yield 'Bank Of Melbourne' => ['Bank Of Melbourne'];
+
     yield 'Bank Of Queensland' => ['Bank Of Queensland'];
+
     yield 'Bank Of South Australia' => ['Bank Of South Australia'];
+
     yield 'BankWest' => ['BankWest'];
+
     yield 'Bluestone' => ['Bluestone'];
+
     yield 'Cash Converters' => ['Cash Converters'];
+
     yield 'CBA' => ['CBA'];
+
     yield 'Challenge Bank' => ['Challenge Bank'];
+
     yield 'Citibank' => ['Citibank'];
+
     yield 'Finance 1' => ['Finance 1'];
+
     yield 'Heritage' => ['Heritage'];
+
     yield 'Homeloans Ltd' => ['Homeloans Ltd'];
+
     yield 'Homeside' => ['Homeside'];
+
     yield 'HSBC' => ['HSBC'];
+
     yield 'ING' => ['ING'];
+
     yield 'Latitude' => ['Latitude'];
+
     yield 'Liberty' => ['Liberty'];
+
     yield 'Macquarie' => ['Macquarie'];
+
     yield 'Money 3' => ['Money 3'];
+
     yield 'NAB' => ['NAB'];
+
     yield 'Non-bank Lender' => ['Non-bank Lender'];
+
     yield 'Other' => ['Other'];
+
     yield 'Pepper' => ['Pepper'];
+
     yield 'Private Source' => ['Private Source'];
+
     yield 'RAMS' => ['RAMS'];
+
     yield 'Resimac' => ['Resimac'];
+
     yield 'St. George' => ['St. George'];
+
     yield 'Suncorp Metway' => ['Suncorp Metway'];
+
     yield 'The Rock' => ['The Rock'];
+
     yield 'Westpac' => ['Westpac'];
+
     yield 'Null' => [null];
 });
 
 dataset('booleanDataProvider', function () {
     yield 'Yes' => ['Yes'];
+
     yield 'No' => ['No'];
+
     yield 'Null' => [null];
 });

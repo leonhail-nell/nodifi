@@ -26,7 +26,7 @@ class EventLogEventSubscriber
 {
     public function log($event)
     {
-        $eventLog = new EventLogController;
+        $eventLog = new EventLogController();
         $eventLog->create($event, $event->eventName);
     }
 

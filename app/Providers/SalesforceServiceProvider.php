@@ -18,7 +18,7 @@ class SalesforceServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton('salesforce', fn () => new Salesforce);
+        $this->app->singleton('salesforce', fn () => new Salesforce());
 
         $this->app->bind('forrest.levin', function (Application $app) {
             /** @var \Omniphx\Forrest\Client */

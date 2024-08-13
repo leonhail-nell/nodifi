@@ -35,6 +35,24 @@ abstract class Application extends TenantedTestCase
     /** @var Collection<int, Purchase> */
     protected Collection $purchases;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Passport::actingAs(
+            $this->actor = $this->resolveActor('user')
+        );
+
+        tap(Group::factory()->canOwnApplications()->create(), function (Group $group) {
+            $group->users()->attach($this->actor);
+        });
+
+        $this->applicants = new Collection();
+        $this->application = new PostmanApplication();
+        $this->loan = new Loan();
+        $this->purchases = new Collection();
+    }
+
     /**
      * The arrange method is used to setup the application scenario to be tested.
      * Carry out any requests to the API or use factory methods to prepare the
@@ -49,24 +67,6 @@ abstract class Application extends TenantedTestCase
     abstract public function makeApplicant(): void;
 
     abstract public function validateApplication(AssertApplication $application): void;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        Passport::actingAs(
-            $this->actor = $this->resolveActor('user')
-        );
-
-        tap(Group::factory()->canOwnApplications()->create(), function (Group $group) {
-            $group->users()->attach($this->actor);
-        });
-
-        $this->applicants = new Collection;
-        $this->application = new PostmanApplication;
-        $this->loan = new Loan;
-        $this->purchases = new Collection;
-    }
 
     /**
      * This test is designed to replace an end to end application process that is
@@ -90,15 +90,6 @@ abstract class Application extends TenantedTestCase
         $this->validateApplication(
             $this->fetchApplication()
         );
-    }
-
-    protected function scaffoldApplication()
-    {
-        $this->application->id = $this->makeResource('applications', $this->payload('application', [
-            'group' => $this->actor->groups->first()->getKey(),
-        ]));
-
-        $this->makeApplicant();
     }
 
     /**
@@ -142,6 +133,57 @@ abstract class Application extends TenantedTestCase
         return $id;
     }
 
+    public function makeReference(string $referenceKindId, string $partKindId, string $relationship): void
+    {
+        $referenceId = $this->makeResource('references', 'reference', [
+            'kindId' => $referenceKindId,
+            'addressId' => $this->makeResource('addresses', 'address', []),
+            'relationship' => $relationship,
+        ]);
+
+        $this->makeResource('parts', 'part', [
+            'kindId' => $partKindId,
+            'parentType' => 'loans',
+            'parentId' => $this->loan->id,
+            'childType' => 'references',
+            'childId' => $referenceId,
+        ]);
+    }
+
+    public function fetchApplication(): AssertApplication
+    {
+        $this->application->guid = ApplicationModel::where('id', $this->application->id)->value('guid');
+
+        return new AssertApplication(
+            $this
+                ->getJson(route('api:v1:applications.read', [
+                    'record' => $this->application->id,
+                    'include' => '*',
+                    'key' => [
+                        'guid' => $this->application->guid,
+                    ],
+                ]))
+                ->assertOk()
+                ->json()
+        );
+    }
+
+    public function payload(string $fixture, array $replacements = [])
+    {
+        $fixture = "application/{$fixture}";
+
+        return $this->basePayload($fixture, $replacements);
+    }
+
+    protected function scaffoldApplication()
+    {
+        $this->application->id = $this->makeResource('applications', $this->payload('application', [
+            'group' => $this->actor->groups->first()->getKey(),
+        ]));
+
+        $this->makeApplicant();
+    }
+
     protected function makePurchase(array $data): int
     {
         return $this->makeResource('purchases', 'purchase', $data);
@@ -178,41 +220,6 @@ abstract class Application extends TenantedTestCase
         ]);
     }
 
-    public function makeReference(string $referenceKindId, string $partKindId, string $relationship): void
-    {
-        $referenceId = $this->makeResource('references', 'reference', [
-            'kindId' => $referenceKindId,
-            'addressId' => $this->makeResource('addresses', 'address', []),
-            'relationship' => $relationship,
-        ]);
-
-        $this->makeResource('parts', 'part', [
-            'kindId' => $partKindId,
-            'parentType' => 'loans',
-            'parentId' => $this->loan->id,
-            'childType' => 'references',
-            'childId' => $referenceId,
-        ]);
-    }
-
-    public function fetchApplication(): AssertApplication
-    {
-        $this->application->guid = ApplicationModel::where('id', $this->application->id)->value('guid');
-
-        return new AssertApplication(
-            $this
-                ->getJson(route('api:v1:applications.read', [
-                    'record' => $this->application->id,
-                    'include' => '*',
-                    'key' => [
-                        'guid' => $this->application->guid,
-                    ],
-                ]))
-                ->assertOk()
-                ->json()
-        );
-    }
-
     protected function calculate()
     {
         $this
@@ -222,12 +229,5 @@ abstract class Application extends TenantedTestCase
                 ],
             ])
             ->assertOk();
-    }
-
-    public function payload(string $fixture, array $replacements = [])
-    {
-        $fixture = "application/{$fixture}";
-
-        return $this->basePayload($fixture, $replacements);
     }
 }

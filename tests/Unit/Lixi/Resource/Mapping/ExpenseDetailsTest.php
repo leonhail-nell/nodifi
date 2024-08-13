@@ -41,7 +41,7 @@ it('correctly maps expense details', function () {
 });
 
 it('correctly handles no expenses', function () {
-    $expenseDetails = new ExpenseDetails;
+    $expenseDetails = new ExpenseDetails();
 
     expect($expenseDetails->toNodifi())->toBe([
         'living_expenses' => [],

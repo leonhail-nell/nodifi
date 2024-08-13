@@ -58,6 +58,18 @@ final class SubmitApplication extends BaseSubmitApplication
         ]);
     }
 
+    private static function mapApplicants(Application $application): array
+    {
+        return match (ApplicationType::tryFrom($application->calculation->application_type)->value) {
+            ApplicationType::commercialCompany()->value => Company::fromBusiness($application->primaryBusiness())->toArray(),
+            ApplicationType::commercialTrustCompanyTrustee()->value => CompanyTrustee::fromBusiness($application->primaryBusiness())->toArray(),
+            ApplicationType::commercialTrustIndividualTrustee()->value => IndividualTrustee::fromBusiness($application->primaryBusiness())->toArray(),
+            ApplicationType::commercialPartnership()->value => Partner::fromBusiness($application->primaryBusiness())->toArray(),
+            ApplicationType::commercialSoleTrader()->value => Applicant::fromPerson($application->primaryApplicant())->toArray(),
+            default => [],
+        };
+    }
+
     public function toArray(): array
     {
         return collect(
@@ -76,17 +88,5 @@ final class SubmitApplication extends BaseSubmitApplication
                 fn (Collection $fields) => $fields->except('financial_statement_application')
             )
             ->toArray();
-    }
-
-    private static function mapApplicants(Application $application): array
-    {
-        return match (ApplicationType::tryFrom($application->calculation->application_type)->value) {
-            ApplicationType::commercialCompany()->value => Company::fromBusiness($application->primaryBusiness())->toArray(),
-            ApplicationType::commercialTrustCompanyTrustee()->value => CompanyTrustee::fromBusiness($application->primaryBusiness())->toArray(),
-            ApplicationType::commercialTrustIndividualTrustee()->value => IndividualTrustee::fromBusiness($application->primaryBusiness())->toArray(),
-            ApplicationType::commercialPartnership()->value => Partner::fromBusiness($application->primaryBusiness())->toArray(),
-            ApplicationType::commercialSoleTrader()->value => Applicant::fromPerson($application->primaryApplicant())->toArray(),
-            default => [],
-        };
     }
 }

@@ -156,11 +156,11 @@ it('identifies company applicant contact other', function () {
 });
 
 it('identifies company applicant contact home', function () {
-    $applicant = new CompanyApplicant;
+    $applicant = new CompanyApplicant();
 
     expect($applicant->contactHome())->toBeNull();
 });
 
 it('identifies as business applicant', function () {
-    expect((new CompanyApplicant)->isBusiness())->toBeTrue();
+    expect((new CompanyApplicant())->isBusiness())->toBeTrue();
 });

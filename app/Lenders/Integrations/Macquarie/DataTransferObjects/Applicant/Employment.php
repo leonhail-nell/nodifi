@@ -74,6 +74,13 @@ final class Employment extends DataTransferObject
         ]);
     }
 
+    private static function getEmployerAddress($income): ?Address
+    {
+        return (EmploymentType::fromNodifi($income->employment_job_status)?->equals(EmploymentType::other()))
+            ? null
+            : Address::fromAddress($income->address ?: $income->application->primaryBusiness()?->address);
+    }
+
     public function toArray(): array
     {
         return collect(
@@ -81,12 +88,5 @@ final class Employment extends DataTransferObject
         )
             ->unless(! is_null($this->employerAddress), fn (Collection $fields) => $fields->except('employer_address'))
             ->toArray();
-    }
-
-    private static function getEmployerAddress($income): ?Address
-    {
-        return (EmploymentType::fromNodifi($income->employment_job_status)?->equals(EmploymentType::other()))
-            ? null
-            : Address::fromAddress($income->address ?: $income->application->primaryBusiness()?->address);
     }
 }

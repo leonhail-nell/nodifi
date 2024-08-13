@@ -36,7 +36,7 @@ class SimpleKycPdfReport
             $this->client->getAllReports($lookup->external_reference)->data
         )->first->isMainReport();
 
-        abort_if(is_null($report), 404, new NotFoundHttpException);
+        abort_if(is_null($report), 404, new NotFoundHttpException());
 
         return $this->client->getReport($lookup->external_reference, $report->hash, ReportType::Base64);
     }

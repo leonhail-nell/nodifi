@@ -36,6 +36,7 @@ trait AppPDF
         }
 
         $businesses = $resource->businesses;
+
         if ($businesses) {
             foreach ($businesses as $key => $business) {
                 if (! empty($business->kind)) {
@@ -60,24 +61,32 @@ trait AppPDF
 
             if (! empty($income->kind)) {
                 $data = [];
+
                 foreach ($fields['Application PDF']['Incomes'] as $key => $field) {
                     $val = $income->$key;
 
                     switch ($key) {
                         case 'income_situation':
                             $val = $income->$key.' Income';
+
                             break;
+
                         case 'sub_kind_name':
                         case 'income_type':
                             $val = Helpers::getKindName('Income', $income->kind->id);
+
                             break;
+
                         case 'employer_address':
                         case 'business_address':
                         case 'rental_property_address':
                             $val = self::getAddress($income->address);
+
                             break;
+
                         case 'income_amount':
                             $val = $income->net_monthly_amount;
+
                             break;
                     }
 
@@ -237,6 +246,7 @@ trait AppPDF
     public static function getLiabilityMonthlyPayment($liability)
     {
         $expensesSum = 0;
+
         if (blank($liability)) {
             return;
         }
@@ -256,13 +266,20 @@ trait AppPDF
     public static function getPayment($amount, $frequency)
     {
         switch ($frequency) {
-            case 'Weekly': return intval($amount * 52 / 12);
+            case 'Weekly': return (int) ($amount * 52 / 12);
+
                 break;
-            case 'Fortnightly': return intval($amount * 26 / 12);
+
+            case 'Fortnightly': return (int) ($amount * 26 / 12);
+
                 break;
-            case 'Annual': return intval($amount / 12);
+
+            case 'Annual': return (int) ($amount / 12);
+
                 break;
+
             default: return $amount;
+
                 break;
         }
     }
@@ -295,6 +312,7 @@ trait AppPDF
         $busArr = [];
         $peopleArr = [];
         $people = $resource->people;
+
         if ($people) {
             foreach ($people as $key => $person) {
                 if (! empty($person->kind) && $person->parentParts->isNotEmpty()) {
@@ -304,6 +322,7 @@ trait AppPDF
         }
 
         $businesses = $resource->businesses;
+
         if ($businesses) {
             foreach ($businesses as $key => $business) {
                 if (! empty($business->kind) && $business->parentParts->isNotEmpty()) {
@@ -523,9 +542,12 @@ trait AppPDF
                     switch ($key) {
                         case 'reference_type':
                             $val = Helpers::getKindName('Reference', $reference->kind->id);
+
                             break;
+
                         case 'reference_address':
                             $val = self::getAddress($reference->address);
+
                             break;
                     }
 
@@ -629,9 +651,12 @@ trait AppPDF
                             $baseClass = class_basename($className);
                             $role_kind = Helpers::getKindName($baseClass, $kind_id);
                             $val = $role_kind;
+
                             break;
+
                         case 'business_address':
                             $val = self::getAddress($role->address);
+
                             break;
                     }
 

@@ -37,11 +37,11 @@ class UpdateCommercialEnquiryData extends Data
             management_experience: $request->optional('questionBlock.managementExperience'),
             number_of_employees: $request->optional(
                 'questionBlock.numberOfEmployees',
-                fn ($value) => intval($value)
+                fn ($value) => (int) $value
             ),
             tenure_with_primary_bank: $request->optional(
                 'lendersBanking.yearsWithPrimaryBank',
-                fn ($value) => intval($value)
+                fn ($value) => (int) $value
             ),
             financial_conduct: $request->optional(
                 'lendersBanking.financialConduct',

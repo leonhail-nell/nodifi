@@ -114,7 +114,7 @@ class RelationshipList
                 'type' => 'Relationship__c',
             ],
             'Partition__c' => $this->partition,
-            'Relationship_External_Id__c' => "levin-$this->levin-Relationship__c-$rel_count",
+            'Relationship_External_Id__c' => "levin-{$this->levin}-Relationship__c-{$rel_count}",
             'RecordTypeId' => Helpers::getRelationshipRecordType($role_type),
             'Relationship_Type__c' => $this->transformRelationshipType($role_type, $role_record_type_id),
             'Master_Account__c' => $related_parent_account,
@@ -136,13 +136,19 @@ class RelationshipList
         switch ($role_type) {
             case 'Non-Borrowing Spouse':
                 $role_type = 'Spouse';
+
                 break;
+
             case 'Non-Borrowing Spouse':
                 $role_type = 'Spouse';
+
                 break;
+
             case 'Beneficial Owner':
                 $role_type = 'Major Shareholder';
+
                 break;
+
             default:
                 // code...
                 break;

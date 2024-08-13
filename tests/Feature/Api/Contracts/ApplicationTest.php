@@ -144,6 +144,7 @@ it('should return forbidden access when deleting an application with commitment 
     $application = Application::factory()->create([
         'owner_user_id' => $this->resolveActor('admin')->id,
     ]);
+
     /** @var \App\Models\Application\Commitment $commitment */
     $application->commitments()->save(
         Commitment::factory()->make([
@@ -159,51 +160,90 @@ it('should return forbidden access when deleting an application with commitment 
 
 dataset('applicationTargetProvider', function () {
     yield 'Lender' => ['Lender'];
+
     yield 'Assister' => ['Assister'];
+
     yield 'Other' => ['Other'];
+
     yield 'Null' => [null];
 });
 
 dataset('applicationStatusProvider', function () {
     yield 'Draft' => ['Draft'];
+
     yield 'Review' => ['Review'];
+
     yield 'Submitted' => ['Submitted'];
+
     yield 'Approved' => ['Approved'];
+
     yield 'Committed' => ['Committed'];
+
     yield 'Closed - Lost' => ['Closed - Lost'];
+
     yield 'Closed - Won' => ['Closed - Won'];
+
     yield 'Null' => [null];
 });
 
 dataset('applicationStageProvider', function () {
     yield 'Active' => ['Active'];
+
     yield 'Submitting to Target' => ['Submitting to Target'];
+
     yield 'Submission to Target Failed' => ['Submission to Target Failed'];
+
     yield 'Open' => ['Open'];
+
     yield 'Owner Assigned' => ['Owner Assigned'];
+
     yield 'Application Review' => ['Application Review'];
+
     yield 'Application Forms Sent' => ['Application Forms Sent'];
+
     yield 'Waiting on Docs' => ['Waiting on Docs'];
+
     yield 'App Docs Received - Not Checked' => ['App Docs Received - Not Checked'];
+
     yield 'Ready for Submission' => ['Ready for Submission'];
+
     yield 'Submitted to Lender' => ['Submitted to Lender'];
+
     yield 'Deferred by Lender' => ['Deferred by Lender'];
+
     yield 'Referred by Lender' => ['Referred by Lender'];
+
     yield 'Approved with Conditions' => ['Approved with Conditions'];
+
     yield 'Tax Invoice Requested' => ['Tax Invoice Requested'];
+
     yield 'Insurance Offering Sent' => ['Insurance Offering Sent'];
+
     yield 'Final Modifications - RFS' => ['Final Modifications - RFS'];
+
     yield 'Final Modifications - WOAA' => ['Final Modifications - WOAA'];
+
     yield 'Final Modifications - Approved' => ['Final Modifications - Approved'];
+
     yield 'Loan Docs Requested' => ['Loan Docs Requested'];
+
     yield 'Documents Sent to Client' => ['Documents Sent to Client'];
+
     yield 'Part Docs Received' => ['Part Docs Received'];
+
     yield 'Docs Received - Not Checked' => ['Docs Received - Not Checked'];
+
     yield 'Sent for Settlement' => ['Sent for Settlement'];
+
     yield 'Suspended Settlement' => ['Suspended Settlement'];
+
     yield 'Won' => ['Won'];
+
     yield 'Lost' => ['Lost'];
+
     yield 'Referred Out' => ['Referred Out'];
+
     yield 'Committed Rework Required' => ['Committed Rework Required'];
+
     yield 'Null' => [null];
 });

@@ -15,8 +15,6 @@ abstract class FlexResource extends TenantedTestCase
     use MakesJsonApiRequests;
     use YieldsResources;
 
-    abstract public function actor(): User;
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -24,6 +22,8 @@ abstract class FlexResource extends TenantedTestCase
         $this->withoutEvents();
         Passport::actingAs($this->actor());
     }
+
+    abstract public function actor(): User;
 
     /**
      * @test

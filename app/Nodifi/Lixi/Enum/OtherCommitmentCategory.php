@@ -23,6 +23,7 @@ use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
 class OtherCommitmentCategory extends Enum implements ExpenseIdentifier
 {
     use IdentifiesExpenseTypes;
+
     protected static function values(): array
     {
         return [

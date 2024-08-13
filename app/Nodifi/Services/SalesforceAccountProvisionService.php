@@ -100,7 +100,7 @@ class SalesforceAccountProvisionService extends Service
 
     private function getSfAuthTokenAndUrl()
     {
-        $client = new Client;
+        $client = new Client();
         $url = $this->api_url.'/oauth2/token';
 
         $request = $client->request('POST', $url, [
@@ -116,14 +116,14 @@ class SalesforceAccountProvisionService extends Service
 
         $response = json_decode($request->getBody()->getContents());
 
-        $this->headers = ['Authorization' => "Bearer $response->access_token"];
+        $this->headers = ['Authorization' => "Bearer {$response->access_token}"];
 
         return $response;
     }
 
     private function createSfPartnerAndUser($payload, $instance_url)
     {
-        $client = new Client;
+        $client = new Client();
 
         try {
             $response = $client->request('POST', $instance_url.'/'.$this->path, [

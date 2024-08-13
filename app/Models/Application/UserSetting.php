@@ -17,10 +17,10 @@ class UserSetting extends Model
     // default `type`
     const TYPE = 'user-settings';
 
-    public $type = self::TYPE;
-
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'user_setting_id';
+
+    public $type = self::TYPE;
 
     public static $excludeFromSchemaAttributes = [
         'settingable_type',
@@ -105,6 +105,24 @@ class UserSetting extends Model
         'assister' => 0,
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
+    public static function allAccessible($user): Collection
+    {
+        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
+        $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
+
+        $userSettings = self::where('settingable_type', 'users');
+        $records = collect($userSettings->where(function ($query) use ($accessibleUsers) {
+            $query->whereIn('settingable_id', $accessibleUsers);
+        })->get());
+
+        return $records;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -126,23 +144,5 @@ class UserSetting extends Model
     public function owner(): MorphTo
     {
         return $this->morphTo('settingable');
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
-    }
-
-    public static function allAccessible($user): Collection
-    {
-        $accessibleUsers = Resources::getClass('users')::allAccessible($user);
-        $accessibleUsers = $accessibleUsers->pluck('id')->toArray();
-
-        $userSettings = self::where('settingable_type', 'users');
-        $records = collect($userSettings->where(function ($query) use ($accessibleUsers) {
-            $query->whereIn('settingable_id', $accessibleUsers);
-        })->get());
-
-        return $records;
     }
 }

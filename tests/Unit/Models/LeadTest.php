@@ -115,5 +115,6 @@ dataset('leadLoanTypeProvider', function () {
 
 dataset('leadTypeProvider', function () {
     yield 'Qualified' => ['qualified', 'Qualified'];
+
     yield 'Bad Credit' => ['badCredit', 'Bad Credit'];
 });

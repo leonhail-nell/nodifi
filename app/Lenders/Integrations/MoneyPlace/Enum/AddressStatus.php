@@ -40,11 +40,6 @@ class AddressStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiResidentialSituation::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -56,5 +51,10 @@ class AddressStatus extends Enum implements Nodifiable
             'employerSupplied' => 'employer supplied',
             'livingWithParents' => 'living with parents',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiResidentialSituation::class;
     }
 }

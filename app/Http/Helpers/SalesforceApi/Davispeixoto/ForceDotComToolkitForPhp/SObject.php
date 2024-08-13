@@ -74,6 +74,7 @@ class SObject
                 } else {
                     if (is_array($response->any)) {
                         $anArray = [];
+
                         foreach ($response->any as $key => $item) {
                             if ($item instanceof stdClass) {
                                 if ($this->isSObject($item)) {
@@ -120,16 +121,6 @@ class SObject
         }
     }
 
-    public function __get($name)
-    {
-        return (isset($this->fields->$name)) ? $this->fields->$name : false;
-    }
-
-    public function __isset($name)
-    {
-        return isset($this->fields->$name);
-    }
-
     /**
      * Parse the "any" string from an sObject.  First strip out the sf: and then
      * enclose string with <Object></Object>.  Load the string using
@@ -142,7 +133,8 @@ class SObject
         $array = $this->xml2array('<Object xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'.$str.'</Object>',
             2);
 
-        $xml = new stdClass;
+        $xml = new stdClass();
+
         if (! count($array['Object'])) {
             return $xml;
         }
@@ -190,10 +182,12 @@ class SObject
             extract($data); //We could use the array by itself, but this cooler.
 
             $result = '';
+
             if ($get_attributes) {
                 switch ($get_attributes) {
                     case 1:
                         $result = [];
+
                         if (isset($value)) {
                             $result['value'] = $value;
                         }
@@ -207,10 +201,12 @@ class SObject
                                 /*  :TODO: should we change the key name to '_attr'? Someone may use the tagname 'attr'. Same goes for 'value' too */
                             }
                         }
+
                         break;
 
                     case 2:
                         $result = [];
+
                         if (isset($value)) {
                             $result = $value;
                         }
@@ -221,6 +217,7 @@ class SObject
                         ) {
                             $result = null;
                         }
+
                         break;
                 }
             } elseif (isset($value)) {
@@ -281,5 +278,15 @@ class SObject
     public function isSObject($param)
     {
         return isset($param->type);
+    }
+
+    public function __get($name)
+    {
+        return (isset($this->fields->$name)) ? $this->fields->$name : false;
+    }
+
+    public function __isset($name)
+    {
+        return isset($this->fields->$name);
     }
 }

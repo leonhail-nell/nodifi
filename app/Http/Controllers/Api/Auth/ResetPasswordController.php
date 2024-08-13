@@ -70,7 +70,7 @@ class ResetPasswordController extends Controller
         ])->validate();
 
         try {
-            $process = new ResetPasswordProcess;
+            $process = new ResetPasswordProcess();
 
             $response = $process->reset($input, function ($user, $password) {
                 $user->password = Hash::make($password);
@@ -99,16 +99,19 @@ class ResetPasswordController extends Controller
             case Password::PASSWORD_RESET:
                 $jsonData = ['status' => 'success', 'message' => 'Password reset successfully.'];
                 $code = 200;
+
                 break;
 
             case Password::INVALID_USER:
                 $jsonData = ['status' => 'error', 'message' => 'Password NOT reset successfully. User does not exist in the platform.'];
                 $code = 400;
+
                 break;
 
             case Password::INVALID_TOKEN:
                 $jsonData = ['status' => 'error', 'message' => 'Password NOT reset successfully. Invalid Token.'];
                 $code = 400;
+
                 break;
 
             default:

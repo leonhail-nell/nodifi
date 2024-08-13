@@ -25,16 +25,16 @@ class ResidualType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
             'amount' => 'AMOUNT',
             'rate' => 'RATE',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

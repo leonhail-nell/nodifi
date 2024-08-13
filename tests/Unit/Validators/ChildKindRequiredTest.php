@@ -17,7 +17,7 @@ class ChildKindRequiredTest extends TenantedTestCase
     /** @test */
     public function it_validates_child_kinds_required(): void
     {
-        $validator = new $this->validator;
+        $validator = new $this->validator();
 
         $kind = Kind::find('10-17');
         $record = Asset::factory()->make();
@@ -69,6 +69,7 @@ class ChildKindRequiredTest extends TenantedTestCase
                     'name' => $child->name,
                     'children' => [],
                 ];
+
                 if ($ctr != 1) {
                     array_push($this->kindIds, $child->id);
                     $ctr = 1;
@@ -102,6 +103,7 @@ class ChildKindRequiredTest extends TenantedTestCase
                     'name' => $child->name,
                     'children' => [],
                 ];
+
                 if ($ctr != 1) {
                     array_push($this->kindIds, $child->id);
                     $ctr = 1;

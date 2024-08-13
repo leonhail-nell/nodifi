@@ -39,12 +39,12 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
      */
     protected function lender(): ?Lender
     {
-        return new Lender;
+        return new Lender();
     }
 
     protected function makeRequest(): ?Request
     {
-        return new class extends Request
+        return new class() extends Request
         {
             public function resolveEndpoint(): string
             {

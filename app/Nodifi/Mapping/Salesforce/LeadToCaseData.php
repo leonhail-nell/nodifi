@@ -16,9 +16,11 @@ class LeadToCaseData extends ApplicationData
     {
         $leads = self::$resources['leads'];
         $attributes = null;
+
         foreach ($leads as $key => $value) {
             if ($value['attributes']['form'] == 'Scenario') {
                 $attributes = $value['attributes'];
+
                 break;
             }
         }

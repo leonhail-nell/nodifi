@@ -70,11 +70,6 @@ class LoanPurpose extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return PurchaseKind::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -86,5 +81,10 @@ class LoanPurpose extends Enum implements Nodifiable
             'camperTrailer' => 'camper_trailer',
             'plantAndEquipment' => 'plant_and_equipment',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return PurchaseKind::class;
     }
 }

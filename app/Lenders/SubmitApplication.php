@@ -18,12 +18,6 @@ use Throwable;
 
 abstract class SubmitApplication extends BaseApi
 {
-    abstract protected function lender(): ?Lender;
-
-    abstract protected function makeRequest(): ?Request;
-
-    abstract protected function responseId(Response $response): string;
-
     public function __construct(
         protected Application $application,
         ?string $lenderSlug = null,
@@ -36,6 +30,12 @@ abstract class SubmitApplication extends BaseApi
         $this->credentials = Credentials::forApplication($this->application);
         $this->connector = Credentials::getConnector();
     }
+
+    abstract protected function lender(): ?Lender;
+
+    abstract protected function makeRequest(): ?Request;
+
+    abstract protected function responseId(Response $response): string;
 
     protected function runLender()
     {

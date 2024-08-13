@@ -27,11 +27,6 @@ class SolveFor extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return '';
-    }
-
     protected static function values(): array
     {
         return [
@@ -39,5 +34,10 @@ class SolveFor extends BaseEnum implements Nodifiable
             'solveBrokerageAmount' => 'SOLVE_BROKERAGE_AMOUNT',
             'solveBrokerageNpv' => 'SOLVE_BROKERAGE_NPV',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return '';
     }
 }

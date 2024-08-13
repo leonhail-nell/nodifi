@@ -62,11 +62,6 @@ class AssetCategory extends BaseEnum implements Nodifiable
         return static::otherGoodsTertiary();
     }
 
-    public function nodifiEnum(): string
-    {
-        return Purchase::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -77,5 +72,10 @@ class AssetCategory extends BaseEnum implements Nodifiable
             'otherGoodsSecondary' => 'OTHER GOODS SECONDARY',
             'otherGoodsTertiary' => 'OTHER GOODS TERTIARY',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Purchase::class;
     }
 }

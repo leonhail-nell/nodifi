@@ -49,7 +49,7 @@ trait InteractsWithSchemaClassStrings
                 if (is_string($property)) {
                     return (new PropertyBuilder($name, $propertyType))
                         ->collection($isCollection)
-                        ->example(strval($property))
+                        ->example((string) $property)
                         ->property();
                 }
 

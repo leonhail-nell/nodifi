@@ -10,8 +10,6 @@ use Vyuldashev\XmlToArray\XmlToArray;
 
 abstract class SearchApiResponse extends Data
 {
-    abstract public static function fromAbr(Response $response): SearchApiResponse;
-
     protected static function extractResults(Response $response, string $key): array
     {
         $results = XmlToArray::convert(
@@ -25,4 +23,6 @@ abstract class SearchApiResponse extends Data
     {
         return array_of_arrays(collect()->mergeWhen(isset($entity[$key]), $entity[$key] ?? [])->all());
     }
+
+    abstract public static function fromAbr(Response $response): SearchApiResponse;
 }

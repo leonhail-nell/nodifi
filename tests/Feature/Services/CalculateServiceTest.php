@@ -298,7 +298,10 @@ dataset('calculateApplicationTypeProvider', function () {
 
 dataset('calculateApplicationLoanTypeProvider', function () {
     yield 'Asset Finance' => ['Asset Finance', 'Commercial Asset', 'Consumer Asset'];
+
     yield 'Novated Lease' => ['Novated Lease', 'Commercial Asset', 'Consumer Asset'];
+
     yield 'Property Finance' => ['Property Finance', 'Commercial Asset', 'Consumer Asset'];
+
     yield 'Unsecured' => ['Unsecured', 'Business Funding', 'Personal Loan'];
 });

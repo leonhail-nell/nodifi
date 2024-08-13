@@ -33,7 +33,7 @@ class ConvertToApplicationRequest extends FormRequest
             ],
             'mobile' => [
                 'required',
-                new MobilePhone,
+                new MobilePhone(),
             ],
             'email' => [
                 'required',

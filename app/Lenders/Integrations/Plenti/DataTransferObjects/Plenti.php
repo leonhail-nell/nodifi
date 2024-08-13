@@ -28,18 +28,6 @@ abstract class Plenti extends PlentiSubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return [
-            'Action' => $this->action,
-            'Application' => $this->application->toArray(),
-            'DefinitionName' => $this->definitionName,
-            'Type' => $this->type,
-        ];
-    }
-
-    abstract protected static function definitionName(): string;
-
     protected static function rules(): array
     {
         return [
@@ -49,6 +37,18 @@ abstract class Plenti extends PlentiSubmitApplicationRequest
                     'wholesaleApplication',
                 ]),
             ],
+        ];
+    }
+
+    abstract protected static function definitionName(): string;
+
+    public function toArray(): array
+    {
+        return [
+            'Action' => $this->action,
+            'Application' => $this->application->toArray(),
+            'DefinitionName' => $this->definitionName,
+            'Type' => $this->type,
         ];
     }
 }

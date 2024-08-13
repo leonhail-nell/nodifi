@@ -71,5 +71,6 @@ it('identifies invalid source enum value', function () {
 
 dataset('termGroupSourceProvider', function () {
     yield 'Seed' => ['seed'];
+
     yield 'Api' => ['api'];
 });

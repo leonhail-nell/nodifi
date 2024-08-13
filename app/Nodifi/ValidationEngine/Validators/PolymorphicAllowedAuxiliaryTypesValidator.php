@@ -38,6 +38,7 @@ class PolymorphicAllowedAuxiliaryTypesValidator extends Validator
         foreach ($relationships as $relationship) {
             $exp_rel = explode('-', $relationship);
             $record_rel = last($exp_rel);
+
             if ($this->related_resource == $record_rel) {
                 $count++;
             }
@@ -46,6 +47,11 @@ class PolymorphicAllowedAuxiliaryTypesValidator extends Validator
         $this->passed = ($count == count($relationships));
 
         $this->message = $this->makeMessage($this->passed, "The {$this->relationship} relationship must only relate to aux-*-{$this->related_resource} resources.");
+    }
+
+    public function message(): string
+    {
+        return $this->message;
     }
 
     private function setData($rule)
@@ -57,10 +63,5 @@ class PolymorphicAllowedAuxiliaryTypesValidator extends Validator
 
         $this->relationship = $this->related['relationship'];
         $this->related_resource = $this->related['resource'];
-    }
-
-    public function message(): string
-    {
-        return $this->message;
     }
 }

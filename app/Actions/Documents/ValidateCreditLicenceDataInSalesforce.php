@@ -123,6 +123,16 @@ class ValidateCreditLicenceDataInSalesforce
         ]);
     }
 
+    public function partnerIsLicensee(Partner $partner)
+    {
+        return Rule::requiredIf(fn () => $partner->isCreditLicensee());
+    }
+
+    public function partnerIsCreditRep(Partner $partner)
+    {
+        return Rule::requiredIf(fn () => $partner->isCreditRepresentitive());
+    }
+
     private function partnerIsLicenseeOrCreditRepAndUserIsCreditRep(Partner $partner, Relationship $relationship)
     {
         return Rule::requiredIf(fn () => $partner->isCreditLicensee() || ($relationship->isCreditRepresentitive() && $partner->isCreditRepresentitive()));
@@ -136,15 +146,5 @@ class ValidateCreditLicenceDataInSalesforce
     private function userIsCreditRep(Relationship $relationship)
     {
         return Rule::requiredIf(fn () => $relationship->isCreditRepresentitive());
-    }
-
-    public function partnerIsLicensee(Partner $partner)
-    {
-        return Rule::requiredIf(fn () => $partner->isCreditLicensee());
-    }
-
-    public function partnerIsCreditRep(Partner $partner)
-    {
-        return Rule::requiredIf(fn () => $partner->isCreditRepresentitive());
     }
 }

@@ -48,6 +48,6 @@ class UpdateBrandConfig
 
     private function validHex(string $code): bool
     {
-        return boolval(preg_match('/^#(\d|[a-f]|[A-F]){6}$/', $code));
+        return (bool) (preg_match('/^#(\d|[a-f]|[A-F]){6}$/', $code));
     }
 }

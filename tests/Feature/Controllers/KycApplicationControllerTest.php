@@ -19,6 +19,25 @@ use Tests\TenantedTestCase;
  */
 class KycApplicationControllerTest extends TenantedTestCase
 {
+    public static function invalidCreateStatusProvider(): array
+    {
+        return [
+            'Pending' => [LookupStatus::Pending],
+            'InProgress' => [LookupStatus::InProgress],
+            'Failed' => [LookupStatus::Failed],
+            'Expired' => [LookupStatus::Expired],
+        ];
+    }
+
+    public static function groupAssignmentProvider(): array
+    {
+        return [
+            'Admin' => ['admin'],
+            'Group App Support' => ['group_app_support'],
+            'Group App Manager' => ['group_app_manager'],
+        ];
+    }
+
     /** @test */
     public function it_allows_a_user_to_create_an_application_for_a_lookup_they_own()
     {
@@ -262,24 +281,5 @@ class KycApplicationControllerTest extends TenantedTestCase
             ->assertJsonPath('fields.0', 'lookup');
 
         $this->assertDatabaseEmpty(Application::class);
-    }
-
-    public static function invalidCreateStatusProvider(): array
-    {
-        return [
-            'Pending' => [LookupStatus::Pending],
-            'InProgress' => [LookupStatus::InProgress],
-            'Failed' => [LookupStatus::Failed],
-            'Expired' => [LookupStatus::Expired],
-        ];
-    }
-
-    public static function groupAssignmentProvider(): array
-    {
-        return [
-            'Admin' => ['admin'],
-            'Group App Support' => ['group_app_support'],
-            'Group App Manager' => ['group_app_manager'],
-        ];
     }
 }

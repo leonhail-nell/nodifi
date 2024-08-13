@@ -32,7 +32,7 @@ class AppStatusValidator extends Validator
 
         $status = ucfirst($rule->data['status']);
 
-        $this->{"is$status"}($resource, $app);
+        $this->{"is{$status}"}($resource, $app);
     }
 
     // TODO

@@ -59,7 +59,7 @@ class RepopulateHemsTables extends Command
             Lender::class,
         ] as $model) {
             /** @var \Illuminate\Database\Eloquent\Model */
-            $model = new $model;
+            $model = new $model();
 
             $this->info("Flushing {$model->getTable()}...");
 

@@ -73,11 +73,6 @@ class LiabilityType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiLiability::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -102,5 +97,10 @@ class LiabilityType extends Enum implements Nodifiable
             'storeCard' => 'Store Card',
             'taxationLiability' => 'Taxation Liability',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiLiability::class;
     }
 }

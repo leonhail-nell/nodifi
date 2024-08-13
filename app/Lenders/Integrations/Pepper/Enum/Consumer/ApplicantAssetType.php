@@ -91,11 +91,6 @@ class ApplicantAssetType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiAsset::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -113,5 +108,10 @@ class ApplicantAssetType extends BaseEnum implements Nodifiable
             'termDeposit' => 'Term Deposit',
             'toolsTradeEquipment' => 'Tools/Trade Equipment',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiAsset::class;
     }
 }

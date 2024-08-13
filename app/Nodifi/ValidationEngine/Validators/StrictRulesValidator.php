@@ -37,7 +37,7 @@ class StrictRulesValidator extends Validator
             $validation = $rule->data['validation'];
 
             if (! method_exists($this, $validation)) {
-                abort(404, "Error in {$resource->type()} Validation. Validation [$validation] does not exist.");
+                abort(404, "Error in {$resource->type()} Validation. Validation [{$validation}] does not exist.");
             }
 
             $this->$validation($resource);
@@ -107,7 +107,8 @@ class StrictRulesValidator extends Validator
             if (! $this->passed) {
                 $relResourceType = Resources::getClass($type, true);
                 $resourceType = Str::afterLast($resourceType, '\\');
-                $this->message = "Relationship Error: $relResourceType is already related to a $resourceType.";
+                $this->message = "Relationship Error: {$relResourceType} is already related to a {$resourceType}.";
+
                 break;
             }
         }

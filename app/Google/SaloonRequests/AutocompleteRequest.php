@@ -27,16 +27,16 @@ class AutocompleteRequest extends Request
         return '/autocomplete/json';
     }
 
+    public function createDtoFromResponse(Response $response): DataCollection
+    {
+        return SimpleAddress::collection($response->json('predictions'));
+    }
+
     protected function defaultQuery(): array
     {
         return [
             'input' => $this->addressFragment,
             'type' => 'address',
         ];
-    }
-
-    public function createDtoFromResponse(Response $response): DataCollection
-    {
-        return SimpleAddress::collection($response->json('predictions'));
     }
 }

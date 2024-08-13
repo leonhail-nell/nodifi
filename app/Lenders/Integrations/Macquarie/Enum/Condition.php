@@ -30,11 +30,6 @@ class Condition extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiCondition::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -42,5 +37,10 @@ class Condition extends BaseEnum implements Nodifiable
             'used' => 'USED',
             'demo' => 'DEMO',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiCondition::class;
     }
 }

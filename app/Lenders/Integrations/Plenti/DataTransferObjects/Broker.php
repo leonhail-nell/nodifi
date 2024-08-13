@@ -36,14 +36,6 @@ class Broker extends PlentiSubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'brokerageAmount' => (string) $this->brokerageAmount->toInteger(),
-            'rateDiscount' => (string) $this->rateDiscount,
-        ]);
-    }
-
     protected static function rules(): array
     {
         return [
@@ -51,5 +43,13 @@ class Broker extends PlentiSubmitApplicationRequest
                 'email',
             ],
         ];
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'brokerageAmount' => (string) $this->brokerageAmount->toInteger(),
+            'rateDiscount' => (string) $this->rateDiscount,
+        ]);
     }
 }

@@ -32,10 +32,10 @@ class MapIdToSnowflake
             ->explode("\n")
             ->first(fn ($row) => filled($row)
                 && count($cols = str_getcsv($row)) === 2
-                && intval($cols[0]) === $id
+                && (int) ($cols[0]) === $id
             );
 
-        return intval(Str::of($row)
+        return (int) (Str::of($row)
             ->afterLast(',')
             ->toString()) ?: $id;
     }

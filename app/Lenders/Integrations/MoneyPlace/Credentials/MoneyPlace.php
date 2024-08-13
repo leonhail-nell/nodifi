@@ -12,9 +12,9 @@ use Illuminate\Support\Arr;
  */
 class MoneyPlace extends Credentials
 {
-    protected string $brokerCode;
-
     public const LENDER_QUOTE_ALGORITHM = 'api-money-place';
+
+    protected string $brokerCode;
 
     public function __construct(array $credentials = [])
     {

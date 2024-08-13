@@ -23,117 +23,6 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
-    /** @test */
-    public function application_can_have_multiple_lender_commitments(): void
-    {
-        $application = Application::factory()->create();
-        $application->loan()->save(
-            Loan::factory()->make()
-        );
-
-        $groupSlugs = [
-            'plenti-asset-submission' => 'api-personal-plenti',
-            'society-pl-submission' => 'api-personal-society-one',
-            'now-pl-submission-individual' => 'api-personal-now-finance',
-        ];
-
-        foreach ($groupSlugs as $slug => $lender) {
-            $application->loan()->update([
-                'selected_lender_quote_algorithm_slug' => $lender,
-            ]);
-
-            $this->withResourceType('commitments')
-                ->doCreate($this->payload('lender-integrations/create-commitments', [
-                    'applicationId' => $application->getKey(),
-                    'terms' => Term::forGroup($slug)->pluck('id'),
-                ]))
-                ->assertStatus(201);
-
-            tap($application->fresh(), function (Application $application) use ($lender) {
-                $this->assertSame($lender, data_get($application, 'loan.selected_lender_quote_algorithm_slug'));
-            });
-        }
-
-        tap($application->fresh(), function (Application $application) {
-            $this->assertEquals(3, $application->commitments->count());
-
-            $this->assertSame('api-personal-now-finance', data_get($application, 'loan.selected_lender_quote_algorithm_slug'));
-        });
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider termsPerLenderProvider
-     */
-    public function it_correctly_gets_the_terms_and_conditions(
-        string $groupSlug,
-        array $expectedCommitedTerms,
-        array $termSlugs,
-        array $expectedResult,
-    ): void {
-        $application = Application::factory()->create();
-
-        $terms = Term::forGroup($groupSlug)->pluck('id');
-
-        $this->withResourceType('commitments')
-            ->doCreate($this->payload('lender-integrations/create-commitments', [
-                'applicationId' => $application->getKey(),
-                'terms' => $terms,
-            ]))
-            ->assertStatus(201);
-
-        $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug($groupSlug);
-
-        $this->assertEquals(1, $application->commitments->count());
-        $this->assertEqualsCanonicalizing($expectedCommitedTerms, $actualCommittedTerms->toArray());
-        $this->assertEqualsCanonicalizing($expectedResult, LenderHelpers::getCommitmentTerms($actualCommittedTerms, $termSlugs));
-    }
-
-    /** @test */
-    public function it_correctly_gets_the_terms_and_conditions_even_with_multiple_commitments(): void
-    {
-        $application = Application::factory()->create();
-
-        $terms = Term::forGroup('pepper-asset-submission');
-
-        foreach ($terms->pluck('id') as $term) {
-            $this
-                ->withResourceType('commitments')
-                ->doCreate([
-                    'type' => 'commitments',
-                    'relationships' => [
-                        'application' => [
-                            'data' => [
-                                'type' => 'applications',
-                                'id' => (string) $application->getKey(),
-                            ],
-                        ],
-                        'terms' => [
-                            'data' => [
-                                [
-                                    'type' => 'terms',
-                                    'id' => (string) $term,
-                                ],
-                            ],
-                        ],
-                    ],
-                ])
-                ->assertStatus(201);
-        }
-
-        $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug('pepper-asset-submission');
-
-        $this->assertEquals(2, $application->commitments->count());
-        $this->assertEqualsCanonicalizing($terms->pluck('slug')->toArray(), $actualCommittedTerms->toArray());
-        $this->assertEqualsCanonicalizing(
-            [
-                'privacyFlag' => true,
-                'brokerDeclaration' => true,
-            ],
-            LenderHelpers::getCommitmentTerms($actualCommittedTerms, $terms->pluck('slug')->toArray()));
-    }
-
     public static function termsPerLenderProvider(): iterable
     {
         yield 'Plenti' => [
@@ -247,5 +136,116 @@ class TermsAndCommitmentsTest extends TenantedTestCase
                 'brokerDeclaration' => true,
             ],
         ];
+    }
+
+    /** @test */
+    public function application_can_have_multiple_lender_commitments(): void
+    {
+        $application = Application::factory()->create();
+        $application->loan()->save(
+            Loan::factory()->make()
+        );
+
+        $groupSlugs = [
+            'plenti-asset-submission' => 'api-personal-plenti',
+            'society-pl-submission' => 'api-personal-society-one',
+            'now-pl-submission-individual' => 'api-personal-now-finance',
+        ];
+
+        foreach ($groupSlugs as $slug => $lender) {
+            $application->loan()->update([
+                'selected_lender_quote_algorithm_slug' => $lender,
+            ]);
+
+            $this->withResourceType('commitments')
+                ->doCreate($this->payload('lender-integrations/create-commitments', [
+                    'applicationId' => $application->getKey(),
+                    'terms' => Term::forGroup($slug)->pluck('id'),
+                ]))
+                ->assertStatus(201);
+
+            tap($application->fresh(), function (Application $application) use ($lender) {
+                $this->assertSame($lender, data_get($application, 'loan.selected_lender_quote_algorithm_slug'));
+            });
+        }
+
+        tap($application->fresh(), function (Application $application) {
+            $this->assertEquals(3, $application->commitments->count());
+
+            $this->assertSame('api-personal-now-finance', data_get($application, 'loan.selected_lender_quote_algorithm_slug'));
+        });
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider termsPerLenderProvider
+     */
+    public function it_correctly_gets_the_terms_and_conditions(
+        string $groupSlug,
+        array $expectedCommitedTerms,
+        array $termSlugs,
+        array $expectedResult,
+    ): void {
+        $application = Application::factory()->create();
+
+        $terms = Term::forGroup($groupSlug)->pluck('id');
+
+        $this->withResourceType('commitments')
+            ->doCreate($this->payload('lender-integrations/create-commitments', [
+                'applicationId' => $application->getKey(),
+                'terms' => $terms,
+            ]))
+            ->assertStatus(201);
+
+        $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug($groupSlug);
+
+        $this->assertEquals(1, $application->commitments->count());
+        $this->assertEqualsCanonicalizing($expectedCommitedTerms, $actualCommittedTerms->toArray());
+        $this->assertEqualsCanonicalizing($expectedResult, LenderHelpers::getCommitmentTerms($actualCommittedTerms, $termSlugs));
+    }
+
+    /** @test */
+    public function it_correctly_gets_the_terms_and_conditions_even_with_multiple_commitments(): void
+    {
+        $application = Application::factory()->create();
+
+        $terms = Term::forGroup('pepper-asset-submission');
+
+        foreach ($terms->pluck('id') as $term) {
+            $this
+                ->withResourceType('commitments')
+                ->doCreate([
+                    'type' => 'commitments',
+                    'relationships' => [
+                        'application' => [
+                            'data' => [
+                                'type' => 'applications',
+                                'id' => (string) $application->getKey(),
+                            ],
+                        ],
+                        'terms' => [
+                            'data' => [
+                                [
+                                    'type' => 'terms',
+                                    'id' => (string) $term,
+                                ],
+                            ],
+                        ],
+                    ],
+                ])
+                ->assertStatus(201);
+        }
+
+        $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug('pepper-asset-submission');
+
+        $this->assertEquals(2, $application->commitments->count());
+        $this->assertEqualsCanonicalizing($terms->pluck('slug')->toArray(), $actualCommittedTerms->toArray());
+        $this->assertEqualsCanonicalizing(
+            [
+                'privacyFlag' => true,
+                'brokerDeclaration' => true,
+            ],
+            LenderHelpers::getCommitmentTerms($actualCommittedTerms, $terms->pluck('slug')->toArray()));
     }
 }

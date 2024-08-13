@@ -14,8 +14,6 @@ abstract class BusinessEntityResponse extends SearchApiResponse
     #[DataCollectionOf(BusinessEntity::class)]
     public DataCollection $results;
 
-    abstract protected static function entity(): string;
-
     public static function fromAbr(Response $response): self
     {
         $entity = static::prepare(
@@ -42,4 +40,6 @@ abstract class BusinessEntityResponse extends SearchApiResponse
 
         return $entity;
     }
+
+    abstract protected static function entity(): string;
 }

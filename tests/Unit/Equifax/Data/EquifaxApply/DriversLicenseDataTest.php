@@ -10,7 +10,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps drivers license data correctly', function () {
-    expect(DriversLicenseData::from(new FakeEquifaxApplyRequest))
+    expect(DriversLicenseData::from(new FakeEquifaxApplyRequest()))
         ->number->toBe('758811G');
 });
 

@@ -343,7 +343,7 @@ describe(BalancedAmortisationCalculator::class, function () {
 function balancedAmortisationInput(
     int $periods = 60,
     PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
-    Collection $additionalPayments = new Collection,
+    Collection $additionalPayments = new Collection(),
 ): Input {
     return new Input(
         type: AmortisationCalculatorType::ChattelMortgageSSA,

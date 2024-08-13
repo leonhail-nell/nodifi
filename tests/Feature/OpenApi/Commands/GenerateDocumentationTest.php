@@ -41,7 +41,7 @@ class GenerateDocumentationTest extends TestCase
         parent::setUp();
 
         Storage::fake();
-        Route::setRoutes(new RouteCollection);
+        Route::setRoutes(new RouteCollection());
 
         config(['openapi.default.route_regex' => '|.*|']);
     }
@@ -344,19 +344,19 @@ class DummyRequest extends FormRequest implements HasOpenApiSchema
 
 class DummyRequestNoPropType extends FormRequest implements HasOpenApiSchema
 {
-    public function rules(): array
-    {
-        return [
-            'dummyInteger' => 'required|integer',
-        ];
-    }
-
     public static function openApiSchema(): Schema
     {
         return OpenApi::schema(
             class_basename(static::class),
             fn (PropertiesBuilder $builder) => $builder->resolve(static::class)
         );
+    }
+
+    public function rules(): array
+    {
+        return [
+            'dummyInteger' => 'required|integer',
+        ];
     }
 }
 class DummyResolvedRequest extends FormRequest implements HasOpenApiSchema

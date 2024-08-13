@@ -35,9 +35,9 @@ use Illuminate\Support\Facades\Config;
 
 class SimpleKyc extends FillApplicationStrategy
 {
-    private CreateApplicationApiResponse $createApplicationResponse;
-
     protected GetApplicationDataApiResponse $getApplicationDataResponse;
+
+    private CreateApplicationApiResponse $createApplicationResponse;
 
     public function __construct(
         protected Client $client,
@@ -81,21 +81,6 @@ class SimpleKyc extends FillApplicationStrategy
         ];
     }
 
-    private function validateCommercialCompany(): self
-    {
-        throw_if(
-            is_null($this->application->loan),
-            FillApplicationHttpException::applicationMissingLoan()
-        );
-
-        throw_unless(
-            $this->application->applicationType() === (string) ApplicationType::commercialCompany(),
-            FillApplicationHttpException::applicationNotCommercialCompany()
-        );
-
-        return $this;
-    }
-
     protected function retrieveData(): self
     {
         try {
@@ -115,6 +100,21 @@ class SimpleKyc extends FillApplicationStrategy
         } catch (LoginFailedException $ex) {
             throw FillApplicationHttpException::failedLogin($ex);
         }
+
+        return $this;
+    }
+
+    private function validateCommercialCompany(): self
+    {
+        throw_if(
+            is_null($this->application->loan),
+            FillApplicationHttpException::applicationMissingLoan()
+        );
+
+        throw_unless(
+            $this->application->applicationType() === (string) ApplicationType::commercialCompany(),
+            FillApplicationHttpException::applicationNotCommercialCompany()
+        );
 
         return $this;
     }

@@ -61,11 +61,6 @@ class IncomeSource extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiIncome::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -79,5 +74,10 @@ class IncomeSource extends Enum implements Nodifiable
             'rentalProperty' => 'rental property',
             'interestIncome' => 'interest income',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiIncome::class;
     }
 }

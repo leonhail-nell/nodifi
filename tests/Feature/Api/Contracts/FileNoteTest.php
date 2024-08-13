@@ -56,6 +56,8 @@ it('sets valid sf is published enum Values', function (?int $sfIsPublished): voi
 
 dataset('sfIsPublishedDataProvider', function () {
     yield 'Published' => [1];
+
     yield 'Not published' => [0];
+
     yield 'Null' => [null];
 });

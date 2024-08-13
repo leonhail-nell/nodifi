@@ -13,7 +13,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps customer data correctly', function () {
-    expect(SubjectIdentityData::from(new FakeScoreSeekerRequest))
+    expect(SubjectIdentityData::from(new FakeScoreSeekerRequest()))
         ->toArray()->toMatchSnapshot()
 
         ->currentName->familyName->toBe('Hunt')

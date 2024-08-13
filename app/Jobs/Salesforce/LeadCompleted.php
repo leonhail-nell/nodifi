@@ -98,28 +98,6 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         }
     }
 
-    private function runCalculate()
-    {
-        Service::$routeName = 'calculate';
-
-        (new CalculateService([
-            'data' => [
-                'application-id' => $this->application->id,
-            ],
-        ], false))->run();
-    }
-
-    private function resetTargetOfReferralLeads()
-    {
-        if ($this->lead?->form?->isTickNFlick()
-            || $this->lead?->form?->isAfxTickFlick()
-            || $this->lead?->form?->isNodifiCx()) {
-            return;
-        }
-
-        $this->application->forceFill(['target' => null])->save();
-    }
-
     public function leadData()
     {
         $finalJSONList = [
@@ -186,6 +164,39 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         return json_encode($finalJSONList);
     }
 
+    public function getAgilityReferralFilenoteData()
+    {
+        return implode('<br />', [
+            'Your Name: '.data_get($this->application->meta_data, 'form-data.your-name'),
+            'Your Email: '.data_get($this->application->meta_data, 'form-data.your-email'),
+            'Your Number: '.data_get($this->application->meta_data, 'form-data.your-number'),
+            'State: '.data_get($this->application->meta_data, 'form-data.state'),
+            'Aggregator: '.data_get($this->application->meta_data, 'form-data.aggregator'),
+        ]);
+    }
+
+    private function runCalculate()
+    {
+        Service::$routeName = 'calculate';
+
+        (new CalculateService([
+            'data' => [
+                'application-id' => $this->application->id,
+            ],
+        ], false))->run();
+    }
+
+    private function resetTargetOfReferralLeads()
+    {
+        if ($this->lead?->form?->isTickNFlick()
+            || $this->lead?->form?->isAfxTickFlick()
+            || $this->lead?->form?->isNodifiCx()) {
+            return;
+        }
+
+        $this->application->forceFill(['target' => null])->save();
+    }
+
     private function getLeadSource($lead)
     {
         if ($lead == Form::agilityReferral()->value) {
@@ -208,17 +219,6 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         }
 
         return ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null;
-    }
-
-    public function getAgilityReferralFilenoteData()
-    {
-        return implode('<br />', [
-            'Your Name: '.data_get($this->application->meta_data, 'form-data.your-name'),
-            'Your Email: '.data_get($this->application->meta_data, 'form-data.your-email'),
-            'Your Number: '.data_get($this->application->meta_data, 'form-data.your-number'),
-            'State: '.data_get($this->application->meta_data, 'form-data.state'),
-            'Aggregator: '.data_get($this->application->meta_data, 'form-data.aggregator'),
-        ]);
     }
 
     private function createNodifiCxFileNote(string $salesforceLeadId)

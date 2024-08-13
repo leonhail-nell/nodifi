@@ -63,6 +63,13 @@ class Role extends Model
         'active' => 1,
     ];
 
+    // * ------------------------------------------------
+
+    public static function foreignKeyName()
+    {
+        return Role::FOREIGN_KEY_NAME;
+    }
+
     public function getRelated()
     {
         return [
@@ -127,12 +134,5 @@ class Role extends Model
         };
 
         return $query->whereIn('id', $assigners)->whereHas('assignees', $filter)->doesntExist();
-    }
-
-    // * ------------------------------------------------
-
-    public static function foreignKeyName()
-    {
-        return Role::FOREIGN_KEY_NAME;
     }
 }

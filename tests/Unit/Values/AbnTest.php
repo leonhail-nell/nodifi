@@ -8,6 +8,27 @@ use Tests\TestCase;
 
 class AbnTest extends TestCase
 {
+    public static function validAbnProvider(): array
+    {
+        return [
+            'No spaces' => ['19619419028'],
+            'Spaces' => ['19 619 419 028'],
+            'Spaces before' => ['  19619419028'],
+            'Spaces after' => ['19619419028  '],
+            'Additional characters' => ['ab19 cd619 efg 419 028&^$ '],
+        ];
+    }
+
+    public static function invalidAbnProvider(): array
+    {
+        return [
+            'Empty' => [''],
+            'Null' => [null],
+            'Too short' => ['1961941902'],
+            'Too long' => ['196194190289'],
+        ];
+    }
+
     /**
      * @test
      *
@@ -35,26 +56,5 @@ class AbnTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         new Abn($value);
-    }
-
-    public static function validAbnProvider(): array
-    {
-        return [
-            'No spaces' => ['19619419028'],
-            'Spaces' => ['19 619 419 028'],
-            'Spaces before' => ['  19619419028'],
-            'Spaces after' => ['19619419028  '],
-            'Additional characters' => ['ab19 cd619 efg 419 028&^$ '],
-        ];
-    }
-
-    public static function invalidAbnProvider(): array
-    {
-        return [
-            'Empty' => [''],
-            'Null' => [null],
-            'Too short' => ['1961941902'],
-            'Too long' => ['196194190289'],
-        ];
     }
 }

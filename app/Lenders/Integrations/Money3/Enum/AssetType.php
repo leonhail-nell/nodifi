@@ -134,11 +134,6 @@ class AssetType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiAsset::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -176,5 +171,10 @@ class AssetType extends BaseEnum implements Nodifiable
             'superannuation' => 'Superannuation',
             'superannuationCurrentFaceValue' => 'Superannuation (Current Face Value)',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiAsset::class;
     }
 }

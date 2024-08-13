@@ -46,15 +46,6 @@ class Applicant extends PlentiSubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'middleName' => (string) $this->middleName,
-            'maritalStatus' => (string) $this->maritalStatus,
-            'residency' => (string) $this->residency,
-        ]);
-    }
-
     protected static function rules(): array
     {
         return [
@@ -65,5 +56,14 @@ class Applicant extends PlentiSubmitApplicationRequest
                 'filled',
             ],
         ];
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'middleName' => (string) $this->middleName,
+            'maritalStatus' => (string) $this->maritalStatus,
+            'residency' => (string) $this->residency,
+        ]);
     }
 }

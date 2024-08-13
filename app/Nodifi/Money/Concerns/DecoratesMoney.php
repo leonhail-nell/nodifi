@@ -12,6 +12,24 @@ use Brick\Money\RationalMoney as MoneyRationalMoney;
 
 trait DecoratesMoney
 {
+    private static function normaliseArguments(array $arguments = []): array
+    {
+        return array_map(fn ($argument) => match (true) {
+            $argument instanceof RationalMoney => $argument->getMoney(),
+            $argument instanceof Money => $argument->getMoney(),
+            is_float($argument) => (string) $argument,
+            default => $argument
+        }, $arguments);
+    }
+
+    private static function decoratedClass(): string
+    {
+        return match (static::class) {
+            Money::class => MoneyMoney::class,
+            RationalMoney::class => MoneyRationalMoney::class
+        };
+    }
+
     public function getCurrency(): Currency
     {
         return $this->money->getCurrency();
@@ -54,23 +72,5 @@ trait DecoratesMoney
         }
 
         return $result;
-    }
-
-    private static function normaliseArguments(array $arguments = []): array
-    {
-        return array_map(fn ($argument) => match (true) {
-            $argument instanceof RationalMoney => $argument->getMoney(),
-            $argument instanceof Money => $argument->getMoney(),
-            is_float($argument) => (string) $argument,
-            default => $argument
-        }, $arguments);
-    }
-
-    private static function decoratedClass(): string
-    {
-        return match (static::class) {
-            Money::class => MoneyMoney::class,
-            RationalMoney::class => MoneyRationalMoney::class
-        };
     }
 }

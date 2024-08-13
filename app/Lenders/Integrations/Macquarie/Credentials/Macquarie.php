@@ -28,16 +28,16 @@ class Macquarie extends Credentials
         ]));
     }
 
-    public function makeTester(): CredentialsTester
-    {
-        return new CredentialsTester($this);
-    }
-
     public static function rules(): array
     {
         return [
             'access-token' => ['required'],
         ];
+    }
+
+    public function makeTester(): CredentialsTester
+    {
+        return new CredentialsTester($this);
     }
 
     public function toArray()

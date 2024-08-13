@@ -148,5 +148,6 @@ it('should validate the application ownership of the user', function () {
 
 dataset('requiredFieldsProvider', function () {
     yield 'Application GUID' => ['application'];
+
     yield 'Name' => ['name'];
 });

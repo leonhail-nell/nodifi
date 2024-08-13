@@ -63,17 +63,6 @@ class Income extends PlentiSubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'employmentStartDate' => (string) $this->employmentStartDate?->format('Y-m-d\TH:i:s'),
-            'netIncome' => (string) $this->netIncome->toInteger(),
-            'netIncomeFrequency' => (string) $this->netIncomeFrequency,
-            'spouseNetIncome' => (string) $this->spouseNetIncome->toInteger(),
-            'spouseNetIncomeFrequency' => (string) $this->spouseNetIncomeFrequency,
-        ]);
-    }
-
     private static function netMonthlyAmount(Person $primaryPerson, ?Business $primaryBusiness): Money
     {
         if ($primaryBusiness) {
@@ -104,5 +93,16 @@ class Income extends PlentiSubmitApplicationRequest
         }
 
         return null;
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'employmentStartDate' => (string) $this->employmentStartDate?->format('Y-m-d\TH:i:s'),
+            'netIncome' => (string) $this->netIncome->toInteger(),
+            'netIncomeFrequency' => (string) $this->netIncomeFrequency,
+            'spouseNetIncome' => (string) $this->spouseNetIncome->toInteger(),
+            'spouseNetIncomeFrequency' => (string) $this->spouseNetIncomeFrequency,
+        ]);
     }
 }

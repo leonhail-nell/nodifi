@@ -45,11 +45,6 @@ class FinancialAssetType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiAsset::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -63,5 +58,10 @@ class FinancialAssetType extends BaseEnum implements Nodifiable
             'recreationalAsset' => 'RECREATIONAL_ASSET',
             'homeContents' => 'HOME_CONTENTS',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiAsset::class;
     }
 }

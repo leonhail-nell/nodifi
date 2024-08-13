@@ -8,6 +8,36 @@ use Tests\TestCase;
 
 class StringableTest extends TestCase
 {
+    public static function phoneNumberProvider(): array
+    {
+        return [
+            'ACT number' => ['02 9876 5432', '0298765432'],
+            'ACT number - hyphens' => ['02-9876-5432', '0298765432'],
+            'Mobile number' => ['0498 765 432', '0498765432'],
+            'Mobile number - hyphens' => ['0498-765-432', '0498765432'],
+            'NSW number' => ['02 9876 5432', '0298765432'],
+            'NSW number - hyphens' => ['02-9876-5432', '0298765432'],
+            'NT number' => ['08 9876 5432', '0898765432'],
+            'NT number - hyphens' => ['08-9876-5432', '0898765432'],
+            'QLD number' => ['07 9876 5432', '0798765432'],
+            'QLD number - hyphens' => ['07-9876-5432', '0798765432'],
+            'SA number' => ['08 9876 5432', '0898765432'],
+            'SA number - hyphens' => ['08-9876-5432', '0898765432'],
+            'TAS number' => ['03 9876 5432', '0398765432'],
+            'TAS number - hyphens' => ['03-9876-5432', '0398765432'],
+            'VIC number' => ['03 9876 5432', '0398765432'],
+            'VIC number - hyphens' => ['03-9876-5432', '0398765432'],
+            'WA number' => ['08 9876 5432', '0898765432'],
+            'WA number - hyphens' => ['08-9876-5432', '0898765432'],
+            '13 number' => ['13 22 33', '132233'],
+            '13 number - hyphens' => ['13-22-33', '132233'],
+            '1300 number' => ['1300 123 456', '1300123456'],
+            '1300 number - hyphens' => ['1300-123-456', '1300123456'],
+            '1800 number' => ['1800 123 456', '1800123456'],
+            '1800 number - hyphens' => ['1800-123-456', '1800123456'],
+        ];
+    }
+
     /**
      * @test
      *
@@ -130,35 +160,5 @@ class StringableTest extends TestCase
         $this->assertSame('', Str::of('105 230 00')->toAcn()->toString());
         $this->assertSame('', Str::of(' 105 230 00 ')->toAcn()->toString());
         $this->assertSame('', Str::of('cd105 ef 20 020g hi')->toAcn()->toString());
-    }
-
-    public static function phoneNumberProvider(): array
-    {
-        return [
-            'ACT number' => ['02 9876 5432', '0298765432'],
-            'ACT number - hyphens' => ['02-9876-5432', '0298765432'],
-            'Mobile number' => ['0498 765 432', '0498765432'],
-            'Mobile number - hyphens' => ['0498-765-432', '0498765432'],
-            'NSW number' => ['02 9876 5432', '0298765432'],
-            'NSW number - hyphens' => ['02-9876-5432', '0298765432'],
-            'NT number' => ['08 9876 5432', '0898765432'],
-            'NT number - hyphens' => ['08-9876-5432', '0898765432'],
-            'QLD number' => ['07 9876 5432', '0798765432'],
-            'QLD number - hyphens' => ['07-9876-5432', '0798765432'],
-            'SA number' => ['08 9876 5432', '0898765432'],
-            'SA number - hyphens' => ['08-9876-5432', '0898765432'],
-            'TAS number' => ['03 9876 5432', '0398765432'],
-            'TAS number - hyphens' => ['03-9876-5432', '0398765432'],
-            'VIC number' => ['03 9876 5432', '0398765432'],
-            'VIC number - hyphens' => ['03-9876-5432', '0398765432'],
-            'WA number' => ['08 9876 5432', '0898765432'],
-            'WA number - hyphens' => ['08-9876-5432', '0898765432'],
-            '13 number' => ['13 22 33', '132233'],
-            '13 number - hyphens' => ['13-22-33', '132233'],
-            '1300 number' => ['1300 123 456', '1300123456'],
-            '1300 number - hyphens' => ['1300-123-456', '1300123456'],
-            '1800 number' => ['1800 123 456', '1800123456'],
-            '1800 number - hyphens' => ['1800-123-456', '1800123456'],
-        ];
     }
 }

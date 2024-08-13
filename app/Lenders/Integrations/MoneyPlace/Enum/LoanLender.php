@@ -81,11 +81,6 @@ class LoanLender extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiFinancialInstitution::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -95,5 +90,10 @@ class LoanLender extends Enum implements Nodifiable
             'libertyFinancial' => 'liberty financial',
             'stGeorge' => 'st. george',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiFinancialInstitution::class;
     }
 }

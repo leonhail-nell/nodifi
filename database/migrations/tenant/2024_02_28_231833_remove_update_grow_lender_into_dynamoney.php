@@ -7,7 +7,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
+return new class() extends Migration
 {
     public function up(): void
     {

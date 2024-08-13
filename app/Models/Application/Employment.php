@@ -74,7 +74,7 @@ class Employment extends Income
     protected function person(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->people->first() ?: new Person
+            get: fn () => $this->people->first() ?: new Person()
         );
     }
 }

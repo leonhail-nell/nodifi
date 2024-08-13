@@ -6,7 +6,7 @@ use App\Models\Application\FinancialAnalysis;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Arr;
 
-return new class extends Migration
+return new class() extends Migration
 {
     public function up(): void
     {

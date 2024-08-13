@@ -32,11 +32,6 @@ class CreditFacility extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return Liability::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -47,5 +42,10 @@ class CreditFacility extends Enum implements Nodifiable
             'overdraft' => 'overdraft',
             'storeCard' => 'store_card',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Liability::class;
     }
 }

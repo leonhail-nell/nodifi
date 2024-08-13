@@ -10,6 +10,27 @@ class MappingService extends Service
 {
     protected $name = 'mapping';
 
+    public function runProcess()
+    {
+        [$application, $mapping_ids] = $this->data();
+        $this->map($application, $mapping_ids);
+    }
+
+    public function createOrUpdate($application, $mapping, $result)
+    {
+        $mapping_result = $application->mappingResults()->where('mapping_id', $mapping->id)->first();
+
+        if (empty($mapping_result)) {
+            $mapping_result = new MappingResult(['output' => $result]);
+            $mapping_result->application()->associate($application);
+            $mapping_result->mapping()->associate($mapping);
+        } else {
+            $mapping_result->output = $result;
+        }
+
+        $mapping_result->save();
+    }
+
     protected function runService()
     {
         $data = $this->data();
@@ -26,12 +47,6 @@ class MappingService extends Service
         }
     }
 
-    public function runProcess()
-    {
-        [$application, $mapping_ids] = $this->data();
-        $this->map($application, $mapping_ids);
-    }
-
     private function map($application, $mapping_ids)
     {
         $mappings = Mapping::whereIn('id', $mapping_ids)->get();
@@ -43,20 +58,5 @@ class MappingService extends Service
 
             $this->createOrUpdate($application, $mapping, $jsonData);
         }
-    }
-
-    public function createOrUpdate($application, $mapping, $result)
-    {
-        $mapping_result = $application->mappingResults()->where('mapping_id', $mapping->id)->first();
-
-        if (empty($mapping_result)) {
-            $mapping_result = new MappingResult(['output' => $result]);
-            $mapping_result->application()->associate($application);
-            $mapping_result->mapping()->associate($mapping);
-        } else {
-            $mapping_result->output = $result;
-        }
-
-        $mapping_result->save();
     }
 }

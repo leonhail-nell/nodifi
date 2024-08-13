@@ -19,24 +19,10 @@ abstract class ApplicationInfoService extends Service
 
     abstract protected function setResponseData();
 
-    protected function runService()
-    {
-        /** @var \App\Models\Application\Application|null */
-        $this->application = Application::with('loan')->where('guid', $this->data('data.application'))->firstOrFail();
-        $this->loan = $this->application->loan;
-
-        abort_unless(
-            $this->application->accessible('update'),
-            403,
-            'Forbidden Access. You cannot run this service. You do not have access to this application.'
-        );
-
-        $this->setResponseData();
-    }
-
     public function setMetaDataLinks(array $resources): array
     {
         $links = [];
+
         foreach ($resources as $type => $id) {
             $plural = Str::plural($type);
             $links[$type] = [
@@ -65,26 +51,6 @@ abstract class ApplicationInfoService extends Service
         $totalCommission = $this->getTotalCommission($this->loan, $fieldsToSum);
 
         return [$prefix.'-total-commission' => bcmul(1, $totalCommission, 2)];
-    }
-
-    private function totalMonthlyGeneralExpenses(): float
-    {
-        return $this->getTotalMonthlyExpenses(
-            $this->application->expenses()
-                ->has('kind')
-                ->doesnthave('liabilities')
-                ->get()
-        );
-    }
-
-    private function totalMonthlyFinancialExpenses(): float
-    {
-        return $this->getTotalMonthlyExpenses(
-            $this->application->expenses()
-                ->has('kind')
-                ->whereHas('liabilities', fn ($query) => $query->has('kind'))
-                ->get()
-        );
     }
 
     public function getFinancePosition(): array
@@ -119,5 +85,40 @@ abstract class ApplicationInfoService extends Service
                 'total-net-position' => bcmul(1, $totalNetPosition, 2),
             ],
         ];
+    }
+
+    protected function runService()
+    {
+        /** @var \App\Models\Application\Application|null */
+        $this->application = Application::with('loan')->where('guid', $this->data('data.application'))->firstOrFail();
+        $this->loan = $this->application->loan;
+
+        abort_unless(
+            $this->application->accessible('update'),
+            403,
+            'Forbidden Access. You cannot run this service. You do not have access to this application.'
+        );
+
+        $this->setResponseData();
+    }
+
+    private function totalMonthlyGeneralExpenses(): float
+    {
+        return $this->getTotalMonthlyExpenses(
+            $this->application->expenses()
+                ->has('kind')
+                ->doesnthave('liabilities')
+                ->get()
+        );
+    }
+
+    private function totalMonthlyFinancialExpenses(): float
+    {
+        return $this->getTotalMonthlyExpenses(
+            $this->application->expenses()
+                ->has('kind')
+                ->whereHas('liabilities', fn ($query) => $query->has('kind'))
+                ->get()
+        );
     }
 }

@@ -28,16 +28,16 @@ class Gender extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiGender::class;
-    }
-
     protected static function values(): array
     {
         return [
             'male' => 'M',
             'female' => 'F',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiGender::class;
     }
 }

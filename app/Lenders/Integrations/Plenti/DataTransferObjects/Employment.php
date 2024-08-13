@@ -49,27 +49,6 @@ class Employment extends PlentiSubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'industry' => (string) $this->industry,
-            'months' => (string) $this->months,
-            'occupation' => (string) $this->occupation,
-            'type' => (string) $this->type,
-            'years' => (string) $this->years,
-        ]);
-    }
-
-    private static function termYears(Income $income): int
-    {
-        return $income->years >= 25 ? 24 : $income->years;
-    }
-
-    private static function termMonths(Income $income): int
-    {
-        return $income->years >= 25 ? 11 : $income->months;
-    }
-
     protected static function rules(): array
     {
         return [
@@ -84,5 +63,26 @@ class Employment extends PlentiSubmitApplicationRequest
                 'max:11',
             ],
         ];
+    }
+
+    private static function termYears(Income $income): int
+    {
+        return $income->years >= 25 ? 24 : $income->years;
+    }
+
+    private static function termMonths(Income $income): int
+    {
+        return $income->years >= 25 ? 11 : $income->months;
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'industry' => (string) $this->industry,
+            'months' => (string) $this->months,
+            'occupation' => (string) $this->occupation,
+            'type' => (string) $this->type,
+            'years' => (string) $this->years,
+        ]);
     }
 }

@@ -103,6 +103,11 @@ class Group extends Model implements LodataReadonly
         'state' => AuState::class,
     ];
 
+    public static function foreignKeyName()
+    {
+        return Group::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -189,11 +194,6 @@ class Group extends Model implements LodataReadonly
     public function referralHub(): HasOne
     {
         return $this->hasOne(ReferralHub::class);
-    }
-
-    public static function foreignKeyName()
-    {
-        return Group::FOREIGN_KEY_NAME;
     }
 
     public function canOwnApps()

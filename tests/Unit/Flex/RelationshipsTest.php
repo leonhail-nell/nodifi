@@ -16,56 +16,6 @@ use Tests\TenantedTestCase;
  */
 class RelationshipsTest extends TenantedTestCase
 {
-    /**
-     * @test
-     *
-     * @dataProvider relationshipProvider
-     */
-    public function it_correctly_relates_resources(array $parent, array $child): void
-    {
-        [$parentRelationship, $parentField, $parentModel] = $parent;
-        [$childRelationship, $childField, $childModel] = $child;
-
-        $parent = $parentModel::factory()->create();
-
-        $child = $parent->{$childRelationship}()->save(
-            $childModel::factory()->make()
-        );
-
-        $this->assertTrue(
-            $child->is($parent->{$childRelationship}()->firstWhere($childField, $child->{$childField}))
-        );
-
-        $this->assertTrue(
-            $parent->is($child->{$parentRelationship}()->firstWhere($parentField, $parent->{$parentField}))
-        );
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider inverseRelationshipProvider
-     */
-    public function it_correctly_associates_resources(array $child, array $parent): void
-    {
-        [$parentRelationship, $parentField, $parentModel] = $parent;
-        [$childRelationship, $childField, $childModel] = $child;
-
-        $parent = $parentModel::factory()->create();
-
-        $child = $childModel::factory()->create();
-
-        $parent->{$childRelationship}()->associate($child)->save();
-
-        $this->assertTrue(
-            $parent->is($child->{$parentRelationship}()->firstWhere($parentField, $parent->{$parentField}))
-        );
-
-        $this->assertTrue(
-            $child->is($parent->{$childRelationship}()->firstWhere($childField, $child->{$childField}))
-        );
-    }
-
     public static function inverseRelationshipProvider(): array
     {
         return [
@@ -114,5 +64,55 @@ class RelationshipsTest extends TenantedTestCase
                 ['blocks', 'id', Block::class],
             ],
         ]);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider relationshipProvider
+     */
+    public function it_correctly_relates_resources(array $parent, array $child): void
+    {
+        [$parentRelationship, $parentField, $parentModel] = $parent;
+        [$childRelationship, $childField, $childModel] = $child;
+
+        $parent = $parentModel::factory()->create();
+
+        $child = $parent->{$childRelationship}()->save(
+            $childModel::factory()->make()
+        );
+
+        $this->assertTrue(
+            $child->is($parent->{$childRelationship}()->firstWhere($childField, $child->{$childField}))
+        );
+
+        $this->assertTrue(
+            $parent->is($child->{$parentRelationship}()->firstWhere($parentField, $parent->{$parentField}))
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider inverseRelationshipProvider
+     */
+    public function it_correctly_associates_resources(array $child, array $parent): void
+    {
+        [$parentRelationship, $parentField, $parentModel] = $parent;
+        [$childRelationship, $childField, $childModel] = $child;
+
+        $parent = $parentModel::factory()->create();
+
+        $child = $childModel::factory()->create();
+
+        $parent->{$childRelationship}()->associate($child)->save();
+
+        $this->assertTrue(
+            $parent->is($child->{$parentRelationship}()->firstWhere($parentField, $parent->{$parentField}))
+        );
+
+        $this->assertTrue(
+            $child->is($parent->{$childRelationship}()->firstWhere($childField, $child->{$childField}))
+        );
     }
 }

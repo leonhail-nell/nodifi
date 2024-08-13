@@ -48,11 +48,11 @@ class KindsTableSeeder extends Seeder
         $resource = Resources::getTable($resource);
 
         foreach ($data as $kind) {
-            $kind['id'] = "$prefix-".$kind['id'];
+            $kind['id'] = "{$prefix}-".$kind['id'];
             $kind['resource'] = $resource;
 
             if (isset($kind['parent_kind_id'])) {
-                $kind['parent_kind_id'] = "$prefix-".$kind['parent_kind_id'];
+                $kind['parent_kind_id'] = "{$prefix}-".$kind['parent_kind_id'];
             }
 
             Kind::create($kind);

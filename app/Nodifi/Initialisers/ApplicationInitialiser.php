@@ -30,14 +30,14 @@ abstract class ApplicationInitialiser
     /** @var array<string, mixed> */
     protected array $assisterSub = [];
 
-    public static function make(Application $application): self
-    {
-        return new static($application);
-    }
-
     public function __construct(Application $application)
     {
         $this->application = $application;
+    }
+
+    public static function make(Application $application): self
+    {
+        return new static($application);
     }
 
     abstract protected function associateApplicants(): void;

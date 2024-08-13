@@ -88,7 +88,7 @@ class SalesforceDataController extends Controller
                 'body' => 'Body__c',
             ],
             'conditions' => [
-                "Lead__c  = '$lead_id'",
+                "Lead__c  = '{$lead_id}'",
             ],
         ];
 
@@ -107,7 +107,7 @@ class SalesforceDataController extends Controller
                 'enquiry_number' => 'Enquiry_Number__c',
             ],
             'conditions' => [
-                "Id  = '$lead_id'",
+                "Id  = '{$lead_id}'",
             ],
         ];
 
@@ -126,7 +126,7 @@ class SalesforceDataController extends Controller
                 'enquiry_number' => 'Opportunity_Number__c',
             ],
             'conditions' => [
-                "Id  = '$opp_id'",
+                "Id  = '{$opp_id}'",
             ],
         ];
 
@@ -143,7 +143,7 @@ class SalesforceDataController extends Controller
                 'application_number' => 'Application_Name__r.Name',
             ],
             'conditions' => [
-                "Id  = '$case_id'",
+                "Id  = '{$case_id}'",
             ],
         ];
 
@@ -162,7 +162,7 @@ class SalesforceDataController extends Controller
                 'id' => 'Id',
             ],
             'conditions' => [
-                "Name  = '$visa'",
+                "Name  = '{$visa}'",
             ],
         ];
 
@@ -183,7 +183,7 @@ class SalesforceDataController extends Controller
                 'id' => 'Id',
             ],
             'conditions' => [
-                "Name  = '$loc'",
+                "Name  = '{$loc}'",
             ],
         ];
 
@@ -199,7 +199,7 @@ class SalesforceDataController extends Controller
                 'id' => 'Id',
             ],
             'conditions' => [
-                "Registered_ABN__c = '$abn'",
+                "Registered_ABN__c = '{$abn}'",
             ],
         ];
 
@@ -317,7 +317,7 @@ class SalesforceDataController extends Controller
             'fields_list' => self::getBrokerContactFieldList(),
             'conditions' => [
                 //"NV2_Active__c = true",
-                "Name='$relationshipId'",
+                "Name='{$relationshipId}'",
             ],
         ];
 
@@ -351,7 +351,7 @@ class SalesforceDataController extends Controller
             'object' => 'Relationship__c',
             'fields_list' => self::getReferralCompanyContactFieldList(),
             'conditions' => [
-                "Id='$sf_object_id'",
+                "Id='{$sf_object_id}'",
             ],
         ];
 
@@ -364,8 +364,8 @@ class SalesforceDataController extends Controller
             'object' => 'Partner__c',
             'fields_list' => ['id' => 'Id', 'name' => 'Name'],
             'conditions' => [
-                "NOD_Group_ID__c='$groupId'",
-                "Current_Tenancy__c='$tenant'",
+                "NOD_Group_ID__c='{$groupId}'",
+                "Current_Tenancy__c='{$tenant}'",
             ],
         ];
 
@@ -393,32 +393,6 @@ class SalesforceDataController extends Controller
         ];
     }
 
-    public function fetchPartnerById($partner_id)
-    {
-        $query_input_data = [
-            'object' => 'Partner__c',
-            'fields_list' => self::getPartnerFieldList(),
-            'conditions' => [
-                "Id='$partner_id'",
-            ],
-        ];
-
-        return self::tryFetchData($query_input_data);
-    }
-
-    public function fetchLegalEntityName($partner_id)
-    {
-        $query_input_data = [
-            'object' => 'ABN__c',
-            'fields_list' => ['id' => 'Id', 'name' => 'Name'],
-            'conditions' => [
-                "Id='$partner_id'",
-            ],
-        ];
-
-        return self::tryFetchData($query_input_data);
-    }
-
     public static function fetchAccountById($sf_account_name_id)
     {
         $query_input_data = [
@@ -429,7 +403,7 @@ class SalesforceDataController extends Controller
                 'LastName',
             ],
             'conditions' => [
-                "Id='$sf_account_name_id'",
+                "Id='{$sf_account_name_id}'",
             ],
         ];
 
@@ -443,6 +417,7 @@ class SalesforceDataController extends Controller
         $conditions = $query_input_data['conditions'];
         $query_string = '';
         $n = 0;
+
         foreach ($fields_list as $field) {
             if ($n === 0) {
                 $query_string .= $field;
@@ -454,6 +429,7 @@ class SalesforceDataController extends Controller
         $n = 0;
 
         $condition_string = '';
+
         if (! empty($conditions)) {
             foreach ($conditions as $condition) {
                 if ($n === 0) {
@@ -464,58 +440,14 @@ class SalesforceDataController extends Controller
                 $n++;
             }
         }
+
         if (! empty($condition_string)) {
-            $query_string = "SELECT $query_string FROM $object WHERE $condition_string";
+            $query_string = "SELECT {$query_string} FROM {$object} WHERE {$condition_string}";
         } else {
-            $query_string = "SELECT $query_string FROM $object";
+            $query_string = "SELECT {$query_string} FROM {$object}";
         }
 
         return $query_string;
-    }
-
-    public function queryRecords($query_input_data)
-    {
-        $return_data = [];
-        $mapping = $query_input_data['fields_list'];
-        $query_input_data['conditions']['additional'] = '';
-        $query_input_data['fields_list']['extra_created_date'] = 'CreatedDate';
-
-        $repeat = true;
-        $all_info = [];
-        $start_created_date = '2010-01-01T01:46:49.000Z';  //initial created_date: all records were created after 2010;
-        $n = 1;
-
-        $max_fetch = 10;  //set max_fetch to avoid excessive API calls; It's a maximum of 10*2000 = 20000 records
-        while ($repeat && $n < $max_fetch) {
-            //following Workaround for Offset 2000 limit on SOQL Query: https://help.salesforce.com/articleView?id=000232691&type=1
-            $query_input_data['conditions']['additional'] = "CreatedDate > $start_created_date ORDER BY CreatedDate LIMIT 2000";
-            $fetched_info = self::tryFetchData($query_input_data);
-
-            if (! empty($fetched_info)) {
-                foreach ($fetched_info as $r) {
-                    $new_row = [];
-                    foreach ($mapping as $key => $map) {
-                        if (isset($r->$map)) {
-                            $new_row[$key] = $r->$map;
-                        } else {
-                            $new_row[$key] = null;
-                        }
-                    }
-                    $return_data[] = $new_row;
-                }
-
-                $last_record = $fetched_info[count($fetched_info) - 1];
-                $start_created_date = $last_record->CreatedDate;
-                if (count($fetched_info) < 2000) {
-                    $repeat = false;
-                }
-            } else {
-                $repeat = false;
-            }
-            $n++;
-        }
-
-        return $return_data;
     }
 
     public static function tryFetchData($query_input_data)
@@ -524,6 +456,7 @@ class SalesforceDataController extends Controller
 
         try {
             $result = SalesforceFacade::query(sprintf($query_string));
+
             if (! empty(data_get($result, 'records'))) {
                 return data_get($result, 'records');
             } else {
@@ -534,38 +467,6 @@ class SalesforceDataController extends Controller
 
             return false;
         }
-    }
-
-    private function getUserInfo()
-    {
-        $user_data = [];
-        $query_input_data = [
-            'object' => 'User',
-            'fields_list' => [
-                'sf_object_id' => 'Id',
-                'firstname' => 'FirstName',
-                'lastname' => 'LastName',
-                'email' => 'Email',
-                'division' => 'Division',
-                'phone' => 'Phone',
-                'mobile' => 'MobilePhone',
-            ],
-            'conditions' => [
-                'IsActive=true',
-            ],
-        ];
-
-        $user_data = $this->queryRecords($query_input_data);
-
-        foreach ($user_data as $key => $user) {
-            if (! empty($user['firstname']) && ! empty($user['lastname'])) {
-                $user_data[$key]['name'] = $user['firstname'].' '.$user['lastname'];
-            } else {
-                $user_data[$key]['name'] = '';
-            }
-        }
-
-        return $user_data;
     }
 
     public static function insertSalesforceObj(string $sf_object, array $lead_data, ?Application $application = null)
@@ -717,5 +618,111 @@ class SalesforceDataController extends Controller
                 "Id   = '".$opportunityId."'",
             ],
         ]);
+    }
+
+    public function fetchPartnerById($partner_id)
+    {
+        $query_input_data = [
+            'object' => 'Partner__c',
+            'fields_list' => self::getPartnerFieldList(),
+            'conditions' => [
+                "Id='{$partner_id}'",
+            ],
+        ];
+
+        return self::tryFetchData($query_input_data);
+    }
+
+    public function fetchLegalEntityName($partner_id)
+    {
+        $query_input_data = [
+            'object' => 'ABN__c',
+            'fields_list' => ['id' => 'Id', 'name' => 'Name'],
+            'conditions' => [
+                "Id='{$partner_id}'",
+            ],
+        ];
+
+        return self::tryFetchData($query_input_data);
+    }
+
+    public function queryRecords($query_input_data)
+    {
+        $return_data = [];
+        $mapping = $query_input_data['fields_list'];
+        $query_input_data['conditions']['additional'] = '';
+        $query_input_data['fields_list']['extra_created_date'] = 'CreatedDate';
+
+        $repeat = true;
+        $all_info = [];
+        $start_created_date = '2010-01-01T01:46:49.000Z';  //initial created_date: all records were created after 2010;
+        $n = 1;
+
+        $max_fetch = 10;  //set max_fetch to avoid excessive API calls; It's a maximum of 10*2000 = 20000 records
+
+        while ($repeat && $n < $max_fetch) {
+            //following Workaround for Offset 2000 limit on SOQL Query: https://help.salesforce.com/articleView?id=000232691&type=1
+            $query_input_data['conditions']['additional'] = "CreatedDate > {$start_created_date} ORDER BY CreatedDate LIMIT 2000";
+            $fetched_info = self::tryFetchData($query_input_data);
+
+            if (! empty($fetched_info)) {
+                foreach ($fetched_info as $r) {
+                    $new_row = [];
+
+                    foreach ($mapping as $key => $map) {
+                        if (isset($r->$map)) {
+                            $new_row[$key] = $r->$map;
+                        } else {
+                            $new_row[$key] = null;
+                        }
+                    }
+                    $return_data[] = $new_row;
+                }
+
+                $last_record = $fetched_info[count($fetched_info) - 1];
+                $start_created_date = $last_record->CreatedDate;
+
+                if (count($fetched_info) < 2000) {
+                    $repeat = false;
+                }
+            } else {
+                $repeat = false;
+            }
+            $n++;
+        }
+
+        return $return_data;
+    }
+
+    private function getUserInfo()
+    {
+        $user_data = [];
+        $query_input_data = [
+            'object' => 'User',
+            'fields_list' => [
+                'sf_object_id' => 'Id',
+                'firstname' => 'FirstName',
+                'lastname' => 'LastName',
+                'email' => 'Email',
+                'division' => 'Division',
+                'phone' => 'Phone',
+                'mobile' => 'MobilePhone',
+            ],
+            'conditions' => [
+                'IsActive=true',
+            ],
+        ];
+
+        $user_data = $this->queryRecords($query_input_data);
+
+        foreach ($user_data as $key => $user) {
+            if (! empty($user['firstname']) && ! empty($user['lastname'])) {
+                $user_data[$key]['name'] = $user['firstname'].' '.$user['lastname'];
+            } else {
+                $user_data[$key]['name'] = '';
+            }
+        }
+
+        return $user_data;
     }
 }

@@ -17,6 +17,29 @@ use Tests\TenantedTestCase;
  */
 class ValidationTest extends TenantedTestCase
 {
+    public static function validationRelationshipProvider(): iterable
+    {
+        yield 'Validation rule' => [
+            [Field::class, 'hasMany', 'validationRules'],
+            [ValidationRule::class, 'belongsTo', 'field'],
+        ];
+
+        yield 'Validation' => [
+            [Field::class, 'hasMany', 'validations'],
+            [Validation::class, 'belongsTo', 'field'],
+        ];
+
+        yield 'Flow' => [
+            [Field::class, 'belongsToMany', 'flows'],
+            [Flow::class, 'belongsToMany', 'fields'],
+        ];
+
+        yield 'Validation rule flow' => [
+            [ValidationRule::class, 'belongsToMany', 'flows'],
+            [Flow::class, 'belongsToMany', 'validationRules'],
+        ];
+    }
+
     /**
      * @test
      *
@@ -47,28 +70,5 @@ class ValidationTest extends TenantedTestCase
 
         $this->assertTrue($parentsChild->is($children->first()));
         $this->assertTrue($childsParent->is($parents->last()));
-    }
-
-    public static function validationRelationshipProvider(): iterable
-    {
-        yield 'Validation rule' => [
-            [Field::class, 'hasMany', 'validationRules'],
-            [ValidationRule::class, 'belongsTo', 'field'],
-        ];
-
-        yield 'Validation' => [
-            [Field::class, 'hasMany', 'validations'],
-            [Validation::class, 'belongsTo', 'field'],
-        ];
-
-        yield 'Flow' => [
-            [Field::class, 'belongsToMany', 'flows'],
-            [Flow::class, 'belongsToMany', 'fields'],
-        ];
-
-        yield 'Validation rule flow' => [
-            [ValidationRule::class, 'belongsToMany', 'flows'],
-            [Flow::class, 'belongsToMany', 'validationRules'],
-        ];
     }
 }

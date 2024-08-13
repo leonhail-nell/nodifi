@@ -39,7 +39,7 @@ class ViewApplicationFilesTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($application) {
             $browser
                 ->loginAs($this->resolveActor('admin'))
-                ->visit(new ListDraftsPage)
+                ->visit(new ListDraftsPage())
                 ->clickActionOnApplication($application->guid, 'Files')
                 ->waitForInertia()
                 ->on(new ApplicationFilesPage($application))

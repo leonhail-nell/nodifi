@@ -12,7 +12,7 @@ class TypeWriter extends BaseWriter
 {
     public function format(TypesCollection $collection): string
     {
-        return (new TypeDefinitionWriter)->format($this->filterTypes(
+        return (new TypeDefinitionWriter())->format($this->filterTypes(
             $collection,
             fn ($type) => ! $type instanceof AsConstTransformedType)
         );

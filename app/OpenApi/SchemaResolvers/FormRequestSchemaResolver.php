@@ -56,17 +56,6 @@ class FormRequestSchemaResolver
     /**
      * @param  class-string  $class
      */
-    private function getRulesFromRequestClass(string $class): Collection
-    {
-        $request = new $class;
-
-        return collect($request->rules())
-            ->map(fn ($value) => (is_string($value)) ? explode('|', $value) : $value);
-    }
-
-    /**
-     * @param  class-string  $class
-     */
     public function getPropertyTypeFromRequestClass(string $class): PropertyType
     {
         return $class::$propertyType ?? PropertyType::Body;
@@ -123,6 +112,44 @@ class FormRequestSchemaResolver
         return $properties
             ->filter(fn ($value, $key) => ! Str::contains($key, '.'))
             ->merge($nestedProperties);
+    }
+
+    public function resolveNestedRule(string $name, NestedRules|array $rules): ?Property
+    {
+        if ($rules instanceof NestedRules) {
+            return null;
+        }
+
+        $nestedName = Str::after($name, '.');
+        $isCollection = Str::startsWith($nestedName, '*');
+
+        if ($isCollection) {
+            $nestedName = Str::after($nestedName, '.');
+        }
+
+        return $this->resolvePropertyFromRules($nestedName, $rules);
+    }
+
+    public function parseSize(array $rules): ?string
+    {
+        $sizeRule = collect($rules)->first(fn ($r) => is_string($r) && Str::contains($r, 'size'));
+
+        if (is_null($sizeRule)) {
+            return null;
+        }
+
+        return Str::after($sizeRule, ':');
+    }
+
+    /**
+     * @param  class-string  $class
+     */
+    private function getRulesFromRequestClass(string $class): Collection
+    {
+        $request = new $class();
+
+        return collect($request->rules())
+            ->map(fn ($value) => (is_string($value)) ? explode('|', $value) : $value);
     }
 
     private function resolvePropertyFromRules(
@@ -198,22 +225,6 @@ class FormRequestSchemaResolver
     private function isAcceptedEnumRule(array $rules): bool
     {
         return $this->rulesContains($rules, [AcceptedEnum::class]);
-    }
-
-    public function resolveNestedRule(string $name, NestedRules|array $rules): ?Property
-    {
-        if ($rules instanceof NestedRules) {
-            return null;
-        }
-
-        $nestedName = Str::after($name, '.');
-        $isCollection = Str::startsWith($nestedName, '*');
-
-        if ($isCollection) {
-            $nestedName = Str::after($nestedName, '.');
-        }
-
-        return $this->resolvePropertyFromRules($nestedName, $rules);
     }
 
     private function resolveArrayRule(string $name, array $rules, bool $required): ?Property
@@ -355,6 +366,7 @@ class FormRequestSchemaResolver
     private function parseBetween(array $rules): ?Collection
     {
         $betweenRule = collect($rules)->first(fn ($r) => is_string($r) && Str::contains($r, 'between'));
+
         if (is_null($betweenRule)) {
             return null;
         }
@@ -362,16 +374,6 @@ class FormRequestSchemaResolver
         return Str::of($betweenRule)
             ->after(':')
             ->explode(',');
-    }
-
-    public function parseSize(array $rules): ?string
-    {
-        $sizeRule = collect($rules)->first(fn ($r) => is_string($r) && Str::contains($r, 'size'));
-        if (is_null($sizeRule)) {
-            return null;
-        }
-
-        return Str::after($sizeRule, ':');
     }
 
     private function rulesContains(NestedRules|array $rules, array $contains): bool

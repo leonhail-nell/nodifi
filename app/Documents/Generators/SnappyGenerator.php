@@ -69,6 +69,11 @@ class SnappyGenerator implements PdfGeneratorInterface
         }
     }
 
+    public function supports(): PdfGenerator
+    {
+        return PdfGenerator::Snappy;
+    }
+
     private function renderTemplateToFile($file, string $template, array $data): string
     {
         if (! $this->view->exists($template)) {
@@ -85,10 +90,5 @@ class SnappyGenerator implements PdfGeneratorInterface
                 fwrite($file, $this->view->make($template, $data)->render());
             }
         );
-    }
-
-    public function supports(): PdfGenerator
-    {
-        return PdfGenerator::Snappy;
     }
 }

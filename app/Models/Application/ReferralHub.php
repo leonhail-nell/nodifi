@@ -53,13 +53,6 @@ class ReferralHub extends Model
         return $this->belongsTo(Group::class);
     }
 
-    protected function logoPath(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->group->logoPath()
-        );
-    }
-
     public function toggleAvailability(): self
     {
         $this->update([
@@ -99,5 +92,12 @@ class ReferralHub extends Model
                 $query->where('id', $group->id);
             });
         });
+    }
+
+    protected function logoPath(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->group->logoPath()
+        );
     }
 }

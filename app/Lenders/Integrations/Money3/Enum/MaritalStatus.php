@@ -40,11 +40,6 @@ class MaritalStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiMaritalStatus::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -55,5 +50,10 @@ class MaritalStatus extends Enum implements Nodifiable
             'separated' => 'Separated',
             'widowed' => 'Widowed',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiMaritalStatus::class;
     }
 }

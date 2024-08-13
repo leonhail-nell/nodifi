@@ -34,7 +34,7 @@ class Authorizer extends BaseAuthorizer
             $docsPath = config('api.docs.path');
             $message = config('api.messages.restrict-quote-read');
 
-            $message .= URL::to("$docsPath/resource-quotes");
+            $message .= URL::to("{$docsPath}/resource-quotes");
 
             $this->forbidden($message);
         }

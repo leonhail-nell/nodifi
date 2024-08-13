@@ -39,22 +39,6 @@ class LeadRelatedDataHelpers
         return $name;
     }
 
-    private static function getName($array, $kindId, $kindName = null)
-    {
-        foreach ($array as $item) {
-            if ($item['id'] != $kindId) {
-                if (! empty($item['children'])) {
-                    $kindName = self::getName($item['children'], $kindId, $kindName);
-                }
-            } else {
-                $kindName = $item['name'];
-                break;
-            }
-        }
-
-        return $kindName;
-    }
-
     public static function getParentChildKind($resource, $kindId, $isMostParent = false)
     {
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\kinds.json' : self::CONFIG_PATH_LINUX.'/kinds.json';
@@ -76,31 +60,6 @@ class LeadRelatedDataHelpers
         $child = ($kind['child']) ?? '';
 
         return [$parent, $child];
-    }
-
-    private static function getChildren($children, $kindId, $isMostParent, $kindName = null, $parent = null, $kindWithNoChild = true, $parents = [])
-    {
-        foreach ($children as $item) {
-            if ($item['id'] != $kindId) {
-                if (! empty($item['children'])) {
-                    if ($isMostParent) {
-                        array_push($parents, $item['name']);
-                    }
-                    $kindName = self::getChildren($item['children'], $kindId, $isMostParent, $kindName, $item['name'], false, $parents);
-                }
-            } else {
-                if ($kindWithNoChild) {
-                    $kindName = $item['name'];
-                } else {
-                    $kindName['parent'] = (empty($parents)) ? $parent : $parents;
-                    $kindName['child'] = $item['name'];
-                }
-
-                break;
-            }
-        }
-
-        return $kindName;
     }
 
     public static function getMostParentKindName($resource, $kindId)
@@ -138,57 +97,6 @@ class LeadRelatedDataHelpers
             'Purchase__c' => self::getTransformRecordType($name, $subName),
             default => $name,
         }) ?: null;
-    }
-
-    private static function getTransformRecordType($name, $subName, $is_null = false)
-    {
-        $recordType = null;
-
-        switch ($name) {
-            case 'Motor Vehicle':
-            case 'Agricultural Machinery':
-            case 'Yellow Goods':
-                $recordType = $name;
-                break;
-
-            case 'Heavy Vehicles':
-                $recordType = 'Vehicle - Heavy';
-                break;
-
-            case 'Marine Engine':
-                $recordType = 'Marine - Engine';
-                break;
-
-            case 'Other Equipment':
-                $recordType = 'Other Serial Numbered Asset';
-                break;
-
-            case 'Motorbike (Road Registered)':
-            case 'Trail Bike (Unregistered)':
-            case 'Motorhome':
-            case 'Other Leisure':
-                $recordType = 'Vehicle - Leisure';
-                break;
-
-            case 'Caravan':
-            case 'Camper Trailer':
-            case 'Horse Float':
-            case 'Light Trailer':
-                $recordType = 'Vehicle - Light Trailer';
-                break;
-
-            case 'Boat (Trailered)':
-            case 'Boat (Moared)':
-            case 'Jetski':
-                $recordType = 'Marine - Vessel';
-                break;
-
-            default:
-                $recordType = (! $is_null) ? self::getTransformRecordType($subName, true) : '';
-                break;
-        }
-
-        return $recordType;
     }
 
     public static function getRelatedRelationshipId($array_search, $relationship, $resource)
@@ -273,19 +181,27 @@ class LeadRelatedDataHelpers
     public static function getBusinessRoleRecordType($role, $loan_type, $child_parts)
     {
         $record_type = '';
+
         if ($role == 'Applicant') {
             switch ($loan_type) {
                 case 'Company':
                     $record_type = 'Applicant - Company';
+
                     break;
+
                 case 'Partnership':
                     $record_type = 'Applicant - Partnership';
+
                     break;
+
                 case 'Trust':
                     $record_type = 'Applicant - Trust';
+
                     break;
+
                 default:
                     $record_type = 'Applicant - Sole Trader';
+
                     break;
             }
         }
@@ -294,10 +210,13 @@ class LeadRelatedDataHelpers
             switch ($loan_type) {
                 case 'Company':
                     $record_type = 'Guarantor - Commercial - Company';
+
                     break;
+
                 default:
                 case 'Trust':
                     $record_type = 'Guarantor - Commercial - Trust';
+
                     break;
             }
         }
@@ -306,9 +225,12 @@ class LeadRelatedDataHelpers
             switch ($loan_type) {
                 case 'Company':
                     $record_type = 'Partner - Company';
+
                     break;
+
                 case 'Trust':
                     $record_type = 'Partner - Trust';
+
                     // no break
                 default:
                     break;
@@ -327,14 +249,17 @@ class LeadRelatedDataHelpers
             switch ($role) {
                 case 'Non-Borrowing Spouse':
                     $record_type = 'Non-Borrowing Spouse';
+
                     break;
 
                 case 'Director':
                     $record_type = 'Company Director';
+
                     break;
 
                 case 'Purchaser - Sourcing':
                     $record_type = 'Purchaser - Sourcing';
+
                     break;
 
                 default:
@@ -355,34 +280,42 @@ class LeadRelatedDataHelpers
         switch ($role) {
             case 'Guarantor':
                 $record_type = 'Guarantor - Commercial - Individual';
+
                 break;
 
             case 'Beneficial Owner':
                 $record_type = 'Beneficial Owner - Individual';
+
                 break;
 
             case 'Partner':
                 $record_type = 'Partner - Individual';
+
                 break;
 
             case 'Non-Borrowing Spouse':
                 $record_type = 'Non-Borrowing Spouse';
+
                 break;
 
             case 'Director':
                 $record_type = 'Company Director';
+
                 break;
 
             case 'Purchaser - Sourcing':
                 $record_type = 'Purchaser - Sourcing';
+
                 break;
 
             case 'Applicant':
                 $record_type = 'Applicant - Individual';
+
                 break;
 
             case 'Trustee':
                 $record_type = 'Trustee - Individual';
+
                 break;
 
             default:
@@ -428,6 +361,7 @@ class LeadRelatedDataHelpers
                 $attributes = $value['attributes'];
 
                 $relationships = $value['relationships'];
+
                 if ($attributes['occupancy-situation'] == 'Current') {
                     $related_person = $value['relationships']['person']['data']['id'];
 
@@ -453,9 +387,12 @@ class LeadRelatedDataHelpers
             case 'Non-Borrowing Spouse':
             case 'Spouse':
                 $record_type = 'Spouse';
+
                 break;
+
             default:
                 $record_type = 'Business Relationship';
+
                 break;
         }
 
@@ -467,9 +404,12 @@ class LeadRelatedDataHelpers
         switch ($channel) {
             case 'OLOANS':
                 return 'Positive';
+
                 break;
+
             default:
                 return 'Nodifi';
+
                 break;
         }
     }
@@ -535,19 +475,26 @@ class LeadRelatedDataHelpers
                 case 'Motorbike (Road Registered)':
                 case 'Motorhome':
                     $lead_purpose = 'Bike Loan';
+
                     break;
+
                 case 'Caravan':
                 case 'Camper Trailer':
                     $lead_purpose = 'Caravan Loan';
+
                     break;
+
                 case 'Boat (Trailered)':
                 case 'Boat (Moared)':
                 case 'Jetski':
                 case 'Marine Engine':
                     $lead_purpose = 'Boat Loan';
+
                     break;
+
                 default:
                     $lead_purpose = 'Other Loan';
+
                     break;
             }
 
@@ -640,7 +587,7 @@ class LeadRelatedDataHelpers
                     $addresses_arr[$ky] = $at;
                 }
 
-                $salesforce = new SalesforceDataController;
+                $salesforce = new SalesforceDataController();
                 $sf_address_id = $salesforce::fetchAddress($addresses_arr);
 
                 if (empty($sf_address_id)) {
@@ -664,17 +611,6 @@ class LeadRelatedDataHelpers
         }
 
         return $address_list;
-    }
-
-    public function flatOccupancies($occupancies)
-    {
-        if ($occupancies) {
-            $array = array_map(function ($arr) {
-                return $arr['id'];
-            }, $occupancies);
-
-            return $array;
-        }
     }
 
     public static function getAssetSubAssetType($parent_kind, $child_kind, $mostParent)
@@ -702,6 +638,7 @@ class LeadRelatedDataHelpers
         if (is_null($application)) {
             return;
         }
+
         if ($application->isGuest()) {
             return [];
         }
@@ -712,7 +649,7 @@ class LeadRelatedDataHelpers
         //* get application group
         $group = $application->group;
 
-        $salesforce = new SalesforceDataController;
+        $salesforce = new SalesforceDataController();
         $introducer = $salesforce->fetchBrokerContactById($owner);
 
         if (! is_null($group) && $sfObject != 'Case') {
@@ -729,6 +666,7 @@ class LeadRelatedDataHelpers
         $array[$key] = $introducer[0]->Id ?? null;
         $array['Referral_Partner__c'] = $introducer[0]->Partner__c ?? null;
         $array['Partner_Group__c'] = $introducer[0]->Partner__r->Partner_Parent__c ?? null;
+
         if ($sfObject != 'Case') {
             $array['Nod_Group__c'] = $salesfcGroup ?? null;
         }
@@ -759,7 +697,7 @@ class LeadRelatedDataHelpers
     public static function getIntroducerOLD($username, $isSupport = false, $sf_object = 'Leads')
     {
         // $username = "NODI.055576";
-        $salesforce = new SalesforceDataController;
+        $salesforce = new SalesforceDataController();
         $broker = $salesforce->fetchBrokerContactById($username);
 
         if ($broker != null) {
@@ -775,6 +713,7 @@ class LeadRelatedDataHelpers
                 ];
             } else {
                 $parent_partner = '';
+
                 if (isset($broker[0]->Partner__r->Partner_Parent__c)) {
                     $parent_partner = $broker[0]->Partner__r->Partner_Parent__c;
                 }
@@ -828,8 +767,120 @@ class LeadRelatedDataHelpers
                 Form::myCrmTickFlick()->value,
                 Form::nodifiCx()->value,
             ])->isNotEmpty()
-            || boolval($application->tnf)
-            || boolval($application->hybrid_tnf)
+            || (bool) ($application->tnf)
+            || (bool) ($application->hybrid_tnf)
         ) ? 'Lead' : 'Full Application';
+    }
+
+    private static function getName($array, $kindId, $kindName = null)
+    {
+        foreach ($array as $item) {
+            if ($item['id'] != $kindId) {
+                if (! empty($item['children'])) {
+                    $kindName = self::getName($item['children'], $kindId, $kindName);
+                }
+            } else {
+                $kindName = $item['name'];
+
+                break;
+            }
+        }
+
+        return $kindName;
+    }
+
+    private static function getChildren($children, $kindId, $isMostParent, $kindName = null, $parent = null, $kindWithNoChild = true, $parents = [])
+    {
+        foreach ($children as $item) {
+            if ($item['id'] != $kindId) {
+                if (! empty($item['children'])) {
+                    if ($isMostParent) {
+                        array_push($parents, $item['name']);
+                    }
+                    $kindName = self::getChildren($item['children'], $kindId, $isMostParent, $kindName, $item['name'], false, $parents);
+                }
+            } else {
+                if ($kindWithNoChild) {
+                    $kindName = $item['name'];
+                } else {
+                    $kindName['parent'] = (empty($parents)) ? $parent : $parents;
+                    $kindName['child'] = $item['name'];
+                }
+
+                break;
+            }
+        }
+
+        return $kindName;
+    }
+
+    private static function getTransformRecordType($name, $subName, $is_null = false)
+    {
+        $recordType = null;
+
+        switch ($name) {
+            case 'Motor Vehicle':
+            case 'Agricultural Machinery':
+            case 'Yellow Goods':
+                $recordType = $name;
+
+                break;
+
+            case 'Heavy Vehicles':
+                $recordType = 'Vehicle - Heavy';
+
+                break;
+
+            case 'Marine Engine':
+                $recordType = 'Marine - Engine';
+
+                break;
+
+            case 'Other Equipment':
+                $recordType = 'Other Serial Numbered Asset';
+
+                break;
+
+            case 'Motorbike (Road Registered)':
+            case 'Trail Bike (Unregistered)':
+            case 'Motorhome':
+            case 'Other Leisure':
+                $recordType = 'Vehicle - Leisure';
+
+                break;
+
+            case 'Caravan':
+            case 'Camper Trailer':
+            case 'Horse Float':
+            case 'Light Trailer':
+                $recordType = 'Vehicle - Light Trailer';
+
+                break;
+
+            case 'Boat (Trailered)':
+            case 'Boat (Moared)':
+            case 'Jetski':
+                $recordType = 'Marine - Vessel';
+
+                break;
+
+            default:
+                $recordType = (! $is_null) ? self::getTransformRecordType($subName, true) : '';
+
+                break;
+        }
+
+        return $recordType;
+    }
+
+    public function flatOccupancies($occupancies)
+    {
+        if ($occupancies) {
+            $array = array_map(function ($arr) {
+                return $arr['id'];
+            }, $occupancies);
+
+            return $array;
+        }
     }
 }

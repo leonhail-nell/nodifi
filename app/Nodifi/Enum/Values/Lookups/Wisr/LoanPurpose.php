@@ -55,15 +55,6 @@ class LoanPurpose extends Enum implements Nodifiable
 {
     use MapsToLender;
 
-    protected static function labels(): array
-    {
-        return [
-            'homeImprovements' => 'home-improvements',
-            'gapFinance' => 'gap-finance',
-            'homeContents' => 'home-contents',
-        ];
-    }
-
     public static function map(): array
     {
         return [
@@ -84,9 +75,13 @@ class LoanPurpose extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
+    protected static function labels(): array
     {
-        return PersonalLoanReason::class;
+        return [
+            'homeImprovements' => 'home-improvements',
+            'gapFinance' => 'gap-finance',
+            'homeContents' => 'home-contents',
+        ];
     }
 
     protected static function values(): array
@@ -96,5 +91,10 @@ class LoanPurpose extends Enum implements Nodifiable
             'gapFinance' => 'gap-finance',
             'homeContents' => 'home-contents',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return PersonalLoanReason::class;
     }
 }

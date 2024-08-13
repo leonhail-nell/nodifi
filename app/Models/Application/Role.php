@@ -49,13 +49,13 @@ class Role extends Model
         ];
     }
 
-    public function getCasts()
-    {
-        return $this->casts;
-    }
-
     public static function foreignKeyName()
     {
         return Role::FOREIGN_KEY_NAME;
+    }
+
+    public function getCasts()
+    {
+        return $this->casts;
     }
 }

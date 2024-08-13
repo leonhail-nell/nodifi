@@ -88,6 +88,21 @@ class LixiPackage
         return ! blank(data_get($this->package, $key));
     }
 
+    public function isTickNFlick(): bool
+    {
+        return $this->package->content->application->salesChannel?->introducer instanceof Introducer;
+    }
+
+    public function getBroker(): PackageBroker
+    {
+        return new PackageBroker([
+            'email' => match (true) {
+                $this->isTickNFlick() => $this->package->content->application->salesChannel->introducer->introducerID,
+                default => $this->package->content->application->salesChannel->loanWriter->contact->email,
+            },
+        ]);
+    }
+
     /**
      * Recursively search the Lixi package content for an object identified by
      * $needle. Returns an array of resource paths in dot-notation keyed by
@@ -118,20 +133,5 @@ class LixiPackage
         }
 
         return $references;
-    }
-
-    public function isTickNFlick(): bool
-    {
-        return $this->package->content->application->salesChannel?->introducer instanceof Introducer;
-    }
-
-    public function getBroker(): PackageBroker
-    {
-        return new PackageBroker([
-            'email' => match (true) {
-                $this->isTickNFlick() => $this->package->content->application->salesChannel->introducer->introducerID,
-                default => $this->package->content->application->salesChannel->loanWriter->contact->email,
-            },
-        ]);
     }
 }

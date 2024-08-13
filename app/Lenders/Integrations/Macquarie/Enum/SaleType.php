@@ -36,11 +36,6 @@ class SaleType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiSaleType::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -51,5 +46,10 @@ class SaleType extends BaseEnum implements Nodifiable
             'refinanceOther' => 'REFINANCE_OTHER',
             'saleAndBuyback' => 'SALE_AND_BUYBACK',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiSaleType::class;
     }
 }

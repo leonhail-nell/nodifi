@@ -15,6 +15,16 @@ class AddressDetailsRequest extends FormRequest implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;
 
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(
+            class_basename(static::class),
+            function (PropertiesBuilder $builder) {
+                $builder->body('placeId')->string()->example('713fb4d32d06149d1b66f3c7a97a8efcd22b9c73')->required();
+            }
+        );
+    }
+
     public function authorize()
     {
         return true;
@@ -28,15 +38,5 @@ class AddressDetailsRequest extends FormRequest implements HasOpenApiSchema
                 'required',
             ],
         ];
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(
-            class_basename(static::class),
-            function (PropertiesBuilder $builder) {
-                $builder->body('placeId')->string()->example('713fb4d32d06149d1b66f3c7a97a8efcd22b9c73')->required();
-            }
-        );
     }
 }

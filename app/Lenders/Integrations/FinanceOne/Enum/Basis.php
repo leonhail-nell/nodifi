@@ -38,11 +38,6 @@ class Basis extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return EmploymentJobStatus::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -52,5 +47,10 @@ class Basis extends Enum implements Nodifiable
             'fullTime' => 'full_time',
             'partTime' => 'part_time',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return EmploymentJobStatus::class;
     }
 }

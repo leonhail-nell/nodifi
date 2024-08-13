@@ -30,7 +30,7 @@ final class Watercraft extends DataTransferObject
             'make' => $purchase->make,
             'model' => $purchase->model,
             'year' => $purchase->year_of_manufacture,
-            'isUnderFinance' => boolval($purchase->payout_amount > 0),
+            'isUnderFinance' => (bool) ($purchase->payout_amount > 0),
             'hin' => $purchase->hin,
         ]);
     }

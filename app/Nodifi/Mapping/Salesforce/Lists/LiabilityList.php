@@ -36,7 +36,7 @@ class LiabilityList
                             'type' => 'Liability1__c',
                         ],
                         'relationships' => Helpers::getRelFoLinks($relationships, $fo_resource),
-                        'Liability_External_ID__c' => "levin-$levin-Liability1__c-$count",
+                        'Liability_External_ID__c' => "levin-{$levin}-Liability1__c-{$count}",
                         'RecordTypeId' => Helpers::getRecordTypeId('Liability1__c', $parent_kind),
                         'Liability_Type__c' => $child_kind,
                         'Description_Other__c' => $attributes['description-other'],
@@ -52,7 +52,7 @@ class LiabilityList
                         'Interest_Rate__c' => $attributes['interest-rate'],
                         'End_Date__c' => $attributes['end-date'],
                         'h_FO_Share_Role_IDs__c' => Helpers::getRoleBelongsToFO($accounts, $role_list),
-                        'Application1__c' => "levin-$levin-Application__c-0",
+                        'Application1__c' => "levin-{$levin}-Application__c-0",
                         'h_Auto_Create_FO_Share__c' => true,
                     ];
 

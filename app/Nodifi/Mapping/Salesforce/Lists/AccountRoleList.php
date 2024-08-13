@@ -68,6 +68,7 @@ class AccountRoleList
 
                     $y = 1;
                     $part_key = 0;
+
                     while ($y <= count($relationships['parent-parts']['data'])) {
                         $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
 
@@ -87,6 +88,7 @@ class AccountRoleList
 
                     $y = 1;
                     $part_key = 0;
+
                     while ($y <= count($relationships['parent-parts']['data'])) {
                         $parent_part = $relationships['parent-parts']['data'][$part_key]['id'];
                         $child_part = $relationships['child-parts']['data'];
@@ -124,7 +126,7 @@ class AccountRoleList
             'attributes' => [
                 'type' => 'Account',
             ],
-            'Account_External_Id__c' => "levin-$this->levin-Account-$count",
+            'Account_External_Id__c' => "levin-{$this->levin}-Account-{$count}",
             // "Name"                              =>      $attributes['first-name'] . ' ' . $attributes['last-name'],
             'RecordTypeId' => Helpers::getRecordTypeId('Account', 'nm: '.$account_type),
             'Gender1__pc' => $attributes['gender'],
@@ -141,13 +143,13 @@ class AccountRoleList
     {
         $related_kind = $relationships['kind']['data']['id'];
         $account_type = Helpers::getKindName('Business', $related_kind);
-        $salesforce = new SalesforceDataController;
+        $salesforce = new SalesforceDataController();
 
         return [
             'attributes' => [
                 'type' => 'Account',
             ],
-            'Account_External_Id__c' => "levin-$this->levin-Account-$count",
+            'Account_External_Id__c' => "levin-{$this->levin}-Account-{$count}",
             'Name' => $attributes['business-legal-name'],
             'RecordTypeId' => Helpers::getRecordTypeId('Account', 'nm: '.$account_type),
             'Business_Legal_Name__c' => $attributes['business-legal-name'],
@@ -174,10 +176,10 @@ class AccountRoleList
                 'type' => 'Role__c',
             ],
             'id' => $id,
-            'Role_External_Id__c' => "levin-$this->levin-Role__c-$role_count",
-            'Application__c' => "levin-$this->levin-Application__c-0",
+            'Role_External_Id__c' => "levin-{$this->levin}-Role__c-{$role_count}",
+            'Application__c' => "levin-{$this->levin}-Application__c-0",
             'RecordTypeId' => Helpers::getPeopleRoleRecordType($role_type),
-            'Account__c' => "levin-$this->levin-Account-$count",
+            'Account__c' => "levin-{$this->levin}-Account-{$count}",
             'Role_Type__c' => Helpers::getRoleType($role_type, $this->primary_role, $id),
             'Mobile_Phone__c' => $attributes['mobile-phone'],
             'Other_Phone__c' => $attributes['other-phone'],
@@ -217,11 +219,11 @@ class AccountRoleList
                 'type' => 'Role__c',
             ],
             'id' => $id,
-            'Role_External_Id__c' => "levin-$this->levin-Role__c-$role_count",
+            'Role_External_Id__c' => "levin-{$this->levin}-Role__c-{$role_count}",
             'RecordTypeId' => Helpers::getBusinessRoleRecordType($role_type, $business_type, $child_part),
-            'Account__c' => "levin-$this->levin-Account-$count",
+            'Account__c' => "levin-{$this->levin}-Account-{$count}",
             'Role_Type__c' => Helpers::getRoleType($role_type, $this->primary_role, $id),
-            'Application__c' => "levin-$this->levin-Application__c-0",
+            'Application__c' => "levin-{$this->levin}-Application__c-0",
             'Business_Legal_Name__c' => $attributes['business-legal-name'],
             'Business_ABN__c' => $attributes['abn-number'],
             'Business_ACN__c' => $attributes['acn-number'],

@@ -27,7 +27,7 @@ class SimpleKycTreeReport
     {
         $url = $this->client->getApplicationData($lookup->external_reference)?->data?->weblinks?->tree;
 
-        abort_if(filter_var($url, FILTER_VALIDATE_URL) === false, 404, new NotFoundHttpException);
+        abort_if(filter_var($url, FILTER_VALIDATE_URL) === false, 404, new NotFoundHttpException());
 
         return $url;
     }

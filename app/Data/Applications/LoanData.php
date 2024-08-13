@@ -108,11 +108,11 @@ class LoanData extends Data
             $loan->payout_expiry ?: null,
             MoneyData::from($loan->actual_payout_amount),
             MoneyData::from($loan->actual_other_bank_fees),
-            boolval($loan->origination_fee_financed),
-            boolval($loan->risk_fee_financed),
-            boolval($loan->ppsr_fee_financed),
-            boolval($loan->other_bank_fees_financed),
-            boolval($loan->bank_fees_financed),
+            (bool) ($loan->origination_fee_financed),
+            (bool) ($loan->risk_fee_financed),
+            (bool) ($loan->ppsr_fee_financed),
+            (bool) ($loan->other_bank_fees_financed),
+            (bool) ($loan->bank_fees_financed),
         );
     }
 }

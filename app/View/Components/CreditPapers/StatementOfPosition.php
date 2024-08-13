@@ -22,7 +22,7 @@ class StatementOfPosition extends Component
     {
         return view('components.credit-papers.statement-of-position', [
             'input' => $this->input,
-            'output' => (new StatementOfPositionCalculator)->__invoke($this->input),
+            'output' => (new StatementOfPositionCalculator())->__invoke($this->input),
             'calculatorId' => $this->calculatorId ?: '',
             'calculatorName' => $this->calculatorName ?: 'Calculator',
             'logoPath' => $this->logoPath ?: '',

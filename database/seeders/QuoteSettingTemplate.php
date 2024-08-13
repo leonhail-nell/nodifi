@@ -17,9 +17,11 @@ class QuoteSettingTemplate extends Seeder
         $defaultValues = config('quotesetting.templates');
         $cnt = 0;
         $users = $this->getAllUsersDoesntHaveTemplate();
+
         foreach ($users as $user) {
             foreach ($defaultValues as $type => $res) {
-                $quoteSetting = new QuoteSetting;
+                $quoteSetting = new QuoteSetting();
+
                 foreach ($res as $field => $val) {
                     $quoteSetting->$field = $val;
                 }

@@ -79,6 +79,7 @@ class ConvertToApplication
 
         $person->incomes()->save($income);
         $person->occupancies()->save($occupancy);
+
         if ($this->shouldAddRequestUserToApplication($quoteSetting)) {
             $application->users()->save($this->request->user());
         }

@@ -27,16 +27,16 @@ class BikeType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiPurchase::class;
-    }
-
     protected static function values(): array
     {
         return [
             'onRoad' => 'On-Road',
             'offRoad' => 'Off-Road',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiPurchase::class;
     }
 }

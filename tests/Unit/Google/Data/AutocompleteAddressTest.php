@@ -131,6 +131,7 @@ dataset('streetNumberAddressComponentProvider', function () {
         ]),
         'Unit 1/1234',
     ];
+
     yield 'premise_level' => [
         fn () => new DataCollection(AddressComponent::class, [
             AddressComponent::from([
@@ -148,6 +149,7 @@ dataset('streetNumberAddressComponentProvider', function () {
         ]),
         'Level 200/99',
     ];
+
     yield 'default_premise' => [
         fn () => new DataCollection(AddressComponent::class, [
             AddressComponent::from([
@@ -165,6 +167,7 @@ dataset('streetNumberAddressComponentProvider', function () {
         ]),
         '4/29',
     ];
+
     yield 'street_number' => [
         fn () => new DataCollection(AddressComponent::class, [
             AddressComponent::from([
@@ -176,6 +179,7 @@ dataset('streetNumberAddressComponentProvider', function () {
         ]),
         '1234',
     ];
+
     yield 'street_number_with_suffix' => [
         fn () => new DataCollection(AddressComponent::class, [
             AddressComponent::from([
@@ -187,6 +191,7 @@ dataset('streetNumberAddressComponentProvider', function () {
         ]),
         '1b',
     ];
+
     yield 'street_number_range_with_prefix' => [
         fn () => new DataCollection(AddressComponent::class, [
             AddressComponent::from([
@@ -204,6 +209,7 @@ dataset('streetNumberAddressComponentProvider', function () {
         ]),
         '3/14-21',
     ];
+
     yield 'street_corner' => [
         fn () => new DataCollection(AddressComponent::class, [
             AddressComponent::from([
@@ -228,6 +234,7 @@ dataset('routeAddressComponentProvider', function () {
         'Marion',
         'Road',
     ];
+
     yield 'basic_route_steet' => [
         fn () => AddressComponent::from([
             'longText' => 'Random Street',
@@ -282,6 +289,7 @@ dataset('routeAddressComponentProvider', function () {
         'Super Long Name Before End North',
         'Place',
     ];
+
     yield 'long_street_name_route_with_dual_suffix' => [
         fn () => AddressComponent::from([
             'longText' => 'Super Long Name Before End North Street North West',
@@ -304,6 +312,7 @@ dataset('postalCodeAddressComponentProvider', function () {
         ]),
         '5000',
     ];
+
     yield 'postal_code_alphanumeric' => [
         fn () => AddressComponent::from([
             'longText' => 'S1V2SY',
@@ -333,6 +342,7 @@ dataset('suburbAddressComponentProvider', function () {
         ]),
         'Netley',
     ];
+
     yield 'sub_locality_new_zealand' => [
         fn () => new DataCollection(AddressComponent::class, [
             AddressComponent::from([
@@ -414,6 +424,7 @@ dataset('countryAddressComponentProvider', function () {
         ]),
         'Australia',
     ];
+
     yield 'country_new_zealand' => [
         fn () => AddressComponent::from([
             'longText' => 'New Zealand',

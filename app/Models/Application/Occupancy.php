@@ -69,6 +69,11 @@ class Occupancy extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return Occupancy::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -108,11 +113,6 @@ class Occupancy extends Model
     public function person(): BelongsTo
     {
         return $this->belongsTo(Person::class);
-    }
-
-    public static function foreignKeyName()
-    {
-        return Occupancy::FOREIGN_KEY_NAME;
     }
 
     public function isCurrent(): bool
@@ -178,16 +178,6 @@ class Occupancy extends Model
         ]);
     }
 
-    protected function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value, array $attributes): LenderOccupancy => LenderOccupancy::fromLenderField($attributes),
-            set: fn (LenderOccupancy|array|null $value) => [
-                'lender' => $value ? json_encode((array) $value) : $value,
-            ]
-        );
-    }
-
     public function isOutsideAustalia(): bool
     {
         return State::tryFrom($this->address?->state)?->value === State::outsideAustralia()->value;
@@ -197,6 +187,16 @@ class Occupancy extends Model
     {
         return Attribute::make(
             get: fn ($value) => (int) round(Date::parse($this->end_date)->floatDiffInMonths(Date::parse($this->start_date)))
+        );
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes): LenderOccupancy => LenderOccupancy::fromLenderField($attributes),
+            set: fn (LenderOccupancy|array|null $value) => [
+                'lender' => $value ? json_encode((array) $value) : $value,
+            ]
         );
     }
 }

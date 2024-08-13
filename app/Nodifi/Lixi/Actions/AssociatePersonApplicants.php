@@ -76,7 +76,9 @@ class AssociatePersonApplicants extends LixiAction
     {
         switch (true) {
             case $key === 0: return PartKind::applicant();
+
             case $key === 1: return PartKind::nonBorrowingSpouse();
+
             default: return null;
         }
     }

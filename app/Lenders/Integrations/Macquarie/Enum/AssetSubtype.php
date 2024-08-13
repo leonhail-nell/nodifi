@@ -45,11 +45,6 @@ class AssetSubtype extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return PurchaseKind::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -62,5 +57,10 @@ class AssetSubtype extends BaseEnum implements Nodifiable
             'motovUtilitiesVansAu' => 'MOTOV_UTILITIES_&_VANS_AU',
             'motovUtilitiesVansCmAu' => 'MOTOV_UTILITIES_&_VANS_CM_AU',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return PurchaseKind::class;
     }
 }

@@ -28,18 +28,18 @@ class LoginTest extends TenantedDuskTestCase
     {
         $this->browse(function (Browser $browser) {
             $browser
-                ->visit(new LoginPage)
+                ->visit(new LoginPage())
                 ->doLoginForm('admin.testing', 'password')
                 ->assertSee('These credentials do not match our records.')
                 ->doLoginForm('admin.testing', '')
                 ->assertSee('The password field is required.')
                 ->doLoginForm()
-                ->on(new HomePage)
+                ->on(new HomePage())
                 ->pause(1000) // Wait for the frontend to select a default group.
-                ->within(new TopBar, fn (Browser $browser) => $browser
+                ->within(new TopBar(), fn (Browser $browser) => $browser
                     ->clickLogoutButton()
                 )
-                ->on(new LoginPage);
+                ->on(new LoginPage());
         });
     }
 
@@ -50,9 +50,9 @@ class LoginTest extends TenantedDuskTestCase
     {
         $this->browse(function (Browser $browser) {
             $browser
-                ->visit(new LoginPage)
+                ->visit(new LoginPage())
                 ->clickForgotPasswordButton()
-                ->on(new ForgotPasswordPage)
+                ->on(new ForgotPasswordPage())
                 ->doForgotPasswordForm('asdf')
                 ->assertSee('The email must be a valid email address.')
                 ->doForgotPasswordForm()
@@ -73,9 +73,9 @@ class LoginTest extends TenantedDuskTestCase
                 ->doPasswordResetForm('testing.admin@nodifi.com.au', 'EvenCoolerPass23$', 'EvenCoolerPass22$')
                 ->assertSee('The password confirmation does not match.')
                 ->doPasswordResetForm('testing.admin@nodifi.com.au', 'EvenCoolerPass23$', 'EvenCoolerPass23$')
-                ->on(new LoginPage)
+                ->on(new LoginPage())
                 ->doLoginForm('testing.admin', 'EvenCoolerPass23$')
-                ->on(new HomePage);
+                ->on(new HomePage());
         });
     }
 }

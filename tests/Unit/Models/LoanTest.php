@@ -377,13 +377,17 @@ it('will not add field amount to total_amount_financed if _financed field is fal
 
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];
+
     yield 'zero' => [0, 1000];
+
     yield 'set value' => [1500, 1500];
 });
 
 dataset('loanTypeProvider', function () {
     yield 'Asset Finance' => ['Asset Finance'];
+
     yield 'Property Finance' => ['Property Finance'];
+
     yield 'Novated Lease' => ['Novated Lease'];
 });
 

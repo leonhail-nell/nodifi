@@ -47,7 +47,7 @@ it('authorises the endpoint', function () {
         ],
     ]);
 
-    postJson(route('api.v2.equifax-reports.ppsr'), (new FakePpsrRequest)->all(),
+    postJson(route('api.v2.equifax-reports.ppsr'), (new FakePpsrRequest())->all(),
         $this->authenticateAs($this->user)
     )->assertForbidden();
 });

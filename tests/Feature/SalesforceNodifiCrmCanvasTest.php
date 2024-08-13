@@ -177,6 +177,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ]))
             ->assertRedirect('some-url-goes-here?passed_parameter=yes&embed=salesforce');
     }
+
     private function signPayload(string $payload)
     {
         $secret = config('services.salesforce_nodificrm.canvas_secret');

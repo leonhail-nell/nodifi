@@ -30,15 +30,15 @@ class OtherExpensesLiabilities extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiResidentialSituation::class;
-    }
-
     protected static function values(): array
     {
         return [
             'housing' => 'Housing',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiResidentialSituation::class;
     }
 }

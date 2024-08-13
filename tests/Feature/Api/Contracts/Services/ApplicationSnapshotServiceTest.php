@@ -7,6 +7,14 @@ use Tests\TenantedTestCase;
 
 class ApplicationSnapshotServiceTest extends TenantedTestCase
 {
+    public static function commercialAppTypeProvider(): array
+    {
+        return [
+            'PAYG Chattel Mortgage' => ['2-5'],
+            'Sole Trader' => ['2-6'],
+        ];
+    }
+
     /** @test */
     public function it_can_get_the_snapshot_info_with_finance_position_for_a_consumer_loan_app(): void
     {
@@ -62,13 +70,5 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
             ->assertJsonSchema('schemas/services/application-snapshot-commercial-individual-sole-trader.json');
-    }
-
-    public static function commercialAppTypeProvider(): array
-    {
-        return [
-            'PAYG Chattel Mortgage' => ['2-5'],
-            'Sole Trader' => ['2-6'],
-        ];
     }
 }

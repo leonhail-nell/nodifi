@@ -12,7 +12,7 @@ uses(TestCase::class)
     ->group('Data');
 
 it('creates from assister submissions', function ($attributes) {
-    $assisterSubmission = new AssisterSubmission;
+    $assisterSubmission = new AssisterSubmission();
     $assisterSubmission->forceFill($attributes);
     $assisterSubmission->setRelation('assister', Assister::make([
         'name' => 'foo',

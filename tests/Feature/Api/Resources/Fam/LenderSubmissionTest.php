@@ -14,6 +14,17 @@ final class LenderSubmissionTest extends SubmissionResources
 
     public string $submissionResource = 'lender-submissions';
 
+    public static function statusMessageProvider()
+    {
+        return [
+            'Lender Submission Successful' => ['Lender Submission Successful', 201],
+            'Lender Submission Failed' => ['Lender Submission Failed', 201],
+            'Lender Submission Dispatched' => ['Lender Submission Dispatched', 201],
+            "It's Complicated" => ["It's Complicated", 422],
+            'Null' => [null, 201],
+        ];
+    }
+
     /**
      * @test
      *
@@ -114,16 +125,5 @@ final class LenderSubmissionTest extends SubmissionResources
                 ],
             ])
             ->assertStatus($status);
-    }
-
-    public static function statusMessageProvider()
-    {
-        return [
-            'Lender Submission Successful' => ['Lender Submission Successful', 201],
-            'Lender Submission Failed' => ['Lender Submission Failed', 201],
-            'Lender Submission Dispatched' => ['Lender Submission Dispatched', 201],
-            "It's Complicated" => ["It's Complicated", 422],
-            'Null' => [null, 201],
-        ];
     }
 }

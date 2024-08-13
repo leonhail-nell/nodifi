@@ -51,6 +51,7 @@ class TenantsDelete extends Command
             $tenant = $this->tenancy->find($tenantOpt);
         } catch (Throwable $e) {
             Console::alert('Error: '.$e->getMessage());
+
             exit();
         }
 
@@ -102,21 +103,23 @@ class TenantsDelete extends Command
 
             if ($conn->connect_error) {
                 Console::alert('Database connection failed: '.$conn->connect_error);
+
                 exit();
             }
 
             // Drop database
 
-            $sql = "DROP DATABASE `$db`";
+            $sql = "DROP DATABASE `{$db}`";
+
             if ($conn->query($sql) === true) {
-                Console::success("Successfully dropped database $db.");
+                Console::success("Successfully dropped database {$db}.");
             } else {
                 Console::alert('Error dropping database: '.$conn->error);
             }
             $conn->close();
         } catch (\Exception $e) {
             $this->info('');
-            Console::alert("Error dropping database: $db");
+            Console::alert("Error dropping database: {$db}");
             Console::alert($e->getMessage());
         }
     }
@@ -128,6 +131,7 @@ class TenantsDelete extends Command
         $this->warn('');
         Console::alert('This tenant WILL be deleted');
         $this->line('id: '.$tenant->id);
+
         foreach ($tenant->domains as $domain) {
             $this->line('domain: '.$domain);
         }
@@ -142,6 +146,7 @@ class TenantsDelete extends Command
         $this->warn('');
         Console::alert('This tenant WILL be deleted');
         $this->line('id: '.$tenant->id);
+
         foreach ($tenant->domains as $domain) {
             $this->line('domain: '.$domain);
         }

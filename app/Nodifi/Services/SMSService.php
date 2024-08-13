@@ -12,6 +12,8 @@ class SMSService extends Service
 {
     const SENDER = 'Nodifi';
 
+    protected $name = 'send-sms';
+
     private $applicantName;
 
     private $applicantPhone;
@@ -19,8 +21,6 @@ class SMSService extends Service
     private $params;
 
     private $recordId;
-
-    protected $name = 'send-sms';
 
     public function runService()
     {
@@ -60,6 +60,7 @@ class SMSService extends Service
         if (isset($data['lead-id'])) {
             //* Get Lead records
             $this->recordId = $data['lead-id'];
+
             /** @var \App\Models\Application\Lead */
             $lead = Lead::findOrFail($data['lead-id']);
             $this->applicantName = $lead->person_1_first_name;

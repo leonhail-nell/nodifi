@@ -43,6 +43,7 @@ class ApplicationToUnbounceFileNote extends ApplicationData
                     unset($inc['updated-at']);
 
                     $label = $key;
+
                     if ($key == 'people') {
                         $label = 'PERSONAL DETAILS';
 
@@ -91,7 +92,7 @@ class ApplicationToUnbounceFileNote extends ApplicationData
 
             $title = ($fo == 'OCCUPANCIES') ? 'RESIDENCE' : $fo;
 
-            $str .= "$break<b>".$title.'</b><br>';
+            $str .= "{$break}<b>".$title.'</b><br>';
 
             foreach ($foData as $key => $data) {
                 if ($fo === 'PERSONAL DETAILS') {

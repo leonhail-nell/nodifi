@@ -50,16 +50,6 @@ class PrimaryIncome extends SubmitApplicationRequest
         ]);
     }
 
-    public function toArray(): array
-    {
-        return array_merge(parent::toArray(), [
-            'amount' => $this->amount->toInteger(),
-            'frequency' => (string) $this->frequency,
-            'partnerIncome' => $this->partnerIncome->toInteger(),
-            'type' => (string) $this->type,
-        ]);
-    }
-
     private static function netMonthlyAmount(Person $primaryPerson, ?Business $primaryBusiness): Money
     {
         if ($primaryBusiness) {
@@ -75,11 +65,21 @@ class PrimaryIncome extends SubmitApplicationRequest
             return 0;
         }
 
-        return intval($spouse->incomes->filter->isCurrent()->first()->gross_annual_income);
+        return (int) ($spouse->incomes->filter->isCurrent()->first()->gross_annual_income);
     }
 
     private static function getNonBorrowerSpouse(Application $application): ?Person
     {
         return $application->people->first->isNonBorrower();
+    }
+
+    public function toArray(): array
+    {
+        return array_merge(parent::toArray(), [
+            'amount' => $this->amount->toInteger(),
+            'frequency' => (string) $this->frequency,
+            'partnerIncome' => $this->partnerIncome->toInteger(),
+            'type' => (string) $this->type,
+        ]);
     }
 }

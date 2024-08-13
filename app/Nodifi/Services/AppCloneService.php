@@ -178,7 +178,7 @@ class AppCloneService extends Service
 
             $relResource = $this->getRelatedResource($parent->$relationship);
             $relModelClass = get_class($parent->$relationship()->getModel());
-            $relModelInstance = new $relModelClass;
+            $relModelInstance = new $relModelClass();
             $relResRelationships = $this->getRelationships($relModelInstance);
 
             foreach ($relResource as $resource) {

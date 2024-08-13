@@ -29,7 +29,7 @@ describe('apextree content tests', function () {
                 acn: ''
             ),
             children: new DataCollection(NodeData::class, []),
-            meta: new PartMetaData
+            meta: new PartMetaData()
         );
 
         $content = Content::fromNodeData($nodeData);
@@ -53,7 +53,7 @@ describe('apextree content tests', function () {
                 email: 'email@example.com'
             ),
             children: new DataCollection(NodeData::class, []),
-            meta: new PartMetaData
+            meta: new PartMetaData()
         );
 
         $content = Content::fromNodeData($nodeData);

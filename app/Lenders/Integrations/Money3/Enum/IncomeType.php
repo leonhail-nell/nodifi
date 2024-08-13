@@ -80,11 +80,6 @@ class IncomeType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiIncome::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -109,5 +104,10 @@ class IncomeType extends Enum implements Nodifiable
             'salary' => 'Salary',
             'selfEmployed' => 'Self Employed',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiIncome::class;
     }
 }

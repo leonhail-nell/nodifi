@@ -18,7 +18,7 @@ class SalesforceEventSubscriberNonQueue
         $sub = $event->assisterSub;
 
         if (blank($sub) && ! app()->isLocal()) {
-            abort(404, "Application[$application->id] does not have Sub");
+            abort(404, "Application[{$application->id}] does not have Sub");
         }
 
         $objectId = data_get($sub->external_data, 'sf-lead');
@@ -28,7 +28,7 @@ class SalesforceEventSubscriberNonQueue
             && is_null($SalesforceOppId)
             && ! app()->isLocal()
         ) {
-            abort(404, "Application[$application->id] - Sub[$sub->id] doesn't contain sf_lead or sf_scenario or sf_opportunity");
+            abort(404, "Application[{$application->id}] - Sub[{$sub->id}] doesn't contain sf_lead or sf_scenario or sf_opportunity");
         }
 
         // * Get SF Opp ID

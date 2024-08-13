@@ -41,6 +41,11 @@ class SendSMSRequest extends Request implements HasBody
         return '/sms/send';
     }
 
+    public function createDtoFromResponse(SaloonResponse $response): SmsMagicSendData
+    {
+        return SmsMagicSendData::fromSmsMagicSendResponse($response->json());
+    }
+
     protected function defaultBody(): array
     {
         return [
@@ -48,10 +53,5 @@ class SendSMSRequest extends Request implements HasBody
             'sms_text' => $this->message,
             'sender_id' => $this->smsSender,
         ];
-    }
-
-    public function createDtoFromResponse(SaloonResponse $response): SmsMagicSendData
-    {
-        return SmsMagicSendData::fromSmsMagicSendResponse($response->json());
     }
 }

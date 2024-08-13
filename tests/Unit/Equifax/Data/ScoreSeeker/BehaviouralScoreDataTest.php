@@ -11,7 +11,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps behavioural data correctly', function () {
-    expect(BehaviouralScoreData::fromRequest(new FakeScoreSeekerRequest))
+    expect(BehaviouralScoreData::fromRequest(new FakeScoreSeekerRequest()))
         ->toArray()->toMatchSnapshot()
 
         ->requestedScores->scorecardId->toMatchArray(['EM_2.0_XY_CR_B2C'])

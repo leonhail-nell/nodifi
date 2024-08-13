@@ -34,7 +34,7 @@ class CreateScenarioTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($secondGroup, $user) {
             $browser
                 ->loginAs($user)
-                ->visit(new CreateScenarioPage)
+                ->visit(new CreateScenarioPage())
                 ->waitForTransition()
                 ->assertSee('New Scenario')
                 ->assertSee('Application Owner')
@@ -113,7 +113,7 @@ class CreateScenarioTest extends TenantedDuskTestCase
         $this->browse(function (Browser $browser) use ($user, $secondGroup, $otherUser) {
             $browser
                 ->loginAs($user)
-                ->visit(new CreateScenarioPage)
+                ->visit(new CreateScenarioPage())
                 ->assertSee('New Scenario')
                 ->assertSee('Application Owner')
                 ->assertSee('Owner')

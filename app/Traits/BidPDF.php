@@ -17,16 +17,6 @@ use Illuminate\Support\Str;
 
 trait BidPDF
 {
-    private static function getAddress($address)
-    {
-        return $address->street_number.' '.
-            $address->street_name.' '.
-            $address->street_type.' '.
-            $address->suburb.' '.
-            $address->state.' '.
-            $address->country;
-    }
-
     public static function getApplicants($application)
     {
         $people = $application->people()->has('parentParts')->get();
@@ -42,23 +32,6 @@ trait BidPDF
             ->toArray();
     }
 
-    private static function getIncomeData($income)
-    {
-        $data = [];
-
-        if ($income->kind->id == '12-23') { // for No Income
-            $data['type'] = Helpers::getKindNames($income);
-            $data['situation'] = $income->no_income_reason;
-            $data['amount'] = 0;
-        } else {
-            $data['type'] = Helpers::getKindNames($income);
-            $data['situation'] = $income->employment_situation;
-            $data['amount'] = $income->net_monthly_amount;
-        }
-
-        return $data;
-    }
-
     public static function getIncomes($application)
     {
         $primaryPerson = $application->primaryApplicant()->first_name;
@@ -71,6 +44,7 @@ trait BidPDF
             $applicantName = $income->people->first()->first_name;
             $data = self::getIncomeData($income);
             $amount = $data['amount'];
+
             if ($income->people->count() > 1) {
                 $resultData[$primaryPerson][$income->id] = [
                     'Type' => $data['type'],
@@ -115,45 +89,6 @@ trait BidPDF
         return $returnData;
     }
 
-    private static function getNonLivingExpenses(Application $application): array
-    {
-        return $application->expenses
-            ->reject->isLivingExpenses()
-            ->map(fn (Expense $expense) => [
-                'Type' => $expense->expense_kind?->label,
-                'Amount' => Money::make(NormalisePaymentFrequency::make(
-                    Frequency::tryFrom($expense->payment_frequency),
-                    $expense->payment_amount ?: 0
-                )->toMonthly())->toDollars(),
-            ])
-            ->values()
-            ->toArray();
-    }
-
-    private static function getLivingExpenses(Application $application): array
-    {
-        $expense = $application->expenses->first->isLivingExpenses();
-
-        return collect($expense->only([
-            'living_food_and_clothing',
-            'living_transport',
-            'living_utilities_and_rates',
-            'living_lifestyle',
-            'living_tv_and_communications',
-            'living_child_care_fees',
-            'living_family_maintenance',
-            'living_insurance',
-            'living_education',
-            'living_other_living_expenses',
-        ]))
-            ->map(fn (?float $amount, string $field) => [
-                'Type' => Helpers::sanitizeKeys($field, true),
-                'Amount' => Money::make($amount)->toDollars(),
-            ])
-            ->values()
-            ->toArray();
-    }
-
     public static function getAssets($application)
     {
         $primaryPerson = $application->primaryApplicant()->first_name;
@@ -163,6 +98,7 @@ trait BidPDF
 
         foreach ($assets as $asset) {
             $applicantName = $asset->people->first()->first_name;
+
             if ($asset->people->count() > 1) {
                 $resultData[$primaryPerson][$asset->id] = [
                     'Type' => Helpers::getKindNames($asset),
@@ -199,6 +135,7 @@ trait BidPDF
         foreach ($liabilities as $liability) {
             $applicantName = $liability->people->first()->first_name;
             $monthlyExpenses = self::getSumMonthlyTotalExpense($liability);
+
             if ($liability->people->count() > 1) {
                 $resultData[$primaryPerson][$liability->id] = [
                     'Type' => Helpers::getKindNames($liability),
@@ -237,30 +174,6 @@ trait BidPDF
         $resultData['Monthly Total Expense'] = '$ '.number_format($totalMonthlyPayment, 2);
 
         return $resultData;
-    }
-
-    private static function getSumMonthlyTotalExpense($liability)
-    {
-        $total = 0;
-        foreach ($liability->expenses as $expense) {
-            $total += self::getFrequencyValue($expense->payment_amount, $expense->payment_frequency);
-        }
-
-        return $total;
-    }
-
-    private static function getFrequencyValue($paymentAmount, $frequency)
-    {
-        $frequencyValue = [
-            'Annual' => 1,
-            'Fortnightly' => 26,
-            'Weekly' => 52,
-        ];
-        if ($frequency === 'Monthly') {
-            return $paymentAmount;
-        }
-
-        return ($paymentAmount * $frequencyValue[$frequency]) / 12;
     }
 
     public static function getBorrowerSummary($application)
@@ -326,10 +239,12 @@ trait BidPDF
                         case 'Current':
                         case 'Secondary':
                             $from = Helpers::getDateFormat($income->start_date).' - '.$income->income_situation;
+
                             break;
 
                         default:
                             $from = Helpers::getDateFormat($income->start_date).' - '.Helpers::getDateFormat($income->end_date);
+
                             break;
                     }
 
@@ -352,22 +267,6 @@ trait BidPDF
         // dd($borrower);
 
         return $borrower;
-    }
-
-    private static function getBrokerId($application)
-    {
-        $user = $application->owner()->first();
-
-        try {
-            $salesforce = App::make(SalesforceDataController::class);
-
-            $broker = $salesforce::fetchBrokerContactById($user->username);
-            $brokerId = $broker[0]->Id;
-
-            return $brokerId;
-        } catch (Exception $e) {
-            throw SalesforceException::relationshipNotFound();
-        }
     }
 
     public static function getBrokerDetails($application)
@@ -430,9 +329,9 @@ trait BidPDF
                     'licensee' => $licensee,
                     'creditType' => data_get($partner, 'Credit_Authority_Type__c'),
                     'legal_entity_name' => isset($legal_entity_name) ? $legal_entity_name[0]->Name : null,
-                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : config("tenants.$tenant.bid.primary_color"),
-                    'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : config("tenants.$tenant.bid.logo_url"),
-                    'document_name' => config("tenants.$tenant.bid.document_name") ?? null,
+                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : config("tenants.{$tenant}.bid.primary_color"),
+                    'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : config("tenants.{$tenant}.bid.logo_url"),
+                    'document_name' => config("tenants.{$tenant}.bid.document_name") ?? null,
                 ];
             }
         }
@@ -478,6 +377,7 @@ trait BidPDF
         } else {
             if ($kind->name == 'Individual') {
                 $purchases = $application->purchases()->first();
+
                 if (! empty($purchases)) {
                     $year = $purchases->year_of_manufacture;
                     $make = $purchases->make;
@@ -630,6 +530,114 @@ trait BidPDF
             self::mapPurchases($purchases),
             $return_data
         );
+    }
+
+    private static function getAddress($address)
+    {
+        return $address->street_number.' '.
+            $address->street_name.' '.
+            $address->street_type.' '.
+            $address->suburb.' '.
+            $address->state.' '.
+            $address->country;
+    }
+
+    private static function getIncomeData($income)
+    {
+        $data = [];
+
+        if ($income->kind->id == '12-23') { // for No Income
+            $data['type'] = Helpers::getKindNames($income);
+            $data['situation'] = $income->no_income_reason;
+            $data['amount'] = 0;
+        } else {
+            $data['type'] = Helpers::getKindNames($income);
+            $data['situation'] = $income->employment_situation;
+            $data['amount'] = $income->net_monthly_amount;
+        }
+
+        return $data;
+    }
+
+    private static function getNonLivingExpenses(Application $application): array
+    {
+        return $application->expenses
+            ->reject->isLivingExpenses()
+            ->map(fn (Expense $expense) => [
+                'Type' => $expense->expense_kind?->label,
+                'Amount' => Money::make(NormalisePaymentFrequency::make(
+                    Frequency::tryFrom($expense->payment_frequency),
+                    $expense->payment_amount ?: 0
+                )->toMonthly())->toDollars(),
+            ])
+            ->values()
+            ->toArray();
+    }
+
+    private static function getLivingExpenses(Application $application): array
+    {
+        $expense = $application->expenses->first->isLivingExpenses();
+
+        return collect($expense->only([
+            'living_food_and_clothing',
+            'living_transport',
+            'living_utilities_and_rates',
+            'living_lifestyle',
+            'living_tv_and_communications',
+            'living_child_care_fees',
+            'living_family_maintenance',
+            'living_insurance',
+            'living_education',
+            'living_other_living_expenses',
+        ]))
+            ->map(fn (?float $amount, string $field) => [
+                'Type' => Helpers::sanitizeKeys($field, true),
+                'Amount' => Money::make($amount)->toDollars(),
+            ])
+            ->values()
+            ->toArray();
+    }
+
+    private static function getSumMonthlyTotalExpense($liability)
+    {
+        $total = 0;
+
+        foreach ($liability->expenses as $expense) {
+            $total += self::getFrequencyValue($expense->payment_amount, $expense->payment_frequency);
+        }
+
+        return $total;
+    }
+
+    private static function getFrequencyValue($paymentAmount, $frequency)
+    {
+        $frequencyValue = [
+            'Annual' => 1,
+            'Fortnightly' => 26,
+            'Weekly' => 52,
+        ];
+
+        if ($frequency === 'Monthly') {
+            return $paymentAmount;
+        }
+
+        return ($paymentAmount * $frequencyValue[$frequency]) / 12;
+    }
+
+    private static function getBrokerId($application)
+    {
+        $user = $application->owner()->first();
+
+        try {
+            $salesforce = App::make(SalesforceDataController::class);
+
+            $broker = $salesforce::fetchBrokerContactById($user->username);
+            $brokerId = $broker[0]->Id;
+
+            return $brokerId;
+        } catch (Exception $e) {
+            throw SalesforceException::relationshipNotFound();
+        }
     }
 
     private static function mapPurchases(?Purchase $purchase): array

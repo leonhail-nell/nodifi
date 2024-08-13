@@ -43,7 +43,10 @@ it('sets valid group type enum values', function (?string $groupType): void {
 
 dataset('groupTypeProvider', function () {
     yield 'Organisation' => ['Organisation'];
+
     yield 'Business Group' => ['Business Group'];
+
     yield 'Site' => ['Site'];
+
     yield 'Null' => [null];
 });

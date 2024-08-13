@@ -14,6 +14,14 @@ class MeService extends Service
 
     private $processData;
 
+    public function process($name, ...$args)
+    {
+        $this->process = $name;
+        $this->processData = $args;
+
+        return $this;
+    }
+
     // * Query
     protected function runService()
     {
@@ -22,18 +30,10 @@ class MeService extends Service
         if (empty($process)) {
             abort(404, 'MeService Process not set');
         } elseif (! method_exists($this, $process)) {
-            abort(404, "MeService Process [$process] not defined");
+            abort(404, "MeService Process [{$process}] not defined");
         }
 
         $this->$process();
-    }
-
-    public function process($name, ...$args)
-    {
-        $this->process = $name;
-        $this->processData = $args;
-
-        return $this;
     }
 
     private function authMe()

@@ -14,7 +14,7 @@ describe(StoreCalculatorAction::class, function () {
     it('creates default input and analysis for financial scorecards', function () {
         $application = Application::factory()->create();
 
-        $calculator = (new StoreCalculatorAction)->__invoke(
+        $calculator = (new StoreCalculatorAction())->__invoke(
             type: CalculatorType::FinancialScorecard,
             application: $application,
         );
@@ -29,7 +29,7 @@ describe(StoreCalculatorAction::class, function () {
         $scorecard1 = Calculator::factory()->financialScorecard()->create();
         $scorecard2 = Calculator::factory()->financialScorecard()->create();
 
-        $calculator = (new StoreCalculatorAction)->__invoke(
+        $calculator = (new StoreCalculatorAction())->__invoke(
             type: CalculatorType::FinancialScorecard,
             aggregateChildren: collect([$scorecard1->id, $scorecard2->id]),
             application: $application

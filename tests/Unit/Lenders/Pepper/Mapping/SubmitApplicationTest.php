@@ -51,11 +51,14 @@ it('correctly sets supplier type', function (string $saleType, string $supplierT
 
 dataset('applicationTypeProvider', function () {
     yield 'FullDoc' => ['fullDoc'];
+
     yield 'FastTrack' => ['fastTrack'];
 });
 
 dataset('supplierTypeProvider', function () {
     yield 'Dealer' => ['dealer', 'assetSupplier', 'AssetSupplier'];
+
     yield 'Private Sale' => ['privateSale', 'privateSale', 'PrivateSale'];
+
     yield 'Refinance' => ['refinance', 'refinance', 'Refinance'];
 });

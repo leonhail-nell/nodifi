@@ -24,6 +24,14 @@ use Tests\TenantedTestCase;
  */
 class KycLookupControllerTest extends TenantedTestCase
 {
+    public static function createKycLookupProvider(): array
+    {
+        return [
+            'ABN only' => ['89 105 230 019', '89105230019', null, null],
+            'ACN only' => [null, null, '105 230 019', '105230019'],
+        ];
+    }
+
     /** @test */
     public function it_can_load_kyc_lookups()
     {
@@ -507,13 +515,5 @@ class KycLookupControllerTest extends TenantedTestCase
         $this->assertDatabaseEmpty(KycLookup::class);
 
         Bus::assertNotDispatched(CreateSimpleKycApplication::class);
-    }
-
-    public static function createKycLookupProvider(): array
-    {
-        return [
-            'ABN only' => ['89 105 230 019', '89105230019', null, null],
-            'ACN only' => [null, null, '105 230 019', '105230019'],
-        ];
     }
 }

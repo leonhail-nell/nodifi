@@ -11,7 +11,7 @@ return [
     ],
 
     'docs' => [
-        'path' => "api/docs/$version", // URL::to(config('api.docs.path')) to get full url
+        'path' => "api/docs/{$version}", // URL::to(config('api.docs.path')) to get full url
 
         'resources' => [
             [

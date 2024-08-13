@@ -33,7 +33,7 @@ class UpdateLoanData extends Data
                 fn ($value) => Money::make($value)->toFloat()
             ),
             personal_loan_reason: $request->optional('preferences.personalLoanReason'),
-            requested_term_months: $request->optional('preferences.preferredTerm', fn ($value) => intval($value)),
+            requested_term_months: $request->optional('preferences.preferredTerm', fn ($value) => (int) $value),
             budgeted_payment_amount: $request->optional(
                 'preferences.preferredPayment',
                 fn ($value) => Money::make($value)->toFloat()

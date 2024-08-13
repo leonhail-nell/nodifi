@@ -20,16 +20,24 @@ use Tests\TenantedTestCase;
  */
 class StorePrivacyDisclosureTest extends TenantedTestCase
 {
-    private function createPersonWithParts(): Person
+    public static function permissionProvider(): array
     {
-        $person = Person::factory()->for(Application::factory()->owned())->create();
-        $person->application->people()->save($person);
-        $person->parentParts()->forceCreate([
-            'kind_id' => Kinds\Part::applicant(),
-            'priority' => 1,
-        ]);
+        return [
+            'Admin' => ['admin', Response::HTTP_CREATED],
+            'Tenant App Manager' => ['tenant_app_manager', Response::HTTP_CREATED],
+            'Group App Manager' => ['group_app_manager', Response::HTTP_FORBIDDEN],
+            'User' => ['user', Response::HTTP_FORBIDDEN],
+        ];
+    }
 
-        return $person;
+    public static function changedDataProvider(): array
+    {
+        return [
+            'First Name' => ['first_name', 'Testing'],
+            'Last Name' => ['last_name', 'Also-Testing'],
+            'Email' => ['email', 'testy.test@nodifi.test'],
+            'Phone' => ['phone', '0400123456'],
+        ];
     }
 
     /** @test */
@@ -356,23 +364,15 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
     }
 
-    public static function permissionProvider(): array
+    private function createPersonWithParts(): Person
     {
-        return [
-            'Admin' => ['admin', Response::HTTP_CREATED],
-            'Tenant App Manager' => ['tenant_app_manager', Response::HTTP_CREATED],
-            'Group App Manager' => ['group_app_manager', Response::HTTP_FORBIDDEN],
-            'User' => ['user', Response::HTTP_FORBIDDEN],
-        ];
-    }
+        $person = Person::factory()->for(Application::factory()->owned())->create();
+        $person->application->people()->save($person);
+        $person->parentParts()->forceCreate([
+            'kind_id' => Kinds\Part::applicant(),
+            'priority' => 1,
+        ]);
 
-    public static function changedDataProvider(): array
-    {
-        return [
-            'First Name' => ['first_name', 'Testing'],
-            'Last Name' => ['last_name', 'Also-Testing'],
-            'Email' => ['email', 'testy.test@nodifi.test'],
-            'Phone' => ['phone', '0400123456'],
-        ];
+        return $person;
     }
 }

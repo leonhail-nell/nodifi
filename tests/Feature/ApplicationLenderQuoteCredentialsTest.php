@@ -128,6 +128,7 @@ dataset('defaultQuoteCredentialsProvider', function () {
         ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
         'connector-submission-society-one',
     ];
+
     yield 'Now Finance' => [
         'now-finance',
         ['token-key' => 'connector token key'],
@@ -135,6 +136,7 @@ dataset('defaultQuoteCredentialsProvider', function () {
         ['tokenKey' => 'connector token key'],
         'connector-submission-now-finance',
     ];
+
     yield 'Plenti - Unsecured' => [
         'plenti',
         ['partner-personal-id' => 'connector partner personal id', 'email' => 'plenti.personal@nodifi.test'],
@@ -151,12 +153,14 @@ dataset('lenderQuoteCredentialsProvider', function () {
         ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
         'connector-submission-society-one',
     ];
+
     yield 'Now Finance' => [
         ['token-key' => 'connector token key'],
         NowFinance::class,
         ['tokenKey' => 'connector token key'],
         'connector-submission-now-finance',
     ];
+
     yield 'Plenti - Unsecured' => [
         ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
         PlentiUnsecured::class,

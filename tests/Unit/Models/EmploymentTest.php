@@ -189,27 +189,50 @@ it('does not identify other employment types', function (callable $kind) {
 
 dataset('incomeProvider', function () {
     yield 'Age Pension' => [fn () => Kinds\Income::agePension()];
+
     yield 'Carer Allowance' => [fn () => Kinds\Income::carerAllowance()];
+
     yield 'Child Care Benefit' => [fn () => Kinds\Income::childCareBenefit()];
+
     yield 'Defence Service Pension' => [fn () => Kinds\Income::defenceServicePension()];
+
     yield 'Disability Support Pension' => [fn () => Kinds\Income::disabilitySupportPension()];
+
     yield 'Family Allowance' => [fn () => Kinds\Income::familyAllowance()];
+
     yield 'Family Tax Benefit' => [fn () => Kinds\Income::familyTaxBenefit()];
+
     yield 'Newstart' => [fn () => Kinds\Income::newstart()];
+
     yield 'Other Benefits' => [fn () => Kinds\Income::otherBenefits()];
+
     yield 'Parenting Payments' => [fn () => Kinds\Income::parentingPayments()];
+
     yield 'Widows Allowance' => [fn () => Kinds\Income::widowsAllowance()];
+
     yield 'Youth Allowance' => [fn () => Kinds\Income::youthAllowance()];
+
     yield 'Child Support' => [fn () => Kinds\Income::childSupport()];
+
     yield 'Company Director' => [fn () => Kinds\Income::companyDirector()];
+
     yield 'Dividends' => [fn () => Kinds\Income::dividends()];
+
     yield 'Other Investment' => [fn () => Kinds\Income::otherInvestment()];
+
     yield 'Private Pension' => [fn () => Kinds\Income::privatePension()];
+
     yield 'Rental Income' => [fn () => Kinds\Income::rentalIncome()];
+
     yield 'Superannuation' => [fn () => Kinds\Income::superannuation()];
+
     yield 'No Income' => [fn () => Kinds\Income::noIncome()];
+
     yield 'Income Protection Payment' => [fn () => Kinds\Income::incomeProtectionPayment()];
+
     yield 'Other Income' => [fn () => Kinds\Income::otherIncome()];
+
     yield 'Workers Compensation' => [fn () => Kinds\Income::workersCompensation()];
+
     yield 'Business Income' => [fn () => Kinds\Income::businessIncome()];
 });

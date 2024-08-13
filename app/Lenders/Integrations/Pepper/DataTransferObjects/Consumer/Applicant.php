@@ -84,6 +84,17 @@ abstract class Applicant extends DataTransferObject
         ]));
     }
 
+    protected static function getEmployments(Person $person): array
+    {
+        return $person
+            ->incomes
+            ->sortByDesc('start_date')
+            ->filter(fn (Income $income) => $income->income_kind->isPaygEmployment())
+            ->map(fn (Income $income) => Employment::fromModel($income))
+            ->values()
+            ->toArray();
+    }
+
     public function toArray(): array
     {
         return collect(array_merge(array_of_strings(parent::toArray(), except: [
@@ -95,17 +106,6 @@ abstract class Applicant extends DataTransferObject
             'dateOfBirth' => $this->dateOfBirth->format('Y-m-d'),
         ]))
             ->when($this->country->is('AUS'), fn (Collection $fields) => $fields->except('country'))
-            ->toArray();
-    }
-
-    protected static function getEmployments(Person $person): array
-    {
-        return $person
-            ->incomes
-            ->sortByDesc('start_date')
-            ->filter(fn (Income $income) => $income->income_kind->isPaygEmployment())
-            ->map(fn (Income $income) => Employment::fromModel($income))
-            ->values()
             ->toArray();
     }
 }

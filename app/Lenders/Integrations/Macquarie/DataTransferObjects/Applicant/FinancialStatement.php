@@ -40,11 +40,6 @@ final class FinancialStatement extends DataTransferObject
         ]);
     }
 
-    public function toArray(): array
-    {
-        return DataHelpers::arrayKeysToCase(parent::toArray(), 'snake');
-    }
-
     /**
      * @return \Illuminate\Support\Enumerable<TKey, \App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\FinancialStatement\FinancialAsset>
      */
@@ -65,5 +60,10 @@ final class FinancialStatement extends DataTransferObject
                 ->withSequence(++$index)
                 ->withAssetSequenceLink($assets[$liability->assets?->first()?->id]->sequence ?? null)
             );
+    }
+
+    public function toArray(): array
+    {
+        return DataHelpers::arrayKeysToCase(parent::toArray(), 'snake');
     }
 }

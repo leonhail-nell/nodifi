@@ -39,11 +39,6 @@ class MaritalStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiMaritalStatus::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -51,5 +46,10 @@ class MaritalStatus extends Enum implements Nodifiable
             'marriedWithDependentSpouse' => 'married_with_dependent_spouse',
             'deFactoWithDependentSpouse' => 'de_facto_with_dependent_spouse',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiMaritalStatus::class;
     }
 }

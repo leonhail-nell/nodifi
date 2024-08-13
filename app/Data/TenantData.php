@@ -39,7 +39,7 @@ class TenantData extends Data
     {
         $protocol = config('app.nodifi_cloud_protocol');
         $subDomain = getCurrentTenantSubDomain();
-        $domains = collect(config('tenancy.central_domains'))->map(fn ($domain) => "$protocol://$subDomain.$domain");
+        $domains = collect(config('tenancy.central_domains'))->map(fn ($domain) => "{$protocol}://{$subDomain}.{$domain}");
 
         return $domains->doesntContain(request()->root()) ? getNodifiDataUrl() : request()->root();
     }

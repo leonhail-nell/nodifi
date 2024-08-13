@@ -101,12 +101,17 @@ class IncomeList
         switch ($asset_type) {
             case 'PAYG Employment':
                 return ['Employer_Address__c' => $sf_address_id];
+
                 break;
+
             case 'Rental Income':
                 return ['Investment_Property_Address__c' => $sf_address_id];
+
                 break;
+
             default:
                 return ['Address__c' => $sf_address_id];
+
                 break;
         }
     }
@@ -218,13 +223,17 @@ class IncomeList
                 case 'Casual':
                 case 'Contract':
                     $employment_type = 'PAYG Employment';
+
                     break;
+
                 case 'Self-Employed - Sole-Trader':
                 case 'Self-Employed - Company':
                     $employment_type = 'Self-Employed';
+
                     // no break
                 default:
                     $employment_type = 'Not Gainfully Employed';
+
                     break;
             }
         }

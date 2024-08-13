@@ -8,6 +8,34 @@ use Tests\TenantedTestCase;
 
 class LenderFieldTest extends TenantedTestCase
 {
+    public static function lenderFieldsProvider(): iterable
+    {
+        yield 'Business' => [
+            Models\Business::class,
+            Fields\Business::class,
+        ];
+
+        yield 'Income' => [
+            Models\Income::class,
+            Fields\Income::class,
+        ];
+
+        yield 'Loan' => [
+            Models\Loan::class,
+            Fields\Loan::class,
+        ];
+
+        yield 'Liability' => [
+            Models\Liability::class,
+            Fields\Liability::class,
+        ];
+
+        yield 'Purchase' => [
+            Models\Purchase::class,
+            Fields\Purchase::class,
+        ];
+    }
+
     /**
      * @test
      *
@@ -43,33 +71,5 @@ class LenderFieldTest extends TenantedTestCase
 
         $this->assertInstanceOf($lender, $model->lender);
         $this->assertFalse(isset($model->lender->nonExistent));
-    }
-
-    public static function lenderFieldsProvider(): iterable
-    {
-        yield 'Business' => [
-            Models\Business::class,
-            Fields\Business::class,
-        ];
-
-        yield 'Income' => [
-            Models\Income::class,
-            Fields\Income::class,
-        ];
-
-        yield 'Loan' => [
-            Models\Loan::class,
-            Fields\Loan::class,
-        ];
-
-        yield 'Liability' => [
-            Models\Liability::class,
-            Fields\Liability::class,
-        ];
-
-        yield 'Purchase' => [
-            Models\Purchase::class,
-            Fields\Purchase::class,
-        ];
     }
 }

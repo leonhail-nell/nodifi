@@ -34,6 +34,11 @@ class Field extends Model
         'updated_at' => 'datetime',
     ];
 
+    public static function foreignKeyName()
+    {
+        return self::FOREIGN_KEY_NAME;
+    }
+
     /*
      * ****************************************
      ! PLEASE ADD NEW RELATIONSHIP IN getRelated Function
@@ -62,10 +67,5 @@ class Field extends Model
     public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, 'field_flx1_flow');
-    }
-
-    public static function foreignKeyName()
-    {
-        return self::FOREIGN_KEY_NAME;
     }
 }

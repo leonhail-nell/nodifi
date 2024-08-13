@@ -19,7 +19,7 @@ final class PaymentDetails extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'bsb' => strlen($bsb = $parameters['bsb'] ?? '') === 6 ? Str::of($bsb) : new Stringable,
+            'bsb' => strlen($bsb = $parameters['bsb'] ?? '') === 6 ? Str::of($bsb) : new Stringable(),
         ]));
     }
 

@@ -33,23 +33,6 @@ class RunQuoteResponse extends FlexibleDataTransferObject
 
     public ?Variables $variables;
 
-    public static function __callStatic($name, $arguments)
-    {
-        if (Str::of($name)->startsWith('from')) {
-            $class = match (Str::of($name)->after('from')->__toString()) {
-                'SocietyOne' => SocietyOneRunQuoteResponse::class,
-                'NowFinance' => NowFinanceRunQuoteResponse::class,
-                'Plenti' => PlentiRunQuoteResponse::class,
-                'MoneyPlace' => MoneyPlaceRunQuoteResponse::class,
-            };
-
-            return App::make($class, [
-                'parameters' => $arguments[0] ?? [],
-                'context' => $arguments[1] ?? [],
-            ]);
-        }
-    }
-
     public function yearsToMonths(int $years): int
     {
         return $years * 12;
@@ -65,5 +48,22 @@ class RunQuoteResponse extends FlexibleDataTransferObject
             'actual-payment' => $this->actualPayment ? $this->actualPayment->toArray() : null,
             'variables' => $this->variables ? $this->variables->toArray() : [],
         ];
+    }
+
+    public static function __callStatic($name, $arguments)
+    {
+        if (Str::of($name)->startsWith('from')) {
+            $class = match (Str::of($name)->after('from')->__toString()) {
+                'SocietyOne' => SocietyOneRunQuoteResponse::class,
+                'NowFinance' => NowFinanceRunQuoteResponse::class,
+                'Plenti' => PlentiRunQuoteResponse::class,
+                'MoneyPlace' => MoneyPlaceRunQuoteResponse::class,
+            };
+
+            return App::make($class, [
+                'parameters' => $arguments[0] ?? [],
+                'context' => $arguments[1] ?? [],
+            ]);
+        }
     }
 }

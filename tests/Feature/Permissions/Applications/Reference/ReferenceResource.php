@@ -17,14 +17,14 @@ abstract class ReferenceResource extends TenantedTestCase
     use MakesJsonApiRequests;
     use YieldsResources;
 
-    abstract public function actor(): User;
-
     protected function setUp(): void
     {
         parent::setUp();
 
         Passport::actingAs($this->actor());
     }
+
+    abstract public function actor(): User;
 
     /**
      * @test

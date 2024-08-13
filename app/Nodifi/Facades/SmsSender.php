@@ -21,7 +21,7 @@ class SmsSender extends Facade
 {
     public static function fake(): FakeSendSMS
     {
-        static::swap($fake = new FakeSendSMS);
+        static::swap($fake = new FakeSendSMS());
 
         return $fake;
     }

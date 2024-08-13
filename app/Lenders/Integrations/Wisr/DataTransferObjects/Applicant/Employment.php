@@ -41,8 +41,6 @@ abstract class Employment extends DataTransferObject
         ]));
     }
 
-    abstract public static function fromModel(Income $income): self;
-
     public static function fromPerson(Person $person): array
     {
         $currentHasThreeYears = ($person->incomes->filter->isCurrent()->first()->years >= 3);
@@ -61,6 +59,8 @@ abstract class Employment extends DataTransferObject
             ->values()
             ->toArray();
     }
+
+    abstract public static function fromModel(Income $income): self;
 
     public function toArray(): array
     {

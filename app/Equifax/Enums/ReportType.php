@@ -25,6 +25,14 @@ enum ReportType: string
 
     case CompanyFileComprehensive = 'Company File Comprehensive';
 
+    public static function fromPermissionType(PermissionType $permissionType): self
+    {
+        return match ($permissionType) {
+            PermissionType::Commercial => self::CommercialApply,
+            default => self::Apply,
+        };
+    }
+
     public function toProduct(): Product
     {
         return match ($this) {
@@ -34,14 +42,6 @@ enum ReportType: string
             self::CompanyFileCurrent => Product::CompanyFileCurrent,
             self::CompanyFileComprehensive => Product::CompanyFileComprehensive,
             default => Product::ScoreSeeker,
-        };
-    }
-
-    public static function fromPermissionType(PermissionType $permissionType): self
-    {
-        return match ($permissionType) {
-            PermissionType::Commercial => self::CommercialApply,
-            default => self::Apply,
         };
     }
 }

@@ -51,7 +51,7 @@ class GroupData extends Data
             $group->name,
             $group->slug,
             $group->group_type,
-            boolval($group->can_own_applications),
+            (bool) ($group->can_own_applications),
             $group->parent_id,
             $group->organisation_id,
             $group->settings->theme->primaryColour,

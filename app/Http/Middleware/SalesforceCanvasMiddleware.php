@@ -53,6 +53,7 @@ class SalesforceCanvasMiddleware
 
         $this->request = $request;
     }
+
     /**
      * @throws \Symfony\Component\HttpKernel\Exception\HttpException
      */

@@ -98,11 +98,6 @@ class ExpenseType extends BaseEnum implements Nodifiable
         ][$field] ?? static::otherExpenses();
     }
 
-    public function nodifiEnum(): string
-    {
-        return NodifiExpense::class;
-    }
-
     /**
      * @return array<string, string>
      */
@@ -129,5 +124,10 @@ class ExpenseType extends BaseEnum implements Nodifiable
             'smallLoans' => 'Small Loans',
             'travelExpenses' => 'Travel Expenses',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return NodifiExpense::class;
     }
 }

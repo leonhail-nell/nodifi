@@ -13,11 +13,6 @@ class SimpleKycClientException extends InvalidArgumentException
         parent::__construct($message, $code);
     }
 
-    public function isIncompleteApplication(): bool
-    {
-        return $this->errorCode === SimpleKycError::ERROR_INCOMPLETE;
-    }
-
     public static function error(string $code): ?string
     {
         return SimpleKycError::fromCode($code);
@@ -49,6 +44,33 @@ class SimpleKycClientException extends InvalidArgumentException
         }
 
         return static::simpleError($error);
+    }
+
+    public static function notFound(array $error): bool
+    {
+        return SimpleKycError::isNotFound($error);
+    }
+
+    public static function unauthorised(array $error): bool
+    {
+        return SimpleKycError::isUnauthorised($error);
+    }
+
+    public static function code(array $error): int
+    {
+        if (static::unauthorised($error)) {
+            return SimpleKycError::CODE_UNAUTHORISED;
+        }
+
+        if (static::notFound($error)) {
+            return SimpleKycError::CODE_NOT_FOUND;
+        }
+
+        if ($errorId = data_get($error, 'errorId')) {
+            return (int) Str::after($errorId, 'ERROR-');
+        }
+
+        return SimpleKycError::CODE_BAD_REQUEST;
     }
 
     protected static function hasErrorDetails($error): bool
@@ -90,30 +112,8 @@ class SimpleKycClientException extends InvalidArgumentException
         return new self(sprintf('Unhandled error `%s`: %s', $code, $message));
     }
 
-    public static function notFound(array $error): bool
+    public function isIncompleteApplication(): bool
     {
-        return SimpleKycError::isNotFound($error);
-    }
-
-    public static function unauthorised(array $error): bool
-    {
-        return SimpleKycError::isUnauthorised($error);
-    }
-
-    public static function code(array $error): int
-    {
-        if (static::unauthorised($error)) {
-            return SimpleKycError::CODE_UNAUTHORISED;
-        }
-
-        if (static::notFound($error)) {
-            return SimpleKycError::CODE_NOT_FOUND;
-        }
-
-        if ($errorId = data_get($error, 'errorId')) {
-            return (int) Str::after($errorId, 'ERROR-');
-        }
-
-        return SimpleKycError::CODE_BAD_REQUEST;
+        return $this->errorCode === SimpleKycError::ERROR_INCOMPLETE;
     }
 }

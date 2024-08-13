@@ -14,7 +14,7 @@ class OpenApi
      */
     public static function schema(string $name, callable $callback): Schema
     {
-        $builder = new PropertiesBuilder;
+        $builder = new PropertiesBuilder();
 
         $callback($builder);
 

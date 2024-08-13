@@ -43,7 +43,7 @@ it('identifies the monthly rental income amount', function () {
 it('handles no rental income set', function () {
     Carbon::setTestNow('2022-06-28');
 
-    expect((new RealEstateAsset)->income())->toBe([
+    expect((new RealEstateAsset())->income())->toBe([
         'person_id' => null,
         'incomeable_type' => 'assets',
         'incomeable_id' => null,

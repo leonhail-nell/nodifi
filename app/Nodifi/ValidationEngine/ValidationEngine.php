@@ -158,7 +158,7 @@ abstract class ValidationEngine
                 }
 
                 // Create a validation record in the database.
-                $validation = new Validation;
+                $validation = new Validation();
                 $validation->rule_resource = $validationRule->resource;
                 $validation->rule_name = $validationRule->name;
                 $validation->rule_level = $validationRule->level;
@@ -213,12 +213,17 @@ abstract class ValidationEngine
             }
         }
 
-        $validator = new StrictRulesValidator;
-        $validator->validateRequest($resource, new ValidationRule);
+        $validator = new StrictRulesValidator();
+        $validator->validateRequest($resource, new ValidationRule());
 
         if (! $validator->passed()) {
             return $validator->message();
         }
+    }
+
+    public static function getValidatableResources()
+    {
+        return self::$validatableResources;
     }
 
     /**
@@ -233,13 +238,13 @@ abstract class ValidationEngine
          * @link https://laravel.com/docs/6.x/validation#using-rule-objects
          */
         if ($validationRule->validator === 'Rule') {
-            return new NotImplementedValidator;
+            return new NotImplementedValidator();
         }
 
         $class = '\App\Nodifi\ValidationEngine\Validators\\'.$validationRule->validator.'Validator';
 
         if (class_exists($class)) {
-            return new $class;
+            return new $class();
         }
 
         Log::debug('Validation class not found', [
@@ -247,7 +252,7 @@ abstract class ValidationEngine
             'validator' => $validationRule->validator,
         ]);
 
-        return new NotImplementedValidator;
+        return new NotImplementedValidator();
     }
 
     /**
@@ -278,10 +283,5 @@ abstract class ValidationEngine
                 'validatable_type' => $obj->type,
             ])->delete();
         }
-    }
-
-    public static function getValidatableResources()
-    {
-        return self::$validatableResources;
     }
 }

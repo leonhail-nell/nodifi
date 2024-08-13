@@ -900,6 +900,8 @@ it('should be able to get the correct committed terms of the user in the applica
 
 dataset('termAndTermGroupProvider', function () {
     yield 'Now Finance' => ['api-personal-now-finance', 'now-accuracy-001'];
+
     yield 'Society One' => ['api-personal-society-one', 'society-credit-check-001'];
+
     yield 'Plenti' => ['api-personal-plenti', 'plenti-privacy-001'];
 });

@@ -45,11 +45,6 @@ class EmploymentType extends BaseEnum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return EmploymentJobStatus::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -62,5 +57,10 @@ class EmploymentType extends BaseEnum implements Nodifiable
             'selfFundedRetiree' => 'SELF_FUNDED_RETIREE',
             'other' => 'OTHER',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return EmploymentJobStatus::class;
     }
 }

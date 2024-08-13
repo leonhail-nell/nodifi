@@ -52,11 +52,11 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             ],
             'personalDetails.phone' => [
                 'nullable',
-                new AustralianPhone,
+                new AustralianPhone(),
             ],
             'personalDetails.otherPhone' => [
                 'nullable',
-                new AustralianPhone,
+                new AustralianPhone(),
             ],
             'personalDetails.email' => [
                 'nullable',

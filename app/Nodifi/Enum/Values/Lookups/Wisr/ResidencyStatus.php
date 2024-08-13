@@ -38,15 +38,15 @@ class ResidencyStatus extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return ResidentialSituation::class;
-    }
-
     protected static function values(): array
     {
         return [
             'livingWithParents' => 'living-with-parents',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return ResidentialSituation::class;
     }
 }

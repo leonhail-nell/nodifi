@@ -16,6 +16,17 @@ class UpdateCreditPaperRequest extends FormRequest implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;
 
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(
+            class_basename(static::class),
+            function (PropertiesBuilder $builder) {
+                $builder->body('name')->required();
+                $builder->body('reportData')->schema(CreditPaperReportData::class)->required();
+            }
+        );
+    }
+
     public function rules(): array
     {
         return [
@@ -33,16 +44,5 @@ class UpdateCreditPaperRequest extends FormRequest implements HasOpenApiSchema
     protected function passedValidation(): void
     {
         CreditPaperReportData::validate($this->input('reportData'));
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(
-            class_basename(static::class),
-            function (PropertiesBuilder $builder) {
-                $builder->body('name')->required();
-                $builder->body('reportData')->schema(CreditPaperReportData::class)->required();
-            }
-        );
     }
 }

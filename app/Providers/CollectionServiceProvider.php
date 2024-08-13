@@ -40,7 +40,7 @@ class CollectionServiceProvider extends ServiceProvider
         Collection::macro('transpose', function () {
             /** @var \Illuminate\Support\Collection $this */
             if ($this->isEmpty()) {
-                return new Collection;
+                return new Collection();
             }
 
             $firstItem = $this->first();

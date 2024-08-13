@@ -38,7 +38,7 @@ class TenantsDatabaseEmpty extends Command
      */
     public function handle(): void
     {
-        $nodifiHelper = new NodifiDBHelperCommand;
+        $nodifiHelper = new NodifiDBHelperCommand();
         $config = $nodifiHelper->getConfig();
         $dbPrefix = $config['db_prefix'];
         $environment = $config['environment'];
@@ -70,6 +70,7 @@ class TenantsDatabaseEmpty extends Command
         // warn user about the executtion
         $this->warn("\n".sprintf('Warning! This will delete all tables and existing data in the database %s', $dbName));
         $choice = $this->confirm('Are you sure?', false);
+
         if (! $choice) {
             return;
         }

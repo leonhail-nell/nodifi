@@ -155,25 +155,37 @@ it('identifies the invalid occupancy situation enum values', function (?string $
 
 dataset('residentialSituationProvider', function () {
     yield 'Boarder' => ['Boarder'];
+
     yield 'Employer Provided' => ['Employer Provided'];
+
     yield 'Living With Parents' => ['Living With Parents'];
+
     yield 'Mortgage - Owner Occupied' => ['Mortgage - Owner Occupied'];
+
     yield 'Own Outright' => ['Own Outright'];
+
     yield 'Renter - Agent' => ['Renter - Agent'];
+
     yield 'Renter - Private' => ['Renter - Private'];
+
     yield 'Null' => [null];
 });
 
 dataset('residentialCategoryProvider', function () {
     yield 'Renting' => ['Renting'];
+
     yield 'Owner Occupied' => ['Owner Occupied'];
+
     yield 'Other' => ['Other'];
+
     yield 'Null' => [null];
 });
 
 dataset('occupancySituationProvider', function () {
     yield 'Current' => ['Current'];
+
     yield 'Previous' => ['Previous'];
+
     yield 'Null' => [null];
 });
 

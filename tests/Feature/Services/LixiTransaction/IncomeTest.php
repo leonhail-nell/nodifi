@@ -115,8 +115,12 @@ it('handles payg employer details', function () {
 
 dataset('applicationIncomeProvider', function () {
     yield 'PAYG' => ['mycrm-2521440', '12-28', 'people', 1];
+
     yield 'Self employed' => ['mycrm-2521440', '12-29', 'people', 1];
+
     yield 'Not employed' => ['mycrm-2521457-not-employed', '12-2', 'people', 1];
+
     yield 'Company' => ['mycrm-2521439-company-applicant', '12-30', 'businesses', 1];
+
     yield 'Real estate asset' => ['mycrm-2521439-company-applicant', '12-21', 'assets', 1];
 });

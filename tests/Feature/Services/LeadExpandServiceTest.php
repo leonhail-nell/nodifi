@@ -498,27 +498,38 @@ test('should be able to accept capitalized payg in commercial payg chattel mortg
 
 dataset('resourceTypeProvider', function () {
     yield 'Application' => ['applications'];
+
     yield 'Loan' => ['loans'];
+
     yield 'Kind' => ['kinds'];
+
     yield 'People' => ['people'];
 });
 
 dataset('leadRequiredFieldsProvider', function () {
     yield 'Application Type' => ['application_type', 'application-type'];
+
     yield 'Loan Type' => ['loan_type', 'loan-type'];
+
     yield 'Person 1 First Name' => ['person_1_first_name', 'person-1-first-name'];
+
     yield 'Person 1 Last Name' => ['person_1_last_name', 'person-1-last-name'];
 });
 
 dataset('commercialApplicationTypesProvider', function () {
     yield 'Commercial Company' => ['Commercial - Company', true];
+
     yield 'Commercial Partnership' => ['Commercial - Partnership', true];
+
     yield 'Commercial Trust Individual Trustee' => ['Commercial - Trust - Individual Trustee', true];
+
     yield 'Commercial Trust Company Trustee' => ['Commercial - Trust - Company Trustee', true];
 });
 
 dataset('nonCommercialApplicationTypesProvider', function () {
     yield 'Consumer Individual' => ['Consumer - Individual', false];
+
     yield 'Consumer Individual Non Borrowing Spouse' => ['Consumer - Individual - Non Borrowing Spouse', false];
+
     yield 'Consumer Join' => ['Consumer - Joint', false];
 });

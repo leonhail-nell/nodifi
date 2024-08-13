@@ -70,11 +70,6 @@ final class FinancedGoodsType extends DataTransferObject
         ])->all());
     }
 
-    public function toArray(): array
-    {
-        return array_filter(parent::toArray());
-    }
-
     private static function resolveProperty(string $key): string
     {
         return Str::of($key)
@@ -85,5 +80,10 @@ final class FinancedGoodsType extends DataTransferObject
             ]), fn (Stringable $key) => $key->camel())
             ->before('Type')
             ->toString();
+    }
+
+    public function toArray(): array
+    {
+        return array_filter(parent::toArray());
     }
 }

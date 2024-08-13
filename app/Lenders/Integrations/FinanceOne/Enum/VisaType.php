@@ -70,11 +70,6 @@ class VisaType extends Enum implements Nodifiable
         ];
     }
 
-    public function nodifiEnum(): string
-    {
-        return Visa::class;
-    }
-
     protected static function values(): array
     {
         return [
@@ -96,5 +91,10 @@ class VisaType extends Enum implements Nodifiable
             'protectionVisa866' => 'protection_visa_866',
             'skilledRegionalVisa887' => 'skilled_regional_visa_887',
         ];
+    }
+
+    public function nodifiEnum(): string
+    {
+        return Visa::class;
     }
 }

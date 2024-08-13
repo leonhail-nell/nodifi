@@ -47,7 +47,7 @@ class StoreScenarioRequest extends FormRequest
             ],
             'abn' => [
                 'sometimes',
-                new Abn,
+                new Abn(),
             ],
             'gst' => [
                 'sometimes',

@@ -35,7 +35,7 @@ it('maps address data without previous address', function () {
 });
 
 it('maps address data with previous and current address', function () {
-    expect($dto = AddressesData::fromRequest(new FakeEquifaxApplyRequest))
+    expect($dto = AddressesData::fromRequest(new FakeEquifaxApplyRequest()))
         ->address->toHaveCount(2)
         ->address->toContainOnlyInstancesOf(AddressData::class)
         ->address->first()

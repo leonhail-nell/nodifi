@@ -26,13 +26,13 @@ final class SubmitDocumentRequest extends FinanceOneRequest implements HasBody, 
         return '/documents';
     }
 
-    protected function defaultBody(): array
-    {
-        return SubmitDocument::fromApplication($this->application);
-    }
-
     public function createDtoFromResponse(Response $response): mixed
     {
         return Document::fromSaloon($response);
+    }
+
+    protected function defaultBody(): array
+    {
+        return SubmitDocument::fromApplication($this->application);
     }
 }

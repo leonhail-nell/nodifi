@@ -17,13 +17,13 @@ abstract class SubmitApplicationRequest extends DataTransferObject
         ));
     }
 
-    public function toArray(): array
-    {
-        return $this->parseArray(array_filter($this->all(), fn ($value) => ! is_null($value)));
-    }
-
     protected static function rules(): array
     {
         return [];
+    }
+
+    public function toArray(): array
+    {
+        return $this->parseArray(array_filter($this->all(), fn ($value) => ! is_null($value)));
     }
 }

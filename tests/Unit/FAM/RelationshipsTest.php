@@ -19,6 +19,27 @@ use Tests\TenantedTestCase;
  */
 class RelationshipsTest extends TenantedTestCase
 {
+    public static function relationshipProvider(): iterable
+    {
+        yield 'Assets' => ['assets', '10-3', Asset::class];
+
+        yield 'Businesses' => ['businesses', '5-2', Business::class];
+
+        yield 'Expenses' => ['expenses', '11-11', Expense::class];
+
+        yield 'Incomes' => ['incomes', '12-28', Income::class];
+
+        yield 'Liabilities' => ['liabilities', '13-2', Liability::class];
+
+        yield 'Loans' => ['loans', '2-2', Loan::class];
+
+        yield 'People' => ['people', '4-2', Person::class];
+
+        yield 'Purchases' => ['purchases', '9-2', Purchase::class];
+
+        yield 'References' => ['references', '6-2', Reference::class];
+    }
+
     /**
      * @test
      *
@@ -33,19 +54,6 @@ class RelationshipsTest extends TenantedTestCase
 
         $this->assertTrue($related->kind->is($kind));
         $this->assertTrue($kind->whereHas($relationship, fn ($q) => $q->where('kind_id', $kind->id))->exists());
-    }
-
-    public static function relationshipProvider(): iterable
-    {
-        yield 'Assets' => ['assets', '10-3', Asset::class];
-        yield 'Businesses' => ['businesses', '5-2', Business::class];
-        yield 'Expenses' => ['expenses', '11-11', Expense::class];
-        yield 'Incomes' => ['incomes', '12-28', Income::class];
-        yield 'Liabilities' => ['liabilities', '13-2', Liability::class];
-        yield 'Loans' => ['loans', '2-2', Loan::class];
-        yield 'People' => ['people', '4-2', Person::class];
-        yield 'Purchases' => ['purchases', '9-2', Purchase::class];
-        yield 'References' => ['references', '6-2', Reference::class];
     }
 
     /** @test */

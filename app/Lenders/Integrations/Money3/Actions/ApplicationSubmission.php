@@ -20,8 +20,6 @@ abstract class ApplicationSubmission extends Action
         protected Repository $config,
     ) {}
 
-    abstract public function execute(): void;
-
     /**
      * @param  callable(\App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler)  $next
      */
@@ -35,6 +33,8 @@ abstract class ApplicationSubmission extends Action
 
         return $next($traveler);
     }
+
+    abstract public function execute(): void;
 
     /**
      * @throws \Throwable

@@ -319,6 +319,7 @@ dataset('monthsProvider', function () {
 
 dataset('contactPhoneProvider', function () {
     yield 'PAYG Employment' => [fn () => IncomeKind::PAYGEmployment(), '1300989493'];
+
     yield 'Self Employed' => [fn () => IncomeKind::selfEmployed(), '0413688492'];
 });
 
@@ -341,21 +342,30 @@ dataset('applicantTypeProvider', function () {
 
 dataset('abnProvider', function () {
     yield 'No spaces' => ['89105230019'];
+
     yield 'With spaces in between' => ['89 105 230 019'];
+
     yield 'With front spaces' => [' 89 105230019'];
+
     yield 'With back spaces' => ['89 105230 019 '];
+
     yield 'With non-numeric values' => [' ab89 cde 105 fg230 019hi j'];
 });
 
 dataset('incomeAmountProvider', function () {
     yield 'PAYG Employment' => [fn () => IncomeKind::PAYGEmployment(), 100];
+
     yield 'Age Pension' => [fn () => IncomeKind::agePension(), 200];
 });
 
 dataset('secondaryIncomeProvider', function () {
     yield 'PAYG Employment' => [fn () => IncomeKind::PAYGEmployment(), false];
+
     yield 'Self Employed' => [fn () => IncomeKind::selfEmployed(), false];
+
     yield 'Other Income' => [fn () => IncomeKind::otherIncome(), true];
+
     yield 'Rental Income' => [fn () => IncomeKind::rentalIncome(), true];
+
     yield 'Age Pension' => [fn () => IncomeKind::agePension(), true];
 });

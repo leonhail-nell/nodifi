@@ -22,7 +22,7 @@ it('correctly maps not employed income', function (string $kind, string $fieldPr
 })->with('notEmployedIncomeProvider');
 
 it('handles no income details', function () {
-    $income = new Income;
+    $income = new Income();
 
     Assert::assertArraySubset([
         'kind_id' => null,
@@ -50,8 +50,12 @@ it('calculates annual amount', function () {
 
 dataset('notEmployedIncomeProvider', function () {
     yield 'Government benefits' => ['12-2', 'GovernmentBenefits'];
+
     yield 'Newstart' => ['12-10', 'NetNewstartAllowance'];
+
     yield 'Other' => ['12-11', 'NetOtherIncome'];
+
     yield 'Private pension' => ['12-20', 'NetPrivatePension'];
+
     yield 'Superannuation' => ['12-22', 'NetSuperannuation'];
 });

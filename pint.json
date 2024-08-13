@@ -2,15 +2,73 @@
   "preset": "laravel",
   "cache-file": "pint.cache",
   "rules": {
-    "ordered_imports": {
-      "imports_order": ["const", "class", "function"]
+    "blank_line_before_statement": {
+      "statements": [
+        "break",
+        "case",
+        "continue",
+        "declare",
+        "default",
+        "do",
+        "exit",
+        "for",
+        "foreach",
+        "goto",
+        "if",
+        "include",
+        "include_once",
+        "phpdoc",
+        "require",
+        "require_once",
+        "return",
+        "switch",
+        "throw",
+        "try",
+        "while",
+        "yield",
+        "yield_from"
+      ]
     },
-    "psr_autoloading": true,
     "class_attributes_separation": {
       "elements": {
-        "case": "one"
+        "case": "one",
+        "const": "one",
+        "method": "one",
+        "property": "one",
+        "trait_import": "none"
       }
     },
+    "explicit_string_variable": true,
+    "logical_operators": true,
+    "modernize_types_casting": true,
+    "new_with_parentheses": true,
+    "ordered_class_elements": {
+      "order": [
+        "use_trait",
+        "case",
+        "constant",
+        "constant_public",
+        "constant_protected",
+        "constant_private",
+        "property_public",
+        "property_protected",
+        "property_private",
+        "construct",
+        "method:__invoke",
+        "phpunit",
+        "method_public_static",
+        "method_protected_static",
+        "method_private_static",
+        "method_abstract",
+        "method_public",
+        "method_protected",
+        "method_private",
+        "magic",
+        "destruct"
+      ],
+      "sort_algorithm": "none"
+    },
+    "psr_autoloading": true,
     "no_extra_blank_lines": {
       "tokens": [
         "curly_brace_block",

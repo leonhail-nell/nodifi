@@ -10,6 +10,6 @@ class Scenario
 {
     public function resolve(User $user): bool
     {
-        return boolval($user->userSetting->can_select_scenario);
+        return (bool) ($user->userSetting->can_select_scenario);
     }
 }

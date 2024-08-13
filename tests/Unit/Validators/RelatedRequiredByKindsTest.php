@@ -27,7 +27,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
 
         $this->kinds = Kind::make();
 
-        $this->validator = new RelatedRequiredByKindsValidator;
+        $this->validator = new RelatedRequiredByKindsValidator();
 
         $this->rule = tap(ValidationRule::factory()->create([
             'id' => 'test-29',

@@ -15,7 +15,7 @@ trait ManagesViteAssets
 
         Facade::clearResolvedInstance(Vite::class);
 
-        $this->app->instance(Vite::class, new class
+        $this->app->instance(Vite::class, new class()
         {
             public function __invoke()
             {

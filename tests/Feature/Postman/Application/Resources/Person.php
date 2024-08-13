@@ -16,7 +16,7 @@ class Person implements Applicant
 
     public function __construct()
     {
-        $this->address = new Address;
+        $this->address = new Address();
         $this->incomes = collect();
     }
 

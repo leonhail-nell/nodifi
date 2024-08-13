@@ -188,8 +188,11 @@ it('requires a non empty password reset token', function (?string $token) {
 
 dataset('resetTokenProvider', function () {
     yield 'Empty string' => [''];
+
     yield 'Null' => [null];
+
     yield 'Just a space' => [' '];
+
     yield 'Multiple spaces' => ['    '];
 });
 

@@ -38,6 +38,25 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->action = $this->app->get(GetSubmissions::class);
     }
 
+    public static function applicationStatusDataProvider(): iterable
+    {
+        yield 'Review' => [
+            'review',
+        ];
+
+        yield 'Submitted' => [
+            'submitted',
+        ];
+
+        yield 'Approved' => [
+            'approved',
+        ];
+
+        yield 'Committed' => [
+            'committed',
+        ];
+    }
+
     /**
      * @test
      *
@@ -319,25 +338,6 @@ class GetSubmissionsTest extends TenantedTestCase
             ->__invoke($this->request, ApplicationStatus::from($status), 20);
 
         $this->assertEquals(20, $applications->count());
-    }
-
-    public static function applicationStatusDataProvider(): iterable
-    {
-        yield 'Review' => [
-            'review',
-        ];
-
-        yield 'Submitted' => [
-            'submitted',
-        ];
-
-        yield 'Approved' => [
-            'approved',
-        ];
-
-        yield 'Committed' => [
-            'committed',
-        ];
     }
 
     private function configureRequest(array $data, User $user): self

@@ -41,11 +41,6 @@ class SforcePartnerClient extends SforceBaseClient
         $this->namespace = self::PARTNER_NAMESPACE;
     }
 
-    protected function getSoapClient($wsdl, $options)
-    {
-        return new SforceSoapClient($wsdl, $options);
-    }
-
     /**
      * Adds one or more new individual objects to your organization's data.
      *
@@ -53,7 +48,8 @@ class SforcePartnerClient extends SforceBaseClient
      */
     public function create(array $sObjects): SaveResult
     {
-        $arg = new stdClass;
+        $arg = new stdClass();
+
         foreach ($sObjects as $sObject) {
             if (isset($sObject->fields)) {
                 $sObject->any = $this->_convertToAny($sObject->fields);
@@ -76,7 +72,7 @@ class SforcePartnerClient extends SforceBaseClient
             if (isset($mergeRequest->masterRecord->fields)) {
                 $mergeRequest->masterRecord->any = $this->_convertToAny($mergeRequest->masterRecord->fields);
             }
-            $arg = new stdClass;
+            $arg = new stdClass();
             $arg->request = $mergeRequest;
 
             return $this->_merge($arg);
@@ -87,6 +83,7 @@ class SforcePartnerClient extends SforceBaseClient
     {
         if (is_array($request)) {
             $messages = [];
+
             foreach ($request as $r) {
                 $email = new \SoapVar($r, SOAP_ENC_OBJECT, 'SingleEmailMessage', $this->namespace);
                 array_push($messages, $email);
@@ -104,9 +101,11 @@ class SforcePartnerClient extends SforceBaseClient
 
     public function sendMassEmail($request)
     {
-        $arg = new stdClass;
+        $arg = new stdClass();
+
         if (is_array($request)) {
             $messages = [];
+
             foreach ($request as $r) {
                 $email = new \SoapVar($r, SOAP_ENC_OBJECT, 'MassEmailMessage', $this->namespace);
                 array_push($messages, $email);
@@ -129,7 +128,8 @@ class SforcePartnerClient extends SforceBaseClient
      */
     public function update($sObjects): UpdateResult
     {
-        $arg = new stdClass;
+        $arg = new stdClass();
+
         foreach ($sObjects as $sObject) {
             if (isset($sObject->fields)) {
                 $sObject->any = $this->_convertToAny($sObject->fields);
@@ -151,8 +151,9 @@ class SforcePartnerClient extends SforceBaseClient
      */
     public function upsert(string $ext_Id, array $sObjects): UpsertResult
     {
-        $arg = new stdClass;
+        $arg = new stdClass();
         $arg->externalIDFieldName = new \SoapVar($ext_Id, XSD_STRING, 'string', 'http://www.w3.org/2001/XMLSchema');
+
         foreach ($sObjects as $sObject) {
             if (isset($sObject->fields)) {
                 $sObject->any = $this->_convertToAny($sObject->fields);
@@ -168,12 +169,18 @@ class SforcePartnerClient extends SforceBaseClient
         return $this->_retrieveResult(parent::retrieve($fieldList, $sObjectType, $ids));
     }
 
+    protected function getSoapClient($wsdl, $options)
+    {
+        return new SforceSoapClient($wsdl, $options);
+    }
+
     /**
      * @param  mixed  $response
      */
     private function _retrieveResult($response): array
     {
         $arr = [];
+
         if (is_array($response)) {
             foreach ($response as $r) {
                 $sobject = new SObject($r);

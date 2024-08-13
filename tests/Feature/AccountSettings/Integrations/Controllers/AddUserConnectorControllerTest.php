@@ -86,7 +86,7 @@ describe(Integrations\Controllers\AddUserConnectorController::class, function ()
             TestAuthRequest::class => new MockResponse(body: [
                 'access_token' => 'testing-token',
             ]),
-            '*' => new MockResponse,
+            '*' => new MockResponse(),
         ]);
 
         $actor = $this->resolveActor('user');

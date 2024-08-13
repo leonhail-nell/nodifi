@@ -22,6 +22,11 @@ class RequestResource
         $this->data = $body['data'] ?? null;
     }
 
+    public static function formatRelationshipAlias($alias)
+    {
+        return str_replace('-', '', lcfirst(ucwords($alias, '-')));
+    }
+
     public function id()
     {
         return $this->request->getResourceId();
@@ -42,6 +47,7 @@ class RequestResource
         $relationships = $this->data['relationships'] ?? [];
 
         $output = [];
+
         foreach ($relationships as $relationship => $data) {
             $data = $data['data'];
 
@@ -111,10 +117,5 @@ class RequestResource
     public function requestMethodIsDelete()
     {
         return $this->requestMethod() == 'delete';
-    }
-
-    public static function formatRelationshipAlias($alias)
-    {
-        return str_replace('-', '', lcfirst(ucwords($alias, '-')));
     }
 }

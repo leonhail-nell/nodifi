@@ -116,21 +116,6 @@ class Standard extends AddressDetails
         return ! blank($result) ? $result : null;
     }
 
-    private function streetName(): ?string
-    {
-        $result = '';
-
-        if (! blank($this->streetName)) {
-            $result .= $this->streetName;
-        }
-
-        if (! blank($this->streetType)) {
-            $result .= " {$this->streetType()}";
-        }
-
-        return ! blank($result) ? $result : null;
-    }
-
     public function streetType(): ?string
     {
         $result = '';
@@ -160,5 +145,20 @@ class Standard extends AddressDetails
         return ! blank($this->streetNumber)
             && ! blank($this->streetName)
             && ! blank($this->streetType);
+    }
+
+    private function streetName(): ?string
+    {
+        $result = '';
+
+        if (! blank($this->streetName)) {
+            $result .= $this->streetName;
+        }
+
+        if (! blank($this->streetType)) {
+            $result .= " {$this->streetType()}";
+        }
+
+        return ! blank($result) ? $result : null;
     }
 }

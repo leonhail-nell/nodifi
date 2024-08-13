@@ -87,6 +87,14 @@ class FinancialLog extends Model implements FamResource
         return $this->belongsTo(Kind::class);
     }
 
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->setDescriptionForEvent(fn (string $eventName) => "This model has been {$eventName}")
+            ->logAll()
+            ->logOnlyDirty();
+    }
+
     protected function kindName(): Attribute
     {
         return Attribute::make(
@@ -134,14 +142,6 @@ class FinancialLog extends Model implements FamResource
         return Attribute::make(
             get: fn () => $this->application->owner?->name
         );
-    }
-
-    public function getActivitylogOptions(): LogOptions
-    {
-        return LogOptions::defaults()
-            ->setDescriptionForEvent(fn (string $eventName) => "This model has been {$eventName}")
-            ->logAll()
-            ->logOnlyDirty();
     }
 
     protected function paid(): Attribute

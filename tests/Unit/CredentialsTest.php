@@ -38,6 +38,264 @@ use Tests\TenantedTestCase;
  */
 class CredentialsTest extends TenantedTestCase
 {
+    public static function connectorTypeLenderProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            'nowFinance',
+            LenderSlug::NowFinance,
+            NowFinance::class,
+            'Unsecured',
+        ];
+
+        yield 'Plenti - Asset' => [
+            'plentiSecured',
+            LenderSlug::Plenti,
+            PlentiSecured::class,
+            'Secured',
+        ];
+
+        yield 'Plenti - Personal' => [
+            'plentiUnsecured',
+            LenderSlug::Plenti,
+            PlentiUnsecured::class,
+            'Unsecured',
+        ];
+
+        yield 'Society One' => [
+            'societyOne',
+            LenderSlug::SocietyOne,
+            SocietyOne::class,
+            'Unsecured',
+        ];
+
+        yield 'Finance One' => [
+            'financeOne',
+            LenderSlug::FinanceOne,
+            FinanceOne::class,
+            'Secured',
+        ];
+    }
+
+    public static function oldCredentialsProvider(): iterable
+    {
+        yield 'Morris - Consolidated' => ['credentials/consolidated-morris', Morris::class];
+
+        yield 'Morris - Secured' => ['credentials/old-morris-secured', Morris::class];
+
+        yield 'NowFinance - Consolidated' => ['credentials/consolidated-now-finance', NowFinance::class];
+
+        yield 'NowFinance - Personal' => ['credentials/old-now-finance-personal', NowFinance::class];
+
+        yield 'Pepper - Commercial - Consolidated' => ['credentials/consolidated-pepper-commercial', Pepper::class];
+
+        yield 'Pepper - Consumer - Consolidated' => ['credentials/consolidated-pepper-consumer', Pepper::class];
+
+        yield 'Pepper - Secured' => ['credentials/old-pepper-secured', Pepper::class];
+
+        yield 'Plenti - Secured' => ['credentials/old-plenti-secured', PlentiSecured::class];
+
+        yield 'Plenti - Unsecured' => ['credentials/old-plenti-unsecured', PlentiUnsecured::class];
+
+        yield 'Society One - Consolidated' => ['credentials/consolidated-society-one', SocietyOne::class];
+
+        yield 'Society One - Personal' => ['credentials/old-society-one-personal', SocietyOne::class];
+
+        yield 'Society One - Unsecured' => ['credentials/old-society-one-unsecured', SocietyOne::class];
+
+        yield 'Wisr - Secured - Consolidated' => ['credentials/consolidated-wisr-secured', Wisr::class];
+
+        yield 'Wisr - Secured' => ['credentials/old-wisr-secured', Wisr::class];
+
+        yield 'Wisr - Unsecured - Consolidated' => ['credentials/consolidated-wisr-unsecured', Wisr::class];
+
+        yield 'Wisr - Unsecured' => ['credentials/old-wisr-unsecured', Wisr::class];
+    }
+
+    public static function connectorTypesProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            ConnectorType::NOW_FINANCE,
+            NowFinance::class,
+            ['token-key' => 'the-token-key'],
+            ['token_key' => 'the-token-key'],
+        ];
+
+        yield 'Plenti - Asset' => [
+            ConnectorType::PLENTI_SECURED,
+            PlentiSecured::class,
+            ['partner-id' => 'the-asset-partner-id', 'broker-email' => 'asset.credentials@nodifi.test'],
+            [
+                'partner_id' => 'the-asset-partner-id',
+                'experience' => 'Standard',
+                'broker_email' => 'asset.credentials@nodifi.test',
+            ],
+        ];
+
+        yield 'Plenti - Personal' => [
+            ConnectorType::PLENTI_UNSECURED,
+            PlentiUnsecured::class,
+            ['partner-id' => 'the-personal-partner-id', 'broker-email' => 'personal.credentials@nodifi.test'],
+            [
+                'partner_id' => 'the-personal-partner-id',
+                'experience' => 'PersonalLoanBroker',
+                'broker_email' => 'personal.credentials@nodifi.test',
+            ],
+        ];
+
+        yield 'Society One' => [
+            ConnectorType::SOCIETY_ONE,
+            SocietyOne::class,
+            [
+                'aggregator-id' => 'the-aggregator-id',
+                'broker-id' => 'the-broker-id',
+                'api-key' => 'the-api-key',
+            ],
+            [
+                'aggregator_id' => 'the-aggregator-id',
+                'broker_id' => 'the-broker-id',
+                'api_key' => 'the-api-key',
+            ],
+        ];
+
+        yield 'Simple KYC' => [
+            ConnectorType::SIMPLE_KYC,
+            SimpleKyc::class,
+            [
+                'username' => 'the username',
+                'password' => '12345abc#!',
+                'subscription-key' => 'the-subscription-key',
+            ],
+            [
+                'username' => 'the username',
+                'password' => '12345abc#!',
+                'subscription_key' => 'the-subscription-key',
+            ],
+        ];
+
+        yield 'Macquarie' => [
+            ConnectorType::MACQUARIE,
+            Macquarie::class,
+            ['access-token' => 'the-access-token'],
+            ['access_token' => 'the-access-token'],
+        ];
+    }
+
+    public static function defaultCredentialsProvider(): iterable
+    {
+        yield 'Now Finance' => [
+            LenderSlug::NowFinance,
+            false,
+            NowFinance::class,
+            'now-finance',
+            ['token-key' => 'the-token-key'],
+            ['token-key' => 'the-token-key'],
+        ];
+
+        yield 'Plenti - Asset' => [
+            LenderSlug::Plenti,
+            true,
+            PlentiSecured::class,
+            'plenti',
+            [
+                'partner-asset-id' => 'the partner asset id',
+                'email' => 'default.asset@nodifi.test',
+            ],
+            [
+                'partner-id' => 'the partner asset id',
+                'experience' => 'Standard',
+                'broker-email' => 'default.asset@nodifi.test',
+            ],
+        ];
+
+        yield 'Plenti - Personal' => [
+            LenderSlug::Plenti,
+            false,
+            PlentiUnsecured::class,
+            'plenti',
+            [
+                'partner-personal-id' => 'the partner personal id',
+                'email' => 'default.personal@nodifi.test',
+            ],
+            [
+                'partner-id' => 'the partner personal id',
+                'experience' => 'PersonalLoanBroker',
+                'broker-email' => 'default.personal@nodifi.test',
+            ],
+        ];
+
+        yield 'Society One' => [
+            LenderSlug::SocietyOne,
+            false,
+            SocietyOne::class,
+            'society-one',
+            [
+                'aggregator-id' => 'default aggregator id',
+                'broker-id' => 'default broker id',
+                'api-key' => 'default api key',
+            ],
+            [
+                'aggregator_id' => 'default aggregator id',
+                'broker_id' => 'default broker id',
+                'api_key' => 'default api key',
+            ],
+        ];
+
+        yield 'Finance One' => [
+            LenderSlug::FinanceOne,
+            false,
+            FinanceOne::class,
+            'finance-one',
+            [
+                'broker-id' => 'the broker id',
+            ],
+            [
+                'broker-id' => 'the broker id',
+                'aggregator' => 'nodifi',
+            ],
+        ];
+
+        yield 'Westpac' => [
+            LenderSlug::Westpac,
+            false,
+            Westpac::class,
+            'westpac',
+            [
+                'client_id' => 'the client id',
+                'client_password' => 'the client password',
+            ],
+            [
+                'client-id' => 'the client id',
+                'client-password' => 'the client password',
+                'user-id' => 'the client id',
+            ],
+        ];
+
+        yield 'Capital' => [
+            LenderSlug::Capital,
+            false,
+            Westpac::class,
+            'westpac',
+            [
+                'client_id' => 'the client id',
+                'client_password' => 'the client password',
+            ],
+            [
+                'client-id' => 'the client id',
+                'client-password' => 'the client password',
+                'user-id' => 'the client id',
+            ],
+        ];
+    }
+
+    public static function financeOneAggregatorProvider(): iterable
+    {
+        yield 'LMG' => ['lmg', 'lmg', 'lmg-token'];
+
+        yield 'NODIFI' => ['nodifi', 'nodifi', 'nodifi-token'];
+
+        yield 'Existing saved credentials' => ['nodifi', null, 'nodifi-token'];
+    }
+
     /**
      * @test
      *
@@ -74,7 +332,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_allows_direct_property_access_to_real_mapped_properties(): void
     {
-        $class = new class extends Credentials
+        $class = new class() extends Credentials
         {
             protected string $accessibleKebab;
 
@@ -106,7 +364,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_requires_mapping_of_credential_keys_to_real_properties(): void
     {
-        $class = new class extends Credentials
+        $class = new class() extends Credentials
         {
             public static function rules(): array
             {
@@ -129,7 +387,7 @@ class CredentialsTest extends TenantedTestCase
     /** @test */
     public function it_disallows_setting_of_arbitrary_properties(): void
     {
-        $class = new class extends Credentials
+        $class = new class() extends Credentials
         {
             public static function rules(): array
             {
@@ -144,7 +402,7 @@ class CredentialsTest extends TenantedTestCase
 
         $this->expectException(CredentialsException::class);
 
-        $credentials = new $class;
+        $credentials = new $class();
 
         $credentials->dynamic = 'disallowed';
     }
@@ -327,44 +585,6 @@ class CredentialsTest extends TenantedTestCase
         Credentials::defaultFor('morris');
     }
 
-    public static function connectorTypeLenderProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            'nowFinance',
-            LenderSlug::NowFinance,
-            NowFinance::class,
-            'Unsecured',
-        ];
-
-        yield 'Plenti - Asset' => [
-            'plentiSecured',
-            LenderSlug::Plenti,
-            PlentiSecured::class,
-            'Secured',
-        ];
-
-        yield 'Plenti - Personal' => [
-            'plentiUnsecured',
-            LenderSlug::Plenti,
-            PlentiUnsecured::class,
-            'Unsecured',
-        ];
-
-        yield 'Society One' => [
-            'societyOne',
-            LenderSlug::SocietyOne,
-            SocietyOne::class,
-            'Unsecured',
-        ];
-
-        yield 'Finance One' => [
-            'financeOne',
-            LenderSlug::FinanceOne,
-            FinanceOne::class,
-            'Secured',
-        ];
-    }
-
     /**
      * @test
      *
@@ -379,31 +599,6 @@ class CredentialsTest extends TenantedTestCase
         ]);
 
         $this->assertInstanceOf($credentialsClass, Connector::find($id)->settings);
-    }
-
-    public static function oldCredentialsProvider(): iterable
-    {
-        yield 'Morris - Consolidated' => ['credentials/consolidated-morris', Morris::class];
-        yield 'Morris - Secured' => ['credentials/old-morris-secured', Morris::class];
-
-        yield 'NowFinance - Consolidated' => ['credentials/consolidated-now-finance', NowFinance::class];
-        yield 'NowFinance - Personal' => ['credentials/old-now-finance-personal', NowFinance::class];
-
-        yield 'Pepper - Commercial - Consolidated' => ['credentials/consolidated-pepper-commercial', Pepper::class];
-        yield 'Pepper - Consumer - Consolidated' => ['credentials/consolidated-pepper-consumer', Pepper::class];
-        yield 'Pepper - Secured' => ['credentials/old-pepper-secured', Pepper::class];
-
-        yield 'Plenti - Secured' => ['credentials/old-plenti-secured', PlentiSecured::class];
-        yield 'Plenti - Unsecured' => ['credentials/old-plenti-unsecured', PlentiUnsecured::class];
-
-        yield 'Society One - Consolidated' => ['credentials/consolidated-society-one', SocietyOne::class];
-        yield 'Society One - Personal' => ['credentials/old-society-one-personal', SocietyOne::class];
-        yield 'Society One - Unsecured' => ['credentials/old-society-one-unsecured', SocietyOne::class];
-
-        yield 'Wisr - Secured - Consolidated' => ['credentials/consolidated-wisr-secured', Wisr::class];
-        yield 'Wisr - Secured' => ['credentials/old-wisr-secured', Wisr::class];
-        yield 'Wisr - Unsecured - Consolidated' => ['credentials/consolidated-wisr-unsecured', Wisr::class];
-        yield 'Wisr - Unsecured' => ['credentials/old-wisr-unsecured', Wisr::class];
     }
 
     /** @test */
@@ -438,189 +633,6 @@ class CredentialsTest extends TenantedTestCase
 
         $credentialsWithPartnerCompanyId = Secured::make(['partner-id' => 'abc123', 'partner-company-id' => 'def456']);
         $this->assertEquals($credentialsWithPartnerCompanyId->partnerCompanyId, 'def456');
-    }
-
-    public static function connectorTypesProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            ConnectorType::NOW_FINANCE,
-            NowFinance::class,
-            ['token-key' => 'the-token-key'],
-            ['token_key' => 'the-token-key'],
-        ];
-
-        yield 'Plenti - Asset' => [
-            ConnectorType::PLENTI_SECURED,
-            PlentiSecured::class,
-            ['partner-id' => 'the-asset-partner-id', 'broker-email' => 'asset.credentials@nodifi.test'],
-            [
-                'partner_id' => 'the-asset-partner-id',
-                'experience' => 'Standard',
-                'broker_email' => 'asset.credentials@nodifi.test',
-            ],
-        ];
-
-        yield 'Plenti - Personal' => [
-            ConnectorType::PLENTI_UNSECURED,
-            PlentiUnsecured::class,
-            ['partner-id' => 'the-personal-partner-id', 'broker-email' => 'personal.credentials@nodifi.test'],
-            [
-                'partner_id' => 'the-personal-partner-id',
-                'experience' => 'PersonalLoanBroker',
-                'broker_email' => 'personal.credentials@nodifi.test',
-            ],
-        ];
-
-        yield 'Society One' => [
-            ConnectorType::SOCIETY_ONE,
-            SocietyOne::class,
-            [
-                'aggregator-id' => 'the-aggregator-id',
-                'broker-id' => 'the-broker-id',
-                'api-key' => 'the-api-key',
-            ],
-            [
-                'aggregator_id' => 'the-aggregator-id',
-                'broker_id' => 'the-broker-id',
-                'api_key' => 'the-api-key',
-            ],
-        ];
-
-        yield 'Simple KYC' => [
-            ConnectorType::SIMPLE_KYC,
-            SimpleKyc::class,
-            [
-                'username' => 'the username',
-                'password' => '12345abc#!',
-                'subscription-key' => 'the-subscription-key',
-            ],
-            [
-                'username' => 'the username',
-                'password' => '12345abc#!',
-                'subscription_key' => 'the-subscription-key',
-            ],
-        ];
-
-        yield 'Macquarie' => [
-            ConnectorType::MACQUARIE,
-            Macquarie::class,
-            ['access-token' => 'the-access-token'],
-            ['access_token' => 'the-access-token'],
-        ];
-    }
-
-    public static function defaultCredentialsProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            LenderSlug::NowFinance,
-            false,
-            NowFinance::class,
-            'now-finance',
-            ['token-key' => 'the-token-key'],
-            ['token-key' => 'the-token-key'],
-        ];
-
-        yield 'Plenti - Asset' => [
-            LenderSlug::Plenti,
-            true,
-            PlentiSecured::class,
-            'plenti',
-            [
-                'partner-asset-id' => 'the partner asset id',
-                'email' => 'default.asset@nodifi.test',
-            ],
-            [
-                'partner-id' => 'the partner asset id',
-                'experience' => 'Standard',
-                'broker-email' => 'default.asset@nodifi.test',
-            ],
-        ];
-
-        yield 'Plenti - Personal' => [
-            LenderSlug::Plenti,
-            false,
-            PlentiUnsecured::class,
-            'plenti',
-            [
-                'partner-personal-id' => 'the partner personal id',
-                'email' => 'default.personal@nodifi.test',
-            ],
-            [
-                'partner-id' => 'the partner personal id',
-                'experience' => 'PersonalLoanBroker',
-                'broker-email' => 'default.personal@nodifi.test',
-            ],
-        ];
-
-        yield 'Society One' => [
-            LenderSlug::SocietyOne,
-            false,
-            SocietyOne::class,
-            'society-one',
-            [
-                'aggregator-id' => 'default aggregator id',
-                'broker-id' => 'default broker id',
-                'api-key' => 'default api key',
-            ],
-            [
-                'aggregator_id' => 'default aggregator id',
-                'broker_id' => 'default broker id',
-                'api_key' => 'default api key',
-            ],
-        ];
-
-        yield 'Finance One' => [
-            LenderSlug::FinanceOne,
-            false,
-            FinanceOne::class,
-            'finance-one',
-            [
-                'broker-id' => 'the broker id',
-            ],
-            [
-                'broker-id' => 'the broker id',
-                'aggregator' => 'nodifi',
-            ],
-        ];
-
-        yield 'Westpac' => [
-            LenderSlug::Westpac,
-            false,
-            Westpac::class,
-            'westpac',
-            [
-                'client_id' => 'the client id',
-                'client_password' => 'the client password',
-            ],
-            [
-                'client-id' => 'the client id',
-                'client-password' => 'the client password',
-                'user-id' => 'the client id',
-            ],
-        ];
-
-        yield 'Capital' => [
-            LenderSlug::Capital,
-            false,
-            Westpac::class,
-            'westpac',
-            [
-                'client_id' => 'the client id',
-                'client_password' => 'the client password',
-            ],
-            [
-                'client-id' => 'the client id',
-                'client-password' => 'the client password',
-                'user-id' => 'the client id',
-            ],
-        ];
-    }
-
-    public static function financeOneAggregatorProvider(): iterable
-    {
-        yield 'LMG' => ['lmg', 'lmg', 'lmg-token'];
-        yield 'NODIFI' => ['nodifi', 'nodifi', 'nodifi-token'];
-        yield 'Existing saved credentials' => ['nodifi', null, 'nodifi-token'];
     }
 }
 

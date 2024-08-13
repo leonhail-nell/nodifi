@@ -380,7 +380,9 @@ it('handles assister application with no lender', function () {
 function applicationTargetProvider(): iterable
 {
     yield 'Assister' => ['target-assister'];
+
     yield 'Other' => ['target-other'];
+
     yield 'None' => ['target-none'];
 }
 

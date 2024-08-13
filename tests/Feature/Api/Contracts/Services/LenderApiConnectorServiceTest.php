@@ -20,6 +20,21 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
+    public static function connectorTypeProvider(): iterable
+    {
+        yield 'Now Finance' => ['connector-submission-now-finance'];
+
+        yield 'Plenti - Secured' => ['connector-submission-plenti-secured'];
+
+        yield 'Plenti - Unsecured' => ['connector-submission-plenti-unsecured'];
+
+        yield 'Society One' => ['connector-submission-society-one'];
+
+        yield 'Pepper' => ['connector-submission-pepper'];
+
+        yield 'Morris' => ['connector-submission-morris'];
+    }
+
     /** @test */
     public function it_creates_lender_api_connector(): void
     {
@@ -75,15 +90,5 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
             ]))
             ->assertOk()
             ->assertJsonSchema('schemas/connector.index.json');
-    }
-
-    public static function connectorTypeProvider(): iterable
-    {
-        yield 'Now Finance' => ['connector-submission-now-finance'];
-        yield 'Plenti - Secured' => ['connector-submission-plenti-secured'];
-        yield 'Plenti - Unsecured' => ['connector-submission-plenti-unsecured'];
-        yield 'Society One' => ['connector-submission-society-one'];
-        yield 'Pepper' => ['connector-submission-pepper'];
-        yield 'Morris' => ['connector-submission-morris'];
     }
 }

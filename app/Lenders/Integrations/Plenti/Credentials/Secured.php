@@ -14,11 +14,6 @@ class Secured extends Plenti
 
     protected string $experience = 'Standard';
 
-    public function makeTester(): BaseCredentialsTester
-    {
-        return new SecuredCredentialsTester($this);
-    }
-
     public static function default(): Credentials
     {
         $credentials = config('services.plenti');
@@ -27,5 +22,10 @@ class Secured extends Plenti
             'partner-id' => Arr::get($credentials, 'partner-asset-id'),
             'broker-email' => Arr::get($credentials, 'email'),
         ]);
+    }
+
+    public function makeTester(): BaseCredentialsTester
+    {
+        return new SecuredCredentialsTester($this);
     }
 }

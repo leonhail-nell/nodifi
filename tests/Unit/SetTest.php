@@ -86,7 +86,7 @@ class SetTest extends TestCase
     /** @test */
     public function it_can_construct_an_empty_set()
     {
-        $set = new Set;
+        $set = new Set();
 
         $this->assertEmpty($set->all());
     }
@@ -94,7 +94,7 @@ class SetTest extends TestCase
     /** @test */
     public function it_can_append_to_a_set()
     {
-        $set = new Set;
+        $set = new Set();
 
         $this->assertEmpty($set->all());
 

@@ -39,6 +39,15 @@ class QuoteSettingEventSubscriber
     }
 
     /**
+     * Register the listeners for the subscriber.
+     */
+    public function subscribe(Dispatcher $events)
+    {
+        $events->listen(Registered::class, self::class.'@createDefaultTemplate');
+        $events->listen(Updated::class, self::class.'@updatesFromUserSetting');
+    }
+
+    /**
      * lets process teh creation of templates.
      */
     private function defaultQuotationTemplate($userId)
@@ -60,7 +69,8 @@ class QuoteSettingEventSubscriber
                 }
 
                 // since it pass here we can create the template for the user
-                $quoteSetting = new QuoteSetting;
+                $quoteSetting = new QuoteSetting();
+
                 foreach ($template['settings'] as $field => $val) {
                     $quoteSetting->$field = $val;
                 }
@@ -85,14 +95,5 @@ class QuoteSettingEventSubscriber
         }
 
         return true;
-    }
-
-    /**
-     * Register the listeners for the subscriber.
-     */
-    public function subscribe(Dispatcher $events)
-    {
-        $events->listen(Registered::class, self::class.'@createDefaultTemplate');
-        $events->listen(Updated::class, self::class.'@updatesFromUserSetting');
     }
 }

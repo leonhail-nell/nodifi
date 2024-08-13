@@ -59,7 +59,7 @@ class AuthToken
     {
         $tokenId = $this->getTokenId($bearerToken);
 
-        $token = new \Laravel\Passport\Token;
+        $token = new \Laravel\Passport\Token();
 
         return $token->setConnection('tenant')->find($tokenId);
     }

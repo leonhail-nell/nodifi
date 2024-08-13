@@ -20,11 +20,6 @@ class AuthFilter extends Filter
         return $records;
     }
 
-    private function canReadAll()
-    {
-        return $this->user && $this->user->canRead('all', $this->resourceType);
-    }
-
     protected function getRecords()
     {
         if (! method_exists($this->resourceClass, 'allAccessible')) {
@@ -41,5 +36,10 @@ class AuthFilter extends Filter
         $records = $records->isNotEmpty() ? array_unique($records->pluck('id')->toArray()) : $noRecords;
 
         return $this->query->whereIn('id', $records);
+    }
+
+    private function canReadAll()
+    {
+        return $this->user && $this->user->canRead('all', $this->resourceType);
     }
 }

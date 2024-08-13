@@ -93,6 +93,7 @@ dataset('errorResponseProvider', function () {
         Response::HTTP_BAD_REQUEST,
         'EjJ1bml0IDEvMjYyIE1hcmlvbiBCYXkgUm9hZCwgQ29wcGluZyBUQVMsIEF1c3RyYWxpYSI9GjsKMRIvChQKEgk3JvPQ7_FtqhE6d9eQH_gxuhCGAioUChIJCZFl6R7ybaoRUPLnMmm6vA0SBnVuaXQgMQ',
     ];
+
     yield 'rejects_http_internal_server_error' => [
         Response::HTTP_INTERNAL_SERVER_ERROR,
         'EjJ1bml0IDEvMjYyIE1hcmlvbiBCYXkgUm9hZCwgQ29wcGluZyBUQVMsIEF1c3RyYWxpYSI9GjsKMRIvChQKEgk3JvPQ7_FtqhE6d9eQH_gxuhCGAioUChIJCZFl6R7ybaoRUPLnMmm6vA0SBnVuaXQgMQ',
@@ -110,6 +111,7 @@ dataset('placesProvider', function () {
         'postcode' => '5037',
         'country' => 'Australia',
     ]];
+
     yield 'address_with_suffix' => [[
         'id' => 'ChIJFSQIWwmekGsRKVmIHH-5egk',
         'streetNumber' => '88',
@@ -120,6 +122,7 @@ dataset('placesProvider', function () {
         'postcode' => '2480',
         'country' => 'Australia',
     ]];
+
     yield 'new_zealand_address_without_street_number' => [[
         'id' => 'EjRGaXJzdCBTdHJlZXQsIExhbnNkb3duZSwgTWFzdGVydG9uIDU4MTAsIE5ldyBaZWFsYW5kIi4qLAoUChIJ-2SsfUQhQW0RljqVAl2pZukSFAoSCaFiAXFnIUFtERDZokNh7wAF',
         'streetNumber' => null,

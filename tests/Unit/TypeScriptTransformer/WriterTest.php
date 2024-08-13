@@ -30,13 +30,13 @@ class WriterTest extends TestCase
         $collection[TestSpatieEnum::class] = $this->app->make(AsConstEnumTransformer::class)->transform(new ReflectionClass(TestSpatieEnum::class), 'TestSpatieData');
         $collection[TestBackedEnum::class] = $this->app->make(AsConstEnumTransformer::class)->transform(new ReflectionClass(TestBackedEnum::class), 'TestBackedData');
 
-        (new ReplaceSymbolsInCollectionAction)->execute(
+        (new ReplaceSymbolsInCollectionAction())->execute(
             $collection,
-            (new TypeWriter)->replacesSymbolsWithFullyQualifiedIdentifiers()
+            (new TypeWriter())->replacesSymbolsWithFullyQualifiedIdentifiers()
         );
 
-        $this->assertMatchesTextSnapshot((new TypeWriter)->format($collection));
-        $this->assertMatchesTextSnapshot((new EnumWriter)->format($collection));
+        $this->assertMatchesTextSnapshot((new TypeWriter())->format($collection));
+        $this->assertMatchesTextSnapshot((new EnumWriter())->format($collection));
     }
 
     /**

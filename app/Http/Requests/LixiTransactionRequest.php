@@ -27,7 +27,7 @@ class LixiTransactionRequest extends FormRequest
             'lixi' => [
                 'required',
                 'array',
-                new ValidLixiPackage,
+                new ValidLixiPackage(),
             ],
             'lixi.Package.SchemaVersion.@LIXITransactionType' => [
                 Rule::in(SupportedTransactionType::cases()),

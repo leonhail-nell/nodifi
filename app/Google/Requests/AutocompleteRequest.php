@@ -15,6 +15,16 @@ class AutocompleteRequest extends FormRequest implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;
 
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(
+            class_basename(static::class),
+            function (PropertiesBuilder $builder) {
+                $builder->body('addressFragment')->string()->example('123 Fake Street')->required();
+            }
+        );
+    }
+
     public function authorize()
     {
         return true;
@@ -28,15 +38,5 @@ class AutocompleteRequest extends FormRequest implements HasOpenApiSchema
                 'required',
             ],
         ];
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(
-            class_basename(static::class),
-            function (PropertiesBuilder $builder) {
-                $builder->body('addressFragment')->string()->example('123 Fake Street')->required();
-            }
-        );
     }
 }

@@ -10,13 +10,13 @@ class LenderContact extends Model
 {
     use HasFactory;
 
-    protected $connection = 'central';
-
     public const TYPE_BROKER_SUPPORT = 'Broker Support';
 
     public const TYPE_CUSTOMER_SUPPORT = 'Customer Support';
 
     public const TYPE_INDIVIDUAL = 'Individual';
+
+    protected $connection = 'central';
 
     protected $casts = [
         'state' => 'array',

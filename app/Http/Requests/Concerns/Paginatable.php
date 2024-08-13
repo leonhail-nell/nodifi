@@ -12,6 +12,16 @@ trait Paginatable
 
     protected $defaultRowsPerPage = 15;
 
+    public function page(): int
+    {
+        return $this->integer($this->pageParameter, 1);
+    }
+
+    public function rowsPerPage(): int
+    {
+        return $this->integer($this->rowsPerPageParameter, $this->defaultRowsPerPage);
+    }
+
     protected function paginationRules(): array
     {
         return [
@@ -24,15 +34,5 @@ trait Paginatable
                 'integer',
             ],
         ];
-    }
-
-    public function page(): int
-    {
-        return $this->integer($this->pageParameter, 1);
-    }
-
-    public function rowsPerPage(): int
-    {
-        return $this->integer($this->rowsPerPageParameter, $this->defaultRowsPerPage);
     }
 }

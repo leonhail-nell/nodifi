@@ -6,7 +6,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Calculator;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
+return new class() extends Migration
 {
     public function up(): void
     {

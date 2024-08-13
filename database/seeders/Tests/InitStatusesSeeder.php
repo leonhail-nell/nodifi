@@ -44,13 +44,13 @@ class InitStatusesSeeder extends Seeder
     {
         $flow = $this->resource('flows')::where('slug', $slug)->first();
 
-        Console::log("Creating Application with Flow: $flow->slug", true);
+        Console::log("Creating Application with Flow: {$flow->slug}", true);
 
         $application = $this->resource('applications')::create([
             'group_id' => 1,
         ]);
 
-        Console::log("Created Application: $application->id", true);
+        Console::log("Created Application: {$application->id}", true);
 
         $flowStatus = $application->flowStatuses()->create([
             'flow_id' => $flow->id,
@@ -59,7 +59,7 @@ class InitStatusesSeeder extends Seeder
             'completed' => 0,
         ]);
 
-        Console::log("Created Flow Status: $flowStatus->id", true);
+        Console::log("Created Flow Status: {$flowStatus->id}", true);
 
         // $stepsWithStates = EvaluateStepStatesService::getStepWithStates($flow);
 

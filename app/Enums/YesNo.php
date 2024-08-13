@@ -33,7 +33,7 @@ enum YesNo: string
         }
 
         // We'll accept 0 and 1, but not other numeric values
-        if (intval($boolean) == $boolean && ! in_array($boolean, [0, 1])) {
+        if ((int) $boolean == $boolean && ! in_array($boolean, [0, 1])) {
             return null;
         }
 

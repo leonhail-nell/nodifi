@@ -47,13 +47,13 @@ final class SubmitQuoteRequest extends AuthenticatedLenderRequest implements Has
         return '/leasing/v4/quotes';
     }
 
-    protected function defaultBody(): array
-    {
-        return SubmitQuote::fromLoan($this->application->loan)->toArray();
-    }
-
     public function createDtoFromResponse(Response $response): mixed
     {
         return Quote::fromSaloon($response);
+    }
+
+    protected function defaultBody(): array
+    {
+        return SubmitQuote::fromLoan($this->application->loan)->toArray();
     }
 }

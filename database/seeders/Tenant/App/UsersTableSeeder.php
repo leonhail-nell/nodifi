@@ -26,6 +26,7 @@ class UsersTableSeeder extends UserSeeder
             ];
         } else {
             $faker = Factory::create();
+
             /**
              * Groups.
              *

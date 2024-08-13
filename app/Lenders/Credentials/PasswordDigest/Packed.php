@@ -7,7 +7,9 @@ namespace App\Lenders\Credentials\PasswordDigest;
 readonly class Packed
 {
     public string $nonce;
+
     public string $timestamp;
+
     public string $password;
 
     public function __construct(

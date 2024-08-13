@@ -39,7 +39,7 @@ class TenantsDatabaseExport extends Command
      */
     public function handle(): void
     {
-        $nodifiHelper = new NodifiDBHelperCommand;
+        $nodifiHelper = new NodifiDBHelperCommand();
         $config = $nodifiHelper->getConfig();
         $dbPrefix = $config['db_prefix'];
         $limit = $config['limit'];
@@ -81,6 +81,7 @@ class TenantsDatabaseExport extends Command
         }
 
         $size = $nodifiHelper->getDatabseSize($dbName);
+
         // make sure it has value
         if (is_null($size)) {
             $this->error(sprintf('Unable to retrieve information for database %s', $dbName));
@@ -91,6 +92,7 @@ class TenantsDatabaseExport extends Command
         if ($size >= $limit) {
             $this->warn("\n".sprintf('Warning! database size is %d MB. Larger databases take longer to export. SQL operations will be locked while exporting.', $size));
             $choice = $this->confirm('Are you sure?', false);
+
             if (! $choice) {
                 return;
             }

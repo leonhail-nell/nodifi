@@ -17,11 +17,6 @@ abstract class CalculatorTestCase extends TestCase
 
     abstract protected function calculator(ServiceabilityInput $input): Calculator;
 
-    protected function notImplemented()
-    {
-        $this->markTestIncomplete(__FUNCTION__.' not implemented');
-    }
-
     /** @test */
     public function it_identifies_calculator_defaults(): void
     {
@@ -68,5 +63,10 @@ abstract class CalculatorTestCase extends TestCase
     public function it_returns_calculation_as_an_array(): void
     {
         $this->assertMatchesSnapshot($this->calculator($this->serviceabilityInput())->toArray());
+    }
+
+    protected function notImplemented()
+    {
+        $this->markTestIncomplete(__FUNCTION__.' not implemented');
     }
 }

@@ -13,12 +13,12 @@ class FlowStepStatusSeeder extends Seeder
 {
     public function run(): void
     {
-        $application = new Application;
+        $application = new Application();
         $application->group()->associate(Group::factory()->create())->save();
 
         $flow = Flow::firstWhere('slug', 'phpunit-test-1');
 
-        $flow_status = new FlowStatus;
+        $flow_status = new FlowStatus();
         $flow_status->application()->associate($application);
         $flow_status->flow()->associate($flow);
         $flow_status->current_step = 1;
@@ -26,7 +26,7 @@ class FlowStepStatusSeeder extends Seeder
 
         $step = $flow->steps()->first();
 
-        $step_status = new StepStatus;
+        $step_status = new StepStatus();
         $step_status->flowStatus()->associate($flow_status);
         $step_status->step()->associate($step);
         $step_status->value = 'dirty';

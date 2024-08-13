@@ -17,15 +17,9 @@ abstract class RequiredDocument implements Arrayable
 
     public function __construct(
         public readonly Application|Asset|Person $owner,
-        public readonly ?Collection $documents = new Collection,
-        public readonly ?Person $primaryPerson = new Person,
+        public readonly ?Collection $documents = new Collection(),
+        public readonly ?Person $primaryPerson = new Person(),
     ) {}
-
-    abstract public function category(): string;
-
-    abstract public function isRequired(): bool;
-
-    abstract public function key(): string;
 
     public static function fromRequirement(Requirement $requirement): self
     {
@@ -35,6 +29,12 @@ abstract class RequiredDocument implements Arrayable
             $requirement->primaryPerson,
         );
     }
+
+    abstract public function category(): string;
+
+    abstract public function isRequired(): bool;
+
+    abstract public function key(): string;
 
     public function description(): string
     {
