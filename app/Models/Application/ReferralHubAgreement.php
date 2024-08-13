@@ -69,6 +69,13 @@ class ReferralHubAgreement extends Model
             ->where('group_id', $group->id);
     }
 
+    public function scopeActive(Builder $query): void
+    {
+        $query->whereNotNull('executed_at')
+            ->whereNull('terminated_at')
+            ->whereNull('deleted_at');
+    }
+
     public function isActive(): bool
     {
         return filled($this->executed_at)

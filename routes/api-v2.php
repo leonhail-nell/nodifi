@@ -81,6 +81,7 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
+use App\PartnerPortal\Referrals\Http\Controllers\GetReferralHubGroupsController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
 use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
 use App\ReferralHubs\Http\Controllers\Agreement\ExecuteReferralHubAgreementController;
@@ -438,6 +439,7 @@ Route::middleware([
             });
 
             Route::get('/', GetReferralHubsController::class)->name('index');
+            Route::get('/available-groups', GetReferralHubGroupsController::class)->name('available-groups');
             Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
             Route::patch('/{referralHub:id}', UpdateReferralHubController::class)->name('update');
             Route::patch('/settings/{referralHub:id}', UpdateReferralHubSettingsController::class)->name('settings.update');
