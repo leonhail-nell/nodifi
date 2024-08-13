@@ -4,11 +4,14 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
+use App\Observers\UserSettingObserver;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 
+#[ObservedBy(UserSettingObserver::class)]
 class UserSetting extends Model
 {
     use HasFactory;
@@ -55,6 +58,8 @@ class UserSetting extends Model
         'can_execute_referral_hub_agreement',
         'asset_broker',
         'restrict_to_lightning_lenders',
+        'introducer',
+        'introducer_support',
     ];
 
     /**

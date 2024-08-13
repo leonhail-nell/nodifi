@@ -70,6 +70,9 @@ class Group extends Model implements LodataReadonly
         'sms_from_name',
         'enterprise_id',
         'state',
+        'suburb',
+        'address',
+        'abn',
     ];
 
     protected $hidden = [

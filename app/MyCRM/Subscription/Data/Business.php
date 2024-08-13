@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\MyCRM\Subscription\Data;
+
+final readonly class Business
+{
+    public function __construct(
+        public string $inboundPartnerId,
+        public string $abn,
+        public string $partnerName,
+        public string $legalBusinessName,
+        public string $registeredName,
+        public string $brandingColor,
+        public string $logoUrl,
+        public bool $bidFlow = false,
+        public bool $rateLock = true,
+        public int $discountLock = 0,
+        public bool $loanMarket = false,
+        public ?int $enterpriseId = null,
+        public ?string $phone = null,
+        public ?string $email = null,
+    ) {}
+
+    /**
+     * @param  array<string, string|int|bool>  $business
+     */
+    public static function fromArray(array $business): Business
+    {
+        return new self(
+            inboundPartnerId: $business['inboundPartnerId'],
+            abn: $business['abn'],
+            partnerName: $business['partnerName'],
+            legalBusinessName: $business['legalBusinessName'],
+            registeredName: $business['registeredName'],
+            brandingColor: $business['brandingColor'],
+            logoUrl: $business['logoUrl'],
+            bidFlow: $business['bidFlow'],
+            rateLock: $business['rateLock'],
+            discountLock: $business['discountLock'],
+            loanMarket: $business['loanMarket'],
+            enterpriseId: $business['enterpriseId'],
+            phone: $business['phone'],
+            email: $business['email'],
+        );
+    }
+}

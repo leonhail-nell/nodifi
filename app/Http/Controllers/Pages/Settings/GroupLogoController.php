@@ -17,7 +17,7 @@ class GroupLogoController extends Controller
     {
         $this->authorize('update', $group);
 
-        $result = $updateGroupLogo($request, $group);
+        $result = $updateGroupLogo($request->file('logo'), $group);
 
         if (! $result) {
             return back()->withNotification(

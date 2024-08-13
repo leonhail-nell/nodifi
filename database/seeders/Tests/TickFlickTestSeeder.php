@@ -32,6 +32,7 @@ class TickFlickTestSeeder extends Seeder
                     'can_select_app_owner_own' => 1,
                     'can_select_app_owner_others' => 0,
                     'can_select_tnf' => 1,
+                    'introducer' => 1,
                 ],
             ],
             [
@@ -42,6 +43,7 @@ class TickFlickTestSeeder extends Seeder
                     'can_select_app_owner_own' => 0,
                     'can_select_app_owner_others' => 1,
                     'can_select_tnf' => 1,
+                    'introducer_support' => 1,
                 ],
             ],
             [

@@ -54,6 +54,7 @@ class FLEX1_6477Seeder extends Seeder
             'can_select_app_owner_others' => 0,
             'attach_to_users_on_applications_created' => 0,
             'attach_to_users_on_applications_updated' => 0,
+            'introducer' => 1,
         ]);
 
         return $user;
@@ -100,6 +101,7 @@ class FLEX1_6477Seeder extends Seeder
             'can_select_app_owner_others' => 1,
             'attach_to_users_on_applications_created' => 1,
             'attach_to_users_on_applications_updated' => 1,
+            'introducer' => 1,
         ]);
 
         return $user;

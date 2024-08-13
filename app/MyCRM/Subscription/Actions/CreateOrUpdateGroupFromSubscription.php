@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\MyCRM\Subscription\Actions;
+
+use App\Actions\Group\UpdateGroupLogo;
+use App\Enums\AuState;
+use App\Enums\Crm;
+use App\Models\Application\Group;
+use App\MyCRM\Subscription\Data\Business;
+use App\MyCRM\Subscription\Data\Subscription;
+use Illuminate\Http\UploadedFile;
+
+final readonly class CreateOrUpdateGroupFromSubscription
+{
+    public function __construct(private UpdateGroupLogo $updateGroupLogo) {}
+
+    public function __invoke(Subscription $subscription): void
+    {
+        $group = $this->ensureGroupExists($subscription);
+
+        $this->ensureGroupDataFilled($group, $subscription);
+
+        // Save needs to happen prior to updating the group logo as we require the `slug` which is only
+        // set on save
+        $group->save();
+
+        $this->ensureGroupLogoUpdated($group, $subscription->business);
+    }
+
+    private function ensureGroupExists(Subscription $subscription): Group
+    {
+        $group = Group::firstOrNew(['mycrm_id' => $subscription->business->inboundPartnerId]);
+
+        $group->settings->shouldCreateEngagement = true;
+        $group->settings->theme->primaryColour = $subscription->business->brandingColor;
+
+        return $group;
+    }
+
+    private function ensureGroupDataFilled(Group $group, Subscription $subscription): void
+    {
+        $group->fill([
+            'mycrm_id' => $subscription->business->inboundPartnerId,
+            'abn' => $subscription->business->abn,
+            'name' => $subscription->business->partnerName,
+            'phone' => $subscription->business->phone,
+            'email' => $subscription->business->email,
+            'legal_name' => $subscription->business->legalBusinessName,
+            'enterprise_id' => $subscription->business->loanMarket ? 'loanmarket' : ($subscription->business->enterpriseId ?: null),
+            'can_own_applications' => true,
+            'group_type' => 'Organisation',
+            'address' => (string) $subscription->address,
+            'suburb' => $subscription->address->suburb,
+            'state' => AuState::fromName($subscription->address->state),
+        ]);
+
+        if ($group->wasRecentlyCreated) {
+            $group->fill([
+                'crm' => Crm::MyCRM,
+            ]);
+        }
+    }
+
+    private function ensureGroupLogoUpdated(Group $group, Business $business): void
+    {
+        if ($business->logoUrl) {
+            $basename = basename($business->logoUrl);
+            $tempFile = sys_get_temp_dir().DIRECTORY_SEPARATOR.$basename;
+
+            file_put_contents($tempFile, file_get_contents($business->logoUrl));
+
+            $this->updateGroupLogo->__invoke(new UploadedFile($tempFile, $basename), $group);
+        }
+    }
+}

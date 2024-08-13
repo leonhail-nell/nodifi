@@ -1,0 +1,128 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\NodifiCrm;
+
+use App\Enums\AuState;
+use App\Enums\Crm;
+use App\Models\Application\Group;
+use App\MyCRM\Subscription\Actions\CreateOrUpdateGroupFromSubscription;
+use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
+use App\MyCRM\Subscription\Data\Subscription;
+use App\Nodifi\Enum\RoleName;
+use App\User;
+use Config;
+use Laravel\Passport\Passport;
+use Tests\Concerns\HasPayloads;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class, HasPayloads::class);
+
+beforeEach(fn () => Config::set('nodifi.provision_users', 'nodifi'));
+
+describe('it can process subscriptions from mycrm', function () {
+    it('creates a group from a subscription', function () {
+        $data = test()->fixture('mycrm/subscription/package');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+
+        expect($group = Group::firstWhere('mycrm_id', '27523'))
+            ->not()->toBeNull()
+            ->mycrm_id->toBe('27523')
+            ->name->toBe('One Ledger Finance Pty Ltd')
+            ->abn->toBe('55660252451')
+            ->enterprise_id->toBeNull()
+            ->crm->toBe(Crm::MyCRM)
+            ->suburb->toBe('Port Melbourne')
+            ->state->toBe(AuState::VIC)
+            ->address->toBe('100 Collins Street Port Melbourne Victoria 3207');
+
+        expect($group->settings)
+            ->not()->toBeNull()
+            ->theme->primaryColour->toBe('#02bbb9')
+            ->theme->logoPath->toBe("groups/{$group->id}/logos/One_Ledger_400px_03-19-16-08208.jpg");
+    });
+
+    it('doesnt update the crm for an existing group', function () {
+        $data = test()->fixture('mycrm/subscription/package');
+
+        $group = Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+
+        expect($group->refresh())->crm->toBe(Crm::NodifiCRM);
+    });
+
+    it('creates a user', function () {
+        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+
+        $data = test()->fixture('mycrm/subscription/package');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect(User::firstWhere('mycrm_id', '7018590'))
+            ->not()->toBeNull()
+            ->groups->count()->toBe(1)
+            ->hasRole(RoleName::Registered)->toBeTrue()
+            ->hasRole(RoleName::GroupAppManager)->toBeTrue()
+            ->userSetting->b2b->toBe(1)
+            ->userSetting->bid->toBe(1)
+            ->userSetting->asset_broker->toBe(0)
+            ->userSetting->locked_discount->toBe(2.0);
+    });
+
+    it('updates a user', function () {
+        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        User::factory()->create(['mycrm_id' => '7018590']);
+
+        $data = test()->fixture('mycrm/subscription/package');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect(User::firstWhere('mycrm_id', '7018590'))
+            ->wasRecentlyCreated->toBeFalse();
+    });
+
+    it('sets calculated user settings', function () {
+        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        $data = test()->fixture('mycrm/subscription/package');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect(User::firstWhere('mycrm_id', '7018590')->userSetting->refresh())
+            ->attach_to_users_on_applications_created->toBe(1)
+            ->attach_to_users_on_applications_updated->toBe(1)
+            ->can_submit_app_own->toBe(1)
+            ->can_submit_app_others->toBe(1)
+            ->can_select_app_owner_own->toBe(1)
+            ->can_select_app_owner_others->toBe(1);
+    });
+
+    it('processes subscriptions in nodifi from the services endpoint', function () {
+        config('nodifi.provision_users', 'nodifi');
+        $data = test()->fixture('mycrm/subscription/package');
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson('/api/v1/run/salesforce-account-provision', $data)
+            ->assertOk();
+
+        expect(User::firstWhere('mycrm_id', '7018590'))
+            ->not()->toBeNull();
+
+        expect(Group::firstWhere('mycrm_id', '27523'))
+            ->not()->toBeNull();
+    });
+});

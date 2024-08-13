@@ -4,20 +4,21 @@ declare(strict_types=1);
 
 namespace App\Actions\Group;
 
-use App\Http\Requests\Pages\Settings\UpdateGroupLogoRequest;
 use App\Models\Application\Group;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class UpdateGroupLogo
 {
     public function __construct(private DeleteGroupLogo $deleteGroupLogo) {}
 
-    public function __invoke(UpdateGroupLogoRequest $request, Group $group): string|false
+    public function __invoke(UploadedFile $logo, Group $group): string|false
     {
         if (! is_null($group->settings?->theme->logoPath)) {
             $this->deleteGroupLogo->__invoke($group);
         }
 
-        if ($result = $this->storeLogo($request, $group)) {
+        if ($result = $this->storeLogo($group->slug, $logo)) {
             $group->settings->theme->logoPath = $result;
             $group->save();
         }
@@ -25,8 +26,8 @@ class UpdateGroupLogo
         return $result;
     }
 
-    protected function storeLogo(UpdateGroupLogoRequest $request, Group $group): string|false
+    protected function storeLogo(string $slug, UploadedFile $logo): string|false
     {
-        return $request->file('logo')->storePublicly("groups/{$group->slug}/logos");
+        return Storage::putFileAs("groups/{$slug}/logos", $logo, $logo->getFilename(), ['visibility' => 'public']);
     }
 }

@@ -6,6 +6,7 @@ namespace App\Enums;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Options;
+use InvalidArgumentException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -30,4 +31,19 @@ enum AuState: string
     case VIC = 'VIC';
 
     case WA = 'WA';
+
+    public static function fromName(string $name): self
+    {
+        return match (strtolower($name)) {
+            'australian capital territory' => self::ACT,
+            'new south wales' => self::NSW,
+            'northern territory' => self::NT,
+            'queensland' => self::QLD,
+            'south australia' => self::SA,
+            'tasmania' => self::TAS,
+            'victoria' => self::VIC,
+            'western australia' => self::WA,
+            default => throw new InvalidArgumentException("Unable to parse `{$name}` into an Australia state"),
+        };
+    }
 }

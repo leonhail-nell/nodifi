@@ -109,6 +109,9 @@ class InitPageService extends Service
                     'remember_token',
                     'two_factor_secret',
                     'two_factor_recovery_codes',
+                    'contractor_abn',
+                    'broker_manager',
+                    'birthday',
                 ],
             ],
             [
@@ -127,6 +130,8 @@ class InitPageService extends Service
                     'updated_at',
                     'can_use_application_forms',
                     'can_execute_referral_hub_agreement',
+                    'introducer',
+                    'introducer_support',
                 ],
             ],
             [
@@ -139,6 +144,10 @@ class InitPageService extends Service
                     'created_at',
                     'updated_at',
                     'enterprise_id',
+                    'legal_name',
+                    'abn',
+                    'phone',
+                    'email',
                 ],
             ],
             [
@@ -150,6 +159,10 @@ class InitPageService extends Service
                     'created_at',
                     'updated_at',
                     'enterprise_id',
+                    'legal_name',
+                    'abn',
+                    'phone',
+                    'email',
                 ],
             ],
             [

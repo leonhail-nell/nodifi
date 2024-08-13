@@ -4,11 +4,16 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\MyCRM\Subscription\Actions\CreateOrUpdateGroupFromSubscription;
+use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
+use App\MyCRM\Subscription\Data\Subscription;
 use App\Nodifi\Service;
 use App\Traits\EmailData;
 use App\User;
+use Exception;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -21,8 +26,6 @@ use Illuminate\Support\Facades\Log;
 class SalesforceAccountProvisionService extends Service
 {
     use EmailData;
-
-    const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket', 'byob', 'app'];
 
     protected $api_url;
 
@@ -49,24 +52,43 @@ class SalesforceAccountProvisionService extends Service
 
         $this->setClassVars();
 
-        $response = $this->callSfAPI($payload);
+        if (config('nodifi.provision_users') === 'levin') {
+            $response = $this->callSfAPI($payload);
 
-        $responseData = [];
-        $responseData['data'] = DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
+            DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
 
-        $this->responseData = $responseData;
-        $this->responseStatus = $response['status'];
+            $this->responseData[]['data'] = DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
+            $this->responseStatus = $response['status'];
+
+            return;
+        }
+
+        $message = 'Group created succesfully. User created succesfully';
+
+        try {
+            $subscription = Subscription::fromArray($payload);
+
+            DB::transaction(function () use ($subscription) {
+                app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+                app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+            });
+        } catch (Exception $e) {
+            $message = 'Failed to provision '.$e->getMessage();
+        } finally {
+            $this->responseData[]['data'] = [
+                'salesforce-user-id' => '',
+                'salesforce-partner-id' => '',
+                'message' => $message,
+                'user-id' => '',
+            ];
+
+            $this->responseStatus = 200;
+        }
     }
 
     private function isAuthorised()
     {
         $user = Auth::user();
-
-        $this->tenant = getCurrentTenantSubDomain();
-
-        if (! in_array($this->tenant, self::allowableTenants)) {
-            return false;
-        }
 
         if (! $user) {
             return false;
@@ -154,11 +176,4 @@ class SalesforceAccountProvisionService extends Service
     {
         return User::where('email', $email)->first() ? User::where('email', $email)->first()->id : null;
     }
-
-    // private function sendEmailToNewUser($userEmail) {
-    //     $email = new EmailController((object) $this->getEmailData('welcomeUsers', $userEmail));
-    //     $email->sendMail();
-
-    //     Log::info('LISTEN sendUsersWelcomeEmail', [ 'sent to: '.$userEmail ]);
-    // }
 }
