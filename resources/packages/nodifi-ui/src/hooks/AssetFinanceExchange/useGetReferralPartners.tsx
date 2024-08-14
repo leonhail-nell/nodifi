@@ -1,11 +1,12 @@
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetReferralPartners = () => {
+export const useGetReferralPartners = (options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.Groups.GroupListData[]>({
     queryKey: ['useGetReferralPartners'],
     queryFn: () => client.get(`referral-hubs/owned/available-groups`),
+    ...options,
   });
 };

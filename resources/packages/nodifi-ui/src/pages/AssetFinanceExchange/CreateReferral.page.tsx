@@ -19,7 +19,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 export const CreateReferral = () => {
   const { addNotification } = useNotifications();
   const createReferral = useCreateReferral();
-  const { data: groupList, isFetching } = useGetReferralPartners();
+  const { data: groupList, isFetching } = useGetReferralPartners({ useErrorBoundary: true });
 
   const methods = useForm<CreateReferralSchemaType>({
     defaultValues: {
