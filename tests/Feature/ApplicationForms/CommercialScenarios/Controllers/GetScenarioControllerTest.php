@@ -9,6 +9,7 @@ use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioDa
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
+use App\Models\Application\CommercialScenarioEntity;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Laravel\Passport\Passport;
@@ -100,5 +101,38 @@ describe(GetScenarioController::class, function () {
                     ->hasConsolidatedGroup->toBeTrue()
                     ->entities->toHaveCount(1);
             });
+    });
+
+    it('filters out businesses that are not in the part tree', function () {
+        $business1 = $this->scenario->commercialScenarioEntities->first()->business;
+        $business2 = Business::factory()->create();
+
+        AddApplicationPart::make($this->application)
+            ->add($business2)
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        CommercialScenarioEntity::factory()
+            ->for($this->scenario)
+            ->for(Business::factory()->create())
+            ->withSecuritiesAndFacilities()
+            ->create();
+
+        CommercialScenarioEntity::factory()
+            ->for($this->scenario)
+            ->for($business2)
+            ->withSecuritiesAndFacilities()
+            ->create();
+
+        getJson(route('api.v2.applications.forms.commercial-scenarios.show', [
+            'application' => $this->application->guid,
+            'commercialScenario' => $this->scenario->id,
+        ]))
+            ->assertOk()
+            ->tap(fn ($response) => expect($response->json())
+                ->entities->{0}->business->id->toBe($business1->id)
+                ->entities->{1}->business->id->toBe($business2->id)
+            );
     });
 });

@@ -39,6 +39,7 @@ class CommercialScenarioData extends Data
         $entities = CommercialScenarioEntityData::collection($commercialScenario
             ->commercialScenarioEntities
             ->filter->isInPartTree()
+            ->values()
         );
 
         $businesses = BusinessData::collection(
