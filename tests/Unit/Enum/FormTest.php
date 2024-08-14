@@ -19,7 +19,7 @@ describe(Form::class, function () {
         ],
         'Tick n Flick' => [
             fn () => Form::tickNFlick(),
-            LeadSource::RepeatClientReactive,
+            LeadSource::AssetFinanceExchange,
         ],
         'Scenario' => [
             fn () => Form::scenario(),

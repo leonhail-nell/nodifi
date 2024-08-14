@@ -81,7 +81,16 @@ it('can create a lead', function () {
         'id' => '135168',
     ]);
 
-    test()->mockForrest(function ($mock) use ($user) {
+    $notes = <<<'NOTES'
+Credit Rating: Poor
+Over 18 Years: Yes
+Australian Resident: No
+Employment Status: Full Time
+Submission Date: 2024-03-18 16:11:00
+Submission Ip: 127.0.0.1
+NOTES;
+
+    test()->mockForrest(function ($mock) use ($user, $notes) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135168'")->andReturn([
             'totalSize' => 1,
             'done' => true,
@@ -119,6 +128,28 @@ it('can create a lead', function () {
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
+            'success' => true,
+        ]);
+        $mock->shouldReceive('sobjects')->with('ContentNote', [
+            'method' => 'POST',
+            'body' => [
+                'OwnerId' => '0059200000B4ZbxAAF',
+                'Title' => 'Submission Notes',
+                'Content' => $notes,
+            ],
+        ])->once()->andReturn([
+            'id' => '567hjk',
+            'success' => true,
+        ]);
+        $mock->shouldReceive('sobjects')->with('ContentDocumentLink', [
+            'method' => 'POST',
+            'body' => [
+                'ShareType' => 'I',
+                'LinkedEntityId' => 'abc123DEf',
+                'ContentNoteId' => '567hjk',
+            ],
+        ])->once()->andReturn([
+            'id' => 'lmno987',
             'success' => true,
         ]);
     });
@@ -164,15 +195,7 @@ it('can create a lead', function () {
         'purchase_1_model' => 'Monte Carlo',
         'purchase_1_variant' => null,
         'purchase_1_purchase_price' => '50000.00',
-        'notes' => <<<'NOTES'
-Credit Rating: Poor
-Over 18 Years: Yes
-Australian Resident: No
-Employment Status: Full Time
-Submission Date: 2024-03-18 16:11:00
-Submission Ip: 127.0.0.1
-NOTES,
-    ]);
+        'notes' => $notes]);
 
     assertDatabaseHas(Application::class, [
         'owner_user_id' => $user->id,
