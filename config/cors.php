@@ -29,7 +29,7 @@ return [
         '*.mycrm.finance',
         '*.assetfinanceexchange.com.au',
         '*.assetfinance.exchange',
-        ...explode(',', (string) env('NC_ALLOWED_ORIGINS')) ?? []
+        ...explode(',', (string) env('NC_ALLOWED_ORIGINS')) ?? [],
     ])->unless(env('APP_ENV') === 'production', fn (Collection $origins) => $origins->merge([
         '*localhost:6006', // storybook
         '*.localhost:3000',

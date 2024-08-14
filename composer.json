@@ -176,7 +176,7 @@
     ],
     "ptest": [
       "rm -rf storage/tenant* || true",
-      "mysql < database/reset-parallel.sql",
+      "@php artisan test:reset-parallel --env=testing",
       "Composer\\Config::disableProcessTimeout",
       "php -d memory_limit=-1 vendor/bin/pest -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings --bail --exclude-group Central"
     ],

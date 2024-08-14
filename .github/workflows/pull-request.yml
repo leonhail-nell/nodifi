@@ -30,7 +30,7 @@ jobs:
         id: backend-files
         uses: tj-actions/changed-files@v41
         with:
-          files: "{app,tests}/**/*"
+          files: "{app,tests,config,database}/**/*"
   php-security:
     runs-on: ubuntu-latest
     needs: ["changed-files"]
