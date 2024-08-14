@@ -137,6 +137,8 @@ export const DashboardDefaultFilter: DashboardFiltersType = {
 
 export const LMGAssetFinance = 'LMG Asset Finance';
 
+export const AssetFinanceExchangeLogo = `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-dark.png`;
+
 export const MAX_LOAN_AMOUNT = 99_999_999;
 
 export const ReferralTypeOptions = (referralHub?: App.ReferralHubs.Data.ReferralHubData) => [

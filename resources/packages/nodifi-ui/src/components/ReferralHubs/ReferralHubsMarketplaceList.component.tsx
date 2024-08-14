@@ -43,20 +43,37 @@ export const ReferralHubNavigationCard = ({
     <StyledCard variant={'outlined'} {...rest}>
       <Stack spacing={2} p={3}>
         {hasAgreement && (
-          <Box marginBottom={2}>
-            <Chip label={'Agreement Active'} color={'success'} variant={'light'} size={'small'} />
+          <Box>
+            <Chip
+              label={'Agreement Active'}
+              size={'small'}
+              sx={(theme) => ({
+                backgroundColor: theme.palette.success.lighter,
+                color: theme.palette.success.main,
+              })}
+            />
           </Box>
         )}
         <Stack spacing={2} alignItems={'start'}>
           {logo && (
-            <Box
-              marginBottom={2}
-              component="img"
-              maxHeight={50}
-              src={logo}
-              alt={`referralHub-${name}`}
-              loading="lazy"
-            />
+            <div
+              style={{
+                display: 'flex',
+                marginTop: '2rem',
+                marginBottom: '1.5rem',
+                alignItems: 'center',
+                width: '100%',
+              }}
+            >
+              <Box
+                component="img"
+                maxWidth={'70%'}
+                maxHeight={50}
+                src={logo}
+                alt={`referralHub-${name}`}
+                loading="lazy"
+              />
+            </div>
           )}
           <Typography variant={'body2'}>{name}</Typography>
           <LayoutGrid spacing={1} breakPoints={{ xs: 12, md: 6 }} width={'100%'}>

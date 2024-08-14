@@ -1,4 +1,5 @@
 import { Logo, NavigationBack, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
+import { AssetFinanceExchangeLogo } from '@/constants';
 import { Typography } from '@mui/material';
 import { ReactElement } from 'react';
 
@@ -6,12 +7,7 @@ export const PrivacyPolicy = (): ReactElement => {
   return (
     <PageContainer size={'sm'}>
       <PageHeader spacing={3}>
-        <Logo
-          src={`${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-dark.png`}
-          alt={'Asset Finance Exchange Logo'}
-          display={'flex'}
-          maxWidth={246}
-        />
+        <Logo src={AssetFinanceExchangeLogo} alt={'Asset Finance Exchange Logo'} display={'flex'} maxWidth={246} />
         <NavigationBack label="Back to Login" buttonProps={{ href: '/login' }} />
         <PageTitle title={'Privacy Policy'} />
       </PageHeader>
