@@ -1,5 +1,6 @@
 import { ErrorBoundary } from '@/components';
 import {
+  CreateReferral,
   MarketplaceEditProfile,
   MarketplaceSettings,
   ReferralHubAgreementCreate,
@@ -8,6 +9,7 @@ import {
   ReferralHubAvailability,
   ReferralHubsMarketplace,
   ReferralHubsOwnedAgreements,
+  ViewReferral,
 } from '@/pages';
 import { Navigate, RouteObject } from 'react-router-dom';
 
@@ -55,6 +57,14 @@ export const referralHubsRoutes = (): RouteObject[] => [
           {
             path: 'profile',
             element: <MarketplaceEditProfile />,
+          },
+          {
+            path: `create-referral`,
+            element: <CreateReferral />,
+          },
+          {
+            path: 'referrals/:referralId',
+            element: <ViewReferral />,
           },
           {
             path: 'availability',

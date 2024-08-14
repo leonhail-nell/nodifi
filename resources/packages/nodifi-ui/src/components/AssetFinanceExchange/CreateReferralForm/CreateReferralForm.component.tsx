@@ -8,7 +8,7 @@ import {
   ToggleButtonField,
 } from '@/components';
 import { CommercialLoanPurposeOptions, ConsumerLoanPurposeOptions, MAX_LOAN_AMOUNT } from '@/constants';
-import { CreateReferralWizardSchemaType } from '@/schemas';
+import { CreateReferralFormSchemaType } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import {
   Autocomplete,
@@ -33,7 +33,7 @@ export const CreateReferralForm = () => {
     watch,
     trigger,
     formState: { errors },
-  } = useFormContext<CreateReferralWizardSchemaType>();
+  } = useFormContext<{ createReferralForm: CreateReferralFormSchemaType }>();
 
   const { loanPurpose, isNovatedLease, isForBusiness } = watch('createReferralForm');
 

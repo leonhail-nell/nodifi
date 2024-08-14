@@ -1,3 +1,4 @@
+export * from './CreateReferral.page';
 export * from './CreateReferralWizard.page';
 export * from './Dashboard.page';
 export * from './Login.page';

@@ -1,5 +1,6 @@
 export * from './CreateReferralForm';
 export * from './CreateReferralSummaryForm';
+export * from './CreateReferringPartnerForm';
 export * from './Dashboard';
 export * from './Login';
 export * from './MarketplaceProfile';
