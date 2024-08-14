@@ -6,11 +6,15 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Enums\Crm;
 use App\Models\Application as Models;
+use App\Models\Application\Lender;
 use App\Nova\Resource;
+use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Laravel\Nova\Http\Requests\UpdateResourceRequest;
 
 class Group extends Resource
 {
@@ -43,12 +47,33 @@ class Group extends Resource
             Text::make('MyCRM ID')
                 ->sortable(),
 
+            URL::make('MyCRM Business Details', function (Models\Group $group) {
+                return filled($group->mycrm_id)
+                    ? "https://mycrm.finance/app/contact/adviser_org/{$group->mycrm_id}/0/business-details"
+                    : null;
+            })
+                ->displayUsing(fn () => '🔗 (external)')
+                ->onlyOnDetail(),
+
             Text::make('Name')
                 ->sortable(),
 
             Select::make('Enterprise', 'enterprise_id')
                 ->nullable()
                 ->options(Models\Group::enterprise()->pluck('name', 'enterprise_id')),
+
+            ...collect(range(0, 5))
+                ->map(function (int $index) {
+                    return Text::make(name: sprintf('Top Lender %d', $index + 1), resolveCallback: $this->getTopLenderByIndex($index))
+                        ->hideFromIndex()
+                        ->suggestions(Lender::pluck('name')->all())
+                        ->displayUsing($this->getTopLenderByIndex($index))
+                        ->fillUsing(function (UpdateResourceRequest $request, Models\Group $group, string $attribute) use ($index) {
+                            $group->settings->lenders->topSix[$index] = $request->request->get($attribute);
+                        });
+                }),
+
+            HasMany::make('Users'),
         ];
     }
 
@@ -82,5 +107,12 @@ class Group extends Resource
     public function actions(NovaRequest $request): array
     {
         return [];
+    }
+
+    private function getTopLenderByIndex($index): callable
+    {
+        return function (?string $value, Models\Group $group, string $attribute) use ($index) {
+            return $group->settings->lenders->topSix[$index] ?? null;
+        };
     }
 }

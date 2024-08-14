@@ -21,12 +21,12 @@ it('returns valid response with success notification', function () {
         ->followingRedirects()
         ->put(route('inertia.settings.group.top-six-lenders.update', 1), [
             'lenders' => [
-                ['id' => 2],
-                ['id' => 3],
-                ['id' => 4],
-                ['id' => 5],
-                ['id' => 6],
-                ['id' => 7],
+                ['name' => 'AMFF'],
+                ['name' => 'ANZ'],
+                ['name' => 'FirstMac'],
+                ['name' => 'NAB'],
+                ['name' => 'Plenti'],
+                ['name' => 'Pepper'],
             ],
         ])
         ->assertInertia(fn (AssertableInertia $page) => $page
@@ -36,7 +36,9 @@ it('returns valid response with success notification', function () {
             ->where('notification.message', 'The group settings were successfully updated')
         );
 
-    expect(Group::find(1)->settings->lenders->topSix)->toEqual([2, 3, 4, 5, 6, 7]);
+    expect(Group::find(1)->settings->lenders->topSix)->toEqual([
+        'AMFF', 'ANZ', 'FirstMac', 'NAB', 'Plenti', 'Pepper',
+    ]);
 });
 
 it('returns error with less than six lenders', function () {

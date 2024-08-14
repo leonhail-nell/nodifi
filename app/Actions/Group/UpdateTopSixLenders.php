@@ -12,7 +12,7 @@ class UpdateTopSixLenders
 {
     public function __invoke(UpdateGroupTopSixLendersRequest $request, Group $group)
     {
-        $group->settings->lenders->topSix = Arr::pluck($request->input('lenders'), 'id');
+        $group->settings->lenders->topSix = Arr::pluck($request->input('lenders'), 'name');
 
         $group->save();
     }

@@ -17,6 +17,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Password;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
 class User extends Resource
@@ -95,6 +96,17 @@ class User extends Resource
             Select::make('Default Group', 'default_group_id')
                 ->nullable()
                 ->options($this->resource?->groups->pluck('name', 'id') ?? []),
+
+            Text::make('MyCRM ID')
+                ->sortable(),
+
+            URL::make('MyCRM Broker Details', function (UserModel $user) {
+                return filled($user->mycrm_id)
+                    ? "https://mycrm.finance/app/contact/adviser/0/{$user->mycrm_id}/adviser-details"
+                    : null;
+            })
+                ->displayUsing(fn () => '🔗 (external)')
+                ->onlyOnDetail(),
 
             HasOne::make('User Setting'),
 
