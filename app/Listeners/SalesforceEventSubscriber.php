@@ -23,6 +23,13 @@ class SalesforceEventSubscriber implements ShouldQueue
         $application = $flowStatus->application;
         $authUser = $event->authUser ?? null;
 
+        // * We want to exit asap if flow from AFX and referredTo shouldn't trigger SF Levin
+        if (filled($application->referredTo) && ! $application->referredTo->trigger_assister_submission) {
+            Log::debug('Referral hub does not support assister submission.');
+
+            return;
+        }
+
         // * If marketing flow, allow the guest user submitted the app
 
         if (! $application->isGuest()) {

@@ -1186,7 +1186,7 @@ class Application extends Model
             Form::tickNFlick(),
             Form::nodifiCx(),
             Form::afxTickFlick(),
-            Form::myCrmTickFlick()->value,
+            Form::myCrmTickFlick(),
         ])->isNotEmpty()) {
             return 'Tick n Flick';
         }

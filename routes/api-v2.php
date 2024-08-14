@@ -90,6 +90,7 @@ use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementsController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubGroupsController;
+use App\ReferralHubs\Http\Controllers\GetReferralHubController;
 use App\ReferralHubs\Http\Controllers\GetReferralHubsController;
 use App\ReferralHubs\Http\Controllers\TerminateOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\ToggleOwnedReferralHubAvailabilityController;
@@ -441,6 +442,7 @@ Route::middleware([
             });
 
             Route::get('/', GetReferralHubsController::class)->name('index');
+            Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
         });
 
         Route::prefix('partner-portal')->name('partner-portal.')->group(function () {
