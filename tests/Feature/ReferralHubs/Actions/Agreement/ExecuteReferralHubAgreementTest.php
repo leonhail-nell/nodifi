@@ -7,6 +7,7 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
+use App\Models\Application\ReferralHubFee;
 use App\ReferralHubs\Actions\Agreement\ExecuteReferralHubAgreement;
 use App\User;
 use Carbon\CarbonInterface;
@@ -27,9 +28,12 @@ beforeEach(function () {
         ]),
     ]);
 
-    $this->hub = ReferralHub::factory()->open()->create([
-        'enterprise_ids' => ['loanmarket'],
-    ]);
+    $this->hub = ReferralHub::factory()
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee(), 'fees')
+        ->open()->create([
+            'enterprise_ids' => ['loanmarket'],
+        ]);
 });
 
 describe(ExecuteReferralHubAgreement::class, function () {
@@ -75,5 +79,24 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->created_by_id->toBe($this->user->id)
             ->executed_by_id->toBe($this->user->id)
             ->executed_at->toBeInstanceOf(CarbonInterface::class);
+    });
+
+    it('will create agreement fees', function () {
+        ReferralHubAgreementTerms::factory()->available()->create();
+
+        $referralHubAgreement = app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub);
+
+        expect($referralHubAgreement->fees)->toHaveCount(2);
+    });
+
+    it('will not create agreement fees if referral hub has no fees', function () {
+        ReferralHubAgreementTerms::factory()->available()->create();
+        $this->hub->fees()->delete();
+
+        $referralHubAgreement = app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub);
+
+        expect($referralHubAgreement->fees)->toBeEmpty();
     });
 });

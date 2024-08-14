@@ -68,6 +68,14 @@ export const ReferralHubAgreementCreate = () => {
     return `${format(new Date(), 'do')} day of ${format(new Date(), 'MMMM yyyy')}`;
   }, [data?.agreement?.executedAt]);
 
+  const agreementFees = useMemo(() => {
+    if (data?.agreement?.fees?.length && data.agreement.fees.length > 1) {
+      return data.agreement.fees;
+    }
+
+    return data?.hub?.fees;
+  }, [data]);
+
   if (isFetching) {
     return <PageLoader isLoading />;
   }
@@ -113,7 +121,7 @@ export const ReferralHubAgreementCreate = () => {
           </Stack>
         </Stack>
         <Stack spacing={2} my={2}>
-          <ReferralHubFees fees={data?.hub?.fees} />
+          <ReferralHubFees fees={agreementFees} />
         </Stack>
         <Stack spacing={1} my={2}>
           <Typography variant={'h4'} sx={{ marginBottom: 2 }}>

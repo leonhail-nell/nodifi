@@ -5,9 +5,11 @@ declare(strict_types=1);
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
+use App\Models\Application\ReferralHubFee;
 use App\ReferralHubs\Http\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\User;
 use Illuminate\Testing\TestResponse;
+
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -23,7 +25,11 @@ beforeEach(function () {
         ]),
     ]);
 
-    $this->hub = ReferralHub::factory()->open()->create();
+    $this->hub = ReferralHub::factory()
+        ->open()
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee(), 'fees')
+        ->create();
 });
 
 describe(ExecuteReferralHubAgreementController::class, function () {
@@ -59,5 +65,20 @@ describe(ExecuteReferralHubAgreementController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
         )->assertCreated()
             ->tap(fn (TestResponse $response) => expect($response->json('agreement'))->not()->toBeNull());
+    });
+
+    it('creates related agreement fees', function () {
+        ReferralHubAgreementTerms::factory()->available()->create();
+
+        postJson(
+            uri: route(
+                name: 'api.v2.referral-hubs.agreement.execute',
+                parameters: [
+                    'referralHub' => $this->hub->id,
+                ]
+            ),
+            headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
+        )->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response->json('agreement.fees'))->toHaveCount(2));
     });
 });

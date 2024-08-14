@@ -32,12 +32,22 @@ class ExecuteReferralHubAgreement
             'A referral hub agreement already exists between these two parties'
         );
 
-        return $referralHub->agreements()->create([
+        $referralHubAgreement = $referralHub->agreements()->create([
             'group_id' => $user->defaultGroup->id,
             'referral_hub_agreement_terms_id' => ReferralHubAgreementTerms::mostRecent()->firstOrFail()->id,
             'created_by_id' => $user->id,
             'executed_by_id' => $user->id,
             'executed_at' => Date::now(),
         ]);
+
+        $referralHub?->fees->map(fn ($fee) => $referralHubAgreement->fees()->create([
+            'referral_hub_agreement_id' => $referralHubAgreement->id,
+            'loan_type' => $fee->loan_type,
+            'fee_type' => $fee->fee_type,
+            'flat_fees' => $fee->flat_fees,
+            'percentage_fees' => $fee->percentage_fees,
+        ]));
+
+        return $referralHubAgreement;
     }
 }
