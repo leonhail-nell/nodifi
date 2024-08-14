@@ -113,9 +113,9 @@ it('can create a lead', function () {
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
+                'OwnerId' => '0059200000B4ZbxAAF',
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
@@ -182,17 +182,17 @@ NOTES,
     ]);
 });
 
-it('can create a lead with owner user not found in SF', function (array $query) {
+it('can create a lead with owner user not found in SF', function (array $query, ?string $ownerId) {
     $user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create([
         'id' => '885043203943370752',
     ]);
 
-    test()->mockForrest(function ($mock) use ($query) {
+    test()->mockForrest(function ($mock) use ($query, $ownerId) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn($query)->once();
 
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',
-            'body' => [
+            'body' => array_filter([
                 'NodifiLead__c' => '135172',
                 'NodifiApplication__c' => '135171',
                 'BrokerGroupId__c' => '135168',
@@ -207,10 +207,10 @@ it('can create a lead with owner user not found in SF', function (array $query) 
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
-            ],
+                'OwnerId' => $ownerId,
+            ]),
         ])->once();
     });
 
@@ -277,9 +277,11 @@ NOTES,
             'done' => true,
             'records' => [],
         ],
+        null,
     ],
     'No query response' => [
         [],
+        null,
     ],
     'Too many query results' => [
         [
@@ -302,5 +304,6 @@ NOTES,
                 ],
             ],
         ],
+        '0059200000B4ZbxAAF',
     ],
 ]);

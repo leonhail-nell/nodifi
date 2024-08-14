@@ -61,8 +61,8 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             $data['Introducer__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
         }
 
-        // NodifiCX forms are always for a specific owner, so we set it, otherwise Salesforce handles the distribution.
-        if ($this->lead->form->isNodifiCX()) {
+        // Some forms are always for a specific owner, so we set it, otherwise Salesforce handles the distribution.
+        if ($this->lead->form->isNodifiCX() || $this->lead->form->isEmbr()) {
             $data = array_filter(Arr::add($data, 'OwnerId', $ownerId));
         }
 
