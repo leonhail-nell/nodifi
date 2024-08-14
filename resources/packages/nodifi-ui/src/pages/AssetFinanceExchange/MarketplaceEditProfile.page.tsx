@@ -7,20 +7,18 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useGetReferralHub, useUpdateReferralHub } from '@/hooks';
+import { useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { MarketplaceEditProfileSchemaType, marketplaceEditProfileSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
 
 export const MarketplaceEditProfile = () => {
-  const { id } = useParams();
   const { addNotification } = useNotifications();
-  const { data, isSuccess, isLoading: isFetching } = useGetReferralHub(id);
-  const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateReferralHub();
+  const { data, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
+  const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateOwnedReferralHub();
 
   const methods = useForm<MarketplaceEditProfileSchemaType>({
     defaultValues: {
@@ -54,7 +52,6 @@ export const MarketplaceEditProfile = () => {
       (data) => {
         updateReferralHub(
           {
-            referralHubId: id,
             data: {
               phone: data.contactPhone,
               email: data.contactEmail,
@@ -73,7 +70,7 @@ export const MarketplaceEditProfile = () => {
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [handleSubmit, updateReferralHub, id, addNotification]);
+  }, [handleSubmit, updateReferralHub, addNotification]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

@@ -2,7 +2,6 @@ import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface UpdateReferralHubParam {
-  referralHubId?: string;
   data: {
     phone?: string;
     email?: string;
@@ -10,14 +9,13 @@ interface UpdateReferralHubParam {
   };
 }
 
-export const useUpdateReferralHub = () => {
+export const useUpdateOwnedReferralHub = () => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useUpdateReferralHub'],
-    mutationFn: (request: UpdateReferralHubParam) =>
-      client.patch(`referral-hubs/${request.referralHubId}`, request.data),
+    mutationFn: (request: UpdateReferralHubParam) => client.patch(`referral-hubs/owned`, request.data),
     onSuccess: () => queryClient.resetQueries({ queryKey: ['useGetReferralHub'] }),
   });
 };

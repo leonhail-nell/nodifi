@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\PartnerPortal\Referrals\Http\Controllers;
+namespace App\ReferralHubs\Http\Controllers;
 
 use App\Data\Groups\GroupListData;
 use App\Enums\ApiGroup;
@@ -10,11 +10,11 @@ use App\Http\Controllers\Controller;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
-use App\PartnerPortal\Referrals\Actions\GetReferralHubGroups;
+use App\ReferralHubs\Actions\GetReferralHubGroups;
 use Illuminate\Http\Request;
 use Spatie\LaravelData\DataCollection;
 
-class GetReferralHubGroupsController extends Controller
+class GetOwnedReferralHubGroupsController extends Controller
 {
     #[Operation('Get Referral Hub Groups')]
     #[Tag(ApiGroup::ReferralHubs->value)]

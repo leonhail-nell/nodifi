@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\PartnerPortal\Referrals\Actions;
+namespace App\ReferralHubs\Actions;
 
 use App\User;
 use Illuminate\Support\Collection;

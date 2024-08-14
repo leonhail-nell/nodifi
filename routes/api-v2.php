@@ -81,7 +81,6 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
-use App\PartnerPortal\Referrals\Http\Controllers\GetReferralHubGroupsController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
 use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
 use App\ReferralHubs\Http\Controllers\Agreement\ExecuteReferralHubAgreementController;
@@ -90,12 +89,12 @@ use App\ReferralHubs\Http\Controllers\Agreement\SendReferralHubAgreementControll
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementsController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubController;
-use App\ReferralHubs\Http\Controllers\GetReferralHubController;
+use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubGroupsController;
 use App\ReferralHubs\Http\Controllers\GetReferralHubsController;
 use App\ReferralHubs\Http\Controllers\TerminateOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\ToggleOwnedReferralHubAvailabilityController;
-use App\ReferralHubs\Http\Controllers\UpdateReferralHubController;
-use App\ReferralHubs\Http\Controllers\UpdateReferralHubSettingsController;
+use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubController;
+use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubSettingsController;
 use App\SMS\Controllers\GetAvailableRecipientsController;
 use App\SMS\Controllers\GetSmsMessagesController;
 use App\SMS\Controllers\GetTemplatesController;
@@ -426,9 +425,12 @@ Route::middleware([
         Route::prefix('referral-hubs')->name('referral-hubs.')->group(function () {
             Route::prefix('/owned')->name('owned.')->group(function () {
                 Route::get('/', GetOwnedReferralHubController::class)->name('show');
+                Route::patch('/', UpdateOwnedReferralHubController::class)->name('update');
                 Route::get('/agreements', GetOwnedReferralHubAgreementsController::class)->name('agreements');
                 Route::get('/agreements/{referralHubAgreement}', GetOwnedReferralHubAgreementController::class)->name('agreements.show');
                 Route::put('/agreements/{referralHubAgreement}', TerminateOwnedReferralHubAgreementController::class)->name('agreements.terminate');
+                Route::get('/available-groups', GetOwnedReferralHubGroupsController::class)->name('available-groups');
+                Route::patch('/settings', UpdateOwnedReferralHubSettingsController::class)->name('settings.update');
                 Route::post('/toggle-availability', ToggleOwnedReferralHubAvailabilityController::class)->name('toggle-availability');
             });
 
@@ -439,10 +441,6 @@ Route::middleware([
             });
 
             Route::get('/', GetReferralHubsController::class)->name('index');
-            Route::get('/available-groups', GetReferralHubGroupsController::class)->name('available-groups');
-            Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
-            Route::patch('/{referralHub:id}', UpdateReferralHubController::class)->name('update');
-            Route::patch('/settings/{referralHub:id}', UpdateReferralHubSettingsController::class)->name('settings.update');
         });
 
         Route::prefix('partner-portal')->name('partner-portal.')->group(function () {

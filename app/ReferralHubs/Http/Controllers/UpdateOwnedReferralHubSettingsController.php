@@ -8,7 +8,6 @@ use App\Enums\ApiGroup;
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Http\Controllers\Controller;
-use App\Models\Application\ReferralHub;
 use App\Nodifi\Money\Money;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
@@ -21,25 +20,33 @@ use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
 use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
 use App\ReferralHubs\Data\ReferralHubData;
 use App\ReferralHubs\Http\Requests\UpdateReferralSettingsRequest;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
-class UpdateReferralHubSettingsController extends Controller
+class UpdateOwnedReferralHubSettingsController extends Controller
 {
-    #[Operation('Update Referral Hub Settings')]
+    #[Operation('Update Owned Referral Hub Settings')]
     #[Tag(ApiGroup::ReferralHubs->value)]
     #[Request(UpdateReferralSettingsRequest::class)]
     #[Response(ReferralHubData::class)]
     public function __invoke(
         UpdateReferralSettingsRequest $request,
-        ReferralHub $referralHub,
         UpdateReferralFee $updateReferralFee,
         UpdateReferralHub $updateReferralHub,
     ) {
+        $user = $request->user();
+        $referralHub = $user->defaultGroup?->referralHub;
+
+        throw_unless(
+            filled($referralHub),
+            new AuthorizationException('User does not belong to a referral hub')
+        );
+
         if ($request->filled('rates')) {
             $updateReferralFee(
+                user: $user,
                 referralHub: $referralHub,
-                user: $request->user(),
                 referralFees: ReferralFeeData::collection(self::getReferralFee($request))
             );
         }
@@ -47,7 +54,7 @@ class UpdateReferralHubSettingsController extends Controller
         return ReferralHubData::fromReferralHub(
             $updateReferralHub(
                 referralHub: $referralHub,
-                user: $request->user(),
+                user: $user,
                 description: $referralHub->description,
                 phone: $referralHub->phone,
                 email: $referralHub->email,

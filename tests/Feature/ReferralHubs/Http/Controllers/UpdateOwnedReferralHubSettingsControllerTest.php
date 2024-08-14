@@ -10,7 +10,8 @@ use App\Models\Application\ReferralHubFee;
 use App\Nodifi\Money\Money;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
 use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
-use App\ReferralHubs\Http\Controllers\UpdateReferralHubSettingsController;
+use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubSettingsController;
+use App\User;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -18,9 +19,12 @@ use function Pest\Laravel\patchJson;
 
 uses(TenantedTestCase::class);
 
-describe(UpdateReferralHubSettingsController::class, function () {
+describe(UpdateOwnedReferralHubSettingsController::class, function () {
     beforeEach(function () {
+        $this->actor = $this->resolveActor('group_app_manager');
+
         $this->referralHub = ReferralHub::factory()
+            ->for($this->actor->defaultGroup)
             ->closed()
             ->withLoanType(ReferralHubLoanType::ConsumerAsset)
             ->has(ReferralHubFee::factory([
@@ -37,17 +41,20 @@ describe(UpdateReferralHubSettingsController::class, function () {
 
     it('authenticates the endpoint', function () {
         patchJson(
-            uri: route('api.v2.referral-hubs.settings.update', [
-                'referralHub' => ReferralHub::factory()->create()->id,
-            ]),
+            uri: route('api.v2.referral-hubs.owned.settings.update'),
         )->assertUnauthorized();
+    });
+
+    it('will throw forbidden if user tries to update without belonging to a hub', function () {
+        patchJson(
+            uri: route('api.v2.referral-hubs.owned.settings.update'),
+            headers: $this->authenticateAs(User::factory()->active()->create()),
+        )->assertForbidden();
     });
 
     it('can update the referral hub settings', function () {
         patchJson(
-            uri: route('api.v2.referral-hubs.settings.update', [
-                'referralHub' => $this->referralHub->id,
-            ]),
+            uri: route('api.v2.referral-hubs.owned.settings.update'),
             data: [
                 'available' => true,
                 'rates' => [
@@ -63,7 +70,7 @@ describe(UpdateReferralHubSettingsController::class, function () {
                         ],
                     ],
                 ]],
-            headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
+            headers: $this->authenticateAs($this->actor),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
                 ->available->toBeTrue()
@@ -79,9 +86,7 @@ describe(UpdateReferralHubSettingsController::class, function () {
 
     it('can create a new record if fee for loan type does not exist', function () {
         patchJson(
-            uri: route('api.v2.referral-hubs.settings.update', [
-                'referralHub' => $this->referralHub->id,
-            ]),
+            uri: route('api.v2.referral-hubs.owned.settings.update'),
             data: [
                 'rates' => [
                     [
@@ -109,9 +114,7 @@ describe(UpdateReferralHubSettingsController::class, function () {
 
     it('will require the missing fields if fee type is percentage', function () {
         patchJson(
-            uri: route('api.v2.referral-hubs.settings.update', [
-                'referralHub' => $this->referralHub->id,
-            ]),
+            uri: route('api.v2.referral-hubs.owned.settings.update'),
             data: [
                 'rates' => [
                     [
@@ -133,9 +136,7 @@ describe(UpdateReferralHubSettingsController::class, function () {
 
     it('will require the missing fields if fee type is flat fee', function () {
         patchJson(
-            uri: route('api.v2.referral-hubs.settings.update', [
-                'referralHub' => $this->referralHub->id,
-            ]),
+            uri: route('api.v2.referral-hubs.owned.settings.update'),
             data: [
                 'rates' => [
                     [
@@ -163,9 +164,7 @@ describe(UpdateReferralHubSettingsController::class, function () {
         ]);
 
         patchJson(
-            uri: route('api.v2.referral-hubs.settings.update', [
-                'referralHub' => $this->referralHub->id,
-            ]),
+            uri: route('api.v2.referral-hubs.owned.settings.update'),
             data: [
                 'rates' => [
                     [
@@ -189,9 +188,7 @@ describe(UpdateReferralHubSettingsController::class, function () {
 
     it('will return null if maximum rates are not given', function () {
         patchJson(
-            uri: route('api.v2.referral-hubs.settings.update', [
-                'referralHub' => $this->referralHub->id,
-            ]),
+            uri: route('api.v2.referral-hubs.owned.settings.update'),
             data: [
                 'rates' => [
                     [

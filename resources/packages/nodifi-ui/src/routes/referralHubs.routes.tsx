@@ -35,14 +35,6 @@ export const referralHubsRoutes = (): RouteObject[] => [
             path: 'executed',
             element: <ReferralHubAgreementExecuted />,
           },
-          {
-            path: 'settings',
-            element: <MarketplaceSettings />,
-          },
-          {
-            path: 'profile',
-            element: <MarketplaceEditProfile />,
-          },
         ],
       },
       {
@@ -56,14 +48,22 @@ export const referralHubsRoutes = (): RouteObject[] => [
             path: ':id',
             element: <ReferralHubAgreementDetails />,
           },
-        ],
-      },
-      {
-        path: 'availability',
-        children: [
           {
-            index: true,
-            element: <ReferralHubAvailability />,
+            path: 'settings',
+            element: <MarketplaceSettings />,
+          },
+          {
+            path: 'profile',
+            element: <MarketplaceEditProfile />,
+          },
+          {
+            path: 'availability',
+            children: [
+              {
+                index: true,
+                element: <ReferralHubAvailability />,
+              },
+            ],
           },
         ],
       },

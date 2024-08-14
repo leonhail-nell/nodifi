@@ -1,10 +1,10 @@
 import { FieldWrapper } from '@/components';
 import { availabilityTypes, referralHubAvailabilityOptions } from '@/constants';
-import { useGetReferralHubOwner, useToggleReferralHubAvailability } from '@/hooks';
+import { useGetOwnedReferralHub, useToggleReferralHubAvailability } from '@/hooks';
 import { MenuItem, Select, Stack } from '@mui/material';
 
 export const ReferralHubAvailabilitySelector = () => {
-  const { data } = useGetReferralHubOwner();
+  const { data } = useGetOwnedReferralHub();
   const toggleAvailabilityMutation = useToggleReferralHubAvailability();
 
   return (

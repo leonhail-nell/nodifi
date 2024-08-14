@@ -41,7 +41,7 @@ class LixiTransactionService extends Service
         $application = TransformLixi::make(
             $this->package,
             $this->referralHub,
-            $this->referralType ?? Form::tickNFlick()
+            $this->referralType ?? Form::myCrmTickFlick()
         )->toNodifi();
 
         $this->responseStatus = Response::HTTP_CREATED;

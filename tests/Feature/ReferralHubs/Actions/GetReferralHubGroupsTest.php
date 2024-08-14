@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 
-use App\PartnerPortal\Referrals\Actions\GetReferralHubGroups;
+use App\ReferralHubs\Actions\GetReferralHubGroups;
 
 use Tests\TenantedTestCase;
 

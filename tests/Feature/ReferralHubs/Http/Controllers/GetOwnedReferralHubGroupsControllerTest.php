@@ -6,7 +6,7 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 
-use App\ReferralHubs\Http\Controllers\GetReferralHubGroupsController;
+use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubGroupsController;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -14,9 +14,9 @@ use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
 
-describe(GetReferralHubGroupsController::class, function () {
+describe(GetOwnedReferralHubGroupsController::class, function () {
     it('authenticates the endpoint', function () {
-        getJson(route('api.v2.referral-hubs.available-groups'))->assertUnauthorized();
+        getJson(route('api.v2.referral-hubs.owned.available-groups'))->assertUnauthorized();
     });
 
     it('returns a referral hubs referring partner groups', function () {
@@ -52,7 +52,7 @@ describe(GetReferralHubGroupsController::class, function () {
 
         getJson(
             uri: route(
-                name: 'api.v2.referral-hubs.available-groups',
+                name: 'api.v2.referral-hubs.owned.available-groups',
             ),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()

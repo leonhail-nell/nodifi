@@ -436,7 +436,7 @@ it('identifies a tick n flick application', function () {
 
     expect(Lead::where([
         'application_id' => $application->id,
-        'form' => Form::tickNFlick(),
+        'form' => Form::myCrmTickFlick(),
         'form_version' => 1,
         'application_type' => 'Consumer - Individual - Non Borrowing Spouse',
         'loan_type' => 'Asset Finance',
@@ -520,7 +520,7 @@ it('identifies a tick n flick company application', function () {
 
     $this->assertDatabaseHas(Lead::class, [
         'application_id' => $application->id,
-        'form' => Form::tickNFlick(),
+        'form' => Form::myCrmTickFlick(),
         'form_version' => 1,
         'application_type' => 'Commercial - Company',
         'loan_type' => 'Asset Finance',
@@ -888,7 +888,7 @@ it('will assign the correct referral type to the lead when coming from MyCRM', f
     'Tick Flick' => [1, 'MyCRM Tick Flick'],
     'Hybrid' => [2, 'Tick n Flick'],
     'Co-Pilot' => [3, 'MyCRM Co-Pilot'],
-    'Default' => [null, 'Tick n Flick'],
+    'Default' => [null, 'MyCRM Tick Flick'],
 ]);
 
 it('will throw a validation error if a non-expected referral type id is provided', function () {

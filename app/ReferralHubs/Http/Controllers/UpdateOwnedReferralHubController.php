@@ -6,7 +6,6 @@ namespace App\ReferralHubs\Http\Controllers;
 
 use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
-use App\Models\Application\ReferralHub;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -14,22 +13,30 @@ use App\OpenApi\Attributes\Tag;
 use App\ReferralHubs\Actions\UpdateReferralHub;
 use App\ReferralHubs\Data\ReferralHubData;
 use App\ReferralHubs\Http\Requests\UpdateReferralHubsRequest;
+use Illuminate\Auth\Access\AuthorizationException;
 
-class UpdateReferralHubController extends Controller
+class UpdateOwnedReferralHubController extends Controller
 {
-    #[Operation('Update Referral Hubs')]
+    #[Operation('Update Referral Hub')]
     #[Tag(ApiGroup::ReferralHubs->value)]
     #[Request(UpdateReferralHubsRequest::class)]
     #[Response(ReferralHubData::class)]
     public function __invoke(
         UpdateReferralHubsRequest $request,
-        ReferralHub $referralHub,
         UpdateReferralHub $updateReferralHub,
     ) {
+        $user = $request->user();
+        $referralHub = $user->defaultGroup?->referralHub;
+
+        throw_unless(
+            filled($referralHub),
+            new AuthorizationException('User does not belong to a referral hub')
+        );
+
         return ReferralHubData::fromReferralHub(
             $updateReferralHub(
+                user: $user,
                 referralHub: $referralHub,
-                user: $request->user(),
                 description: $request->input('description'),
                 phone: $request->input('phone'),
                 email: $request->input('email'),
