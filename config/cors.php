@@ -29,6 +29,7 @@ return [
         '*.mycrm.finance',
         '*.assetfinanceexchange.com.au',
         '*.assetfinance.exchange',
+        ...explode(',', (string) env('NC_ALLOWED_ORIGINS')) ?? []
     ])->unless(env('APP_ENV') === 'production', fn (Collection $origins) => $origins->merge([
         '*localhost:6006', // storybook
         '*.localhost:3000',
@@ -41,7 +42,6 @@ return [
         '*.2nodificloud.com',
         '*.3nodificloud.com',
         '*.dev-nodifi.com.au',
-        ...explode(',', (string) env('NC_ALLOWED_ORIGINS')) ?? [],
     ]))->filter()->toArray(),
 
     'allowed_origins_patterns' => [],
