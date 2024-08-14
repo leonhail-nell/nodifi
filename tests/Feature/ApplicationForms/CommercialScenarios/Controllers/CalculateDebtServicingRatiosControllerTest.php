@@ -6,12 +6,14 @@ namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
 use App\ApplicationForms\CommercialScenarios\Controllers\CalculateDebtServicingRatiosController;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios\DebtServicingRatioOutput;
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Calculators\FinancialScorecards\Data\Period;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Data\CommercialScenarios\FacilityData;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -317,5 +319,37 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ->tap(function ($response) {
                 expect($response->json('existingServicingRatios.years'))->toHaveCount(1);
             });
+    });
+
+    it('can calculate debt servicing ratios with multiple empty financial scorecards', function () {
+        $part1 = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->create())
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        $part2 = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->create())
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        BusinessAddedToRoleTree::dispatch($this->application, $part1);
+        BusinessAddedToRoleTree::dispatch($this->application, $part2);
+
+        postJson(
+            route(
+                'api.v2.applications.forms.commercial-scenarios.calculate-debt-servicing', [
+                    'application' => $this->application->guid,
+                    'commercialScenario' => $this->scenario->id,
+                ]
+            ),
+            [
+                'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
+                'debtServicingBusinesses' => [],
+            ],
+            $this->authenticateAsActor()
+        )
+            ->assertOk();
     });
 });

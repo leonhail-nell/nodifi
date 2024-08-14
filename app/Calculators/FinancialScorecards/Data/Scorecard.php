@@ -7,6 +7,7 @@ namespace App\Calculators\FinancialScorecards\Data;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Calculators\FinancialScorecards\Requests\FinancialScorecardRequest;
+use App\Models\Application\Business;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
@@ -90,6 +91,19 @@ class Scorecard extends CalculatorInput
                     Period::blank()
                 ))->values()
             ),
+        );
+    }
+
+    public function forBusiness(Business $business): static
+    {
+        return new static(
+            businessId: $business->id,
+            businessName: $business->display_name,
+            numberOfPeriods: $this->numberOfPeriods,
+            periodType: $this->periodType,
+            description: $this->description,
+            toYear: $this->toYear,
+            periods: $this->periods,
         );
     }
 }

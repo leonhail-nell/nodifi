@@ -10,7 +10,6 @@ use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedCommitment;
 use App\Data\Data;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Log;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -42,11 +41,6 @@ class DebtServicingRatioOutput extends Data
             ->flatMap(fn (Period $period) => $period->availableServicings->toCollection())
             ->groupBy(fn (AvailableServicing $availableServicing) => $availableServicing->id)
             ->values();
-
-        Log::info('Generating debt servicing response for data: ', [
-            'years' => $years,
-            'availableServicing' => $availableServicingByBusiness->toArray(),
-        ]);
 
         return new static(
             existingServicingRatios: ServicingRatios::from($debtServicingPeriods->map->existingServicingRatio, $years),

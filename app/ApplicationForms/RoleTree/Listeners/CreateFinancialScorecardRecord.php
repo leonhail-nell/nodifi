@@ -29,7 +29,7 @@ class CreateFinancialScorecardRecord
         return $event->business->calculators()->create([
             'application_id' => $event->application->id,
             'type' => CalculatorType::FinancialScorecard,
-            'input' => Scorecard::blank(),
+            'input' => Scorecard::blank()->forBusiness($event->business),
         ]);
     }
 }
