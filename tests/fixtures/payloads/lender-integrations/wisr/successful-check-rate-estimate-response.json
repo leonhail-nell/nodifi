@@ -15,6 +15,7 @@
                 "monthlyRepayment": 669.96,
                 "totalRepayment": 24118.56,
                 "isEligible": true,
+                "isBankStatementRequired": true,
                 "eligibleLoanAmount": 65000.0,
                 "estimateLoanAmount": 20000.0
             },
@@ -25,6 +26,7 @@
                 "monthlyRepayment": 444.19,
                 "totalRepayment": 26651.4,
                 "isEligible": true,
+                "isBankStatementRequired": true,
                 "eligibleLoanAmount": 65000.0,
                 "estimateLoanAmount": 20000.0
             },
@@ -35,6 +37,7 @@
                 "monthlyRepayment": 352.35,
                 "totalRepayment": 29597.4,
                 "isEligible": true,
+                "isBankStatementRequired": true,
                 "eligibleLoanAmount": 65000.0,
                 "estimateLoanAmount": 20000.0
             }

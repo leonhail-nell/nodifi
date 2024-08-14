@@ -30,6 +30,8 @@ final class IndicativeQuote extends FlexibleDataTransferObject
 
     public Money $totalRepayment;
 
+    public bool $isBankStatementRequired;
+
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
@@ -37,6 +39,7 @@ final class IndicativeQuote extends FlexibleDataTransferObject
             'estimateLoanAmount' => Money::make($parameters['estimateLoanAmount'] ?? null),
             'monthlyRepayment' => Money::make($parameters['monthlyRepayment'] ?? null),
             'totalRepayment' => Money::make($parameters['totalRepayment'] ?? null),
+            'isBankStatementRequired' => $parameters['isBankStatementRequired'],
         ]));
     }
 }
