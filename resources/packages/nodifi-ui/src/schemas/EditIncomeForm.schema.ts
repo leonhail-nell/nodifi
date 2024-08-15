@@ -34,13 +34,14 @@ export const editIncomeFormSchema = z
   )
   .superRefine((data, ctx) => {
     if (
+      data.situation === NodifiEnumValuesIncomeSituation.Current &&
       data.kind === NodifiEnumKindsIncome.RentalIncome &&
       data.individualIncomeRentalAssetDetails.assignedTo.length === 0
     ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'Assigned to is required',
-        path: ['IndividualIncomeRentalAssetDetailsForm.assignedTo'],
+        path: ['individualIncomeRentalAssetDetails.assignedTo'],
       });
     }
   });
