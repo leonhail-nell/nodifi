@@ -11,6 +11,7 @@ use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Event as EventModel;
 use App\Models\Application\Lead;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -20,6 +21,7 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Passport\Passport;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -470,6 +472,46 @@ it('should not expand scenario lead', function () {
     tap($application->leads()->first(), function (Lead $lead) {
         $this->assertNull($lead->expanded);
     });
+});
+
+it('will not push a lead to salesforce if a referral hub is provided without assister submission enabled', function () {
+    test()->mock(FakeSalesforceController::class, fn ($mock) => $mock->shouldNotReceive('fetchLead'));
+
+    Log::shouldReceive('debug')
+        ->with('Referral hub does not support assister submission.')
+        ->once();
+
+    $hub = ReferralHub::factory()->open()->create(['trigger_assister_submission' => false]);
+
+    $application = Application::factory()
+        ->for($hub, 'referredTo')
+        ->create();
+
+    $this
+        ->withResourceType('leads')
+        ->doCreate([
+            'type' => 'leads',
+            'attributes' => [
+                'application-type' => 'Consumer - Individual',
+                'form' => 'AFX Tick Flick',
+                'loan-type' => 'Asset Finance',
+                'lead-type' => 'Qualified',
+                'finance-for-business-purposes' => 'No',
+                'person-1-first-name' => 'Jake Test',
+                'person-1-last-name' => 'PGATEST',
+                'person-1-email' => 'jake@test.com.au',
+                'person-1-mobile' => '0484371494',
+            ],
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
+                    ],
+                ],
+            ],
+        ])
+        ->assertStatus(Response::HTTP_CREATED);
 });
 
 dataset('leadFormSourceProvider', function () {
