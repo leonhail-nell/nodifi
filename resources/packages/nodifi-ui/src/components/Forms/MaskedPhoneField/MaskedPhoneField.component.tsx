@@ -1,9 +1,8 @@
-import { AustraliaPhonePatterns, MaskedPhoneFieldProps } from '@/components';
-import { removeNonNumeric } from '@/utils';
+import { MaskedPhoneFieldProps } from '@/components';
+import { formatPhoneWithPattern, removeNonNumeric } from '@/utils';
 import { TextField } from '@mui/material';
-import { useCallback } from 'react';
 import { Controller, FieldPath, FieldValues } from 'react-hook-form';
-import { NumberFormatBase, patternFormatter } from 'react-number-format';
+import { NumberFormatBase } from 'react-number-format';
 
 export const MaskedPhoneField = <
   TFieldValues extends FieldValues = FieldValues,
@@ -11,38 +10,24 @@ export const MaskedPhoneField = <
 >({
   control,
   name,
+  onChange,
   ...rest
 }: MaskedPhoneFieldProps<TFieldValues, TName>) => {
-  const applyPatternForInput = useCallback((value: string) => {
-    const strippedValue = value.replaceAll(' ', '').replaceAll('+', '');
-
-    if (strippedValue.startsWith('04')) {
-      return patternFormatter(strippedValue, { format: AustraliaPhonePatterns.mobileDefault });
-    }
-
-    if (strippedValue.startsWith('6') && !strippedValue.startsWith('614')) {
-      return patternFormatter(strippedValue, { format: AustraliaPhonePatterns.landlineCountryCode });
-    }
-
-    if (strippedValue.startsWith('6') || strippedValue.startsWith('614')) {
-      return patternFormatter(strippedValue, { format: AustraliaPhonePatterns.mobileCountryCode });
-    }
-
-    return patternFormatter(strippedValue, { format: AustraliaPhonePatterns.landlineDefault });
-  }, []);
-
   return (
     <Controller
       control={control}
       name={name}
-      render={({ field: { ref, ...field } }) => (
+      render={({ field: { ref, onChange: setFormState, ...field } }) => (
         <NumberFormatBase
           customInput={TextField}
+          format={formatPhoneWithPattern}
           inputRef={ref}
-          format={applyPatternForInput}
-          removeFormatting={removeNonNumeric}
-          {...rest}
+          onChange={(e) => {
+            onChange?.(removeNonNumeric(e.target.value));
+            setFormState(removeNonNumeric(e.target.value));
+          }}
           {...field}
+          {...rest}
         />
       )}
     />

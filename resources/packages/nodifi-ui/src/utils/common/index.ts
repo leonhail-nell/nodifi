@@ -7,6 +7,7 @@ export * from './formatAbn';
 export * from './formatAbnAcn';
 export * from './formatAcn';
 export * from './formatCurrency';
+export * from './formatPhoneWithPattern';
 export * from './generateQuarters';
 export * from './generateYearsOptions';
 export * from './getColorSwatches';

@@ -5,15 +5,8 @@ import { NumberFormatBaseProps } from 'react-number-format';
 export interface MaskedPhoneFieldProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> extends NumberFormatBaseProps<TextFieldProps> {
+> extends Omit<NumberFormatBaseProps<TextFieldProps>, 'onChange'> {
   name: TName;
   control: Control<TFieldValues>;
+  onChange?: (value: string) => void;
 }
-
-export const AustraliaPhonePatterns = {
-  mobileDefault: '#### ### ###', // 04XX XXX XXX
-  landlineDefault: '## #### ####', // 0X XXXX XXXX
-  mobileCountryCode: '+##### ### ###', // +614XX XXX XXX
-  landlineCountryCode: '+### #### ####', // +61X XXXX XXXX
-  noFormatting: '###############', // +614XXXXXXXX
-};
