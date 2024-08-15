@@ -51,6 +51,22 @@ class CalculateServiceabilityTest extends TenantedTestCase
                 'new_commitment_monthly_payment' => 300,
             ],
         ];
+
+        yield 'Applicant with a non-borrowing spouse' => [
+            [
+                'applicants' => 1,
+                'relationship_status' => 'Partnered',
+                'dependant_count' => 0,
+                'residential_status' => 'Employer Provided',
+                'state' => 'SA',
+                'accommodation_expense' => null,
+                'credit_card_limit' => null,
+                'other_liability_expenses' => null,
+                'general_living_declared' => 300,
+                'net_monthly_total_income_primary_applicant' => 1000,
+                'new_commitment_monthly_payment' => 300,
+            ],
+        ];
     }
 
     /**

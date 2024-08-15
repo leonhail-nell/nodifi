@@ -24,7 +24,7 @@ class LenderData extends Data
         return new self(
             $result->lender()->label,
             $result->lender()->logo(),
-            $result->serviceabilityOutcome(),
+            is_string($outcome = $result->serviceabilityOutcome()) ? false : $outcome,
             MoneyData::fromValue($result->surplus())
         );
     }
