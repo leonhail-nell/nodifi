@@ -91,7 +91,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                     $salesforce->sobjects('ContentDocumentLink', [
                         'method' => 'POST',
                         'body' => [
-                            'ShareType' => 'I',
+                            'ShareType' => 'V',
                             'LinkedEntityId' => data_get($response, 'id'),
                             'ContentNoteId' => data_get($noteResponse, 'id'),
                         ]]);

@@ -143,7 +143,7 @@ NOTES;
         $mock->shouldReceive('sobjects')->with('ContentDocumentLink', [
             'method' => 'POST',
             'body' => [
-                'ShareType' => 'I',
+                'ShareType' => 'V',
                 'LinkedEntityId' => 'abc123DEf',
                 'ContentNoteId' => '567hjk',
             ],
