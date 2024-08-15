@@ -76,13 +76,16 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             if (data_get($response, 'success') === true) {
                 Log::info('Lead pushed to NodifiCRM', ['response' => $response]);
 
+                $this->lead->update([
+                    'nodifi_crm_reference' => data_get($response, 'id'),
+                ]);
+
                 if ($this->lead->notes) {
                     $noteResponse = $salesforce->sobjects('ContentNote', [
                         'method' => 'POST',
                         'body' => [
-                            'OwnerId' => $ownerId,
                             'Title' => 'Submission Notes',
-                            'Content' => $this->lead->notes,
+                            'Content' => base64_encode($this->lead->notes),
                         ]]);
 
                     $salesforce->sobjects('ContentDocumentLink', [
@@ -93,10 +96,6 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                             'ContentNoteId' => data_get($noteResponse, 'id'),
                         ]]);
                 }
-
-                $this->lead->update([
-                    'nodifi_crm_reference' => data_get($response, 'id'),
-                ]);
             } else {
                 Log::info('Lead not pushed to NodifiCRM', ['response' => $response]);
             }

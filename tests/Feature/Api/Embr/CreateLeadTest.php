@@ -133,9 +133,8 @@ NOTES;
         $mock->shouldReceive('sobjects')->with('ContentNote', [
             'method' => 'POST',
             'body' => [
-                'OwnerId' => '0059200000B4ZbxAAF',
                 'Title' => 'Submission Notes',
-                'Content' => $notes,
+                'Content' => base64_encode($notes),
             ],
         ])->once()->andReturn([
             'id' => '567hjk',
