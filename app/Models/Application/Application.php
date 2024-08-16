@@ -27,7 +27,6 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Observers\Application\ApplicationObserver;
 use App\User;
-use Carbon\CarbonInterface;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -1422,7 +1421,7 @@ class Application extends Model
     protected function actualEarlyPayoutDate(): Attribute
     {
         return new Attribute(
-            get: fn (?CarbonInterface $actualEarlyPayoutDate) => $actualEarlyPayoutDate ?:
+            get: fn ($actualEarlyPayoutDate) => $this->attributes['actual_early_payout_date'] ?:
                 $this->settlement_date?->addMonths($this->loan->actual_term_months)->setTime(0, 0)
         );
     }
