@@ -1421,7 +1421,7 @@ class Application extends Model
     protected function actualEarlyPayoutDate(): Attribute
     {
         return new Attribute(
-            get: fn ($actualEarlyPayoutDate) => $this->attributes['actual_early_payout_date'] ?:
+            get: fn ($actualEarlyPayoutDate) => $actualEarlyPayoutDate ??
                 $this->settlement_date?->addMonths($this->loan->actual_term_months)->setTime(0, 0)
         );
     }
