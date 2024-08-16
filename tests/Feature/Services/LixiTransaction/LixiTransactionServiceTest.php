@@ -891,6 +891,60 @@ it('will assign the correct referral type to the lead when coming from MyCRM', f
     'Default' => [null, 'MyCRM Tick Flick'],
 ]);
 
+it('will create a co-pilot correctly from MyCRM', function () {
+    Storage::fake();
+    Event::fake([
+        TriggeredService::class,
+        Created::class,
+    ]);
+
+    $referralHubGroup = Group::factory()->create();
+    $groupAppManager = User::factory()->groupAppManager()->create([
+        'default_group_id' => $referralHubGroup->id,
+    ]);
+    $referralHubGroup->users()->attach($groupAppManager);
+    $hub = ReferralHub::factory()->create([
+        'group_id' => $referralHubGroup->id,
+        'trigger_assister_submission' => true,
+    ]);
+
+    $submittingGroup = Group::factory()->create([
+        'name' => 'Submitting Group',
+        'can_own_applications' => true,
+    ]);
+
+    $submittingUser = tap(User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]), fn (User $user) => $user->groups()->attach($submittingGroup));
+
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $response = $this
+        ->postJson(route('run-service', 'lixi-transaction'), [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'groups' => [
+                'id' => $submittingGroup->id,
+            ],
+            'users' => [
+                'id' => $submittingUser->id,
+            ],
+            'referralHubId' => $hub->id,
+            'referralTypeId' => 3,
+        ])->assertCreated();
+
+    $application = Application::firstWhere('guid', $response->json('application.guid'));
+
+    expect($application)->not->toBeNull()
+        ->group->id->toBe($submittingGroup->id)
+        ->owner->id->toBe($submittingUser->id)
+        ->referred_by_id->toBe($submittingUser->id)
+        ->referred_to_id->toBe($hub->id)
+        ->hybrid_tnf->toBe(0)
+        ->and($application->leads()->first())
+        ->not->toBeNull()
+        ->form->value->toBe(Form::myCrmCoPilot()->value);
+});
+
 it('will throw a validation error if a non-expected referral type id is provided', function () {
     Storage::fake();
     Event::fake([

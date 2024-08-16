@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -18,7 +19,7 @@ class CreateApplication extends LixiAction
         $application = tap(Application::make(), function (Application $application) {
             $application->source_external_reference = $this->sourceExternalReference();
             $application->target = $this->applicationTarget();
-            $application->hybrid_tnf = $this->applicationTarget()?->isLender() ? false : null;
+            $application->hybrid_tnf = $this->notHybridTnf();
             $application->tnf = ($this->applicationTarget()?->isAssister() && $this->isReferral()) ? true : null;
 
             if ($referralHub = $this->getReferralHub()) {
@@ -46,6 +47,19 @@ class CreateApplication extends LixiAction
         }
 
         $this->setApplication($application);
+    }
+
+    protected function notHybridTnf(): ?bool
+    {
+        if ($this->applicationTarget()?->isLender()) {
+            return false;
+        }
+
+        if ($this->getReferralType()?->isMyCrmCoPilot()) {
+            return false;
+        }
+
+        return null;
     }
 
     private function sourceExternalReference(): string

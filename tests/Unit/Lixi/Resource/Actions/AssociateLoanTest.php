@@ -1,10 +1,13 @@
 <?php
 
 use App\Models\Application\Application;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Actions\AssociateLoan;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Illuminate\Support\Facades\Request;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -45,4 +48,51 @@ it('handles company applicant', function () {
     expect($traveler->getApplication()->loan)
         ->kind_id->toBe(Kinds\Loan::company()->value)
         ->finance_for_business_purposes->toBe('Yes');
+});
+
+it('handles tick flick application to Sole Trader', function () {
+    $hub = ReferralHub::factory()->create([
+        'trigger_assister_submission' => true,
+    ]);
+
+    $traveler = LixiTraveler::make()
+        ->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8949-sole-trader')))
+        ->setReferralHub($hub);
+
+    $associateLoan = new AssociateLoan(Request::create('', 'POST', [
+        'referralHubId' => $hub->id,
+        'referralTypeId' => 1,
+    ]));
+    $associateLoan($traveler, fn () => null);
+
+    expect($traveler->getApplication()->loan)
+        ->kind_id->toBe(Kinds\Loan::individual()->value)
+        ->finance_for_business_purposes->toBe('Yes');
+});
+
+it('handles co-pilot application to Sole Trader', function () {
+    $hub = ReferralHub::factory()->create([
+        'trigger_assister_submission' => true,
+    ]);
+
+    $traveler = LixiTraveler::make()
+        ->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8949-sole-trader')))
+        ->setReferralHub($hub)
+        ->setReferralType(Form::myCrmCoPilot());
+
+    $associateLoan = new AssociateLoan(Request::create('', 'POST', [
+        'referralHubId' => $hub->id,
+        'referralTypeId' => 3,
+    ]));
+    $associateLoan($traveler, fn () => null);
+
+    expect($traveler->getApplication()->loan)
+        ->kind_id->toBe(Kinds\Loan::individual()->value)
+        ->finance_for_business_purposes->toBe('Yes');
+
+    $this->invokeAction(AssociateLoan::class, $traveler);
 });

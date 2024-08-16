@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\NodifiCRM\Jobs;
 
+use App\Enums\LeadSource;
 use App\Enums\YesNo;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
@@ -32,6 +33,12 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
+        $leadSource = $this->lead->form->toLeadSource();
+        $loanAmount = match ($leadSource) {
+            LeadSource::AssetFinanceExchange => $this->lead->application->loan?->amount ?? $this->lead->purchase_1_purchase_price,
+            default => $this->lead->application->loan?->amount,
+        };
+
         $data = [
             'NodifiLead__c' => $this->lead->id,
             'NodifiApplication__c' => $this->lead->application->id,
@@ -47,9 +54,9 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'IndividualLastName__c' => $this->lead->person_1_last_name,
             'IndividualMobilePhone__c' => $this->lead->person_1_mobile,
             'LeadType__c' => 'Individual',
-            'PreferredLoanAmount__c' => $this->lead->application->loan?->lead_loan_amount,
+            'PreferredLoanAmount__c' => $loanAmount,
             'NodifiApplicationExternalID__c' => $this->lead->application->id,
-            'LeadSource' => $this->lead->form?->toLeadSource()->value,
+            'LeadSource' => $leadSource?->value,
         ];
 
         $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->lead->application->owner->id)), 'records.0.Id');

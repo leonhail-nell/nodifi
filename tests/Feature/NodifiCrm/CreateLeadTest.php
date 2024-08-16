@@ -7,6 +7,7 @@ namespace Tests\Feature\NodifiCrm;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
+use App\Nodifi\Enum\Values\Form;
 use App\User;
 use Mockery\MockInterface;
 use Tests\Concerns\MocksSnowflakes;
@@ -202,3 +203,80 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
         ],
     ],
 ]);
+
+it('will use the lead purchase price if there is not loan amount on the loan resource for Asset Finance Exchange', function () {
+    $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAF',
+                ],
+            ],
+        ])->once();
+
+        $mock->shouldReceive('sobjects')->with('Lead', [
+            'method' => 'POST',
+            'body' => [
+                'NodifiLead__c' => '135169',
+                'NodifiApplication__c' => '885042140821524480',
+                'BrokerGroupId__c' => '885043016017580032',
+                'LoanType__c' => 'Asset Finance',
+                'Email' => 'lorenza.ruecker@example.net',
+                'FinanceForBusinessUse__c' => 'No',
+                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
+                'FirstName' => 'Lorenza',
+                'LastName' => 'Ruecker',
+                'MobilePhone' => '0400000000',
+                'IndividualFirstName__c' => 'Lorenza',
+                'IndividualLastName__c' => 'Ruecker',
+                'IndividualMobilePhone__c' => '0400000000',
+                'LeadType__c' => 'Individual',
+                'PreferredLoanAmount__c' => '32000.0',
+                'NodifiApplicationExternalID__c' => '885042140821524480',
+                'LeadSource' => 'Asset Finance Exchange',
+            ],
+        ])->once()->andReturn([
+            'id' => 'abc123DEf',
+            'success' => true,
+        ]);
+    });
+
+    $owner = User::factory()->create([
+        'id' => '885043203943370752',
+        'first_name' => 'Distinguished',
+        'last_name' => 'Introducer',
+        'email' => 'distinguished.introducer@ultimo.finance',
+    ]);
+
+    $group = Group::factory()->nodifiCrm()->create([
+        'id' => '885043016017580032',
+    ]);
+
+    $application = Application::factory()
+        ->create([
+            'id' => '885042140821524480',
+            'owner_user_id' => $owner->id,
+            'group_id' => $group->id,
+        ]);
+
+    Lead::factory()->withoutApplication()->create([
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'lorenza.ruecker@example.net',
+        'person_1_first_name' => 'Lorenza',
+        'person_1_last_name' => 'Ruecker',
+        'person_1_mobile' => '0400000000',
+        'purchase_1_purchase_price' => 32000,
+        'form' => Form::afxTickFlick()->value,
+        'application_id' => $application->id,
+    ]);
+
+    assertDatabaseHas(Lead::class, [
+        'nodifi_crm_reference' => 'abc123DEf',
+    ]);
+});
