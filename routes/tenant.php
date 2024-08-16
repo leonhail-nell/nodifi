@@ -1,6 +1,7 @@
 <?php
 
 use App\Csp\NodifiPolicy;
+use App\Enablement\Http\Controllers\EnablementPageController;
 use App\Features\Integration;
 use App\Features\Scenario;
 use App\Features\TickNFlick;
@@ -186,7 +187,10 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
             Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
             Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
-            Route::get('v2/applications/{applciation:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
+
+            Route::get('v2/applications/{application:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
+            Route::get('v2/enablement/{application:guid}{path?}', EnablementPageController::class)->where('path', '.*')->name('enablement.v2.show')
+                ->middleware('feature:enablement_v2');
 
             Route::get('applications/{application:guid}/sms-widget', SmsWidgetController::class)->name('applications.sms-widget');
 

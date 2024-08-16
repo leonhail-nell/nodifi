@@ -30,4 +30,8 @@ return [
     'enforce_2fa' => [
         'enabled' => env('FEATURE_ENFORCE_2FA_ENABLED', false),
     ],
+
+    'enablement_v2' => [
+        'enabled' => env('FEATURE_ENABLEMENT_V2_ENABLED', false),
+    ],
 ];

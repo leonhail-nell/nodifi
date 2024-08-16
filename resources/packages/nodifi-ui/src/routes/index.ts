@@ -5,6 +5,7 @@ export * from './consumerApplication.routes';
 export * from './creditPaper.routes';
 export * from './discovery.routes';
 export * from './embeddedApplication.routes';
+export * from './enablement.routes';
 export * from './enquiryRoutes.routes';
 export * from './exposedNodifiRoutes.routes';
 export * from './feasibility.routes';
