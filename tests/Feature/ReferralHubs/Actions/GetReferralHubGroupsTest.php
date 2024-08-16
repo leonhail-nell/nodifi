@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
-
 use App\ReferralHubs\Actions\GetReferralHubGroups;
-
+use App\User;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -18,6 +19,28 @@ beforeEach(function () {
 });
 
 describe(GetReferralHubGroups::class, function () {
+    it('throws if the user does not have a default group', function () {
+        $user = User::factory()
+            ->active()
+            ->referralAgreementExecutor()
+            ->create();
+
+        expect($this->action->__invoke(User::factory()
+            ->referralAgreementExecutor()
+            ->create()
+        ));
+    })->throws(UserException::class);
+
+    it('throws a not found error when not apart of a referral hub group', function () {
+        ReferralHub::factory()->create();
+
+        expect($this->action->__invoke(User::factory()
+            ->referralAgreementExecutor()
+            ->withDefaultGroup()
+            ->create()
+        ));
+    })->throws(NotFoundHttpException::class);
+
     it('returns a referral hubs available referring partner groups', function () {
         $defaultGroup = $this->actor->defaultGroup;
 

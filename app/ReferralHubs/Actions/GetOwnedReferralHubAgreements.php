@@ -5,22 +5,28 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Actions;
 
 use App\Exceptions\UserException;
-use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
 use App\User;
 use Illuminate\Contracts\Pagination\Paginator;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 
 class GetOwnedReferralHubAgreements
 {
     public function __invoke(User $user, int $perPage = 10, int $page = 1): Paginator
     {
-        Gate::forUser($user)
-            ->authorize('view-agreements', ReferralHub::class);
-
         throw_if(
             is_null($user->defaultGroup),
             UserException::hasNoDefaultGroup($user)
         );
+
+        abort_unless(
+            filled($user->defaultGroup->referralHub),
+            Response::HTTP_NOT_FOUND
+        );
+
+        Gate::forUser($user)
+            ->authorize('view', ReferralHubAgreement::class);
 
         return $user
             ->defaultGroup

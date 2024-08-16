@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Exceptions\UserException;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
@@ -12,6 +13,7 @@ use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
+use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class);
 
@@ -21,28 +23,40 @@ describe(GetOwnedReferralHubAgreementsController::class, function () {
     });
 
     it('throws if the user does not have a default group', function () {
-        $this->resolveActor('group_app_manager')->update([
-            'default_group_id' => null,
-        ]);
+        withoutExceptionHandling();
+
+        $user = User::factory()
+            ->active()
+            ->referralAgreementExecutor()
+            ->create();
 
         getJson(
             uri: route('api.v2.referral-hubs.owned.agreements'),
+            headers: $this->authenticateAs($user)
+        );
+    })->throws(UserException::class);
+
+    it('returns a forbidden if the user does not belong to a referral hub', function () {
+        getJson(
+            uri: route('api.v2.referral-hubs.owned.agreements'),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
-        )->assertServerError();
+        )->assertNotFound();
     });
 
     it('returns a list of agreements for the owned hub', function () {
         $groupAppManager = $this->resolveActor('group_app_manager');
         $terms = ReferralHubAgreementTerms::factory()->create();
 
-        $hub = ReferralHub::factory()->create([
-            'group_id' => $groupAppManager->defaultGroup->id,
-        ]);
+        $hub = ReferralHub::factory()
+            ->for($groupAppManager->defaultGroup)
+            ->create();
 
         $otherGroup = Group::factory()->create();
-        $otherGroupPrincipal = User::factory()->create([
-            'default_group_id' => $otherGroup->id,
-        ]);
+        $otherGroupPrincipal = User::factory()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $otherGroup->id,
+            ]);
 
         ReferralHubAgreement::create([
             'referral_hub_id' => $hub->id,
@@ -56,7 +70,7 @@ describe(GetOwnedReferralHubAgreementsController::class, function () {
 
         getJson(
             uri: route('api.v2.referral-hubs.owned.agreements'),
-            headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
+            headers: $this->authenticateAs($groupAppManager),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });

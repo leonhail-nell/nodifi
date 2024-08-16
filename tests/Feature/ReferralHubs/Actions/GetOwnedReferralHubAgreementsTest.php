@@ -9,18 +9,13 @@ use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Actions\GetOwnedReferralHubAgreements;
 use App\User;
-use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Date;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
 describe(GetOwnedReferralHubAgreements::class, function () {
-    it('fails authorization when not a principal', function () {
-        expect(app(GetOwnedReferralHubAgreements::class)
-            ->__invoke(User::factory()->create()));
-    })->throws(AuthorizationException::class);
-
     it('throws if no default group', function () {
         app(GetOwnedReferralHubAgreements::class)->__invoke(
             User::factory()->referralAgreementExecutor()->create([
@@ -28,6 +23,17 @@ describe(GetOwnedReferralHubAgreements::class, function () {
             ])
         );
     })->throws(UserException::class);
+
+    it('fails authorization when not apart of a referral hub group', function () {
+        ReferralHub::factory()->create();
+
+        expect(app(GetOwnedReferralHubAgreements::class)
+            ->__invoke(User::factory()
+                ->referralAgreementExecutor()
+                ->withDefaultGroup()
+                ->create()
+            ));
+    })->throws(NotFoundHttpException::class);
 
     it('can get a list of agreements for an owned hub', function () {
         $hubGroup = Group::factory()->create();
