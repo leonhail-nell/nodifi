@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use Flat3\Lodata\Attributes\LodataRelationship;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -157,6 +158,7 @@ class Liability extends Model
     /**
      * Return kind attached.
      */
+    #[LodataRelationship(name: 'Kind')]
     public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);

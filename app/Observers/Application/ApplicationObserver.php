@@ -34,6 +34,8 @@ class ApplicationObserver
 
     public function updating(Application $application): void
     {
+        $application->name = $application->applicationName();
+
         if ($application->isDirty('status') &&
             $application->status?->isSubmitted() &&
             is_null($application->target)

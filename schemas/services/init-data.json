@@ -1478,6 +1478,13 @@
                                                         "format": "uuid",
                                                         "readOnly": true
                                                     },
+                                                    "name": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "readOnly": true
+                                                    },
                                                     "clone": {
                                                         "type": "integer",
                                                         "enum": [

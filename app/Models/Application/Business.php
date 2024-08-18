@@ -45,6 +45,7 @@ use Illuminate\Support\Str;
     LodataIdentifier('Business'),
     LodataTypeIdentifier('Business'),
     LodataInt64(name: 'id', key: true, computed: true),
+    LodataString(name: 'kind_id', source: 'kind_id', computed: true),
     LodataInt64(name: 'application_id', computed: true),
     LodataString(name: 'name', source: 'name', computed: true),
     LodataString(name: 'business_legal_name', source: 'business_legal_name'),
@@ -177,6 +178,7 @@ class Business extends Model implements FamResource
     /**
      * Return kind this business belongs to.
      */
+    #[LodataRelationship(name: 'Kind')]
     public function kind(): BelongsTo
     {
         return $this->belongsTo(Kind::class);

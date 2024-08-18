@@ -80,7 +80,12 @@ class Application extends NodifiApplication
         'source_application_id',
     ];
 
-    protected $with = ['loan', 'calculation'];
+    protected $with = [
+        'loan.actualLender',
+        'calculation',
+        'people',
+        'businesses',
+    ];
 
     public static function boot()
     {

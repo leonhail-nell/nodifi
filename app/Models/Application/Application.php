@@ -857,7 +857,7 @@ class Application extends Model
     public function name(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->applicationName()
+            get: fn ($name) => $name ?: $this->applicationName()
         );
     }
 
@@ -1421,7 +1421,7 @@ class Application extends Model
     protected function actualEarlyPayoutDate(): Attribute
     {
         return new Attribute(
-            get: fn ($actualEarlyPayoutDate) => $actualEarlyPayoutDate ??
+            get: fn ($actualEarlyPayoutDate) => $actualEarlyPayoutDate ?:
                 $this->settlement_date?->addMonths($this->loan->actual_term_months)->setTime(0, 0)
         );
     }

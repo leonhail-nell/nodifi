@@ -58,6 +58,7 @@ use Illuminate\Support\Str;
     LodataIdentifier('People'),
     LodataTypeIdentifier('People'),
     LodataInt64(name: 'id', key: true, computed: true),
+    LodataString(name: 'kind_id', source: 'kind_id', computed: true),
     LodataInt64(name: 'application_id', computed: true),
     LodataString(name: 'name', source: 'name', computed: true),
     LodataString(name: 'first_name', source: 'first_name'),
