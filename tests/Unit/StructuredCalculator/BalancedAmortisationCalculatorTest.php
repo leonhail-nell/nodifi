@@ -16,9 +16,22 @@ use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
 use Tests\TestCase;
 
 uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
+
+describe('resovles calculator from input', function () {
+    it('resolves balanced amortisation calculator', function () {
+        expect(
+            AmortisationCalculator::fromInput(balancedAmortisationInput(
+                additionalPayments: collect([
+                    new AdditionalPayment(period: 1, date: Date::today(), amount: Money::make(2_000)),
+                ])
+            )),
+        )->toBeInstanceOf(BalancedAmortisationCalculator::class);
+    });
+});
 
 describe(BalancedAmortisationCalculator::class, function () {
     it('identifies a calculator with additional payments', function () {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Lodata\Models;
 
+use App\Calculators\StructuredPayments\AmortisationReport;
+use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Models\Application\Application as NodifiApplication;
 use App\Nodifi\Services\AppCloneService;
 use Flat3\Lodata\Attributes\LodataBoolean;
@@ -25,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataInt64(name: 'id', key: true, computed: true),
     LodataInt64(name: 'source_application_id', source: 'source_application_id'),
     LodataString(name: 'name', source: 'name', computed: true),
+    LodataString(name: 'description', source: 'description', computed: true),
     LodataInt64(name: 'user_id', source: 'owner_user_id'),
     LodataInt64(name: 'group_id', computed: true, source: 'group_id'),
     LodataGuid(name: 'guid', source: 'guid'),
@@ -62,6 +65,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataBoolean(name: 'ppsr_fee_financed', source: 'ppsr_fee_financed'),
     LodataBoolean(name: 'other_bank_fees_financed', source: 'other_bank_fees_financed'),
     LodataBoolean(name: 'bank_fees_financed', source: 'bank_fees_financed'),
+    LodataString(name: 'next_twelve_months_payments', source: 'next_twelve_months_payments', computed: true),
+    LodataString(name: 'loan_repayment', source: 'loan_repayment', computed: true),
+    LodataString(name: 'remaining_loan_balance', source: 'remaining_loan_balance', computed: true),
+    LodataString(name: 'structured_loan_payments', source: 'structured_loan_payments', computed: true),
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
@@ -83,6 +90,7 @@ class Application extends NodifiApplication
     protected $with = [
         'loan.actualLender',
         'calculation',
+        'calculators',
         'people',
         'businesses',
     ];
@@ -174,5 +182,73 @@ class Application extends NodifiApplication
     public function financialLogs(): HasMany
     {
         return parent::financialLogs();
+    }
+
+    public function amortisationReport(): ?AmortisationReport
+    {
+        return once(function (): ?AmortisationReport {
+            if ($calculator = $this->calculators->first->isAmortisationCalculator()) {
+                return new AmortisationReport($calculator);
+            }
+
+            return null;
+        });
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function description(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->purchases->pluck('description')->filter(
+                fn ($description) => filled($description)
+            )->implode(', ') ?: '',
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function loanRepayment(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->amortisationReport()?->payment->toFloat() ?: '0.00',
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function nextTwelveMonthsPayments(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->amortisationReport()?->nextTwelveMonthsPayments->toFloat() ?: '0.00',
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function remainingLoanBalance(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->amortisationReport()?->remainingBalance->toFloat() ?: '0.00',
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function structuredLoanPayments(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->amortisationReport()?->scheduledPayments->map(
+                fn (AdditionalPayment $payment) => vsprintf('Payment %d (%s) - %s', [
+                    $payment->period,
+                    $payment->date->format('d/m/Y'),
+                    $payment->amount->toDollars(),
+                ]))->implode(PHP_EOL) ?: '',
+        );
     }
 }

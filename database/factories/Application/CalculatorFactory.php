@@ -14,11 +14,18 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\DevelopmentCosts;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\IndividualCost;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
+use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\FinancialMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\Calculator>
@@ -285,6 +292,93 @@ class CalculatorFactory extends Factory
                     gst: $fixedCost,
                     capitalisedInterest: $fixedCost,
                 )),
+        ]);
+    }
+
+    public function amortisation(): static
+    {
+        return $this->state([
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => new AmortisationFormData(
+                name: 'Amortisation Calculator',
+                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                estimatedSettlementDate: Date::today(),
+                purchaseAmountExGst: '59090.91',
+                isGstExempt: false,
+                purchaseAmount: '65000.00',
+                cashDeposit: '0.00',
+                tradeInAmount: '0.00',
+                payoutAmount: '0.00',
+                isCarLoan: false,
+                lctApplies: false,
+                fuelEfficient: false,
+                gstFreeAmount: '0.00',
+                paymentTerms: PaymentTerm::inArrears(),
+                loanReason: 'Testing',
+                term: '60',
+                paymentFrequency: PaymentFrequency::Monthly,
+                wholesaleRate: '8.54',
+                balloon: new FixedPayment(method: FinancialMethod::Dollar, amount: '10000.00', percentage: '0'),
+                upfrontFees: '0.00',
+                financedFees: '0.00',
+                monthlyFee: '0.00',
+                brokerage: new FixedPayment(method: FinancialMethod::Dollar, amount: '2000.00', percentage: '0'),
+                itcApplies: false,
+                structuredPayments: []
+            ),
+        ]);
+    }
+
+    public function balancedAmortisation(): static
+    {
+        return $this->state([
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => new AmortisationFormData(
+                name: 'Amortisation Calculator',
+                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                estimatedSettlementDate: Date::today(),
+                purchaseAmountExGst: '59090.91',
+                isGstExempt: false,
+                purchaseAmount: '65000.00',
+                cashDeposit: '0.00',
+                tradeInAmount: '0.00',
+                payoutAmount: '0.00',
+                isCarLoan: false,
+                lctApplies: false,
+                fuelEfficient: false,
+                gstFreeAmount: '0.00',
+                paymentTerms: PaymentTerm::inArrears(),
+                loanReason: 'Testing',
+                term: '60',
+                paymentFrequency: PaymentFrequency::Monthly,
+                wholesaleRate: '8.54',
+                balloon: new FixedPayment(method: FinancialMethod::Dollar, amount: '10000.00', percentage: '0'),
+                upfrontFees: '0.00',
+                financedFees: '0.00',
+                monthlyFee: '0.00',
+                brokerage: new FixedPayment(method: FinancialMethod::Dollar, amount: '2000.00', percentage: '0'),
+                itcApplies: false,
+                structuredPayments: [
+                    [
+                        'period' => 1,
+                        'date' => Date::today(),
+                        'paymentAmount' => '2000.00',
+                        'plusRegularPayment' => false,
+                    ],
+                    [
+                        'period' => 25,
+                        'date' => Date::today()->addMonths(25),
+                        'paymentAmount' => '2000.00',
+                        'plusRegularPayment' => false,
+                    ],
+                    [
+                        'period' => 36,
+                        'date' => Date::today()->addMonths(36),
+                        'paymentAmount' => '1500.00',
+                        'plusRegularPayment' => false,
+                    ],
+                ]
+            ),
         ]);
     }
 }

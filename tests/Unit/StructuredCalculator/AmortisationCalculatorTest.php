@@ -17,6 +17,14 @@ use Tests\TestCase;
 
 uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
 
+describe('resovles calculator from input', function () {
+    it('resolves standard amortisation calculator', function () {
+        expect(
+            AmortisationCalculator::fromInput(standardAmortisationInput()),
+        )->toBeInstanceOf(AmortisationCalculator::class);
+    });
+});
+
 describe('calculate amortisation rates', function () {
     /**
      * @param  (callable(): \App\Nodifi\Enum\Values\PaymentTerm)  $paymentTerm

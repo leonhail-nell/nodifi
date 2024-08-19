@@ -63,6 +63,14 @@ class AmortisationCalculator
         $this->calculateLeaseFields();
     }
 
+    public static function fromInput(Input $input): static
+    {
+        return match (true) {
+            $input->additionalPayments->isNotEmpty() => new BalancedAmortisationCalculator($input),
+            default => new AmortisationCalculator($input),
+        };
+    }
+
     public function hasAdditionalPayments(): bool
     {
         return $this->additionalPayments->isNotEmpty();
