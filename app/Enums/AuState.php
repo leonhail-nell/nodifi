@@ -46,4 +46,18 @@ enum AuState: string
             default => throw new InvalidArgumentException("Unable to parse `{$name}` into an Australia state"),
         };
     }
+
+    public function full(): string
+    {
+        return match ($this) {
+            self::ACT => 'Australian Capital Territory',
+            self::NSW => 'New South Wales',
+            self::NT => 'Northern Territory',
+            self::QLD => 'Queensland',
+            self::SA => 'South Australia',
+            self::TAS => 'Tasmania',
+            self::VIC => 'Victoria',
+            self::WA => 'Western Australia',
+        };
+    }
 }

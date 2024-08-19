@@ -99,4 +99,13 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         expect($referralHubAgreement->fees)->toBeEmpty();
     });
+
+    it('will save a copy of the agreement', function () {
+        ReferralHubAgreementTerms::factory()->available()->create();
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->rendered_terms->not->toBeNull();
+    });
 });

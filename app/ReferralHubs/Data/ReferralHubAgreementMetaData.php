@@ -28,12 +28,18 @@ class ReferralHubAgreementMetaData extends Data
         ReferralHub $referralHub,
         ?ReferralHubAgreement $agreement = null,
     ): self {
+        $terms = $agreement?->terms ?: ReferralHubAgreementTerms::mostRecent()->firstOrFail();
+
         return new self(
             canExecute: $user->canExecuteReferralHubAgreement(),
             canSend: ! $user->canExecuteReferralHubAgreement(),
             hub: ReferralHubData::fromReferralHub($referralHub, $user),
             terms: ReferralHubAgreementTermsData::fromReferralHubAgreementTerms(
-                $agreement->terms ?? ReferralHubAgreementTerms::mostRecent()->firstOrFail()
+                $terms->name,
+                $terms->rendered(
+                    broker: $referralHub->group,
+                    referrer: $user->defaultGroup
+                )
             ),
             agreement: $agreement ? ReferralHubAgreementData::fromReferralHubAgreement($agreement) : Optional::create(),
         );

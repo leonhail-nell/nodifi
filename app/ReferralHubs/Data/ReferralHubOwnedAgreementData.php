@@ -22,7 +22,13 @@ class ReferralHubOwnedAgreementData extends Data
     ): self {
         return new self(
             hub: ReferralHubData::fromReferralHub($agreement->referralHub),
-            terms: ReferralHubAgreementTermsData::fromReferralHubAgreementTerms($agreement->terms),
+            terms: ReferralHubAgreementTermsData::fromReferralHubAgreementTerms(
+                $agreement->terms->name,
+                $agreement->terms->rendered(
+                    broker: $agreement->referralHub->group,
+                    referrer: $agreement->group
+                )
+            ),
             agreement: ReferralHubAgreementData::fromReferralHubAgreement($agreement),
         );
     }

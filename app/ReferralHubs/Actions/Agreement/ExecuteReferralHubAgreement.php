@@ -35,6 +35,10 @@ class ExecuteReferralHubAgreement
         $referralHubAgreement = $referralHub->agreements()->create([
             'group_id' => $user->defaultGroup->id,
             'referral_hub_agreement_terms_id' => ReferralHubAgreementTerms::mostRecent()->firstOrFail()->id,
+            'rendered_terms' => ReferralHubAgreementTerms::mostRecent()->firstOrFail()->rendered(
+                broker: $referralHub->group,
+                referrer: $user->defaultGroup
+            ),
             'created_by_id' => $user->id,
             'executed_by_id' => $user->id,
             'executed_at' => Date::now(),

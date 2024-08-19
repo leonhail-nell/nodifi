@@ -49,8 +49,8 @@ class ReferralHubData extends Data
                 ? ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->exists()
                 : Optional::create(),
             fees: ReferralFeeData::fromReferralHub($referralHub),
-            email: $referralHub->email,
-            phone: $referralHub->phone,
+            email: $referralHub->email ?: $referralHub->group->email,
+            phone: $referralHub->phone ?: $referralHub->group->phone,
         );
     }
 }

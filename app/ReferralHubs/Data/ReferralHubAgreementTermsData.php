@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Data;
 
 use App\Data\Data;
-use App\Models\Application\ReferralHubAgreementTerms;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -17,11 +16,12 @@ class ReferralHubAgreementTermsData extends Data
     ) {}
 
     public static function fromReferralHubAgreementTerms(
-        ReferralHubAgreementTerms $terms,
+        string $name,
+        string $content,
     ): self {
         return new static(
-            name: $terms->name,
-            content: $terms->content,
+            name: $name,
+            content: $content,
         );
     }
 }
