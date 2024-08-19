@@ -36,6 +36,18 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
 
   return config.includes(item);
 };
+
+function securityDescription(data: App.Data.Applications.PurchaseData) {
+  if (data.yearOfManufacture && data.make && data.model && data.variant) {
+    return `${data.yearOfManufacture} ${data.make} ${data.model} ${data.variant}`;
+  }
+
+  if (data.description) {
+    return data.description;
+  }
+
+  return '-';
+}
 </script>
 
 <template>
@@ -85,10 +97,7 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
       </Column>
       <Column header="Description">
         <template #body="{ data }">
-          <ColumnItem
-            v-if="showRowItem(data.kind?.id, PurchaseRows.Description)"
-            :value="`${data.yearOfManufacture} ${data.make} ${data.model} ${data.variant}`"
-          />
+          <ColumnItem v-if="showRowItem(data.kind?.id, PurchaseRows.Description)" :value="securityDescription(data)" />
         </template>
       </Column>
       <Column>
@@ -203,6 +212,11 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
               v-if="showDetailItem(purchase.data.kind?.id, PurchaseDetails.RequiredLoanAmount)"
               title="Required Loan Amount"
               :value="purchase.data.requiredLoanAmount.currency"
+            />
+            <GridItem
+              v-if="purchase.data.description"
+              title="Purchase Description"
+              :value="purchase.data.description"
             />
           </div>
 

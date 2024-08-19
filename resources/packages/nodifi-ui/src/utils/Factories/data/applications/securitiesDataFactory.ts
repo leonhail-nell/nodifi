@@ -17,6 +17,7 @@ class Factory extends BaseFactory<App.Data.Applications.PurchaseData> {
       id: faker.helpers.unique(faker.string.uuid),
       kind: KindDataFactory.create(),
       parentKindId: SecurityParentKindData.create().id,
+      description: faker.lorem.sentence(),
       condition: faker.helpers.objectValue(NodifiEnumValuesCondition),
       vendorKnown: faker.word.words(),
       vendorName: faker.company.name(),
