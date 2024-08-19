@@ -227,3 +227,29 @@ it('does not associate liabilities without kind', function () {
         'amount_owing' => 4000.00,
     ])->doesntExist())->toBeTrue();
 });
+
+it('associates liability and expense with kind Buy Now Pay Later', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-e11fd16c-e3f7-425b-ba4c-e9abe4420cbf-bnpl-liability')));
+
+    $traveler->setFamResource(
+        'Family_9188120',
+        /** @var \App\Models\Application\Person $person */
+        ($person = Person::factory()->create())->getKey()
+    );
+
+    $this->invokeAction(AssociateLiabilities::class, $traveler);
+
+    $liability = $person->liabilities()->where(['kind_id' => '13-26']);
+
+    expect($liability->exists())->toBeTrue();
+
+    expect($liability->first()->expenses()->where([
+        'kind_id' => '11-35',
+    ])->exists())->toBeTrue();
+
+    expect($application->expenses()->where([
+        'kind_id' => '11-35',
+    ])->exists())->toBeTrue();
+});

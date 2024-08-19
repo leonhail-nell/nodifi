@@ -1,0 +1,761 @@
+{
+    "Package": {
+        "@ProductionData": "Yes",
+        "@UniqueID": "Engagement-8985-AssetFinance",
+        "Content": {
+            "Application": {
+                "@UniqueID": "Engagement-8985-AssetFinance",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "4818",
+                        "@AustralianState": "QLD",
+                        "@City": "Deeragun",
+                        "@Country": "AU",
+                        "@Latitude": -19.2507866,
+                        "@Longitude": 146.6756965,
+                        "@Suburb": "Deeragun",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_11218557",
+                        "Standard": {
+                            "@StreetName": "Newsholme",
+                            "@StreetNumber": "6",
+                            "@StreetType": "Avenue"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "4818",
+                        "@AustralianState": "QLD",
+                        "@City": "Burdell",
+                        "@Country": "AU",
+                        "@Latitude": -19.2431491,
+                        "@Longitude": 146.6871417,
+                        "@Suburb": "Burdell",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_11712547",
+                        "Standard": {
+                            "@StreetName": "Tasman",
+                            "@StreetNumber": "51"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "4746",
+                        "@AustralianState": "QLD",
+                        "@City": "Middlemount",
+                        "@Country": "AU",
+                        "@Latitude": -22.8158105,
+                        "@Longitude": 148.6920158,
+                        "@Suburb": "Middlemount",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_12838013",
+                        "Standard": {
+                            "@StreetNumber": "8"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "4814",
+                        "@AustralianState": "QLD",
+                        "@City": "Garbutt",
+                        "@Country": "AU",
+                        "@Latitude": -19.2715579,
+                        "@Longitude": 146.7687397,
+                        "@Suburb": "Garbutt",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_12838026",
+                        "Standard": {
+                            "@StreetNumber": "24"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "4812",
+                        "@AustralianState": "QLD",
+                        "@City": "Mundingburra",
+                        "@Country": "AU",
+                        "@Latitude": -19.294746,
+                        "@Longitude": 146.7860832,
+                        "@Suburb": "Mundingburra",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_6013319",
+                        "Standard": {
+                            "@StreetNumber": "109"
+                        }
+                    },
+                    {
+                        "@City": "Aitkenvale",
+                        "@Suburb": "Aitkenvale",
+                        "@UniqueID": "Address_5575066"
+                    },
+                    {
+                        "@AustralianPostCode": "4000",
+                        "@AustralianState": "QLD",
+                        "@City": "BRISBANE CITY",
+                        "@Country": "AU",
+                        "@Latitude": -27.4676885,
+                        "@Longitude": 153.0303725,
+                        "@Suburb": "BRISBANE CITY",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_807535",
+                        "Standard": {
+                            "@Level": "26",
+                            "@StreetName": "EAGLE",
+                            "@StreetNumber": "111",
+                            "@StreetType": "Street"
+                        }
+                    }
+                ],
+                "BusinessChannel": {
+                    "@CompanyName": "",
+                    "@UniqueID": "Lender1051",
+                    "Contact": {}
+                },
+                "Household": [
+                    {
+                        "@NumberOfAdults": 1,
+                        "@NumberOfDependants": 0,
+                        "@UniqueID": "Family_7542349",
+                        "ExpenseDetails": {
+                            "LivingExpense": [
+                                {
+                                    "@Amount": 600,
+                                    "@Category": "Groceries",
+                                    "@Description": "Groceries",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383447",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 90,
+                                    "@Category": "Primary Residence Running Costs",
+                                    "@Description": "Electricity & Gas",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383448",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 60,
+                                    "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                                    "@Description": "Home\/Mobile Phone",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383449",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 40,
+                                    "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                                    "@Description": "Internet, Pay TV & Media Streaming Subscriptions",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383452",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 200,
+                                    "@Category": "Transport",
+                                    "@Description": "Petrol",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383454",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 112,
+                                    "@Category": "General Basic Insurances",
+                                    "@Description": "Vehicle Insurance",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383458",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 133,
+                                    "@Category": "Health Insurance",
+                                    "@Description": "Health Insurance",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383459",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 50,
+                                    "@Category": "Clothing and personal care",
+                                    "@Description": "Personal Care",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383461",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 50,
+                                    "@Category": "Medical and health",
+                                    "@Description": "Medical & Health",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383462",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 500,
+                                    "@Category": "Recreation and entertainment",
+                                    "@Description": "Dining Out",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383464",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 400,
+                                    "@Category": "Recreation and entertainment",
+                                    "@Description": "Travel & Holidays",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28383467",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "@Amount": 2166,
+                                    "@Category": "Primary Residence Running Costs",
+                                    "@Description": "Rent - NOT ongoing after settlement",
+                                    "@Frequency": "Monthly",
+                                    "@UniqueID": "FinancialInfo_28393844",
+                                    "PercentResponsible": {
+                                        "@Proportions": "Specified",
+                                        "Owner": [
+                                            {
+                                                "@Percent": 100,
+                                                "@x_Party": "Family_9188120"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "Liability": [
+                    {
+                        "@AnnualInterestRate": 0,
+                        "@ClearingFromThisLoan": "No",
+                        "@ClearingFromThisLoanAmount": 0,
+                        "@CreditLimit": 1000,
+                        "@Description": "Buy Now Pay Later",
+                        "@HasArrears": "No",
+                        "@OutstandingBalance": 0,
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialLiability_58244499",
+                        "AccountNumber": {},
+                        "ContinuingRepayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@TaxDeductible": "No"
+                            }
+                        ],
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100,
+                                    "@x_Party": "Family_9188120"
+                                }
+                            ]
+                        },
+                        "Repayment": [
+                            {
+                                "@LoanPaymentScheduleType": "Even Total Payments",
+                                "@PaymentType": "Principal and Interest",
+                                "@Regular": "Yes",
+                                "@RepaymentAmount": 38,
+                                "@RepaymentFrequency": "Monthly",
+                                "@TaxDeductible": "No"
+                            }
+                        ]
+                    }
+                ],
+                "LoanDetails": [
+                    {
+                        "@AmountRequested": 26885,
+                        "@LoanType": "Term Loan",
+                        "@LVR": 0,
+                        "@Secured": "Yes",
+                        "@TaxDeductible": "No",
+                        "Borrowers": {},
+                        "FeaturesSelected": {
+                            "@ChequeBook": "No",
+                            "@CreditCard": "No",
+                            "@RateLock": "No",
+                            "@Redraw": "No"
+                        },
+                        "ProposedRepayment": {
+                            "RegularRepayment": [
+                                {
+                                    "@Frequency": "Monthly"
+                                }
+                            ]
+                        },
+                        "Term": {
+                            "@PaymentType": "Principal and Interest",
+                            "@TotalTermType": "Total Term",
+                            "@TotalTermUnits": "Years"
+                        }
+                    }
+                ],
+                "NonRealEstateAsset": [
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Motor Vehicle and Transport",
+                        "@UniqueID": "FinancialInfo_14875099",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 30000
+                        },
+                        "MotorVehicle": {
+                            "@Age": 49,
+                            "@Description": "1975 Holden Kingswood HJ",
+                            "@Make": "Holden Kingswood HJ",
+                            "@Type": "Car",
+                            "@Year": "1975"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100,
+                                    "@x_Party": "Family_9188120"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Motor Vehicle and Transport",
+                        "@UniqueID": "FinancialInfo_16111980",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 14000
+                        },
+                        "MotorVehicle": {
+                            "@Age": 17,
+                            "@Description": "2007 Toyota Prado (Medium)",
+                            "@Make": "Toyota Prado",
+                            "@Type": "Car",
+                            "@Year": "2007"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100,
+                                    "@x_Party": "Family_9188120"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Financial Asset",
+                        "@UniqueID": "FinancialInfo_14875139",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 911.88
+                        },
+                        "FinancialAsset": {
+                            "@Description": "Car Funds Acc xx3720",
+                            "@Type": "Savings Account",
+                            "AccountNumber": {
+                                "@AccountName": "car Funds",
+                                "@AccountNumber": "10163720",
+                                "@BSB": "064816",
+                                "@FinancialInstitution": "Commonwealth Bank",
+                                "@OtherFIName": "Commonwealth Bank"
+                            }
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100,
+                                    "@x_Party": "Family_9188120"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Financial Asset",
+                        "@UniqueID": "FinancialInfo_14875133",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 1596.88
+                        },
+                        "FinancialAsset": {
+                            "@Description": "Smart Access Acc xx3712",
+                            "@Type": "Savings Account",
+                            "AccountNumber": {
+                                "@AccountName": "Smart Access",
+                                "@AccountNumber": "10163712",
+                                "@BSB": "064816",
+                                "@FinancialInstitution": "Commonwealth Bank",
+                                "@OtherFIName": "Commonwealth Bank"
+                            }
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100,
+                                    "@x_Party": "Family_9188120"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "@ToBeSold": "No",
+                        "@ToBeUsedAsSecurity": "No",
+                        "@Type": "Other",
+                        "@UniqueID": "FinancialInfo_14875100",
+                        "EstimatedValue": {
+                            "@EstimateBasis": "Applicant Estimate",
+                            "@Value": 30000
+                        },
+                        "OtherAsset": {
+                            "@Description": "",
+                            "@Type": "Home Contents"
+                        },
+                        "PercentOwned": {
+                            "@Proportions": "Specified",
+                            "Owner": [
+                                {
+                                    "@Percent": 100,
+                                    "@x_Party": "Family_9188120"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "Overview": {
+                    "@ApplicationType": "Loan",
+                    "@BrokerApplicationReferenceNumber": "8985",
+                    "@IsBridgingFinance": "No"
+                },
+                "PersonApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@Citizenship": "AU",
+                        "@DateOfBirth": "1990-03-12",
+                        "@FirstHomeBuyer": "No",
+                        "@Gender": "Male",
+                        "@HasPreviousName": "No",
+                        "@IsExistingCustomer": "No",
+                        "@MaritalStatus": "De Facto",
+                        "@MonthsInCurrentProfession": 3,
+                        "@MothersMaidenName": "Hoyne",
+                        "@PrimaryApplicant": "Yes",
+                        "@PrincipalForeignResidence": "AU",
+                        "@ResidencyStatus": "Permanently in Australia",
+                        "@UnderstandApplication": "Yes",
+                        "@UniqueID": "Family_9188120",
+                        "@x_Household": "Family_7542349",
+                        "@YearsInCurrentProfession": 1,
+                        "Contact": {
+                            "@PreferredContact": "Mobile",
+                            "CurrentAddress": {
+                                "@HousingStatus": "Own Home Mortgage",
+                                "@StartDate": "2024-02-01",
+                                "@x_MailingAddress": "Address_11712547",
+                                "@x_ResidentialAddress": "Address_11218557",
+                                "Duration": {
+                                    "@Length": 6,
+                                    "@Units": "Months"
+                                }
+                            },
+                            "EmailAddress": [
+                                {
+                                    "@Email": "garethlarsen10@gmail.com",
+                                    "@EmailType": "Home"
+                                }
+                            ],
+                            "Mobile": {
+                                "@AustralianDialingCode": "04",
+                                "@CountryCode": "61",
+                                "@Number": "0487808148"
+                            }
+                        },
+                        "Employment": [
+                            {
+                                "PAYG": {
+                                    "@Basis": "Full Time",
+                                    "@Occupation": "Crane, Hoist or Lift Operator",
+                                    "@OccupationCode": "7122-11",
+                                    "@OnProbation": "No",
+                                    "@PositionTitle": "Crane, Hoist or Lift Operator",
+                                    "@StartDate": "2023-05-01",
+                                    "@Status": "Primary",
+                                    "@UniqueID": "Employment_5362391",
+                                    "@x_Employer": "EmployerCompany_5362391",
+                                    "Duration": {
+                                        "@Length": 15,
+                                        "@Units": "Months"
+                                    },
+                                    "Income": {
+                                        "@GrossRegularOvertimeAmount": 53096,
+                                        "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                                        "@GrossRegularOvertimeFrequency": "Yearly",
+                                        "@GrossSalaryAmount": 129126.4,
+                                        "@GrossSalaryFrequency": "Yearly",
+                                        "@WorkAllowanceAmountConditionOfEmployment": "No"
+                                    }
+                                }
+                            },
+                            {
+                                "PAYG": {
+                                    "@Basis": "Full Time",
+                                    "@EndDate": "2023-04-30",
+                                    "@Occupation": "Crane, Hoist or Lift Operator",
+                                    "@OccupationCode": "7122-11",
+                                    "@OnProbation": "No",
+                                    "@PositionTitle": "Crane, Hoist or Lift Operator",
+                                    "@StartDate": "2019-02-02",
+                                    "@Status": "Previous",
+                                    "@UniqueID": "Employment_5362399",
+                                    "@x_Employer": "EmployerCompany_5362399",
+                                    "Duration": {
+                                        "@Length": 51,
+                                        "@Units": "Months"
+                                    },
+                                    "Income": {
+                                        "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                                        "@WorkAllowanceAmountConditionOfEmployment": "No"
+                                    }
+                                }
+                            }
+                        ],
+                        "IdentityCheck": [
+                            {
+                                "@Method": "In Person"
+                            }
+                        ],
+                        "PersonName": {
+                            "@FirstName": "Gareth",
+                            "@KnownAs": "Gareth",
+                            "@MiddleNames": "Noel",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Larsen"
+                        },
+                        "Privacy": {
+                            "@AllowCreditBureauIdentityCheck": "Yes",
+                            "@AllowCreditCheck": "No",
+                            "@AllowElectronicIdentityCheck": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        },
+                        "ProofOfIdentity": [
+                            {
+                                "@CertifiedCopy": "No",
+                                "@CountryOfIssue": "AU",
+                                "@DateOfIssue": "2001-05-16",
+                                "@DocumentNumber": "00165500436",
+                                "@DocumentType": "Australian Citizenship Certificate",
+                                "@IssuingOrganisation": "Dept Immigration",
+                                "@MiddleNameOnDocument": "Gareth Noel",
+                                "@NameOnDocument": "Gareth Noel Larsen",
+                                "@Original": "No",
+                                "@PlaceOfIssue": ""
+                            },
+                            {
+                                "@CertifiedCopy": "No",
+                                "@CountryOfIssue": "NZ",
+                                "@DateOfIssue": "1991-03-25",
+                                "@DocumentNumber": "",
+                                "@DocumentType": "Foreign Birth Certificate",
+                                "@IssuingOrganisation": "Registrar General",
+                                "@MiddleNameOnDocument": "Gareth Noel",
+                                "@NameOnDocument": "Gareth Noel Larsen",
+                                "@Original": "No",
+                                "@PlaceOfIssue": ""
+                            },
+                            {
+                                "@CardNumber": "B6E7BCC903",
+                                "@CertifiedCopy": "No",
+                                "@CountryOfIssue": "AU",
+                                "@DateOfIssue": "2022-03-13",
+                                "@DocumentNumber": "098225022",
+                                "@DocumentType": "Other",
+                                "@ExpiryDate": "2027-04-12",
+                                "@IssuingOrganisation": "Qld Government",
+                                "@MiddleNameOnDocument": "Gareth Noel",
+                                "@NameOnDocument": "Gareth Noel Larsen",
+                                "@Original": "No",
+                                "@OtherDescription": "Drivers Licence Australia",
+                                "@PlaceOfIssue": "QLD"
+                            },
+                            {
+                                "@CertifiedCopy": "No",
+                                "@CountryOfIssue": "AU",
+                                "@DocumentNumber": "4252595196",
+                                "@DocumentType": "Medicare Card",
+                                "@ExpiryDate": "2026-10-31",
+                                "@IssuingOrganisation": "Services Australia",
+                                "@MiddleNameOnDocument": "Gareth Noel",
+                                "@NameOnDocument": "Gareth Noel Larsen",
+                                "@Original": "No",
+                                "@PlaceOfIssue": ""
+                            }
+                        ],
+                        "ResponsibleLending": {
+                            "@AnticipatedChanges": "No"
+                        }
+                    }
+                ],
+                "SalesChannel": {
+                    "@Type": "Mortgage Broker",
+                    "Aggregator": {
+                        "@ABN": "40071979498",
+                        "@CompanyName": "Choice Aggregation Services",
+                        "@LicenceNumber": "391237",
+                        "@LicenceType": "ACL",
+                        "@UniqueID": "Aggregator_7",
+                        "Contact": {
+                            "@Email": "broker.advice@loanmarketgroup.com",
+                            "@x_Address": "Address_807535",
+                            "OfficePhone": {
+                                "@Number": "03 9320 1082 or 1800 763 486 (free call)"
+                            }
+                        }
+                    },
+                    "Company": {
+                        "@ABN": "63890366008",
+                        "@CompanyName": "Bejest Enterprises Pty Ltd",
+                        "@LicenceNumber": "391237"
+                    },
+                    "LoanWriter": {
+                        "@FirstName": "Jeminna",
+                        "@NameTitle": "Ms",
+                        "@Surname": "Best",
+                        "@UniqueID": "Family_3962953",
+                        "Contact": {
+                            "@Email": "jemmy@besthomeloans.com.au",
+                            "@x_Address": "Address_6013319",
+                            "Fax": {
+                                "@Number": "0747798855"
+                            },
+                            "Mobile": {
+                                "@Number": "0438221287"
+                            },
+                            "OfficePhone": {
+                                "@Number": "0747790555"
+                            }
+                        }
+                    }
+                },
+                "Summary": {
+                    "Fee": [
+                        {
+                            "@CapitaliseFee": "No",
+                            "@PayFeesFrom": "Account",
+                            "@Type": "LMI"
+                        }
+                    ],
+                    "LoanToValuationRatio": {}
+                }
+            },
+            "NeedsAnalysis": {}
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full"
+                }
+            }
+        },
+        "Publisher": {},
+        "Recipient": [
+            {}
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.73"
+        }
+    }
+}
