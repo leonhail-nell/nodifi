@@ -28,4 +28,23 @@ class ConvertToFileTest extends TenantedTestCase
 
         Storage::assertExists($path);
     }
+
+    /**
+     * @test
+     */
+    public function it_returns_the_file_url()
+    {
+        Storage::fake();
+
+        $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+
+        $path = ConvertToFile::make()->__invoke($application);
+
+        $uri = ConvertToFile::make()->__invoke(
+            application: $application,
+            returnUrl: true,
+        );
+
+        $this->assertEquals(asset($path), $uri);
+    }
 }

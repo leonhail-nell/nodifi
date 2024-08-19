@@ -12,7 +12,7 @@ class ConvertToFile
 {
     use Makeable;
 
-    public function __invoke(Application $application): string
+    public function __invoke(Application $application, bool $returnUrl = false): string
     {
         MakeFileService::$routeName = 'make-file';
         $serviceObject = tap(new MakeFileService([
@@ -22,6 +22,10 @@ class ConvertToFile
             ],
         ], false))->run();
 
-        return data_get($serviceObject, 'responseData.file-path', '');
+        return data_get(
+            target: $serviceObject,
+            key: ($returnUrl) ? 'responseData.file-url' : 'responseData.file-path',
+            default: ''
+        );
     }
 }

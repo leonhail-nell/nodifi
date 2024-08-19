@@ -36,6 +36,8 @@ enum ApiGroup: string
 
     case ApplicationFormsRoleTree = 'Application Forms - Role Tree';
 
+    case Enablement = 'Enablement';
+
     case Equifax = 'Equifax';
 
     case PartnerPortalReferrals = 'Partner Portal - Referrals';

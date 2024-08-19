@@ -39,7 +39,7 @@ use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
-use App\Enablement\Http\Controllers\IndividualDetailsController;
+use App\Enablement\Http\Controllers as Enablement;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
@@ -314,7 +314,9 @@ Route::middleware([
             });
 
             Route::prefix('{application:guid}/enablement')->name('enablement.')->group(function () {
-                Route::get('/individual-details', IndividualDetailsController::class)->name('individual-details');
+                Route::get('/individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
+
+                Route::post('/print', Enablement\PrintApplicationController::class)->name('print');
             });
         });
 
