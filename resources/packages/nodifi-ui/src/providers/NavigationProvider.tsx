@@ -6,7 +6,7 @@ import { ReactElement, createContext, useContext } from 'react';
 import { Outlet, useParams } from 'react-router-dom';
 
 interface NavigationContextInterface {
-  application?: App.Data.Applications.ApplicationData & {
+  application: App.Data.Applications.ApplicationData & {
     loan: App.Data.Applications.LoanData | null;
     type: Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan'>;
   };
@@ -17,13 +17,19 @@ interface NavigationContextInterface {
 export const NavigationContext = createContext<NavigationContextInterface | null>(null);
 
 export const NavigationProvider = (): ReactElement => {
-  const { application, node, structure } = useParams();
-  const { data: applicationData } = useApplication(application, { useErrorBoundary: true });
-  const { data: nodeData } = useNode(application, node);
-  const { data: structureData } = useNode(application, structure);
+  const { application: applicationGuid, node: nodeId, structure: structureId } = useParams();
+  const { data: application, isSuccess: applicationIsSuccess } = useApplication(applicationGuid, {
+    useErrorBoundary: true,
+  });
+  const { data: node } = useNode(applicationGuid, nodeId);
+  const { data: structure } = useNode(applicationGuid, structureId);
+
+  if (!applicationIsSuccess) {
+    return <></>;
+  }
 
   return (
-    <NavigationContext.Provider value={{ application: applicationData, node: nodeData, structure: structureData }}>
+    <NavigationContext.Provider value={{ application, node, structure }}>
       <Stack direction="row" height={'100%'}>
         <NavigationSidebar />
 

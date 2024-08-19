@@ -2,6 +2,7 @@ export * from './buildPathWithFilterParameters';
 export * from './createId';
 export * from './dateInUtc';
 export * from './emptyStringToZero';
+export * from './ensurePersonOrBusinessKindId';
 export * from './filterAccordionItems';
 export * from './formatAbn';
 export * from './formatAbnAcn';

@@ -6,7 +6,8 @@ import {
   NodeNavigationItems,
 } from '@/constants';
 import { useNavigationContext } from '@/providers';
-import { NodifiEnumValuesApplicationType } from '@/types/enums';
+import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
+import { ensurePersonOrBusinessKindId } from '@/utils';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { Link, NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
@@ -57,19 +58,38 @@ const ApplicationList = () => {
   );
 };
 
-const NodeList = () => {
-  const { application, structure, node } = useNavigationContext();
+type NodeListProps = {
+  applicationType?: TypeOfNodifiEnumValuesApplicationType | null;
+  nodeId: string;
+  entityParentKindId: string;
+  structureId?: string;
+};
 
+const NodeList = ({ applicationType, nodeId, entityParentKindId, structureId }: NodeListProps) => {
   const createPath = useCallback(
-    (route: string) => `discovery/role-tree/${structure?.id}/${node?.id}/${route}`,
-    [structure, node?.id]
+    (route: string) => {
+      switch (applicationType) {
+        case NodifiEnumValuesApplicationType.CommercialCompany:
+        case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
+        case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
+        case NodifiEnumValuesApplicationType.CommercialPartnership:
+          return `commercial-asset/entity-structure/${nodeId}/${route}`;
+        case NodifiEnumValuesApplicationType.CommercialLending:
+          return `discovery/role-tree/${structureId}/${nodeId}/${route}`;
+        default:
+          throw new Error('Invalid application type - Cannot create paths');
+      }
+    },
+    [applicationType, nodeId, structureId]
   );
 
-  if (!application || !application.applicationType || !node) return null;
+  if (!applicationType) {
+    throw new Error('Application type is required');
+  }
 
   return (
     <List>
-      {NodeNavigationItems(application?.applicationType, node.entity.parentKind.id).map((item, index) => (
+      {NodeNavigationItems(applicationType, ensurePersonOrBusinessKindId(entityParentKindId)).map((item, index) => (
         <NavLink key={index} to={createPath(item.route)}>
           {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
         </NavLink>
@@ -164,7 +184,18 @@ export const NavigationSidebar = () => {
           <ConsolidatedGroupList />
         </Stack>
       ) : (
-        <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>{nodeNavigation ? <NodeList /> : <ApplicationList />}</Stack>
+        <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>
+          {nodeNavigation ? (
+            <NodeList
+              applicationType={application?.applicationType}
+              nodeId={node.id}
+              structureId={structure?.id}
+              entityParentKindId={node.entity.parentKind.id}
+            />
+          ) : (
+            <ApplicationList />
+          )}
+        </Stack>
       )}
 
       <Link to={ExitApplicationTo(application?.applicationType)} reloadDocument>

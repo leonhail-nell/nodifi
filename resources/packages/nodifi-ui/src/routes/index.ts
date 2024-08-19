@@ -1,6 +1,7 @@
 export * from './accountSettings.routes';
 export * from './applicationRoutes.routes';
 export * from './assetFinanceExchange.routes';
+export * from './commercialAsset.routes';
 export * from './consumerApplication.routes';
 export * from './creditPaper.routes';
 export * from './discovery.routes';

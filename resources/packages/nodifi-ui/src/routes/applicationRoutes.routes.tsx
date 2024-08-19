@@ -2,6 +2,7 @@ import { ErrorBoundary } from '@/components';
 import { NavigationProvider } from '@/providers/NavigationProvider';
 import {
   ApplicationLoader,
+  commercialAssetRoutes,
   consumerApplicationRoutes,
   creditPaperRoutes,
   discoveryRoutes,
@@ -27,6 +28,7 @@ export const applicationRoutes = (): RouteObject[] => [
       ...scenariosRoutes(),
       ...creditPaperRoutes(),
       ...consumerApplicationRoutes(),
+      ...commercialAssetRoutes(),
     ],
   },
 ];

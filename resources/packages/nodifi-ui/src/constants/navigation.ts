@@ -1,7 +1,12 @@
 import { ListItemType } from '@/components';
-import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
+import {
+  NodifiEnumKindsBusiness,
+  NodifiEnumValuesApplicationType,
+  TypeOfNodifiEnumValuesApplicationType,
+} from '@/types/enums';
 import {
   AccountBalanceOutlined,
+  AccountTreeOutlined,
   AnalyticsOutlined,
   AttachMoneyOutlined,
   BalanceOutlined,
@@ -10,7 +15,6 @@ import {
   EditNoteOutlined,
   ExploreOutlined,
   FactCheckOutlined,
-  FolderOpenOutlined,
   HouseOutlined,
   PeopleOutline,
   ReceiptOutlined,
@@ -19,7 +23,7 @@ import {
 export const ConsumerNavigationItems = [
   {
     route: 'preferences-and-priorities',
-    title: 'Preferences & Priorites',
+    title: 'Preferences & Priorities',
     icon: BalanceOutlined,
   },
   {
@@ -92,12 +96,12 @@ export const ConsolidatedGroupNavigationItems = [
 
 export const CommercialAssetNavigationItems = [
   {
-    route: 'entity-structure',
+    route: 'commercial-asset/entity-structure',
     title: 'Entity Structure',
     icon: BusinessOutlined,
   },
   {
-    route: 'references',
+    route: 'commercial-asset/references',
     title: 'References',
     icon: AttachMoneyOutlined,
   },
@@ -115,19 +119,19 @@ export const CommercialAssetEntityNavigationItems = [
     icon: AttachMoneyOutlined,
   },
   {
-    route: 'assets-liabilities',
+    route: 'assets-and-liabilities',
     title: 'Assets & Liabilities',
     icon: HouseOutlined,
   },
   {
     route: 'expenses',
-    title: 'General Expenses',
+    title: 'Expenses',
     icon: ReceiptOutlined,
   },
   {
-    route: 'documents',
-    title: 'Documents',
-    icon: FolderOpenOutlined,
+    route: 'relationships',
+    title: 'Relationships',
+    icon: AccountTreeOutlined,
   },
 ];
 
@@ -157,14 +161,6 @@ export const CommercialLendingNodePeopleNavigationItems = [
   },
 ];
 
-export const filterForBusiness = (node: string, navigationItems: ListItemType[]) => {
-  if (node === '5-1') {
-    return navigationItems.filter((item) => item.route !== '/expenses');
-  }
-
-  return navigationItems;
-};
-
 export const ApplicationNavigationItems = (type: TypeOfNodifiEnumValuesApplicationType): ListItemType[] => {
   switch (type) {
     case NodifiEnumValuesApplicationType.CommercialCompany:
@@ -184,21 +180,22 @@ export const ApplicationNavigationItems = (type: TypeOfNodifiEnumValuesApplicati
   }
 };
 
-export const NodeNavigationItems = (type: TypeOfNodifiEnumValuesApplicationType, node: string): ListItemType[] => {
+export const NodeNavigationItems = (
+  type: TypeOfNodifiEnumValuesApplicationType,
+  entityParentKindId: '4-1' | '5-1'
+): ListItemType[] => {
   switch (type) {
     case NodifiEnumValuesApplicationType.CommercialCompany:
     case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
     case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
     case NodifiEnumValuesApplicationType.CommercialPartnership:
-      return filterForBusiness(node, CommercialAssetEntityNavigationItems);
+      return entityParentKindId === NodifiEnumKindsBusiness.Business
+        ? CommercialAssetEntityNavigationItems.filter((item) => !['expenses', 'relationships'].includes(item.route))
+        : CommercialAssetEntityNavigationItems;
     case NodifiEnumValuesApplicationType.CommercialLending:
-      switch (node) {
-        case '5-1':
-          return CommercialLendingNodeBusinessNavigationItems;
-        case '4-1':
-        default:
-          return CommercialLendingNodePeopleNavigationItems;
-      }
+      return entityParentKindId === NodifiEnumKindsBusiness.Business
+        ? CommercialLendingNodeBusinessNavigationItems
+        : CommercialLendingNodePeopleNavigationItems;
     case NodifiEnumValuesApplicationType.ConsumerIndividual:
     case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
     case NodifiEnumValuesApplicationType.ConsumerJoint:

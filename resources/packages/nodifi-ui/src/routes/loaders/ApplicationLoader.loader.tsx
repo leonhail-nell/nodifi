@@ -14,6 +14,13 @@ export const ApplicationLoader = () => {
   }
 
   switch (application?.applicationType) {
+    case NodifiEnumValuesApplicationType.CommercialCompany:
+    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
+    case NodifiEnumValuesApplicationType.CommercialPartnership:
+    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
+    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
+    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
+      return <Navigate to={'./commercial-asset'} />;
     case NodifiEnumValuesApplicationType.ConsumerJoint:
     case NodifiEnumValuesApplicationType.ConsumerIndividual:
     case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
