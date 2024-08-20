@@ -14,6 +14,10 @@ class LoanSpecificDetails
 
     public function __invoke(Application $application, LoanSpecificDetailsRequest $request)
     {
+        $application->update([
+            'notes' => $request->input('notes'),
+        ]);
+
         $application->loan->forceFill(collect($request->only([
             'actual_lender_id',
             'actual_lender_reference',

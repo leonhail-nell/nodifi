@@ -18,6 +18,7 @@ import Checkbox from 'primevue/checkbox';
 import Dialog from 'primevue/dialog';
 import Divider from 'primevue/divider';
 import Dropdown from 'primevue/dropdown';
+import Editor from 'primevue/editor';
 import InputNumber from 'primevue/inputnumber';
 import InputText from 'primevue/inputtext';
 import { computed, onMounted, reactive, ref } from 'vue';
@@ -41,6 +42,26 @@ const isPersonalOrBusiness = computed(() =>
     props.application.type as 'Business Funding' | 'Personal Loan'
   )
 );
+
+const totalFinancedFees = computed(() => {
+  return new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(
+    (form.origination_fee_financed ? form.actual_broker_fee : 0) +
+      (form.bank_fees_financed ? form.actual_bank_fees : 0) +
+      (form.risk_fee_financed ? form.actual_risk_fee : 0) +
+      (form.ppsr_fee_financed ? form.actual_ppsr_fee : 0) +
+      (form.other_bank_fees_financed ? form.actual_other_bank_fees : 0)
+  );
+});
+
+const totalUpfrontFees = computed(() => {
+  return new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(
+    (!form.origination_fee_financed ? form.actual_broker_fee : 0) +
+      (!form.bank_fees_financed ? form.actual_bank_fees : 0) +
+      (!form.risk_fee_financed ? form.actual_risk_fee : 0) +
+      (!form.ppsr_fee_financed ? form.actual_ppsr_fee : 0) +
+      (!form.other_bank_fees_financed ? form.actual_other_bank_fees : 0)
+  );
+});
 
 const form = reactive({
   actual_lender_id: props.loan.lender?.id,
@@ -70,6 +91,7 @@ const form = reactive({
   ppsr_fee_financed: props.loan.ppsrFeeFinanced,
   other_bank_fees_financed: props.loan.otherBankFeesFinanced,
   bank_fees_financed: props.loan.bankFeesFinanced,
+  notes: props.application.notes,
 });
 
 const v = useVuelidate(
@@ -176,9 +198,9 @@ onMounted(async () => {
     :pt="{ footer: { class: '!p-0' } }"
   >
     <template #header>
-      <p class="mr-10 text-3xl font-bold">Edit Loan Details</p>
+      <p class="mr-10 text-3xl font-bold">Edit Loan Specific Details</p>
     </template>
-    <p class="text-xl font-bold">Loan Specific Details</p>
+
     <div class="mt-4 grid grid-cols-3 gap-5 md:grid-cols-4">
       <div class="flex flex-col">
         <p class="text-sm font-bold leading-6">Lender</p>
@@ -365,8 +387,9 @@ onMounted(async () => {
         }}</small>
       </div>
     </div>
-    <p class="text-xl font-bold">Fees and Requirements</p>
-    <div class="mt-4 grid grid-cols-3 gap-5 md:grid-cols-4">
+
+    <p class="text-xl font-bold">Requirements</p>
+    <div class="mb-4 mt-4 grid grid-cols-3 gap-5 md:grid-cols-4">
       <div v-if="!isPersonalOrBusiness" class="flex flex-col">
         <p class="text-sm font-bold leading-6">Sale Type</p>
         <Dropdown
@@ -398,78 +421,203 @@ onMounted(async () => {
       <div v-else></div>
       <div></div>
       <div></div>
-      <div class="flex flex-col">
-        <p class="text-sm font-bold leading-6">Origination Fee</p>
-        <InputNumber
-          v-model="form.actual_broker_fee"
-          type="text"
-          @blur="v.actual_broker_fee.$touch()"
-          class="w-full"
-          mode="currency"
-          currency="AUD"
-          locale="en-AU"
-          :class="[v.actual_broker_fee.$errors.length && 'p-invalid']"
-          placeholder="Origination Fee"
-          :max="100000"
-          :min="0"
-        />
-        <small class="p-error" id="inviteApplicantEmailError">{{
-          v.actual_broker_fee.$errors[0]?.$message || '&nbsp;'
-        }}</small>
+    </div>
+
+    <p class="text-xl font-bold">Fees</p>
+    <div class="mb-4 mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="flex flex-row items-center justify-between">
+        <p class="w-[150px] flex-grow text-sm font-bold leading-6">Origination Fee</p>
+        <div class="relative mr-4 flex flex-col">
+          <InputNumber
+            v-model="form.actual_broker_fee"
+            type="text"
+            @blur="v.actual_broker_fee.$touch()"
+            mode="currency"
+            currency="AUD"
+            locale="en-AU"
+            :class="[v.actual_broker_fee.$errors.length && 'p-invalid']"
+            placeholder="Origination Fee"
+            :max="100000"
+            :min="0"
+          />
+          <small class="p-error absolute top-full" id="inviteApplicantEmailError">{{
+            v.actual_broker_fee.$errors[0]?.$message || '&nbsp;'
+          }}</small>
+        </div>
+        <div class="flex flex-grow flex-row">
+          <Checkbox
+            class="mr-2"
+            @update:model-value="(value: boolean) => (form.origination_fee_financed = value)"
+            input-id="origination_fee_financed"
+            v-model="form.origination_fee_financed"
+            :binary="true"
+            :pt="{
+              input: {
+                class: 'w-6',
+              },
+            }"
+          />
+          <label for="origination_fee_financed" class="cursor-pointer leading-6">Financed</label>
+        </div>
       </div>
-      <div class="flex flex-col">
-        <p class="text-sm font-bold leading-6">Establishment Fee</p>
-        <InputNumber
-          v-model="form.actual_bank_fees"
-          type="text"
-          @blur="v.actual_bank_fees.$touch()"
-          class="w-full"
-          mode="currency"
-          currency="AUD"
-          locale="en-AU"
-          :class="[v.actual_bank_fees.$errors.length && 'p-invalid']"
-          placeholder="Establishment Fee"
-          :max="100000"
-          :min="0"
-        />
-        <small class="p-error" id="inviteApplicantEmailError">{{
-          v.actual_bank_fees.$errors[0]?.$message || '&nbsp;'
-        }}</small>
+    </div>
+
+    <div class="my-2 h-px w-full bg-gray-200"></div>
+
+    <div class="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div class="flex flex-row items-center justify-between">
+        <p class="w-[150px] flex-grow text-sm font-bold leading-6">Establishment Fee</p>
+        <div class="relative mr-4 flex flex-col">
+          <InputNumber
+            v-model="form.actual_bank_fees"
+            type="text"
+            @blur="v.actual_bank_fees.$touch()"
+            mode="currency"
+            currency="AUD"
+            locale="en-AU"
+            :class="[v.actual_bank_fees.$errors.length && 'p-invalid']"
+            placeholder="Establishment Fee"
+            :max="100000"
+            :min="0"
+          />
+          <small class="p-error absolute top-full" id="inviteApplicantEmailError">{{
+            v.actual_bank_fees.$errors[0]?.$message || '&nbsp;'
+          }}</small>
+        </div>
+        <div class="flex flex-grow flex-row">
+          <Checkbox
+            class="mr-2"
+            @update:model-value="(value: boolean) => (form.bank_fees_financed = value)"
+            input-id="bank_fees_financed"
+            v-model="form.bank_fees_financed"
+            :binary="true"
+            :pt="{
+              input: {
+                class: 'w-6',
+              },
+            }"
+          />
+          <label for="bank_fees_financed" class="cursor-pointer leading-6">Financed</label>
+        </div>
       </div>
-      <div class="flex flex-col">
-        <p class="text-sm font-bold leading-6">Risk Fee</p>
-        <InputNumber
-          v-model="form.actual_risk_fee"
-          type="text"
-          @blur="v.actual_risk_fee.$touch()"
-          class="w-full"
-          mode="currency"
-          currency="AUD"
-          locale="en-AU"
-          :class="[v.actual_risk_fee.$errors.length && 'p-invalid']"
-          placeholder="Risk Fee"
-          :max="100000"
-          :min="0"
-        />
-        <small class="p-error" id="inviteApplicantEmailError">{{
-          v.actual_risk_fee.$errors[0]?.$message || '&nbsp;'
-        }}</small>
+
+      <div class="flex flex-row items-center justify-between">
+        <p class="w-[150px] flex-grow text-sm font-bold leading-6">Risk Fee</p>
+        <div class="relative mr-4 flex flex-col">
+          <InputNumber
+            v-model="form.actual_risk_fee"
+            type="text"
+            @blur="v.actual_risk_fee.$touch()"
+            mode="currency"
+            currency="AUD"
+            locale="en-AU"
+            :class="[v.actual_risk_fee.$errors.length && 'p-invalid']"
+            placeholder="Risk Fee"
+            :max="100000"
+            :min="0"
+          />
+          <small class="p-error absolute top-full" id="inviteApplicantEmailError">{{
+            v.actual_risk_fee.$errors[0]?.$message || '&nbsp;'
+          }}</small>
+        </div>
+        <div class="flex flex-grow flex-row">
+          <Checkbox
+            class="mr-2"
+            @update:model-value="(value: boolean) => (form.risk_fee_financed = value)"
+            input-id="risk_fee_financed"
+            v-model="form.risk_fee_financed"
+            :binary="true"
+            :pt="{
+              input: {
+                class: 'w-6',
+              },
+            }"
+          />
+          <label for="risk_fee_financed" class="cursor-pointer leading-6">Financed</label>
+        </div>
       </div>
-      <div v-if="!isPersonalOrBusiness" class="flex flex-col">
-        <p class="text-sm font-bold leading-6">PPSR Fee</p>
-        <InputNumber
-          v-model="form.actual_ppsr_fee"
-          type="text"
-          @blur="v.actual_ppsr_fee.$touch()"
-          class="w-full"
-          mode="currency"
-          currency="AUD"
-          locale="en-AU"
-          placeholder="PPSR Fee"
-          :max="100000"
-          :min="0"
-        />
+    </div>
+
+    <div class="my-4 h-px w-full bg-gray-200"></div>
+
+    <div class="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div v-if="!isPersonalOrBusiness" class="flex flex-row items-center justify-between">
+        <p class="w-[150px] flex-grow text-sm font-bold leading-6">PPSR Fee</p>
+        <div class="relative mr-4 flex flex-col">
+          <InputNumber
+            v-model="form.actual_ppsr_fee"
+            type="text"
+            @blur="v.actual_ppsr_fee.$touch()"
+            mode="currency"
+            currency="AUD"
+            locale="en-AU"
+            placeholder="PPSR Fee"
+            :max="100000"
+            :min="0"
+          />
+        </div>
+        <div class="flex flex-grow flex-row">
+          <Checkbox
+            class="mr-2"
+            @update:model-value="(value: boolean) => (form.ppsr_fee_financed = value)"
+            input-id="ppsr_fee_financed"
+            v-model="form.ppsr_fee_financed"
+            :binary="true"
+            :pt="{
+              input: {
+                class: 'w-6',
+              },
+            }"
+          />
+          <label for="ppsr_fee_financed" class="cursor-pointer leading-6">Financed</label>
+        </div>
       </div>
+      <div class="flex flex-row items-center justify-between">
+        <p class="w-[150px] flex-grow text-sm font-bold leading-6">Other Bank Fees</p>
+        <div class="relative mr-4 flex flex-col">
+          <InputNumber
+            v-model="form.actual_other_bank_fees"
+            type="text"
+            mode="currency"
+            currency="AUD"
+            locale="en-AU"
+            :max="100000"
+            :min="0"
+          />
+        </div>
+        <div class="flex flex-grow flex-row">
+          <Checkbox
+            class="mr-2"
+            @update:model-value="(value: boolean) => (form.other_bank_fees_financed = value)"
+            input-id="other_bank_fees_financed"
+            v-model="form.other_bank_fees_financed"
+            :binary="true"
+            :pt="{
+              input: {
+                class: 'w-6',
+              },
+            }"
+          />
+          <label for="other_bank_fees_financed" class="cursor-pointer leading-6">Financed</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="my-4 h-px w-full bg-gray-200"></div>
+
+    <div class="mb-4 mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div class="flex flex-row items-center justify-between">
+        <p class="text-md font-bold">Total Financed Fees:</p>
+        <p class="text-right text-lg font-bold">{{ totalFinancedFees }}</p>
+      </div>
+      <div class="flex flex-row items-center justify-between">
+        <p class="text-md font-bold">Total Upfront Fees:</p>
+        <p class="text-right text-lg font-bold">{{ totalUpfrontFees }}</p>
+      </div>
+    </div>
+
+    <p class="text-xl font-bold">Payout</p>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-4">
       <div class="flex flex-col">
         <p class="text-sm font-bold leading-6">Payout Quote</p>
         <InputNumber
@@ -509,95 +657,14 @@ onMounted(async () => {
           :min="0"
         />
       </div>
-      <div class="flex flex-col">
-        <p class="text-sm font-bold leading-6">Actual Other Bank Fee</p>
-        <InputNumber
-          v-model="form.actual_other_bank_fees"
-          type="text"
-          class="w-full"
-          mode="currency"
-          currency="AUD"
-          locale="en-AU"
-          :max="100000"
-          :min="0"
-        />
-      </div>
-      <div class="flex flex-row">
-        <Checkbox
-          class="mr-2"
-          @update:model-value="(value: boolean) => (form.origination_fee_financed = value)"
-          input-id="origination_fee_financed"
-          v-model="form.origination_fee_financed"
-          :binary="true"
-          :pt="{
-            input: {
-              class: 'w-6',
-            },
-          }"
-        />
-        <label for="origination_fee_financed" class="cursor-pointer leading-6">Origination Fee Financed </label>
-      </div>
-      <div class="flex flex-row">
-        <Checkbox
-          class="mr-2"
-          @update:model-value="(value: boolean) => (form.risk_fee_financed = value)"
-          input-id="risk_fee_financed"
-          v-model="form.risk_fee_financed"
-          :binary="true"
-          :pt="{
-            input: {
-              class: 'w-6',
-            },
-          }"
-        />
-        <label for="risk_fee_financed" class="cursor-pointer leading-6">Risk Fee Financed </label>
-      </div>
-      <div class="flex flex-row">
-        <Checkbox
-          class="mr-2"
-          @update:model-value="(value: boolean) => (form.ppsr_fee_financed = value)"
-          input-id="ppsr_fee_financed"
-          v-model="form.ppsr_fee_financed"
-          :binary="true"
-          :pt="{
-            input: {
-              class: 'w-6',
-            },
-          }"
-        />
-        <label for="ppsr_fee_financed" class="cursor-pointer leading-6">PPSR Fee Financed </label>
-      </div>
-      <div class="flex flex-row">
-        <Checkbox
-          class="mr-2"
-          @update:model-value="(value: boolean) => (form.other_bank_fees_financed = value)"
-          input-id="other_bank_fees_financed"
-          v-model="form.other_bank_fees_financed"
-          :binary="true"
-          :pt="{
-            input: {
-              class: 'w-6',
-            },
-          }"
-        />
-        <label for="other_bank_fees_financed" class="cursor-pointer leading-6">Other Bank Fees Financed </label>
-      </div>
-      <div class="flex flex-row">
-        <Checkbox
-          class="mr-2"
-          @update:model-value="(value: boolean) => (form.bank_fees_financed = value)"
-          input-id="bank_fees_financed"
-          v-model="form.bank_fees_financed"
-          :binary="true"
-          :pt="{
-            input: {
-              class: 'w-6',
-            },
-          }"
-        />
-        <label for="bank_fees_financed" class="cursor-pointer leading-6">Bank Fees Financed </label>
-      </div>
+      <div></div>
     </div>
+
+    <div class="mt-4 flex w-full flex-col">
+      <p class="text-xl font-bold">Lender Notes</p>
+      <Editor v-model="form.notes" editor-style="height: 220px" />
+    </div>
+
     <template #footer>
       <Divider unstyled />
       <div class="flex w-full items-center justify-end p-6 pt-0">
