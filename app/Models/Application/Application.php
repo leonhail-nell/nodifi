@@ -748,7 +748,7 @@ class Application extends Model
 
     public function applicationType()
     {
-        if (($this->attributes['type'] ?? null) === ApplicationType::commercialLending()->value) {
+        if ($this->attributes['type'] ?? ApplicationType::commercialLending()->value === null) {
             return (string) $this->attributes['type'];
         }
 
