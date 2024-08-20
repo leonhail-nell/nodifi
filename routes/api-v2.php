@@ -314,8 +314,8 @@ Route::middleware([
             });
 
             Route::prefix('{application:guid}/enablement')->name('enablement.')->group(function () {
+                Route::patch('/change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');
                 Route::get('/individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
-
                 Route::post('/print', Enablement\PrintApplicationController::class)->name('print');
             });
         });
