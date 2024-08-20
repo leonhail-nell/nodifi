@@ -11,6 +11,7 @@ use App\Nodifi\Services\AppCloneService;
 use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataDate;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
+use Flat3\Lodata\Attributes\LodataDouble;
 use Flat3\Lodata\Attributes\LodataGuid;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
@@ -43,23 +44,23 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataString(name: 'application_type', source: 'type', computed: true),
     LodataString(name: 'lender', source: 'lender', computed: true),
     LodataInt64(name: 'term_months', source: 'actual_term_months', computed: true),
-    LodataInt64(name: 'base_rate', source: 'actual_base_rate', computed: true),
-    LodataInt64(name: 'customer_rate', source: 'actual_customer_rate', computed: true),
-    LodataInt64(name: 'balloon', source: 'actual_balloon', computed: true),
-    LodataInt64(name: 'total_amount_financed', source: 'actual_total_amount_financed', computed: true),
-    LodataInt64(name: 'bank_fees', source: 'actual_bank_fees', computed: true),
-    LodataInt64(name: 'broker_fee', source: 'actual_broker_fee', computed: true),
-    LodataInt64(name: 'broker_commission_inc_gst', source: 'actual_broker_commission_inc_gst', computed: true),
-    LodataInt64(name: 'account_fee', source: 'actual_account_fee', computed: true),
-    LodataInt64(name: 'lender_reference', source: 'actual_lender_reference', computed: true),
+    LodataDouble(name: 'base_rate', source: 'actual_base_rate', computed: true),
+    LodataDouble(name: 'customer_rate', source: 'actual_customer_rate', computed: true),
+    LodataDouble(name: 'balloon', source: 'actual_balloon', computed: true),
+    LodataDouble(name: 'total_amount_financed', source: 'actual_total_amount_financed', computed: true),
+    LodataDouble(name: 'bank_fees', source: 'actual_bank_fees', computed: true),
+    LodataDouble(name: 'broker_fee', source: 'actual_broker_fee', computed: true),
+    LodataDouble(name: 'broker_commission_inc_gst', source: 'actual_broker_commission_inc_gst', computed: true),
+    LodataDouble(name: 'account_fee', source: 'actual_account_fee', computed: true),
+    LodataString(name: 'lender_reference', source: 'actual_lender_reference', computed: true),
     LodataInt64(name: 'partner_split', source: 'actual_term_months', computed: true),
-    LodataInt64(name: 'risk_fee', source: 'actual_risk_fee', computed: true),
-    LodataInt64(name: 'ppsr_fee', source: 'actual_ppsr_fee', computed: true),
+    LodataDouble(name: 'risk_fee', source: 'actual_risk_fee', computed: true),
+    LodataDouble(name: 'ppsr_fee', source: 'actual_ppsr_fee', computed: true),
     LodataDateTimeOffset(name: 'actual_early_payout_date', source: 'actual_early_payout_date', computed: true),
-    LodataInt64(name: 'payout_quote', source: 'payout_quote'),
+    LodataDouble(name: 'payout_quote', source: 'payout_quote'),
     LodataDateTimeOffset(name: 'payout_expiry', source: 'payout_expiry'),
-    LodataInt64(name: 'actual_payout_amount', source: 'actual_payout_amount'),
-    LodataInt64(name: 'actual_other_bank_fees', source: 'actual_other_bank_fees'),
+    LodataDouble(name: 'actual_payout_amount', source: 'actual_payout_amount'),
+    LodataDouble(name: 'actual_other_bank_fees', source: 'actual_other_bank_fees'),
     LodataBoolean(name: 'origination_fee_financed', source: 'origination_fee_financed'),
     LodataBoolean(name: 'risk_fee_financed', source: 'risk_fee_financed'),
     LodataBoolean(name: 'ppsr_fee_financed', source: 'ppsr_fee_financed'),
@@ -145,6 +146,7 @@ class Application extends NodifiApplication
             'actual_total_amount_financed',
             'actual_bank_fees',
             'actual_broker_fee',
+            'actual_account_fee',
             'actual_broker_commission_inc_gst',
             'actual_lender_reference',
             'actual_partner_split',

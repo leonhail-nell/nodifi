@@ -6,6 +6,7 @@ namespace Tests\Feature\Lodata;
 
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
+use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
@@ -135,5 +136,47 @@ it('handles no amortisation report being available', function () {
                 ->loan_repayment->toBe('0.00')
                 ->remaining_loan_balance->toBe('0.00')
                 ->structured_loan_payments->toBe('');
+        });
+});
+
+it('returns floaty fields as floats', function () {
+    test()->actingAs($actor = $this->resolveActor('user'));
+
+    $application = Application::factory()
+        ->has(Loan::factory([
+            'actual_base_rate' => 8.54,
+            'actual_customer_rate' => 9.75,
+            'actual_balloon' => 10_000.50,
+            'actual_total_amount_financed' => 66_999.99,
+            'actual_bank_fees' => 234.56,
+            'actual_broker_fee' => 345.67,
+            'actual_broker_commission_inc_gst' => 34.56,
+            'actual_account_fee' => 25.95,
+            'actual_risk_fee' => 12.34,
+            'actual_ppsr_fee' => 23.45,
+            'payout_quote' => 11_234.56,
+            'actual_payout_amount' => 11_235.10,
+            'actual_other_bank_fees' => 45.67,
+        ]))
+        ->owned($actor)
+        ->create();
+
+    getJson("/odata/Applications({$application->id})")
+        ->assertOk()
+        ->tap(function (TestResponse $r) {
+            expect(json_decode($r->streamedContent()))
+                ->base_rate->toBe(8.54)
+                ->customer_rate->toBe(9.75)
+                ->balloon->toBe(10_000.50)
+                ->total_amount_financed->toBe(66_999.99)
+                ->bank_fees->toBe(234.56)
+                ->broker_fee->toBe(345.67)
+                ->broker_commission_inc_gst->toBe(34.56)
+                ->account_fee->toBe(25.95)
+                ->risk_fee->toBe(12.34)
+                ->ppsr_fee->toBe(23.45)
+                ->payout_quote->toBe(11_234.56)
+                ->actual_payout_amount->toBe(11_235.10)
+                ->actual_other_bank_fees->toBe(45.67);
         });
 });
