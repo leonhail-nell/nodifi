@@ -1,3 +1,4 @@
+export * from './ApplicationError';
 export * from './buildPathWithFilterParameters';
 export * from './createId';
 export * from './dateInUtc';

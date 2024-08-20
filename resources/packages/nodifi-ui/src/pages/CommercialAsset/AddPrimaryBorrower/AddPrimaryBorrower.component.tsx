@@ -1,0 +1,98 @@
+import { AddBusiness, PageActions, PageContainer, PageContent, PageHeader, PageLoader, PageTitle } from '@/components';
+import { useAddPrimaryBorrower, useGetPrimaryBorrower } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
+import { NodifiEnumKindsPart } from '@/types/enums';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FormProvider, useForm } from 'react-hook-form';
+import { Navigate, useParams } from 'react-router-dom';
+
+export const AddPrimaryBorrower = () => {
+  const { application } = useParams();
+  const { mutate: addPrimaryBorrower } = useAddPrimaryBorrower();
+  const { data: primaryBorrower, isLoading, isSuccess } = useGetPrimaryBorrower(application);
+  const { addNotification } = useNotifications();
+
+  const methods = useForm<CommercialEntitySchemaType>({
+    defaultValues: {
+      id: '',
+      entityType: undefined,
+      abn: '',
+      acn: '',
+      legalEntityName: '',
+      businessName: '',
+      industry: null,
+      address: {
+        placeId: undefined,
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        state: '',
+        postcode: '',
+        fullAddress: undefined,
+      },
+      website: '',
+      abnRegistrationDate: null,
+      gstRegistrationDate: null,
+      businessNotes: '',
+      selectExisting: false,
+    },
+    resolver: zodResolver(commercialEntityFormSchema),
+    mode: 'onChange',
+  });
+  const { handleSubmit } = methods;
+
+  const handleSave = () => {
+    handleSubmit(
+      (data) => {
+        if (!data.entityType) return;
+
+        addPrimaryBorrower(
+          {
+            application,
+            data: {
+              partKindId: NodifiEnumKindsPart.Applicant,
+              kindId: data.entityType,
+              ...data,
+            },
+          },
+          {
+            onSuccess: () => addNotification({ title: 'Primary Borrower saved successfully', severity: 'success' }),
+            onError: () => addNotification({ title: 'Primary Borrower failed to be saved', severity: 'error' }),
+          }
+        );
+      },
+      (errors) => console.error('Form errors:', errors)
+    )();
+  };
+
+  if (isSuccess && primaryBorrower) {
+    return <Navigate to={'../entity-structure'} />;
+  }
+
+  if (isLoading) {
+    return <PageLoader isLoading />;
+  }
+
+  return (
+    <PageContainer size={'lg'} disableGutters={false}>
+      <PageHeader>
+        <PageTitle title={'Add Primary Borrower'} />
+      </PageHeader>
+
+      <PageContent>
+        <FormProvider {...methods}>
+          <AddBusiness isTrust={false} hideSelectExisting />
+        </FormProvider>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+        }}
+      />
+    </PageContainer>
+  );
+};

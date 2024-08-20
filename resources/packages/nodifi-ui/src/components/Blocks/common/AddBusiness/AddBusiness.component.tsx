@@ -8,10 +8,12 @@ export const AddBusiness = ({
   existingBusinessOptions = [],
   isTrust = false,
   isSpv = false,
+  hideSelectExisting = false,
 }: {
   existingBusinessOptions?: App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData[];
   isTrust?: boolean;
   isSpv?: boolean;
+  hideSelectExisting?: boolean;
 }) => {
   const {
     control,
@@ -38,19 +40,21 @@ export const AddBusiness = ({
           </LayoutGridItem>
         )}
 
-        <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-          <FieldWrapper
-            fieldId={'selectExisting'}
-            error={!!errors.selectExisting}
-            errorMessage={errors.selectExisting?.message}
-            renderField={() => (
-              <ToggleButtonField id={'selectExisting'} name={'selectExisting'} control={control} exclusive>
-                <ToggleButton value={false}>Create New</ToggleButton>
-                <ToggleButton value={true}>Select Existing</ToggleButton>
-              </ToggleButtonField>
-            )}
-          />
-        </LayoutGridItem>
+        {!hideSelectExisting && (
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+            <FieldWrapper
+              fieldId={'selectExisting'}
+              error={!!errors.selectExisting}
+              errorMessage={errors.selectExisting?.message}
+              renderField={() => (
+                <ToggleButtonField id={'selectExisting'} name={'selectExisting'} control={control} exclusive>
+                  <ToggleButton value={false}>Create New</ToggleButton>
+                  <ToggleButton value={true}>Select Existing</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+          </LayoutGridItem>
+        )}
       </LayoutGrid>
 
       {selectExisting ? (

@@ -4,6 +4,7 @@ export * from './AssetFinanceExchange';
 export * from './BrokerHub';
 export * from './BusinessActivityStatement';
 export * from './Calculators';
+export * from './CommercialAsset';
 export * from './CommercialLending';
 export * from './ConsumerAsset';
 export * from './Equifax';

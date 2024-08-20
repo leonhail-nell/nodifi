@@ -1,18 +1,20 @@
+import { ApplicationErrorBoundary } from '@/components';
+import { AddPrimaryBorrower } from '@/pages';
 import { Navigate, RouteObject } from 'react-router-dom';
 
 export const commercialAssetRoutes = (): RouteObject[] => {
   return [
     {
       path: 'commercial-asset',
+      errorElement: <ApplicationErrorBoundary />,
       children: [
         {
           index: true,
           element: <Navigate to={'./add-primary-borrower'} />,
         },
-        // Direct the user to this route if no primary borrower exists
         {
           path: 'add-primary-borrower',
-          element: <>add primary borrower</>,
+          element: <AddPrimaryBorrower />,
         },
         {
           path: 'entity-structure',

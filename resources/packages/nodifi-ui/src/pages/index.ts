@@ -2,6 +2,7 @@ export * from './AccountSettings';
 export * from './AmortisationCalculator';
 export * from './AssetFinanceExchange';
 export * from './BrokerHub';
+export * from './CommercialAsset';
 export * from './CommercialLending';
 export * from './ConsumerAsset';
 export * from './CreateCreditPaper';

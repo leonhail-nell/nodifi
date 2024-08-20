@@ -1,5 +1,6 @@
 export * from './AccordionSelector';
 export * from './ActionsMenu';
+export * from './ApplicationErrorBoundary';
 export * from './BaseDialog';
 export * from './BaseDrawer';
 export * from './BugFeedbackButton';

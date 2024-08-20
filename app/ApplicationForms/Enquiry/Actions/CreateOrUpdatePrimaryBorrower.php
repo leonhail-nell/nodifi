@@ -13,6 +13,7 @@ use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use Illuminate\Validation\ValidationException;
 
 class CreateOrUpdatePrimaryBorrower
 {
@@ -28,6 +29,20 @@ class CreateOrUpdatePrimaryBorrower
         throw_unless(
             is_null($business) || $business->application?->is($application),
             ApplicationException::businessNotAssociated($application)
+        );
+
+        throw_if(
+            is_null($business) && $application->businesses->filter->isPrimaryBusiness()->isNotEmpty(),
+            ValidationException::withMessages([
+                'primaryBorrower' => 'Application can only have a single primary borrower',
+            ])
+        );
+
+        throw_if(
+            filled($business) && ! $business->isPrimaryBusiness(),
+            ValidationException::withMessages([
+                'business' => 'Business is not a primary borrower',
+            ]),
         );
 
         $business ??= Business::create();

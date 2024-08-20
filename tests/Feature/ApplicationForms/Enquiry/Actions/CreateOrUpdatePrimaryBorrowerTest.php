@@ -13,6 +13,7 @@ use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Validation\ValidationException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -53,7 +54,7 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             $application
         );
 
-        expect($application->primaryBusiness())
+        expect($application->refresh()->primaryBusiness())
             ->toBeInstanceOf(Business::class)
             ->abn_number->toBe('49109875756')
             ->acn_number->toBe('000250000')
@@ -109,7 +110,7 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             $primary
         );
 
-        expect($application->primaryBusiness())
+        expect($application->refresh()->primaryBusiness())
             ->toBeInstanceOf(Business::class)
             ->business_legal_name->toBe('Gilly Incorporated')
             ->registered_business_name->toBe('Gilly Inc')
@@ -149,4 +150,43 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             $myOtherBusiness
         );
     })->throws(ApplicationException::class, exceptionCode: 8);
+
+    it('does not allow you to create multiple primary borrowers', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        $application->businesses()->save(
+            Business::factory()->primaryCompanyBusiness()->withAddress()->create(),
+        );
+
+        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+            'entityType' => BusinessKind::company()->value,
+        ]);
+
+        $this->action->__invoke(
+            $request,
+            $application,
+        );
+    })->throws(ValidationException::class);
+
+    it('does not allow you to update the business if it is not a primary borrower', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        $application->businesses()->save(
+            Business::factory()->primaryCompanyBusiness()->withAddress()->create(),
+        );
+
+        $application->businesses()->save(
+            $business = Business::factory()->create()
+        );
+
+        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+            'entityType' => BusinessKind::company()->value,
+        ]);
+
+        $this->action->__invoke(
+            $request,
+            $application,
+            $business,
+        );
+    })->throws(ValidationException::class);
 });
