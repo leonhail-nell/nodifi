@@ -1,14 +1,6 @@
 import { LayoutGrid, LayoutGridItem } from '@/components';
-import { formatCurrency } from '@/utils';
+import { formatCurrency, isFlatFeeData } from '@/utils';
 import { Divider, Stack, Typography } from '@mui/material';
-
-const isFlatFeeData = (
-  fee:
-    | App.ReferralHubs.Data.Responses.ReferralFees.FlatFeeData
-    | App.ReferralHubs.Data.Responses.ReferralFees.PercentageFeeData
-): fee is App.ReferralHubs.Data.Responses.ReferralFees.FlatFeeData => {
-  return 'feePaid' in fee;
-};
 
 export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.ReferralFees.ReferralFeeData[] }) => {
   return (

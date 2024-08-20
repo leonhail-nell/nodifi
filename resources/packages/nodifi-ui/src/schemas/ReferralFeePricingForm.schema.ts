@@ -2,36 +2,65 @@ import { EnumsReferralHubsReferralHubFeeType, EnumsReferralHubsReferralHubLoanTy
 import { t } from 'i18next';
 import { z } from 'zod';
 
-export const financeAmount = z
+export const flatFee = z
   .object({
-    amountFrom: z.string(),
-    amountTo: z.string(),
-    feePaid: z.string(),
+    minimumNaf: z.string().nullable(),
+    maximumNaf: z.string().nullable(),
+    feePaid: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Fee Paid' }) }),
   })
-  .superRefine(({ amountFrom, amountTo }, ctx) => {
-    if (amountFrom && amountTo && parseFloat(amountTo) <= parseFloat(amountFrom)) {
+  .superRefine(({ minimumNaf, maximumNaf }, ctx) => {
+    if (maximumNaf === '' || (maximumNaf && minimumNaf && parseFloat(maximumNaf) <= parseFloat(minimumNaf))) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'Error. Amount to can not be less than amount from.',
-        path: ['amountTo'],
+        path: ['maximumNaf'],
       });
     }
   });
 
-export const referralFeePricing = z.object({
-  pricingMethod: z.nativeEnum(EnumsReferralHubsReferralHubFeeType, {
+export const percentageFee = z
+  .object({
+    amount: z.string().nullable(),
+    maximum: z.string().nullable(),
+  })
+  .superRefine(({ amount, maximum }, ctx) => {
+    if (!amount) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: t('common.required', { ns: 'fields', field: 'Amount' }),
+        path: ['amount'],
+      });
+    }
+
+    if (amount && parseInt(amount) === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: t('number.greaterThanZero', { ns: 'fields', field: 'Amount' }),
+        path: ['amount'],
+      });
+    }
+
+    if (maximum && parseInt(maximum) === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: t('number.notEqualToZero', { ns: 'fields', field: 'Maximum' }),
+        path: ['maximum'],
+      });
+    }
+  });
+
+export const referralFeePricingSchema = z.object({
+  loanType: z.nativeEnum(EnumsReferralHubsReferralHubLoanType, {
+    required_error: t('common.required', { ns: 'fields', field: 'Loan Type' }),
+  }),
+  feeType: z.nativeEnum(EnumsReferralHubsReferralHubFeeType, {
     required_error: t('common.required', { ns: 'fields', field: 'Pricing Method' }),
   }),
-  financeAmount: z.array(financeAmount),
-  percentageAmount: z.string(),
-  upToMaximum: z.string(),
+  flatFee: z.array(flatFee),
+  percentageFee: z.array(percentageFee),
 });
 
-export const referralFeePricingFormSchema = z.object({
-  [EnumsReferralHubsReferralHubLoanType.ConsumerAsset]: referralFeePricing,
-  [EnumsReferralHubsReferralHubLoanType.PersonalLoan]: referralFeePricing,
-  [EnumsReferralHubsReferralHubLoanType.CommercialAsset]: referralFeePricing,
-  [EnumsReferralHubsReferralHubLoanType.BusinessFunding]: referralFeePricing,
-});
+export const referralFeePricingFormSchema = z.array(referralFeePricingSchema);
 
+export type ReferralFeePricingSchemaType = z.infer<typeof referralFeePricingSchema>;
 export type ReferralFeePricingFormSchemaType = z.infer<typeof referralFeePricingFormSchema>;

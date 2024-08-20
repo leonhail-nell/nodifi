@@ -1,7 +1,6 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper } from '@/components';
 import { FinanceAmountDefault } from '@/constants';
 import { ReferralFeePricingFormSchemaType } from '@/schemas';
-import { TypeOfEnumsReferralHubsReferralHubLoanType } from '@/types/enums';
 import { AddOutlined } from '@mui/icons-material';
 import {
   Button,
@@ -14,14 +13,11 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { isEmpty } from 'lodash';
 import { useEffect } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
-export const FinanceAmountTable = ({
-  referralHubLoanType,
-}: {
-  referralHubLoanType: Exclude<TypeOfEnumsReferralHubsReferralHubLoanType, 'Novated Lease'>;
-}) => {
+export const FinanceAmountTable = ({ parentIndex }: { parentIndex: number }) => {
   const {
     control,
     watch,
@@ -31,28 +27,35 @@ export const FinanceAmountTable = ({
 
   const { fields, append } = useFieldArray({
     control,
-    name: `referralFeePricing.${referralHubLoanType}.financeAmount`,
+    name: `referralFeePricing.${parentIndex}.flatFee`,
   });
 
   useEffect(() => {
     const formWatch = watch(({ referralFeePricing }, { type }) => {
-      if (type === 'change') {
-        const financeAmounts = referralFeePricing?.[referralHubLoanType]?.financeAmount;
+      const flatFees = referralFeePricing?.[parentIndex]?.flatFee;
 
-        if (financeAmounts) {
-          financeAmounts.forEach((value, index) => {
-            if (value?.amountTo)
-              setValue(
-                `referralFeePricing.${referralHubLoanType}.financeAmount.${index + 1}.amountFrom`,
-                (parseFloat(value.amountTo) + 1).toString()
-              );
-          });
+      flatFees?.forEach((field, index) => {
+        if (field?.maximumNaf === null && index !== flatFees.length - 1) {
+          setValue(`referralFeePricing.${parentIndex}.flatFee.${index}.maximumNaf`, '');
         }
+      });
+
+      if (type === 'change' && flatFees) {
+        flatFees.forEach((value, index) => {
+          const maximumNaf = value?.maximumNaf;
+
+          if (maximumNaf === '' || maximumNaf) {
+            setValue(
+              `referralFeePricing.${parentIndex}.flatFee.${index + 1}.minimumNaf`,
+              (isEmpty(maximumNaf) ? maximumNaf : parseFloat(maximumNaf) + 1).toString()
+            );
+          }
+        });
       }
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, setValue, referralHubLoanType]);
+  }, [watch, setValue, parentIndex]);
 
   return (
     <CalculatorTableContainer>
@@ -73,14 +76,14 @@ export const FinanceAmountTable = ({
               <TableCell size="small">
                 <Stack direction={'row'} spacing={2} alignItems={'center'}>
                   <FieldWrapper
-                    fieldId="amountFrom"
-                    error={!!errors?.referralFeePricing?.[referralHubLoanType]?.financeAmount?.[index]?.amountFrom}
+                    fieldId="minimumNaf"
+                    error={!!errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.minimumNaf}
                     disableHelperText
                     renderField={(error, id) => (
                       <CurrencyField
                         control={control}
                         id={id}
-                        name={`referralFeePricing.${referralHubLoanType}.financeAmount.${index}.amountFrom`}
+                        name={`referralFeePricing.${parentIndex}.flatFee.${index}.minimumNaf`}
                         disabled
                         decimalScale={0}
                         placeholder="0"
@@ -93,14 +96,14 @@ export const FinanceAmountTable = ({
                     <Typography width={'100%'}>∞</Typography>
                   ) : (
                     <FieldWrapper
-                      fieldId="amountTo"
-                      error={!!errors?.referralFeePricing?.[referralHubLoanType]?.financeAmount?.[index]?.amountTo}
+                      fieldId="maximumNaf"
+                      error={!!errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.maximumNaf}
                       disableHelperText
                       renderField={(error, id) => (
                         <CurrencyField
                           control={control}
                           id={id}
-                          name={`referralFeePricing.${referralHubLoanType}.financeAmount.${index}.amountTo`}
+                          name={`referralFeePricing.${parentIndex}.flatFee.${index}.maximumNaf`}
                           decimalScale={0}
                           placeholder="0"
                           error={error}
@@ -109,22 +112,25 @@ export const FinanceAmountTable = ({
                     />
                   )}
                 </Stack>
-                {errors?.referralFeePricing?.[referralHubLoanType]?.financeAmount?.[index]?.amountTo && (
+                {errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.maximumNaf && (
                   <FormHelperText error>
-                    {errors?.referralFeePricing?.[referralHubLoanType]?.financeAmount?.[index]?.amountTo?.message}
+                    {errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.maximumNaf?.message}
                   </FormHelperText>
                 )}
               </TableCell>
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="feePaid"
-                  error={!!errors?.referralFeePricing?.[referralHubLoanType]?.financeAmount?.[index]?.feePaid}
+                  error={!!errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.feePaid}
                   disableHelperText
+                  sx={{
+                    marginBottom: errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.maximumNaf && 2,
+                  }}
                   renderField={(error, id) => (
                     <CurrencyField
                       control={control}
                       id={id}
-                      name={`referralFeePricing.${referralHubLoanType}.financeAmount.${index}.feePaid`}
+                      name={`referralFeePricing.${parentIndex}.flatFee.${index}.feePaid`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}

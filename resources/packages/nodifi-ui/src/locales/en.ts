@@ -177,6 +177,10 @@ export default {
       phone: 'Invalid phone number',
       mobileNumber: 'Invalid mobile number',
     },
+    number: {
+      greaterThanZero: '{{field}} must be greater than 0',
+      notEqualToZero: '{{field}} can not be 0',
+    },
     common: {
       required: '{{field}} is required',
     },

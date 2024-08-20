@@ -5,6 +5,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
 } from '@/components';
 import { useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '@/hooks';
@@ -17,7 +18,7 @@ import { useForm } from 'react-hook-form';
 
 export const MarketplaceEditProfile = () => {
   const { addNotification } = useNotifications();
-  const { data, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
+  const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
   const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateOwnedReferralHub();
 
   const methods = useForm<MarketplaceEditProfileSchemaType>({
@@ -28,9 +29,9 @@ export const MarketplaceEditProfile = () => {
     },
     ...(isSuccess && {
       values: {
-        contactPhone: data.phone ?? '',
-        contactEmail: data.email ?? '',
-        companyBackground: data.description,
+        contactPhone: referralHub.phone ?? '',
+        contactEmail: referralHub.email ?? '',
+        companyBackground: referralHub.description,
       },
     }),
     resolver: zodResolver(marketplaceEditProfileSchema),
@@ -79,9 +80,11 @@ export const MarketplaceEditProfile = () => {
       </PageHeader>
 
       <PageContent spacing={3}>
+        <PageLoader isLoading={isFetching} />
+
         <Stack spacing={2}>
           <Typography>
-            Your public profile is visible to referral partners within MyCRM as well as the {data?.name}.
+            Your public profile is visible to referral partners within MyCRM as well as the {referralHub?.name}.
           </Typography>
           <Typography color={'text.secondary'} variant={'small'}>
             Note: To change the logo shown please update to your brand settings.
@@ -133,7 +136,7 @@ export const MarketplaceEditProfile = () => {
               />
             </Stack>
 
-            <MarketplaceProfileCard data={data} profile={profile} />
+            <MarketplaceProfileCard data={referralHub} profile={profile} />
           </Stack>
         </Stack>
       </PageContent>

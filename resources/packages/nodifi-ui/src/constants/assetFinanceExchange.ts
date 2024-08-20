@@ -15,12 +15,19 @@ export const ApplicationLayoutEvent = {
 } as const;
 
 export const FinanceAmountDefault = {
-  amountFrom: '0',
-  amountTo: '0',
-  feePaid: '',
+  minimumNaf: '0',
+  maximumNaf: null,
+  feePaid: '0',
 } as const;
 
-export const ReferralFeePricingFinanceAmountDefault = [FinanceAmountDefault, FinanceAmountDefault];
+export const ReferralPlatFeeDefault = [FinanceAmountDefault];
+
+export const ReferralPercentageFeeDefault = [
+  {
+    amount: '',
+    maximum: '',
+  },
+];
 
 export const ReferralFeePricingMethodOptions = [
   {

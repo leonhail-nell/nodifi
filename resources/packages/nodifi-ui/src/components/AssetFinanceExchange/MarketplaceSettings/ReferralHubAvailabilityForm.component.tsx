@@ -1,22 +1,19 @@
 import { FieldWrapper, LayoutGrid } from '@/components';
-import { availabilityTypes, referralHubAvailabilityOptions } from '@/constants';
+import { referralHubAvailabilityOptions } from '@/constants';
 import { ReferralHubAvailabilityFormSchemaType } from '@/schemas';
 import { WarningAmber } from '@mui/icons-material';
 import { Alert, AlertTitle, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export const ReferralHubAvailabilityForm = () => {
+export const ReferralHubAvailabilityForm = ({ availability }: { availability?: boolean }) => {
   const {
-    watch,
     control,
     formState: { errors },
   } = useFormContext<{ referralHubAvailability: ReferralHubAvailabilityFormSchemaType }>();
 
-  const referralHubAvailability = watch('referralHubAvailability.availabilityType');
-
   return (
     <Stack spacing={2}>
-      {referralHubAvailability === availabilityTypes.closed && (
+      {availability === false && (
         <Alert icon={<WarningAmber fontSize={'small'} />} severity={'warning'} sx={{ width: '100%' }}>
           <AlertTitle>
             Hub closed for new referrals and referral agreements. Change your availability settings to remove this

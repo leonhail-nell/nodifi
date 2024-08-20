@@ -1,40 +1,75 @@
-import { CurrencyField, FieldWrapper, FinanceAmountTable, PercentageField } from '@/components';
-import { ReferralFeePricingMethodOptions } from '@/constants';
-import { ReferralFeePricingFormSchemaType } from '@/schemas';
-import { EnumsReferralHubsReferralHubFeeType, TypeOfEnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { FieldWrapper, FinanceAmountTable, PercentageAmount } from '@/components';
+import { ReferralFeePricingMethodOptions, ReferralPercentageFeeDefault, ReferralPlatFeeDefault } from '@/constants';
+import { ReferralFeePricingFormSchemaType, ReferralFeePricingSchemaType } from '@/schemas';
+import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { MenuItem, Select, Stack, Typography } from '@mui/material';
+import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export const ReferralFeePricingForm = ({
-  referralHubLoanType,
+  referralFee,
+  parentIndex,
 }: {
-  referralHubLoanType: Exclude<TypeOfEnumsReferralHubsReferralHubLoanType, 'Novated Lease'>;
+  parentIndex: number;
+  referralFee: ReferralFeePricingSchemaType;
 }) => {
   const {
     control,
     watch,
+    setValue,
     formState: { errors },
   } = useFormContext<{ referralFeePricing: ReferralFeePricingFormSchemaType }>();
 
-  const pricingMethod = watch(`referralFeePricing.${referralHubLoanType}.pricingMethod`);
+  const feeType = watch(`referralFeePricing.${parentIndex}.feeType`);
+  const loanType = watch(`referralFeePricing.${parentIndex}.loanType`);
+
+  const setFields = useCallback(
+    (feeType: string | null) => {
+      const isFlatFee = feeType === EnumsReferralHubsReferralHubFeeType.FlatFee;
+      const feeKey = isFlatFee ? 'flatFee' : 'percentageFee';
+      const hasFlatFee = referralFee.flatFee.length;
+      const hasPercentageFee = referralFee.percentageFee.length;
+      const feeValue = isFlatFee
+        ? hasFlatFee
+          ? referralFee.flatFee
+          : ReferralPlatFeeDefault
+        : hasPercentageFee
+          ? referralFee.percentageFee
+          : ReferralPercentageFeeDefault;
+
+      if (hasFlatFee) {
+        setValue(`referralFeePricing.${parentIndex}.percentageFee`, []);
+      }
+
+      if (hasPercentageFee) {
+        setValue(`referralFeePricing.${parentIndex}.flatFee`, []);
+      }
+
+      setValue(`referralFeePricing.${parentIndex}.${feeKey}`, feeValue);
+    },
+    [setValue, parentIndex, referralFee]
+  );
 
   return (
     <Stack spacing={2}>
-      <Typography variant={'h3'}>{referralHubLoanType}</Typography>
+      <Typography variant={'h3'}>{loanType}</Typography>
 
       <FieldWrapper
-        fieldId={'pricingMethod'}
+        fieldId={'feeType'}
         label={'Pricing Method'}
-        error={!!errors?.referralFeePricing?.[referralHubLoanType]?.pricingMethod}
-        errorMessage={errors?.referralFeePricing?.[referralHubLoanType]?.pricingMethod?.message}
+        error={!!errors?.referralFeePricing?.[parentIndex]?.feeType}
+        errorMessage={errors?.referralFeePricing?.[parentIndex]?.feeType?.message}
         renderField={(error, id) => (
           <Controller
             control={control}
-            name={`referralFeePricing.${referralHubLoanType}.pricingMethod`}
+            name={`referralFeePricing.${parentIndex}.feeType`}
             render={({ field: { ref, onChange, value, ...field } }) => (
               <Select
                 inputProps={{ id: id, ref: ref }}
-                onChange={(e) => onChange(e.target.value ?? null)}
+                onChange={(e) => {
+                  onChange(e.target.value ?? null);
+                  setFields(e.target.value);
+                }}
                 value={ReferralFeePricingMethodOptions.find((o) => o.value === value)?.value ?? null}
                 error={error}
                 {...field}
@@ -50,44 +85,10 @@ export const ReferralFeePricingForm = ({
         )}
       />
 
-      {pricingMethod === EnumsReferralHubsReferralHubFeeType.FlatFee ? (
-        <FinanceAmountTable referralHubLoanType={referralHubLoanType} />
+      {feeType === EnumsReferralHubsReferralHubFeeType.FlatFee ? (
+        <FinanceAmountTable parentIndex={parentIndex} />
       ) : (
-        <Stack direction={'row'} spacing={2}>
-          <FieldWrapper
-            fieldId="percentageAmount"
-            label={'Amount'}
-            error={!!errors?.referralFeePricing?.[referralHubLoanType]?.percentageAmount}
-            errorMessage={errors?.referralFeePricing?.[referralHubLoanType]?.percentageAmount?.message}
-            disableHelperText
-            renderField={(error, id) => (
-              <PercentageField
-                control={control}
-                id={id}
-                name={`referralFeePricing.${referralHubLoanType}.percentageAmount`}
-                decimalScale={0}
-                error={error}
-              />
-            )}
-          />
-          <FieldWrapper
-            fieldId="upToMaximum"
-            label={'Up to Maximum'}
-            error={!!errors?.referralFeePricing?.[referralHubLoanType]?.upToMaximum}
-            errorMessage={errors?.referralFeePricing?.[referralHubLoanType]?.upToMaximum?.message}
-            disableHelperText
-            renderField={(error, id) => (
-              <CurrencyField
-                control={control}
-                id={id}
-                name={`referralFeePricing.${referralHubLoanType}.upToMaximum`}
-                decimalScale={0}
-                placeholder="Unlimited"
-                error={error}
-              />
-            )}
-          />
-        </Stack>
+        <PercentageAmount parentIndex={parentIndex} />
       )}
     </Stack>
   );

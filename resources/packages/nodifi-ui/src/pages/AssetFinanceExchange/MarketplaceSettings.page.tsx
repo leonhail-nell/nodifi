@@ -4,60 +4,78 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   ReferralFeePricingForm,
   ReferralHubAvailabilityForm,
 } from '@/components';
-import { ReferralFeePricingFinanceAmountDefault } from '@/constants';
+import { availabilityTypes } from '@/constants';
+import { useGetOwnedReferralHub, useUpdateReferralSettings } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { MarketplaceSettingsSchemaType, marketplaceSettingsSchema } from '@/schemas';
-import { EnumsReferralHubsReferralHubFeeType, EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 export const MarketplaceSettings = () => {
+  const { addNotification } = useNotifications();
+  const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
+  const { mutate: updateReferralSettings, isLoading: isUpdating } = useUpdateReferralSettings();
+
   const methods = useForm<MarketplaceSettingsSchemaType>({
     defaultValues: {
       referralHubAvailability: {
         availabilityType: '',
       },
-      referralFeePricing: {
-        [EnumsReferralHubsReferralHubLoanType.ConsumerAsset]: {
-          financeAmount: ReferralFeePricingFinanceAmountDefault,
-          pricingMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
-          percentageAmount: '',
-          upToMaximum: '',
-        },
-        [EnumsReferralHubsReferralHubLoanType.PersonalLoan]: {
-          financeAmount: ReferralFeePricingFinanceAmountDefault,
-          pricingMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
-          percentageAmount: '',
-          upToMaximum: '',
-        },
-        [EnumsReferralHubsReferralHubLoanType.CommercialAsset]: {
-          financeAmount: ReferralFeePricingFinanceAmountDefault,
-          pricingMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
-          percentageAmount: '',
-          upToMaximum: '',
-        },
-        [EnumsReferralHubsReferralHubLoanType.BusinessFunding]: {
-          financeAmount: ReferralFeePricingFinanceAmountDefault,
-          pricingMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
-          percentageAmount: '',
-          upToMaximum: '',
-        },
-      },
+      referralFeePricing: [],
     },
+    ...(isSuccess && {
+      values: {
+        referralHubAvailability: {
+          availabilityType: referralHub?.available ? availabilityTypes.open : availabilityTypes.closed,
+        },
+        referralFeePricing: referralHub.fees,
+      },
+    }),
     resolver: zodResolver(marketplaceSettingsSchema),
     mode: 'onBlur',
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, watch } = methods;
 
-  const onSave = useCallback(() => {}, []);
+  const referralFeePricing = watch('referralFeePricing');
 
-  const handleSave = useCallback(() => handleSubmit(onSave)(), [handleSubmit, onSave]);
+  const handleSave = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        updateReferralSettings(
+          {
+            data: {
+              available: data.referralHubAvailability.availabilityType === availabilityTypes.open,
+              rates: data.referralFeePricing.map((fee) => ({
+                feeType: fee.feeType,
+                loanType: fee.loanType,
+                ...(fee.feeType === EnumsReferralHubsReferralHubFeeType.FlatFee
+                  ? { fees: fee.flatFee }
+                  : { fees: fee.percentageFee }),
+              })),
+            },
+          },
+          {
+            onSuccess: () =>
+              addNotification({
+                description: 'Successfully Updated!',
+                severity: 'success',
+              }),
+            onError: () => addNotification({ title: 'Error Updating Referral Settings', severity: 'error' }),
+          }
+        );
+      },
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [handleSubmit, updateReferralSettings, addNotification]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -65,9 +83,10 @@ export const MarketplaceSettings = () => {
         <PageTitle title={'Marketplace Settings'} />
       </PageHeader>
       <PageContent>
+        <PageLoader isLoading={isFetching} />
         <FormProvider {...methods}>
           <Stack spacing={3}>
-            <ReferralHubAvailabilityForm />
+            <ReferralHubAvailabilityForm availability={referralHub?.available} />
 
             <Divider />
 
@@ -78,10 +97,9 @@ export const MarketplaceSettings = () => {
             </Typography>
 
             <LayoutGrid container breakPoints={{ xs: 12, sm: 6 }} spacing={3}>
-              <ReferralFeePricingForm referralHubLoanType={EnumsReferralHubsReferralHubLoanType.ConsumerAsset} />
-              <ReferralFeePricingForm referralHubLoanType={EnumsReferralHubsReferralHubLoanType.PersonalLoan} />
-              <ReferralFeePricingForm referralHubLoanType={EnumsReferralHubsReferralHubLoanType.CommercialAsset} />
-              <ReferralFeePricingForm referralHubLoanType={EnumsReferralHubsReferralHubLoanType.BusinessFunding} />
+              {referralFeePricing.map((fee, index) => (
+                <ReferralFeePricingForm key={index} referralFee={fee} parentIndex={index} />
+              ))}
             </LayoutGrid>
           </Stack>
         </FormProvider>
@@ -90,6 +108,9 @@ export const MarketplaceSettings = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: isUpdating || isFetching,
+          },
         }}
       />
     </PageContainer>
