@@ -41,15 +41,15 @@ export const IntegrationSettingsDrawer = ({
 
   const { handleSubmit, reset } = methods;
 
-  const enabled = useMemo(
+  const userConnector = useMemo(
     () =>
-      Boolean(
-        userConnectors?.find(
-          (connector) => connector.type.slug === connectorType.slug || connector.type.slug === connectorType.lenderSlug
-        )
+      userConnectors?.find(
+        (connector) => connector.type.slug === connectorType.slug || connector.type.slug === connectorType.lenderSlug
       ),
     [connectorType, userConnectors]
   );
+
+  const enabled = useMemo(() => Boolean(userConnector), [userConnector]);
 
   const getErrorMessage = useCallback((data: IntegrationSettingsErrorRequest) => {
     const message = data.response.data?.message;
@@ -69,7 +69,7 @@ export const IntegrationSettingsDrawer = ({
 
   const onDeleteConnector = useCallback(() => {
     deleteConnectors(
-      { connectorId: connectorType?.id },
+      { connector: userConnector?.id },
       {
         onSuccess: () => {
           handleClose();
@@ -88,7 +88,7 @@ export const IntegrationSettingsDrawer = ({
         },
       }
     );
-  }, [deleteConnectors, addNotification, connectorType, handleClose, getErrorMessage]);
+  }, [deleteConnectors, addNotification, userConnector, handleClose, getErrorMessage]);
 
   const onAddConnector = useCallback(
     (data: IntegrationSettingSchemaType) => {
@@ -120,11 +120,9 @@ export const IntegrationSettingsDrawer = ({
     (data: IntegrationSettingSchemaType) => {
       updateConnectors(
         {
-          connectorId: connectorType?.id,
+          connector: userConnector?.id,
           data: {
-            'connector-type': connectorType?.slug,
             settings: data.credentials,
-            users: [parseInt(userData?.user.id ?? '')],
           },
         },
         {
@@ -146,7 +144,7 @@ export const IntegrationSettingsDrawer = ({
         }
       );
     },
-    [updateConnectors, addNotification, connectorType, userData, handleClose, getErrorMessage]
+    [updateConnectors, addNotification, userConnector, handleClose, getErrorMessage]
   );
 
   const handleAdd = useCallback(() => {
@@ -194,7 +192,7 @@ export const IntegrationSettingsDrawer = ({
       tertiaryAction={
         enabled
           ? {
-              text: 'Disabled Integration',
+              text: 'Disable Integration',
               onClick: openDeleteDialog,
               buttonProps: {
                 variant: 'text',

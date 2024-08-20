@@ -103,8 +103,8 @@ describe('Integration Settings', () => {
   it('shows delete integration modal', () => {
     cy.contains('Enabled').click();
     cy.contains('Update').should('exist');
-    cy.contains('Disabled Integration').should('exist');
-    cy.contains('Disabled Integration').click();
+    cy.contains('Disable Integration').should('exist');
+    cy.contains('Disable Integration').click();
     cy.contains('Disable Integration?').should('exist');
     cy.contains('Are you sure you want to disable this integration?').should('exist');
     cy.contains('Delete').should('exist');

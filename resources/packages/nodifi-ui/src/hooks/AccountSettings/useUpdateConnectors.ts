@@ -2,11 +2,9 @@ import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface UpdateConnectorsParam {
-  connectorId?: number;
+  connector?: string;
   data: {
-    'connector-type'?: string;
     settings: { [key: string]: string };
-    users: number[];
   };
 }
 
@@ -17,7 +15,7 @@ export const useUpdateConnectors = () => {
   return useMutation({
     mutationKey: ['useUpdateConnectors'],
     mutationFn: (request: UpdateConnectorsParam) =>
-      client.put(`account-settings/integrations/${request.connectorId}`, request.data),
+      client.put(`account-settings/integrations/${request.connector}`, request.data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getConnectors'] }),
   });
 };

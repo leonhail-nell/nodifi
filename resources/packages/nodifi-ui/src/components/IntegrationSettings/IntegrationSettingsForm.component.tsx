@@ -1,12 +1,15 @@
 import { FieldWrapper } from '@/components';
 import { IntegrationSettingsAggregatorOptions, IntegrationSettingsSecuredFields } from '@/constants';
 import { IntegrationSettingSchemaType } from '@/schemas';
-import { Autocomplete, Stack, TextField } from '@mui/material';
+import { VisibilityOffOutlined, VisibilityOutlined } from '@mui/icons-material';
+import { Autocomplete, InputAdornment, Stack, TextField } from '@mui/material';
 import { capitalize, lowerCase } from 'lodash';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-export const IntgerationSettingsForm = ({ fieldNames }: { fieldNames: string[] }) => {
+export const IntegrationSettingsForm = ({ fieldNames }: { fieldNames: string[] }) => {
+  const [hidePassword, setHidePassword] = useState<string[]>(IntegrationSettingsSecuredFields);
+
   const {
     formState: { errors },
     register,
@@ -54,7 +57,26 @@ export const IntgerationSettingsForm = ({ fieldNames }: { fieldNames: string[] }
               <TextField
                 {...register(`credentials.${field}`)}
                 error={error}
-                type={IntegrationSettingsSecuredFields.includes(field) ? 'password' : 'text'}
+                InputProps={{
+                  endAdornment: IntegrationSettingsSecuredFields.includes(field) ? (
+                    <InputAdornment
+                      position="end"
+                      sx={{ cursor: 'pointer' }}
+                      onClick={() =>
+                        setHidePassword((prev) => {
+                          if (prev.some((p) => p === field)) {
+                            return prev.filter((p) => p !== field);
+                          }
+
+                          return [...prev, field];
+                        })
+                      }
+                    >
+                      {hidePassword.includes(field) ? <VisibilityOffOutlined /> : <VisibilityOutlined />}
+                    </InputAdornment>
+                  ) : null,
+                }}
+                type={hidePassword.includes(field) ? 'password' : 'text'}
               />
             )
           }

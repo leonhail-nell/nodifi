@@ -1,8 +1,8 @@
 import {
   CalculatorTableContainer,
   IntegrationSettingsDescription,
+  IntegrationSettingsForm,
   IntegrationSettingsProps,
-  IntgerationSettingsForm,
 } from '@/components';
 import { IntegrationSettingsApplicationType, LenderLogosFromSlug, OtherLenderConnectorsLogo } from '@/constants';
 import { TypeOfIntegrationSettingsApplicationType } from '@/types';
@@ -23,7 +23,7 @@ import {
 import { isEmpty } from 'lodash';
 import { memo, useCallback } from 'react';
 
-const IntegrationSettingsApplicantionTypeIcon = memo(
+const IntegrationSettingsApplicationTypeIcon = memo(
   ({
     connectorType,
     type,
@@ -88,13 +88,13 @@ export const IntegrationSettings = ({
                 <TableRow>
                   <TableCell>Consumer</TableCell>
                   <TableCell>
-                    <IntegrationSettingsApplicantionTypeIcon
+                    <IntegrationSettingsApplicationTypeIcon
                       connectorType={connectorType}
                       type={IntegrationSettingsApplicationType.ConsumerSecured}
                     />
                   </TableCell>
                   <TableCell>
-                    <IntegrationSettingsApplicantionTypeIcon
+                    <IntegrationSettingsApplicationTypeIcon
                       connectorType={connectorType}
                       type={IntegrationSettingsApplicationType.ConsumerUnsecured}
                     />
@@ -103,13 +103,13 @@ export const IntegrationSettings = ({
                 <TableRow>
                   <TableCell>Commercial</TableCell>
                   <TableCell>
-                    <IntegrationSettingsApplicantionTypeIcon
+                    <IntegrationSettingsApplicationTypeIcon
                       connectorType={connectorType}
                       type={IntegrationSettingsApplicationType.CommercialSecured}
                     />
                   </TableCell>
                   <TableCell>
-                    <IntegrationSettingsApplicantionTypeIcon
+                    <IntegrationSettingsApplicationTypeIcon
                       connectorType={connectorType}
                       type={IntegrationSettingsApplicationType.CommercialUnsecured}
                     />
@@ -122,7 +122,7 @@ export const IntegrationSettings = ({
       )}
       <Stack spacing={1}>
         <Typography variant={'h6'}>Credentials</Typography>
-        <IntgerationSettingsForm fieldNames={connectorType.fields} />
+        <IntegrationSettingsForm fieldNames={connectorType.fields} />
       </Stack>
       {errorMessage && (
         <Alert severity={'error'} icon={<ErrorOutline fontSize={'small'} />} sx={{ width: '100%' }}>

@@ -2,7 +2,7 @@ import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface DeleteConnectorsParam {
-  connectorId?: number;
+  connector?: string;
 }
 
 export const useDeleteConnectors = () => {
@@ -11,8 +11,7 @@ export const useDeleteConnectors = () => {
 
   return useMutation({
     mutationKey: ['useDeleteConnectors'],
-    mutationFn: ({ connectorId }: DeleteConnectorsParam) =>
-      client.delete(`account-settings/integrations/${connectorId}`),
+    mutationFn: ({ connector }: DeleteConnectorsParam) => client.delete(`account-settings/integrations/${connector}`),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getConnectors'] }),
   });
 };
