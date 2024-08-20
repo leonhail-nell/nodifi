@@ -96,3 +96,37 @@ it('handles co-pilot application to Sole Trader', function () {
 
     $this->invokeAction(AssociateLoan::class, $traveler);
 });
+
+it('handles each of the loan types when submitting', function (?string $setLoanValue, string $businessPurposesYesNo, string $loanType) {
+    $hub = ReferralHub::factory()->create();
+
+    $traveler = LixiTraveler::make()
+        ->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8949-sole-trader')))
+        ->setReferralHub($hub)
+        ->setReferralType(Form::myCrmTickFlick());
+
+    $associateLoan = new AssociateLoan(Request::create('', 'POST', [
+        'referralHubId' => $hub->id,
+        'referralTypeId' => 1,
+        'loans' => [
+            'loanType' => $setLoanValue,
+        ],
+    ]));
+    $associateLoan($traveler, fn () => null);
+
+    expect($traveler->getApplication()->loan)
+        ->kind_id->toBe(Kinds\Loan::individual()->value)
+        ->loan_type->toBe($loanType)
+        ->finance_for_business_purposes->toBe($businessPurposesYesNo);
+
+    $this->invokeAction(AssociateLoan::class, $traveler);
+})->with([
+    'Commercial Asset' => ['CommercialAsset', 'Yes', 'Asset Finance'],
+    'Business Funding' => ['BusinessFunding', 'Yes',  'Asset Finance'],
+    'Consumer Asset' => ['ConsumerAsset', 'No', 'Unsecured'],
+    'Personal Loan' => ['PersonalLoan', 'No', 'Unsecured'],
+    'Novated Lease' => ['NovatedLease', 'No', 'Novated Lease'],
+    'Handles Null' => [null, 'No', 'Asset Finance'],
+]);
