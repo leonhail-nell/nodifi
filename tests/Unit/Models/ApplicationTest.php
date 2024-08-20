@@ -865,6 +865,13 @@ it('will get related people parent parts', function (): void {
     $this->assertEquals(2, $application->relatedPeople()->get()->count());
 });
 
+it('resolves the application type if its not in memory', function () {
+    $application = Application::create();
+    $application->loan()->save(Loan::factory()->commercialEntity()->create());
+
+    expect($application->type)->toBe(ApplicationType::commercialCompany());
+});
+
 it('resolves the application type', function ($application, $type) {
     expect($application()->type)->toBe($type());
 })
