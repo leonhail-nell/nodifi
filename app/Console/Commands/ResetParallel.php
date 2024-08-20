@@ -6,7 +6,6 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Symfony\Component\Console\Command\Command as SymfonyCommand;
 
 final class ResetParallel extends Command
 {
@@ -16,26 +15,49 @@ final class ResetParallel extends Command
 
     public function handle()
     {
-        if (! app()->environment('testing')) {
+        if (! app()->runningUnitTests()) {
             $this->error('Unable to run this command on any other environment but `testing`.');
 
-            return SymfonyCommand::FAILURE;
+            return Command::FAILURE;
         }
 
-        $testDatabases = DB::select("SHOW DATABASES LIKE 'test_%'");
+        $this->dropCentralTestDatabases();
+        $this->dropTenantTestDatabases();
+        $this->recreateCentralTestDatabase();
 
-        foreach ($testDatabases as $database) {
-            $name = $database->{'Database (test_%)'};
+        return Command::SUCCESS;
+    }
+
+    private function dropCentralTestDatabases(): void
+    {
+        $databases = DB::select("SHOW DATABASES LIKE 'test_central_test_%'");
+
+        foreach ($databases as $database) {
+            $name = $database->{'Database (test_central_test_%)'};
 
             $this->info("Removing {$name}...");
 
             DB::statement("DROP DATABASE IF EXISTS `{$name}`");
         }
+    }
 
+    private function dropTenantTestDatabases(): void
+    {
+        $databases = DB::select("SHOW DATABASES LIKE 'test_tenant_%'");
+
+        foreach ($databases as $database) {
+            $name = $database->{'Database (test_tenant_%)'};
+
+            $this->info("Removing {$name}...");
+
+            DB::statement("DROP DATABASE IF EXISTS `{$name}`");
+        }
+    }
+
+    private function recreateCentralTestDatabase()
+    {
         $this->info('Creating test_central...');
 
         DB::statement('CREATE DATABASE IF NOT EXISTS `test_central`');
-
-        return SymfonyCommand::SUCCESS;
     }
 }

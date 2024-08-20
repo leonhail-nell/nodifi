@@ -120,16 +120,11 @@ class AppCloneService extends Service
         $this->clone->forceFill([
             'clone' => 1,
             'source_application_id' => $this->app->id,
+            'owner_user_id' => $this->clone->owner_user_id ?: $this->app->owner?->id,
+            'group_id' => $this->clone->group_id ?: $this->app->group_id,
         ])->save();
 
-        if (! $this->clone->owner_user_id) {
-            $this->clone->owner()->associate($this->app->owner()->first())->save();
-            $this->clone->users()->attach($this->app->owner_user_id);
-        }
-
-        if (! $this->clone->group_id) {
-            $this->clone->group()->associate($this->app->group)->save();
-        }
+        $this->clone->users()->attach($this->app->owner_user_id);
 
         $relationships = $this->getRelationships($this->app);
 

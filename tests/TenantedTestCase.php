@@ -200,6 +200,6 @@ abstract class TenantedTestCase extends TestCase
     {
         return tap(new $seeder(), function (SubmissionScenarioSeeder $seeder) use ($target) {
             $seeder->__invoke([$target]);
-        })->application();
+        })->application()->refresh();
     }
 }

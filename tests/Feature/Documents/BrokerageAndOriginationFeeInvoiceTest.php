@@ -32,7 +32,7 @@ beforeEach(function () {
 it('maps data for many application types', function (
     callable $createApplication,
 ): void {
-    $application = $createApplication();
+    $application = $createApplication()->refresh();
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,

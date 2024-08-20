@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
+use Illuminate\Support\Facades\Storage;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
