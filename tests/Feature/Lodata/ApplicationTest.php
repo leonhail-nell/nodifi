@@ -95,6 +95,8 @@ it('returns empty string when purchase descriptions when present', function () {
 });
 
 it('returns amortisation data in application response', function () {
+    test()->travelTo('2024-08-19');
+
     test()->actingAs($actor = $this->resolveActor('user'));
 
     $application = Application::factory()
