@@ -351,6 +351,19 @@ describe(BalancedAmortisationCalculator::class, function () {
         expect(Amortise::forCalculator(new AmortisationCalculator($input)))
             ->toBeInstanceOf(InAdvance::class);
     });
+
+    it('does not factor additional payments into effective rate calculation', function () {
+        expect(AmortisationCalculator::fromInput(balancedAmortisationInput()))
+            ->effectiveRate->toFloat()->toBe(0.0971109);
+
+        expect(
+            AmortisationCalculator::fromInput(balancedAmortisationInput(
+                additionalPayments: collect([
+                    new AdditionalPayment(period: 1, date: Date::today(), amount: Money::make(2_000)),
+                ])
+            )),
+        )->effectiveRate->toFloat()->toBe(0.0971109);
+    });
 });
 
 function balancedAmortisationInput(

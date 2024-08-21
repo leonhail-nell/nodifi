@@ -105,7 +105,7 @@ class AmortisationCalculator
 
     private function calculateEffectiveRate()
     {
-        if ($this->balancedPayment->isZero()) {
+        if ($this->standardPayment->isZero()) {
             $this->effectiveRate = BigDecimal::zero()->toScale(5);
 
             return;
@@ -113,7 +113,7 @@ class AmortisationCalculator
 
         $rate = Finance::rate(
             periods: $this->periodCount,
-            payment: $this->balancedPayment->toFloat(),
+            payment: $this->standardPayment->toFloat(),
             present_value: $this->input->financedAmountExBrokerage->negated()->toFloat(),
             future_value: $this->input->balloon->amount->toFloat(),
             beginning: $this->input->paymentTerm->isInAdvance(),
