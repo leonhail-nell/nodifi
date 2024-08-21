@@ -90,6 +90,7 @@ class LoanSpecificDetailsRequest extends FormRequest
             ],
             'notes' => [
                 'string',
+                'nullable',
             ],
             'actual_early_payout_date' => [
                 'date_format:Y-m-d',
