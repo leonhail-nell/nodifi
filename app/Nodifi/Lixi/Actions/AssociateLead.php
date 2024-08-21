@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Events\Lead\Created;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Kinds\Part;
@@ -58,12 +59,14 @@ class AssociateLead extends LixiAction
             ]);
         }
 
+        $loanType = ReferralHubLoanType::tryFromName($this->request->input('loans.loanType') ?: '');
+
         tap($this->traveler->getApplication()->leads()->create([
             'application_type' => $this->leadApplicationType(),
-            'loan_type' => $this->request->input('loans.type') ?: LoanType::assetFinance()->value,
+            'loan_type' => $this->getLoanType($loanType)->value,
             'form' => (string) $this->getReferralType(),
             'form_version' => 1,
-            'finance_for_business_purposes' => $this->applicant->isBusiness() ? 'Yes' : 'No',
+            'finance_for_business_purposes' => $this->isFinanceForBusinessPurposes($loanType) ? 'Yes' : 'No',
             'person_1_first_name' => $this->applicant->contactFirstName(),
             'person_1_last_name' => $this->applicant->contactLastName(),
             'person_1_email' => $this->applicant->contactEmail(),
@@ -167,6 +170,24 @@ class AssociateLead extends LixiAction
                 "Business Application: {$this->applicant->businessName}"
             ))
             ->implode("\n");
+    }
+
+    protected function getLoanType(?ReferralHubLoanType $loanType): LoanType
+    {
+        return match (true) {
+            ! is_null($loanType) => $loanType->toLoanType(),
+            $this->request->filled('loans.type') => LoanType::from($this->request->input('loans.type')),
+            default => LoanType::assetFinance(),
+        };
+    }
+
+    protected function isFinanceForBusinessPurposes(?ReferralHubLoanType $loanType): bool
+    {
+        if ($this->applicant->isBusiness()) {
+            return true;
+        }
+
+        return $loanType?->isFinanceForBusiness() ?: false;
     }
 
     private function individualContactDetailsMissing(): bool

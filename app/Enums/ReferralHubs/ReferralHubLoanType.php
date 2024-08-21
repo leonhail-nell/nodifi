@@ -42,8 +42,8 @@ enum ReferralHubLoanType: string
     public function toLoanType(): LoanType
     {
         return match ($this) {
-            self::BusinessFunding => LoanType::assetFinance(),
             self::CommercialAsset => LoanType::assetFinance(),
+            self::ConsumerAsset => LoanType::assetFinance(),
             self::NovatedLease => LoanType::novatedLease(),
             default => LoanType::unsecured()
         };

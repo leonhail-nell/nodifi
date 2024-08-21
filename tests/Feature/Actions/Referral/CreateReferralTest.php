@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Actions\Referral\CreateReferral;
 use App\Data\Referral\ReferralData;
 use App\Enums\ReferralType;
+use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Lead\Created as LeadCreated;
 use App\Http\Requests\Pages\CreateTickFlickRequest;
@@ -278,4 +279,72 @@ describe(CreateReferral::class, function () {
         Event::assertDispatched(ApplicationCreated::class);
         Event::assertDispatched(LeadCreated::class);
     });
+
+    it('will set the correct loan type from the create referral request', function (YesNo $isForBusiness, ?string $loanPurpose, string $expectedLoanType, callable $expectedApplicationType) {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        $referralHub = ReferralHub::factory()
+            ->create([
+                'trigger_assister_submission' => true,
+            ]);
+
+        $payload = ReferralData::fromCreateReferralRequest(
+            CreateReferralRequest::create('/', 'POST', [
+                'referralHubId' => $referralHub->id,
+                'isForBusiness' => $isForBusiness->value,
+                'loanAmount' => 25_000,
+                'loanPurpose' => $loanPurpose,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'employerName' => null,
+                'hasClientsConsent' => true,
+                'referralType' => ReferralType::TickFlick->value,
+            ])->setUserResolver(fn () => $this->actor),
+            $referralHub
+        );
+
+        $this->action->__invoke($payload);
+
+        $application = Application::with('leads')->first();
+        $lead = $application->leads->first();
+
+        expect($application)
+            ->group->id->toBe($this->actor->defaultGroup->id)
+            ->owner->id->toBe($this->actor->id)
+            ->referredBy->id->toBe($this->actor->id)
+            ->referredTo->id->toBe($referralHub->id);
+
+        expect($lead)
+            ->application_id->toBe($application->id)
+            ->application_type->toBe($expectedApplicationType())
+            ->loan_type->toBe($expectedLoanType)
+            ->form->toBe(Form::afxTickFlick())
+            ->form_version->toBe(1)
+            ->finance_for_business_purposes->toBe($isForBusiness->value)
+            ->person_1_first_name->toBe('John')
+            ->person_1_last_name->toBe('Doe')
+            ->person_1_email->toBe('john@doe.com')
+            ->person_1_mobile->toBe('0412345678')
+            ->person_1_other_phone->toBe('0882345678')
+            ->purchase_1_purchase_price->toBe(25_000.0)
+            ->purchase_1_kind->toBe($loanPurpose)
+            ->notes->toBe('This is a test note')
+            ->employer_name->toBe('')
+            ->client_permission_given->toBe(true);
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    })->with([
+        'For business with loan purpose' => [YesNo::Yes, '9-18', 'Asset Finance', fn () => ApplicationType::commercialCompany()],
+        'Not for business with loan purpose' => [YesNo::No, '9-18', 'Asset Finance', fn () => ApplicationType::consumerIndividual()],
+        'For business with no loan purpose' => [YesNo::Yes, null, 'Unsecured', fn () => ApplicationType::commercialCompany()],
+        'Not for business with no loan purpose' => [YesNo::No,  null, 'Unsecured', fn () => ApplicationType::consumerIndividual()],
+    ]);
 });

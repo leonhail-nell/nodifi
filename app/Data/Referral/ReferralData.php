@@ -60,10 +60,11 @@ class ReferralData extends Data
     public static function fromCreateReferralRequest(CreateReferralRequest $request, ReferralHub $referralHub): self
     {
         $isForBusiness = $request->boolean('isForBusiness');
+        $isAssetFinance = $request->filled('loanPurpose');
 
         $loanType = match (true) {
-            $isForBusiness => LoanType::assetFinance(),
             $request->boolean('isNovatedLease') => LoanType::novatedLease(),
+            $isAssetFinance => LoanType::assetFinance(),
             default => LoanType::unsecured(),
         };
         $currentUser = $request->user();
@@ -94,7 +95,7 @@ class ReferralData extends Data
             clientOtherPhone: $request->input('otherContactNumber'),
             employerName: $request->input('employerName') ?? '',
             clientPermissionGiven: $request->boolean('hasClientsConsent'),
-            purchase: filled($request->input('loanPurpose'))
+            purchase: $isAssetFinance
                 ? Purchase::from($request->input('loanPurpose'))
                 : null,
         );

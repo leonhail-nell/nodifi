@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Part;
@@ -9,6 +10,7 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Actions\AssociateLead;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use Illuminate\Support\Facades\Request;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -70,3 +72,36 @@ it('handles company applicant only having a mobile office phone', function () {
 
     $this->invokeAction(AssociateLead::class, $traveler);
 })->throwsNoExceptions();
+
+it('handles each of the loan types when submitting', function (?string $setLoanValue, YesNo $businessPurposes, string $loanType) {
+    $hub = ReferralHub::factory()->create();
+
+    $traveller = LixiTraveler::make()
+        ->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8949-sole-trader')))
+        ->setReferralHub($hub)
+        ->setReferralType(Form::myCrmTickFlick());
+
+    $associateLead = new AssociateLead(Request::create('', 'POST', [
+        'referralHubId' => $hub->id,
+        'referralTypeId' => 1,
+        'loans' => [
+            'loanType' => $setLoanValue,
+        ],
+    ]));
+    $associateLead($traveller, fn () => null);
+
+    expect($traveller->getApplication()->lead)
+        ->loan_type->toBe($loanType)
+        ->finance_for_business_purposes->toBe($businessPurposes->value);
+
+    $this->invokeAction(AssociateLead::class, $traveller);
+})->with([
+    'Commercial Asset' => ['CommercialAsset', YesNo::Yes, 'Asset Finance'],
+    'Consumer Asset' => ['ConsumerAsset', YesNo::No, 'Asset Finance'],
+    'Business Funding' => ['BusinessFunding', YesNo::Yes,  'Unsecured'],
+    'Personal Loan' => ['PersonalLoan', YesNo::No, 'Unsecured'],
+    'Novated Lease' => ['NovatedLease', YesNo::No, 'Novated Lease'],
+    'Handles Null' => [null, YesNo::No, 'Asset Finance'],
+]);
