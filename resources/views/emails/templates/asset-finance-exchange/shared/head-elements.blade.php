@@ -18,8 +18,8 @@
         top: 0;
         left: 0;
         right: 0;
-        bottom: 0;
-        background: 'https://nodifi.cloud/assets/img/afx-background-graphic.png';
+        bottom: 0; 
+        background: url('https://nodifi.cloud/assets/img/afx-background-graphic.png');
         background-repeat: repeat;
         opacity: 0.2;
     }

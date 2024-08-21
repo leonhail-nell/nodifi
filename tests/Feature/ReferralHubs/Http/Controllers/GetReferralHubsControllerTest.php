@@ -93,14 +93,20 @@ describe(GetReferralHubsController::class, function () {
         ReferralHub::factory()
             ->open()
             ->withEnterpriseIds('loanmarket')
-            ->create(['supports_co_pilot' => true]);
+            ->create([
+                'name' => 'Aardvark Co-Pilot',
+                'supports_co_pilot' => true,
+            ]);
 
         $this->travelTo('2023-01-01');
 
         ReferralHub::factory()
             ->open()
             ->withEnterpriseIds('loanmarket')
-            ->create(['supports_co_pilot' => false]);
+            ->create([
+                'name' => 'Zebra Non Co-Pilot',
+                'supports_co_pilot' => false,
+            ]);
 
         getJson(
             uri: route('api.v2.referral-hubs.index'),

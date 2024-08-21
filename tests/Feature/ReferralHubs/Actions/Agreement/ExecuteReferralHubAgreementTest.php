@@ -9,6 +9,7 @@ use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\Models\Application\ReferralHubFee;
 use App\ReferralHubs\Actions\Agreement\ExecuteReferralHubAgreement;
+use App\ReferralHubs\Mail\NewReferralAgreementAcceptedMailable;
 use App\User;
 use Carbon\CarbonInterface;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -34,6 +35,12 @@ beforeEach(function () {
         ->open()->create([
             'enterprise_ids' => ['loanmarket'],
         ]);
+
+    $this->hub->group->users()->saveMany([
+        ...$this->principals = User::factory()->times(2)->referralAgreementExecutor()->create([
+            'default_group_id' => $this->hub->group->id,
+        ]),
+    ]);
 });
 
 describe(ExecuteReferralHubAgreement::class, function () {
@@ -69,6 +76,8 @@ describe(ExecuteReferralHubAgreement::class, function () {
     })->throws(RuntimeException::class, 'A referral hub agreement already exists between these two parties');
 
     it('will create and execute the agreement', function () {
+        Mail::fake();
+
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
 
         expect(app(ExecuteReferralHubAgreement::class)
@@ -79,18 +88,28 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->created_by_id->toBe($this->user->id)
             ->executed_by_id->toBe($this->user->id)
             ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Mail::assertQueuedCount(2);
+        Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
     });
 
     it('will create agreement fees', function () {
+        Mail::fake();
+
         ReferralHubAgreementTerms::factory()->available()->create();
 
         $referralHubAgreement = app(ExecuteReferralHubAgreement::class)
             ->__invoke($this->user, $this->hub);
 
         expect($referralHubAgreement->fees)->toHaveCount(2);
+
+        Mail::assertQueuedCount(2);
+        Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
     });
 
     it('will not create agreement fees if referral hub has no fees', function () {
+        Mail::fake();
+
         ReferralHubAgreementTerms::factory()->available()->create();
         $this->hub->fees()->delete();
 
@@ -98,14 +117,67 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->__invoke($this->user, $this->hub);
 
         expect($referralHubAgreement->fees)->toBeEmpty();
+
+        Mail::assertQueuedCount(2);
+        Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
     });
 
     it('will save a copy of the agreement', function () {
+        Mail::fake();
+
         ReferralHubAgreementTerms::factory()->available()->create();
 
         expect(app(ExecuteReferralHubAgreement::class)
             ->__invoke($this->user, $this->hub)
         )->toBeInstanceOf(ReferralHubAgreement::class)
             ->rendered_terms->not->toBeNull();
+
+        Mail::assertQueuedCount(2);
+        Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
+    });
+
+    it('will dispatch multiple emails to the appropriate hub representatives', function () {
+        Mail::fake();
+
+        $this->hub->group->users()->save(
+            $notSentToMe = User::factory()->create([
+                'default_group_id' => $this->hub->group->id,
+            ])
+        );
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Mail::assertQueuedCount(2);
+
+        $index = 0;
+        Mail::assertQueued(
+            NewReferralAgreementAcceptedMailable::class,
+            function (NewReferralAgreementAcceptedMailable $mailable) use (&$index) {
+                $principal = $this->principals->get($index++);
+
+                expect($mailable)
+                    ->referralHub->toBe($this->hub)
+                    ->hasSubject('New Referral Agreement Accepted | Asset Finance Exchange')
+                    ->and($mailable)->assertSeeInHtml("Hi {$principal->first_name}.")
+                    ->and($mailable)->assertSeeInHtml('You can view the details of the agreement within Nodifi CRM.');
+
+                return $mailable->hasTo($principal->email, $principal->name);
+            });
+
+        Mail::assertNotQueued(
+            NewReferralAgreementAcceptedMailable::class,
+            function (NewReferralAgreementAcceptedMailable $mailable) use ($notSentToMe) {
+                return $mailable->hasTo($notSentToMe->email, $notSentToMe->name);
+            }
+        );
     });
 });

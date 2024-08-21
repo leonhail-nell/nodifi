@@ -8,9 +8,12 @@ use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
+use App\ReferralHubs\Mail\NewReferralAgreementAcceptedMailable;
 use App\User;
+use Illuminate\Mail\Mailables\Address as MailAddress;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 
 class ExecuteReferralHubAgreement
@@ -51,6 +54,11 @@ class ExecuteReferralHubAgreement
             'flat_fees' => $fee->flat_fees,
             'percentage_fees' => $fee->percentage_fees,
         ]));
+
+        $referralHub->group->referralAgreementExecutors()->each(
+            fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
+                ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor))
+        );
 
         return $referralHubAgreement;
     }

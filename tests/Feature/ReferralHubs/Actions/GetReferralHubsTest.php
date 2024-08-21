@@ -181,14 +181,41 @@ describe(GetReferralHubs::class, function () {
             ->onlyEnterpriseAccessible()
             ->createMany(3);
 
-        $publicHub = ReferralHub::factory()
+        ReferralHub::factory()
             ->open()
             ->create();
 
         expect(app(GetReferralHubs::class)->__invoke($this->user))
             ->toBeInstanceOf(Paginator::class)
-            ->toHaveCount(1)
+            ->toHaveCount(1);
+    });
+
+    it('will order the hubs via their group name', function () {
+        ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'Zebra Hub',
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'Aardvark Hub',
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'John Hub',
+            ]);
+
+        expect($list = app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(3)
             ->first()
-            ->id->toBe($publicHub->id);
+            ->name->toBe('Aardvark Hub')
+            ->and($list)
+            ->last()
+            ->name->toBe('Zebra Hub');
     });
 });
