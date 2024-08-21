@@ -88,6 +88,13 @@ class LoanSpecificDetailsRequest extends FormRequest
             'bank_fees_financed' => [
                 'boolean',
             ],
+            'notes' => [
+                'string',
+            ],
+            'actual_early_payout_date' => [
+                'date_format:Y-m-d',
+                'nullable',
+            ],
         ];
     }
 }

@@ -92,6 +92,7 @@ const form = reactive({
   other_bank_fees_financed: props.loan.otherBankFeesFinanced,
   bank_fees_financed: props.loan.bankFeesFinanced,
   notes: props.application.notes,
+  actual_early_payout_date: props.application.actualEarlyPayoutDate,
 });
 
 const v = useVuelidate(
@@ -645,17 +646,17 @@ onMounted(async () => {
         </VueDatePicker>
       </div>
       <div class="flex flex-col">
-        <p class="text-sm font-bold leading-6">Actual Payout Amount</p>
-        <InputNumber
-          v-model="form.actual_payout_amount"
-          type="text"
-          class="w-full"
-          mode="currency"
-          currency="AUD"
-          locale="en-AU"
-          :max="100000"
-          :min="0"
-        />
+        <p class="text-sm font-bold leading-6">Actual Payout Date</p>
+        <VueDatePicker
+          id="nodifi-datepicker"
+          v-model="form.actual_early_payout_date"
+          format="dd/MM/yyyy"
+          auto-apply
+          :enable-time-picker="false"
+          :min-date="new Date()"
+          @update:model-value="(value: string) => (form.actual_early_payout_date = formatDate('yyyy-MM-dd', value))"
+        >
+        </VueDatePicker>
       </div>
       <div></div>
     </div>

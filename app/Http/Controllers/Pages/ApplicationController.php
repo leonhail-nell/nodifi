@@ -130,9 +130,10 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/PeoplePage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'people' => $people->map(fn ($person) => collect(PersonData::from($person))
-                ->put('incomes', IncomeData::collection($person->incomes))
-                ->put('occupancies', OccupancyData::collection($person->occupancies))
+            'people' => $people->map(
+                fn ($person) => collect(PersonData::from($person))
+                    ->put('incomes', IncomeData::collection($person->incomes))
+                    ->put('occupancies', OccupancyData::collection($person->occupancies))
             ),
             'application' => collect(ApplicationData::from($application))
                 ->put('people', PersonData::collection($people)),
@@ -168,9 +169,10 @@ class ApplicationController extends Controller
                 ->put('expenses', ExpenseData::collection($expenses))
                 ->put('people', $application->people->filter(fn ($person) => ! $person->isOrphan())
                     ->values()
-                    ->map(fn ($person) => collect(PersonData::from($person))
-                        ->put('occupancies', OccupancyData::collection($person->occupancies))
-                        ->put('incomes', IncomeData::collection($person->incomes))
+                    ->map(
+                        fn ($person) => collect(PersonData::from($person))
+                            ->put('occupancies', OccupancyData::collection($person->occupancies))
+                            ->put('incomes', IncomeData::collection($person->incomes))
                     ))
                 ->put('totalExpenses', TotalExpensesData::from($expenses)),
             'selected' => $getSelectedRole($request, $application),
@@ -204,32 +206,39 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/AssetsPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'people' => $people->map(fn ($person) => collect(PersonData::from($person))
-                ->put('assets', $person->assets->map(fn ($asset) => collect(AssetData::from($asset))
-                    ->put('people', PersonData::collection($asset->people))
-                    ->put('liabilities', LiabilityData::collection($asset->liabilities))
-                    ->put('expenses', ExpenseData::collection($asset->expenses))
-                ))
-                ->put('liabilities', $person->liabilities->map(fn ($liability) => collect(LiabilityData::from($liability))
-                    ->put('people', PersonData::collection($liability->people))
-                    ->put('expenses', ExpenseData::collection($liability->expenses))
-                ))
-                ->put('expenses', $person->expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
-                    ->put('people', PersonData::collection($expense->people))
-                ))
+            'people' => $people->map(
+                fn ($person) => collect(PersonData::from($person))
+                    ->put('assets', $person->assets->map(
+                        fn ($asset) => collect(AssetData::from($asset))
+                            ->put('people', PersonData::collection($asset->people))
+                            ->put('liabilities', LiabilityData::collection($asset->liabilities))
+                            ->put('expenses', ExpenseData::collection($asset->expenses))
+                    ))
+                    ->put('liabilities', $person->liabilities->map(
+                        fn ($liability) => collect(LiabilityData::from($liability))
+                            ->put('people', PersonData::collection($liability->people))
+                            ->put('expenses', ExpenseData::collection($liability->expenses))
+                    ))
+                    ->put('expenses', $person->expenses->map(
+                        fn ($expense) => collect(ExpenseData::from($expense))
+                            ->put('people', PersonData::collection($expense->people))
+                    ))
             ),
             'application' => collect(ApplicationData::from($application))
-                ->put('assets', $assets->map(fn ($asset) => collect(AssetData::from($asset))
-                    ->put('people', PersonData::collection($asset->people))
-                    ->put('liabilities', LiabilityData::collection($asset->liabilities))
-                    ->put('expenses', ExpenseData::collection($asset->expenses))
+                ->put('assets', $assets->map(
+                    fn ($asset) => collect(AssetData::from($asset))
+                        ->put('people', PersonData::collection($asset->people))
+                        ->put('liabilities', LiabilityData::collection($asset->liabilities))
+                        ->put('expenses', ExpenseData::collection($asset->expenses))
                 ))
-                ->put('liabilities', $liabilities->map(fn ($liability) => collect(LiabilityData::from($liability))
-                    ->put('people', PersonData::collection($liability->people))
-                    ->put('expenses', ExpenseData::collection($liability->expenses))
+                ->put('liabilities', $liabilities->map(
+                    fn ($liability) => collect(LiabilityData::from($liability))
+                        ->put('people', PersonData::collection($liability->people))
+                        ->put('expenses', ExpenseData::collection($liability->expenses))
                 ))
-                ->put('expenses', $expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
-                    ->put('people', PersonData::collection($expense->people))
+                ->put('expenses', $expenses->map(
+                    fn ($expense) => collect(ExpenseData::from($expense))
+                        ->put('people', PersonData::collection($expense->people))
                 ))
                 ->put('people', PersonData::collection($people)),
         ]);
@@ -308,9 +317,10 @@ class ApplicationController extends Controller
                 ->put('totalExpenses', TotalExpensesData::from($expenses))
                 ->put('loan', LoanData::from($application->loan))
                 ->put('people', PersonData::collection($people)),
-            'people' => $people->map(fn ($person) => collect(PersonData::from($person))
-                ->put('incomes', IncomeData::collection($person->incomes))
-                ->put('totalIncomes', TotalIncomesData::fromPerson($person))
+            'people' => $people->map(
+                fn ($person) => collect(PersonData::from($person))
+                    ->put('incomes', IncomeData::collection($person->incomes))
+                    ->put('totalIncomes', TotalIncomesData::fromPerson($person))
             ),
         ]);
     }

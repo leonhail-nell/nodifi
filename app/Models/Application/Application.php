@@ -43,6 +43,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -1204,7 +1205,7 @@ class Application extends Model
                 return $term->terms?->pluck('slug');
             })
             ->flatten()
-                ?: collect();
+            ?: collect();
     }
 
     public function selectionLenderQuoteAlgorithm(): ?LenderQuoteAlgorithm
@@ -1421,8 +1422,9 @@ class Application extends Model
     protected function actualEarlyPayoutDate(): Attribute
     {
         return new Attribute(
-            get: fn ($actualEarlyPayoutDate) => $actualEarlyPayoutDate ?:
-                $this->settlement_date?->addMonths($this->loan->actual_term_months)->setTime(0, 0)
+            get: fn ($actualEarlyPayoutDate) => $actualEarlyPayoutDate
+                ? Date::parse($actualEarlyPayoutDate)
+                : $this->settlement_date?->addMonths($this->loan->actual_term_months)->setTime(0, 0)
         );
     }
 

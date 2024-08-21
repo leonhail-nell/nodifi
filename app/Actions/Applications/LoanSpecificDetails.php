@@ -16,6 +16,7 @@ class LoanSpecificDetails
     {
         $application->update([
             'notes' => $request->input('notes'),
+            'actual_early_payout_date' => $request->input('actual_early_payout_date'),
         ]);
 
         $application->loan->forceFill(collect($request->only([

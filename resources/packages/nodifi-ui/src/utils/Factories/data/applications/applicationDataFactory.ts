@@ -45,6 +45,7 @@ class Factory extends BaseFactory<App.Data.Applications.ApplicationData & { type
       totalMonthlyIncome: MoneyDataFactory.create(),
       totalMonthlySurplus: MoneyDataFactory.create(),
       notes: faker.lorem.paragraphs(),
+      actualEarlyPayoutDate: faker.date.future().toString(),
     };
   }
 }

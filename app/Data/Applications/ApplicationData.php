@@ -51,6 +51,7 @@ class ApplicationData extends Data
         public MoneyData $totalMonthlyIncome,
         public MoneyData $totalMonthlySurplus,
         public string $notes,
+        public ?DateTimeImmutable $actualEarlyPayoutDate,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -95,6 +96,7 @@ class ApplicationData extends Data
                     ->toFloat()
             ),
             $application->notes ?: '',
+            $application->actual_early_payout_date ?: null,
         );
     }
 }
