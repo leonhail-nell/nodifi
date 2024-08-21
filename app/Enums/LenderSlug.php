@@ -65,6 +65,8 @@ enum LenderSlug: string
 
     case Liberty = 'liberty';
 
+    case Lumi = 'lumi';
+
     case Macquarie = 'macquarie';
 
     case Medfin = 'medfin';

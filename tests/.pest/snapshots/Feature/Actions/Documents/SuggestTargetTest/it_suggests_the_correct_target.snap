@@ -200,6 +200,14 @@
         "Origination-liberty-commercial": "Customer"
     },
     {
+        "Brokerage-lumi-consumer": "Customer",
+        "Brokerage-lumi-commercial": "Customer"
+    },
+    {
+        "Origination-lumi-consumer": "Customer",
+        "Origination-lumi-commercial": "Customer"
+    },
+    {
         "Brokerage-macquarie-consumer": "Customer",
         "Brokerage-macquarie-commercial": "Lender"
     },

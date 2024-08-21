@@ -784,5 +784,17 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialLending,
             ],
         ],
+        [
+            'name' => 'Lumi',
+            'slug' => Enums\LenderSlug::Lumi->value,
+            'logo' => 'lender-logo-lumi',
+            'business_name' => ' LUMI FINANCIAL MANAGEMENT PTY LIMITED',
+            'website_url' => 'www.lumi.com.au',
+            'address' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialUnsecured,
+            ],
+            'active' => true,
+        ],
     ];
 }
