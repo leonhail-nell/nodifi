@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ApplicationForms\CommercialAsset\PrimaryBorrower\Controllers;
+namespace App\ApplicationForms\CommercialAsset\PrimaryBorrower\Http\Controllers;
 
 use App\ApplicationForms\Data\Responses\BusinessData;
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryBorrower;

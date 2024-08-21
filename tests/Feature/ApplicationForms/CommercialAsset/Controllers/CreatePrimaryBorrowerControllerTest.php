@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\CommercialAsset\Controllers;
 
-use App\ApplicationForms\CommercialAsset\PrimaryBorrower\Controllers\CreatePrimaryBorrowerController;
+use App\ApplicationForms\CommercialAsset\PrimaryBorrower\Http\Controllers\CreatePrimaryBorrowerController;
 use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;

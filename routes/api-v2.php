@@ -6,8 +6,8 @@ use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabi
 use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\InvestmentPropertyAsset;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\OwnerOccupiedPropertyAsset;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
-use App\ApplicationForms\CommercialAsset\PrimaryBorrower\Controllers\CreatePrimaryBorrowerController;
-use App\ApplicationForms\CommercialAsset\PrimaryBorrower\Controllers\GetPrimaryBorrowerController;
+use App\ApplicationForms\CommercialAsset\EntityStructure\Http\Controllers as CommercialAssetEntityStructure;
+use App\ApplicationForms\CommercialAsset\PrimaryBorrower\Http\Controllers as CommercialAssetPrimaryBorrower;
 use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
 use App\ApplicationForms\Enquiry\Controllers as Enquiry;
@@ -148,8 +148,12 @@ Route::middleware([
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('commercial-asset')->name('commercial-asset.')->group(function () {
                     Route::prefix('primary-borrower')->name('primary-borrower.')->group(function () {
-                        Route::get('/', GetPrimaryBorrowerController::class)->name('index');
-                        Route::post('/', CreatePrimaryBorrowerController::class)->name('store');
+                        Route::get('/', CommercialAssetPrimaryBorrower\GetPrimaryBorrowerController::class)->name('index');
+                        Route::post('/', CommercialAssetPrimaryBorrower\CreatePrimaryBorrowerController::class)->name('store');
+                    });
+
+                    Route::prefix('entity-structure')->name('entity-structure.')->group(function () {
+                        Route::get('/', CommercialAssetEntityStructure\GetRoleTreeController::class)->name('index');
                     });
                 });
 

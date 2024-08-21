@@ -1,5 +1,5 @@
 import { ApplicationErrorBoundary } from '@/components';
-import { AddPrimaryBorrower } from '@/pages';
+import { AddPrimaryBorrower, EntityStructure, EntityStructureAddPerson } from '@/pages';
 import { Navigate, RouteObject } from 'react-router-dom';
 
 export const commercialAssetRoutes = (): RouteObject[] => {
@@ -21,7 +21,7 @@ export const commercialAssetRoutes = (): RouteObject[] => {
           children: [
             {
               index: true,
-              element: <>role tree</>,
+              element: <EntityStructure />,
             },
             {
               path: 'business/create',
@@ -34,6 +34,24 @@ export const commercialAssetRoutes = (): RouteObject[] => {
             {
               path: ':node',
               children: [
+                {
+                  path: 'person',
+                  children: [
+                    {
+                      path: 'create',
+                      element: <EntityStructureAddPerson />,
+                    },
+                  ],
+                },
+                {
+                  path: 'business',
+                  children: [
+                    {
+                      path: 'create',
+                      element: <>add business</>,
+                    },
+                  ],
+                },
                 {
                   path: 'details',
                   element: <>details</>,
