@@ -41,7 +41,6 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
             'Email__c' => $this->introducer->defaultGroup->referralAgreementExecutors()->first()->email,
             'Phone' => $this->introducer->defaultGroup->referralAgreementExecutors()->first()->phone,
             'BusinessName__c' => $this->introducer->defaultGroup->name,
-            'BillingState' => $this->introducer->defaultGroup->state,
             'IsIntroducer__c' => true,
             'NodifiID__c' => $this->introducer->defaultGroup->id,
         ];
@@ -66,7 +65,6 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
             'LastName' => $this->introducer->last_name,
             'MobilePhone' => $this->introducer->phone,
             'Email' => $this->introducer->email,
-            'OtherState' => $this->introducer->state,
             'AccountId' => $this->introducer->AccountId,
             'IsIntroducer__c' => true,
             'NodifiID__c' => $this->introducer->id,

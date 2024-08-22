@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Tests\Feature\NodifiCrm;
+
 use App\Enums\Crm;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
