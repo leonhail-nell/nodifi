@@ -8,6 +8,6 @@
 
     <p>Hi {{ $firstName }}.</p> 
 
-    <p>A new referral agreement with {{ $groupName }} has been created. You can view the details of the agreement within Nodifi CRM.</p>
+    <p>A new referral agreement with {{ $groupName }} has been created. You can view the details of the agreement within NodifiCRM.</p>
 </div>
 @endsection
