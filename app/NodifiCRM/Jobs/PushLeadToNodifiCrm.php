@@ -11,7 +11,6 @@ use App\Nodifi\Enum\Values\Form;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 
@@ -70,7 +69,8 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
         // Some forms are always for a specific owner, so we set it, otherwise Salesforce handles the distribution.
         if ($this->lead->form->isNodifiCX() || $this->lead->form->isEmbr()) {
-            $data = array_filter(Arr::add($data, 'OwnerId', $ownerId));
+            $data['OwnerId'] = $ownerId;
+            $data['Direct_Allocation__c'] = true;
         }
 
         try {

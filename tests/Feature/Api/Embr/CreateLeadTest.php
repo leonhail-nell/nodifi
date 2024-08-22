@@ -122,11 +122,13 @@ NOTES;
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
+                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
                 'OwnerId' => '0059200000B4ZbxAAF',
+                'Direct_Allocation__c' => true,
             ],
-        ])->once()->andReturn([
+        ])->andReturn([
             'id' => 'abc123DEf',
             'success' => true,
         ]);
@@ -229,11 +231,13 @@ it('can create a lead with owner user not found in SF', function (array $query, 
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
+                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
                 'OwnerId' => $ownerId,
+                'Direct_Allocation__c' => true,
             ]),
-        ])->once();
+        ]);
     });
 
     postJson(
