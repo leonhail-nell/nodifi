@@ -38,7 +38,8 @@ final class AdditionalPayment extends Data
             period: $data['period'],
             date: rescue(
                 callback: fn () => Date::createFromFormat('d/m/Y', $data['date']),
-                rescue: fn () => Date::parse($data['date'])
+                rescue: fn () => Date::parse($data['date']),
+                report: false
             ),
             amount: Money::make($data['paymentAmount'] ?? 0),
             plusRegularPayment: $data['plusRegularPayment'] ?? false,

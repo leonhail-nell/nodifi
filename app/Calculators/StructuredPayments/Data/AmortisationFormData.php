@@ -57,6 +57,7 @@ class AmortisationFormData extends CalculatorInput
             estimatedSettlementDate: rescue(
                 callback: fn () => Date::createFromFormat('d/m/Y', $estimatedSettlementDate),
                 rescue: fn () => Date::parse($estimatedSettlementDate),
+                report: false,
             ),
             purchaseAmountExGst: $input['purchaseAmountExGst'] ?? '0.00',
             isGstExempt: (bool) ($input['isGstExempt'] ?? ''),

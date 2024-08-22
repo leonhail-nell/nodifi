@@ -28,6 +28,7 @@ class ScheduledPayment extends Data
             date: rescue(
                 callback: fn () => Date::createFromFormat('d/m/Y', $date),
                 rescue: fn () => Date::parse($date),
+                report: false,
             ),
             paymentAmount: $payment['paymentAmount'] ?? '0.00',
             plusRegularPayment: (bool) ($payment['plusRegularPayment'] ?? ''),
