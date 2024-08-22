@@ -59,7 +59,7 @@ describe('it can process subscriptions from mycrm', function () {
     });
 
     it('creates a user', function () {
-        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        $group = Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
 
         $data = test()->fixture('mycrm/subscription/package');
 
@@ -70,6 +70,8 @@ describe('it can process subscriptions from mycrm', function () {
         expect(User::firstWhere('mycrm_id', '7018590'))
             ->not()->toBeNull()
             ->groups->count()->toBe(1)
+            ->default_group_id->toBe($group->id)
+            ->active->toBe(1)
             ->hasRole(RoleName::Registered)->toBeTrue()
             ->hasRole(RoleName::GroupAppManager)->toBeTrue()
             ->userSetting->b2b->toBe(1)

@@ -41,8 +41,8 @@ final readonly class Business
             discountLock: $business['discountLock'],
             loanMarket: $business['loanMarket'],
             enterpriseId: $business['enterpriseId'],
-            phone: $business['phone'],
-            email: $business['email'],
+            phone: $business['phone'] ?? null,
+            email: $business['email'] ?? null,
         );
     }
 }

@@ -20,7 +20,7 @@ final readonly class CreateOrUpdateUserFromSubscription
 
         throw_unless($group, new RuntimeException("Nodifi Group with MyCRM ID {$subscription->business->inboundPartnerId} does not exist."));
 
-        $user = $this->ensureUserExists($subscription);
+        $user = $this->ensureUserExists($group, $subscription);
 
         $this->ensureUserHasNecessaryRoles($user, $group, $subscription);
         $this->ensureUserSettingsExist($user, $subscription);
@@ -28,11 +28,11 @@ final readonly class CreateOrUpdateUserFromSubscription
         $user->save();
     }
 
-    private function ensureUserExists(Subscription $subscription): User
+    private function ensureUserExists(Group $group, Subscription $subscription): User
     {
         $user = $subscription->user;
 
-        return User::updateOrCreate(['mycrm_id' => $subscription->user->partnerRefNumber], [
+        return tap(User::updateOrCreate(['mycrm_id' => $subscription->user->partnerRefNumber], [
             'first_name' => $user->firstName,
             'last_name' => $user->lastName,
             'email' => $user->email,
@@ -41,7 +41,8 @@ final readonly class CreateOrUpdateUserFromSubscription
             'preferred_name' => $user->preferredName,
             'broker_manager' => $user->brokerManager,
             'birthday' => $user->birthDate,
-        ]);
+            'active' => 1,
+        ]), fn (User $user) => $user->defaultGroup()->associate($group));
     }
 
     private function ensureUserHasNecessaryRoles(User $user, Group $group, Subscription $subscription): void

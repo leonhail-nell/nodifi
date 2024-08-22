@@ -74,6 +74,8 @@ class SalesforceAccountProvisionService extends Service
             });
         } catch (Exception $e) {
             $message = 'Failed to provision '.$e->getMessage();
+
+            Log::error("Salesforce Account Provision Service Error : {$message}");
         } finally {
             $this->responseData[]['data'] = [
                 'salesforce-user-id' => '',
