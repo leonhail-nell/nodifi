@@ -96,6 +96,10 @@ class LoanSpecificDetailsRequest extends FormRequest
                 'date_format:Y-m-d',
                 'nullable',
             ],
+            'actual_lender_rebate' => [
+                'numeric',
+                'nullable',
+            ],
         ];
     }
 }

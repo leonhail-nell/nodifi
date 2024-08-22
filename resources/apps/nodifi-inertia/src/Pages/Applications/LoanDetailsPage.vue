@@ -237,9 +237,13 @@ const LoanAmount = computed(() => ({
             <p class="text-3xl font-bold">Loan Specific Details</p>
 
             <div class="flex flex-row gap-2">
-              <Button label="Edit" @click="showDetailsForm = true" />
+              <Button label="Edit" @click="showDetailsForm = true" :disabled="application.status === 'Closed - Won'" />
 
-              <Button label="Loan Calculator" @click="handleClickLoanCalculator" />
+              <Button
+                label="Loan Calculator"
+                @click="handleClickLoanCalculator"
+                :disabled="application.status === 'Closed - Won'"
+              />
             </div>
           </div>
         </div>

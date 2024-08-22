@@ -93,6 +93,7 @@ const form = reactive({
   bank_fees_financed: props.loan.bankFeesFinanced,
   notes: props.application.notes,
   actual_early_payout_date: props.application.actualEarlyPayoutDate,
+  actual_lender_rebate: Number(props.loan.actualLenderRebate.value),
 });
 
 const v = useVuelidate(
@@ -425,9 +426,9 @@ onMounted(async () => {
     </div>
 
     <p class="text-xl font-bold">Fees</p>
-    <div class="mb-4 mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="mb-4 mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div class="flex flex-row items-center justify-between">
-        <p class="w-[150px] flex-grow text-sm font-bold leading-6">Origination Fee</p>
+        <p class="w-full flex-grow text-sm font-bold leading-6">Origination Fee</p>
         <div class="relative mr-4 flex flex-col">
           <InputNumber
             v-model="form.actual_broker_fee"
@@ -445,7 +446,7 @@ onMounted(async () => {
             v.actual_broker_fee.$errors[0]?.$message || '&nbsp;'
           }}</small>
         </div>
-        <div class="flex flex-grow flex-row">
+        <div class="flex w-full flex-grow flex-row">
           <Checkbox
             class="mr-2"
             @update:model-value="(value: boolean) => (form.origination_fee_financed = value)"
@@ -461,13 +462,30 @@ onMounted(async () => {
           <label for="origination_fee_financed" class="cursor-pointer leading-6">Financed</label>
         </div>
       </div>
+
+      <div class="flex flex-row items-center justify-between">
+        <p class="w-full flex-grow text-sm font-bold leading-6">Lender Rebate</p>
+        <div class="relative mr-4 flex flex-col">
+          <InputNumber
+            v-model="form.actual_lender_rebate"
+            type="text"
+            mode="currency"
+            currency="AUD"
+            locale="en-AU"
+            placeholder="Lender Rebate"
+            :max="10000000"
+            :min="0"
+          />
+        </div>
+        <div class="flex w-full flex-grow flex-row"></div>
+      </div>
     </div>
 
     <div class="my-2 h-px w-full bg-gray-200"></div>
 
-    <div class="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+    <div class="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div class="flex flex-row items-center justify-between">
-        <p class="w-[150px] flex-grow text-sm font-bold leading-6">Establishment Fee</p>
+        <p class="w-full flex-grow text-sm font-bold leading-6">Establishment Fee</p>
         <div class="relative mr-4 flex flex-col">
           <InputNumber
             v-model="form.actual_bank_fees"
@@ -485,7 +503,7 @@ onMounted(async () => {
             v.actual_bank_fees.$errors[0]?.$message || '&nbsp;'
           }}</small>
         </div>
-        <div class="flex flex-grow flex-row">
+        <div class="flex w-full flex-grow flex-row">
           <Checkbox
             class="mr-2"
             @update:model-value="(value: boolean) => (form.bank_fees_financed = value)"
@@ -503,7 +521,7 @@ onMounted(async () => {
       </div>
 
       <div class="flex flex-row items-center justify-between">
-        <p class="w-[150px] flex-grow text-sm font-bold leading-6">Risk Fee</p>
+        <p class="w-full flex-grow text-sm font-bold leading-6">Risk Fee</p>
         <div class="relative mr-4 flex flex-col">
           <InputNumber
             v-model="form.actual_risk_fee"
@@ -521,7 +539,7 @@ onMounted(async () => {
             v.actual_risk_fee.$errors[0]?.$message || '&nbsp;'
           }}</small>
         </div>
-        <div class="flex flex-grow flex-row">
+        <div class="flex w-full flex-grow flex-row">
           <Checkbox
             class="mr-2"
             @update:model-value="(value: boolean) => (form.risk_fee_financed = value)"
@@ -541,9 +559,9 @@ onMounted(async () => {
 
     <div class="my-4 h-px w-full bg-gray-200"></div>
 
-    <div class="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+    <div class="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div v-if="!isPersonalOrBusiness" class="flex flex-row items-center justify-between">
-        <p class="w-[150px] flex-grow text-sm font-bold leading-6">PPSR Fee</p>
+        <p class="w-full flex-grow text-sm font-bold leading-6">PPSR Fee</p>
         <div class="relative mr-4 flex flex-col">
           <InputNumber
             v-model="form.actual_ppsr_fee"
@@ -557,7 +575,7 @@ onMounted(async () => {
             :min="0"
           />
         </div>
-        <div class="flex flex-grow flex-row">
+        <div class="flex w-full flex-grow flex-row">
           <Checkbox
             class="mr-2"
             @update:model-value="(value: boolean) => (form.ppsr_fee_financed = value)"
@@ -574,7 +592,7 @@ onMounted(async () => {
         </div>
       </div>
       <div class="flex flex-row items-center justify-between">
-        <p class="w-[150px] flex-grow text-sm font-bold leading-6">Other Bank Fees</p>
+        <p class="w-full flex-grow text-sm font-bold leading-6">Other Bank Fees</p>
         <div class="relative mr-4 flex flex-col">
           <InputNumber
             v-model="form.actual_other_bank_fees"
@@ -586,7 +604,7 @@ onMounted(async () => {
             :min="0"
           />
         </div>
-        <div class="flex flex-grow flex-row">
+        <div class="flex w-full flex-grow flex-row">
           <Checkbox
             class="mr-2"
             @update:model-value="(value: boolean) => (form.other_bank_fees_financed = value)"
@@ -606,7 +624,7 @@ onMounted(async () => {
 
     <div class="my-4 h-px w-full bg-gray-200"></div>
 
-    <div class="mb-4 mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+    <div class="mb-4 mt-4 grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div class="flex flex-row items-center justify-between">
         <p class="text-md font-bold">Total Financed Fees:</p>
         <p class="text-right text-lg font-bold">{{ totalFinancedFees }}</p>

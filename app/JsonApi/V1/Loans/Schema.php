@@ -3,10 +3,18 @@
 namespace App\JsonApi\V1\Loans;
 
 use App\JsonApi\V1\BaseSchema;
+use Illuminate\Support\Arr;
 
 class Schema extends BaseSchema
 {
     protected $resourceType = 'loans';
+
+    public function getAttributes($resource)
+    {
+        return Arr::except(parent::getAttributes($resource), [
+            'actual-lender-rebate',
+        ]);
+    }
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {

@@ -56,6 +56,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataInt64(name: 'partner_split', source: 'actual_term_months', computed: true),
     LodataDouble(name: 'risk_fee', source: 'actual_risk_fee', computed: true),
     LodataDouble(name: 'ppsr_fee', source: 'actual_ppsr_fee', computed: true),
+    LodataDouble(name: 'lender_rebate', source: 'actual_lender_rebate', computed: true),
     LodataDateTimeOffset(name: 'actual_early_payout_date', source: 'actual_early_payout_date', computed: true),
     LodataDouble(name: 'payout_quote', source: 'payout_quote'),
     LodataDateTimeOffset(name: 'payout_expiry', source: 'payout_expiry'),
@@ -152,6 +153,7 @@ class Application extends NodifiApplication
             'actual_partner_split',
             'actual_risk_fee',
             'actual_ppsr_fee',
+            'actual_lender_rebate',
             'payout_quote',
             'payout_expiry',
             'actual_payout_amount',
@@ -160,8 +162,7 @@ class Application extends NodifiApplication
             'risk_fee_financed',
             'ppsr_fee_financed',
             'other_bank_fees_financed',
-        ])
-        ) {
+        ])) {
             return $this->loan?->getAttribute($key);
         }
 
@@ -250,7 +251,8 @@ class Application extends NodifiApplication
                     $payment->period,
                     $payment->date->format('d/m/Y'),
                     $payment->amount->toDollars(),
-                ]))->implode(PHP_EOL) ?: '',
+                ])
+            )->implode(PHP_EOL) ?: '',
         );
     }
 }

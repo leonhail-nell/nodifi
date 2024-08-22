@@ -49,6 +49,7 @@ class LoanSpecificDetails
             'ppsr_fee_financed',
             'other_bank_fees_financed',
             'bank_fees_financed',
+            'actual_lender_rebate',
         ]))->reject(fn ($data) => is_null($data))->toArray())->save();
     }
 }

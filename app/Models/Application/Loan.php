@@ -123,6 +123,7 @@ class Loan extends Model
         'ppsr_fee_financed',
         'other_bank_fees_financed',
         'bank_fees_financed',
+        'actual_lender_rebate',
     ];
 
     /**
@@ -215,6 +216,7 @@ class Loan extends Model
         'ppsr_fee_financed' => 'string',
         'other_bank_fees_financed' => 'string',
         'bank_fees_financed' => 'string',
+        'actual_lender_rebate' => 'double',
     ];
 
     public static function foreignKeyName()

@@ -55,6 +55,7 @@ class Factory extends BaseFactory<App.Data.Applications.LoanData> {
       ppsrFeeFinanced: faker.datatype.boolean(),
       otherBankFeesFinanced: faker.datatype.boolean(),
       bankFeesFinanced: faker.datatype.boolean(),
+      actualLenderRebate: MoneyDataFactory.create(),
     };
   }
 
