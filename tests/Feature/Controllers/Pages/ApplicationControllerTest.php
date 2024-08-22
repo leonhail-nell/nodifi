@@ -371,6 +371,26 @@ it('renders application edit page', function () {
         );
 });
 
+it('renders application lender submisson  flow', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->draft()
+        ->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.lender', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ApplicationPage')
+                ->where('guid', $application->guid)
+                ->has('nodifiCloudAccessToken')
+                ->has('lender')
+        );
+});
+
 dataset('listDataProvider', function () {
     yield 'Drafts' => [
         'inertia.applications.drafts',

@@ -6,6 +6,7 @@ namespace App\Actions\Applications;
 
 use App\Http\Requests\Pages\Applications\LoanSpecificDetailsRequest;
 use App\Models\Application\Application;
+use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Concerns\Makeable;
 
 class LoanSpecificDetails
@@ -19,6 +20,8 @@ class LoanSpecificDetails
             'actual_early_payout_date' => $request->input('actual_early_payout_date'),
         ]);
 
+        $lenderQuoteAlgorithm = LenderQuoteAlgorithm::where('lender_id', $request->integer('actual_lender_id'))->first();
+
         $application->loan->forceFill(collect($request->only([
             'actual_lender_id',
             'actual_lender_reference',
@@ -28,7 +31,6 @@ class LoanSpecificDetails
             'actual_broker_commission_inc_gst',
             'actual_base_rate',
             'actual_lender_fees',
-            'actual_lender_id',
             'actual_payment_frequency',
             'actual_payment_terms',
             'actual_monthly_payments',
@@ -51,5 +53,10 @@ class LoanSpecificDetails
             'bank_fees_financed',
             'actual_lender_rebate',
         ]))->reject(fn ($data) => is_null($data))->toArray())->save();
+
+        $application->loan->update([
+            'actual_lender_quote_algorithm_slug' => $lenderQuoteAlgorithm->slug,
+            'selected_lender_quote_algorithm_slug' => $lenderQuoteAlgorithm->slug,
+        ]);
     }
 }

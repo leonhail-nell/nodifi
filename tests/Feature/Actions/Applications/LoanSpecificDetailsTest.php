@@ -42,3 +42,14 @@ it('allows saving of 0$ origination fee', function (): void {
 
     expect($loan->refresh()->actual_broker_fee)->toEqual(0);
 });
+
+it('saves selected lender algorithm slug using actual lender_id from payload', function (): void {
+    $loan = Loan::factory()->consumerIndividual()->withApplication()->create(['selected_lender_quote_algorithm_slug' => null]);
+
+    expect($loan->selected_lender_quote_algorithm_slug)->toBe(null);
+
+    LoanSpecificDetails::make()->__invoke($loan->application, $this->request);
+
+    expect($loan->refresh()->selected_lender_quote_algorithm_slug)->toBe('nod-asset-angle');
+    expect($loan->refresh()->actual_lender_quote_algorithm_slug)->toBe('nod-asset-angle');
+});

@@ -198,6 +198,7 @@ const LoanAmount = computed(() => ({
       </div>
       <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">
         <Logo
+          :key="application.loan.lender?.slug"
           v-if="application.loan.lender?.slug"
           :logo="application.loan.lender?.slug as LogoType"
           class="mb-2 w-1/4"

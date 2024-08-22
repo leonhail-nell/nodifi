@@ -12,6 +12,7 @@ use App\Actions\Users\GetAccessibleUsers;
 use App\Box\Box;
 use App\Box\Enums\BoxScope;
 use App\Box\Jobs\CreateFoldersForApplication;
+use App\Concerns\GeneratesTokens;
 use App\Data\Applications\ApplicationData;
 use App\Data\Applications\AssetData;
 use App\Data\Applications\ExpenseData;
@@ -35,12 +36,15 @@ use App\Http\Requests\Pages\Applications\ListSubmissionsRequest;
 use App\Http\Requests\Pages\Applications\RolesPageRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Services\LenderFlowService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
 class ApplicationController extends Controller
 {
+    use GeneratesTokens;
+
     public function show(Application $application, Request $request)
     {
         return redirect()->route('inertia.applications.loan-details', ['application' => $application, 'embed' => $request->get('embed')]);
@@ -49,8 +53,25 @@ class ApplicationController extends Controller
     public function edit(Request $request, Application $application)
     {
         return Inertia::render('Applications/ApplicationPage', [
-            'nodifiCloudAccessToken' => $request->user()->createToken('embed')->accessToken,
+            ...$this->generateStatelessTokenForIFrameEmbed(),
             'guid' => $application->guid,
+        ]);
+    }
+
+    public function lenderFlow(Request $request, Application $application)
+    {
+        LenderFlowService::$routeName = 'lender-flow';
+
+        $service = new LenderFlowService([
+            'application' => $application->guid,
+        ], false);
+
+        $service->run();
+
+        return Inertia::render('Applications/ApplicationPage', [
+            ...$this->generateStatelessTokenForIFrameEmbed(),
+            'guid' => $application->guid,
+            'lender' => $service->responseData['flow'] ?? null,
         ]);
     }
 

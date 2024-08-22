@@ -42,7 +42,7 @@ export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof Rou
   Invite: 'inertia.applications.invite',
   Edit: 'inertia.applications.edit',
   SubmitToHub: 'inertia.applications.submit',
-  SubmitToLender: 'inertia.applications.submit',
+  SubmitToLender: 'inertia.applications.lender',
   Roles: 'inertia.applications.roles',
   People: 'inertia.applications.people',
   AssetsLiabilities: 'inertia.applications.assets',

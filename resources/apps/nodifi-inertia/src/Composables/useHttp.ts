@@ -24,6 +24,7 @@ export function useHttp(): {
   getAccessibleGroups: (user?: string, filter?: string) => Promise<App.Data.Groups.GroupListData[]>;
   getApplicationStatuses: () => Promise<App.Data.Applications.ApplicationStatusData>;
   getLenders: () => Promise<App.Data.LenderData[]>;
+  getLenderFlow: (guid: string) => Promise<{ message?: string; flow?: string }>;
   getApplicationPrivacy: (guid: string) => Promise<{ message: string }>;
   sendPrivacyDisclosure: (
     application: string,
@@ -81,6 +82,10 @@ export function useHttp(): {
     return await http.post(route('api.v2.run-service', { serviceName: 'make-file' }), payload);
   };
 
+  const getLenderFlow = async (guid: string) => {
+    return (await http.post(route('api.v2.run-service', { serviceName: 'lender-flow' }), { application: guid })).data;
+  };
+
   return {
     http,
     getAccessibleUsers,
@@ -89,6 +94,7 @@ export function useHttp(): {
     getApplicationPrivacy,
     sendPrivacyDisclosure,
     getLenders,
+    getLenderFlow,
     printApplication,
   };
 }

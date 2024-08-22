@@ -13,13 +13,14 @@ import Dropdown from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
 import SplitButton from 'primevue/splitbutton';
 import { useToast } from 'primevue/usetoast';
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 
 interface ButtonProps {
   label: string;
   route: string;
   callback: () => void;
   disabled?: boolean;
+  loading?: boolean;
   tooltip?: string;
 }
 
@@ -27,6 +28,7 @@ const toast = useToast();
 
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
+    loan?: App.Data.Applications.LoanData;
     people: Array<App.Data.Applications.PersonData>;
   };
 }>();
@@ -53,7 +55,8 @@ const statusOptions = ref([
 ]);
 const selectedPersonId = ref(props.application.people?.[DEFAULT_INDEX]?.id);
 
-const { getApplicationStatuses, getApplicationPrivacy, sendPrivacyDisclosure, printApplication } = useHttp();
+const { getApplicationStatuses, getLenderFlow, getApplicationPrivacy, sendPrivacyDisclosure, printApplication } =
+  useHttp();
 
 const form = reactive({
   email: '',
@@ -97,20 +100,20 @@ const selectedPersonData = computed(() => {
   return props.application.people.find((p) => p.id === selectedPersonId.value);
 });
 
-const ApplicationActionMap: Record<string, ButtonProps> = {
+const ApplicationActionMap: Record<string, ButtonProps> = reactive({
   [ApplicationActions.SubmitToLender]: {
     label: ApplicationPages.SubmitToLender,
     route: ApplicationInertia.SubmitToLender,
     callback: () => {},
     disabled: true,
-    tooltip: 'Coming Soon',
+    loading: true,
   },
   [ApplicationActions.Edit]: {
     label: ApplicationPages.Edit,
     route: ApplicationInertia.Edit,
     callback: () => router.visit(route(ApplicationInertia.Edit, { application: props.application.guid })),
   },
-};
+});
 
 const ApplicationMoreActionsMap = ref([
   {
@@ -204,9 +207,40 @@ async function handlePrintApplication() {
   showPrintApplicationModal.value = false;
 }
 
+async function toggleLenderSubmitButton() {
+  if (
+    ApplicationActionMap[ApplicationActions.SubmitToLender]?.loading &&
+    ApplicationActionMap[ApplicationActions.SubmitToLender]?.disabled
+  ) {
+    ApplicationActionMap[ApplicationActions.SubmitToLender]!.loading = true;
+    ApplicationActionMap[ApplicationActions.SubmitToLender]!.disabled = true;
+  }
+
+  const lenderFlow = await getLenderFlow(props.application.guid);
+
+  ApplicationActionMap[ApplicationActions.SubmitToLender] = {
+    label: ApplicationPages.SubmitToLender,
+    route: ApplicationInertia.SubmitToLender,
+    callback: () =>
+      router.visit(
+        route(ApplicationInertia.SubmitToLender, {
+          application: props.application.guid,
+        })
+      ),
+    disabled: !lenderFlow?.flow,
+    tooltip: !lenderFlow?.flow ? 'Please input credentials into user settings to use this integration' : undefined,
+  };
+}
+
+watch(
+  () => props.application?.loan?.lender,
+  async () => await toggleLenderSubmitButton()
+);
+
 onMounted(async () => {
   const response = await getApplicationStatuses();
   statusMap.value = response;
+
   const privacy = await getApplicationPrivacy(props.application.guid);
 
   ApplicationMoreActionsMap.value = ApplicationMoreActionsMap.value.map((action) => {
@@ -217,6 +251,7 @@ onMounted(async () => {
         command: () => (showSendPrivacyModal.value = true),
       };
     }
+
     if (action.label === ApplicationPages.SendPrivacyCommercial) {
       return {
         label: ApplicationPages.SendPrivacyCommercial,
@@ -226,6 +261,8 @@ onMounted(async () => {
     }
     return action;
   });
+
+  await toggleLenderSubmitButton();
 });
 </script>
 
@@ -239,6 +276,7 @@ onMounted(async () => {
           :label="ApplicationActionMap[action]?.label"
           @click="ApplicationActionMap[action]?.callback"
           :disabled="ApplicationActionMap[action]?.disabled"
+          :loading="ApplicationActionMap[action]?.loading"
         />
       </div>
     </template>
