@@ -14,7 +14,7 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\postJson;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
 
 it('clones an application when a source is specified on creation', function () {
     $this->actingAs($this->resolveActor('admin'));
@@ -110,9 +110,9 @@ it('returns amortisation data in application response', function () {
         ->assertOk()
         ->tap(function (TestResponse $r) {
             expect(json_decode($r->streamedContent()))
-                ->next_twelve_months_payments->toBe('15392.72')
-                ->loan_repayment->toBe('1217.52')
-                ->remaining_loan_balance->toBe('86116.16')
+                ->next_twelve_months_payments->toBe('15279.86')
+                ->loan_repayment->toBe('1207.26')
+                ->remaining_loan_balance->toBe('84313.82')
                 ->structured_loan_payments->toBe(<<<'TEXT'
 Payment 25 (19/09/2026) - $2,000.00
 Payment 36 (19/08/2027) - $1,500.00

@@ -214,12 +214,14 @@ describe(BalancedAmortisationCalculator::class, function () {
         expect($calculator->balancedPayment)->toEqual(Money::make(1_079.52));
 
         expect($calculator->schedule)
+            ->get(0)->amount->toEqual(Money::make(2_000))
+            ->get(0)->runningBalance->toEqual(Money::make(80_532.64))
             ->get(2)->amount->toEqual(Money::make(2_000))
-            ->get(2)->runningBalance->toEqual(Money::make(78_532.64))
+            ->get(2)->runningBalance->toEqual(Money::make(77_453.12))
             ->get(5)->amount->toEqual(Money::make(6_079.52))
-            ->get(5)->runningBalance->toEqual(Money::make(70_294.08))
+            ->get(5)->runningBalance->toEqual(Money::make(69_214.56))
             ->get(8)->amount->toEqual(Money::make(2_000))
-            ->get(8)->runningBalance->toEqual(Money::make(66_135.04));
+            ->get(8)->runningBalance->toEqual(Money::make(65_055.52));
     });
 
     it('calculates additional payments in arrears', function () {
@@ -255,15 +257,17 @@ describe(BalancedAmortisationCalculator::class, function () {
             input: $input,
         );
 
-        expect($calculator->balancedPayment)->toEqual(Money::make(1_099.20));
+        expect($calculator->balancedPayment)->toEqual(Money::make(1_088.86));
 
         expect($calculator->schedule)
+            ->get(0)->amount->toEqual(Money::make(2_000))
+            ->get(0)->runningBalance->toEqual(Money::make(81_065.02))
             ->get(2)->amount->toEqual(Money::make(2_000))
-            ->get(2)->runningBalance->toEqual(Money::make(79_654.40))
-            ->get(5)->amount->toEqual(Money::make(6_099.20))
-            ->get(5)->runningBalance->toEqual(Money::make(71_356.80))
+            ->get(2)->runningBalance->toEqual(Money::make(77_976.16))
+            ->get(5)->amount->toEqual(Money::make(6_088.86))
+            ->get(5)->runningBalance->toEqual(Money::make(69_709.58))
             ->get(8)->amount->toEqual(Money::make(2_000))
-            ->get(8)->runningBalance->toEqual(Money::make(67_158.40));
+            ->get(8)->runningBalance->toEqual(Money::make(65_531.86));
     });
 
     it('supports zero dollar additional payments', function () {
@@ -302,18 +306,18 @@ describe(BalancedAmortisationCalculator::class, function () {
         );
 
         expect($calculator)
-            ->totalAmountPayable->toEqual(Money::make(83_733.98))
+            ->totalAmountPayable->toEqual(Money::make(82_531.67))
             ->balancedPayment->toEqual(Money::make(1_202.31));
 
         expect($calculator->schedule)
             ->get(0)->amount->toEqual(Money::make(2_000))
-            ->get(0)->runningBalance->toEqual(Money::make(81_733.98))
+            ->get(0)->runningBalance->toEqual(Money::make(80_531.67))
             ->get(2)->amount->toEqual(Money::make(0))
-            ->get(2)->runningBalance->toEqual(Money::make(80_531.67))
+            ->get(2)->runningBalance->toEqual(Money::make(79_329.36))
             ->get(5)->amount->toEqual(Money::make(1_202.31))
-            ->get(5)->runningBalance->toEqual(Money::make(76_924.74))
+            ->get(5)->runningBalance->toEqual(Money::make(75_722.43))
             ->get(8)->amount->toEqual(Money::make(3_202.31))
-            ->get(8)->runningBalance->toEqual(Money::make(71_317.81));
+            ->get(8)->runningBalance->toEqual(Money::make(70_115.50));
     });
 
     it('uses the correct amortisation strategy for arrears payments', function () {

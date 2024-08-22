@@ -6,7 +6,9 @@ namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
+use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use MathPHP\Finance;
 use MathPHP\NumericalAnalysis\RootFinding\NewtonsMethod;
 
@@ -18,13 +20,14 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
             input: $this->input,
             balancedPayment: $this->balancePayments(),
         );
+
+        $this->balanceLastPayment();
     }
 
     protected function calculateTotalAmountPayable(): void
     {
         $this->totalAmountPayable = $this->input->balloon->amount
             ->plus($this->balancedPayment->multipliedBy($this->periodCount))
-            ->plus($this->balancedPayment)
             ->plus($this->additionalPayments->reduce(function (Money $carry, AdditionalPayment $additionalPayment) {
                 return $additionalPayment->plusRegularPayment
                     ? $carry->plus($additionalPayment->amount)
@@ -39,6 +42,21 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
 
                 return $carry;
             }, Money::make(0)));
+    }
+
+    /**
+     * The last payment of the schedule should be the balloon amount. Due to Satan himself (rounding)
+     * this doesn't always end up when we balance the schedule with structured payments. To solve
+     * this discrepancy, we calculate the delta of principal payments, and move it to interest.
+     */
+    private function balanceLastPayment(): void
+    {
+        $finalPayment = $this->schedule->last();
+
+        $this->schedule = match (true) {
+            $this->input->paymentTerm->isInAdvance() => $this->balanceLastPaymentInAdvance($finalPayment),
+            $this->input->paymentTerm->isInArrears() => $this->balanceLastPaymentInArrears($finalPayment),
+        };
     }
 
     /**
@@ -73,5 +91,67 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
         );
 
         return is_nan($balancedPayment) ? Money::make($standardPayment) : Money::make($balancedPayment);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>
+     */
+    private function balanceLastPaymentInAdvance(ScheduledPayment $finalPayment): Collection
+    {
+        if ($this->input->balloon->amount->isZero()) {
+            return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
+                period: $finalPayment->period,
+                date: $finalPayment->date,
+                remainingPrincipal: Money::make(0),
+                principal: Money::make(0),
+                interest: Money::make(0),
+                runningBalance: Money::make(0),
+                amount: Money::make(0),
+                additionalPayment: $finalPayment->additionalPayment,
+            )]);
+        }
+
+        $principalPaid = $this->schedule->reduce(function (Money $carry, ScheduledPayment $payment) {
+            return $carry->plus($payment->principal);
+        }, Money::make(0));
+
+        $delta = $this->input->totalFinancedAmount->minus($principalPaid);
+        $interest = $this->input->balloon->amount->minus($finalPayment->principal);
+
+        return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
+            period: $finalPayment->period,
+            date: $finalPayment->date,
+            remainingPrincipal: Money::make(0),
+            principal: $finalPayment->principal->plus($delta),
+            interest: $interest->minus($delta),
+            runningBalance: $finalPayment->runningBalance,
+            amount: $this->input->balloon->amount,
+            additionalPayment: $finalPayment->additionalPayment,
+        )]);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>
+     */
+    private function balanceLastPaymentInArrears(ScheduledPayment $finalPayment): Collection
+    {
+        $principalPaid = $this->schedule->reduce(function (Money $carry, ScheduledPayment $payment) {
+            return $carry->plus($payment->principal);
+        }, Money::make(0));
+
+        $delta = $this->input->totalFinancedAmount
+            ->minus($this->input->balloon->amount)
+            ->minus($principalPaid);
+
+        return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
+            period: $finalPayment->period,
+            date: $finalPayment->date,
+            remainingPrincipal: $this->input->balloon->amount,
+            principal: $finalPayment->principal->plus($delta),
+            interest: $finalPayment->interest->minus($delta),
+            runningBalance: $finalPayment->runningBalance,
+            amount: $finalPayment->amount,
+            additionalPayment: $finalPayment->additionalPayment,
+        )]);
     }
 }

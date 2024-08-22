@@ -188,8 +188,8 @@ describe('calculating amortisation schedules', function () {
             ->period->toBe(60)
             ->date->toDateString()->toBe('2029-07-24')
             ->remainingPrincipal->toEqual(Money::make(10_000))
-            ->principal->toEqual(Money::make(1_162.27))
-            ->interest->toEqual(Money::make(79.44))
+            ->principal->toEqual(Money::make(1_162.23))
+            ->interest->toEqual(Money::make(79.48))
             ->amount->toEqual(Money::make(11_241.71))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -208,7 +208,7 @@ describe('calculating amortisation schedules', function () {
         expect($calculator->schedule)->toMatchSnapshot();
 
         expect($calculator)
-            ->totalAmountPayable->toEqual(Money::make(83_976.40)) // 83,976.03 in excel, but that seems wrong? precision error...
+            ->totalAmountPayable->toEqual(Money::make(83_976.40))
             ->schedule->toHaveCount(61)
             ->schedule->toContainOnlyInstancesOf(ScheduledPayment::class);
 
@@ -220,7 +220,7 @@ describe('calculating amortisation schedules', function () {
             ->principal->toEqual(Money::make(1_232.94))
             ->interest->toEqual(Money::make(0))
             ->amount->toEqual(Money::make(1_232.94))
-            ->runningBalance->toEqual(Money::make(82_743.46)); // 82,743.09 in excel, but precision/rounding
+            ->runningBalance->toEqual(Money::make(82_743.46));
 
         expect($calculator->schedule->get(1))
             ->toBeInstanceOf(ScheduledPayment::class)
@@ -230,7 +230,7 @@ describe('calculating amortisation schedules', function () {
             ->principal->toEqual(Money::make(764.89))
             ->interest->toEqual(Money::make(468.04))
             ->amount->toEqual(Money::make(1_232.94))
-            ->runningBalance->toEqual(Money::make(81_510.52)); //83,260.78 in excel, but precision/rounding
+            ->runningBalance->toEqual(Money::make(81_510.52));
 
         expect($calculator->schedule->get(59))
             ->toBeInstanceOf(ScheduledPayment::class)
@@ -247,8 +247,8 @@ describe('calculating amortisation schedules', function () {
             ->period->toBe(61)
             ->date->toDateString()->toBe('2029-07-24')
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(9_928.97))
-            ->interest->toEqual(Money::make(71.03))
+            ->principal->toEqual(Money::make(9_929.29))
+            ->interest->toEqual(Money::make(70.71))
             ->amount->toEqual(Money::make(10_000.00))
             ->runningBalance->toEqual(Money::make(0));
     });

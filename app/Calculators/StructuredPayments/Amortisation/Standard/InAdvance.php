@@ -44,12 +44,18 @@ class InAdvance extends Amortise
         $principal = $this->remainingPrincipal;
         $interest = $this->balloon->amount->toRational()->minus($this->remainingPrincipal);
 
+        $principalPaid = $this->schedule->reduce(
+            fn (Money $carry, ScheduledPayment $payment) => $carry->plus($payment->principal),
+            Money::make(0)
+        )->plus($principal->toMoney());
+        $delta = $this->totalFinancedAmount->minus($principalPaid);
+
         return new ScheduledPayment(
             period: $this->currentPeriod,
             date: $paymentDate,
             remainingPrincipal: Money::make(0),
-            principal: $this->remainingPrincipal->toMoney(),
-            interest: $interest->toMoney(),
+            principal: $this->remainingPrincipal->plus($delta)->toMoney(),
+            interest: $interest->minus($delta)->toMoney(),
             runningBalance: Money::make(0),
             amount: $principal->plus($interest)->toMoney(),
         );

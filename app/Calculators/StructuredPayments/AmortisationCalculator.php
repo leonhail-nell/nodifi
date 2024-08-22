@@ -59,8 +59,8 @@ class AmortisationCalculator
         $this->calculateStandardPayment();
         $this->calculateEffectiveRate();
         $this->calculateTotalAmountPayable();
-        $this->calculateAmortisationSchedule();
         $this->calculateLeaseFields();
+        $this->calculateAmortisationSchedule();
     }
 
     public static function fromInput(Input $input): static

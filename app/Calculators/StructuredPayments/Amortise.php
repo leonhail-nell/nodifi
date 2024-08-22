@@ -11,6 +11,7 @@ use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\RationalMoney;
 use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use MathPHP\Finance;
@@ -57,17 +58,22 @@ abstract class Amortise
 
     public static function forCalculator(AmortisationCalculator $calculator): self
     {
+        if ($calculator->hasAdditionalPayments()) {
+            return match (true) {
+                $calculator->input->paymentTerm->isInArrears() => new Balanced\InArrears(
+                    calculator: $calculator,
+                    schedule: (new Standard\InArrears($calculator))->calculate(),
+                    additionalPayments: $calculator->additionalPayments,
+                ),
+                $calculator->input->paymentTerm->isInAdvance() => new Balanced\InAdvance(
+                    calculator: $calculator,
+                    schedule: (new Standard\InAdvance($calculator))->calculate(),
+                    additionalPayments: $calculator->additionalPayments,
+                ),
+            };
+        }
+
         return match (true) {
-            $calculator->hasAdditionalPayments() && $calculator->input->paymentTerm->isInArrears() => new Balanced\InArrears(
-                calculator: $calculator,
-                schedule: (new Standard\InArrears($calculator))->calculate(),
-                additionalPayments: $calculator->additionalPayments,
-            ),
-            $calculator->hasAdditionalPayments() && $calculator->input->paymentTerm->isInAdvance() => new Balanced\InAdvance(
-                calculator: $calculator,
-                schedule: (new Standard\InAdvance($calculator))->calculate(),
-                additionalPayments: $calculator->additionalPayments,
-            ),
             $calculator->input->paymentTerm->isInArrears() => new Standard\InArrears($calculator),
             $calculator->input->paymentTerm->isInAdvance() => new Standard\InAdvance($calculator),
         };
@@ -107,7 +113,7 @@ abstract class Amortise
             rate: $this->interestRatePerPeriod->toFloat(),
             period: $this->currentPeriod,
             periods: $this->calculator->periodCount,
-            present_value: $this->totalFinancedAmount->multipliedBy(-1)->toMoney()->toFloat(),
+            present_value: $this->totalFinancedAmount->toMoney()->negated()->toFloat(),
             future_value: $this->balloon->amount->toFloat(),
             beginning: $this->paymentTerm->isInAdvance(),
         ));
@@ -119,7 +125,7 @@ abstract class Amortise
             rate: $this->interestRatePerPeriod->toFloat(),
             period: $this->currentPeriod,
             periods: $this->calculator->periodCount,
-            present_value: $this->totalFinancedAmount->multipliedBy(-1)->toMoney()->toFloat(),
+            present_value: $this->totalFinancedAmount->multipliedBy(-1, RoundingMode::DOWN)->toMoney()->toFloat(),
             future_value: $this->balloon->amount->toFloat(),
             beginning: $this->paymentTerm->isInAdvance(),
         ));
@@ -128,7 +134,8 @@ abstract class Amortise
     protected function calculateRemainingPrincipal(): RationalMoney
     {
         return $this->remainingPrincipal->multipliedBy(
-            $this->interestRatePerPeriod->plus(1)
+            $this->interestRatePerPeriod->plus(1),
+            RoundingMode::DOWN
         );
     }
 

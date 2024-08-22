@@ -7,6 +7,7 @@ namespace App\Calculators\StructuredPayments\Amortisation\Balanced;
 use App\Calculators\StructuredPayments\AmortiseWithAdditionalPayments;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Money\Money;
+use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
 
 class InArrears extends AmortiseWithAdditionalPayments
@@ -15,12 +16,13 @@ class InArrears extends AmortiseWithAdditionalPayments
     {
         [$additional, $amount] = $this->calculatePaymentAmounts($paymentDate);
 
-        $interest = $this->totalFinancedAmount->multipliedBy($this->interestRatePerPeriod);
+        $interest = $this->totalFinancedAmount->multipliedBy(
+            $this->interestRatePerPeriod,
+            RoundingMode::DOWN,
+        );
         $principal = $amount->toRational()->minus($interest);
 
-        $this->remainingPrincipal = $this->totalFinancedAmount->multipliedBy(
-            $this->interestRatePerPeriod->plus(1)
-        )->minus($principal);
+        $this->remainingPrincipal = $this->totalFinancedAmount->minus($principal);
 
         $this->runningBalance = $this->runningBalance->minus($amount);
 
@@ -43,7 +45,8 @@ class InArrears extends AmortiseWithAdditionalPayments
         $previousPrincipal = $this->remainingPrincipal;
 
         $this->remainingPrincipal = $this->remainingPrincipal->multipliedBy(
-            $this->interestRatePerPeriod->plus(1)
+            $this->interestRatePerPeriod->plus(1),
+            RoundingMode::DOWN
         )->minus($amount);
 
         $principal = $previousPrincipal->minus($this->remainingPrincipal);
@@ -69,7 +72,8 @@ class InArrears extends AmortiseWithAdditionalPayments
         $previousPrincipal = $this->remainingPrincipal;
 
         $this->remainingPrincipal = $this->remainingPrincipal->multipliedBy(
-            $this->interestRatePerPeriod->plus(1)
+            $this->interestRatePerPeriod->plus(1),
+            RoundingMode::DOWN
         )->minus($amount);
 
         $principal = $previousPrincipal->minus($this->remainingPrincipal);

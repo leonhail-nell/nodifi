@@ -260,9 +260,9 @@ final readonly class Input
                 roundingMode: RoundingMode::HALF_EVEN,
             ),
             default => BigDecimal::of(pow(
-                bcadd('1', (string) $interestRatePerMonth->toFloat(), AmortisationCalculator::PRECISION),
-                bcdiv('12', (string) $this->paymentFrequency->annualMultiplier(), AmortisationCalculator::PRECISION),
-            ) - 1)->toScale(scale: AmortisationCalculator::SCALE, roundingMode: RoundingMode::HALF_EVEN)
+                BigDecimal::one()->plus($interestRatePerMonth->toFloat())->toFloat(),
+                BigDecimal::of(12)->dividedBy($this->paymentFrequency->annualMultiplier())->toFloat(),
+            ))->minus(1)->toScale(scale: AmortisationCalculator::SCALE, roundingMode: RoundingMode::HALF_EVEN)
         };
     }
 

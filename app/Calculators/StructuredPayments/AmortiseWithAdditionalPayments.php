@@ -44,7 +44,7 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
      */
     protected function calculatePaymentAmounts(CarbonInterface $date): array
     {
-        $additional = $this->additionalPaymentFor($date);
+        $additional = $this->additionalPaymentFor();
 
         $amount = match (true) {
             $additional?->plusRegularPayment === true => $this->balancedPayment->plus($additional->amount),
@@ -58,12 +58,8 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
         ];
     }
 
-    protected function additionalPaymentFor(CarbonInterface $date): ?AdditionalPayment
+    protected function additionalPaymentFor(): ?AdditionalPayment
     {
-        if ($additional = $this->additionalPayments->firstWhere('period', $this->currentPeriod)) {
-            return $additional;
-        }
-
-        return null;
+        return $this->additionalPayments->firstWhere('period', $this->currentPeriod);
     }
 }

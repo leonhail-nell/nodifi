@@ -7,15 +7,44 @@ namespace App\Calculators\StructuredPayments\Amortisation\Standard;
 use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Money\Money;
+use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
 
 class InArrears extends Amortise
 {
+    /**
+     * The total principal paid mustn't exceed the total financed amount. In order
+     * To account for rounding errors we calculate the difference between both,
+     * adding the delta to final principal and subtracting it from interest.
+     *
+     * @return array{\Brick\Math\BigDecimal, \Brick\Math\BigDecimal}
+     */
+    protected function balanceLastPayment(): array
+    {
+        $principal = $this->calculatePrincipal();
+        $interest = $this->calculateInterest();
+
+        $principalPaid = $this->schedule->reduce(
+            fn (Money $carry, ScheduledPayment $payment) => $carry->plus($payment->principal),
+            Money::make(0)
+        );
+
+        $delta = $this->totalFinancedAmount
+            ->minus($this->balloon->amount)
+            ->minus($principalPaid->toRational()->plus(Money::make($principal)));
+
+        return [
+            $principal->plus($delta->getAmount()),
+            $interest->minus($delta->getAmount()),
+        ];
+    }
+
     protected function firstPayment(CarbonInterface $paymentDate): ScheduledPayment
     {
         // Paying in arrears, we need to add interest to the first payment
         $this->remainingPrincipal = $this->remainingPrincipal->multipliedBy(
-            $this->interestRatePerPeriod->plus(1)
+            $this->interestRatePerPeriod->plus(1),
+            RoundingMode::DOWN
         )->minus($this->balancedPayment);
 
         [$principal, $interest] = [$this->calculatePrincipal(), $this->calculateInterest()];
@@ -33,11 +62,9 @@ class InArrears extends Amortise
 
     protected function lastPayment(CarbonInterface $paymentDate): ScheduledPayment
     {
-        $principal = $this->calculatePrincipal();
-        $interest = $this->calculateInterest();
+        [$principal, $interest] = $this->balanceLastPayment();
 
         $this->remainingPrincipal = $this->balloon->amount->toRational();
-
         $this->runningBalance = $this->runningBalance->minus($this->balloon->amount->getAmount());
 
         return new ScheduledPayment(
@@ -45,7 +72,8 @@ class InArrears extends Amortise
             date: $paymentDate,
             remainingPrincipal: $this->remainingPrincipal->toMoney(),
             principal: Money::make($principal),
-            interest: Money::make($interest),
+            // Sometimes the balanced payment will result in an interest payment < 0, which we don't want to show
+            interest: Money::max(Money::make(0), Money::make($interest)),
             runningBalance: $this->runningBalance->toMoney(),
             amount: Money::make($principal
                 ->plus($interest)
