@@ -28,7 +28,7 @@ class ReferralHubAgreementMetaData extends Data
         ReferralHub $referralHub,
         ?ReferralHubAgreement $agreement = null,
     ): self {
-        $terms = $agreement?->terms ?: ReferralHubAgreementTerms::mostRecent()->firstOrFail();
+        $terms = $agreement?->terms ?: $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
 
         return new self(
             canExecute: $user->canExecuteReferralHubAgreement(),

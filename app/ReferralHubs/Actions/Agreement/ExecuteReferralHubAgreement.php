@@ -35,10 +35,12 @@ class ExecuteReferralHubAgreement
             'A referral hub agreement already exists between these two parties'
         );
 
+        $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
+
         $referralHubAgreement = $referralHub->agreements()->create([
             'group_id' => $user->defaultGroup->id,
-            'referral_hub_agreement_terms_id' => ReferralHubAgreementTerms::mostRecent()->firstOrFail()->id,
-            'rendered_terms' => ReferralHubAgreementTerms::mostRecent()->firstOrFail()->rendered(
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'rendered_terms' => $terms->rendered(
                 broker: $referralHub->group,
                 referrer: $user->defaultGroup
             ),

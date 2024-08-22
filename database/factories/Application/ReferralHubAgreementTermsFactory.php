@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories\Application;
 
+use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -30,6 +31,7 @@ class ReferralHubAgreementTermsFactory extends Factory
             'content' => $this->faker->paragraphs(10, true),
             'available' => $this->faker->boolean(80),
             'deleted_at' => null,
+            'referral_hub_id' => null,
         ];
     }
 
@@ -37,6 +39,13 @@ class ReferralHubAgreementTermsFactory extends Factory
     {
         return $this->state(fn () => [
             'available' => true,
+        ]);
+    }
+
+    public function forHub(ReferralHub $hub): self
+    {
+        return $this->state(fn () => [
+            'referral_hub_id' => $hub->id,
         ]);
     }
 }

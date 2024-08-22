@@ -53,6 +53,11 @@ class ReferralHub extends Model
         return $this->belongsTo(Group::class);
     }
 
+    public function terms(): HasMany
+    {
+        return $this->hasMany(ReferralHubAgreementTerms::class);
+    }
+
     public function toggleAvailability(): self
     {
         $this->update([

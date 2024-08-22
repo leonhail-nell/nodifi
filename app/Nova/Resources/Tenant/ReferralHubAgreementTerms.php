@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Nova\Resource;
+use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
@@ -45,6 +46,11 @@ class ReferralHubAgreementTerms extends Resource
             ID::make()
                 ->sortable()
                 ->readonly(),
+
+            BelongsTo::make('Referral Hub')
+                ->nullable()
+                ->searchable()
+                ->withoutTrashed(),
 
             Text::make('Name')
                 ->required()

@@ -10,6 +10,7 @@ use Date;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -19,17 +20,9 @@ class ReferralHubAgreementTerms extends Model
     use HasSnowflakes;
     use SoftDeletes;
 
-    public function scopeAvailable(Builder $query): void
+    public function referralHub(): ?BelongsTo
     {
-        $query->where('available', true);
-    }
-
-    public function scopeMostRecent(Builder $query): void
-    {
-        $query
-            ->latest()
-            ->available()
-            ->limit(1);
+        return $this->belongsTo(ReferralHub::class);
     }
 
     public function agreements(): HasMany
@@ -50,5 +43,24 @@ class ReferralHubAgreementTerms extends Model
             'referrerAbn' => $referrer->abn ?: 'N/A',
             'referrerLegalName' => $referrer->legal_name ?: $referrer->name,
         ]);
+    }
+
+    protected function scopeAvailable(Builder $query): void
+    {
+        $query->where('available', true);
+    }
+
+    protected function scopeMostRecent(Builder $query): void
+    {
+        $query
+            ->latest()
+            ->available();
+    }
+
+    protected function scopeDefault(Builder $query): void
+    {
+        $query
+            ->mostRecent()
+            ->whereNull('referral_hub_id');
     }
 }

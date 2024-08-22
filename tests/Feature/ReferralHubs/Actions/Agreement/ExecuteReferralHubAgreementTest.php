@@ -19,6 +19,8 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
+    Mail::fake();
+
     $group = Group::factory()->create([
         'enterprise_id' => 'loanmarket',
     ]);
@@ -76,8 +78,6 @@ describe(ExecuteReferralHubAgreement::class, function () {
     })->throws(RuntimeException::class, 'A referral hub agreement already exists between these two parties');
 
     it('will create and execute the agreement', function () {
-        Mail::fake();
-
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
 
         expect(app(ExecuteReferralHubAgreement::class)
@@ -94,8 +94,6 @@ describe(ExecuteReferralHubAgreement::class, function () {
     });
 
     it('will create agreement fees', function () {
-        Mail::fake();
-
         ReferralHubAgreementTerms::factory()->available()->create();
 
         $referralHubAgreement = app(ExecuteReferralHubAgreement::class)
@@ -108,8 +106,6 @@ describe(ExecuteReferralHubAgreement::class, function () {
     });
 
     it('will not create agreement fees if referral hub has no fees', function () {
-        Mail::fake();
-
         ReferralHubAgreementTerms::factory()->available()->create();
         $this->hub->fees()->delete();
 
@@ -123,8 +119,6 @@ describe(ExecuteReferralHubAgreement::class, function () {
     });
 
     it('will save a copy of the agreement', function () {
-        Mail::fake();
-
         ReferralHubAgreementTerms::factory()->available()->create();
 
         expect(app(ExecuteReferralHubAgreement::class)
@@ -137,8 +131,6 @@ describe(ExecuteReferralHubAgreement::class, function () {
     });
 
     it('will dispatch multiple emails to the appropriate hub representatives', function () {
-        Mail::fake();
-
         $this->hub->group->users()->save(
             $notSentToMe = User::factory()->create([
                 'default_group_id' => $this->hub->group->id,
@@ -179,5 +171,32 @@ describe(ExecuteReferralHubAgreement::class, function () {
                 return $mailable->hasTo($notSentToMe->email, $notSentToMe->name);
             }
         );
+    });
+
+    it('will use specific terms if they are available', function () {
+        // Default terms
+        ReferralHubAgreementTerms::factory()->available()->create();
+
+        // Referral Hub specific terms
+        ReferralHubAgreementTerms::factory()->available()->forHub($this->hub)->create([
+            'content' => 'Hub specific terms',
+        ]);
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->rendered_terms->toBe('Hub specific terms');
+    });
+
+    it('will use default terms if no specific terms are available', function () {
+        // Default terms
+        ReferralHubAgreementTerms::factory()->available()->create([
+            'content' => 'Default terms',
+        ]);
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->rendered_terms->toBe('Default terms');
     });
 });

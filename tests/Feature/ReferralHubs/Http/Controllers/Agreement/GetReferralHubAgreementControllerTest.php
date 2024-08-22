@@ -135,4 +135,51 @@ describe(GetReferralHubAgreementController::class, function () {
             )
             ->tap(fn (TestResponse $response) => expect($response->json('agreement'))->not->toBeNull());
     });
+
+    it('returns the agreement terms with hub specific terms', function () {
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create();
+
+        ReferralHubAgreementTerms::factory()
+            ->available()
+            ->forHub($hub)
+            ->create([
+                'content' => 'Hub specific terms',
+            ]);
+
+        getJson(
+            uri: route(
+                name: 'api.v2.referral-hubs.agreement.show',
+                parameters: [
+                    'referralHub' => $hub->id,
+                ]
+            ),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('terms.content'))->toBe('Hub specific terms'));
+    });
+
+    it('when no hub specific terms exist return the default terms', function () {
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create();
+
+        ReferralHubAgreementTerms::factory()
+            ->available()
+            ->create([
+                'content' => 'Default terms',
+            ]);
+
+        getJson(
+            uri: route(
+                name: 'api.v2.referral-hubs.agreement.show',
+                parameters: [
+                    'referralHub' => $hub->id,
+                ]
+            ),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('terms.content'))->toBe('Default terms'));
+    });
 });
