@@ -7,6 +7,7 @@ export const BaseDialog = ({
   secondaryAction,
   tertiaryAction,
   title,
+  titleProps,
   onClose,
   children,
   ...rest
@@ -16,7 +17,7 @@ export const BaseDialog = ({
   return (
     <Dialog PaperProps={{ sx: { overflow: 'hidden', width: 500 } }} {...rest}>
       <Stack height={'100%'} direction={'column'}>
-        <BaseDialogHeader title={title} onClose={onClose} />
+        <BaseDialogHeader title={title} titleProps={titleProps} onClose={onClose} />
         <Box flex={1} overflow={'auto'} paddingX={3}>
           {children}
         </Box>

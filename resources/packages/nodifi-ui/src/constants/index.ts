@@ -29,6 +29,7 @@ export * from './quotes';
 export * from './references';
 export * from './referralHubs';
 export * from './securities';
+export * from './sendDocuments';
 export * from './simplekyc';
 export * from './sms';
 export * from './staff';

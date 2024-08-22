@@ -1,10 +1,18 @@
 import { Close } from '@mui/icons-material';
-import { IconButton, Stack, Typography } from '@mui/material';
+import { IconButton, Stack, Typography, TypographyProps } from '@mui/material';
 
-export const BaseDialogHeader = ({ title, onClose }: { title?: string; onClose: () => void }) => {
+export const BaseDialogHeader = ({
+  title,
+  titleProps = { variant: 'h6' },
+  onClose,
+}: {
+  title?: string;
+  titleProps?: TypographyProps;
+  onClose: () => void;
+}) => {
   return (
     <Stack direction={'row'} padding={3} alignItems={'center'} justifyContent={'space-between'}>
-      <Typography variant={'h6'}>{title}</Typography>
+      <Typography {...titleProps}>{title}</Typography>
       <IconButton onClick={onClose} size={'small'}>
         <Close />
       </IconButton>
