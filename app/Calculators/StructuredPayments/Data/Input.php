@@ -268,15 +268,18 @@ final readonly class Input
 
     private function calculateLeaseInputs(): void
     {
-        if ($this->type !== AmortisationCalculatorType::LeaseNovatedLease) {
+        if ($this->isCarLoan === false || $this->type !== AmortisationCalculatorType::LeaseNovatedLease) {
             $this->claimableGst = Money::make(0);
             $this->gstAmount = Money::make(0);
 
             return;
         }
 
-        $this->claimableGst = Money::make(config('calculators.amortisation.novated_lease.claimable_gst'));
         $this->gstAmount = $this->costOfGoodsSubjectToGst->toRational()->dividedBy(10)->toMoney();
+        $this->claimableGst = Money::min(
+            $this->gstAmount,
+            Money::make(config('calculators.amortisation.novated_lease.claimable_gst'))
+        );
     }
 
     private function calculateLuxuryCarTax(): void

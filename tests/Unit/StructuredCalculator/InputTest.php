@@ -113,6 +113,7 @@ describe(Input::class, function () {
             ->financedAmountExBrokerage->toEqual(Money::make(112_495.90))
             ->gstAmount->toEqual(Money::make(10_000))
             ->luxuryCarTax->toEqual(Money::make(8_829.90))
+            ->claimableGst->toEqual(Money::make(6_334))
             ->nonClaimableGst->toEqual(Money::make(3_666.00))
             ->totalBalancePayable->toEqual(Money::make(118_829.90));
     });
@@ -129,6 +130,7 @@ describe(Input::class, function () {
             ->financedAmountExBrokerage->toEqual(Money::make(81_666))
             ->gstAmount->toEqual(Money::make(8_000))
             ->luxuryCarTax->toEqual(Money::make(0))
+            ->claimableGst->toEqual(Money::make(6_334))
             ->nonClaimableGst->toEqual(Money::make(1_666))
             ->totalBalancePayable->toEqual(Money::make(88_000));
     });
@@ -145,6 +147,7 @@ describe(Input::class, function () {
             ->financedAmountExBrokerage->toEqual(Money::make(94_949.90))
             ->gstAmount->toEqual(Money::make(9_000))
             ->luxuryCarTax->toEqual(Money::make(2_283.90))
+            ->claimableGst->toEqual(Money::make(6_334))
             ->nonClaimableGst->toEqual(Money::make(2_666))
             ->totalBalancePayable->toEqual(Money::make(101_283.90));
     });
@@ -161,8 +164,26 @@ describe(Input::class, function () {
             ->financedAmountExBrokerage->toEqual(Money::make(76_166))
             ->gstAmount->toEqual(Money::make(7_500))
             ->luxuryCarTax->toEqual(Money::make(0))
+            ->claimableGst->toEqual(Money::make(6_334))
             ->nonClaimableGst->toEqual(Money::make(1_166))
             ->totalBalancePayable->toEqual(Money::make(82_500));
+    });
+
+    it('correctly calculates claimable gst when it is below the maximum', function () {
+        expect(new Input(
+            type: AmortisationCalculatorType::LeaseNovatedLease,
+            costOfGoodsSubjectToGst: Money::make(54_000),
+            totalGstFreeAmount: Money::make(0),
+            isCarLoan: true,
+            lctApplies: false,
+            isFuelEfficient: true,
+        ))
+            ->financedAmountExBrokerage->toEqual(Money::make(54_000))
+            ->gstAmount->toEqual(Money::make(5_400))
+            ->luxuryCarTax->toEqual(Money::make(0))
+            ->claimableGst->toEqual(Money::make(5_400))
+            ->nonClaimableGst->toEqual(Money::make(0))
+            ->totalBalancePayable->toEqual(Money::make(59_400));
     });
 });
 
