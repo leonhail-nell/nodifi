@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
@@ -36,6 +37,11 @@ class Calculator extends Model
     ];
 
     protected $guarded = [];
+
+    public function amortisationSchedule(): HasMany
+    {
+        return $this->hasMany(AmortisationSchedule::class);
+    }
 
     public function analysis(): HasOne
     {
