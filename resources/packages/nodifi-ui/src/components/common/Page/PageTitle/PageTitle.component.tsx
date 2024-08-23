@@ -12,16 +12,17 @@ import {
   Typography,
   TypographyProps,
 } from '@mui/material';
-import { ElementType, ReactElement, ReactNode } from 'react';
+import { ElementType, ReactElement, ReactNode, isValidElement } from 'react';
 
 export interface PageTitleProps {
   title?: string;
   logo?: Pick<BoxProps<ElementType<HTMLImageElement>>, 'sx' | 'src' | 'alt'>;
-  subtitle?: string;
+  subtitle?: string | ReactNode;
   subtitleProps?: Pick<TypographyProps, 'textTransform'>;
   actions?: {
     label: string;
     icon?: SvgIconComponent;
+    endIcon?: SvgIconComponent;
     variant?: ButtonProps['variant'];
     onClick?: () => void;
     component?: ButtonProps['component'];
@@ -102,6 +103,7 @@ export const PageTitle = ({
                     onClick={action.onClick}
                     loading={action?.loading}
                     startIcon={action.icon && <action.icon fontSize="small" />}
+                    endIcon={action.endIcon && <action.endIcon fontSize="small" />}
                   >
                     <Typography variant="button">{action.label}</Typography>
                   </LoadingButton>
@@ -120,20 +122,23 @@ export const PageTitle = ({
           useFlexGap
         >
           <Stack>
-            {!!subtitle && (
-              <Typography
-                mt={{
-                  xs: 2,
-                  md: 0,
-                }}
-                {...subtitleProps}
-                variant="h3"
-                alignSelf={'start'}
-                color={(theme) => theme.palette.text.secondary}
-              >
-                {subtitle}
-              </Typography>
-            )}
+            {!!subtitle &&
+              (isValidElement(subtitle) ? (
+                <Stack>{subtitle}</Stack>
+              ) : (
+                <Typography
+                  mt={{
+                    xs: 2,
+                    md: 0,
+                  }}
+                  {...subtitleProps}
+                  variant="h3"
+                  alignSelf={'start'}
+                  color={(theme) => theme.palette.text.secondary}
+                >
+                  {subtitle}
+                </Typography>
+              ))}
           </Stack>
           {subaction && (
             <Stack

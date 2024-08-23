@@ -1,0 +1,29 @@
+import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
+import { Stack, Typography } from '@mui/material';
+import { t } from 'i18next';
+
+export interface EnablementApplicationTypeProps {
+  applicationType: TypeOfNodifiEnumValuesApplicationType;
+}
+
+export const EnablementApplicationType = ({ applicationType }: EnablementApplicationTypeProps) => {
+  return (
+    <Stack
+      mt={{
+        xs: 2,
+        md: 0,
+      }}
+      spacing={1}
+      direction={'row'}
+      alignItems={'end'}
+      flexWrap={'wrap'}
+    >
+      <Typography variant="h3" color={(theme) => theme.palette.text.secondary}>
+        {t(`${applicationType}.type`, { ns: 'enablementApplicationType' })}
+      </Typography>
+      <Typography variant="h4" fontWeight={400} color={(theme) => theme.palette.text.secondary}>
+        {t(`${applicationType}.description`, { ns: 'enablementApplicationType' })}
+      </Typography>
+    </Stack>
+  );
+};

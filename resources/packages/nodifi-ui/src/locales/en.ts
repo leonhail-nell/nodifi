@@ -6,8 +6,10 @@ import {
   NodifiEnumKindsPart,
   NodifiEnumKindsPurchase,
   NodifiEnumKindsReference,
+  NodifiEnumValuesApplicationType,
   NodifiEnumValuesEmploymentJobStatus,
 } from '@/types/enums';
+
 import translation from 'zod-i18n-map/locales/en/zod.json';
 
 export default {
@@ -195,5 +197,47 @@ export default {
   amortisationCalculator: {
     serverError: 'There was an error calculating the result. Please change your configuration and re-calculate.',
     validationError: 'There are errors with the configuration, please check the fields.',
+  },
+  enablementApplicationType: {
+    [NodifiEnumValuesApplicationType.ConsumerIndividual]: {
+      type: 'Individual Application',
+      description: 'for Personal Use',
+    },
+    [NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse]: {
+      type: 'Individual Application',
+      description: 'for Personal Use',
+    },
+    [NodifiEnumValuesApplicationType.ConsumerJoint]: {
+      type: 'Individual Application',
+      description: 'for Personal Use',
+    },
+    [NodifiEnumValuesApplicationType.CommercialCompany]: {
+      type: 'Business Application',
+      description: '',
+    },
+    [NodifiEnumValuesApplicationType.CommercialPartnership]: {
+      type: 'Business Application',
+      description: '',
+    },
+    [NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage]: {
+      type: 'Business Application',
+      description: '',
+    },
+    [NodifiEnumValuesApplicationType.CommercialSoleTrader]: {
+      type: 'Individual Application',
+      description: 'for Business Use',
+    },
+    [NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee]: {
+      type: 'Individual Application',
+      description: 'for Business Use',
+    },
+    [NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee]: {
+      type: 'Business Application',
+      description: '',
+    },
+    [NodifiEnumValuesApplicationType.CommercialLending]: {
+      type: 'Business Application',
+      description: '',
+    },
   },
 } as const;
