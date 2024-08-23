@@ -11,7 +11,7 @@ import { Alert, Divider, List, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
-interface EnablementSendDocumentsDialogProps {
+export interface EnablementSendDocumentsDialogProps {
   application: App.Data.Applications.ApplicationData;
   people: App.Enablement.Data.IndividualDetailsData[];
   onSubmit: (data: { documents: string[]; sendBy: string[]; individuals: string[] }) => void;
