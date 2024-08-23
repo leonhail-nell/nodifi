@@ -1,7 +1,4 @@
-export * from './AddBusiness.page';
-export * from './AddPerson.page';
 export * from './AddSpv.page';
-export * from './EditDetails.page';
 export * from './FinancialAnalysis';
 export * from './FinancialData.page';
 export * from './NoPrimaryEntity.page';

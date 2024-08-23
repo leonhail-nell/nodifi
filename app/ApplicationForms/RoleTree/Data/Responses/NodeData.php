@@ -28,7 +28,7 @@ class NodeData extends Data
         public Data $entity,
         #[DataCollectionOf(NodeData::class)]
         public DataCollection $children,
-        public PartMetaData $meta,
+        public MetaData $meta,
     ) {}
 
     public static function fromPart(Part $part): self
@@ -47,7 +47,7 @@ class NodeData extends Data
             kind: KindData::from($part->kind),
             entity: $entity,
             children: NodeData::collection($part->child->childParts),
-            meta: $part->metadata,
+            meta: MetaData::fromPart($part),
         );
     }
 

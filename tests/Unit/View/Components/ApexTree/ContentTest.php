@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\ApplicationForms\RoleTree\Data\Responses\BusinessEntityData;
+use App\ApplicationForms\RoleTree\Data\Responses\MetaData;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\ApplicationForms\RoleTree\Data\Responses\PersonEntityData;
 use App\Data\KindData;
-use App\Data\PartMetaData;
 use App\View\Components\ApexTree\Content;
 use Spatie\LaravelData\DataCollection;
 use Tests\TestCase;
@@ -29,7 +29,7 @@ describe('apextree content tests', function () {
                 acn: ''
             ),
             children: new DataCollection(NodeData::class, []),
-            meta: new PartMetaData()
+            meta: new MetaData(purpose: '', consolidatedGroupName: '', applicationType: null)
         );
 
         $content = Content::fromNodeData($nodeData);
@@ -53,7 +53,7 @@ describe('apextree content tests', function () {
                 email: 'email@example.com'
             ),
             children: new DataCollection(NodeData::class, []),
-            meta: new PartMetaData()
+            meta: new MetaData(purpose: '', consolidatedGroupName: '', applicationType: null)
         );
 
         $content = Content::fromNodeData($nodeData);

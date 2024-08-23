@@ -36,8 +36,9 @@ export const useAddBusiness = () => {
         ...data,
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
-      queryClient.invalidateQueries({ queryKey: ['getNode'] });
+      queryClient.resetQueries({ queryKey: ['useRoleTree'] });
+      queryClient.resetQueries({ queryKey: ['getNode'] });
+      queryClient.resetQueries({ queryKey: ['useEntityStructureRoleTree'] });
     },
   });
 };

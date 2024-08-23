@@ -1,11 +1,8 @@
 import { ConsolidatedGroupOverview, ErrorBoundary } from '@/components';
 import {
-  AddBusiness,
-  AddPerson,
   AddSpv,
   BusinessValue,
   CashFlow,
-  EditDetails,
   FinancialAnalysisLayout,
   FinancialData,
   FundingAndDebtServicing,
@@ -14,6 +11,9 @@ import {
   Observations,
   Profitability,
   RoleTree,
+  RoleTreeAddBusiness,
+  RoleTreeAddPerson,
+  RoleTreeEditDetails,
   RoleTreeLayout,
 } from '@/pages';
 import { DiscoveryLoader, NodeLoader } from '@/routes';
@@ -50,7 +50,7 @@ export const discoveryRoutes = (): RouteObject[] => {
                     },
                     {
                       path: 'details',
-                      element: <EditDetails />,
+                      element: <RoleTreeEditDetails />,
                     },
                     {
                       path: 'financial-data',
@@ -58,11 +58,11 @@ export const discoveryRoutes = (): RouteObject[] => {
                     },
                     {
                       path: 'person/create',
-                      element: <AddPerson />,
+                      element: <RoleTreeAddPerson backButtonProps={{ to: '../../', label: 'Discovery' }} />,
                     },
                     {
                       path: 'business/create',
-                      element: <AddBusiness />,
+                      element: <RoleTreeAddBusiness backButtonProps={{ to: '../../', label: 'Discovery' }} />,
                     },
                     {
                       path: 'financial-analysis',

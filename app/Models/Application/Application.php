@@ -747,7 +747,7 @@ class Application extends Model
         return ! is_null($this->primaryApplicant()) ? $this->primaryApplicant()->id : (! is_null($this->primaryBusiness()) ? $this->primaryBusiness()->id : null);
     }
 
-    public function applicationType()
+    public function applicationType(): ?string
     {
         if ($this->attributes['type'] ?? ApplicationType::commercialLending()->value === null) {
             return (string) $this->attributes['type'];
@@ -760,6 +760,8 @@ class Application extends Model
         if ($this->isCommercial()) {
             return $this->commercialAppType();
         }
+
+        return null;
     }
 
     public function isCommercial(): bool

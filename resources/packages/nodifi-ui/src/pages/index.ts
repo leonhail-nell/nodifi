@@ -11,5 +11,6 @@ export * from './Equifax';
 export * from './NodifiTools';
 export * from './Quotes';
 export * from './ReferralHubs';
+export * from './RoleTree';
 export * from './SimpleKYC';
 export * from './SmsWidget';

@@ -15,7 +15,7 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const EditBusinessDetails = () => {
+export const RoleTreeEditBusinessDetails = () => {
   const navigate = useNavigate();
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId);

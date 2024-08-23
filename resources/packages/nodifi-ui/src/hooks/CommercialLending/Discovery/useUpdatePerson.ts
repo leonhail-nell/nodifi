@@ -28,6 +28,7 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
       queryClient.invalidateQueries({ queryKey: ['usePeople'] });
+      queryClient.resetQueries({ queryKey: ['useEntityStructureRoleTree'] });
       queryClient.resetQueries({ queryKey: ['usePerson'] });
       queryClient.invalidateQueries({ queryKey: ['useApplicationApplicants', data.applicationGuid] });
       queryClient.invalidateQueries({ queryKey: ['useApplicants', data.applicationGuid] });

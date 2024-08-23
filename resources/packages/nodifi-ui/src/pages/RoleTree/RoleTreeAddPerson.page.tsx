@@ -17,7 +17,14 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 
-export const AddPerson = () => {
+type RoleTreeAddPersonProps = {
+  backButtonProps: {
+    label: string;
+    to: string;
+  };
+};
+
+export const RoleTreeAddPerson = ({ backButtonProps }: RoleTreeAddPersonProps) => {
   const { application, node } = useParams();
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const navigate = useNavigate();
@@ -53,8 +60,8 @@ export const AddPerson = () => {
   const { handleSubmit } = methods;
 
   const handleSuccess = useCallback(() => {
-    navigate(`../../`);
-  }, [navigate]);
+    navigate(backButtonProps.to);
+  }, [backButtonProps.to, navigate]);
 
   const handleError = useCallback(() => {
     notifications.addNotification({
@@ -118,8 +125,8 @@ export const AddPerson = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={3}>
-        <Link to={`../../`}>
-          <NavigationBack label={'Discovery'} />
+        <Link to={backButtonProps.to}>
+          <NavigationBack label={backButtonProps.label} />
         </Link>
 
         <PageTitle title={pageTitle} />
@@ -143,7 +150,7 @@ export const AddPerson = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(`../../`),
+          onClick: () => navigate(backButtonProps.to),
         }}
       />
     </PageContainer>

@@ -16,7 +16,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const EditPersonDetailsPage = () => {
+export const RoleTreeEditPersonDetailsPage = () => {
   const navigate = useNavigate();
   const notifications = useNotifications();
   const updatePerson = useUpdatePerson();
