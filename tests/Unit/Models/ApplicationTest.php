@@ -910,6 +910,43 @@ it('resolves the application type', function ($application, $type) {
         ],
     ]);
 
+it('resolves the application type when the type is explicitly set', function ($type) {
+    $application = Application::factory()->create([
+        'type' => $type,
+    ]);
+
+    expect($application->refresh()->type)->toBe($type);
+})
+    ->with([
+        'Consumer Individual' => [
+            'type' => fn () => ApplicationType::consumerIndividual(),
+        ],
+        'Consumer Individual NBS' => [
+            'type' => fn () => ApplicationType::consumerIndividualNonBorrowingSpouse(),
+        ],
+        'Consumer Joint' => [
+            'type' => fn () => ApplicationType::consumerJoint(),
+        ],
+        'Commercial Company' => [
+            'type' => fn () => ApplicationType::commercialCompany(),
+        ],
+        'Commercial Sole Trader' => [
+            'type' => fn () => ApplicationType::commercialSoleTrader(),
+        ],
+        'Commercial Partnership' => [
+            'type' => fn () => ApplicationType::commercialPartnership(),
+        ],
+        'Commercial PayG Chattel Mortgage' => [
+            'type' => fn () => ApplicationType::commercialPAYGChattelMortgage(),
+        ],
+        'Commercial Trust Individual Trustee' => [
+            'type' => fn () => ApplicationType::commercialTrustIndividualTrustee(),
+        ],
+        'Commercial Lending' => [
+            'type' => fn () => ApplicationType::commercialLending(),
+        ],
+    ]);
+
 it('has an application type that falls through to computed application type', function () {
     $application = Application::create();
 
