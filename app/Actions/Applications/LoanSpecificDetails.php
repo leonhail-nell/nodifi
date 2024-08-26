@@ -55,8 +55,8 @@ class LoanSpecificDetails
         ]))->reject(fn ($data) => is_null($data))->toArray())->save();
 
         $application->loan->update([
-            'actual_lender_quote_algorithm_slug' => $lenderQuoteAlgorithm->slug,
-            'selected_lender_quote_algorithm_slug' => $lenderQuoteAlgorithm->slug,
+            'actual_lender_quote_algorithm_slug' => $lenderQuoteAlgorithm?->slug,
+            'selected_lender_quote_algorithm_slug' => $lenderQuoteAlgorithm?->slug,
         ]);
     }
 }

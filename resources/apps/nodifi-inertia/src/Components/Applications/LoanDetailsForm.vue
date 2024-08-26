@@ -671,7 +671,6 @@ onMounted(async () => {
           format="dd/MM/yyyy"
           auto-apply
           :enable-time-picker="false"
-          :min-date="new Date()"
           @update:model-value="(value: string) => (form.actual_early_payout_date = formatDate('yyyy-MM-dd', value))"
         >
         </VueDatePicker>
