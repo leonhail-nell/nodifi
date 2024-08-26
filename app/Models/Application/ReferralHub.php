@@ -90,12 +90,12 @@ class ReferralHub extends Model
         );
     }
 
-    public function scopeWithAgreementWithGroup(Builder $query, Group $group): void
+    public function scopeWithActiveAgreementForGroup(Builder $query, Group $group): void
     {
         $query->whereHas('agreements', function (Builder $query) use ($group) {
             $query->whereHas('group', function (Builder $query) use ($group) {
                 $query->where('id', $group->id);
-            });
+            })->active();
         });
     }
 

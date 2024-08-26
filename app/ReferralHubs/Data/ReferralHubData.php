@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Data;
 
 use App\Data\Data;
+use App\Enums\ReferralHubs\ReferralHubAgreementStatus;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
@@ -27,7 +28,7 @@ class ReferralHubData extends Data
         public readonly bool $available,
         public readonly bool $supportsCoPilot,
         public readonly CarbonInterface $createdAt,
-        public readonly bool|Optional $hasAgreement,
+        public readonly ReferralHubAgreementStatus|Optional $agreementStatus,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees> $fees */
         public readonly Collection $fees,
         public readonly ?string $email,
@@ -36,6 +37,27 @@ class ReferralHubData extends Data
 
     public static function fromReferralHub(ReferralHub $referralHub, ?User $user = null): static
     {
+        if (filled($user)
+            && $agreement = ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->latest()->first()
+        ) {
+            return new static(
+                id: $referralHub->id,
+                name: $referralHub->name,
+                logoPath: $referralHub->logo_path,
+                loanTypes: $referralHub->loan_types?->all() ?? [],
+                description: $referralHub->description,
+                available: $referralHub->available,
+                supportsCoPilot: $referralHub->supports_co_pilot,
+                createdAt: $referralHub->created_at,
+                agreementStatus: ReferralHubAgreementStatus::fromReferralHubAgreement($agreement),
+                fees: $agreement->isActive()
+                    ? ReferralFeeData::fromReferralHubAgreement($agreement)
+                    : ReferralFeeData::fromReferralHub($referralHub),
+                email: $referralHub->email ?: $referralHub->group->email,
+                phone: $referralHub->phone ?: $referralHub->group->phone,
+            );
+        }
+
         return new static(
             id: $referralHub->id,
             name: $referralHub->name,
@@ -45,9 +67,7 @@ class ReferralHubData extends Data
             available: $referralHub->available,
             supportsCoPilot: $referralHub->supports_co_pilot,
             createdAt: $referralHub->created_at,
-            hasAgreement: filled($user)
-                ? ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->exists()
-                : Optional::create(),
+            agreementStatus: Optional::create(),
             fees: ReferralFeeData::fromReferralHub($referralHub),
             email: $referralHub->email ?: $referralHub->group->email,
             phone: $referralHub->phone ?: $referralHub->group->phone,

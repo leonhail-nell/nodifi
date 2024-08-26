@@ -3,7 +3,13 @@ import { Paginator } from '@/types';
 import { QueryKey, useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-export function usePaginated<TData>(path: string, queryKey: QueryKey, page: number = 1, rows: number = 10) {
+export function usePaginated<TData>(
+  path: string,
+  queryKey: QueryKey,
+  page: number = 1,
+  rows: number = 10,
+  options?: { useErrorBoundary: boolean }
+) {
   const { client } = useHttpClientContext();
 
   const query = useQuery<Paginator<TData>>({
@@ -18,6 +24,7 @@ export function usePaginated<TData>(path: string, queryKey: QueryKey, page: numb
 
       return client.get(finalPath);
     },
+    ...options,
   });
 
   const total = useMemo((): number => {

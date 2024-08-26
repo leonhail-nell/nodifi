@@ -121,7 +121,7 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
                         return;
                     }
 
-                    if ($referralHub::WithAgreementWithGroup($group)->doesntExist()) {
+                    if ($referralHub::withActiveAgreementForGroup($group)->doesntExist()) {
                         $fail('Referring partner has no agreement with the selected referral hub.');
                     }
                 },

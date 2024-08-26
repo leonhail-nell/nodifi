@@ -39,7 +39,7 @@ class GetReferralHubs
             )
             ->when($loanType, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanType))
             ->when($state, fn (Builder $query) => $query->whereJsonContains('states', $state))
-            ->when($hasAgreement, fn (Builder $query) => $query->withAgreementWithGroup($user->defaultGroup))
+            ->when($hasAgreement, fn (Builder $query) => $query->withActiveAgreementForGroup($user->defaultGroup))
             ->when($loanTypes, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanTypes))
             ->when($name, fn (Builder $query) => $query->where('name', 'like', '%'.$name.'%'))
             ->paginate();

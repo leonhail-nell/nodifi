@@ -3,9 +3,18 @@
 declare(strict_types=1);
 
 use App\Enums\AuState;
+use App\Enums\ReferralHubs\ReferralHubAgreementStatus;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
+use App\Models\Application\ReferralHubAgreementFee;
+use App\Models\Application\ReferralHubFee;
+use App\Nodifi\Money\Money;
+use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
+use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
 use App\ReferralHubs\Http\Controllers\GetReferralHubsController;
+use App\User;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -216,5 +225,209 @@ describe(GetReferralHubsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(3));
+    });
+    it('returns a each status type if an agreement exists with the correct condition', function (array $additionalAttributes, ReferralHubAgreementStatus $status) {
+        $user = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
+        $open = ReferralHub::factory()
+            ->open()
+            ->create();
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $open->id,
+                'group_id' => $user->defaultGroup->id,
+                ...$additionalAttributes,
+            ]);
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index'),
+            headers: $this->authenticateAs($user),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
+                ->toHaveCount(1)
+                ->and($response->json('data.0'))
+                ->agreementStatus->toBe($status->value)
+            );
+    })->with([
+        'Active Agreement' => [
+            [],
+            ReferralHubAgreementStatus::AgreementActive,
+        ],
+        'Pending Agreement' => [
+            [
+                'executed_at' => null,
+                'executed_by_id' => null,
+            ],
+            ReferralHubAgreementStatus::AgreementPending,
+        ],
+        'Terminate Agreement' => [
+            [
+                'terminated_at' => '2023-01-01',
+            ],
+            ReferralHubAgreementStatus::AgreementTerminated,
+        ],
+    ]);
+
+    it('returns the fees of an accepted agreement if one exists between the group and hub', function () {
+        $user = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
+        $open = ReferralHub::factory()
+            ->open()
+            ->has(ReferralHubFee::factory([
+                'flat_fees' => [
+                    new FlatFeeData(
+                        minimumNaf: Money::make(0),
+                        maximumNaf: Money::make(24_000),
+                        feePaid: Money::make(220)
+                    ),
+                    new FlatFeeData(
+                        minimumNaf: Money::make(24_001),
+                        maximumNaf: Money::make(49_000),
+                        feePaid: Money::make(330)
+                    ),
+                ],
+            ])->flatFee()->commercialAsset(), 'fees')
+            ->has(ReferralHubFee::factory([
+                'percentage_fees' => [
+                    new PercentageFeeData(
+                        amount: 2,
+                        maximum: Money::make(1_000),
+                    ),
+                ],
+            ])->percentage()->consumerAsset(), 'fees')
+            ->create([
+                'loan_types' => [
+                    'Consumer Asset',
+                    'Commercial Asset',
+                ],
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->has(ReferralHubAgreementFee::factory([
+                'flat_fees' => [
+                    new FlatFeeData(
+                        minimumNaf: Money::make(0),
+                        maximumNaf: Money::make(24_000),
+                        feePaid: Money::make(220)
+                    ),
+                    new FlatFeeData(
+                        minimumNaf: Money::make(24_001),
+                        maximumNaf: Money::make(49_000),
+                        feePaid: Money::make(330)
+                    ),
+                ],
+            ])->flatFee()->consumerAsset(), 'fees')
+            ->has(ReferralHubAgreementFee::factory([
+                'percentage_fees' => [
+                    new PercentageFeeData(
+                        amount: 2,
+                        maximum: Money::make(1_000),
+                    ),
+                ],
+            ])->percentage()->commercialAsset(), 'fees')
+            ->create([
+                'referral_hub_id' => $open->id,
+                'group_id' => $user->defaultGroup->id,
+            ]);
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index'),
+            headers: $this->authenticateAs($user),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
+                ->toHaveCount(1)
+                ->and($response->json('data.0'))
+                ->fees->{0}->feeType->toBe(ReferralHubFeeType::FlatFee->value)
+                ->fees->{0}->loanType->toBe(ReferralHubLoanType::ConsumerAsset->value)
+                ->fees->{1}->feeType->toBe(ReferralHubFeeType::Percentage->value)
+                ->fees->{1}->loanType->toBe(ReferralHubLoanType::CommercialAsset->value)
+            );
+    });
+
+    it('will return the hubs current fees if the only agreement between the group and hub has been terminated', function () {
+        $user = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
+        $open = ReferralHub::factory()
+            ->open()
+            ->has(ReferralHubFee::factory([
+                'flat_fees' => [
+                    new FlatFeeData(
+                        minimumNaf: Money::make(0),
+                        maximumNaf: Money::make(24_000),
+                        feePaid: Money::make(220)
+                    ),
+                    new FlatFeeData(
+                        minimumNaf: Money::make(24_001),
+                        maximumNaf: Money::make(49_000),
+                        feePaid: Money::make(330)
+                    ),
+                ],
+            ])->flatFee()->commercialAsset(), 'fees')
+            ->has(ReferralHubFee::factory([
+                'percentage_fees' => [
+                    new PercentageFeeData(
+                        amount: 2,
+                        maximum: Money::make(1_000),
+                    ),
+                ],
+            ])->percentage()->consumerAsset(), 'fees')
+            ->create([
+                'loan_types' => [
+                    'Consumer Asset',
+                    'Commercial Asset',
+                ],
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->has(ReferralHubAgreementFee::factory([
+                'flat_fees' => [
+                    new FlatFeeData(
+                        minimumNaf: Money::make(0),
+                        maximumNaf: Money::make(24_000),
+                        feePaid: Money::make(220)
+                    ),
+                    new FlatFeeData(
+                        minimumNaf: Money::make(24_001),
+                        maximumNaf: Money::make(49_000),
+                        feePaid: Money::make(330)
+                    ),
+                ],
+            ])->flatFee()->consumerAsset(), 'fees')
+            ->has(ReferralHubAgreementFee::factory([
+                'percentage_fees' => [
+                    new PercentageFeeData(
+                        amount: 2,
+                        maximum: Money::make(1_000),
+                    ),
+                ],
+            ])->percentage()->commercialAsset(), 'fees')
+            ->terminated(User::factory()->create())
+            ->create([
+                'referral_hub_id' => $open->id,
+                'group_id' => $user->defaultGroup->id,
+            ]);
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index'),
+            headers: $this->authenticateAs($user),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
+                ->toHaveCount(1)
+                ->and($response->json('data.0'))
+                ->fees->{0}->feeType->toBe(ReferralHubFeeType::FlatFee->value)
+                ->fees->{0}->loanType->toBe(ReferralHubLoanType::CommercialAsset->value)
+                ->fees->{1}->feeType->toBe(ReferralHubFeeType::Percentage->value)
+                ->fees->{1}->loanType->toBe(ReferralHubLoanType::ConsumerAsset->value)
+            );
     });
 });

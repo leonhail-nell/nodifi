@@ -1,6 +1,7 @@
 import {
   AgreementDetails,
   AgreementExecuteForm,
+  AgreementStatusChip,
   ErrorDialog,
   NavigationBack,
   PageActions,
@@ -83,14 +84,8 @@ export const ReferralHubAgreementCreate = () => {
           spacing={1}
         >
           <NavigationBack to={'../../'} />
-          {data?.agreement?.executedAt && (
-            <Chip
-              label={'Agreement Active'}
-              sx={(theme) => ({
-                backgroundColor: theme.palette.success.lighter,
-                color: theme.palette.success.main,
-              })}
-            />
+          {data?.agreement?.status && (
+            <AgreementStatusChip agreementStatus={data.agreement.status} hideTerminatedStatus />
           )}
         </Stack>
         <PageTitle title="Manage Referral Agreement" subtitle={data?.hub.name} />
@@ -174,15 +169,17 @@ export const ReferralHubAgreementCreate = () => {
             methods={methods}
             control={control}
             disabled={acceptWatch}
-            hideExecuteForm={!data?.canExecute || !!data?.agreement?.executedAt}
+            hideExecuteForm={!data?.canExecute || (!!data?.agreement?.executedAt && !data?.agreement?.terminatedAt)}
             onExecute={handleExecute}
           />
 
-          <AgreementDetails
-            name={data?.agreement?.executedBy?.name}
-            email={data?.agreement?.executedBy?.email}
-            executedAt={data?.agreement?.executedAt}
-          />
+          {!data?.agreement?.terminatedAt && (
+            <AgreementDetails
+              name={data?.agreement?.executedBy?.name}
+              email={data?.agreement?.executedBy?.email}
+              executedAt={data?.agreement?.executedAt}
+            />
+          )}
         </Stack>
       </PageContent>
       {data?.canSend && !data?.agreement?.executedAt && (

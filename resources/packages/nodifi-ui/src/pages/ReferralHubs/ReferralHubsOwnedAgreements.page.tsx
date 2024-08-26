@@ -1,7 +1,6 @@
-import { PageContainer, PageContent, SearchField } from '@/components';
+import { AgreementStatusChip, PageContainer, PageContent, SearchField } from '@/components';
 import { useGetOwnedReferralHubAgreements } from '@/hooks';
 import {
-  Chip,
   Stack,
   Table,
   TableBody,
@@ -25,7 +24,7 @@ export const ReferralHubsOwnedAgreements = () => {
     perPage,
     hasNextPage,
     hasPreviousPage,
-  } = useGetOwnedReferralHubAgreements(page, rowsPerPage);
+  } = useGetOwnedReferralHubAgreements(page, rowsPerPage, { useErrorBoundary: true });
 
   const navigate = useNavigate();
 
@@ -82,16 +81,11 @@ export const ReferralHubsOwnedAgreements = () => {
                     <TableCell>
                       <Typography>{agreement.executedAt}</Typography>
                     </TableCell>
-                    <TableCell></TableCell>
                     <TableCell>
-                      <Chip
-                        label={'Agreement Active'}
-                        sx={(theme) => ({
-                          backgroundColor: theme.palette.success.lighter,
-                          color: theme.palette.success.main,
-                        })}
-                        size="small"
-                      />
+                      <Typography>{agreement.terminatedAt}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <AgreementStatusChip agreementStatus={agreement.status} />
                     </TableCell>
                   </TableRow>
                 ))

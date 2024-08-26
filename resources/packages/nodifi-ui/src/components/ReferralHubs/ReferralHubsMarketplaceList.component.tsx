@@ -1,6 +1,7 @@
-import { KeyValue, LayoutGrid, PageLoader } from '@/components';
+import { AgreementStatusChip, KeyValue, LayoutGrid, PageLoader } from '@/components';
 import { useGetReferralHubs } from '@/hooks';
-import { Box, Card, CardProps, Chip, Stack, Typography, alpha, styled } from '@mui/material';
+import { TypeOfEnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
+import { Box, Card, CardProps, Stack, Typography, alpha, styled } from '@mui/material';
 import { marked } from 'marked';
 import { Link } from 'react-router-dom';
 
@@ -10,7 +11,7 @@ interface ReferralHubNavigationCardProps {
   loanTypes: string[];
   description: string;
   fees: App.ReferralHubs.Data.ReferralFees.ReferralFeeData[];
-  hasAgreement?: boolean;
+  agreementStatus?: TypeOfEnumsReferralHubsReferralHubAgreementStatus;
 }
 
 const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
@@ -20,7 +21,7 @@ const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
   cursor: 'pointer',
   '&:hover': {
     borderColor: theme.palette.primary.main,
-    backgorundColor: alpha(theme.palette.primary.main, 0.04),
+    backgroundColor: alpha(theme.palette.primary.main, 0.04),
   },
   '& .MuiCardContent-root': {
     '&:last-child': {
@@ -36,24 +37,13 @@ export const ReferralHubNavigationCard = ({
   loanTypes,
   description,
   fees,
-  hasAgreement = false,
+  agreementStatus,
   ...rest
 }: ReferralHubNavigationCardProps) => {
   return (
     <StyledCard variant={'outlined'} {...rest}>
       <Stack spacing={2} p={3}>
-        {hasAgreement && (
-          <Box>
-            <Chip
-              label={'Agreement Active'}
-              size={'small'}
-              sx={(theme) => ({
-                backgroundColor: theme.palette.success.lighter,
-                color: theme.palette.success.main,
-              })}
-            />
-          </Box>
-        )}
+        {agreementStatus && <AgreementStatusChip agreementStatus={agreementStatus} hideTerminatedStatus />}
         <Stack spacing={2} alignItems={'start'}>
           {logo && (
             <div
@@ -113,7 +103,7 @@ export const ReferralHubsMarketplaceList = () => {
               logo={referralHub.logoPath || ''}
               loanTypes={referralHub.loanTypes}
               description={referralHub.description}
-              hasAgreement={referralHub.hasAgreement}
+              agreementStatus={referralHub.agreementStatus}
               fees={referralHub.fees}
             />
           </Link>

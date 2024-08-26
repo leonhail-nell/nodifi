@@ -7,6 +7,7 @@ namespace App\ReferralHubs\Data;
 use App\Data\Data;
 use App\Data\Groups\GroupListData;
 use App\Data\Users\TeamMember;
+use App\Enums\ReferralHubs\ReferralHubAgreementStatus;
 use App\Models\Application\ReferralHubAgreement;
 use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
 use Carbon\CarbonInterface;
@@ -26,6 +27,7 @@ class ReferralHubAgreementData extends Data
         public readonly CarbonInterface|Optional $executedAt,
         public readonly TeamMember|Optional $terminatedBy,
         public readonly CarbonInterface|Optional $terminatedAt,
+        public readonly ReferralHubAgreementStatus $status,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees> $fees */
         public readonly Collection $fees,
     ) {}
@@ -41,6 +43,7 @@ class ReferralHubAgreementData extends Data
             executedAt: $agreement->executed_at ? $agreement->executed_at : Optional::create(),
             terminatedBy: $agreement->terminatedBy ? TeamMember::fromUser($agreement->terminatedBy) : Optional::create(),
             terminatedAt: $agreement->terminated_at ? $agreement->terminated_at : Optional::create(),
+            status: ReferralHubAgreementStatus::fromReferralHubAgreement($agreement),
             fees: ReferralFeeData::fromReferralHubAgreement($agreement),
         );
     }

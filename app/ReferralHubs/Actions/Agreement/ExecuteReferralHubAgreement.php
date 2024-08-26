@@ -28,40 +28,62 @@ class ExecuteReferralHubAgreement
             UserException::hasNoDefaultGroup($user)
         );
 
-        // Only a single agreement can exist between a referral hub and a group at any one time.
+        $referralHubAgreement = ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)
+            ->latest()
+            ->first();
+
+        // Only a single active agreement can exist between a referral hub and a group at any one
+        // time. We currently scope for all agreements, so we need to check if there are any
+        // pending agreements before creating a new one.
         throw_if(
-            ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->count() > 0,
+            $referralHubAgreement?->isActive(),
             RuntimeException::class,
-            'A referral hub agreement already exists between these two parties'
+            'An active referral hub agreement already exists between these two parties'
         );
 
-        $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
+        if (is_null($referralHubAgreement) || $referralHubAgreement->isTerminated()) {
+            $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
 
-        $referralHubAgreement = $referralHub->agreements()->create([
-            'group_id' => $user->defaultGroup->id,
-            'referral_hub_agreement_terms_id' => $terms->id,
-            'rendered_terms' => $terms->rendered(
-                broker: $referralHub->group,
-                referrer: $user->defaultGroup
-            ),
-            'created_by_id' => $user->id,
+            $referralHubAgreement = $referralHub->agreements()->create([
+                'group_id' => $user->defaultGroup->id,
+                'referral_hub_agreement_terms_id' => $terms->id,
+                'rendered_terms' => $terms->rendered(
+                    broker: $referralHub->group,
+                    referrer: $user->defaultGroup
+                ),
+                'created_by_id' => $user->id,
+                'executed_by_id' => $user->id,
+                'executed_at' => Date::now(),
+            ]);
+
+            $referralHub?->fees->map(fn ($fee) => $referralHubAgreement->fees()->create([
+                'referral_hub_agreement_id' => $referralHubAgreement->id,
+                'loan_type' => $fee->loan_type,
+                'fee_type' => $fee->fee_type,
+                'flat_fees' => $fee->flat_fees,
+                'percentage_fees' => $fee->percentage_fees,
+            ]));
+
+            $this->sendHubAgreementAcceptedEmail($referralHub, $user);
+
+            return $referralHubAgreement;
+        }
+
+        $referralHubAgreement->update([
             'executed_by_id' => $user->id,
             'executed_at' => Date::now(),
         ]);
 
-        $referralHub?->fees->map(fn ($fee) => $referralHubAgreement->fees()->create([
-            'referral_hub_agreement_id' => $referralHubAgreement->id,
-            'loan_type' => $fee->loan_type,
-            'fee_type' => $fee->fee_type,
-            'flat_fees' => $fee->flat_fees,
-            'percentage_fees' => $fee->percentage_fees,
-        ]));
+        $this->sendHubAgreementAcceptedEmail($referralHub, $user);
 
+        return $referralHubAgreement;
+    }
+
+    private function sendHubAgreementAcceptedEmail(ReferralHub $referralHub, User $user): void
+    {
         $referralHub->group->referralAgreementExecutors()->each(
             fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
                 ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor))
         );
-
-        return $referralHubAgreement;
     }
 }

@@ -23,6 +23,10 @@ class ReferralHubAgreement extends Model
 
     protected $casts = [
         'id' => 'string',
+        'group_id' => 'string',
+        'created_by_id' => 'string',
+        'executed_by_id' => 'string',
+        'terminated_by_id' => 'string',
         'executed_at' => 'datetime',
         'terminated_at' => 'datetime',
     ];
@@ -80,6 +84,13 @@ class ReferralHubAgreement extends Model
     {
         return filled($this->executed_at)
             && is_null($this->terminated_at)
+            && is_null($this->deleted_at);
+    }
+
+    public function isTerminated(): bool
+    {
+        return filled($this->executed_at)
+            && filled($this->terminated_at)
             && is_null($this->deleted_at);
     }
 }

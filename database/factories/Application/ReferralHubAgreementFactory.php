@@ -39,7 +39,7 @@ class ReferralHubAgreementFactory extends Factory
     public function terminated(User $user): self
     {
         return $this->state(fn () => [
-            'terminatedBy' => $user,
+            'terminated_by_id' => $user->id,
             'terminated_at' => Date::now(),
         ]);
     }

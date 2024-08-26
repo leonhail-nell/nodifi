@@ -1,5 +1,6 @@
 import {
   AgreementDetails,
+  AgreementStatusChip,
   NavigationBack,
   PageContainer,
   PageContent,
@@ -33,15 +34,7 @@ export const ReferralHubAgreementDetails = () => {
           spacing={1}
         >
           <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
-          {data?.agreement?.executedAt && (
-            <Chip
-              label={'Agreement Active'}
-              sx={(theme) => ({
-                backgroundColor: theme.palette.success.lighter,
-                color: theme.palette.success.main,
-              })}
-            />
-          )}
+          {data?.agreement?.executedAt && <AgreementStatusChip />}
         </Stack>
         <PageTitle title="Manage Referral Agreement" subtitle={data?.hub.name} />
       </PageHeader>

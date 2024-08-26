@@ -1,6 +1,14 @@
-import { NavigationBack, PageContainer, PageContent, PageHeader, PageLoader, PageTitle } from '@/components';
+import {
+  AgreementStatusChip,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+} from '@/components';
 import { useGetReferralHubAgreement } from '@/hooks';
-import { Box, Button, Chip, Stack, Typography } from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const ReferralHubAgreementExecuted = () => {
@@ -25,13 +33,7 @@ export const ReferralHubAgreementExecuted = () => {
           spacing={1}
         >
           <NavigationBack buttonProps={{ onClick: () => navigate('../../') }} />
-          <Chip
-            label={'Agreement Active'}
-            sx={(theme) => ({
-              backgroundColor: theme.palette.success.lighter,
-              color: theme.palette.success.main,
-            })}
-          />
+          <AgreementStatusChip />
         </Stack>
         <PageTitle title={'Referral Agreement'} subtitle={data?.hub.name} />
       </PageHeader>

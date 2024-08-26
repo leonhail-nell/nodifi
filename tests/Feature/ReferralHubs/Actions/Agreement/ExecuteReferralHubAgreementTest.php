@@ -60,7 +60,7 @@ describe(ExecuteReferralHubAgreement::class, function () {
         );
     })->throws(UserException::class);
 
-    it('throws if an agreement already exists', function () {
+    it('throws if an active agreement already exists', function () {
         ReferralHubAgreementTerms::factory()->available()->create();
 
         $this->hub->agreements()->create([
@@ -75,7 +75,7 @@ describe(ExecuteReferralHubAgreement::class, function () {
             $this->user,
             $this->hub,
         );
-    })->throws(RuntimeException::class, 'A referral hub agreement already exists between these two parties');
+    })->throws(RuntimeException::class, 'An active referral hub agreement already exists between these two parties');
 
     it('will create and execute the agreement', function () {
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
@@ -100,6 +100,59 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->__invoke($this->user, $this->hub);
 
         expect($referralHubAgreement->fees)->toHaveCount(2);
+
+        Mail::assertQueuedCount(2);
+        Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
+    });
+
+    it('will allow the user to execute an existing pending agreement', function () {
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        $agreement = $this->hub->agreements()->create([
+            'group_id' => $this->user->defaultGroup->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'created_by_id' => $this->user->id,
+        ]);
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->id->toBe($agreement->id)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Mail::assertQueuedCount(2);
+        Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
+    });
+
+    it('will create a new one if existing agreement terminate', function () {
+        $terms = ReferralHubAgreementTerms::factory()
+            ->available()
+            ->create();
+
+        $agreement = $this->hub->agreements()->create([
+            'group_id' => $this->user->defaultGroup->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'created_by_id' => $this->user->id,
+            'executed_by_id' => $this->user->id,
+            'executed_at' => Date::now(),
+            'terminated_by_id' => $this->user->id,
+            'terminated_at' => Date::now(),
+        ]);
+
+        expect(app(ExecuteReferralHubAgreement::class)->__invoke(
+            $this->user,
+            $this->hub,
+        ))->toBeInstanceOf(ReferralHubAgreement::class)
+            ->id->not->toBe($agreement->id)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
 
         Mail::assertQueuedCount(2);
         Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
