@@ -142,4 +142,79 @@ describe(GetReferralHubsController::class, function () {
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });
+
+    it('can filter by referral hubs name', function () {
+        ReferralHub::factory(['name' => 'LMG Hub'])
+            ->open()
+            ->withEnterpriseIds('loanmarket')
+            ->create();
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index', [
+                'name' => 'LMG',
+            ]),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1)
+                ->{0}->name->toBe('LMG Hub'));
+    });
+
+    it('can filter referral hubs by an array of loan types', function () {
+        ReferralHub::factory([
+            'loan_types' => [
+                ReferralHubLoanType::CommercialAsset,
+                ReferralHubLoanType::ConsumerAsset,
+            ],
+        ])
+            ->open()
+            ->withEnterpriseIds('loanmarket')
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->open()
+            ->withLoanType(ReferralHubLoanType::ConsumerAsset)
+            ->withEnterpriseIds('loanmarket')
+            ->create();
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index', [
+                'loan_types' => [
+                    ReferralHubLoanType::CommercialAsset->value,
+                    ReferralHubLoanType::ConsumerAsset->value,
+                ],
+            ]),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(3));
+    });
+
+    it('can filter referral hubs both an array of loan types and one given loan type', function () {
+        ReferralHub::factory([
+            'loan_types' => [
+                ReferralHubLoanType::CommercialAsset,
+                ReferralHubLoanType::ConsumerAsset,
+                ReferralHubLoanType::PersonalLoan,
+            ],
+        ])
+            ->open()
+            ->withEnterpriseIds('loanmarket')
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->open()
+            ->withLoanType(ReferralHubLoanType::ConsumerAsset)
+            ->withEnterpriseIds('loanmarket')
+            ->create();
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index', [
+                'loan_types' => [
+                    ReferralHubLoanType::ConsumerAsset->value,
+                ],
+                'loan_type' => ReferralHubLoanType::CommercialAsset->value,
+            ]),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(3));
+    });
 });

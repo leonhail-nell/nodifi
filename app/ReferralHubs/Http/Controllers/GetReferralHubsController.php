@@ -33,7 +33,9 @@ class GetReferralHubsController extends Controller
                 user: $request->user(),
                 loanType: $request->enum('loan_type', ReferralHubLoanType::class),
                 state: $request->enum('state', AuState::class),
-                hasAgreement: $request->boolean('has_agreement')
+                hasAgreement: $request->boolean('has_agreement'),
+                loanTypes: $request->input('loan_types'),
+                name: $request->input('name'),
             )->through(fn (ReferralHub $hub) => ReferralHubData::fromReferralHub(
                 referralHub: $hub,
                 user: $request->user(),

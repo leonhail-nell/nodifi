@@ -218,4 +218,60 @@ describe(GetReferralHubs::class, function () {
             ->last()
             ->name->toBe('Zebra Hub');
     });
+
+    it('can filter hubs by an array of loan types', function () {
+        ReferralHub::factory([
+            'loan_types' => [
+                ReferralHubLoanType::CommercialAsset,
+                ReferralHubLoanType::ConsumerAsset,
+            ],
+        ])
+            ->open()
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->open()
+            ->withLoanType(ReferralHubLoanType::CommercialAsset)
+            ->create();
+
+        $referralHubs = collect(
+            app(GetReferralHubs::class)->__invoke(
+                user: $this->user,
+                loanTypes: [
+                    ReferralHubLoanType::ConsumerAsset,
+                    ReferralHubLoanType::CommercialAsset,
+                ]
+            )->items()
+        );
+
+        expect($referralHubs)
+            ->toHaveCount(3)
+            ->and($referralHubs->first())
+            ->loan_types
+            ->toMatchArray([
+                ReferralHubLoanType::CommercialAsset,
+                ReferralHubLoanType::ConsumerAsset,
+            ]);
+    });
+
+    it('can filter hubs by name with search term provided', function () {
+        ReferralHub::factory([
+            'name' => 'Positive Hub',
+        ])
+            ->open()
+            ->create();
+
+        $referralHubs = collect(
+            app(GetReferralHubs::class)->__invoke(
+                user: $this->user,
+                name: 'Positive'
+            )->items()
+        );
+
+        expect($referralHubs)
+            ->toHaveCount(1)
+            ->and($referralHubs->first())
+            ->name
+            ->toBe('Positive Hub');
+    });
 });

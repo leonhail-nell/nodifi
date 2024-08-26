@@ -29,6 +29,18 @@ class GetReferralHubsRequest extends FormRequest implements HasOpenApiSchema, Ha
                 'nullable',
                 'in:true,false',
             ],
+            'loan_types' => [
+                'sometimes',
+                'array',
+            ],
+            'loan_types.*' => [
+                'nullable',
+                Rule::enum(ReferralHubLoanType::class),
+            ],
+            'name' => [
+                'nullable',
+                'string',
+            ],
         ];
     }
 }

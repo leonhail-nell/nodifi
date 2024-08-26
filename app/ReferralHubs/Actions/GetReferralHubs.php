@@ -19,6 +19,9 @@ class GetReferralHubs
         ?ReferralHubLoanType $loanType = null,
         ?AuState $state = null,
         bool $hasAgreement = false,
+        /** @var \App\Enums\ReferralHubs\ReferralHubLoanType[]|null */
+        ?array $loanTypes = null,
+        ?string $name = null,
     ): Paginator {
         throw_if(
             is_null($user->defaultGroup),
@@ -37,6 +40,8 @@ class GetReferralHubs
             ->when($loanType, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanType))
             ->when($state, fn (Builder $query) => $query->whereJsonContains('states', $state))
             ->when($hasAgreement, fn (Builder $query) => $query->withAgreementWithGroup($user->defaultGroup))
+            ->when($loanTypes, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanTypes))
+            ->when($name, fn (Builder $query) => $query->where('name', 'like', '%'.$name.'%'))
             ->paginate();
     }
 }
