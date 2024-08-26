@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum;
 
+use App\Enums\Concerns\TriesFromNull;
 use Spatie\Enum\Enum;
 
 /**
@@ -12,6 +13,8 @@ use Spatie\Enum\Enum;
  */
 class ApplicantType extends Enum
 {
+    use TriesFromNull;
+
     protected static function values(): array
     {
         return [

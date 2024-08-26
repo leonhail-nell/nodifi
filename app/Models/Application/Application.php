@@ -54,6 +54,7 @@ use Illuminate\Support\Str;
  * @property-read string|null $sms_sender
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $cpdd_status
+ * @property-read \App\Nodifi\Enum\ApplicantType|null $applicant_type
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -1382,6 +1383,11 @@ class Application extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function isClosed(): bool
+    {
+        return $this->status?->isClosedWon() || $this->status?->isClosedLost();
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(
@@ -1452,6 +1458,27 @@ class Application extends Model
                 }
 
                 return null;
+            }
+        );
+    }
+
+    protected function applicantType(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                filled($this->primaryApplicant()),
+                $this->type?->isConsumerIndividual(),
+                $this->type?->isConsumerIndividualNonBorrowingSpouse(),
+                $this->type?->isConsumerJoint(),
+                $this->type?->isCommercialPAYGChattelMortgage(),
+                $this->type?->isCommercialTrustIndividualTrustee(),
+                $this->type?->isCommercialSoleTrader() => ApplicantType::person(),
+                filled($this->primaryBusiness()),
+                $this->type?->isCommercialCompany(),
+                $this->type?->isCommercialPartnership(),
+                $this->type?->isCommercialTrustCompanyTrustee(),
+                $this->type?->isCommercialLending() => ApplicantType::business(),
+                default => ApplicantType::tryFromNull($this->primaryApplicantType()),
             }
         );
     }
