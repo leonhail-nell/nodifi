@@ -16,7 +16,7 @@ use RuntimeException;
 
 class TerminateOwnedReferralHubAgreement
 {
-    public function __invoke(User $user, ReferralHubAgreement $referralHubAgreement): void
+    public function __invoke(User $user, ReferralHubAgreement $referralHubAgreement, bool $sendTerminateMailable = true): void
     {
         Gate::forUser($user)
             ->authorize('execute', ReferralHub::class);
@@ -37,15 +37,17 @@ class TerminateOwnedReferralHubAgreement
             ReferralHubAgreementException::noAgreementExists()
         );
 
-        $recipients = $referralHubAgreement->group->referralAgreementExecutorEmailAddresses();
+        if ($sendTerminateMailable) {
+            $recipients = $referralHubAgreement->group->referralAgreementExecutorEmailAddresses();
 
-        throw_if(
-            $recipients->isEmpty(),
-            UserException::userGroupWithoutExecutors()
-        );
+            throw_if(
+                $recipients->isEmpty(),
+                UserException::userGroupWithoutExecutors()
+            );
 
-        Mail::to($recipients)
-            ->queue(new TerminateOwnedReferralHubAgreementMailable($referralHubAgreement->referralHub, $user->defaultGroup));
+            Mail::to($recipients)
+                ->queue(new TerminateOwnedReferralHubAgreementMailable($referralHubAgreement->referralHub, $user->defaultGroup));
+        }
 
         $referralHubAgreement->forceFill([
             'terminated_at' => now(),

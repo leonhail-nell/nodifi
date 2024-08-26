@@ -11,6 +11,7 @@ use App\Nodifi\Money\Money;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
 use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
 use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
+use App\ReferralHubs\Http\Requests\UpdateReferralHubAgreementRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -73,6 +74,46 @@ describe(ReferralHubAgreement::class, function () {
         expect($data[1])
             ->description->toBe('10.0% up to $10,000')
             ->fees->toHaveCount(1);
+    });
+
+    it('resolves referral fee data from update referral hub agreement request', function () {
+        $request = new UpdateReferralHubAgreementRequest(
+            [
+                'rates' => [
+                    [
+                        'loanType' => 'Personal Loan',
+                        'feeType' => 'flat-fee',
+                        'fees' => [
+                            [
+                                'minimumNaf' => 900,
+                                'maximumNaf' => 4000,
+                                'feePaid' => 200,
+                            ],
+                        ],
+                    ],
+                    [
+                        'loanType' => 'Business Funding',
+                        'feeType' => 'percentage',
+                        'fees' => [
+                            [
+                                'amount' => 100,
+                                'maximum' => 300,
+                            ],
+                        ],
+                    ],
+                ]]);
+
+        expect($data = ReferralFeeData::fromUpdateReferralHubAgreementRequest($request))
+            ->toHaveCount(2);
+
+        expect($data[0]->fees->first())
+            ->minimumNaf->toFloat()->toBe(900.0)
+            ->feePaid->toFloat()->toBe(200.0)
+            ->maximumNaf->toFloat()->toBe(4000.0);
+
+        expect($data[1]->fees->first())
+            ->amount->toBe(100.0)
+            ->maximum->toFloat()->toBe(300.0);
     });
 });
 

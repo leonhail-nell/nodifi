@@ -22,8 +22,8 @@ class ReferralHubAgreementData extends Data
         public readonly GroupListData $group,
         public readonly TeamMember $createdBy,
         public readonly CarbonInterface $createdAt,
-        public readonly TeamMember $executedBy,
-        public readonly CarbonInterface $executedAt,
+        public readonly TeamMember|Optional $executedBy,
+        public readonly CarbonInterface|Optional $executedAt,
         public readonly TeamMember|Optional $terminatedBy,
         public readonly CarbonInterface|Optional $terminatedAt,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees> $fees */

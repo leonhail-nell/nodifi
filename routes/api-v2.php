@@ -96,6 +96,7 @@ use App\ReferralHubs\Http\Controllers\GetReferralHubController;
 use App\ReferralHubs\Http\Controllers\GetReferralHubsController;
 use App\ReferralHubs\Http\Controllers\TerminateOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\ToggleOwnedReferralHubAvailabilityController;
+use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubController;
 use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubSettingsController;
 use App\SMS\Controllers\GetAvailableRecipientsController;
@@ -443,6 +444,7 @@ Route::middleware([
                 Route::get('/', GetOwnedReferralHubController::class)->name('show');
                 Route::patch('/', UpdateOwnedReferralHubController::class)->name('update');
                 Route::get('/agreements', GetOwnedReferralHubAgreementsController::class)->name('agreements');
+                Route::patch('/agreements/{referralHubAgreement}', UpdateOwnedReferralHubAgreementController::class)->name('agreements.update');
                 Route::get('/agreements/{referralHubAgreement}', GetOwnedReferralHubAgreementController::class)->name('agreements.show');
                 Route::put('/agreements/{referralHubAgreement}', TerminateOwnedReferralHubAgreementController::class)->name('agreements.terminate');
                 Route::get('/available-groups', GetOwnedReferralHubGroupsController::class)->name('available-groups');

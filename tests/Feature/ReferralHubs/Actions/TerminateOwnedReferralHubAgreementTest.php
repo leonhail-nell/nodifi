@@ -101,4 +101,20 @@ describe(TerminateOwnedReferralHubAgreement::class, function () {
             }
         );
     });
+
+    it('will not send an email if terminate mailable parameter is set to false', function () {
+        Mail::fake();
+
+        app(TerminateOwnedReferralHubAgreement::class)->__invoke(
+            $this->hubAppManager,
+            $this->agreement,
+            sendTerminateMailable: false
+        );
+
+        expect($this->agreement->refresh())
+            ->terminated_at->not->toBeNull()
+            ->terminated_by_id->toEqual($this->hubAppManager->id);
+
+        Mail::assertNotQueued(TerminateOwnedReferralHubAgreementMailable::class);
+    });
 });
