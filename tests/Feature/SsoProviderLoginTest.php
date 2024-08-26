@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Auth\ProviderLoginController;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\EventLog;
 use App\User;
@@ -10,6 +11,8 @@ use Laravel\Passport\Events\AccessTokenCreated;
 use Laravel\Socialite\Facades\Socialite;
 use Mockery as m;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\get;
 
 uses(TenantedTestCase::class);
 
@@ -129,9 +132,9 @@ it('redirects to intended url when provided', function (): void {
 
     redirect()->setIntendedUrl(route('inertia.home'));
 
-    $this
-        ->get(route('sso-callback', 'okta'))
-        ->assertRedirectContains(route('inertia.home'));
+    get(route('sso-callback', 'okta'))
+        ->assertRedirectContains(route('inertia.home'))
+        ->assertSessionHas([ProviderLoginController::HAS_COMPLETED_OAUTH_FLAG => true]);
 });
 
 it('throws auth exception when redirect url provided on failure', function (): void {

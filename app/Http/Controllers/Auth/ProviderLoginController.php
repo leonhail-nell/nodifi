@@ -13,6 +13,8 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class ProviderLoginController
 {
+    public const string HAS_COMPLETED_OAUTH_FLAG = 'hasCompletedOAuth';
+
     /** @var string[] */
     protected $configuredProviders = [
         'okta',
@@ -127,7 +129,9 @@ class ProviderLoginController
         if (redirect()->getIntendedUrl()) {
             Auth::login($user);
 
-            return redirect()->intended();
+            return redirect()
+                ->intended()
+                ->with(self::HAS_COMPLETED_OAUTH_FLAG, true);
         }
 
         return redirect()->away(

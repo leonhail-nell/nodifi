@@ -21,6 +21,10 @@ return [
         'enabled' => env('FEATURE_LOGIN_WITH_MYCRM_ENABLED', true),
     ],
 
+    'login_with_mycrm_session_flag' => [
+        'enabled' => env('FEATURE_LOGIN_WITH_MYCRM_SESSION_FLAG_ENABLED', false),
+    ],
+
     'create_engagement' => [
         'entity' => [
             'enabled' => env('FEATURE_CREATE_ENGAGEMENT_FOR_ENTITY_ENABLED', false),

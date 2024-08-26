@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Http\Controllers\Auth\ProviderLoginController;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 use Stancl\Tenancy\Tenancy;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -39,6 +41,13 @@ class HandleEmbedding
         return $next($request);
     }
 
+    public function userIsNotAuthenticated(): bool
+    {
+        return $this->config->get('features.login_with_mycrm_session_flag.enabled')
+            ? ! Session::get(ProviderLoginController::HAS_COMPLETED_OAUTH_FLAG, false)
+            : ! $this->auth->check();
+    }
+
     private function isEmbeddedRequest(): bool
     {
         return $this->request->query(static::EMBED_KEY) === static::MYCRM_EMBED_VALUE;
@@ -48,6 +57,6 @@ class HandleEmbedding
     {
         return $this->tenancy->initialized
             && $this->config->get('features.login_with_mycrm.enabled')
-            && ! $this->auth->check();
+            && $this->userIsNotAuthenticated();
     }
 }
