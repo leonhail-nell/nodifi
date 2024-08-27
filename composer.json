@@ -188,7 +188,10 @@
       "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
     ],
     "stan": [
-      "php -d memory_limit=-1 vendor/bin/phpstan analyse"
+      "@php -d memory_limit=-1 vendor/bin/phpstan analyse"
+    ],
+    "stan-baseline": [
+      "@php vendor/bin/phpstan analyse --level 5 --configuration phpstan.neon  --generate-baseline --memory-limit=-1"
     ]
   }
 }

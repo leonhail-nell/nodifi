@@ -9,6 +9,7 @@ trait Makeable
      */
     public static function make(...$arguments): static
     {
+        /** @phpstan-ignore new.static */
         return new static(...$arguments);
     }
 }
