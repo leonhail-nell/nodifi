@@ -5,3 +5,5 @@ export * from './EnablementHeader';
 export * from './EnablementIndividualDetails';
 export * from './EnablementSendDocumentsDialog';
 export * from './EnablementSendDocumentsIndividualDetails';
+export * from './FundingPositionTables';
+export * from './PrimaryLenderDetails';

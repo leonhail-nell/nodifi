@@ -7,6 +7,7 @@ export * from './Calculators';
 export * from './CommercialAsset';
 export * from './CommercialLending';
 export * from './ConsumerAsset';
+export * from './Enablement';
 export * from './Equifax';
 export * from './FinancialScorecard';
 export * from './PropertyDevelopmentFundingWorksheet';
