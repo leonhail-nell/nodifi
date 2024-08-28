@@ -23,6 +23,7 @@ use App\Enums\LeadSource;
  * @method static self afxCoPilot()
  * @method static self myCrmTickFlick()
  * @method static self myCrmCoPilot()
+ * @method static self unbounce()
  * @method static bool isAfxTickFlick(int|string $value = null)
  * @method static bool isAfxCoPilot(int|string $value = null)
  * @method static bool isMyCrmTickFlick(int|string $value = null)
@@ -40,6 +41,7 @@ use App\Enums\LeadSource;
  * @method static bool isEmbr(int|string $value = null)
  * @method static bool isPreApproval(int|string $value = null)
  * @method static bool isCreditCheck(int|string $value = null)
+ * @method static bool isUnbounce(int|string $value = null)
  */
 class Form extends Value
 {

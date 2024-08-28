@@ -81,6 +81,7 @@ use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
+use App\Leads\Http\Controllers\UnbounceLeadController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
@@ -110,6 +111,11 @@ use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 Route::middleware([
     'request.identify',
 ])->prefix('api/v2')->name('api.v2.')->group(function () {
+    // Unauthenticated routes
+    Route::prefix('unbounce')->name('unbounce.')->group(function () {
+        Route::match(['GET', 'POST'], '/lead', UnbounceLeadController::class)->name('lead');
+    });
+
     // Client credentials routes.
     Route::middleware('client')->prefix('client')->name('client.')->group(function () {
         Route::prefix('groups')->name('groups.')->group(function () {
