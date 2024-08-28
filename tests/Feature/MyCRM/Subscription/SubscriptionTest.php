@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\NodifiCrm;
+namespace Tests\Feature\MyCRM\Subscription;
 
 use App\Enums\AuState;
 use App\Enums\Crm;
@@ -13,11 +13,13 @@ use App\MyCRM\Subscription\Data\Subscription;
 use App\Nodifi\Enum\RoleName;
 use App\User;
 use Config;
+use GuzzleHttp\Psr7\Response;
 use Laravel\Passport\Passport;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, HasPayloads::class);
+uses(TenantedTestCase::class, HasPayloads::class, MocksGuzzle::class);
 
 beforeEach(fn () => Config::set('nodifi.provision_users', 'nodifi'));
 
@@ -114,6 +116,23 @@ describe('it can process subscriptions from mycrm', function () {
     it('processes subscriptions in nodifi from the services endpoint', function () {
         config('nodifi.provision_users', 'nodifi');
         $data = test()->fixture('mycrm/subscription/package');
+
+        $this->mockGuzzle([
+            new Response(
+                status: 200,
+                body: json_encode([
+                    'access_token' => 'some-access-token',
+                    'instance_url' => 'some-instance-url',
+                ])
+            ),
+            new Response(
+                status: 200,
+                // Need to return a body here otherwise `json_decode` doesn't decode to a `stdClass`
+                body: json_encode([
+                    'test' => 'test',
+                ])
+            ),
+        ]);
 
         Passport::actingAs($this->resolveActor('admin'));
 

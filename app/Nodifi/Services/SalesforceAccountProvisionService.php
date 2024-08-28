@@ -12,6 +12,7 @@ use App\Traits\EmailData;
 use App\User;
 use Exception;
 use GuzzleHttp\Client;
+use GuzzleHttp\ClientInterface;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -39,6 +40,8 @@ class SalesforceAccountProvisionService extends Service
 
     protected $tenant;
 
+    private ClientInterface $client;
+
     protected function runService()
     {
         if (! $this->isAuthorised()) {
@@ -52,9 +55,9 @@ class SalesforceAccountProvisionService extends Service
 
         $this->setClassVars();
 
-        if (config('nodifi.provision_users') === 'levin') {
-            $response = $this->callSfAPI($payload);
+        $response = $this->callSfAPI($payload);
 
+        if (config('nodifi.provision_users') === 'levin') {
             DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
 
             $this->responseData[]['data'] = DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
@@ -109,6 +112,8 @@ class SalesforceAccountProvisionService extends Service
 
         $this->api_url = $this->config['api_url'];
         $this->path = $this->config['path'];
+
+        $this->client = app(Client::class);
     }
 
     private function callSfAPI($payload)
@@ -124,10 +129,9 @@ class SalesforceAccountProvisionService extends Service
 
     private function getSfAuthTokenAndUrl()
     {
-        $client = new Client();
         $url = $this->api_url.'/oauth2/token';
 
-        $request = $client->request('POST', $url, [
+        $request = $this->client->request('POST', $url, [
             'headers' => $this->headers,
             'form_params' => [
                 'username' => $this->config['username'],
@@ -147,10 +151,8 @@ class SalesforceAccountProvisionService extends Service
 
     private function createSfPartnerAndUser($payload, $instance_url)
     {
-        $client = new Client();
-
         try {
-            $response = $client->request('POST', $instance_url.'/'.$this->path, [
+            $response = $this->client->request('POST', $instance_url.'/'.$this->path, [
                 'headers' => array_merge($this->headers, ['Content-Type' => 'application/json']),
                 'body' => json_encode($payload),
             ]);
