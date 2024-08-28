@@ -15,10 +15,13 @@ use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Calculators\Listeners\AggregateFinancialScorecard;
 use App\Calculators\StatementsOfPosition\Data\ApplicantType;
 use App\Calculators\StatementsOfPosition\Data\Input;
+use App\Calculators\StructuredPayments\AmortisationCalculator;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
+use App\Calculators\StructuredPayments\Listeners\PersistAmortisationSchedule;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Enums\Kind;
 use App\Models\Application as Models;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -32,7 +35,7 @@ use function Pest\Laravel\patchJson;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)
-    ->group('Calculators');
+    ->group('Calculators', 'AmortisationCalculator');
 
 describe('List application calculators', function () {
     it('lists calculators for an application', function () {
@@ -677,6 +680,134 @@ describe('Create application calculators', function () {
             'fromArray',
         ],
     ]);
+
+    it('listens for an amortisation calculator creation', function () {
+        Event::fake(ApplicationCalculatorWasCreated::class);
+
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $application = Models\Application::factory()->owned($user)->create();
+
+        postJson(route('api.v2.applications.forms.calculators.store', $application), [
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => [
+                'name' => 'Test Amortisation',
+                'type' => 'chattel-mortgage-ssa',
+                'estimatedSettlementDate' => '2024-08-06',
+                'purchaseAmountExGst' => '0.00',
+                'isGstExempt' => false,
+                'purchaseAmount' => '65000.00',
+                'cashDeposit' => '0.00',
+                'tradeInAmount' => '0.00',
+                'payoutAmount' => '0.00',
+                'isCarLoan' => true,
+                'lctApplies' => false,
+                'fuelEfficient' => true,
+                'gstFreeAmount' => '0.00',
+                'paymentTerms' => 'In Arrears',
+                'loanReason' => 'A NEEEEEEW CARRRR!',
+                'term' => '60',
+                'paymentFrequency' => 'Monthly',
+                'wholesaleRate' => '5.00',
+                'balloon' => [
+                    'method' => '$',
+                    'amount' => '10000.00',
+                    'percentage' => '0.00',
+                ],
+                'upfrontFees' => '0.00',
+                'financedFees' => '0.00',
+                'monthlyFee' => '0.00',
+                'brokerage' => [
+                    'method' => '$',
+                    'amount' => '2000.00',
+                    'percentage' => '0.00',
+                ],
+                'itcApplies' => false,
+                'structuredPayments' => [
+                    [
+                        'period' => '1',
+                        'date' => '2024-09-06',
+                        'paymentAmount' => '2000.00',
+                        'plusRegularPayment' => false,
+                    ],
+                ],
+            ],
+        ])->assertCreated();
+
+        Event::assertListening(
+            ApplicationCalculatorWasCreated::class,
+            PersistAmortisationSchedule::class,
+        );
+    });
+
+    it('persists an amortisation calculator schedule on creation', function () {
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $application = Models\Application::factory()->owned($user)->create();
+
+        postJson(route('api.v2.applications.forms.calculators.store', $application), [
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => [
+                'name' => 'Test Amortisation',
+                'type' => 'chattel-mortgage-ssa',
+                'estimatedSettlementDate' => '2024-08-06',
+                'purchaseAmountExGst' => '0.00',
+                'isGstExempt' => false,
+                'purchaseAmount' => '65000.00',
+                'cashDeposit' => '0.00',
+                'tradeInAmount' => '0.00',
+                'payoutAmount' => '0.00',
+                'isCarLoan' => true,
+                'lctApplies' => false,
+                'fuelEfficient' => true,
+                'gstFreeAmount' => '0.00',
+                'paymentTerms' => 'In Arrears',
+                'loanReason' => 'A NEEEEEEW CARRRR!',
+                'term' => '60',
+                'paymentFrequency' => 'Monthly',
+                'wholesaleRate' => '5.00',
+                'balloon' => [
+                    'method' => '$',
+                    'amount' => '10000.00',
+                    'percentage' => '0.00',
+                ],
+                'upfrontFees' => '0.00',
+                'financedFees' => '0.00',
+                'monthlyFee' => '0.00',
+                'brokerage' => [
+                    'method' => '$',
+                    'amount' => '2000.00',
+                    'percentage' => '0.00',
+                ],
+                'itcApplies' => false,
+                'structuredPayments' => [
+                    [
+                        'period' => '1',
+                        'date' => '2024-09-06',
+                        'paymentAmount' => '2000.00',
+                        'plusRegularPayment' => false,
+                    ],
+                ],
+            ],
+        ])
+            ->assertCreated()
+            ->tap(function (TestResponse $response) {
+                $schedule = Models\AmortisationSchedule::where('calculator_id', $response->json('id'))->get();
+
+                expect($schedule)->toHaveCount(60);
+
+                expect($schedule->first())
+                    ->payment_date->toDateString()->toBe('2024-09-06')
+                    ->period->toBe(1)
+                    ->principal->toBe(1720.83)
+                    ->interest->toBe(279.17)
+                    ->remaining_principal->toBe(65_279.17)
+                    ->running_balance->toBe(74_924.78)
+                    ->amount->toBe(2_000.0)
+                    ->additional_payment_amount->toBe(2_000.0)
+                    ->additional_payment_includes_regular->toBeFalse();
+            });
+    });
 });
 
 describe('Update application calculators', function () {
@@ -1392,6 +1523,78 @@ describe('Update application calculators', function () {
             );
 
         Event::assertDispatched(fn (FinancialScorecardWasAggregated $event) => $event->calculator->is($parent));
+    });
+
+    it('persists an amortisation calculator schedule on update', function () {
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        /** @var \App\Models\Application\Calculator */
+        $calculator = Models\Calculator::factory()
+            ->amortisation(Date::parse('2024-08-06'))
+            ->for(Models\Application::factory()->owned($user))
+            ->create();
+
+        /** @var \Illuminate\Support\Collection<int, \App\Models\Application\AmortisationSchedule> */
+        $schedule = $calculator->amortisationSchedule()->saveMany(
+            AmortisationCalculator::fromInput($calculator->input->toInput())->schedule->map->toModel()
+        );
+
+        patchJson(route('api.v2.applications.forms.calculators.update', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]), [
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => array_merge($calculator->input->toArray(), [
+                'estimatedSettlementDate' => '2024-09-06',
+            ]),
+        ])->assertOk();
+
+        expect($calculator->refresh()->amortisationSchedule->count())->toBe(60);
+
+        $firstPayment = $schedule->first();
+
+        expect($calculator->amortisationSchedule->first())
+            ->payment_date->toDateString()->toBe('2024-10-06')
+            ->period->toBe(1)
+            ->principal->toBe($firstPayment->principal)
+            ->interest->toBe($firstPayment->interest)
+            ->remaining_principal->toBe($firstPayment->remaining_principal)
+            ->running_balance->toBe($firstPayment->running_balance)
+            ->amount->toBe($firstPayment->amount)
+            ->additional_payment_amount->toBe($firstPayment->additional_payment_amount)
+            ->additional_payment_includes_regular->toBe($firstPayment->additional_payment_includes_regular);
+    });
+
+    it('listens for an amortisation calculator update', function () {
+        Event::fake(ApplicationCalculatorWasUpdated::class);
+
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->amortisation(Date::parse('2024-08-06'))
+            ->for(Models\Application::factory()->owned($user))
+            ->create();
+
+        $calculator->amortisationSchedule()->saveMany(
+            AmortisationCalculator::fromInput($calculator->input->toInput())->schedule->map->toModel()
+        );
+
+        patchJson(route('api.v2.applications.forms.calculators.update', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]), [
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => array_merge($calculator->input->toArray(), [
+                'estimatedSettlementDate' => '2024-09-06',
+            ]),
+        ])->assertOk();
+
+        expect($calculator->amortisationSchedule()->count())->toBe(60);
+
+        Event::assertListening(
+            ApplicationCalculatorWasUpdated::class,
+            PersistAmortisationSchedule::class,
+        );
     });
 });
 

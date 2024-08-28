@@ -72,7 +72,7 @@ export const AmortisationCalculator = () => {
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
   const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
-  const { data: results, isFetching, isError } = useAmortisationCalculator(formData);
+  const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(formData);
   const { mutate: downloadCsv, isLoading: downloadCsvIsLoading } = useDownloadAmortisationCalculator();
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
   const {
@@ -407,11 +407,7 @@ export const AmortisationCalculator = () => {
     return () => formWatch.unsubscribe();
   }, [setValue, watch]);
 
-  useEffect(() => {
-    if (storedCalculatorIsSuccess) {
-      handleCalculate();
-    }
-  }, [handleCalculate, storedCalculator, storedCalculatorIsSuccess]);
+  const results = calculatedResults || storedCalculator?.results;
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>

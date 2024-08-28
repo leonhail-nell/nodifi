@@ -28,6 +28,7 @@ class CalculatorData extends Data implements HasOpenApiSchema
         public ?AggregationMethod $aggregationMethod,
         public bool $isAggregable,
         public ?CalculatorInput $input,
+        public ?CalculatorOutput $output,
         public bool $isForConsolidatedGroup,
         #[TypeScriptType('string[]')]
         /** @var array<array-key, string> */
@@ -45,7 +46,8 @@ class CalculatorData extends Data implements HasOpenApiSchema
             type: $calculator->type,
             createdAt: $calculator->created_at,
             input: $calculator->input,
-            analysis: $calculator->input ? FinancialAnalysisData::optional($calculator->analysis) : null,
+            output: CalculatorOutput::fromCalculator($calculator),
+            analysis: ! is_null($calculator->input) ? FinancialAnalysisData::optional($calculator->analysis) : null,
             parties: PartyData::collection(
                 $calculator->businesses->merge($calculator->people),
             ),

@@ -1,0 +1,30 @@
+{
+  "data": {
+    "name": "Amortisation Calculator",
+    "type": "chattel-mortgage-ssa",
+    "estimatedSettlementDate": "2024-08-26",
+    "purchaseAmountExGst": "59090.91",
+    "isGstExempt": false,
+    "purchaseAmount": "65000.00",
+    "cashDeposit": "0.00",
+    "tradeInAmount": "0.00",
+    "payoutAmount": "0.00",
+    "isCarLoan": false,
+    "lctApplies": false,
+    "fuelEfficient": false,
+    "gstFreeAmount": "0.00",
+    "paymentTerms": "In Arrears",
+    "loanReason": "Testing",
+    "term": "60",
+    "paymentFrequency": "Monthly",
+    "wholesaleRate": "8.54",
+    "balloon": { "method": "$", "amount": "10000.00", "percentage": "0" },
+    "upfrontFees": "0.00",
+    "financedFees": "0.00",
+    "monthlyFee": "0.00",
+    "brokerage": { "method": "$", "amount": "2000.00", "percentage": "0" },
+    "itcApplies": false,
+    "structuredPayments": []
+  },
+  "type": "Amortisation Calculator"
+}

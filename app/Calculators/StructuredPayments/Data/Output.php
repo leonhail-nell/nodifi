@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments\Data;
 
-use App\Data\Data;
+use App\Calculators\Data\CalculatorOutput;
+use App\Calculators\Enums\CalculatorType;
+use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
+use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class Output extends Data
+final class Output extends CalculatorOutput
 {
     public readonly Money $totalRepayments;
 
@@ -45,5 +48,20 @@ final class Output extends Data
         );
 
         $this->totalInterestPayable = $this->totalRepayments->minus($this->amountFinancedIncBrokerage);
+    }
+
+    public static function fromCalculator(Calculator $calculator): ?self
+    {
+        if ($calculator->type !== CalculatorType::AmortisationCalculator) {
+            return null;
+        }
+
+        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $form */
+        $form = $calculator->input;
+
+        return app(CalculateStructuredPayments::class)->__invoke(
+            $form->toInput(),
+            $calculator->amortisationSchedule
+        );
     }
 }

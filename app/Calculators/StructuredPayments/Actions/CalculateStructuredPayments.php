@@ -5,19 +5,18 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Actions;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
-use App\Calculators\StructuredPayments\BalancedAmortisationCalculator;
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\Output;
 use Brick\Math\RoundingMode;
+use Illuminate\Support\Collection;
 
 class CalculateStructuredPayments
 {
     public function __invoke(
         Input $input,
+        Collection $schedule = new Collection(),
     ): Output {
-        $calculator = $input->additionalPayments->isNotEmpty()
-            ? new BalancedAmortisationCalculator($input)
-            : new AmortisationCalculator($input);
+        $calculator = AmortisationCalculator::fromInput($input);
 
         return new Output(
             effectiveRate: $effectiveRate = $calculator->effectiveRate
@@ -31,7 +30,7 @@ class CalculateStructuredPayments
             regularPayment: $calculator->balancedPayment,
             totalAmountFinancedExBrokerage: $calculator->input->financedAmountExBrokerage,
             totalAmountFinancedIncBrokerage: $calculator->input->totalFinancedAmount,
-            schedule: $calculator->schedule,
+            schedule: $schedule->isNotEmpty() ? $schedule->map->toScheduledPayment() : $calculator->schedule,
             totalBalancePayable: $calculator->input->totalBalancePayable,
             repaymentExGst: $calculator->repaymentExGst,
             repaymentGstAmount: $calculator->repaymentGstAmount,

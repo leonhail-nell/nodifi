@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Controllers;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
-use App\Calculators\StructuredPayments\BalancedAmortisationCalculator;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes;
@@ -21,17 +20,13 @@ class DownloadStructuredPaymentsController
     )]
     public function __invoke(Application $application)
     {
-        abort_unless(
-            $form = $application->calculators()->amortisationSchedule()->first()?->input,
+        abort_if(
+            is_null($form = $application->calculators()->amortisationSchedule()->first()?->input),
             Response::HTTP_NOT_FOUND
         );
 
         /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $form */
-        $input = $form->toInput();
-
-        $calculator = $input->additionalPayments->isNotEmpty()
-            ? new BalancedAmortisationCalculator($input)
-            : new AmortisationCalculator($input);
+        $calculator = AmortisationCalculator::fromInput($form->toInput());
 
         return response()->streamDownload(function () use ($calculator) {
             $fh = fopen('php://output', 'w');

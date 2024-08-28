@@ -24,6 +24,7 @@ use App\Models\Application\Calculator;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
@@ -295,14 +296,14 @@ class CalculatorFactory extends Factory
         ]);
     }
 
-    public function amortisation(): static
+    public function amortisation(?CarbonInterface $estimatedSettlementDate = null): static
     {
         return $this->state([
             'type' => CalculatorType::AmortisationCalculator,
             'input' => new AmortisationFormData(
                 name: 'Amortisation Calculator',
                 type: AmortisationCalculatorType::ChattelMortgageSSA,
-                estimatedSettlementDate: Date::today(),
+                estimatedSettlementDate: $estimatedSettlementDate ?: Date::today(),
                 purchaseAmountExGst: '59090.91',
                 isGstExempt: false,
                 purchaseAmount: '65000.00',

@@ -9,6 +9,7 @@ use App\ApplicationForms\RoleTree\Listeners\RemoveFromConsolidatedGroupScorecard
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Listeners\AggregateFinancialScorecard;
+use App\Calculators\StructuredPayments\Listeners\PersistAmortisationSchedule;
 use App\Listeners\ApplicationEventSubscriber;
 use App\Listeners\BidSubscriber;
 use App\Listeners\CommitmentEventSubscriber;
@@ -54,9 +55,11 @@ class EventServiceProvider extends ServiceProvider
         ],
         ApplicationCalculatorWasCreated::class => [
             AggregateFinancialScorecard::class,
+            PersistAmortisationSchedule::class,
         ],
         ApplicationCalculatorWasUpdated::class => [
             AggregateFinancialScorecard::class,
+            PersistAmortisationSchedule::class,
         ],
     ];
 

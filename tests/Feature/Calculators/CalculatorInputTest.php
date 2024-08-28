@@ -11,12 +11,15 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Output as Property
 use App\Calculators\PropertyDevelopmentFundingWorksheets\PropertyDevelopmentFundingWorksheet;
 use App\Calculators\StatementsOfPosition\Data\Output as StatementOfPositionOutput;
 use App\Calculators\StatementsOfPosition\StatementOfPosition;
+use App\Calculators\StructuredPayments\Amortisation;
+use App\Calculators\StructuredPayments\Data\Output as AmortisationCalculatorOutput;
 use App\Calculators\WALE\Data\Output as WaleOutput;
 use App\Calculators\WALE\WaleCalculator;
 use App\Models\Application\Calculator;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)
+    ->group('Calculators');
 
 describe('the serialisation process of calculator inputs.', function () {
     it('calculates a calculator from database input', function ($class, $type, $input, $output) {
@@ -66,6 +69,12 @@ describe('the serialisation process of calculator inputs.', function () {
                 'type' => CalculatorType::PropertyDevelopmentFundingWorksheet,
                 'input' => 'calculators-property-development-funding-worksheet',
                 'output' => PropertyDevelopmentFundingWorksheetOutput::class,
+            ],
+            'Amortisation Calculator' => [
+                'class' => Amortisation::class,
+                'type' => CalculatorType::AmortisationCalculator,
+                'input' => 'calculators-amortisation-calculator',
+                'output' => AmortisationCalculatorOutput::class,
             ],
         ]);
 });

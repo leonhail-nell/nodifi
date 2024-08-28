@@ -370,8 +370,6 @@ Route::middleware([
                 ->name('weighted-average-lease-expiry.download');
             Route::post('structured-payments', CalculateStructuredPaymentsController::class)
                 ->name('structured-payments');
-            Route::post('structured-payments', CalculateStructuredPaymentsController::class)
-                ->name('structured-payments');
             Route::put('{application:guid}/structured-payments', CreateOrUpdateStructuredPaymentsController::class)
                 ->name('structured-payments.create-or-update')
                 ->middleware(AuthorizeApplicationForms::class);

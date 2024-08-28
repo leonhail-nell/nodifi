@@ -2,15 +2,22 @@ import { useHttpClientContext } from '@/providers';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
-const transformRequest = ({ input }: GetAmortisationCalculatorResponse): AmortisationCalculatorFormSchemaType => {
+const transformRequest = ({
+  input,
+  output,
+}: GetAmortisationCalculatorResponse): AmortisationCalculatorFormSchemaType & {
+  results: App.Calculators.StructuredPayments.Data.Output;
+} => {
   return {
     ...input,
+    results: output,
     estimatedSettlementDate: new Date(input.estimatedSettlementDate),
   };
 };
 
 export type GetAmortisationCalculatorResponse = {
   input: App.Calculators.StructuredPayments.Data.AmortisationFormData;
+  output: App.Calculators.StructuredPayments.Data.Output;
 };
 
 export const useGetAmortisationCalculator = (application?: string) => {

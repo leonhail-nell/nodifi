@@ -60,7 +60,7 @@ it('returns associated purchase descriptions when present', function () {
         });
 });
 
-it('returns filters out empty purchase descriptions when present', function () {
+it('filters out empty purchase descriptions when present', function () {
     test()->actingAs($actor = $this->resolveActor('user'));
 
     $application = Application::factory()->consumerIndividual()->owned($actor)->create();
