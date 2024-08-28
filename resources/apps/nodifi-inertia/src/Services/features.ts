@@ -12,6 +12,7 @@ export const features = {
   selectScenario: (user: App.Data.UserData) => user.userSettings?.canSelectScenario,
   selectQuote: (user: App.Data.UserData) => user.userSettings?.canSelectQuote,
   selectCreditPapers: (user: App.Data.UserData) => user.userSettings?.canSelectCreditPapers,
+  selectGroupSettings: (user: App.Data.UserData) => user.userSettings?.canViewGroups,
 } as const;
 
 /**

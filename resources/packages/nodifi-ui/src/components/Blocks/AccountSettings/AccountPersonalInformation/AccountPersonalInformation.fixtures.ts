@@ -66,6 +66,7 @@ export const AccountPersonalInformationData = {
     canSelectCreditPapers: false,
     assetBroker: false,
     internal: true,
+    canViewGroups: true,
   },
   defaultGroup: {
     id: 'a9c83055-11e3-40da-b706-6ab860c95a69',

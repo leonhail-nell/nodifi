@@ -19,7 +19,11 @@ const tabs = ref([
     route: route('inertia.settings.integrations.index'),
     can: features.selectIntegrations(user),
   },
-  { label: UserSettingsPages.Group, route: route('inertia.settings.group.index'), can: true },
+  {
+    label: UserSettingsPages.Group,
+    route: route('inertia.settings.group.index'),
+    can: features.selectGroupSettings(user),
+  },
 ]);
 
 const viewableTabs = computed(() => tabs.value.filter((tab) => tab.can));

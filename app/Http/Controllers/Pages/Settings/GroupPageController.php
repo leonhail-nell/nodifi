@@ -24,7 +24,7 @@ class GroupPageController extends Controller
 {
     public function __invoke(Group $group)
     {
-        $this->authorize('view', $group);
+        $this->authorize('update', $group);
 
         return Inertia::render('Settings/GroupSettingsPage', [
             'lenders' => LenderData::collection(Lender::where('features', '!=', 0)->get()),

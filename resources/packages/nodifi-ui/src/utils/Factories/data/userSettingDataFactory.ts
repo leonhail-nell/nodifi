@@ -28,6 +28,7 @@ class Factory extends BaseFactory<App.Data.UserSettingData> {
       canSelectCreditPapers: faker.datatype.boolean(),
       assetBroker: faker.datatype.boolean(),
       internal: faker.datatype.boolean(),
+      canViewGroups: faker.datatype.boolean(),
     };
   }
 

@@ -279,7 +279,12 @@ function userDropdownConfig(user: App.Data.UserData) {
       label: 'Integration Settings',
       visible: features.selectIntegrations(user),
     },
-    { id: '2', href: route('inertia.settings.group.index'), label: 'Group Settings' },
+    {
+      id: '2',
+      href: route('inertia.settings.group.index'),
+      label: 'Group Settings',
+      visible: features.selectGroupSettings(user),
+    },
     { id: '3', href: route('logout'), label: 'Logout' },
   ];
 }

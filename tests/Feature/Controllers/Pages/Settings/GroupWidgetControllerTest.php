@@ -105,7 +105,7 @@ it('returns errors when request values null', function () {
 });
 
 it('hides submit invite if user is not internal', function () {
-    $user = $this->resolveActor('user');
+    $user = $this->resolveActor('group_app_manager');
 
     $this
         ->actingAs($user)
@@ -117,7 +117,7 @@ it('hides submit invite if user is not internal', function () {
 });
 
 it('shows submit invite if user is internal', function () {
-    $user = $this->resolveActor('user');
+    $user = $this->resolveActor('group_app_manager');
     $user->email = 'test@nodifi.com.au';
     $user->save();
 

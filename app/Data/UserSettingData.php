@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Models\Application\UserSetting;
+use Illuminate\Support\Facades\Gate;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -36,6 +37,7 @@ class UserSettingData extends Data
         public readonly bool $canSelectCreditPapers,
         public readonly bool $assetBroker,
         public readonly bool $internal,
+        public readonly bool $canViewGroups,
     ) {}
 
     public static function fromUserSetting(UserSetting $userSetting): UserSettingData
@@ -65,6 +67,8 @@ class UserSettingData extends Data
             (bool) ($userSetting->can_select_credit_papers),
             (bool) ($userSetting->asset_broker),
             (bool) ($userSetting->owner->isInternal()),
+            (bool) (Gate::forUser($userSetting->owner)
+                ->allows('update', $userSetting->owner->defaultGroup)),
         );
     }
 }

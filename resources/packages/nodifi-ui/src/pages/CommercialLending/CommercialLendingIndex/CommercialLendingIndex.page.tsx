@@ -1,6 +1,6 @@
 import { DeleteDialog, PageContainer, PageHeader, PageTitle, PageTitleProps } from '@/components';
 import { DateFormat, NodifiIntegrations } from '@/constants';
-import { useApplications, useArchiveApplication, useEmbed } from '@/hooks';
+import { useApplications, useArchiveApplication, useEmbed, useFeatureAccess } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EnumsApplicationsApplicationList } from '@/types/enums';
 import { Add, DeleteOutlineSharp, Settings } from '@mui/icons-material';
@@ -22,6 +22,7 @@ export const CommercialLendingIndex = () => {
   const [open, setOpen] = useState(false);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [selectedApplication, setSelectedApplication] = useState<App.Data.Applications.ApplicationListData>();
+  const { isAccessible } = useFeatureAccess();
 
   const { addNotification } = useNotifications();
 
@@ -65,6 +66,20 @@ export const CommercialLendingIndex = () => {
   }, []);
 
   const pageActions: PageTitleProps['actions'] = useMemo(() => {
+    if (embed === NodifiIntegrations.mycrm && isAccessible('canViewGroups')) {
+      return [
+        {
+          label: 'Credit Paper',
+          icon: Add,
+          onClick: () => (window.location.href = '/credit-paper/create'),
+        },
+        {
+          label: 'Branding Settings',
+          icon: Settings,
+          onClick: () => (window.location.href = '/settings/group'),
+        },
+      ];
+    }
     return [
       {
         label: 'Credit Paper',
@@ -72,15 +87,7 @@ export const CommercialLendingIndex = () => {
         onClick: () => (window.location.href = '/credit-paper/create'),
       },
     ];
-  }, []);
-
-  if (embed === NodifiIntegrations.mycrm && !pageActions.some((action) => action.label === 'Branding Settings')) {
-    pageActions.push({
-      label: 'Branding Settings',
-      icon: Settings,
-      onClick: () => (window.location.href = '/settings/group'),
-    });
-  }
+  }, [embed, isAccessible]);
 
   return (
     <PageContainer>

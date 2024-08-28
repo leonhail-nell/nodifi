@@ -10,7 +10,7 @@ uses(TenantedTestCase::class)
     ->group('GroupSettings');
 
 it('returns ok response with group parameter', function () {
-    $user = $this->resolveActor('user');
+    $user = $this->resolveActor('group_app_manager');
 
     $this
         ->actingAs($user)
@@ -25,7 +25,7 @@ it('returns ok response with group parameter', function () {
 });
 
 it('returns bad response with group parameter', function () {
-    $user = $this->resolveActor('user');
+    $user = $this->resolveActor('group_app_manager');
     $groups = Group::factory()->count(1)->create();
 
     $this
@@ -35,7 +35,7 @@ it('returns bad response with group parameter', function () {
 });
 
 it('redirects to default group', function () {
-    $user = $this->resolveActor('user');
+    $user = $this->resolveActor('group_app_manager');
     $groups = Group::factory()->count(3)->create();
     $user->groups()->sync($groups->first());
     $user->defaultGroup()->associate($groups->first())->save();
@@ -54,7 +54,7 @@ it('redirects to default group', function () {
 });
 
 it('redirects to users first group', function () {
-    $user = $this->resolveActor('user');
+    $user = $this->resolveActor('group_app_manager');
     $groups = Group::factory()->count(3)->create();
     $user->groups()->sync($groups);
     $user->defaultGroup()->associate($groups->first())->save();
@@ -73,7 +73,7 @@ it('redirects to users first group', function () {
 });
 
 it('returns not found if user has no default or first group', function () {
-    $user = $this->resolveActor('user');
+    $user = $this->resolveActor('group_app_manager');
     $user->email = 'external@test.local';
     $user->groups()->sync(null);
     $user->defaultGroup()->delete();
@@ -84,4 +84,14 @@ it('returns not found if user has no default or first group', function () {
         ->followingRedirects()
         ->get(route('inertia.settings.group.index'))
         ->assertNotFound();
+});
+
+it('returns forbidden if user is not a group app manager', function () {
+    $user = $this->resolveActor('user');
+
+    $this
+        ->actingAs($user)
+        ->followingRedirects()
+        ->get(route('inertia.settings.group.index'))
+        ->assertForbidden();
 });
