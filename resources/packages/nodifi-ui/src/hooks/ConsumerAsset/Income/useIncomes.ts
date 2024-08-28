@@ -4,9 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 export const useIncomes = (application?: string, person?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
-  return useQuery<App.ApplicationForms.Incomes.Data.Responses.ApplicantData>({
+  return useQuery<App.ApplicationForms.Incomes.Data.Responses.IncomeOverviewData>({
     queryKey: ['useIncomes', application, person],
-    queryFn: () => client.get(`applications/${application}/forms/incomes/applicants/${person}`),
+    queryFn: () => client.get(`applications/${application}/forms/incomes/people/${person}`),
     enabled: !!application,
     ...options,
   });

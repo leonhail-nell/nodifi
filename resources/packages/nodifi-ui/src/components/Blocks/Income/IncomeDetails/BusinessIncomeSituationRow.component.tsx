@@ -2,7 +2,7 @@ import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 
 export type BusinessIncomeSituationRowProps = {
   incomeSituation: string | null;
-  reportingPeriod: string;
+  reportingPeriod: string | null;
   revenue?: string;
   depreciation?: string;
   profitBeforeTax?: string;

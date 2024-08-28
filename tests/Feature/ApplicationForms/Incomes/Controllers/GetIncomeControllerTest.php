@@ -42,7 +42,7 @@ it('returns an income', function () {
 
     Passport::actingAs($actor);
 
-    getJson(route('api.v2.applications.forms.incomes.applicants.incomes.show', [
+    getJson(route('api.v2.applications.forms.incomes.people.incomes.show', [
         'application' => $application->guid,
         'person' => $person->id,
         'income' => $income->id,

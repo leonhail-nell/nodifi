@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\Incomes\Data\Responses\ApplicantData;
+use App\ApplicationForms\Incomes\Data\Responses\IncomeOverviewData;
 use App\Enums\Applications\NoIncomeReason;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
@@ -10,7 +10,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
-use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
@@ -83,18 +82,17 @@ it('returns applicant with incomes', function () {
 
     Passport::actingAs($actor);
 
-    getJson(route('api.v2.applications.forms.incomes.applicants.show', [
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
         'application' => $application->guid,
         'person' => $person->id,
     ]))
         ->assertOk()
         ->tap(function (TestResponse $response) use ($person, $current, $previous) {
-            expect($response)->toHaveDataStructure(ApplicantData::class);
+            expect($response)->toHaveDataStructure(IncomeOverviewData::class);
 
             expect($response->json())
                 ->id->toBe($person->id)
                 ->name->toBe('Jane Smith')
-                ->kind->id->toBe(Part::applicant()->value)
                 ->totalEmploymentHistory->toBe('3 years')
                 ->hasSufficientEmploymentHistory->toBeTrue()
                 ->totalMonthlyIncome->value->toBe('2685.32')
@@ -153,7 +151,7 @@ it('fails when an invalid person is supplied', function () {
         ->for($application)
         ->create();
 
-    getJson(route('api.v2.applications.forms.incomes.applicants.show', [
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
         'application' => $application->guid,
         'person' => $person->id,
     ]))
@@ -180,7 +178,7 @@ it('totals income splits correctly', function () {
 
     IncomeSplit::make($income)->split(25);
 
-    getJson(route('api.v2.applications.forms.incomes.applicants.show', [
+    getJson(route('api.v2.applications.forms.incomes.people.show', [
         'application' => $application->guid,
         'person' => $application->primaryApplicant()->id,
     ]))

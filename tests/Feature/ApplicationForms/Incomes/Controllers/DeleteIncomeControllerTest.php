@@ -27,7 +27,7 @@ it('deletes an income', function () {
             ->create())
         ->create();
 
-    deleteJson(route('api.v2.applications.forms.incomes.applicants.incomes.destroy', [
+    deleteJson(route('api.v2.applications.forms.incomes.people.incomes.destroy', [
         'application' => $application->guid,
         'person' => $person->id,
         'income' => $income->id,

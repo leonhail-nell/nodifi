@@ -130,7 +130,7 @@ export const useIncome = (
   return useQuery({
     queryKey: ['useIncome', application, person, income],
     queryFn: (): Promise<App.ApplicationForms.Incomes.Data.Forms.IncomeForm.IncomeFormData> =>
-      client.get(`applications/${application}/forms/incomes/applicants/${person}/incomes/${income}`),
+      client.get(`applications/${application}/forms/incomes/people/${person}/incomes/${income}`),
     enabled: !!application && !!person && !!income,
     select: transformResponse,
     ...options,

@@ -195,6 +195,8 @@ class Business extends Model implements FamResource
 
     /**
      * Return incomes attached.
+     *
+     * @return MorphToMany<Income>
      */
     public function incomes(): MorphToMany
     {
@@ -356,6 +358,11 @@ class Business extends Model implements FamResource
     public function hasABNorACN(): bool
     {
         return Str::of(data_get($this->attributes, 'abn_number'))->isNotEmpty() || Str::of($this->acn_number)->isNotEmpty();
+    }
+
+    public function businessIncome(): ?Income
+    {
+        return $this->incomes()->where('kind_id', Kinds\Income::businessIncome())->first();
     }
 
     protected function lender(): Attribute

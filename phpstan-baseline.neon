@@ -991,16 +991,6 @@ parameters:
 			path: app/ApplicationForms/Incomes/Data/Forms/IncomeForm/LiabilityDetailsData.php
 
 		-
-			message: "#^Unsafe access to private constant App\\\\ApplicationForms\\\\Incomes\\\\Data\\\\Responses\\\\ApplicantData\\:\\:REQUIRED_EMPLOYMENT_YEARS through static\\:\\:\\.$#"
-			count: 1
-			path: app/ApplicationForms/Incomes/Data/Responses/ApplicantData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/Incomes/Data/Responses/ApplicantData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Incomes/Data/Responses/IncomeData.php

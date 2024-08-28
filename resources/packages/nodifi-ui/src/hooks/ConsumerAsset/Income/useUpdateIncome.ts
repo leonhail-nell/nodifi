@@ -15,7 +15,7 @@ export const useUpdateIncome = () => {
   return useMutation({
     mutationKey: ['useCreateIncome'],
     mutationFn: ({ application, person, income, data }: UpdateIncomeRequest) =>
-      client.patch(`applications/${application}/forms/incomes/applicants/${person}/incomes/${income}`, data),
+      client.patch(`applications/${application}/forms/incomes/people/${person}/incomes/${income}`, data),
     onSuccess: () => {
       queryClient.resetQueries({ queryKey: ['useIncome'] });
       queryClient.resetQueries({ queryKey: ['useIncomes'] });

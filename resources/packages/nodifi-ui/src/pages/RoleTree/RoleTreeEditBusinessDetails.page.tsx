@@ -48,7 +48,7 @@ export const RoleTreeEditBusinessDetails = () => {
       gstRegistrationDate: null,
       businessNotes: '',
     },
-    mode: 'onChange',
+    mode: 'onBlur',
     ...(business.isSuccess ? { values: business.data } : {}),
   });
   const { handleSubmit } = methods;

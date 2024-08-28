@@ -1,12 +1,48 @@
-import { ApplicationErrorBoundary } from '@/components';
+import { ApplicationErrorBoundary, PageContainer, PageHeader, PageLoader, PageTitle } from '@/components';
+import { useNode } from '@/hooks';
 import {
+  AddEmployment,
+  AddIncome,
   AddPrimaryBorrower,
+  EditEmployment,
+  EditIncome,
   EntityStructure,
+  IncomeIndex,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
   RoleTreeEditDetails,
 } from '@/pages';
-import { Navigate, RouteObject } from 'react-router-dom';
+import { EditBusinessIncome } from '@/pages/CommercialAsset/EditBusinessIncome.page';
+import { NodifiEnumKindsPerson } from '@/types/enums';
+import { Stack } from '@mui/material';
+import { Navigate, RouteObject, useParams } from 'react-router-dom';
+
+const IncomeLoader = () => {
+  const { application, node: nodeId } = useParams();
+  const node = useNode(application, nodeId, { useErrorBoundary: true });
+
+  if (node.isFetching) return <PageLoader isLoading />;
+
+  return node.data?.entity.kind.id === NodifiEnumKindsPerson.Individual ? (
+    <Navigate to={`./${node.data.entity.id}`} />
+  ) : (
+    <EditBusinessIncome />
+  );
+};
+
+const CommercialAssetIncomeIndex = () => {
+  return (
+    <PageContainer size={'lg'} disableGutters={false}>
+      <PageHeader paddingX={{ xs: 2, sm: 0 }}>
+        <PageTitle title="Income" />
+      </PageHeader>
+
+      <Stack height={'auto'} flexGrow={1} spacing={3}>
+        <IncomeIndex />
+      </Stack>
+    </PageContainer>
+  );
+};
 
 export const commercialAssetRoutes = (): RouteObject[] => {
   return [
@@ -67,26 +103,21 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      element: <>income loader</>,
+                      element: <IncomeLoader />,
                     },
                     {
                       path: ':person',
                       children: [
                         {
-                          element: <>income layout</>,
-                          children: [
-                            {
-                              index: true,
-                              element: <>income index</>,
-                            },
-                          ],
+                          index: true,
+                          element: <CommercialAssetIncomeIndex />,
                         },
                         {
                           path: 'create',
                           children: [
                             {
                               index: true,
-                              element: <>add income</>,
+                              element: <AddIncome />,
                             },
                           ],
                         },
@@ -95,11 +126,11 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                           children: [
                             {
                               path: 'create',
-                              element: <>add employment</>,
+                              element: <AddEmployment />,
                             },
                             {
                               path: ':income',
-                              element: <>edit employment</>,
+                              element: <EditEmployment />,
                             },
                           ],
                         },
@@ -108,7 +139,7 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                           children: [
                             {
                               index: true,
-                              element: <>edit income</>,
+                              element: <EditIncome />,
                             },
                           ],
                         },

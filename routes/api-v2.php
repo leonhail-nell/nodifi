@@ -273,11 +273,13 @@ Route::middleware([
                 });
 
                 Route::prefix('incomes')->name('incomes.')->group(function () {
-                    Route::get('/applicants/{person:id}', Incomes\GetApplicantController::class)->name('applicants.show');
-                    Route::post('/applicants/{person:id}/incomes', Incomes\CreateIncomeController::class)->name('applicants.incomes.store');
-                    Route::patch('/applicants/{person:id}/incomes/{income:id}', Incomes\UpdateIncomeController::class)->name('applicants.incomes.update');
-                    Route::get('/applicants/{person:id}/incomes/{income:id}', Incomes\GetIncomeController::class)->name('applicants.incomes.show');
-                    Route::delete('/applicants/{person:id}/incomes/{income:id}', Incomes\DeleteIncomeController::class)->name('applicants.incomes.destroy');
+                    Route::get('/business/{business:id}', Incomes\GetBusinessIncomeController::class)->name('business.show');
+                    Route::get('/people/{person:id}', Incomes\GetIncomeOverviewController::class)->name('people.show');
+                    Route::post('/business/{business:id}/income', Incomes\CreateOrUpdateBusinessIncomeController::class)->name('business.income.store');
+                    Route::post('/people/{person:id}/incomes', Incomes\CreateIncomeController::class)->name('people.incomes.store');
+                    Route::patch('/people/{person:id}/incomes/{income:id}', Incomes\UpdateIncomeController::class)->name('people.incomes.update');
+                    Route::get('/people/{person:id}/incomes/{income:id}', Incomes\GetIncomeController::class)->name('people.incomes.show');
+                    Route::delete('/people/{person:id}/incomes/{income:id}', Incomes\DeleteIncomeController::class)->name('people.incomes.destroy');
                 });
 
                 Route::prefix('people')->name('people.')->group(function () {

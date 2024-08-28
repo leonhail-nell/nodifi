@@ -33,6 +33,7 @@ export * from './CustomerPrioritiesForm.schema';
 export * from './Dependants.schema';
 export * from './EditAccommodationExpensesForm.schema';
 export * from './EditAddressDrawer.schema';
+export * from './EditBusinessIncomeForm.schema';
 export * from './EditFinancialAnalysis.schema';
 export * from './EditIncomeForm.schema';
 export * from './EditPersonDetails.schema';

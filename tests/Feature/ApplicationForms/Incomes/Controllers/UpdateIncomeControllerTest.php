@@ -40,7 +40,7 @@ it('updates a PAYG income', function () {
     Passport::actingAs($user);
 
     patchJson(
-        uri: route('api.v2.applications.forms.incomes.applicants.incomes.update', [
+        uri: route('api.v2.applications.forms.incomes.people.incomes.update', [
             'application' => $application->guid,
             'person' => $person->id,
             'income' => $income->id,
@@ -193,7 +193,7 @@ it('updates a rental income', function () {
     Passport::actingAs($user);
 
     patchJson(
-        uri: route('api.v2.applications.forms.incomes.applicants.incomes.update', [
+        uri: route('api.v2.applications.forms.incomes.people.incomes.update', [
             'application' => $application->guid,
             'person' => $person->id,
             'income' => $income->id,
@@ -361,7 +361,7 @@ it('updates a rental income with existing financial objects', function () {
     Passport::actingAs($user);
 
     patchJson(
-        uri: route('api.v2.applications.forms.incomes.applicants.incomes.update', [
+        uri: route('api.v2.applications.forms.incomes.people.incomes.update', [
             'application' => $application->guid,
             'person' => $person->id,
             'income' => $income->id,
@@ -526,7 +526,7 @@ it('updates an "other" income', function () {
     Passport::actingAs($user);
 
     patchJson(
-        uri: route('api.v2.applications.forms.incomes.applicants.incomes.update', [
+        uri: route('api.v2.applications.forms.incomes.people.incomes.update', [
             'application' => $application->guid,
             'person' => $person->id,
             'income' => $income->id,
@@ -660,7 +660,7 @@ it('updates a self employed income', function () {
     Passport::actingAs($user);
 
     patchJson(
-        uri: route('api.v2.applications.forms.incomes.applicants.incomes.update', [
+        uri: route('api.v2.applications.forms.incomes.people.incomes.update', [
             'application' => $application->guid,
             'person' => $person->id,
             'income' => $income->id,
