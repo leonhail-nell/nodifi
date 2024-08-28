@@ -89,6 +89,7 @@ use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
 use App\ReferralHubs\Http\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\Agreement\SendReferralHubAgreementController;
+use App\ReferralHubs\Http\Controllers\GetOwnedGroupReferrersController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementsController;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubController;
@@ -458,6 +459,7 @@ Route::middleware([
                 Route::get('/agreements/{referralHubAgreement}', GetOwnedReferralHubAgreementController::class)->name('agreements.show');
                 Route::put('/agreements/{referralHubAgreement}', TerminateOwnedReferralHubAgreementController::class)->name('agreements.terminate');
                 Route::get('/available-groups', GetOwnedReferralHubGroupsController::class)->name('available-groups');
+                Route::get('/available-referrers/{group}', GetOwnedGroupReferrersController::class)->name('available-referrers');
                 Route::patch('/settings', UpdateOwnedReferralHubSettingsController::class)->name('settings.update');
                 Route::post('/toggle-availability', ToggleOwnedReferralHubAvailabilityController::class)->name('toggle-availability');
             });

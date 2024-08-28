@@ -7,13 +7,13 @@ import { Controller, useFormContext } from 'react-hook-form';
 export interface CreateReferringPartnerFormProps {
   groupListData: App.Data.Groups.GroupListData[];
   groupsFetching: boolean;
-  accessibleUsersList: App.Data.UserListData[];
+  referrersList: App.ReferralHubs.Data.Responses.ReferrerData[];
 }
 
 export const CreateReferringPartnerForm = ({
   groupListData,
   groupsFetching = false,
-  accessibleUsersList,
+  referrersList,
 }: CreateReferringPartnerFormProps) => {
   const {
     control,
@@ -67,10 +67,10 @@ export const CreateReferringPartnerForm = ({
               render={({ field: { value, onChange, ref, ...field } }) => (
                 <Autocomplete
                   id={id}
-                  options={accessibleUsersList}
+                  options={referrersList}
                   getOptionLabel={(option) => `${option.name} - ${option.email}`}
                   isOptionEqualToValue={(option, value) => option.id === value.id}
-                  value={accessibleUsersList.find((hub) => hub.id === value) ?? null}
+                  value={referrersList.find((referrer) => referrer.id === value) ?? null}
                   autoSelect={false}
                   onChange={(_, selected) => onChange(selected?.id)}
                   {...field}

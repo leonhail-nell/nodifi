@@ -7,7 +7,7 @@ import {
   PageHeader,
   PageTitleWithIcon,
 } from '@/components';
-import { useAccessibleUsers, useCreateReferral, useGetReferralPartners } from '@/hooks';
+import { useCreateReferral, useGetGroupReferrers, useGetReferralPartners } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CreateReferralSchemaType, createReferralSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -50,7 +50,7 @@ export const CreateReferral = () => {
 
   const groupId = watch('createReferringPartnerForm.groupId');
 
-  const { data: usersList } = useAccessibleUsers({ groupId: groupId });
+  const { data: referrersList } = useGetGroupReferrers(groupId);
 
   const handleSubmitReferral = useCallback(() => {
     handleSubmit(
@@ -84,7 +84,7 @@ export const CreateReferral = () => {
         <FormProvider {...methods}>
           <CreateReferringPartnerForm
             groupsFetching={isFetching}
-            accessibleUsersList={usersList ?? []}
+            referrersList={referrersList ?? []}
             groupListData={groupList ?? []}
           />
           <Divider />
