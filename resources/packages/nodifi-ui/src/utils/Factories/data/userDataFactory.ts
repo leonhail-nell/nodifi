@@ -42,6 +42,7 @@ class Factory extends BaseFactory<{ user: App.Data.UserData; tenant: App.Data.Te
           serviceabilityCalculator: false,
           fillApplication: false,
           loginWithMyCrm: true,
+          enablementV2: true,
         },
       },
     };

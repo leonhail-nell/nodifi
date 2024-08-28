@@ -28,11 +28,15 @@ class FeatureDataTest extends TestCase
                 'login_with_mycrm' => [
                     'enabled' => false,
                 ],
+                'enablement_v2' => [
+                    'enabled' => false,
+                ],
             ], [
                 'brokerBible' => false,
                 'serviceabilityCalculator' => false,
                 'fillApplication' => false,
                 'loginWithMyCrm' => false,
+                'enablementV2' => false,
             ],
         ];
 
@@ -50,11 +54,15 @@ class FeatureDataTest extends TestCase
                 'login_with_mycrm' => [
                     'enabled' => true,
                 ],
+                'enablement_v2' => [
+                    'enabled' => true,
+                ],
             ], [
                 'brokerBible' => true,
                 'serviceabilityCalculator' => true,
                 'fillApplication' => true,
                 'loginWithMyCrm' => true,
+                'enablementV2' => true,
             ],
         ];
 
@@ -64,6 +72,7 @@ class FeatureDataTest extends TestCase
                 'serviceabilityCalculator' => false,
                 'fillApplication' => false,
                 'loginWithMyCrm' => true,
+                'enablementV2' => false,
             ],
         ];
     }
