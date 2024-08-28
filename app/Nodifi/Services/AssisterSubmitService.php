@@ -137,7 +137,7 @@ class AssisterSubmitService extends ApplicationSubmitService
             $this->flow,
             ($user = request()->user()),
             request()->ip(),
-            $user->token()->client->id ?? null
+            $user?->token()->client->id ?? null
         );
 
         Log::info('Application submitted', [

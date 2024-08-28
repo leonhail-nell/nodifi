@@ -882,6 +882,28 @@ it('will create two different lead for same applicant', function () {
     $this->assertNotEquals($application->assisterSubmissions()->active()->first()->external_reference, $application2->assisterSubmissions()->active()->first()->external_reference);
 });
 
+it('can submit an application if guest user', function () {
+    $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+    Event::fake(TriggeredService::class);
+
+    $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create([
+        'owner_user_id' => null,
+    ]);
+
+    $this
+        ->postJson(route('run-service', 'assister-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'flow' => $application->flowStatuses->first()->flow->slug,
+            ],
+        ], $this->authenticateAsGuest())
+        ->assertOk();
+
+    expect($application->assisterSubmissions()->active()->count())->toEqual(1);
+});
+
 dataset('invalidSetTargetOnlyProvider', function () {
     return [
         'Zero' => [0],
