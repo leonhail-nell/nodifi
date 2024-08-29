@@ -2316,11 +2316,6 @@ parameters:
 			path: app/Data/Address.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Application\\:\\:\\$actual_early_payout_date\\.$#"
-			count: 1
-			path: app/Data/Applications/ApplicationData.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\AssisterSubmission\\:\\:\\$referralNumber\\.$#"
 			count: 1
 			path: app/Data/Applications/ApplicationData.php

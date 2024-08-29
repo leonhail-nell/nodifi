@@ -55,6 +55,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $cpdd_status
  * @property-read \App\Nodifi\Enum\ApplicantType|null $applicant_type
+ * @property-read \Carbon\CarbonInterface|null $actual_early_payout_date
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
