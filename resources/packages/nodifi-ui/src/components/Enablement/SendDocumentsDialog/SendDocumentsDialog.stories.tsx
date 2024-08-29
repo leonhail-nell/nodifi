@@ -1,17 +1,18 @@
+import { PageContainer } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { ApplicationDataFactory, IndividualDetailsDataFactory } from '@/utils/Factories';
-import { Button, Stack } from '@mui/material';
+import { Button } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
-import { EnablementSendDocumentsDialog } from './EnablementSendDocumentsDialog.component';
+import { SendDocumentsDialog } from './SendDocumentsDialog.component';
 
-const EnablementSendDocumentsApplicationData: App.Data.Applications.ApplicationData = ApplicationDataFactory.create();
-const EnablementSendDocumentsPeopleData = IndividualDetailsDataFactory.createMany(9, { mobileNumber: '0400 000 000' });
+const SendDocumentsApplicationData: App.Data.Applications.ApplicationData = ApplicationDataFactory.create();
+const SendDocumentsPeopleData = IndividualDetailsDataFactory.createMany(9, { mobileNumber: '0400 000 000' });
 
 const meta = {
-  title: 'Features/Enablement/Enablement Send Documents Dialog',
-  component: EnablementSendDocumentsDialog,
+  title: 'Features/Enablement/Send Documents Dialog',
+  component: SendDocumentsDialog,
   decorators: [
     () => {
       const [open] = useModal(Modal.EnablementSendDocumentsDialog);
@@ -24,16 +25,16 @@ const meta = {
         });
       };
       return (
-        <Stack alignContent={'center'}>
+        <PageContainer disableGutters={false}>
           <Button variant={'contained'} onClick={() => open()}>
             Send Documents
           </Button>
-          <EnablementSendDocumentsDialog
-            application={EnablementSendDocumentsApplicationData}
-            people={EnablementSendDocumentsPeopleData}
+          <SendDocumentsDialog
+            application={SendDocumentsApplicationData}
+            people={SendDocumentsPeopleData}
             onSubmit={handleSendDocuments}
           />
-        </Stack>
+        </PageContainer>
       );
     },
   ],
@@ -45,7 +46,7 @@ const meta = {
     },
   },
   tags: ['autodocs', 'documents', 'fact-find', 'privacy'],
-} satisfies Meta<typeof EnablementSendDocumentsDialog>;
+} satisfies Meta<typeof SendDocumentsDialog>;
 
 export default meta;
 
@@ -53,7 +54,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    application: EnablementSendDocumentsApplicationData,
-    people: EnablementSendDocumentsPeopleData,
+    application: SendDocumentsApplicationData,
+    people: SendDocumentsPeopleData,
   },
 };

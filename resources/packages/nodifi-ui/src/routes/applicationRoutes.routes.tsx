@@ -6,6 +6,7 @@ import {
   consumerApplicationRoutes,
   creditPaperRoutes,
   discoveryRoutes,
+  enablementRoutes,
   enquiryRoutes,
   feasibilityRoutes,
   scenariosRoutes,
@@ -15,20 +16,26 @@ import { RouteObject } from 'react-router-dom';
 export const applicationRoutes = (): RouteObject[] => [
   {
     path: `v2/applications/:application`,
-    element: <NavigationProvider />,
     errorElement: <ErrorBoundary />,
     children: [
       {
-        index: true,
-        element: <ApplicationLoader />,
+        element: <NavigationProvider />,
+        children: [
+          {
+            index: true,
+            element: <ApplicationLoader />,
+          },
+
+          ...enquiryRoutes(),
+          ...discoveryRoutes(),
+          ...feasibilityRoutes(),
+          ...scenariosRoutes(),
+          ...creditPaperRoutes(),
+          ...consumerApplicationRoutes(),
+          ...commercialAssetRoutes(),
+        ],
       },
-      ...enquiryRoutes(),
-      ...discoveryRoutes(),
-      ...feasibilityRoutes(),
-      ...scenariosRoutes(),
-      ...creditPaperRoutes(),
-      ...consumerApplicationRoutes(),
-      ...commercialAssetRoutes(),
+      ...enablementRoutes(),
     ],
   },
 ];

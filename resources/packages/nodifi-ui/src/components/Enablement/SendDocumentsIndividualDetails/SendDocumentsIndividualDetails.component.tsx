@@ -2,17 +2,17 @@ import { KeyValue } from '@/components';
 import { IndividualDetailsStatusVariant } from '@/constants';
 import { Checkbox, Chip, ListItem, ListItemButton, ListItemIcon, ListItemText, Stack, Typography } from '@mui/material';
 
-interface EnablementSendDocumentsIndividualDetailsProps {
+export interface SendDocumentsIndividualDetailsProps {
   individual: App.Enablement.Data.IndividualDetailsData;
   checked: boolean;
   onChange: (id: string) => void;
 }
 
-export const EnablementSendDocumentsIndividualDetails = ({
+export const SendDocumentsIndividualDetails = ({
   individual,
   checked,
   onChange,
-}: EnablementSendDocumentsIndividualDetailsProps) => {
+}: SendDocumentsIndividualDetailsProps) => {
   return (
     <ListItem disablePadding divider>
       <ListItemButton onClick={() => onChange(individual.id)} dense>

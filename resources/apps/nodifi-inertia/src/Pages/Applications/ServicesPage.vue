@@ -4,7 +4,7 @@ import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages, EnablementIndividualApplicationType, ExpenseCategories, ExpenseItems } from '@/Constants';
 import type { TypeOfExpenseCategories } from '@/Types';
 import { Head } from '@inertiajs/vue3';
-import { EnablementContainer } from 'nodifi-ui';
+import { IndividualDetails } from 'nodifi-ui';
 import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
 import DataTable from 'primevue/datatable';
@@ -89,21 +89,20 @@ const generalExpenses = computed(() => [
       </template>
     </Title>
 
-    <div>
-      <ReactWrapper
-        :component="EnablementContainer"
-        :class="{
-          'mb-6 min-h-[26px]': !!application.applicationType
-            ? EnablementIndividualApplicationType.includes(application.applicationType)
-            : false,
-        }"
-        :token="token"
-        :data="{
-          guid: application.guid,
-          applicationType: application.applicationType,
-        }"
-      />
-    </div>
+    <ReactWrapper
+      :component="IndividualDetails"
+      :class="{
+        'mb-6 min-h-[26px]': !!application.applicationType
+          ? EnablementIndividualApplicationType.includes(application.applicationType)
+          : false,
+      }"
+      :token="token"
+      :full-page="false"
+      :data="{
+        application: application.guid,
+        applicationType: application.applicationType,
+      }"
+    />
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 

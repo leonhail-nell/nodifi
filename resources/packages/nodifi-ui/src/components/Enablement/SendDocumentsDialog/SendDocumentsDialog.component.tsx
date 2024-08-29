@@ -1,27 +1,17 @@
-import {
-  BaseDialog,
-  CheckButton,
-  CheckButtonField,
-  EnablementSendDocumentsIndividualDetails,
-  FieldWrapper,
-} from '@/components';
+import { BaseDialog, CheckButton, CheckButtonField, FieldWrapper, SendDocumentsIndividualDetails } from '@/components';
 import { DocumentOptionsCommercial, DocumentOptionsConsumer, Modal, SendByOptions } from '@/constants';
 import { useModal } from '@/hooks';
 import { Alert, Divider, List, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
-export interface EnablementSendDocumentsDialogProps {
+export interface SendDocumentsDialogProps {
   application: App.Data.Applications.ApplicationData;
   people: App.Enablement.Data.IndividualDetailsData[];
   onSubmit: (data: { documents: string[]; sendBy: string[]; individuals: string[] }) => void;
 }
 
-export const EnablementSendDocumentsDialog = ({
-  application,
-  people,
-  onSubmit,
-}: EnablementSendDocumentsDialogProps) => {
+export const SendDocumentsDialog = ({ application, people, onSubmit }: SendDocumentsDialogProps) => {
   const [, close, isOpen] = useModal(Modal.EnablementSendDocumentsDialog);
 
   const methods = useForm<{ documents: string[]; sendBy: string[]; individuals: string[] }>({
@@ -132,7 +122,7 @@ export const EnablementSendDocumentsDialog = ({
           <Divider />
           {people.map((person) => {
             return (
-              <EnablementSendDocumentsIndividualDetails
+              <SendDocumentsIndividualDetails
                 key={person.id}
                 individual={person}
                 checked={!!selectedIndividuals.find((individual) => individual === person.id)}

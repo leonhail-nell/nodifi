@@ -1,5 +1,6 @@
 import {
   EnablementApplication,
+  EnablementDocuments,
   EnablementEntities,
   EnablementLayout,
   EnablementLoanCalculator,
@@ -9,13 +10,10 @@ import {
   EnablementServicing,
 } from '@/pages';
 import { Navigate, RouteObject } from 'react-router-dom';
-import { ErrorBoundary } from '..';
 
 export const enablementRoutes = (): RouteObject[] => [
   {
-    path: `v2/enablement/:application`,
     element: <EnablementLayout />,
-    errorElement: <ErrorBoundary />,
     children: [
       {
         index: true,
@@ -34,12 +32,16 @@ export const enablementRoutes = (): RouteObject[] => [
         element: <EnablementServicing />,
       },
       {
-        path: 'quotes',
-        element: <EnablementQuotes />,
-      },
-      {
         path: 'application',
         element: <EnablementApplication />,
+      },
+      {
+        path: 'documents',
+        element: <EnablementDocuments />,
+      },
+      {
+        path: 'quotes',
+        element: <EnablementQuotes />,
       },
       {
         path: 'loan-calculator',

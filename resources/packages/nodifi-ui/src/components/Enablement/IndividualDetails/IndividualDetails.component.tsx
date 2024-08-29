@@ -1,20 +1,26 @@
-import { IndividualDetailsStatusVariant } from '@/constants';
+import { EnablementIndividualApplicationType, IndividualDetailsStatusVariant } from '@/constants';
+import { useEnablementIndividualDetails } from '@/hooks';
+import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 import { MailOutline, Phone } from '@mui/icons-material';
 import { Chip, Divider, Stack, Typography } from '@mui/material';
 
-export interface EnablementIndividualDetailsProps {
-  people?: App.Enablement.Data.IndividualDetailsData[];
-  loading: boolean;
+export interface IndividualDetailsProps {
+  application: string;
+  applicationType: TypeOfNodifiEnumValuesApplicationType;
 }
 
-export const EnablementIndividualDetails = ({ people = [], loading }: EnablementIndividualDetailsProps) => {
-  if (loading) {
-    return <Stack height={26}></Stack>;
+export const IndividualDetails = ({ application, applicationType }: IndividualDetailsProps) => {
+  const { data, isLoading } = useEnablementIndividualDetails(application, {
+    enabled: EnablementIndividualApplicationType.includes(applicationType),
+  });
+
+  if (!EnablementIndividualApplicationType.includes(applicationType)) {
+    return;
   }
 
   return (
-    <Stack divider={<Divider />} spacing={1}>
-      {people.map((person) => (
+    <Stack height={isLoading ? 100 : 'auto'} divider={<Divider />} spacing={1}>
+      {data?.map((person) => (
         <Stack
           direction={'row'}
           flexWrap="wrap"

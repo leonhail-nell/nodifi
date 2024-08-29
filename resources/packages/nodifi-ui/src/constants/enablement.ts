@@ -6,7 +6,18 @@ import {
   TypeOfEnablementEnumsIndividualDetailsStatus,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@/types/enums';
+import {
+  CalculateOutlined,
+  DescriptionOutlined,
+  FolderOpenOutlined,
+  LanOutlined,
+  Notes,
+  RequestQuoteOutlined,
+  SvgIconComponent,
+  Wallet,
+} from '@mui/icons-material';
 import { ChipProps } from '@mui/material';
+import { ApplicationType } from './common';
 
 export const IndividualDetailsStatusVariant: Record<
   TypeOfEnablementEnumsIndividualDetailsStatus,
@@ -65,3 +76,53 @@ export const EnablementApplicationStatusStageOptions = {
   ],
   [NodifiEnumValuesApplicationStatus.ClosedWon]: [NodifiEnumValuesApplicationStage.ClosedWon],
 } as const;
+
+export const enablementPages: {
+  label: string;
+  route: string;
+  icon: SvgIconComponent;
+  applicationType: Array<keyof typeof ApplicationType>;
+}[] = [
+  {
+    label: 'Loan Details',
+    route: 'loan-details',
+    icon: Notes,
+    applicationType: [ApplicationType.individual, ApplicationType.business],
+  },
+  {
+    label: 'Entities',
+    route: 'entities',
+    icon: LanOutlined,
+    applicationType: [ApplicationType.business],
+  },
+  {
+    label: 'Securities',
+    route: 'securities',
+    icon: Wallet,
+    applicationType: [ApplicationType.individual, ApplicationType.business],
+  },
+  {
+    label: 'Servicing',
+    route: 'servicing',
+    icon: CalculateOutlined,
+    applicationType: [ApplicationType.individual],
+  },
+  {
+    label: 'Application',
+    route: 'application',
+    icon: DescriptionOutlined,
+    applicationType: [ApplicationType.individual, ApplicationType.business],
+  },
+  {
+    label: 'Documents',
+    route: 'documents',
+    icon: FolderOpenOutlined,
+    applicationType: [ApplicationType.individual, ApplicationType.business],
+  },
+  {
+    label: 'Quotes',
+    route: 'quotes',
+    icon: RequestQuoteOutlined,
+    applicationType: [ApplicationType.individual, ApplicationType.business],
+  },
+] as const;

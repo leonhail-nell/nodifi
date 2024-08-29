@@ -32,6 +32,7 @@ export * from './useModal';
 export * from './useNode';
 export * from './usePaginated';
 export * from './usePaginatedInfiniteScroll';
+export * from './useRouteMatch';
 export * from './useRouter';
 export * from './useSecurities';
 export * from './useSecurity';

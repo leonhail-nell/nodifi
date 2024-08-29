@@ -6,13 +6,13 @@ import {
 import { EditOutlined } from '@mui/icons-material';
 import { IconButton, Stack, Typography } from '@mui/material';
 
-export interface EnablementApplicationStatusStageProps {
+export interface ApplicationStatusStageProps {
   status: TypeOfNodifiEnumValuesApplicationStatus;
   stage: TypeOfNodifiEnumValuesApplicationStage;
   onClick: () => void;
 }
 
-export const EnablementApplicationStatusStage = ({ status, stage, onClick }: EnablementApplicationStatusStageProps) => {
+export const ApplicationStatusStage = ({ status, stage, onClick }: ApplicationStatusStageProps) => {
   return (
     <Stack spacing={1} direction={'row'} alignItems={'center'} mt={1}>
       <Typography variant="h6">{status}</Typography>

@@ -15,7 +15,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
   },
-  envDir: '../',
+  envDir: '../../../',
   build: {
     target: 'esnext',
     outDir: 'build',

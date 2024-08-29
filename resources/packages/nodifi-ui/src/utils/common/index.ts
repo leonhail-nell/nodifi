@@ -13,6 +13,7 @@ export * from './formatCurrency';
 export * from './formatPhoneWithPattern';
 export * from './generateQuarters';
 export * from './generateYearsOptions';
+export * from './getApplicationType';
 export * from './getColorSwatches';
 export * from './getFileDetails';
 export * from './getFinancialYearEnd';

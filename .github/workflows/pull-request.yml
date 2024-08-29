@@ -276,7 +276,7 @@ jobs:
           sudo apt-get install wkhtmltopdf -y
           vendor/bin/pest ${{ matrix.test-group }} -c phpunit.parallel.xml -v
   typecheck:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-4-cores
     steps:
       - uses: actions/checkout@v3
       - name: Setup PHP
@@ -305,8 +305,6 @@ jobs:
       - run: yarn
       - run: yarn generate
       - run: yarn workspace nodifi-ui build
-        env:
-          NODE_OPTIONS: --max-old-space-size=6144
       - run: yarn workspace nodifi-inertia build
       - run: yarn workspace nodifi-ui typecheck
       - run: yarn workspace nodifi-inertia typecheck

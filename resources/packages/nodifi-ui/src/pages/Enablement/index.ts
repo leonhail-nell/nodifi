@@ -1,4 +1,5 @@
 export * from './EnablementApplication.page';
+export * from './EnablementDocuments.page';
 export * from './EnablementEntities.page';
 export * from './EnablementLayout.page';
 export * from './EnablementLoanCalculator.page';

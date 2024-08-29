@@ -19,7 +19,7 @@ import { type ValuesOfRolesSubTabs } from '@/Types';
 import { ChevronLeftIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
-import { EnablementContainer } from 'nodifi-ui';
+import { IndividualDetails } from 'nodifi-ui';
 import OrganizationChart from 'primevue/organizationchart';
 import { computed, ref, toRefs } from 'vue';
 import { type ApplicationData } from './AssetsPage.vue';
@@ -119,21 +119,20 @@ function handleBack() {
     </template>
   </Title>
 
-  <div>
-    <ReactWrapper
-      :component="EnablementContainer"
-      :class="{
-        'mb-6 min-h-[26px]': !!application.applicationType
-          ? EnablementIndividualApplicationType.includes(application.applicationType)
-          : false,
-      }"
-      :token="token"
-      :data="{
-        guid: application.guid,
-        applicationType: application.applicationType,
-      }"
-    />
-  </div>
+  <ReactWrapper
+    :component="IndividualDetails"
+    :class="{
+      'mb-6 min-h-[26px]': !!application.applicationType
+        ? EnablementIndividualApplicationType.includes(application.applicationType)
+        : false,
+    }"
+    :token="token"
+    :full-page="false"
+    :data="{
+      application: application.guid,
+      applicationType: application.applicationType,
+    }"
+  />
 
   <PageContainer>
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />

@@ -3,12 +3,21 @@ import { useSharedData } from '@/Composables';
 import { RenderWrapper, UnmountWrapper, type ReactWrapperRoot, type ReactWrapperType } from 'nodifi-ui';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
-const props = defineProps<{
-  component: ReactWrapperType;
-  token?: string;
-  data?: object;
-  router?: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    component: ReactWrapperType;
+    token?: string;
+    data?: object;
+    router?: boolean;
+    fullPage?: boolean;
+  }>(),
+  {
+    token: undefined,
+    data: undefined,
+    router: false,
+    fullPage: true,
+  }
+);
 
 const { tenant, afx } = useSharedData();
 
@@ -32,5 +41,5 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="reactRoot" class="flex h-full w-full flex-col"></div>
+  <div ref="reactRoot" class="flex w-full flex-col" :class="fullPage && 'h-full'"></div>
 </template>

@@ -1,4 +1,4 @@
-import { EnablementApplicationStatusStage, EnablementApplicationType, PageTitle } from '@/components';
+import { ApplicationStatusStage, ApplicationType, PageTitle } from '@/components';
 import { useApplication } from '@/hooks';
 import { ArrowDropDown, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
 import { ListItemIcon, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
@@ -63,15 +63,13 @@ export const EnablementHeader = ({
       <PageTitle
         title={applicationData?.name}
         subtitle={
-          applicationData?.applicationType && (
-            <EnablementApplicationType applicationType={applicationData.applicationType} />
-          )
+          applicationData?.applicationType && <ApplicationType applicationType={applicationData.applicationType} />
         }
         actions={applicationActionsMap}
         subaction={
           applicationData?.status &&
           applicationData?.stage && (
-            <EnablementApplicationStatusStage
+            <ApplicationStatusStage
               status={applicationData.status}
               stage={applicationData.stage}
               onClick={onEditStatus}

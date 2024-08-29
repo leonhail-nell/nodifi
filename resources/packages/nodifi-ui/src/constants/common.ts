@@ -105,3 +105,8 @@ export const PasswordRequiremets = <PasswordRequiremetTypes[]>[
 ];
 
 export const ColorInputFallbackColor = '#000000';
+
+export const ApplicationType = {
+  business: 'business',
+  individual: 'individual',
+} as const;

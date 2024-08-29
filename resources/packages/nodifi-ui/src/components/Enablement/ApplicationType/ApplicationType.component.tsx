@@ -2,11 +2,11 @@ import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 import { Stack, Typography } from '@mui/material';
 import { t } from 'i18next';
 
-export interface EnablementApplicationTypeProps {
+export interface ApplicationTypeProps {
   applicationType: TypeOfNodifiEnumValuesApplicationType;
 }
 
-export const EnablementApplicationType = ({ applicationType }: EnablementApplicationTypeProps) => {
+export const ApplicationType = ({ applicationType }: ApplicationTypeProps) => {
   return (
     <Stack
       mt={{

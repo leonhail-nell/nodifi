@@ -1,38 +1,18 @@
 import { PageContainer } from '@/components';
-import { useNotifications } from '@/providers';
-import type { StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { EnablementHeader } from './EnablementHeader.component';
 import { EnablementHeaderApplicationData } from './EnablementHeader.fixtures';
 
 const meta = {
   component: EnablementHeader,
-  title: 'Features/Enablement/Enablement Header',
+  title: 'Features/Enablement/Header',
   decorators: [
-    () => {
-      const { addNotification } = useNotifications();
-
-      const handleSubmit = (name: string) => {
-        addNotification({
-          title: name,
-          severity: 'warning',
-        });
-      };
-
-      return (
-        <PageContainer disableGutters={false}>
-          <EnablementHeader
-            guid={EnablementHeaderApplicationData.guid}
-            onEditStatus={() => handleSubmit('Edit Status and Stage')}
-            onSubmitToLender={() => handleSubmit('Submit to Lender')}
-            onEditApplication={() => handleSubmit('Edit Application')}
-            onSendDocuments={() => handleSubmit('Send Documents')}
-            onPrintApplication={() => handleSubmit('Print Application')}
-            onChangeApplicationType={() => handleSubmit('Change Application Type')}
-          />
-        </PageContainer>
-      );
-    },
+    (Story) => (
+      <PageContainer disableGutters={false}>
+        <Story />
+      </PageContainer>
+    ),
   ],
   parameters: {
     layout: 'fullHeight',
@@ -46,8 +26,8 @@ const meta = {
       }),
     ],
   },
-  tags: ['features', 'EnablementHeader'],
-};
+  tags: ['features', 'EnablementHeader', 'autodocs'],
+} satisfies Meta<typeof EnablementHeader>;
 
 type Story = StoryObj<typeof EnablementHeader>;
 
@@ -56,11 +36,11 @@ export default meta;
 export const Default: Story = {
   args: {
     guid: EnablementHeaderApplicationData.guid,
-    onEditStatus: () => {},
-    onSubmitToLender: () => {},
-    onEditApplication: () => {},
-    onSendDocuments: () => {},
-    onPrintApplication: () => {},
-    onChangeApplicationType: () => {},
+    onEditStatus: () => console.log('Edit Status and Stage'),
+    onSubmitToLender: () => console.log('Submit to lender'),
+    onEditApplication: () => console.log('Edit Application'),
+    onSendDocuments: () => console.log('Send Documents'),
+    onPrintApplication: () => console.log('Print Application'),
+    onChangeApplicationType: () => console.log('Change Application Type'),
   },
 };

@@ -3,7 +3,7 @@ import { ApplicationActions, ColumnItem, PageContainer, ReactWrapper, Tabs, Titl
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
 import { Head } from '@inertiajs/vue3';
-import { EnablementContainer } from 'nodifi-ui';
+import { IndividualDetails } from 'nodifi-ui';
 import Chip from 'primevue/chip';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
@@ -29,21 +29,20 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
       </template>
     </Title>
 
-    <div>
-      <ReactWrapper
-        :component="EnablementContainer"
-        :class="{
-          'mb-6 min-h-[26px]': !!application.applicationType
-            ? EnablementIndividualApplicationType.includes(application.applicationType)
-            : false,
-        }"
-        :token="token"
-        :data="{
-          guid: application.guid,
-          applicationType: application.applicationType,
-        }"
-      />
-    </div>
+    <ReactWrapper
+      :component="IndividualDetails"
+      :class="{
+        'mb-6 min-h-[26px]': !!application.applicationType
+          ? EnablementIndividualApplicationType.includes(application.applicationType)
+          : false,
+      }"
+      :token="token"
+      :full-page="false"
+      :data="{
+        application: application.guid,
+        applicationType: application.applicationType,
+      }"
+    />
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 

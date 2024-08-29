@@ -3,7 +3,7 @@ import { ApplicationActions, AssetsTable, PageContainer, PersonCards, ReactWrapp
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
 import { Head } from '@inertiajs/vue3';
-import { EnablementContainer } from 'nodifi-ui';
+import { IndividualDetails } from 'nodifi-ui';
 import { ref } from 'vue';
 
 export type PersonData = App.Data.Applications.PersonData & {
@@ -46,15 +46,16 @@ const selectedPerson = ref(props.people.length > 1 ? props.application : (props.
 
     <div>
       <ReactWrapper
-        :component="EnablementContainer"
+        :component="IndividualDetails"
         :class="{
           'mb-6 min-h-[26px]': !!application.applicationType
             ? EnablementIndividualApplicationType.includes(application.applicationType)
             : false,
         }"
         :token="token"
+        :full-page="false"
         :data="{
-          guid: application.guid,
+          application: application.guid,
           applicationType: application.applicationType,
         }"
       />

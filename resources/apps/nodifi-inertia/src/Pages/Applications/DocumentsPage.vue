@@ -5,7 +5,7 @@ import { ApplicationPages, DocumentsSubTabs, EnablementIndividualApplicationType
 import { EnumsDocument, type TypeOfEnumsDocument, type ValuesOfDocumentsSubTabs } from '@/Types';
 import { Head, router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
-import { EnablementContainer, ListDocuments } from 'nodifi-ui';
+import { IndividualDetails, ListDocuments } from 'nodifi-ui';
 import { ref } from 'vue';
 
 const props = defineProps<{
@@ -92,21 +92,20 @@ function getTab(label: ValuesOfDocumentsSubTabs) {
       </template>
     </Title>
 
-    <div>
-      <ReactWrapper
-        :component="EnablementContainer"
-        :class="{
-          'mb-6 min-h-[26px]': !!application.applicationType
-            ? EnablementIndividualApplicationType.includes(application.applicationType)
-            : false,
-        }"
-        :token="token"
-        :data="{
-          guid: application.guid,
-          applicationType: application.applicationType,
-        }"
-      />
-    </div>
+    <ReactWrapper
+      :component="IndividualDetails"
+      :class="{
+        'mb-6 min-h-[26px]': !!application.applicationType
+          ? EnablementIndividualApplicationType.includes(application.applicationType)
+          : false,
+      }"
+      :token="token"
+      :full-page="false"
+      :data="{
+        application: application.guid,
+        applicationType: application.applicationType,
+      }"
+    />
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
