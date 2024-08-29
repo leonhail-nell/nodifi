@@ -43,10 +43,10 @@ export interface UseStepperReturn<StepName, Step> {
   goTo: (step: StepName) => void;
 
   /** Go to the next step. Does nothing if current step is the last step. */
-  goToNext: () => void;
+  goToNext: (onNext?: (step: Step) => void) => void;
 
   /** Go to the previous step. Does nothing if current step is the first step. */
-  goToPrevious: () => void;
+  goToPrevious: (onPrevious?: (step: Step) => void) => void;
 
   /** The name of the next step. */
   next: StepName | undefined;
@@ -97,17 +97,29 @@ export const useStepper = <T extends Record<string, any>>(
 
   const isLast = useMemo(() => index === stepNames.length - 1, [index, stepNames]);
 
-  const goToNext = useCallback(() => {
-    if (isLast) return;
+  const goToNext = useCallback(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (onNext?: (step: any) => void) => {
+      if (isLast) return;
 
-    setIndex((i) => i + 1);
-  }, [isLast]);
+      setIndex((i) => i + 1);
 
-  const goToPrevious = useCallback(() => {
-    if (isFirst) return;
+      onNext?.(getStep(stepNames[index + 1]));
+    },
+    [getStep, index, isLast, stepNames]
+  );
 
-    setIndex((i) => i - 1);
-  }, [isFirst]);
+  const goToPrevious = useCallback(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (onPrevious?: (step: any) => void) => {
+      if (isFirst) return;
+
+      setIndex((i) => i - 1);
+
+      onPrevious?.(getStep(stepNames[index - 1]));
+    },
+    [getStep, index, isFirst, stepNames]
+  );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const isCurrent = useCallback((step: any) => stepNames.indexOf(step) === index, [stepNames, index]);

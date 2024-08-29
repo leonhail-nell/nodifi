@@ -7,6 +7,8 @@ import {
   EditEmployment,
   EditIncome,
   EntityStructure,
+  ExpensesIndex,
+  ExpensesWizard,
   IncomeIndex,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
@@ -179,11 +181,16 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      element: <>expenses index</>,
+                      element: (
+                        <ExpensesIndex
+                          nextButtonProps={{ to: '../relationships' }}
+                          backButtonProps={{ to: '../assets-and-liabilities' }}
+                        />
+                      ),
                     },
                     {
                       path: 'edit',
-                      element: <>expenses wizard / edit</>,
+                      element: <ExpensesWizard />,
                     },
                   ],
                 },

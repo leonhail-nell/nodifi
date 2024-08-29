@@ -26,7 +26,17 @@ import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
-export const ExpensesIndex = () => {
+type ButtonProps = {
+  label?: string;
+  to: string;
+};
+
+type ExpensesIndexProps = {
+  backButtonProps: ButtonProps;
+  nextButtonProps: ButtonProps;
+};
+
+export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesIndexProps) => {
   const { application } = useParams();
   const { addNotification } = useNotifications();
   const [open] = useModal(Modal.EditAccommodationExpenses);
@@ -165,12 +175,12 @@ export const ExpensesIndex = () => {
 
       <PageActions
         primaryAction={{
-          text: 'Next',
-          onClick: () => navigate('../references'),
+          text: nextButtonProps.label ?? 'Next',
+          onClick: () => navigate(nextButtonProps.to),
         }}
         tertiaryAction={{
-          text: 'Back',
-          onClick: () => navigate('../assets-and-liabilities'),
+          text: backButtonProps.label ?? 'Back',
+          onClick: () => navigate(backButtonProps.to),
         }}
       />
     </PageContainer>

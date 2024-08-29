@@ -143,6 +143,47 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
     },
   });
 
+  const handleFocusFirstInput = useCallback(
+    (step: Step) => {
+      if (step.stepName === ExpensesWizardSteps.propertyExpenses) {
+        setTimeout(() => {
+          setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.utilitiesAndCommunications) {
+        setTimeout(() => {
+          setFocus('utilitiesAndCommunications.electricity');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.insurances) {
+        setTimeout(() => {
+          setFocus('insurances.homeAndContentsInsurance');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.education) {
+        setTimeout(() => {
+          setFocus('education.earlyChildhoodEducation');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.vehicleRunningCosts) {
+        setTimeout(() => {
+          setFocus('vehicleRunningCosts.motorVehicleRegistration');
+        }, 100);
+      }
+
+      if (step.stepName === ExpensesWizardSteps.otherGeneralLiving) {
+        setTimeout(() => {
+          setFocus('otherGeneralLiving.groceriesFoodAndAlcohol');
+        }, 100);
+      }
+    },
+    [setFocus]
+  );
+
   const handleNextStep = useCallback(() => {
     if (stepper.isLast) {
       navigate('../');
@@ -150,12 +191,8 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
       return;
     }
 
-    stepper.goToNext();
-
-    setTimeout(() => {
-      setFocus('utilitiesAndCommunications.electricity');
-    }, 500);
-  }, [navigate, setFocus, stepper]);
+    stepper.goToNext(handleFocusFirstInput);
+  }, [handleFocusFirstInput, navigate, stepper]);
 
   const handleNext = useCallback(async () => {
     if (!application) return;
@@ -188,42 +225,12 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
   }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);
 
   useEffect(() => {
-    if (stepper.current.stepName === ExpensesWizardSteps.propertyExpenses) {
-      setTimeout(() => {
-        setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
-      }, 100);
-    }
+    const initialFocusTimeout = setTimeout(() => {
+      setFocus('propertyExpenses.ownerOccupiedPropertyMaintenance');
+    }, 100);
 
-    if (stepper.current.stepName === ExpensesWizardSteps.utilitiesAndCommunications) {
-      setTimeout(() => {
-        setFocus('utilitiesAndCommunications.electricity');
-      }, 100);
-    }
-
-    if (stepper.current.stepName === ExpensesWizardSteps.insurances) {
-      setTimeout(() => {
-        setFocus('insurances.homeAndContentsInsurance');
-      }, 100);
-    }
-
-    if (stepper.current.stepName === ExpensesWizardSteps.education) {
-      setTimeout(() => {
-        setFocus('education.earlyChildhoodEducation');
-      }, 100);
-    }
-
-    if (stepper.current.stepName === ExpensesWizardSteps.vehicleRunningCosts) {
-      setTimeout(() => {
-        setFocus('vehicleRunningCosts.motorVehicleRegistration');
-      }, 100);
-    }
-
-    if (stepper.current.stepName === ExpensesWizardSteps.otherGeneralLiving) {
-      setTimeout(() => {
-        setFocus('otherGeneralLiving.groceriesFoodAndAlcohol');
-      }, 100);
-    }
-  }, [setFocus, stepper]);
+    return () => clearTimeout(initialFocusTimeout);
+  }, [setFocus]);
 
   return (
     <PageContainer size={consumer ? 'md' : 'lg'} disableGutters={false}>
@@ -274,7 +281,7 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
         {...(!stepper.isFirst && {
           tertiaryAction: {
             text: 'Back',
-            onClick: () => stepper.goToPrevious(),
+            onClick: () => stepper.goToPrevious(handleFocusFirstInput),
           },
         })}
       />

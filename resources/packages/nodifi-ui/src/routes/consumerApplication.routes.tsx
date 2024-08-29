@@ -180,7 +180,12 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
       children: [
         {
           index: true,
-          element: <ExpensesIndex />,
+          element: (
+            <ExpensesIndex
+              nextButtonProps={{ to: '../references' }}
+              backButtonProps={{ to: '../assets-and-liabilities' }}
+            />
+          ),
         },
         {
           path: 'edit',
