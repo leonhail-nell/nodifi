@@ -7,7 +7,9 @@ namespace App\NodifiCRM\Jobs;
 use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Models\Application\Application;
+use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 use Throwable;
@@ -45,9 +47,15 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             ],
         ]);
 
-        $reportingId = data_get($salesforce->sobjects("TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/{$this->application->id}"), 'Id');
-
         try {
+            try {
+                $reportingId = data_get($salesforce->sobjects("TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/{$this->application->id}"), 'Id');
+            } catch (ClientException $e) {
+                $e->getCode() === Response::HTTP_NOT_FOUND
+                    ? $reportingId = null
+                    : throw $e;
+            }
+
             if (! $reportingId) {
                 Log::error("TRO object for {$this->application->id} not found. Creating new");
 
