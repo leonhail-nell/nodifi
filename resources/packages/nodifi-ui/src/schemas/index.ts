@@ -40,6 +40,7 @@ export * from './EditPersonDetails.schema';
 export * from './EditPreferencesAndPrioritiesForm.schema';
 export * from './EditScenario.schema';
 export * from './EditScenarioEntity.schema';
+export * from './EnablementChangeApplicationStatusDialog.schema';
 export * from './Enquiry.schema';
 export * from './EquifaxAddressField.schema';
 export * from './EquifaxPPSRSearch.schema';
