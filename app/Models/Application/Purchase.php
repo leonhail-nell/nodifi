@@ -78,6 +78,7 @@ class Purchase extends Model
         'vehicle_rrp',
         'dealer_retail',
         'vendor_known',
+        'vendor_contact_name',
         'vendor_name',
         'vendor_phone',
         'build_date',

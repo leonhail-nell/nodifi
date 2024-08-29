@@ -7,6 +7,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Arr;
 
 class PurchaseFactory extends Factory
 {
@@ -231,7 +232,7 @@ class PurchaseFactory extends Factory
     public function null()
     {
         return $this->afterMaking(function (Purchase $purchase) {
-            foreach (array_keys($purchase->getAttributes()) as $attribute) {
+            foreach (array_keys(Arr::except($purchase->getAttributes(), ['vendor_contact_name'])) as $attribute) {
                 $purchase->setAttribute($attribute, null);
             }
         });
