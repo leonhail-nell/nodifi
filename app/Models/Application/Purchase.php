@@ -19,6 +19,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property \App\DataTransferObjects\Lender\Purchase $lender
+ * @property-read string $formatted_description
  */
 #[ObservedBy(PurchaseObserver::class)]
 class Purchase extends Model
@@ -184,6 +185,11 @@ class Purchase extends Model
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
+    }
+
+    public function address(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
     }
 
     public function isNew(): bool

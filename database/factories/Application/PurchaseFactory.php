@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
@@ -47,6 +48,7 @@ class PurchaseFactory extends Factory
             'hours' => $this->faker->randomDigit(),
             'vendor_known' => $this->faker->randomElement(config('values.boolean')),
             'vendor_name' => $this->faker->word(),
+            'vendor_contact_name' => $this->faker->name(),
             'vendor_phone' => $this->faker->e164PhoneNumber(),
             'build_date' => $this->faker->date(),
             'compliance_date' => $this->faker->date(),
@@ -232,6 +234,13 @@ class PurchaseFactory extends Factory
             foreach (array_keys($purchase->getAttributes()) as $attribute) {
                 $purchase->setAttribute($attribute, null);
             }
+        });
+    }
+
+    public function withAddress(): self
+    {
+        return $this->afterCreating(function (Purchase $purchase) {
+            $purchase->address()->associate(Address::factory()->business()->create());
         });
     }
 }

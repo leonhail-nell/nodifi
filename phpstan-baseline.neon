@@ -4651,11 +4651,6 @@ parameters:
 			path: app/Http/Resources/MyCrm/Application.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$formatted_description\\.$#"
-			count: 1
-			path: app/Http/Resources/MyCrm/Application.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Http/Resources/MyCrm/Application.php
@@ -6499,11 +6494,6 @@ parameters:
 			message: "#^Property App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Security\\:\\:\\$allPAAP has unknown class App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Security\\\\AllPAAP as its type\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Security.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$formatted_description\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Security/OtherGoods.php
 
 		-
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Fields\\\\Purchase\\. Use \\-\\> instead\\.$#"
