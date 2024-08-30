@@ -15,6 +15,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 final class Output extends CalculatorOutput
 {
+    public readonly bool $shouldDisplayRemainingPrincipal;
+
     public readonly Money $totalRepayments;
 
     public readonly Money $totalInterestPayable;
@@ -48,6 +50,7 @@ final class Output extends CalculatorOutput
         );
 
         $this->totalInterestPayable = $this->totalRepayments->minus($this->amountFinancedIncBrokerage);
+        $this->shouldDisplayRemainingPrincipal = $this->schedule->sum(fn (ScheduledPayment $payment) => $payment->remainingPrincipal->toFloat()) > 0;
     }
 
     public static function fromCalculator(Calculator $calculator): ?self

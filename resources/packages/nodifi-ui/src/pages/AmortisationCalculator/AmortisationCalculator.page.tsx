@@ -767,9 +767,11 @@ export const AmortisationCalculator = () => {
                     <TableCell align={'right'}>Payment</TableCell>
                     <TableCell align={'right'}>Principal</TableCell>
                     <TableCell align={'right'}>Interest</TableCell>
-                    <TableCell align={'right'} sx={{ minWidth: 180 }}>
-                      Remaining Principal
-                    </TableCell>
+                    {results?.shouldDisplayRemainingPrincipal && (
+                      <TableCell align={'right'} sx={{ minWidth: 180 }}>
+                        Remaining Principal
+                      </TableCell>
+                    )}
                     <TableCell align={'right'} sx={{ minWidth: 180 }}>
                       Balance Inc Interest
                     </TableCell>
@@ -783,7 +785,9 @@ export const AmortisationCalculator = () => {
                       <TableCell align={'right'}>{row.amount.currency}</TableCell>
                       <TableCell align={'right'}>{row.principal.currency}</TableCell>
                       <TableCell align={'right'}>{row.interest.currency}</TableCell>
-                      <TableCell align={'right'}>{row.remainingPrincipal.currency}</TableCell>
+                      {results?.shouldDisplayRemainingPrincipal && (
+                        <TableCell align={'right'}>{row.remainingPrincipal.currency}</TableCell>
+                      )}
                       <TableCell align={'right'}>{row.runningBalance.currency}</TableCell>
                     </StyledTableRow>
                   ))}

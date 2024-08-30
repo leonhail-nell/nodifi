@@ -72,6 +72,7 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->where('luxuryCarTax.value', '0.00')
                 ->where('nonClaimableGst.value', '0.00')
                 ->where('gstAmount.value', '0.00')
+                ->where('shouldDisplayRemainingPrincipal', true)
                 ->has('schedule', 60)
             );
     });
@@ -126,6 +127,7 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->where('luxuryCarTax.value', '0.00')
                 ->where('nonClaimableGst.value', '0.00')
                 ->where('gstAmount.value', '0.00')
+                ->where('shouldDisplayRemainingPrincipal', true)
                 ->has('schedule', 60)
             );
     });
@@ -181,6 +183,7 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->where('luxuryCarTax.value', $isGreaterThanZero)
                 ->where('nonClaimableGst.value', $isGreaterThanZero)
                 ->where('gstAmount.value', $isGreaterThanZero)
+                ->where('shouldDisplayRemainingPrincipal', true)
                 ->has('schedule', 60)
             );
     });
