@@ -35,4 +35,6 @@ export const Modal = {
   EnablementSendDocumentsDialog: 'enablement-send-documents-dialog',
   ChangeApplicationTypeDialog: 'change-application-type-dialog',
   ChangeApplicationStatusDialog: 'change-application-status-dialog',
+  EnablementChangeApplicationStatusDialog: 'enablement-change-application-status-dialog',
+  EditLoanDetailsDrawer: 'edit-loan-details-drawer',
 } as const;

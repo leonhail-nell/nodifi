@@ -1,0 +1,157 @@
+import { FeeFinancedRow, FieldWrapper, LayoutGrid } from '@/components';
+import { SaleTypeOptions } from '@/constants';
+import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
+import { formatCurrency } from '@/utils';
+import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
+import { useEffect, useState } from 'react';
+import { Control, Controller, UseFormWatch, useFormState } from 'react-hook-form';
+
+type FeesRequirementsProps = {
+  control: Control<EditLoanSpecificDetailsSchemaType>;
+  watch: UseFormWatch<EditLoanSpecificDetailsSchemaType>;
+};
+
+export const FeesRequirements = ({ control, watch }: FeesRequirementsProps) => {
+  const { errors } = useFormState({ control });
+  const [totalFinancedFees, setTotalFinancedFees] = useState(0);
+  const [totalUpfrontFees, setTotalUpfrontFees] = useState(0);
+
+  useEffect(() => {
+    const subscription = watch((value, { name, type }) => {
+      if (type === 'change' && name?.includes('feeRequirements.') && value.feeRequirements) {
+        const {
+          riskFee,
+          establishmentFee,
+          ppsrFee,
+          otherBankFees,
+          originationFee,
+          riskFeeFinanced,
+          establishmentFeeFinanced,
+          ppsrFeeFinanced,
+          otherBankFeesFinanced,
+          originationFeeFinanced,
+        } = value.feeRequirements;
+
+        const totalCosts =
+          Number(riskFee) + Number(establishmentFee) + Number(ppsrFee) + Number(otherBankFees) + Number(originationFee);
+
+        const financedCosts =
+          (riskFeeFinanced ? Number(riskFee) : 0) +
+          (establishmentFeeFinanced ? Number(establishmentFee) : 0) +
+          (ppsrFeeFinanced ? Number(ppsrFee) : 0) +
+          (otherBankFeesFinanced ? Number(otherBankFees) : 0) +
+          (originationFeeFinanced ? Number(originationFee) : 0);
+
+        setTotalFinancedFees(totalCosts - financedCosts);
+        setTotalUpfrontFees(financedCosts);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [watch]);
+
+  return (
+    <Stack spacing={2}>
+      <Typography variant={'h4'}>Fees and Requirements</Typography>
+
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
+        <FieldWrapper
+          fieldId={'saleType'}
+          label={'Sale Type'}
+          error={!!errors.feeRequirements?.saleType}
+          errorMessage={errors.feeRequirements?.saleType?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'feeRequirements.saleType'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  onChange={(_, data) => {
+                    onChange(data?.value ?? null);
+                  }}
+                  disableClearable
+                  value={SaleTypeOptions?.find((option) => option.value === value)}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={SaleTypeOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
+      </LayoutGrid>
+
+      <Typography variant={'h6'}>Fees</Typography>
+
+      <Stack spacing={2} divider={<Divider />}>
+        <FeeFinancedRow
+          control={control}
+          currencyFieldName={'feeRequirements.originationFee'}
+          checkboxFieldName={'feeRequirements.originationFeeFinanced'}
+          fieldId={'originationFee'}
+          label={'Origination Fee'}
+        />
+
+        <FeeFinancedRow
+          control={control}
+          currencyFieldName={'feeRequirements.lenderRebate'}
+          fieldId={'lenderRebate'}
+          label={'Lender Rebate'}
+        />
+      </Stack>
+
+      <Typography variant={'h6'}>Bank Fees</Typography>
+
+      <Stack spacing={2} divider={<Divider />}>
+        <FeeFinancedRow
+          control={control}
+          currencyFieldName={'feeRequirements.establishmentFee'}
+          checkboxFieldName={'feeRequirements.establishmentFeeFinanced'}
+          fieldId={'establishmentFee'}
+          label={'Establishment Fee'}
+        />
+
+        <FeeFinancedRow
+          control={control}
+          currencyFieldName={'feeRequirements.riskFee'}
+          checkboxFieldName={'feeRequirements.riskFeeFinanced'}
+          fieldId={'riskFee'}
+          label={'Risk Fee'}
+        />
+
+        <FeeFinancedRow
+          control={control}
+          currencyFieldName={'feeRequirements.ppsrFee'}
+          checkboxFieldName={'feeRequirements.ppsrFeeFinanced'}
+          fieldId={'ppsrFee'}
+          label={'PPSR Fee'}
+        />
+
+        <FeeFinancedRow
+          control={control}
+          currencyFieldName={'feeRequirements.otherBankFees'}
+          checkboxFieldName={'feeRequirements.otherBankFeesFinanced'}
+          fieldId={'otherBankFees'}
+          label={'Other Bank Fees'}
+        />
+
+        <LayoutGrid container columnSpacing={4} breakPoints={{ xs: 4 }} alignItems={'center'}>
+          <Typography variant={'body2'}>Total Finance Fees</Typography>
+
+          <Typography variant={'body2'} justifyContent={'flex-end'} display={'flex'}>
+            {formatCurrency(totalFinancedFees)}
+          </Typography>
+        </LayoutGrid>
+
+        <LayoutGrid container columnSpacing={4} breakPoints={{ xs: 4 }} alignItems={'center'} marginBottom={2}>
+          <Typography variant={'body2'}>Total Upfront Fees</Typography>
+
+          <Typography variant={'body2'} justifyContent={'flex-end'} display={'flex'}>
+            {formatCurrency(totalUpfrontFees)}
+          </Typography>
+        </LayoutGrid>
+      </Stack>
+    </Stack>
+  );
+};

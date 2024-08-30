@@ -1,0 +1,43 @@
+import { EnumsQuoteTermRequested, NodifiEnumValuesFrequency, NodifiEnumValuesSaleType } from '@/types/enums';
+import { dateInUtc } from '@/utils';
+import { z } from 'zod';
+
+export const feeRequirementsSchema = z.object({
+  saleType: z.nativeEnum(NodifiEnumValuesSaleType).nullable(),
+  originationFee: z.string(),
+  originationFeeFinanced: z.boolean(),
+  lenderRebate: z.string(),
+  establishmentFee: z.string(),
+  establishmentFeeFinanced: z.boolean(),
+  riskFee: z.string(),
+  riskFeeFinanced: z.boolean(),
+  ppsrFee: z.string(),
+  ppsrFeeFinanced: z.boolean(),
+  otherBankFees: z.string(),
+  otherBankFeesFinanced: z.boolean(),
+});
+
+export const payoutFeesSchema = z.object({
+  payoutQuote: z.string(),
+  payoutQuoteExpiry: z.date().nullable().transform(dateInUtc),
+  actualPayoutAmount: z.string(),
+});
+
+export const editLoanSpecificDetailsSchema = z.object({
+  lender: z.string(),
+  loanReference: z.string(),
+  loanTerm: z.nativeEnum(EnumsQuoteTermRequested).nullable(),
+  balloon: z.string(),
+  loanRate: z.string(),
+  baseRate: z.string(),
+  brokerage: z.string(),
+  paymentFrequency: z.nativeEnum(NodifiEnumValuesFrequency).nullable(),
+  paymentTerms: z.nativeEnum(EnumsQuoteTermRequested).nullable(),
+  monthlyAccountFees: z.string(),
+  monthlyRepayment: z.string(),
+  lenderNotes: z.string(),
+  feeRequirements: feeRequirementsSchema,
+  payout: payoutFeesSchema,
+});
+
+export type EditLoanSpecificDetailsSchemaType = z.infer<typeof editLoanSpecificDetailsSchema>;

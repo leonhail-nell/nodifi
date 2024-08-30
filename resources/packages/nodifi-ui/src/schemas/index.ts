@@ -37,6 +37,7 @@ export * from './EditAddressDrawer.schema';
 export * from './EditBusinessIncomeForm.schema';
 export * from './EditFinancialAnalysis.schema';
 export * from './EditIncomeForm.schema';
+export * from './EditLoanSpecificDetails.schema';
 export * from './EditPersonDetails.schema';
 export * from './EditPreferencesAndPrioritiesForm.schema';
 export * from './EditScenario.schema';

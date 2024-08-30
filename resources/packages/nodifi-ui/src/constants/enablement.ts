@@ -3,6 +3,7 @@ import {
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesApplicationType,
+  NodifiEnumValuesSaleType,
   TypeOfEnablementEnumsIndividualDetailsStatus,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@/types/enums';
@@ -124,5 +125,40 @@ export const enablementPages: {
     route: 'quotes',
     icon: RequestQuoteOutlined,
     applicationType: [ApplicationType.individual, ApplicationType.business],
+  },
+];
+
+export const SaleTypeOptions = [
+  {
+    label: NodifiEnumValuesSaleType.Dealer,
+    value: NodifiEnumValuesSaleType.Dealer,
+  },
+  {
+    label: NodifiEnumValuesSaleType.PreApproval,
+    value: NodifiEnumValuesSaleType.PreApproval,
+  },
+  {
+    label: NodifiEnumValuesSaleType.PrivateSale,
+    value: NodifiEnumValuesSaleType.PrivateSale,
+  },
+  {
+    label: NodifiEnumValuesSaleType.Purchase,
+    value: NodifiEnumValuesSaleType.Purchase,
+  },
+  {
+    label: NodifiEnumValuesSaleType.Refinance,
+    value: NodifiEnumValuesSaleType.Refinance,
+  },
+  {
+    label: NodifiEnumValuesSaleType.SaleBuyback,
+    value: NodifiEnumValuesSaleType.SaleBuyback,
+  },
+  {
+    label: NodifiEnumValuesSaleType.TopUp,
+    value: NodifiEnumValuesSaleType.TopUp,
+  },
+  {
+    label: NodifiEnumValuesSaleType.Variation,
+    value: NodifiEnumValuesSaleType.Variation,
   },
 ] as const;
