@@ -7,10 +7,12 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\User;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Mockery\MockInterface;
+use Omniphx\Forrest\Exceptions\SalesforceException;
 use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
@@ -255,10 +257,13 @@ it('does not throw when finding an existing TRO fails', function () {
         ])->once();
 
         $mock->shouldReceive('sobjects')->with('TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/25')
-            ->andThrow(new ClientException(
+            ->andThrow(new SalesforceException(
                 message: 'Not Found',
-                request: new \GuzzleHttp\Psr7\Request('GET', 'some-url'),
-                response: new \GuzzleHttp\Psr7\Response(404))
+                e: new ClientException(
+                    message: 'Not Found',
+                    request: new \GuzzleHttp\Psr7\Request('GET', 'some-url'),
+                    response: new \GuzzleHttp\Psr7\Response(404))
+            )
             );
 
         $mock->shouldReceive('sobjects')->with('TRO_Nodifi_Loan_and_Application__c', [
@@ -333,6 +338,9 @@ it('syncs a TRO', function () {
         'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
         'settlement_date' => Date::create('2024-02-28'),
         'approval_date' => Date::create('2024-04-19'),
+        'owner_user_id' => User::factory()->create([
+            'id' => 1234,
+        ]),
     ]);
 
     $application->loan->forceFill([
@@ -371,6 +379,14 @@ it('syncs a TRO', function () {
 
         $mock->shouldReceive('sobjects')->with('TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/25')->andReturn([])->once();
 
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '1234'")->andReturn([
+            'records' => [
+                [
+                    'Id' => '123456',
+                ],
+            ],
+        ])->once();
+
         $mock->shouldReceive('sobjects')->with('TRO_Nodifi_Loan_and_Application__c', [
             'method' => 'POST',
             'body' => [
@@ -388,12 +404,10 @@ it('syncs a TRO', function () {
                 'CalculatorModel_Structured_Payments__c' => '',
                 'Closed_Date__c' => null,
                 'COG_Record_ID__c' => '',
-                'CreatedById' => null,
                 'Customer_Rate__c' => 9.36,
                 'Establishment_Fee__c' => 123.0,
                 'Establishment_Fee_Financed__c' => 123.0,
-                'Finance_for_Business_Purposes__c' => 'No',
-                'LastModifiedById' => '',
+                'Finance_for_Business_Purposes__c' => false,
                 'Lender__c' => 'ANZ',
                 'TRO_Lender_Rebate_inc_GST__c' => null,
                 'Lender_Reference__c' => 'Sample Reference',
@@ -404,19 +418,19 @@ it('syncs a TRO', function () {
                 'Nodifi_Group_ID__c' => $application->group->id,
                 'Nodifi_GUID__c' => '2F2F8F09-8564-4A76-852C-420036EA8627',
                 'Nodifi_Record_ID__c' => '25',
-                'Nodifi_User_ID__c' => null,
+                'Nodifi_User_ID__c' => '1234',
                 'Notes__c' => null,
                 'Origination_Fee__c' => '',
-                'Origination_Fee_Financed__c' => '1',
+                'Origination_Fee_Financed__c' => true,
                 'Other_Bank_Fees__c' => null,
-                'Other_Bank_Fees_Financed__c' => '1',
-                'OwnerId' => null,
+                'Other_Bank_Fees_Financed__c' => true,
+                'OwnerId' => '123456',
                 'Payout_Expiry__c' => null,
                 'Payout_Quote__c' => null,
                 'PPSR_Fee__c' => null,
-                'PPSR_Fee_Financed__c' => '1',
+                'PPSR_Fee_Financed__c' => true,
                 'Risk_Fee__c' => null,
-                'Risk_Fee_Financed__c' => '1',
+                'Risk_Fee_Financed__c' => true,
                 'Settlement_Fate__c' => '2024-02-28',
                 'Source_Application_ID__c' => '25',
                 'Stage__c' => 'Active',

@@ -211,11 +211,11 @@ class Loan extends Model
         'payout_expiry' => 'datetime',
         'actual_payout_amount' => 'double',
         'actual_other_bank_fees' => 'double',
-        'origination_fee_financed' => 'string',
-        'risk_fee_financed' => 'string',
-        'ppsr_fee_financed' => 'string',
-        'other_bank_fees_financed' => 'string',
-        'bank_fees_financed' => 'string',
+        'origination_fee_financed' => 'boolean',
+        'risk_fee_financed' => 'boolean',
+        'ppsr_fee_financed' => 'boolean',
+        'other_bank_fees_financed' => 'boolean',
+        'bank_fees_financed' => 'boolean',
         'actual_lender_rebate' => 'double',
     ];
 

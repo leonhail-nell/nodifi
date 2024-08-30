@@ -6,12 +6,14 @@ namespace App\NodifiCRM\Jobs;
 
 use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
-use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
+use Omniphx\Forrest\Exceptions\SalesforceException;
+use RuntimeException;
 use Throwable;
 
 class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
@@ -50,30 +52,33 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         try {
             try {
                 $reportingId = data_get($salesforce->sobjects("TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/{$this->application->id}"), 'Id');
-            } catch (ClientException $e) {
+            } catch (SalesforceException $e) {
                 $e->getCode() === Response::HTTP_NOT_FOUND
                     ? $reportingId = null
                     : throw $e;
             }
 
+            $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->application->owner_user_id)), 'records.0.Id');
+            throw_if(! $ownerId, new RuntimeException("No Salesforce User found for user {$this->application->owner_user_id}"));
+
             if (! $reportingId) {
-                Log::error("TRO object for {$this->application->id} not found. Creating new");
+                Log::info("TRO object for {$this->application->id} not found. Creating new");
 
                 $salesforce->sobjects('TRO_Nodifi_Loan_and_Application__c', [
                     'method' => 'POST',
-                    'body' => $this->gatherTroData(),
+                    'body' => $this->gatherTroData($ownerId),
                 ]);
             } else {
                 $salesforce->sobjects("TRO_Nodifi_Loan_and_Application__c/{$reportingId}", [
                     'method' => 'PATCH',
-                    'body' => $this->gatherTroData(),
+                    'body' => $this->gatherTroData($ownerId),
                 ]);
             }
         } catch (Throwable $t) {
             // Purposely swallow the exception, while updating the reporting object is intended, we don't want to prevent
             // the main Opportunity from being updated and the main flow from continuing as expected.
 
-            Log::error("Failed to update TRO object for Application {$this->application->id}: {$t->getMessage()}", $this->gatherTroData());
+            Log::error("Failed to create/update TRO object for Application {$this->application->id}: {$t->getMessage()}", $this->gatherTroData($ownerId ?? ''));
         }
     }
 
@@ -88,7 +93,7 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         )->implode(PHP_EOL) ?: '';
     }
 
-    protected function gatherTroData(): array
+    protected function gatherTroData(string $ownerId): array
     {
         $amortisationCalculator = $this->application->calculators->first->isAmortisationCalculator();
         $amortisationReport = filled($amortisationCalculator)
@@ -110,12 +115,10 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'CalculatorModel_Structured_Payments__c' => self::structuredLoanPayments($amortisationReport),
             'Closed_Date__c' => $this->application->closed_date?->format('Y-m-d'),
             'COG_Record_ID__c' => '',
-            'CreatedById' => $this->application->owner_user_id,
             'Customer_Rate__c' => $this->application->loan?->actual_customer_rate,
             'Establishment_Fee__c' => $this->application->loan?->actual_bank_fees,
-            'Establishment_Fee_Financed__c' => $this->application->loan?->actual_bank_fees,
-            'Finance_for_Business_Purposes__c' => $this->application->loan?->finance_for_business_purposes,
-            'LastModifiedById' => '',
+            'Establishment_Fee_Financed__c' => $this->application->loan?->actual_bank_fees ?: false,
+            'Finance_for_Business_Purposes__c' => YesNo::tryFromNull($this->application->loan?->finance_for_business_purposes)?->toBoolean(),
             'Lender__c' => $this->application->loan?->actualLender?->name,
             'TRO_Lender_Rebate_inc_GST__c' => $this->application->loan?->actual_lender_rebate,
             'Lender_Reference__c' => $this->application->loan?->actual_lender_reference,
@@ -132,7 +135,7 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'Origination_Fee_Financed__c' => $this->application->loan?->origination_fee_financed,
             'Other_Bank_Fees__c' => $this->application->loan?->actual_other_bank_fees,
             'Other_Bank_Fees_Financed__c' => $this->application->loan?->other_bank_fees_financed,
-            'OwnerId' => $this->application->owner_user_id,
+            'OwnerId' => $ownerId,
             'Payout_Expiry__c' => $this->application->loan?->payout_expiry,
             'Payout_Quote__c' => $this->application->loan?->payout_quote,
             'PPSR_Fee__c' => $this->application->loan?->actual_ppsr_fee,

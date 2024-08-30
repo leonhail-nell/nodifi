@@ -13,6 +13,11 @@ class Schema extends BaseSchema
     {
         return Arr::except(parent::getAttributes($resource), [
             'actual-lender-rebate',
+            'origination-fee-financed',
+            'risk-fee-financed',
+            'ppsr-fee-financed',
+            'other-bank-fees-financed',
+            'bank-fees-financed',
         ]);
     }
 

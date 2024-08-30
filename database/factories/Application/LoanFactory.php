@@ -74,6 +74,7 @@ class LoanFactory extends Factory
             'risk_fee_financed' => true,
             'ppsr_fee_financed' => true,
             'other_bank_fees_financed' => true,
+            'bank_fees_financed' => true,
         ];
     }
 
@@ -541,6 +542,7 @@ class LoanFactory extends Factory
                     'origination_fee_financed',
                     'risk_fee_financed',
                     'ppsr_fee_financed',
+                    'bank_fees_financed',
                     'other_bank_fees_financed',
                 ],
                     true)
