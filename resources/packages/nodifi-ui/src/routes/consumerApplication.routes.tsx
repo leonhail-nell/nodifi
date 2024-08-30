@@ -198,7 +198,7 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
       children: [
         {
           index: true,
-          element: <ReferencesBrokerIndex />,
+          element: <ReferencesBrokerIndex backButtonProps={{ to: '../expenses' }} />,
         },
         {
           path: 'create',

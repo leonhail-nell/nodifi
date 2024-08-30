@@ -11,7 +11,7 @@ import { Route, Routes } from 'react-router-dom';
 export const References = () => {
   return (
     <Routes>
-      <Route path="/references/:application" element={<ReferencesBrokerIndex />} />
+      <Route path="/references/:application" element={<ReferencesBrokerIndex backButtonProps={{ to: '../' }} />} />
       <Route path="/references/:application/create" element={<ReferencesBrokerAdd />} />
       <Route path="/references/:application/:reference/edit" element={<ReferencesBrokerEdit />} />
       <Route path="/references/:application/consumer" element={<ReferencesConsumerIndex />} />

@@ -10,6 +10,9 @@ import {
   ExpensesIndex,
   ExpensesWizard,
   IncomeIndex,
+  ReferencesBrokerAdd,
+  ReferencesBrokerEdit,
+  ReferencesBrokerIndex,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
   RoleTreeEditDetails,
@@ -207,15 +210,15 @@ export const commercialAssetRoutes = (): RouteObject[] => {
           children: [
             {
               index: true,
-              element: <>references index</>,
+              element: <ReferencesBrokerIndex backButtonProps={{ to: '../entity-structure' }} />,
             },
             {
               path: 'create',
-              element: <>references create</>,
+              element: <ReferencesBrokerAdd />,
             },
             {
               path: ':reference',
-              element: <>references edit</>,
+              element: <ReferencesBrokerEdit />,
             },
           ],
         },

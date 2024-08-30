@@ -66,7 +66,16 @@ const ReferenceRow = memo(({ row, onClickEdit, onClickDelete }: ReferenceRowProp
   );
 });
 
-export const ReferencesBrokerIndex = () => {
+type ButtonProps = {
+  label?: string;
+  to: string;
+};
+
+type ReferencesBrokerIndexProps = {
+  backButtonProps: ButtonProps;
+};
+
+export const ReferencesBrokerIndex = ({ backButtonProps }: ReferencesBrokerIndexProps) => {
   const { application } = useParams();
   const {
     data: references,
@@ -180,10 +189,9 @@ export const ReferencesBrokerIndex = () => {
       />
 
       <PageActions
-        primaryAction={{ text: 'Next', onClick: () => undefined }}
         tertiaryAction={{
-          text: 'Back',
-          onClick: () => navigate('../expenses'),
+          text: backButtonProps.label ?? 'Back',
+          onClick: () => navigate(backButtonProps.to),
         }}
       />
     </PageContainer>
