@@ -57,7 +57,51 @@ export const ReferralHubAgreementDetails = () => {
         </Stack>
         <Stack spacing={1} my={2}>
           <Typography variant={'h4'}>{data?.terms.name}</Typography>
-          {data?.terms.content}
+          <Box
+            dangerouslySetInnerHTML={{ __html: data?.terms.content ?? '' }}
+            sx={{
+              '& h2': { fontWeight: 600, fontSize: '24px', color: 'text.primary', marginBottom: '4px' },
+              '& strong': { fontWeight: 'bold' },
+              '& ul': {
+                display: 'block',
+                marginTop: '1em',
+                marginBottom: '1em',
+                marginLeft: '0',
+                marginRight: '0',
+              },
+              '& ol': {
+                display: 'block',
+                listStyleType: 'decimal',
+                marginTop: '1em',
+                marginBottom: '1em',
+                marginLeft: '0',
+                marginRight: '0',
+                paddingLeft: '40px',
+              },
+              '& ol.type-a': {
+                display: 'block',
+                listStyleType: 'lower-alpha',
+                marginTop: '1em',
+                marginBottom: '1em',
+                marginLeft: '0',
+                marginRight: '0',
+                paddingLeft: '40px',
+              },
+              '& ol.type-A': {
+                display: 'block',
+                listStyleType: 'upper-alpha',
+                marginTop: '1em',
+                marginBottom: '1em',
+                marginLeft: '0',
+                marginRight: '0',
+                paddingLeft: '40px',
+              },
+              '& li': {
+                display: 'list-item',
+                textAlign: '-webkit-match-parent',
+              },
+            }}
+          />
         </Stack>
         <Stack spacing={1} my={2}>
           <Typography variant={'h4'}>Execute as an Agreement</Typography>

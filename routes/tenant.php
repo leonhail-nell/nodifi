@@ -64,6 +64,7 @@ use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\SimpleKycController;
 use App\Http\Controllers\Pages\SmsWidgetController;
 use App\Http\Controllers\Pages\StatementOfPositionController;
+use App\Http\Controllers\Pages\SystemManagementController;
 use App\Http\Controllers\Pages\TermsOfUseController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\Pages\WeightedAverageLeaseExpiryController;
@@ -243,6 +244,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('financial-scorecard', FinancialScorecardController::class)->name('financial-scorecard');
             Route::get('property-development-funding-worksheet', PropertyDevelopmentFundingWorksheetController::class)->name('property-development-funding-worksheet');
             Route::get('weighted-average-lease-expiry', WeightedAverageLeaseExpiryController::class)->name('weighted-average-lease-expiry');
+            Route::get('system-management/{path?}', SystemManagementController::class)->where('path', '.*')->name('system-management');
 
             // Download documents.
             Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)

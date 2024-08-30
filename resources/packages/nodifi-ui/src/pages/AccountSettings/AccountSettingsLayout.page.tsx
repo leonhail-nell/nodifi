@@ -1,15 +1,21 @@
-import { PageContainer, PageHeader, PageTitle } from '@/components';
-import { AccountSettingsTabs } from '@/constants';
+import { NavigationBack, PageContainer, PageHeader, PageTitle } from '@/components';
+import { AccountSettingsTabs, NodifiIntegrations } from '@/constants';
+import { useEmbed } from '@/hooks';
 import { Stack, Tab, Tabs } from '@mui/material';
 import { useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useNavigate } from 'react-router-dom';
 
 export const AccountSettingsLayout = () => {
   const [currentTab, setCurrentTab] = useState<string | false>(false);
+  const { isContext } = useEmbed();
+  const navigate = useNavigate();
 
   return (
     <PageContainer size={'lg'}>
       <PageHeader>
+        {isContext(NodifiIntegrations.salesforce) && (
+          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
+        )}
         <PageTitle title="Account Settings" />
       </PageHeader>
       <Stack spacing={2}>

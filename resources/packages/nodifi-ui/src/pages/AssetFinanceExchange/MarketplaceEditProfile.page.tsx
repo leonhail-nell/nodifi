@@ -1,6 +1,7 @@
 import {
   FieldWrapper,
   MarketplaceProfileCard,
+  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -8,18 +9,22 @@ import {
   PageLoader,
   PageTitle,
 } from '@/components';
-import { useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '@/hooks';
+import { NodifiIntegrations } from '@/constants';
+import { useEmbed, useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { MarketplaceEditProfileSchemaType, marketplaceEditProfileSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export const MarketplaceEditProfile = () => {
   const { addNotification } = useNotifications();
   const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
   const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateOwnedReferralHub();
+  const { isContext } = useEmbed();
+  const navigate = useNavigate();
 
   const methods = useForm<MarketplaceEditProfileSchemaType>({
     defaultValues: {
@@ -76,6 +81,9 @@ export const MarketplaceEditProfile = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
+        {isContext(NodifiIntegrations.salesforce) && (
+          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
+        )}
         <PageTitle title={'Marketplace Profile'} />
       </PageHeader>
 

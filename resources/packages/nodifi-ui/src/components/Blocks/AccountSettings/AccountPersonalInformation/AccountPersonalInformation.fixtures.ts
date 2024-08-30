@@ -64,6 +64,7 @@ export const AccountPersonalInformationData = {
     canSelectAppInspector: false,
     canSelectIntegrations: true,
     canSelectCreditPapers: false,
+    canExecuteReferralHubAgreement: false,
     assetBroker: false,
     internal: true,
     canViewGroups: true,

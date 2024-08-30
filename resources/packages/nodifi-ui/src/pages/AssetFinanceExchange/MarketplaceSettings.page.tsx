@@ -1,5 +1,6 @@
 import {
   LayoutGrid,
+  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -9,8 +10,8 @@ import {
   ReferralFeePricingForm,
   ReferralHubAvailabilityForm,
 } from '@/components';
-import { availabilityTypes } from '@/constants';
-import { useGetOwnedReferralHub, useUpdateReferralSettings } from '@/hooks';
+import { NodifiIntegrations, availabilityTypes } from '@/constants';
+import { useEmbed, useGetOwnedReferralHub, useUpdateReferralSettings } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { MarketplaceSettingsSchemaType, marketplaceSettingsSchema } from '@/schemas';
 import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
@@ -18,11 +19,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export const MarketplaceSettings = () => {
   const { addNotification } = useNotifications();
   const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
   const { mutate: updateReferralSettings, isLoading: isUpdating } = useUpdateReferralSettings();
+  const { isContext } = useEmbed();
+  const navigate = useNavigate();
 
   const methods = useForm<MarketplaceSettingsSchemaType>({
     defaultValues: {
@@ -80,8 +84,12 @@ export const MarketplaceSettings = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
+        {isContext(NodifiIntegrations.salesforce) && (
+          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
+        )}
         <PageTitle title={'Marketplace Settings'} />
       </PageHeader>
+
       <PageContent>
         <PageLoader isLoading={isFetching} />
         <FormProvider {...methods}>

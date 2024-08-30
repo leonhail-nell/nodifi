@@ -27,6 +27,7 @@ export * from './ServiceabilityCalculator';
 export * from './SimpleKYC';
 export * from './SmsWidget';
 export * from './StatementOfPosition';
+export * from './SystemManagementTools';
 export * from './TaxInvoiceRequest';
 export * from './WeightedAverageLeaseExpiry';
 export * from './YTDPayCalculator';

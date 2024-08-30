@@ -38,6 +38,7 @@ class UserSettingData extends Data
         public readonly bool $assetBroker,
         public readonly bool $internal,
         public readonly bool $canViewGroups,
+        public readonly bool $canExecuteReferralHubAgreement,
     ) {}
 
     public static function fromUserSetting(UserSetting $userSetting): UserSettingData
@@ -69,6 +70,7 @@ class UserSettingData extends Data
             (bool) ($userSetting->owner->isInternal()),
             (bool) (Gate::forUser($userSetting->owner)
                 ->allows('update', $userSetting->owner->defaultGroup)),
+            (bool) ($userSetting->can_execute_referral_hub_agreement),
         );
     }
 }

@@ -247,7 +247,14 @@ function copyWidgetEmbed() {
 }
 
 function onBack() {
-  window.location.href = route('inertia.credit-papers');
+  switch (embed.value) {
+    case NodifiIntegrations.salesforce:
+      window.location.href = route('inertia.system-management');
+      break;
+    default:
+      window.location.href = route('inertia.credit-papers');
+      break;
+  }
 }
 </script>
 
@@ -257,11 +264,21 @@ function onBack() {
   <PageContainer>
     <Title page="Settings" sub-page="Group">
       <template #actions>
-        <Button class="!ml-auto" outline plain label="Back" @click="onBack" v-if="embed === NodifiIntegrations.mycrm" />
+        <Button
+          class="!ml-auto"
+          outline
+          plain
+          label="Back"
+          @click="onBack"
+          v-if="embed === NodifiIntegrations.mycrm || embed === NodifiIntegrations.salesforce"
+        />
       </template>
     </Title>
 
-    <SettingsTabs :selected="UserSettingsPages.Group" v-if="embed !== NodifiIntegrations.mycrm" />
+    <SettingsTabs
+      :selected="UserSettingsPages.Group"
+      v-if="embed !== NodifiIntegrations.mycrm && embed !== NodifiIntegrations.salesforce"
+    />
 
     <div class="mx-auto grid grid-cols-1 gap-y-6 divide-y divide-gray-100 md:grid-cols-4">
       <!-- SELECT A GROUP -->
@@ -550,7 +567,7 @@ function onBack() {
       <!-- WIDGET SETTINGS -->
       <div
         class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8"
-        v-if="embed !== NodifiIntegrations.mycrm"
+        v-if="embed !== NodifiIntegrations.mycrm && embed !== NodifiIntegrations.salesforce"
       >
         <div>
           <h2 class="text-base font-semibold leading-7 text-black">Widget Settings</h2>

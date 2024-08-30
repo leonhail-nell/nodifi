@@ -29,6 +29,7 @@ class Factory extends BaseFactory<App.Data.UserSettingData> {
       assetBroker: faker.datatype.boolean(),
       internal: faker.datatype.boolean(),
       canViewGroups: faker.datatype.boolean(),
+      canExecuteReferralHubAgreement: faker.datatype.boolean(),
     };
   }
 

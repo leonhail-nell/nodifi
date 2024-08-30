@@ -21,7 +21,7 @@ const meta = {
 export const ReferralHubsMarketplace: StoryObj = {
   decorators: [
     () => {
-      const router = useRouter(referralHubsRoutes(), ['/referral-hubs'], true);
+      const router = useRouter(referralHubsRoutes(), ['/marketplace'], true);
 
       return <RouterProvider router={router} />;
     },
@@ -41,7 +41,7 @@ export const ReferralHubsMarketplace: StoryObj = {
 export const ReferralHubAvailability: StoryObj = {
   decorators: [
     () => {
-      const router = useRouter(referralHubsRoutes(), ['/referral-hubs/availability'], true);
+      const router = useRouter(referralHubsRoutes(), ['/marketplace/owned'], true);
 
       return <RouterProvider router={router} />;
     },

@@ -1,5 +1,14 @@
-import { AgreementStatusChip, PageContainer, PageContent, SearchField } from '@/components';
-import { useGetOwnedReferralHubAgreements } from '@/hooks';
+import {
+  AgreementStatusChip,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  SearchField,
+} from '@/components';
+import { NodifiIntegrations } from '@/constants';
+import { useEmbed, useGetOwnedReferralHubAgreements } from '@/hooks';
 import {
   Stack,
   Table,
@@ -18,6 +27,7 @@ export const ReferralHubsOwnedAgreements = () => {
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [searchTerm, setSearchTerm] = useState('');
+  const { isContext } = useEmbed();
   const {
     data: agreements,
     total,
@@ -47,6 +57,13 @@ export const ReferralHubsOwnedAgreements = () => {
 
   return (
     <PageContainer size="lg">
+      {isContext(NodifiIntegrations.salesforce) && (
+        <PageHeader>
+          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate('/system-management') }} />
+          <PageTitle title={`Referral Agreements`} />
+        </PageHeader>
+      )}
+
       <PageContent>
         <SearchField
           onSearch={handleChange}
@@ -75,7 +92,7 @@ export const ReferralHubsOwnedAgreements = () => {
                 filteredBySearchTerm?.map((agreement, index) => (
                   <TableRow
                     key={`${agreement.group.name}-${index}`}
-                    onClick={() => navigate(`/referral-hubs/owned/${agreement.id}`)}
+                    onClick={() => navigate(`/marketplace/owned/${agreement.id}`)}
                   >
                     <TableCell>{agreement.group.name}</TableCell>
                     <TableCell>
