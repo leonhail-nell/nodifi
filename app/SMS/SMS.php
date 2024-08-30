@@ -20,7 +20,7 @@ class SMS
 
     public function sendSync(string $to, string $message, string $sender = 'Nodifi'): SmsMagicStatusData
     {
-        Log::debug('SMS Queued', [
+        Log::info('SMS Queued', [
             'to' => $to,
             'message' => $message,
             'sender' => $sender,
@@ -45,7 +45,7 @@ class SMS
             throw: false
         );
 
-        Log::debug('SMS Response', [
+        Log::info('SMS Response', [
             'response' => $response->json(),
             'timed_out' => $response->failed(),
         ]);
