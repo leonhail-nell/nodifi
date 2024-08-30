@@ -1,5 +1,7 @@
 export * from './ApplicationStatusStage';
 export * from './ApplicationType';
+export * from './ChangeApplicationStatusDialog';
+export * from './ChangeApplicationTypeDialog';
 export * from './EnablementHeader';
 export * from './FundingPositionTables';
 export * from './IndividualDetails';

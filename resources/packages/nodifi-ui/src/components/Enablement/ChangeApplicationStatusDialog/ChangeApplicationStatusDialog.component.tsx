@@ -1,7 +1,7 @@
 import { BaseDialog, FieldWrapper } from '@/components';
 import { EnablementApplicationStatusStageOptions, Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { EnablementChangeApplicationStatusDialogSchema, EnablementChangeApplicationStatusDialogType } from '@/schemas';
+import { ChangeApplicationStatusDialogSchema, ChangeApplicationStatusDialogType } from '@/schemas';
 import {
   NodifiEnumValuesApplicationStatus,
   TypeOfNodifiEnumValuesApplicationStage,
@@ -12,7 +12,7 @@ import { MenuItem, Select, Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
-export interface EnablementChangeApplicationStatusDialogProps {
+export interface ChangeApplicationStatusDialogProps {
   application: App.Data.Applications.ApplicationData;
   onSubmit: (data: {
     status: TypeOfNodifiEnumValuesApplicationStatus;
@@ -20,18 +20,15 @@ export interface EnablementChangeApplicationStatusDialogProps {
   }) => void;
 }
 
-export const EnablementChangeApplicationStatusDialog = ({
-  application,
-  onSubmit,
-}: EnablementChangeApplicationStatusDialogProps) => {
+export const ChangeApplicationStatusDialog = ({ application, onSubmit }: ChangeApplicationStatusDialogProps) => {
   const {
     formState: { errors },
     control,
     setValue,
     watch,
     handleSubmit,
-  } = useForm<EnablementChangeApplicationStatusDialogType>({
-    resolver: zodResolver(EnablementChangeApplicationStatusDialogSchema),
+  } = useForm<ChangeApplicationStatusDialogType>({
+    resolver: zodResolver(ChangeApplicationStatusDialogSchema),
     defaultValues: {
       status: application.status,
       stage: application.stage,
@@ -39,7 +36,7 @@ export const EnablementChangeApplicationStatusDialog = ({
     mode: 'onChange',
   });
 
-  const [, close, isOpen] = useModal(Modal.EnablementChangeApplicationStatusDialog);
+  const [, close, isOpen] = useModal(Modal.ChangeApplicationStatusDialog);
 
   const statusValue = watch('status');
 

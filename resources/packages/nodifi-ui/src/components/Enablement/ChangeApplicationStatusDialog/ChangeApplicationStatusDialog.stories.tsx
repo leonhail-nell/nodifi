@@ -1,3 +1,4 @@
+import { ChangeApplicationStatusDialog } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
@@ -5,7 +6,6 @@ import { TypeOfNodifiEnumValuesApplicationStage, TypeOfNodifiEnumValuesApplicati
 import { ApplicationDataFactory } from '@/utils/Factories';
 import { Button, Stack } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
-import { EnablementChangeApplicationStatusDialog } from './EnablementChangeApplicationStatusDialog.component';
 
 const ApplicationData: App.Data.Applications.ApplicationData = ApplicationDataFactory.create({
   status: 'Draft',
@@ -14,10 +14,10 @@ const ApplicationData: App.Data.Applications.ApplicationData = ApplicationDataFa
 
 const meta = {
   title: 'Features/Enablement/Enablement Change Application Status',
-  component: EnablementChangeApplicationStatusDialog,
+  component: ChangeApplicationStatusDialog,
   decorators: [
     () => {
-      const [open] = useModal(Modal.EnablementChangeApplicationStatusDialog);
+      const [open] = useModal(Modal.ChangeApplicationStatusDialog);
       const { addNotification } = useNotifications();
 
       const handleSubmit = async ({
@@ -40,7 +40,7 @@ const meta = {
           <Button variant={'contained'} onClick={() => open()}>
             Edit Application Status
           </Button>
-          <EnablementChangeApplicationStatusDialog application={ApplicationData} onSubmit={handleSubmit} />
+          <ChangeApplicationStatusDialog application={ApplicationData} onSubmit={handleSubmit} />
         </Stack>
       );
     },
@@ -53,7 +53,7 @@ const meta = {
     },
   },
   tags: ['autodocs', 'application', 'status', 'stage'],
-} satisfies Meta<typeof EnablementChangeApplicationStatusDialog>;
+} satisfies Meta<typeof ChangeApplicationStatusDialog>;
 
 export default meta;
 

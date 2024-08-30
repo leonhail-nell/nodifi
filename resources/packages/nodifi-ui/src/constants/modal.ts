@@ -33,5 +33,6 @@ export const Modal = {
   SendAgreementApproval: 'send-agreement-approval-dialog',
   SmsTemplateDrawer: 'sms-template-drawer',
   EnablementSendDocumentsDialog: 'enablement-send-documents-dialog',
-  EnablementChangeApplicationStatusDialog: 'enablement-change-application-status-dialog',
+  ChangeApplicationTypeDialog: 'change-application-type-dialog',
+  ChangeApplicationStatusDialog: 'change-application-status-dialog',
 } as const;
