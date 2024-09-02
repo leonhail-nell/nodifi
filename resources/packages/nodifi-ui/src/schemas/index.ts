@@ -83,6 +83,7 @@ export * from './QuoteForm.schema';
 export * from './ReferenceEditor.schema';
 export * from './ReferralFeePricingForm.schema';
 export * from './ReferralHubAgreementCreate.schema';
+export * from './ReferralHubAgreementUpdate.schema';
 export * from './ReferralHubAvailabilityForm.schema';
 export * from './SecuritiesEditForm.schema';
 export * from './SecurityDetails.schema';

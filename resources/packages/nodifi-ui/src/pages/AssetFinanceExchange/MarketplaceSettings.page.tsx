@@ -15,6 +15,7 @@ import { useEmbed, useGetOwnedReferralHub, useUpdateReferralSettings } from '@/h
 import { useNotifications } from '@/providers';
 import { MarketplaceSettingsSchemaType, marketplaceSettingsSchema } from '@/schemas';
 import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
+import { getReferralHubFeesData } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -40,7 +41,7 @@ export const MarketplaceSettings = () => {
         referralHubAvailability: {
           availabilityType: referralHub?.available ? availabilityTypes.open : availabilityTypes.closed,
         },
-        referralFeePricing: referralHub.fees,
+        referralFeePricing: getReferralHubFeesData(referralHub),
       },
     }),
     resolver: zodResolver(marketplaceSettingsSchema),

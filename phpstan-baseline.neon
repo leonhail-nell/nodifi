@@ -28637,16 +28637,6 @@ parameters:
 			path: app/ReferralHubs/Data/ReferralHubAgreementData.php
 
 		-
-			message: "#^Parameter \\$fees of method App\\\\ReferralHubs\\\\Data\\\\ReferralHubAgreementData\\:\\:__construct\\(\\) has invalid type App\\\\ReferralHubs\\\\Data\\\\ReferralFees\\.$#"
-			count: 1
-			path: app/ReferralHubs/Data/ReferralHubAgreementData.php
-
-		-
-			message: "#^Property App\\\\ReferralHubs\\\\Data\\\\ReferralHubAgreementData\\:\\:\\$fees has unknown class App\\\\ReferralHubs\\\\Data\\\\ReferralFees as its type\\.$#"
-			count: 1
-			path: app/ReferralHubs/Data/ReferralHubAgreementData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ReferralHubs/Data/ReferralHubAgreementData.php
@@ -28664,16 +28654,6 @@ parameters:
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\ReferralHub\\:\\:\\$logo_path\\.$#"
 			count: 2
-			path: app/ReferralHubs/Data/ReferralHubData.php
-
-		-
-			message: "#^Parameter \\$fees of method App\\\\ReferralHubs\\\\Data\\\\ReferralHubData\\:\\:__construct\\(\\) has invalid type App\\\\ReferralHubs\\\\Data\\\\ReferralFees\\.$#"
-			count: 1
-			path: app/ReferralHubs/Data/ReferralHubData.php
-
-		-
-			message: "#^Property App\\\\ReferralHubs\\\\Data\\\\ReferralHubData\\:\\:\\$fees has unknown class App\\\\ReferralHubs\\\\Data\\\\ReferralFees as its type\\.$#"
-			count: 1
 			path: app/ReferralHubs/Data/ReferralHubData.php
 
 		-

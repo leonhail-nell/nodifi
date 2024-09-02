@@ -1,3 +1,5 @@
+import { TypeOfEnumsReferralHubsReferralHubFeeType, TypeOfEnumsReferralHubsReferralHubLoanType } from './enums';
+
 export type DashboardFiltersType = {
   dateFrom: {
     active: boolean;
@@ -34,4 +36,21 @@ export type OverviewFiltersType = {
     active: boolean;
     value: string;
   };
+};
+
+export type FlatFee = {
+  minimumNaf: string | null;
+  maximumNaf: string | null;
+  feePaid: string | null;
+};
+
+export type PercentageFee = {
+  amount: string | null;
+  maximum: string | null;
+};
+
+export type Rates = {
+  loanType: TypeOfEnumsReferralHubsReferralHubLoanType;
+  feeType: TypeOfEnumsReferralHubsReferralHubFeeType;
+  fees: Array<FlatFee | PercentageFee>;
 };

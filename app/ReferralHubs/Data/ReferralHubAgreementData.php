@@ -28,7 +28,7 @@ class ReferralHubAgreementData extends Data
         public readonly TeamMember|Optional $terminatedBy,
         public readonly CarbonInterface|Optional $terminatedAt,
         public readonly ReferralHubAgreementStatus $status,
-        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees> $fees */
+        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $fees */
         public readonly Collection $fees,
     ) {}
 

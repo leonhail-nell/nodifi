@@ -1,14 +1,7 @@
 import { getFlatFees } from '@/utils';
 import { describe, expect, it } from 'vitest';
 
-const fees = [
-  {
-    amount: 2,
-    maximum: {
-      value: '1000.00',
-      currency: '$1,000.00',
-    },
-  },
+const fees: App.ReferralHubs.Data.Responses.ReferralFees.FlatFeeData[] = [
   {
     minimumNaf: {
       value: '0.00',

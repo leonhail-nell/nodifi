@@ -6,6 +6,7 @@ import {
   ReferralHubAgreementCreate,
   ReferralHubAgreementDetails,
   ReferralHubAgreementExecuted,
+  ReferralHubAgreementUpdate,
   ReferralHubAvailability,
   ReferralHubsMarketplace,
   ReferralHubsOwnedAgreements,
@@ -49,6 +50,10 @@ export const referralHubsRoutes = (): RouteObject[] => [
           {
             path: ':id',
             element: <ReferralHubAgreementDetails />,
+          },
+          {
+            path: ':id/agreement-update',
+            element: <ReferralHubAgreementUpdate />,
           },
           {
             path: 'settings',

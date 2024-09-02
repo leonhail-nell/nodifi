@@ -29,7 +29,7 @@ class ReferralHubData extends Data
         public readonly bool $supportsCoPilot,
         public readonly CarbonInterface $createdAt,
         public readonly ReferralHubAgreementStatus|Optional $agreementStatus,
-        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees> $fees */
+        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $fees */
         public readonly Collection $fees,
         public readonly ?string $email,
         public readonly ?string $phone,

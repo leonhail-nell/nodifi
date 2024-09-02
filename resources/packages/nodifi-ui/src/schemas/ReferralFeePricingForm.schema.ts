@@ -62,5 +62,7 @@ export const referralFeePricingSchema = z.object({
 
 export const referralFeePricingFormSchema = z.array(referralFeePricingSchema);
 
+export type FlatFeeSchemaType = z.infer<typeof flatFee>;
+export type PercentageFeeSchemaType = z.infer<typeof percentageFee>;
 export type ReferralFeePricingSchemaType = z.infer<typeof referralFeePricingSchema>;
 export type ReferralFeePricingFormSchemaType = z.infer<typeof referralFeePricingFormSchema>;
