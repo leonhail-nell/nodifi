@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\MyCRM\Data;
 
 use Saloon\Contracts\DataObjects\WithResponse;
-use Saloon\Http\Response;
 use Saloon\Traits\Responses\HasResponse;
 
 class CreditLicense implements WithResponse
@@ -23,27 +22,46 @@ class CreditLicense implements WithResponse
         public string $idrComplaintsOfficer,
         public string $idrAddress,
         public string $idrEmail,
-        public ?string $creditRepresentativeNumber,
+        public string $idrPhone,
         public bool $isBrokerCreditRepresentative,
+        public bool $isOrgCreditRepresentative,
+        public ?string $creditRepresentativeNumber = null,
+        public ?string $orgCreditRepresentativeNumber = null,
     ) {}
 
-    public static function fromResponse(Response $response): self
+    public static function fromResponse(array $creditLicense): self
     {
-        $data = $response->json();
-
         return new static(
-            creditLicenseNumber: $data['creditLicenseNumber'],
-            name: $data['name'],
-            companyNumber: $data['companyNumber'],
-            businessNumber: $data['businessNumber'],
-            email: $data['email'],
-            phone: $data['phone'],
-            address: $data['address'],
-            idrComplaintsOfficer: $data['idrComplaintsOfficer'],
-            idrAddress: $data['idrAddress'],
-            idrEmail: $data['idrEmail'],
-            creditRepresentativeNumber: $data['creditRepresentativeNumber'],
-            isBrokerCreditRepresentative: $data['isBrokerCreditRepresentative']
+            creditLicenseNumber: $creditLicense['creditLicenseNumber'],
+            name: $creditLicense['name'],
+            companyNumber: $creditLicense['companyNumber'],
+            businessNumber: $creditLicense['businessNumber'],
+            email: $creditLicense['email'],
+            phone: $creditLicense['phone'],
+            address: $creditLicense['address'],
+            idrComplaintsOfficer: $creditLicense['idrComplaintsOfficer'],
+            idrAddress: $creditLicense['idrAddress'],
+            idrEmail: $creditLicense['idrEmail'],
+            idrPhone: $creditLicense['idrPhone'],
+            isBrokerCreditRepresentative: $creditLicense['isBrokerCreditRepresentative'],
+            isOrgCreditRepresentative: $creditLicense['isOrgCreditRepresentative'],
+            creditRepresentativeNumber: $creditLicense['creditRepresentativeNumber'],
+            orgCreditRepresentativeNumber: $creditLicense['orgCreditRepresentativeNumber'],
         );
+    }
+
+    public function formatCreditAuthDetails(): string
+    {
+        // They are an employee of a business with a Credit License
+        if ($this->isBrokerCreditRepresentative === false) {
+            return $this->creditLicenseNumber
+                ? 'Australian Credit License Number: '.$this->creditLicenseNumber
+                : 'Australian Credit License Number: N/A';
+        }
+
+        // They have their own Credit Rep Number
+        return $this->creditRepresentativeNumber
+            ? 'Credit Representative Number: '.$this->creditRepresentativeNumber
+            : 'Credit Representative Number: N/A';
     }
 }

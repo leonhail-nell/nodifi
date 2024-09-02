@@ -21,7 +21,7 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class, HasPayloads::class, MocksGuzzle::class);
 
-beforeEach(fn () => Config::set('nodifi.provision_users', 'nodifi'));
+beforeEach(fn () => Config::set('features.provision_users_via_nodifi.enabled', true));
 
 describe('it can process subscriptions from mycrm', function () {
     it('creates a group from a subscription', function () {
@@ -114,7 +114,7 @@ describe('it can process subscriptions from mycrm', function () {
     });
 
     it('processes subscriptions in nodifi from the services endpoint', function () {
-        config('nodifi.provision_users', 'nodifi');
+        Config::set('features.provision_users_via_nodifi.enabled', true);
         $data = test()->fixture('mycrm/subscription/package');
 
         $this->mockGuzzle([

@@ -1,0 +1,11 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "content-type": "application\/json; charset=utf-8",
+    "date": "Thu, 01 Aug 2024 02:22:17 GMT",
+    "server": "istio-envoy",
+    "x-envoy-upstream-service-time": "392",
+    "transfer-encoding": "chunked"
+  },
+  "data": "{\"brokerInfo\":{\"topLenderList\":[{\"lenderName\":\"Commonwealth Bank\",\"percentage\":\"17.39\"},{\"lenderName\":\"ANZ Australia\",\"percentage\":\"17.39\"},{\"lenderName\":\"Macquarie\",\"percentage\":\"13.04\"},{\"lenderName\":\"National Australia Bank\",\"percentage\":\"10.87\"},{\"lenderName\":\"Beyond Bank\",\"percentage\":\"8.70\"},{\"lenderName\":\"BankWest\",\"percentage\":\"8.70\"}],\"lastYearLenderCount\":13,\"brokerFullName\":\"Damien RXXXXXXe\"},\"licenseeInfo\":{\"topLenderList\":[{\"lenderName\":\"Bank of Melbourne\",\"percentage\":\"21.77\"},{\"lenderName\":\"ANZ Australia\",\"percentage\":\"16.69\"},{\"lenderName\":\"Macquarie\",\"percentage\":\"14.51\"},{\"lenderName\":\"ING\",\"percentage\":\"7.40\"},{\"lenderName\":\"Commonwealth Bank\",\"percentage\":\"6.53\"},{\"lenderName\":\"National Australia Bank\",\"percentage\":\"6.10\"}]}}"
+}

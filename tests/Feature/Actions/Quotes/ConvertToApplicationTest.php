@@ -98,7 +98,7 @@ class ConvertToApplicationTest extends TenantedTestCase
 
     public function it_adds_the_request_user_to_the_application_when_provisioned_via_nodifi(): void
     {
-        Config::set('nodifi.provision_users', 'nodifi');
+        Config::set('features.provision_users_via_nodifi.enabled', true);
 
         $user = User::factory()->create();
 

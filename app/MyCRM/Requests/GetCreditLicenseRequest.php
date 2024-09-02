@@ -22,6 +22,6 @@ class GetCreditLicenseRequest extends Request
 
     public function createDtoFromResponse(SaloonResponse $response): CreditLicense
     {
-        return CreditLicense::fromResponse($response);
+        return CreditLicense::fromResponse($response->json());
     }
 }

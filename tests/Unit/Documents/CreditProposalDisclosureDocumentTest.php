@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Documents;
 
-use App\Documents\CreditProposalDisclosureDocument;
 use App\Documents\Exceptions\DocumentGenerationFailed;
+use App\Documents\SalesforceCreditProposalDisclosureDocument;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
@@ -96,7 +96,7 @@ it('maps when partner is licensee and user is employee', function () {
 
     $application = createValidApplication();
 
-    expect((new CreditProposalDisclosureDocument(
+    expect((new SalesforceCreditProposalDisclosureDocument(
         applicant: $application->primaryApplicant(),
         application: $application,
         relationship: $relationship,
@@ -177,7 +177,7 @@ it('maps when partner is licensee and user is credit rep', function () {
 
     $application = createValidApplication();
 
-    expect((new CreditProposalDisclosureDocument(
+    expect((new SalesforceCreditProposalDisclosureDocument(
         applicant: $application->primaryApplicant(),
         application: $application,
         relationship: $relationship,
@@ -259,7 +259,7 @@ it('maps when partner is credit rep and user is employee', function () {
 
     $application = createValidApplication();
 
-    expect((new CreditProposalDisclosureDocument(
+    expect((new SalesforceCreditProposalDisclosureDocument(
         applicant: $application->primaryApplicant(),
         application: $application,
         relationship: $relationship,
@@ -341,7 +341,7 @@ it('maps when partner is credit rep and user is credit rep', function () {
 
     $application = createValidApplication();
 
-    expect((new CreditProposalDisclosureDocument(
+    expect((new SalesforceCreditProposalDisclosureDocument(
         applicant: $application->primaryApplicant(),
         application: $application,
         relationship: $relationship,
@@ -424,7 +424,7 @@ it('throws when theres no loan', function () {
 
     $application->loan->delete();
 
-    new CreditProposalDisclosureDocument(
+    new SalesforceCreditProposalDisclosureDocument(
         applicant: $application->refresh()->primaryApplicant(),
         application: $application,
         relationship: $relationship,
@@ -514,7 +514,7 @@ it('throws when theres no lender', function () {
         'lender_name' => null,
     ]);
 
-    new CreditProposalDisclosureDocument(
+    new SalesforceCreditProposalDisclosureDocument(
         applicant: $application->refresh()->primaryApplicant(),
         application: $application,
         relationship: $relationship,
@@ -600,7 +600,7 @@ it('throws when theres no cpd', function () {
 
     $application->creditProposalDisclosure->delete();
 
-    new CreditProposalDisclosureDocument(
+    new SalesforceCreditProposalDisclosureDocument(
         applicant: $application->refresh()->primaryApplicant(),
         application: $application,
         relationship: $relationship,
@@ -691,7 +691,7 @@ it('maps the financier when the selected lender is a custom lender', function ()
     ]);
 
     expect(
-        (new CreditProposalDisclosureDocument(
+        (new SalesforceCreditProposalDisclosureDocument(
             applicant: $application->primaryApplicant(),
             application: $application,
             relationship: $relationship,

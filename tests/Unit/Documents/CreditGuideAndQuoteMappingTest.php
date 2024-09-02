@@ -6,9 +6,17 @@ namespace Tests\Unit\Documents;
 
 use App\Documents\Actions\CreditGuideAndQuote;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\GetTopLendersRequest;
 use App\User;
+use Config;
 use Illuminate\Support\Facades\Date;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksForrest;
+use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
 use Tests\TenantedTestCase;
 
 uses(
@@ -51,6 +59,43 @@ it('maps an introducer that is an employee of a credit licensee', function () {
 
     $user = User::factory()->create(['username' => 'PLAN.070545']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
+
+    $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
+
+    unset($creditGuideAndQuote['logoPath']);
+
+    expect($creditGuideAndQuote)->toMatchSnapshot();
+});
+
+it('gets data from mycrm and generates a credit guide and quote', function () {
+    Config::set('features.document_data_via_mycrm.enabled', true);
+
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+    ]);
+
+    $user = User::factory()->create([
+        'first_name' => 'Jane',
+        'last_name' => 'Smith',
+        'phone' => '0404000000',
+        'email' => 'jane@bobsfinancehouse.net.au',
+        'username' => 'PLAN.070545',
+        'mycrm_id' => '123456',
+    ]);
+
+    $group = tap(Group::factory()->create([
+        'name' => 'Bobs Finance House Pty Ltd',
+        'abn' => '22233445566',
+        'address' => '123 Main Street, ADELAIDE SA 5000 Australia',
+        'phone' => '1300 000 000',
+    ]), fn (Group $group) => $group->users()->attach($user));
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $user->id,
+        'group_id' => $group->id,
+    ]);
 
     $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
 

@@ -57,7 +57,7 @@ class SalesforceAccountProvisionService extends Service
 
         $response = $this->callSfAPI($payload);
 
-        if (config('nodifi.provision_users') === 'levin') {
+        if (! config('features.provision_users_via_nodifi.enabled')) {
             DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
 
             $this->responseData[]['data'] = DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');

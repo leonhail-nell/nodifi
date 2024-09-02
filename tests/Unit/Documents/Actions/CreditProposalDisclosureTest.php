@@ -1,0 +1,126 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Documents;
+
+use App\Enums\LenderSlug;
+use App\Models\Application\Application;
+use App\Models\Application\CreditProposalDisclosure;
+use App\Models\Application\Lender;
+use App\Models\Application\Loan;
+use App\Models\Application\Person;
+use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\GetTopLendersRequest;
+use App\User;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Date;
+use RuntimeException;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Laravel\Facades\Saloon;
+use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    Date::setTestNow('2024-01-10');
+});
+
+it('throws if mycrm_id is missing for the owner of the application', function () {
+    Config::set('features.document_data_via_mycrm.enabled', true);
+
+    $application = Application::factory()->create([
+        'owner_user_id' => User::factory()->create(),
+    ]);
+
+    $application->creditProposalDisclosures()->saveMany([
+        CreditProposalDisclosure::factory()->current()->create(),
+        CreditProposalDisclosure::factory()->void()->create(),
+    ]);
+
+    (new \App\Documents\Actions\CreditProposalDisclosure())($application->creditProposalDisclosure);
+})->throws(RuntimeException::class);
+
+it('gets data from mycrm and generates a credit proposal disclosure document', function () {
+    Config::set('features.document_data_via_mycrm.enabled', true);
+
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+    ]);
+
+    $application = Application::factory()->create([
+        'owner_user_id' => User::factory()->create([
+            'email' => 'some-credit-rep@nodifi.test',
+            'phone' => '+6906687008',
+            'first_name' => 'Some',
+            'last_name' => 'Credit Rep',
+            'mycrm_id' => '123456',
+        ]),
+    ]);
+
+    $application->loan()->save(
+        Loan::factory()->consumerIndividual()->create([
+            'quoted_naf' => 20000.50,
+            'quoted_risk_fee' => 245.24,
+            'quoted_ppsr_fee' => 123.45,
+            'quoted_bank_fees' => 400.25,
+        ])
+    );
+
+    $application->loan->actualLender()->associate(
+        Lender::where('slug', LenderSlug::Westpac->value)->first()
+    )->save();
+
+    $application->people()->saveMany([
+        Person::factory()->applicant()->consumerIndividual()->primaryPerson()->create(),
+        Person::factory()->applicant()->consumerIndividual()->secondaryPerson()->create(),
+        Person::factory()->applicant()->create(),
+    ]);
+
+    $application->creditProposalDisclosures()->saveMany([
+        CreditProposalDisclosure::factory()->current()->create(),
+        CreditProposalDisclosure::factory()->void()->create(),
+    ]);
+
+    $cpdd = (new \App\Documents\Actions\CreditProposalDisclosure())($application->creditProposalDisclosure)->data();
+
+    expect($cpdd)
+        ->currentDate->toBe('2024-01-10')
+        ->licenseeName->toBe('Entourage Finance Pty Ltd')
+        ->licenseeAbn->toBe('63605295234')
+        ->licenseeAcl->toBe('475676')
+        ->licenseePhone->toBe('394211651')
+        ->licenseeAddress->toBe('Level 5, 9-11 Cremorne St, Cremorne VIC 3121')
+        ->partnerName->toBe('Nodifi')
+        ->partnerCrn->toBe('N/A')
+        ->partnerAddressLine1->toBe('N/A')
+        ->partnerAddressLine2->toBe('N/A')
+        ->partnerAbn->toBe('N/A')
+        ->partnerPhone->toBe('N/A')
+        ->creditRepName->toBe('Some Credit Rep')
+        ->creditRepCrn->toBe('N/A')
+        ->creditRepEmail->toBe('some-credit-rep@nodifi.test')
+        ->creditRepAbn->toBe('N/A')
+        ->creditRepPhone->toBe('+6906687008')
+        ->applicants->{0}->name->toBe('Jane Smith')
+        ->applicants->{0}->email->toBe('johnsmith@emailaddress.com')
+        ->applicants->{1}->name->toBe('John Smith')
+        ->applicants->{1}->email->toBe('johnsmith@emailaddress.com')
+        ->financier->toBe('Westpac')
+        ->financedAmount->toBe('$20,000.50')
+        ->financeTerm->toBe(36)
+        ->balloon->toBe('$100.00')
+        ->monthlyRepayment->toBe('$191,800.41')
+        ->originationFee->toBe('$452.20')
+        ->establishmentFee->toBe('$400.25')
+        ->riskFee->toBe('$245.24')
+        ->ppsrFee->toBe('$123.45')
+        ->totalBankFees->toBe('$768.94')
+        ->creditAvailable->toBe('$19,231.56')
+        ->referralPartner->toBe('N/A')
+        ->feeEstimate->toBe('$0.00');
+});

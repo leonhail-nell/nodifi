@@ -6,24 +6,55 @@ namespace App\Documents\Actions;
 
 use App\Documents\CreditProposalDisclosureDocument;
 use App\Documents\Exceptions\DocumentGenerationFailed;
+use App\Documents\MyCRMCreditProposalDisclosureDocument;
+use App\Documents\SalesforceCreditProposalDisclosureDocument;
 use App\Models\Application\CreditProposalDisclosure as CPD;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
+use App\MyCRM\Connector\MyCRMConnector;
+use RuntimeException;
 
 class CreditProposalDisclosure
 {
     public function __invoke(CPD $cpd): CreditProposalDisclosureDocument
+    {
+        return config('features.document_data_via_mycrm.enabled')
+            ? $this->createWithDataFromMyCRM($cpd)
+            : $this->createWithDataFromSalesforce($cpd);
+    }
+
+    protected function createWithDataFromSalesforce(CPD $cpd): CreditProposalDisclosureDocument
     {
         $relationship = Relationship::forApplication($cpd->application);
 
         $partner = Partner::find($relationship?->Partner__c);
         throw_if(is_null($partner), DocumentGenerationFailed::noPartner($cpd->application));
 
-        return new CreditProposalDisclosureDocument(
+        return new SalesforceCreditProposalDisclosureDocument(
             applicant: $cpd->application->primaryApplicant(),
             application: $cpd->application,
             relationship: $relationship,
             partner: $partner,
+        );
+    }
+
+    protected function createWithDataFromMyCRM(CPD $cpd): CreditProposalDisclosureDocument
+    {
+        $owner = $cpd->application->owner;
+
+        throw_if(
+            is_null($owner->mycrm_id),
+            new RuntimeException("Unable to generate a CPDD without a `mycrm_id`, missing on user {$owner->id}"),
+        );
+
+        $creditLicense = MyCRMConnector::onBehalfOfUser($owner->mycrm_id)
+            ->creditLicense()
+            ->get((int) $owner->mycrm_id);
+
+        return new MyCRMCreditProposalDisclosureDocument(
+            applicant: $cpd->application->primaryApplicant(),
+            application: $cpd->application,
+            creditLicense: $creditLicense,
         );
     }
 }

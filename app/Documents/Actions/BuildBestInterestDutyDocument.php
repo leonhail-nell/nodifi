@@ -1,0 +1,82 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Documents\Actions;
+
+use App\Documents\BestInterestDutyDocument;
+use App\Documents\DataTransferObjects\BestInterestDuty\Account;
+use App\Documents\DataTransferObjects\BestInterestDuty\Broker;
+use App\Documents\DataTransferObjects\BestInterestDuty\FullTransparencyPartOne;
+use App\Documents\DataTransferObjects\BestInterestDuty\Licensee;
+use App\Documents\DataTransferObjects\BestInterestDuty\YourBroker;
+use App\Models\Application\Application;
+use App\Models\Application\Person;
+use App\MyCRM\Connector\MyCRMConnector;
+use RuntimeException;
+
+final readonly class BuildBestInterestDutyDocument
+{
+    public function __invoke(Application $application): BestInterestDutyDocument
+    {
+        throw_if(
+            is_null($application->bid),
+            new RuntimeException("BID does not exist for application {$application->id}"),
+        );
+
+        $owner = $application->owner;
+        $bidFilename = $application->bid->bid_filename;
+        $brokerId = $application->owner->mycrm_id;
+        $bidLender = $application->bid->bidLenders
+            ->where('lender_type', 'Primary')
+            ->first();
+
+        $creditLicense = MyCRMConnector::onBehalfOfUser($brokerId)
+            ->creditLicense()
+            ->get((int) $brokerId);
+
+        $clientName = $application
+            ->people()
+            ->has('parentParts')
+            ->get()
+            ->filter(fn (Person $person) => ! $person->isNonBorrower())
+            ->map(fn (Person $person) => $person->first_name)
+            ->join(' and ');
+
+        return new BestInterestDutyDocument(
+            bidFilename: $bidFilename,
+            yourBroker: new YourBroker(
+                clientName: $clientName,
+                brokerName: $owner->name,
+                brokerMobile: $owner->phone ?: 'N/A'
+            ),
+            fullTransparencyPartOne: new FullTransparencyPartOne(
+                originationFee: (float) $bidLender->origination_fee,
+                businessName: $creditLicense->name,
+            ),
+            broker: new Broker(
+                account: new Account(
+                    name: $owner->name,
+                    partnerName: $application->group->name,
+                    fullAddress: $application->group->address ?: 'N/A',
+                    creditAuthDetails: $creditLicense->formatCreditAuthDetails(),
+                    abn: $application->group->abn ?: 'N/A',
+                ),
+                creditType: '',
+                legalEntityName: $application->group->legal_name ?: $application->group->name,
+                brandingColour: $application->group?->settings->theme->primaryColour ?: config('tenants.app.bid.primary_color'),
+                documentName: config('tenants.app.bid.document_name') ?? null,
+                logoUrl: $application->group?->settings->theme->logoPath ?: config('tenants.app.bid.logo_url'),
+                licensee: $creditLicense->isOrgCreditRepresentative === false
+                    ? new Licensee(
+                        name: $creditLicense->name,
+                        fullAddress: $creditLicense->address,
+                        abn: $creditLicense->businessNumber,
+                        email: $creditLicense->email,
+                        number: $creditLicense->creditLicenseNumber,
+                    )
+                    : null
+            )
+        );
+    }
+}

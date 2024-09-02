@@ -17,6 +17,7 @@ use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 
 /**
  * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
+ * @property-read string $bid_filename
  */
 class Bid extends Model
 {

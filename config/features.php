@@ -38,4 +38,12 @@ return [
     'enablement_v2' => [
         'enabled' => env('FEATURE_ENABLEMENT_V2_ENABLED', false),
     ],
+
+    'provision_users_via_nodifi' => [
+        'enabled' => env('FEATURE_PROVISION_USERS_VIA_NODIFI', false),
+    ],
+
+    'document_data_via_mycrm' => [
+        'enabled' => env('FEATURE_DOCUMENT_DATA_VIA_MYCRM', false),
+    ],
 ];

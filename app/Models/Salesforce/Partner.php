@@ -2,6 +2,21 @@
 
 namespace App\Models\Salesforce;
 
+/**
+ * @property-read mixed|null $Legal_Entity_Name_Text__c
+ * @property-read mixed|null $Partner_ABN1__c
+ * @property-read mixed|null $Credit_Authority_Number__c
+ * @property-read mixed|null $Partner_Phone__c
+ * @property-read mixed|null $InvTo_Address_L1__c
+ * @property-read mixed|null $InvTo_Address_L2__c
+ * @property-read mixed|null $Top_6_Lender_1__c
+ * @property-read mixed|null $Top_6_Lender_2__c
+ * @property-read mixed|null $Top_6_Lender_3__c
+ * @property-read mixed|null $Top_6_Lender_4__c
+ * @property-read mixed|null $Top_6_Lender_5__c
+ * @property-read mixed|null $Top_6_Lender_6__c
+ * @property-read mixed|null $Full_Address__c
+ */
 class Partner extends Model
 {
     protected static string $table = 'Partner__c';

@@ -2591,31 +2591,6 @@ parameters:
 			path: app/DataTransferObjects/Lender.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Partner__c\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Partner__c\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditProposalDisclosure.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Legal_Entity_Name_Text__c\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Partner_ABN1__c\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Partner__c\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
 			message: "#^Property App\\\\Documents\\\\BrokerageAndOriginationFeeInvoice\\:\\:\\$lenderSlug is never read, only written\\.$#"
 			count: 1
 			path: app/Documents/BrokerageAndOriginationFeeInvoice.php
@@ -2624,151 +2599,6 @@ parameters:
 			message: "#^Using nullsafe method call on non\\-nullable type App\\\\Models\\\\Application\\\\Address\\. Use \\-\\> instead\\.$#"
 			count: 1
 			path: app/Documents/BrokerageAndOriginationFeeInvoice.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Credit_Authority_Number__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$InvTo_Address_L1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$InvTo_Address_L2__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Legal_Entity_Name_Text__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Partner_ABN1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Partner_Phone__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Top_6_Lender_1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Top_6_Lender_2__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Top_6_Lender_3__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Top_6_Lender_4__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Top_6_Lender_5__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Top_6_Lender_6__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$ACR_Number__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Contact_Email1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Contact_Mobile1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Contact_Name__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Contractor_ABN__c\\.$#"
-			count: 1
-			path: app/Documents/CreditGuideAndQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Credit_Authority_Number__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$InvTo_Address_L1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$InvTo_Address_L2__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Legal_Entity_Name_Text__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Partner_ABN1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Partner\\:\\:\\$Partner_Phone__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$ACR_Number__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Contact_Email1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Contact_Mobile1__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Contact_Name__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Contractor_ABN__c\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\Application\\\\CreditProposalDisclosure\\. Use \\-\\> instead\\.$#"
-			count: 1
-			path: app/Documents/CreditProposalDisclosureDocument.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -3939,11 +3769,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Http/Controllers/UsersController.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:\\$Partner__c\\.$#"
-			count: 1
-			path: app/Http/Controllers/ValidCreditLicenseController.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -10175,11 +10000,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\MyCRM\\\\Data\\\\CreditLicense\\:\\:fromResponse\\(\\) expects Saloon\\\\Http\\\\Response, Saloon\\\\Contracts\\\\Response given\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/GetCreditLicenseRequest.php
 
 		-
 			message: "#^PHPDoc tag @var for property App\\\\Nodifi\\\\Abr\\\\Data\\\\BusinessEntity\\:\\:\\$ABN with type array\\<App\\\\Nodifi\\\\Abr\\\\Data\\\\Identifier\\> is incompatible with native type Spatie\\\\LaravelData\\\\DataCollection\\.$#"

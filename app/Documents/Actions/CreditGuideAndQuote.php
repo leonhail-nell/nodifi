@@ -9,6 +9,7 @@ use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Person;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
+use App\MyCRM\Connector\MyCRMConnector;
 use RuntimeException;
 
 class CreditGuideAndQuote
@@ -20,6 +21,13 @@ class CreditGuideAndQuote
             new RuntimeException("Application {$person->application->guid} has loan writer.")
         );
 
+        return config('features.document_data_via_mycrm.enabled')
+            ? $this->createWithDataFromMyCRM($person)
+            : $this->createWithDataFromSalesforce($person);
+    }
+
+    protected function createWithDataFromSalesforce(Person $person): Documents\CreditGuideAndQuote
+    {
         $relationship = Relationship::forApplication($person->application);
 
         throw_if(
@@ -34,11 +42,28 @@ class CreditGuideAndQuote
             DocumentGenerationFailed::noPartner($person->application)
         );
 
-        return new Documents\CreditGuideAndQuote(
+        return new Documents\SalesforceCreditGuideAndQuote(
             application: $person->application,
             applicant: $person,
             user: $relationship,
             partner: $partner,
+        );
+    }
+
+    protected function createWithDataFromMyCRM(Person $person): Documents\CreditGuideAndQuote
+    {
+        $userId = $person->application->owner->mycrm_id;
+
+        $connector = MyCRMConnector::onBehalfOfUser($userId);
+
+        $creditLicense = $connector->creditLicense()->get((int) $userId);
+        $topLenders = $connector->topLenders()->get((int) $userId);
+
+        return new Documents\MyCRMCreditGuideAndQuote(
+            application: $person->application,
+            applicant: $person,
+            creditLicense: $creditLicense,
+            topLenders: $topLenders,
         );
     }
 }

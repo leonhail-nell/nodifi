@@ -16,6 +16,7 @@ use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
 use App\Documents\PrivacyDisclosure as DocumentsPrivacyDisclosure;
+use App\Documents\SalesforceCreditGuideAndQuote;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
@@ -126,7 +127,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
         $application = Application::factory()->consumerIndividual()->owned()->create();
 
-        $this->creditGuideAndQuote = new CreditGuideAndQuote(
+        $this->creditGuideAndQuote = new SalesforceCreditGuideAndQuote(
             $application,
             $application->primaryApplicant(),
             $relationship,

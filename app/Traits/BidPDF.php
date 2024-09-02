@@ -657,13 +657,6 @@ trait BidPDF
         ];
     }
 
-    private static function getOwnership($application)
-    {
-        $people = $application->people();
-
-        return ($people->count() > 1) ? 'Joint' : $people->first()->first_name;
-    }
-
     private static function getLoanProductName($application)
     {
         $loan = $application->loan()->first();

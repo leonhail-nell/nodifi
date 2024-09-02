@@ -14,6 +14,13 @@ class PrivacyForApplicant
 {
     public function __invoke(Person $person): PrivacyDisclosure
     {
+        return config('features.document_data_via_mycrm.enabled')
+            ? $this->createWithDataFromNodifi($person)
+            : $this->createWithDataFromSalesforce($person);
+    }
+
+    protected function createWithDataFromSalesforce(Person $person): PrivacyDisclosure
+    {
         $relationship = Relationship::forApplication($person->application);
 
         $partner = Partner::find($relationship?->Partner__c);
@@ -26,6 +33,20 @@ class PrivacyForApplicant
             $partner->Partner_ABN1__c,
             $partner->Full_Address__c ?? 'N/A',
             $partner->Partner_Phone__c ?? 'N/A'
+        );
+    }
+
+    protected function createWithDataFromNodifi(Person $person): PrivacyDisclosure
+    {
+        $partner = $person->application->group;
+
+        return new PrivacyDisclosure(
+            application: $person->application,
+            applicant: $person,
+            partnerLegalEntityName: $partner->name,
+            partnerAbn: $partner->abn ?: 'N/A',
+            partnerFullAddress: $partner->address ?: 'N/A',
+            partnerPhone: $partner->phone ?: 'N/A'
         );
     }
 }

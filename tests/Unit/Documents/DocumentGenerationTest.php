@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace Tests\Unit\Documents;
 
 use App\Documents\CreditGuideAndQuote;
-use App\Documents\CreditProposalDisclosureDocument;
 use App\Documents\Documents;
+use App\Documents\SalesforceCreditGuideAndQuote;
+use App\Documents\SalesforceCreditProposalDisclosureDocument;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
@@ -125,7 +126,7 @@ function createCreditGuideAndQuote(): CreditGuideAndQuote
 
     $application = Application::factory()->consumerIndividual()->create();
 
-    return new CreditGuideAndQuote(
+    return new SalesforceCreditGuideAndQuote(
         $application,
         $application->primaryApplicant(),
         $relationship,
@@ -215,7 +216,7 @@ function createCpdd()
         Lender::where('slug', LenderSlug::Westpac->value)->first()
     );
 
-    return new CreditProposalDisclosureDocument(
+    return new SalesforceCreditProposalDisclosureDocument(
         applicant: $application->primaryApplicant(),
         application: $application,
         relationship: $relationship,

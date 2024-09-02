@@ -11,7 +11,7 @@ class UserSettingObserver
 {
     public function saving(UserSetting $userSetting): void
     {
-        if (config('nodifi.provision_users') === 'levin') {
+        if (! config('features.provision_users_via_nodifi.enabled')) {
             return;
         }
 

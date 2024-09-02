@@ -4,6 +4,14 @@ namespace App\Models\Salesforce;
 
 use App\Models\Application\Application;
 
+/**
+ * @property-read mixed|null $Contact_Name__c
+ * @property-read mixed|null $Contractor_ABN__c
+ * @property-read mixed|null $ACR_Number__c
+ * @property-read mixed|null $Contact_Mobile1__c
+ * @property-read mixed|null $Contact_Email1__c
+ * @property-read mixed|null $Partner__c
+ */
 class Relationship extends Model
 {
     protected static string $table = 'Relationship__c';
