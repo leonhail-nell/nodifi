@@ -674,7 +674,7 @@ class LeadRelatedDataHelpers
         if (! is_null($eventLogs)) {
             foreach ($eventLogs as $key => $event) {
                 if ($event->event->name == $eventName) {
-                    $submitter = $event->user->username;
+                    $submitter = $event->user?->username;
 
                     if (! is_null($submitter) && ($submitter != $owner)) {
                         $introducerSupport = $salesforce->fetchBrokerContactById($submitter);
