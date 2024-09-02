@@ -103,6 +103,7 @@ class InitPageService extends Service
                 'resource' => 'user',
                 'customType' => 'users',
                 'excludes' => [
+                    'name',
                     'password',
                     'created_at',
                     'updated_at',

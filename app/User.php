@@ -22,7 +22,6 @@ use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -43,7 +42,7 @@ use Laravel\Pennant\Concerns\HasFeatures;
 use Visanduma\NovaTwoFactor\ProtectWith2FA;
 
 /**
- * @property string|null $name
+ * @property-read string|null $name
  */
 #[
     LodataIdentifier('Users'),
@@ -414,13 +413,6 @@ class User extends Authenticatable implements LodataReadonly
     public function isB2c(): bool
     {
         return ($this->userSetting->b2b ?? 0) === 0;
-    }
-
-    public function name(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->preferred_name ?? trim(sprintf('%s %s', $this->first_name, $this->last_name)) ?: $this->username
-        );
     }
 
     public function photoPath(): string

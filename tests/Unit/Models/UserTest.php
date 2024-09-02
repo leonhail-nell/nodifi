@@ -128,7 +128,7 @@ it('correctly returns a users', function (
     ?string $last,
     string $expected,
 ) {
-    $user = User::factory()->make([
+    $user = User::factory()->create([
         'preferred_name' => $preferred,
         'first_name' => $first,
         'last_name' => $last,

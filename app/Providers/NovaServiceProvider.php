@@ -18,6 +18,7 @@ use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
 use Laravel\Nova\Nova;
 use Laravel\Nova\NovaApplicationServiceProvider;
+use Route;
 use Visanduma\NovaTwoFactor\NovaTwoFactor;
 
 class NovaServiceProvider extends NovaApplicationServiceProvider
@@ -101,6 +102,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
         Nova::routes()
             ->withAuthenticationRoutes([PreventAccessFromTenantDomains::class, 'universal', 'web', 'nova'])
             ->register();
+
+        // Ordering is important here as this route will supersede the existing Nova login routes defined
+        // in the above statement.
+        Route::permanentRedirect('/admin/login', '/login');
     }
 
     /**

@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Enums\AuState;
 use App\Enums\Crm;
 use App\Models\Application as Models;
 use App\Models\Application\Lender;
 use App\Nova\Resource;
+use App\Rules\Abn;
+use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Select;
@@ -23,7 +26,7 @@ class Group extends Resource
     public static $title = 'name';
 
     public static $search = [
-        'id', 'name',
+        'id', 'name', 'mycrm_id', 'abn', 'phone', 'email',
     ];
 
     /**
@@ -60,7 +63,23 @@ class Group extends Resource
 
             Select::make('Enterprise', 'enterprise_id')
                 ->nullable()
+                ->filterable()
                 ->options(Models\Group::enterprise()->pluck('name', 'enterprise_id')),
+
+            Text::make('Address'),
+
+            Text::make('Suburb'),
+
+            Select::make('State')
+                ->filterable()
+                ->options(array_flip(AuState::options())),
+
+            Text::make('ABN')
+                ->rules(new Abn()),
+
+            Text::make('Phone'),
+
+            Email::make('Email'),
 
             ...collect(range(0, 5))
                 ->map(function (int $index) {

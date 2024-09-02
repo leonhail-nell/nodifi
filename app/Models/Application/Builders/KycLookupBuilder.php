@@ -17,7 +17,7 @@ class KycLookupBuilder extends Builder
             $user->hasRole(RoleName::Admin->value),
             fn () => $this->where('user_id', $user->id),
             fn () => $this
-                ->with('owner:id,preferred_name,first_name,last_name,username')
+                ->with('owner:id,preferred_name,first_name,last_name,name,username')
                 ->when($owner, fn () => $this->where('user_id', $owner))
         );
 

@@ -48,7 +48,7 @@ class Application extends Resource
      * @var array
      */
     public static $search = [
-        'id', 'guid', 'owner',
+        'id', 'guid', 'owner.name', 'owner.first_name', 'owner.last_name',
     ];
 
     /**
