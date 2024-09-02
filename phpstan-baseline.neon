@@ -2322,7 +2322,7 @@ parameters:
 
 		-
 			message: "#^Call to an undefined method Brick\\\\Money\\\\Money\\:\\:toFloat\\(\\)\\.$#"
-			count: 5
+			count: 4
 			path: app/Data/Applications/LoanData.php
 
 		-
@@ -9550,11 +9550,7 @@ parameters:
 			count: 1
 			path: app/Models/Application/Loan.php
 
-		-
-			message: "#^Call to an undefined method Brick\\\\Money\\\\Money\\:\\:toFloat\\(\\)\\.$#"
-			count: 1
-			path: app/Models/Application/Loan.php
-
+	
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1

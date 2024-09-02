@@ -469,7 +469,9 @@ class Loan extends Model
     protected function totalCommissions(): Attribute
     {
         return Attribute::make(
-            get: fn () => Money::make($this->actual_broker_commission_inc_gst)->plus(Money::make($this->actual_broker_fee))->toFloat()
+            get: fn () => Money::make($this->actual_broker_commission_inc_gst)
+                ->plus(Money::make($this->actual_broker_fee))
+                ->plus(Money::make($this->actual_lender_rebate))
         );
     }
 

@@ -323,9 +323,8 @@ it('correctly gets total commissions', function () {
         'actual_broker_fee' => 1000,
     ]);
 
-    expect($loan->total_commissions)
-        ->toBeFloat()
-        ->toBe(6673.23);
+    expect($loan->total_commissions->toDecimal())
+        ->toEqual(6673.23);
 });
 
 it('updates total commissions if related fields are updated', function () {
@@ -334,17 +333,15 @@ it('updates total commissions if related fields are updated', function () {
         'actual_broker_fee' => 1000,
     ]);
 
-    expect($loan->total_commissions)
-        ->toBeFloat()
-        ->toBe(6673.23);
+    expect($loan->total_commissions->toDecimal())
+        ->toEqual(6673.23);
 
     $loan->update([
         'actual_broker_fee' => 1500,
     ]);
 
-    expect($loan->refresh()->total_commissions)
-        ->toBeFloat()
-        ->toBe(7173.23);
+    expect($loan->refresh()->total_commissions->toDecimal())
+        ->toEqual(7173.23);
 });
 
 it('adds amount to total_naf if _financed field is true', function () {

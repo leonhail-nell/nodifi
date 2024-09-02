@@ -35,7 +35,7 @@ readonly class Loan
             establishmentFee: (int) $loan->quoted_bank_fees,
             riskFee: (int) $loan->quoted_risk_fee,
             ppsrFee: (int) $loan->quoted_ppsr_fee,
-            totalComission: (int) $loan->quoted_broker_commission_inc_gst + (int) $loan->quoted_broker_fee,
+            totalComission: $loan->total_commissions->toInteger(),
             term: $loan->quoted_term_months,
             balloonAmount: (int) $loan->quoted_balloon,
             originationFee: (int) $loan->quoted_broker_fee,

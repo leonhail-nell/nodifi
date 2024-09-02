@@ -67,7 +67,7 @@ class LoanData extends Data
     {
         $purchases = $loan->application->purchases()->get();
 
-        $totalCommissions = Money::make($loan->actual_broker_commission_inc_gst)->plus(Money::make($loan->actual_broker_fee))->toFloat();
+        $totalCommissions = $loan->total_commissions;
         $paymentAndPayoutAmount = Money::make($purchases->sum('purchase_price'))->plus(Money::make($purchases->sum('payout_amount')))->toFloat();
         $depositAndTradeInAmount = Money::make($purchases->sum('cash_deposit'))->plus(Money::make($purchases->sum('trade_in_amount')))->toFloat();
         $requiredLoanAmount = $loan->actual_required_loan_amount ?: Money::make($paymentAndPayoutAmount)->minus(Money::make($depositAndTradeInAmount))->toFloat();
