@@ -24,7 +24,7 @@ export const CreateReferringPartnerForm = ({
   return (
     <Stack spacing={2}>
       <Typography variant={'h4'}>Referring Partner</Typography>
-      <LayoutGrid container breakPoints={{ xs: 12, sm: 6 }} columnSpacing={3} rowSpacing={2}>
+      <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={3} rowSpacing={2}>
         <FieldWrapper
           fieldId={'groupId'}
           label={'Referring Partner'}

@@ -37,13 +37,14 @@ export const CreateReferralForm = () => {
 
   const { loanPurpose, isNovatedLease, isForBusiness } = watch('createReferralForm');
 
-  const disableNovatedLeaseField = useMemo(
-    () => isForBusiness || loanPurpose !== NodifiEnumKindsPurchase.MotorVehicle,
-    [isForBusiness, loanPurpose]
-  );
   const loanPurposeOptions = useMemo(
     () => (isForBusiness ? CommercialLoanPurposeOptions : ConsumerLoanPurposeOptions),
     [isForBusiness]
+  );
+
+  const showNovatedLeaseField = useMemo(
+    () => loanPurpose === NodifiEnumKindsPurchase.MotorVehicle && isForBusiness === false,
+    [loanPurpose, isForBusiness]
   );
 
   return (
@@ -54,7 +55,7 @@ export const CreateReferralForm = () => {
           <Typography color={'text.secondary'}>Provide some background on your client’s needs for finance.</Typography>
         </Stack>
 
-        <LayoutGrid container breakPoints={{ xs: 12, sm: 6 }} columnSpacing={3} rowSpacing={2}>
+        <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={3} rowSpacing={2}>
           <FieldWrapper
             fieldId={'loanAmount'}
             label={'Preferred Loan Amount'}
@@ -69,31 +70,6 @@ export const CreateReferralForm = () => {
                 placeholder={'0'}
                 maxValue={MAX_LOAN_AMOUNT}
               />
-            )}
-          />
-
-          <FieldWrapper
-            fieldId={'isForBusiness'}
-            label="Is this for more than 50% business use?"
-            error={!!errors?.createReferralForm?.isForBusiness}
-            errorMessage={errors?.createReferralForm?.isForBusiness?.message}
-            renderField={() => (
-              <ToggleButtonField
-                id={'isForBusiness'}
-                name={'createReferralForm.isForBusiness'}
-                control={control}
-                exclusive
-                onChange={(_, value) => {
-                  trigger('createReferralForm.isForBusiness');
-
-                  if (value) {
-                    setValue('createReferralForm.isNovatedLease', false);
-                  }
-                }}
-              >
-                <ToggleButton value={true}>Yes</ToggleButton>
-                <ToggleButton value={false}>No</ToggleButton>
-              </ToggleButtonField>
             )}
           />
 
@@ -142,21 +118,23 @@ export const CreateReferralForm = () => {
           />
 
           <FieldWrapper
-            fieldId={'isNovatedLease'}
-            label="Novated Lease?"
-            tooltip={'Only available when the loan is for a motor vehicle and not for business use.'}
-            error={!!errors?.createReferralForm?.isNovatedLease}
-            errorMessage={errors?.createReferralForm?.isNovatedLease?.message}
+            fieldId={'isForBusiness'}
+            label="Is this for more than 50% business use?"
+            error={!!errors?.createReferralForm?.isForBusiness}
+            errorMessage={errors?.createReferralForm?.isForBusiness?.message}
             renderField={() => (
               <ToggleButtonField
-                id={'isNovatedLease'}
-                name={'createReferralForm.isNovatedLease'}
+                id={'isForBusiness'}
+                name={'createReferralForm.isForBusiness'}
                 control={control}
-                onChange={() => {
-                  trigger('createReferralForm.isNovatedLease');
-                }}
-                disabled={disableNovatedLeaseField}
                 exclusive
+                onChange={(_, value) => {
+                  trigger('createReferralForm.isForBusiness');
+
+                  if (value) {
+                    setValue('createReferralForm.isNovatedLease', false);
+                  }
+                }}
               >
                 <ToggleButton value={true}>Yes</ToggleButton>
                 <ToggleButton value={false}>No</ToggleButton>
@@ -164,8 +142,32 @@ export const CreateReferralForm = () => {
             )}
           />
 
+          {showNovatedLeaseField ? (
+            <FieldWrapper
+              fieldId={'isNovatedLease'}
+              label="Novated Lease?"
+              tooltip={'Only available when the loan is for a motor vehicle and not for business use.'}
+              error={!!errors?.createReferralForm?.isNovatedLease}
+              errorMessage={errors?.createReferralForm?.isNovatedLease?.message}
+              renderField={() => (
+                <ToggleButtonField
+                  id={'isNovatedLease'}
+                  name={'createReferralForm.isNovatedLease'}
+                  control={control}
+                  onChange={() => {
+                    trigger('createReferralForm.isNovatedLease');
+                  }}
+                  exclusive
+                >
+                  <ToggleButton value={true}>Yes</ToggleButton>
+                  <ToggleButton value={false}>No</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+          ) : null}
+
           {isNovatedLease ? (
-            <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <LayoutGridItem breakPoints={{ xs: 12, md: 8 }}>
               <FieldWrapper
                 fieldId={'employerName'}
                 label={'Employer Name'}
@@ -206,7 +208,7 @@ export const CreateReferralForm = () => {
           </Typography>
         </Stack>
 
-        <LayoutGrid container breakPoints={{ xs: 12, sm: 6 }} columnSpacing={3} rowSpacing={2}>
+        <LayoutGrid container breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={3} rowSpacing={2}>
           <FieldWrapper
             fieldId={'firstName'}
             label={'First Name'}
@@ -236,21 +238,6 @@ export const CreateReferralForm = () => {
               <MaskedPhoneField
                 id={'mobileNumber'}
                 name={'createReferralForm.mobileNumber'}
-                control={control}
-                error={error}
-              />
-            )}
-          />
-
-          <FieldWrapper
-            fieldId={'otherContactNumber'}
-            label={'Other Contact Number'}
-            error={!!errors?.createReferralForm?.otherContactNumber}
-            errorMessage={errors?.createReferralForm?.otherContactNumber?.message}
-            renderField={(error) => (
-              <MaskedPhoneField
-                id={'otherContactNumber'}
-                name={'createReferralForm.otherContactNumber'}
                 control={control}
                 error={error}
               />

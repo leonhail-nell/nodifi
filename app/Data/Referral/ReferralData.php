@@ -92,7 +92,6 @@ class ReferralData extends Data
             clientLastName: $request->input('lastName'),
             clientEmail: $request->input('email'),
             clientMobile: $request->input('mobileNumber'),
-            clientOtherPhone: $request->input('otherContactNumber'),
             employerName: $request->input('employerName') ?? '',
             clientPermissionGiven: $request->boolean('hasClientsConsent'),
             purchase: $isAssetFinance

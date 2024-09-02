@@ -39,7 +39,6 @@ export const CreateReferralWizard = () => {
         firstName: '',
         lastName: '',
         mobileNumber: '',
-        otherContactNumber: '',
         email: '',
         hasClientsConsent: false,
       },

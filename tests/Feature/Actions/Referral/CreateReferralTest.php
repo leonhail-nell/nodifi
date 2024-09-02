@@ -106,7 +106,6 @@ describe(CreateReferral::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'employerName' => null,
                 'submissionNotes' => 'This is a test note',
@@ -137,7 +136,6 @@ describe(CreateReferral::class, function () {
             ->person_1_last_name->toBe('Doe')
             ->person_1_email->toBe('john@doe.com')
             ->person_1_mobile->toBe('0412345678')
-            ->person_1_other_phone->toBe('0882345678')
             ->purchase_1_purchase_price->toBe(25_000.0)
             ->purchase_1_kind->toBe(Purchase::primeMover()->value)
             ->notes->toBe('This is a test note')
@@ -169,7 +167,6 @@ describe(CreateReferral::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'employerName' => null,
@@ -202,7 +199,6 @@ describe(CreateReferral::class, function () {
             ->person_1_last_name->toBe('Doe')
             ->person_1_email->toBe('john@doe.com')
             ->person_1_mobile->toBe('0412345678')
-            ->person_1_other_phone->toBe('0882345678')
             ->purchase_1_purchase_price->toBe(25_000.0)
             ->purchase_1_kind->toBe(Purchase::primeMover()->value)
             ->notes->toBe('This is a test note')
@@ -237,7 +233,6 @@ describe(CreateReferral::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'employerName' => null,
@@ -269,7 +264,6 @@ describe(CreateReferral::class, function () {
             ->person_1_last_name->toBe('Doe')
             ->person_1_email->toBe('john@doe.com')
             ->person_1_mobile->toBe('0412345678')
-            ->person_1_other_phone->toBe('0882345678')
             ->purchase_1_purchase_price->toBe(25_000.0)
             ->purchase_1_kind->toBe(Purchase::primeMover()->value)
             ->notes->toBe('This is a test note')
@@ -300,7 +294,6 @@ describe(CreateReferral::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'employerName' => null,
@@ -332,7 +325,6 @@ describe(CreateReferral::class, function () {
             ->person_1_last_name->toBe('Doe')
             ->person_1_email->toBe('john@doe.com')
             ->person_1_mobile->toBe('0412345678')
-            ->person_1_other_phone->toBe('0882345678')
             ->purchase_1_purchase_price->toBe(25_000.0)
             ->purchase_1_kind->toBe($loanPurpose)
             ->notes->toBe('This is a test note')

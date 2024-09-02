@@ -37,7 +37,6 @@ export const CreateReferral = () => {
         firstName: '',
         lastName: '',
         mobileNumber: '',
-        otherContactNumber: '',
         email: '',
         hasClientsConsent: false,
       },

@@ -1,4 +1,4 @@
-import { isValidAustralianMobileNumberPrefix, isValidAustralianPhoneNumber } from '@/utils';
+import { isValidAustralianMobileNumberPrefix } from '@/utils';
 import { t } from 'i18next';
 import z from 'zod';
 
@@ -20,10 +20,6 @@ export const createReferralFormSchema = z
         message: t('common.required', { ns: 'fields', field: 'Mobile Number' }),
       })
       .refine(isValidAustralianMobileNumberPrefix, { message: t('string.mobileNumber', { ns: 'fields' }) }),
-    otherContactNumber: z
-      .string()
-      .refine(isValidAustralianPhoneNumber, { message: t('string.phone', { ns: 'fields' }) })
-      .or(z.literal('')),
     email: z.string().email(),
     hasClientsConsent: z.boolean().refine((val) => val, { message: t('string.required', { ns: 'fields' }) }),
   })

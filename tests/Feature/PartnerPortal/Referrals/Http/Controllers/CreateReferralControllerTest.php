@@ -56,7 +56,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -71,7 +70,6 @@ describe(CreateReferralController::class, function () {
                 ->submittedBy->id->toBe($this->actor->id)
                 ->client->fullName->toBe('John Doe')
                 ->client->mobile->toBe('0412345678')
-                ->client->phone->toBe('0882345678')
                 ->proposedLoanAmount->currency->toBe(Money::make(25_000)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
                 ->notes->toBe('This is a test note')
@@ -100,7 +98,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -114,7 +111,6 @@ describe(CreateReferralController::class, function () {
                 ->submittedTo->id->toBe($this->referralHub->id)
                 ->submittedBy->id->toBe($this->actor->id)
                 ->client->mobile->toBe('0412345678')
-                ->client->phone->toBe('0882345678')
                 ->client->fullName->toBe('John Doe')
                 ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
@@ -146,7 +142,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],
@@ -159,7 +154,6 @@ describe(CreateReferralController::class, function () {
                 ->submittedTo->id->toBe($this->referralHub->id)
                 ->submittedBy->id->toBe($this->actor->id)
                 ->client->mobile->toBe('0412345678')
-                ->client->phone->toBe('0882345678')
                 ->client->fullName->toBe('John Doe')
                 ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
@@ -202,7 +196,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],
@@ -215,7 +208,6 @@ describe(CreateReferralController::class, function () {
                 ->submittedTo->id->toBe($supportsCoPilot->id)
                 ->submittedBy->id->toBe($this->actor->id)
                 ->client->mobile->toBe('0412345678')
-                ->client->phone->toBe('0882345678')
                 ->client->fullName->toBe('John Doe')
                 ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
@@ -244,7 +236,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -259,7 +250,6 @@ describe(CreateReferralController::class, function () {
                 ->submittedTo->id->toBe($this->referralHub->id)
                 ->submittedBy->id->toBe($this->actor->id)
                 ->client->mobile->toBe('0412345678')
-                ->client->phone->toBe('0882345678')
                 ->client->fullName->toBe('John Doe')
                 ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
@@ -287,7 +277,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],
@@ -312,7 +301,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => false,
             ],
@@ -372,7 +360,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
                 'isForBusiness' => true,
@@ -397,7 +384,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
                 'isForBusiness' => false,
@@ -446,7 +432,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],
@@ -476,7 +461,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],
@@ -509,7 +493,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -542,7 +525,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -583,7 +565,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -634,7 +615,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -672,7 +652,6 @@ describe(CreateReferralController::class, function () {
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,

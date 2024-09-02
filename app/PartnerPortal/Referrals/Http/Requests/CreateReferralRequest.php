@@ -10,7 +10,6 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
-use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
@@ -94,11 +93,6 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'string',
                 new MobilePhone(),
-            ],
-            'otherContactNumber' => [
-                'nullable',
-                'string',
-                new AustralianPhone(),
             ],
             'email' => [
                 'required',
