@@ -8,6 +8,9 @@ use App\Data\Applications\AddressData;
 use App\Models\Application\Lender;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+/**
+ * @method static \App\Data\LenderData|null tryFrom(\App\Models\Application\Lender|null $lender)
+ */
 #[TypeScript]
 class LenderData extends Data
 {

@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enablement\Data\Responses;
+
+use App\Data\LenderData;
+use App\Enums\LoanTerm;
+use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Enums\YesNo;
+use App\Models\Application\Loan;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\PaymentTerm;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
+use App\Nodifi\Money\Money;
+use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+class LenderDetailsData extends Data
+{
+    public function __construct(
+        public ?LenderData $lender,
+        public Money $requiredAmount,
+        public Money $totalAmountFinanced,
+        public Money $monthlyRepayment,
+        public ?string $loanReference,
+        public bool $financeForBusinessPurpose,
+        public ?LoanType $loanProduct,
+        public ?ReferralHubLoanType $loanType,
+        public ?LoanTerm $loanTerm,
+        public ?PersonalLoanReason $personalLoanReason,
+        public ?Money $balloon,
+        public ?float $loanRate,
+        public ?float $baseRate,
+        public Money $brokerageIncGst,
+        public Money $brokerageFinanced,
+        public ?Frequency $paymentFrequency,
+        public ?PaymentTerm $paymentTerms,
+        public Money $monthlyAccountKeepingFee,
+        public Money $totalCommission,
+    ) {}
+
+    public static function fromLoan(Loan $loan): self
+    {
+        return new self(
+            lender: LenderData::tryFrom($loan->actualLender),
+            requiredAmount: Money::make($loan->requested_required_loan_amount),
+            totalAmountFinanced: Money::make($loan->actual_total_amount_financed),
+            monthlyRepayment: Money::make($loan->actual_monthly_payments),
+            loanReference: $loan->actual_lender_reference,
+            financeForBusinessPurpose: $isCommercial = YesNo::tryFrom($loan->finance_for_business_purposes)?->toBoolean() ?: false,
+            loanProduct: LoanType::tryFrom($loan->loan_type),
+            loanType: $loan->getReferralHubLoanType(),
+            personalLoanReason: ! $isCommercial && $loan->isUnsecured()
+                ? PersonalLoanReason::tryFromNull($loan->personal_loan_reason)
+                : null,
+            loanTerm: LoanTerm::tryFromNull($loan->actual_term_months),
+            balloon: $isCommercial
+                ? Money::make($loan->actual_balloon)
+                : null,
+            loanRate: $loan->actual_customer_rate,
+            baseRate: $loan->actual_base_rate,
+            brokerageIncGst: Money::make($loan->actual_broker_commission_inc_gst),
+            brokerageFinanced: Money::make($loan->actual_broker_fee),
+            paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency),
+            paymentTerms: $isCommercial
+                ? PaymentTerm::tryFrom($loan->actual_payment_terms)
+                : null,
+            monthlyAccountKeepingFee: Money::make($loan->actual_account_fee),
+            totalCommission: Money::make($loan->actual_broker_commission_inc_gst),
+        );
+    }
+}

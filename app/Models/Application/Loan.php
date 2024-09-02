@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Enums\YesNo;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
@@ -26,6 +27,8 @@ use Illuminate\Support\Str;
 
 /**
  * @property-read \App\Nodifi\Money\Money $total_commissions
+ * @property-read \App\Nodifi\Money\Money $total_bank_fees
+ * @property-read \App\Nodifi\Money\Money $total_financed_fees
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
@@ -430,6 +433,19 @@ class Loan extends Model
             ->isNotEmpty();
     }
 
+    public function getReferralHubLoanType(): ReferralHubLoanType
+    {
+        $isForBusiness = YesNo::tryFrom($this->finance_for_business_purposes)?->toBoolean() ?: false;
+
+        return match (true) {
+            $this->loan_type === LoanType::novatedLease()->value => ReferralHubLoanType::NovatedLease,
+            $this->isUnsecured() && $isForBusiness => ReferralHubLoanType::BusinessFunding,
+            $this->isUnsecured() && ! $isForBusiness => ReferralHubLoanType::PersonalLoan,
+            $isForBusiness => ReferralHubLoanType::CommercialAsset,
+            default => ReferralHubLoanType::ConsumerAsset,
+        };
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(
@@ -440,10 +456,37 @@ class Loan extends Model
         );
     }
 
+    protected function totalBankFees(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make($this->actual_bank_fees)
+                ->add(Money::make($this->actual_risk_fee))
+                ->add(Money::make($this->actual_ppsr_fee))
+                ->add(Money::make($this->actual_other_bank_fees))
+        );
+    }
+
     protected function totalCommissions(): Attribute
     {
         return Attribute::make(
             get: fn () => Money::make($this->actual_broker_commission_inc_gst)->plus(Money::make($this->actual_broker_fee))->toFloat()
+        );
+    }
+
+    protected function totalFinancedFees(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $financedFees = collect([
+                    $this->origination_fee_financed ? Money::make($this->actual_broker_fee) : Money::make(0),
+                    $this->bank_fees_financed ? Money::make($this->actual_bank_fees) : Money::make(0),
+                    $this->risk_fee_financed ? Money::make($this->actual_risk_fee) : Money::make(0),
+                    $this->ppsr_fee_financed ? Money::make($this->actual_ppsr_fee) : Money::make(0),
+                    $this->other_bank_fees_financed ? Money::make($this->actual_other_bank_fees) : Money::make(0),
+                ]);
+
+                return Money::make(0)->add(...$financedFees);
+            }
         );
     }
 

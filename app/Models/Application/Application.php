@@ -25,6 +25,7 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use App\Nodifi\Money\Money;
 use App\Observers\Application\ApplicationObserver;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -56,6 +57,8 @@ use Illuminate\Support\Str;
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $cpdd_status
  * @property-read \App\Nodifi\Enum\ApplicantType|null $applicant_type
  * @property-read \Carbon\CarbonInterface|null $actual_early_payout_date
+ * @property-read \App\Nodifi\Money\Money $purchase_deposit_trade_in_amount
+ * @property-read \App\Nodifi\Money\Money $purchase_payment_payout_amount
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -1460,6 +1463,22 @@ class Application extends Model
 
                 return null;
             }
+        );
+    }
+
+    protected function purchaseDepositTradeInAmount(): Attribute
+    {
+        return new Attribute(
+            get: fn () => Money::make($this->purchases->sum->cash_deposit)
+                ->add(Money::make($this->purchases->sum->trade_in_amount))
+        );
+    }
+
+    protected function purchasePaymentPayoutAmount(): Attribute
+    {
+        return new Attribute(
+            get: fn () => Money::make($this->purchases->sum->purchase_price)
+                ->add(Money::make($this->purchases->sum->payout_amount))
         );
     }
 
