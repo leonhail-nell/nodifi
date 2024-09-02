@@ -1,20 +1,21 @@
-import { EnablementIndividualApplicationType, IndividualDetailsStatusVariant } from '@/constants';
-import { useEnablementIndividualDetails } from '@/hooks';
+import { ApplicationType, EnablementIndividualApplicationType, IndividualDetailsStatusVariant } from '@/constants';
+import { useIndividualDetails } from '@/hooks';
 import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
+import { getApplicationType } from '@/utils';
 import { MailOutline, Phone } from '@mui/icons-material';
 import { Chip, Divider, Stack, Typography } from '@mui/material';
 
 export interface IndividualDetailsProps {
-  application: string;
-  applicationType: TypeOfNodifiEnumValuesApplicationType;
+  application?: string;
+  applicationType?: TypeOfNodifiEnumValuesApplicationType | null;
 }
 
 export const IndividualDetails = ({ application, applicationType }: IndividualDetailsProps) => {
-  const { data, isLoading } = useEnablementIndividualDetails(application, {
-    enabled: EnablementIndividualApplicationType.includes(applicationType),
+  const { data, isLoading } = useIndividualDetails(application, {
+    enabled: !!application && !!applicationType && EnablementIndividualApplicationType.includes(applicationType),
   });
 
-  if (!EnablementIndividualApplicationType.includes(applicationType)) {
+  if (getApplicationType(applicationType) === ApplicationType.business) {
     return;
   }
 
@@ -25,14 +26,15 @@ export const IndividualDetails = ({ application, applicationType }: IndividualDe
           direction={'row'}
           flexWrap="wrap"
           justifyContent={'space-between'}
-          spacing={{ md: 1, lg: 2 }}
+          mt={{ md: 1, lg: 1.5 }}
+          mb={{ md: 1, lg: 1.5 }}
           key={person.id}
         >
-          <Stack direction={'row'} justifyContent={'start'} spacing={2}>
+          <Stack direction={'row'} alignItems={'center'} justifyContent={'start'} spacing={2}>
             <Typography variant="h6" noWrap>
               {person.name}
             </Typography>
-            <Typography noWrap> {person.role} </Typography>
+            <Typography noWrap>{person.role}</Typography>
             <Stack direction="row" spacing={1} alignItems="center">
               <Phone sx={{ fontSize: 14 }} />
               <Typography variant={'body2'}>{person.mobileNumber}</Typography>
@@ -43,7 +45,7 @@ export const IndividualDetails = ({ application, applicationType }: IndividualDe
             </Stack>
           </Stack>
 
-          <Stack direction={'row'} justifyContent={{ md: 'start', lg: 'end' }} spacing={1}>
+          <Stack direction={'row'} alignItems={'center'} justifyContent={{ md: 'start', lg: 'end' }} spacing={1}>
             <Chip
               size="small"
               variant={IndividualDetailsStatusVariant[person.privacyStatement]}

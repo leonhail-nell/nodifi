@@ -2,7 +2,7 @@ import { ApplicationType } from '@/constants';
 import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 
 export const getApplicationType = (
-  applicationType?: TypeOfNodifiEnumValuesApplicationType
+  applicationType?: TypeOfNodifiEnumValuesApplicationType | null
 ): keyof typeof ApplicationType => {
   switch (applicationType) {
     case NodifiEnumValuesApplicationType.CommercialCompany:

@@ -15,7 +15,7 @@ export const ApplicationType = ({ applicationType }: ApplicationTypeProps) => {
       }}
       spacing={1}
       direction={'row'}
-      alignItems={'end'}
+      alignItems={'center'}
       flexWrap={'wrap'}
     >
       <Typography variant="h3" color={(theme) => theme.palette.text.secondary}>

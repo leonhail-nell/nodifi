@@ -1,4 +1,4 @@
-import { PageContainer } from '@/components';
+import { ApplicationHeader, IndividualDetails, PageContainer, PageContent, PageHeader, PageLoader } from '@/components';
 import { enablementPages } from '@/constants';
 import { useApplication, useFeatureAccess, useRouteMatch } from '@/hooks';
 import { ApplicationError, getApplicationType } from '@/utils';
@@ -8,7 +8,7 @@ import { Link, Outlet, useParams } from 'react-router-dom';
 
 export const EnablementLayout = (): ReactElement => {
   const { application } = useParams();
-  const { data } = useApplication(application);
+  const { data: applicationData, isLoading } = useApplication(application);
   const { routeMatch } = useRouteMatch(enablementPages.map((page) => page.route));
   const { isAccessible } = useFeatureAccess();
 
@@ -18,8 +18,17 @@ export const EnablementLayout = (): ReactElement => {
 
   const [currentTab, setCurrentTab] = useState<string | false>(routeMatch || false);
 
+  if (isLoading) {
+    return <PageLoader isLoading />;
+  }
+
   return (
-    <Stack direction="column" height={'100%'}>
+    <PageContainer disableGutters={false}>
+      <PageHeader>
+        <ApplicationHeader application={application} />
+        <IndividualDetails application={application} applicationType={applicationData?.applicationType} />
+      </PageHeader>
+
       <Stack
         direction="row"
         justifyContent="space-between"
@@ -33,7 +42,8 @@ export const EnablementLayout = (): ReactElement => {
           {enablementPages
             .filter(
               (page) =>
-                data?.applicationType && page.applicationType.includes(getApplicationType(data?.applicationType))
+                applicationData?.applicationType &&
+                page.applicationType.includes(getApplicationType(applicationData?.applicationType))
             )
             .map((page) => (
               <Tab
@@ -54,9 +64,9 @@ export const EnablementLayout = (): ReactElement => {
         </Tabs>
       </Stack>
 
-      <PageContainer sx={{ my: 2 }} disableGutters={false}>
+      <PageContent>
         <Outlet />
-      </PageContainer>
-    </Stack>
+      </PageContent>
+    </PageContainer>
   );
 };
