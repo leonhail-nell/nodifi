@@ -451,34 +451,9 @@ parameters:
 			path: app/ApplicationForms/AssetsAndLiabilities/Actions/SaveLiability.php
 
 		-
-			message: "#^Parameter \\$liability of class App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\AssetFormData constructor expects App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\LiabilityFormData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/AssetFormData.php
-
-		-
-			message: "#^Parameter \\$kind of class App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\IndexApplicantData constructor expects App\\\\Data\\\\KindData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/IndexApplicantData.php
-
-		-
 			message: "#^Unsafe call to private method App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\IndexRowData\\:\\:description\\(\\) through static\\:\\:\\.$#"
 			count: 1
 			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/IndexRowData.php
-
-		-
-			message: "#^Parameter \\$address of class App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\InvestmentPropertyFormData constructor expects App\\\\ApplicationForms\\\\Data\\\\Responses\\\\AddressData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/InvestmentPropertyFormData.php
-
-		-
-			message: "#^Parameter \\$income of class App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\InvestmentPropertyFormData constructor expects App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\InvestmentPropertyIncomeData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/InvestmentPropertyFormData.php
-
-		-
-			message: "#^Parameter \\$address of class App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\OwnerOccupiedPropertyFormData constructor expects App\\\\ApplicationForms\\\\Data\\\\Responses\\\\AddressData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/OwnerOccupiedPropertyFormData.php
 
 		-
 			message: "#^Parameter \\#1 \\$boolean of function abort_unless expects bool, App\\\\Models\\\\Application\\\\Part\\|null given\\.$#"
@@ -686,22 +661,7 @@ parameters:
 			path: app/ApplicationForms/Data/Models/UpdateBusinessData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Data\\\\Data\\:\\:\\$label\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateCommercialEnquiryData.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Data\\\\Data\\:\\:\\$value\\.$#"
-			count: 2
-			path: app/ApplicationForms/Data/Models/UpdateCommercialEnquiryData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateCommercialEnquiryData.php
-
-		-
-			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Data\\\\Data\\. Use \\-\\> instead\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdateCommercialEnquiryData.php
 
@@ -2361,21 +2321,6 @@ parameters:
 			path: app/Data/Applications/BusinessData.php
 
 		-
-			message: "#^Parameter \\#2 \\$kind of class App\\\\Data\\\\Applications\\\\ExpenseData constructor expects App\\\\Data\\\\KindData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/Data/Applications/ExpenseData.php
-
-		-
-			message: "#^Parameter \\#2 \\$kind of class App\\\\Data\\\\Applications\\\\IncomeData constructor expects App\\\\Data\\\\KindData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/Data/Applications/IncomeData.php
-
-		-
-			message: "#^Parameter \\#2 \\$kind of class App\\\\Data\\\\Applications\\\\LiabilityData constructor expects App\\\\Data\\\\KindData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/Data/Applications/LiabilityData.php
-
-		-
 			message: "#^Call to an undefined method Brick\\\\Money\\\\Money\\:\\:toFloat\\(\\)\\.$#"
 			count: 5
 			path: app/Data/Applications/LoanData.php
@@ -2424,16 +2369,6 @@ parameters:
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$vendor_type\\.$#"
 			count: 1
 			path: app/Data/Applications/PurchaseData.php
-
-		-
-			message: "#^Parameter \\#2 \\$kind of class App\\\\Data\\\\Applications\\\\PurchaseData constructor expects App\\\\Data\\\\KindData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/Data/Applications/PurchaseData.php
-
-		-
-			message: "#^Parameter \\#2 \\$kind of class App\\\\Data\\\\Applications\\\\ReferenceData constructor expects App\\\\Data\\\\KindData\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/Data/Applications/ReferenceData.php
 
 		-
 			message: "#^Match expression does not handle remaining value\\: true$#"
@@ -3329,16 +3264,6 @@ parameters:
 			message: "#^Using nullsafe method call on non\\-nullable type Saloon\\\\Contracts\\\\Response\\. Use \\-\\> instead\\.$#"
 			count: 1
 			path: app/Google/SaloonRequests/PlacesRequest.php
-
-		-
-			message: "#^Parameter \\#1 \\$key of method Illuminate\\\\Support\\\\Collection\\<string,App\\\\Data\\\\MoneyData\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationStage\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationStatus\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationTarget\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationType\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\AppLoanType\\|array\\|bool\\|DateTimeImmutable\\|Spatie\\\\LaravelData\\\\Support\\\\PartialTrees\\|Spatie\\\\LaravelData\\\\Support\\\\Wrapping\\\\Wrap\\|string\\|null\\>\\:\\:put\\(\\) expects \"\\\\000\\*\\\\000_additional\"\\|\"\\\\000\\*\\\\000_except\"\\|\"\\\\000\\*\\\\000_excludes\"\\|\"\\\\000\\*\\\\000_includes\"\\|\"\\\\000\\*\\\\000_only\"\\|\"\\\\000\\*\\\\000_partialTrees\"\\|\"\\\\000\\*\\\\000_wrap\"\\|'activeLender'\\|'actualEarlyPayoutDa…'\\|'applicationType'\\|'archivedAt'\\|'createdAt'\\|'edited'\\|'guid'\\|'id'\\|'isCommercial'\\|'name'\\|'notes'\\|'ownerFirstName'\\|'ownerLastName'\\|'ownerName'\\|'ownerUsername'\\|'referralNumber'\\|'referralType'\\|'settledAt'\\|'stage'\\|'status'\\|'submittedToAssister…'\\|'submittedToLenderAt'\\|'target'\\|'totalAssetValue'\\|'totalBorrowed'\\|'totalMonthlyExpenses'\\|'totalMonthlyIncome'\\|'totalMonthlySurplus'\\|'totalOwing'\\|'type'\\|'updatedAt', 'loan' given\\.$#"
-			count: 1
-			path: app/Http/Controllers/Api/Application/GetApplicationController.php
-
-		-
-			message: "#^Parameter \\#2 \\$value of method Illuminate\\\\Support\\\\Collection\\<string,App\\\\Data\\\\MoneyData\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationStage\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationStatus\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationTarget\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationType\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\AppLoanType\\|array\\|bool\\|DateTimeImmutable\\|Spatie\\\\LaravelData\\\\Support\\\\PartialTrees\\|Spatie\\\\LaravelData\\\\Support\\\\Wrapping\\\\Wrap\\|string\\|null\\>\\:\\:put\\(\\) expects App\\\\Data\\\\MoneyData\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationStage\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationStatus\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationTarget\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationType\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\AppLoanType\\|array\\|bool\\|DateTimeImmutable\\|Spatie\\\\LaravelData\\\\Support\\\\PartialTrees\\|Spatie\\\\LaravelData\\\\Support\\\\Wrapping\\\\Wrap\\|string\\|null, App\\\\Data\\\\Data\\|null given\\.$#"
-			count: 1
-			path: app/Http/Controllers/Api/Application/GetApplicationController.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"

@@ -52,7 +52,7 @@ class UpdateCommercialEnquiryData extends Data
                 fn ($value) => ConductRating::tryFrom($value)
             ),
             primary_bank_id: $isOtherBank ? null : $selectedBank?->value,
-            other_bank: $isOtherBank ? $selectedBank?->label : null,
+            other_bank: $isOtherBank ? $selectedBank->label : null,
         );
     }
 }

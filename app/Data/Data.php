@@ -13,7 +13,7 @@ abstract class Data extends LaravelData implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;
 
-    public static function tryFrom(mixed $value): ?self
+    public static function tryFrom(mixed $value): ?static
     {
         return is_null($value) ? null : static::from($value);
     }

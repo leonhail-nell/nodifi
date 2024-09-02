@@ -19,7 +19,7 @@ class GetApplicationController
     #[Response(ApplicationData::class)]
     public function __invoke(Application $application)
     {
-        return collect(ApplicationData::from($application))
+        return collect(ApplicationData::from($application)->toArray())
             ->put('loan', LoanData::tryFrom($application->loan));
     }
 }
