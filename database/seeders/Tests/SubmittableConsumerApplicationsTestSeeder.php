@@ -175,6 +175,10 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
             $secondaryMaritalStatus = MaritalStatus::deFacto();
         }
 
+        if ($lenderSlug == 'api-personal-plenti') {
+            $purchasePrice = 45000;
+        }
+
         // As MoneyPlace only allow a person to get one estimate every 30 days,
         // we must be a little more creative with how we create applications.
         if ($lenderSlug == 'api-money-place') {

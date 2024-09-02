@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use Tests\TenantedTestCase;
 
@@ -39,7 +40,7 @@ it('sets required loan amount correctly when purchase cash deposit is updated', 
 
     $purchase->application->loan()->create();
 
-    $updatePurchase = $purchase->update([
+    $purchase->update([
         'cash_deposit' => 25000,
     ]);
 
@@ -51,22 +52,36 @@ it('sets required loan amount correctly when purchase cash deposit is updated', 
 });
 
 it('recalculates actual required loan amount if purchase required loan amount is updated', function () {
+    $application = Application::factory()->withLoan()->create();
+
     $purchase = Purchase::factory()
         ->motorVehicle()
-        ->withApplication()
+        ->withApplication($application)
         ->create([
-            'purchase_price' => 80000,
+            'purchase_price' => 100000,
             'cash_deposit' => 10000,
             'trade_in_amount' => 15000,
             'payout_amount' => 2000,
-            'required_loan_amount' => 57000,
+            'required_loan_amount' => 0,
         ]);
 
-    $purchase->application->loan()->create([
-        'actual_required_loan_amount' => 57000,
-    ]);
+    expect($purchase->required_loan_amount)->toBe(77000.00);
 
-    $purchase->update(['required_loan_amount' => 45000]);
+    $purchase->update(['purchase_price' => 50000]);
 
-    $this->assertSame(45000.0, $purchase->application->loan->fresh()->actual_required_loan_amount);
+    expect($purchase->refresh()->required_loan_amount)->toBe(27000.00);
+
+    $this->assertSame(27000.0, $application->loan->refresh()->actual_required_loan_amount);
+
+    Purchase::factory()
+        ->motorVehicle()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 100000,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ]);
+
+    $this->assertSame(127000.0, $application->loan->refresh()->actual_required_loan_amount);
 });

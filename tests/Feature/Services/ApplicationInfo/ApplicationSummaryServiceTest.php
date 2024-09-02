@@ -93,7 +93,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoService
         $this->assertEqualsCanonicalizing([
             'budgeted-payment-amount' => '100.00',
             'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
-            'actual-required-loan-amount' => '35000.00',
+            'actual-required-loan-amount' => '65296.00',
             'actual-payment-frequency' => 'Monthly',
             'actual-term-months' => 60,
             'actual-monthly-payments' => '29000.00',
@@ -106,7 +106,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoService
             'actual-broker-fee' => '990.00',
             'actual-lender-reference' => 'Sample Reference',
             'other-lender-name' => 'Sample PGATest',
-            'actual-total-amount-financed' => '39000.00',
+            'actual-total-amount-financed' => '66409.00',
         ], data_get($response, 'loan-details'));
     }
 
@@ -150,7 +150,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoService
         $this->assertEqualsCanonicalizing([
             'budgeted-payment-amount' => '100.00',
             'selected-lender-quote-algorithm-slug' => 'nod-asset-angle',
-            'actual-required-loan-amount' => '35000.00',
+            'actual-required-loan-amount' => '65296.00',
             'actual-payment-frequency' => 'Monthly',
             'actual-term-months' => 60,
             'actual-monthly-payments' => '29000.00',
@@ -163,7 +163,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoService
             'actual-broker-fee' => '990.00',
             'actual-lender-reference' => 'Sample Reference',
             'other-lender-name' => 'Sample PGATest',
-            'actual-total-amount-financed' => '39000.00',
+            'actual-total-amount-financed' => '66409.00',
         ], data_get($response, 'loan-details'));
     }
 

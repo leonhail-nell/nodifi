@@ -33,7 +33,7 @@ it('syncs application information to an opportunity', function () {
             'body' => [
                 'Lender__c' => 'ANZ',
                 'Amount' => 6673.23,
-                'NetAmountFinanced__c' => 36123.0,
+                'NetAmountFinanced__c' => 66419.0,
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => '2024-02-28',
@@ -116,7 +116,7 @@ it('syncs application information to an opportunity with no settlement date', fu
             'body' => [
                 'Lender__c' => 'ANZ',
                 'Amount' => 6673.23,
-                'NetAmountFinanced__c' => 36123.0,
+                'NetAmountFinanced__c' => 66419.0,
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => null,
@@ -166,7 +166,7 @@ it('does not throw when creating TRO fails', function () {
             'body' => [
                 'Lender__c' => 'ANZ',
                 'Amount' => 6673.23,
-                'NetAmountFinanced__c' => 36123.0,
+                'NetAmountFinanced__c' => 66419.0,
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => '2024-02-28',
@@ -246,7 +246,7 @@ it('does not throw when finding an existing TRO fails', function () {
             'body' => [
                 'Lender__c' => 'ANZ',
                 'Amount' => 6673.23,
-                'NetAmountFinanced__c' => 36123.0,
+                'NetAmountFinanced__c' => 66419.0,
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => '2024-02-28',
@@ -367,7 +367,7 @@ it('syncs a TRO', function () {
             'body' => [
                 'Lender__c' => 'ANZ',
                 'Amount' => 6673.23,
-                'NetAmountFinanced__c' => 36123.0,
+                'NetAmountFinanced__c' => 66419.0,
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => '2024-02-28',

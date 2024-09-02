@@ -99,7 +99,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoService
             ->json('data.actual-selection');
 
         $this->assertEqualsCanonicalizing([
-            'actual-required-loan-amount' => '35000.00',
+            'actual-required-loan-amount' => '65296.00',
             'actual-term-months' => 60,
             'actual-monthly-payments' => '29000.00',
             'actual-balloon' => '2000.00',
@@ -149,7 +149,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoService
         ], data_get($response, 'partner-selection'));
 
         $this->assertEqualsCanonicalizing([
-            'actual-required-loan-amount' => '35000.00',
+            'actual-required-loan-amount' => '65296.00',
             'actual-term-months' => 60,
             'actual-monthly-payments' => '29000.00',
             'actual-balloon' => '2000.00',

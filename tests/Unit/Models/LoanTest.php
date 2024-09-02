@@ -63,8 +63,8 @@ it('correctly identifies quote fields for assister submission', function (): voi
         $this->assertEquals(Money::make(1654), $fields->brokerCommissionIncGst);
         $this->assertEquals(Money::make(990), $fields->brokerFee);
         $this->assertEquals(Money::make(29000), $fields->monthlyPayments);
-        $this->assertEquals(Money::make(35000), $fields->requiredLoanAmount);
-        $this->assertEquals(Money::make(39000), $fields->totalAmountFinanced);
+        $this->assertEquals(Money::make(65296), $fields->requiredLoanAmount);
+        $this->assertEquals(Money::make(66409), $fields->totalAmountFinanced);
 
         $this->assertSame(60, $fields->termMonths);
         $this->assertSame(5, $fields->termYears());
@@ -85,7 +85,7 @@ it('correctly identifies quote fields for direct submission', function (): void 
         $this->assertEquals(Money::make(452.20), $fields->brokerFee);
         $this->assertEquals(Money::make(191800.41), $fields->monthlyPayments);
         $this->assertEquals(Money::make(32000), $fields->requiredLoanAmount);
-        $this->assertEquals(Money::make(39000), $fields->totalAmountFinanced);
+        $this->assertEquals(Money::make(66409), $fields->totalAmountFinanced);
 
         $this->assertSame(36, $fields->termMonths);
         $this->assertSame(3, $fields->termYears());

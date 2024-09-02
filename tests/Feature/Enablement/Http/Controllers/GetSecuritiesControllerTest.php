@@ -65,7 +65,7 @@ it('returns the correct data in the correct format', function () {
                     'value' => '1111.11',
                 ],
                 'loanAmount' => [
-                    'value' => '555.55',
+                    'value' => '888.89',
                 ],
                 'cashDeposit' => [
                     'value' => '333.33',
@@ -148,7 +148,10 @@ it('returns the correct data for null values', function () {
                 'kind' => (string) Kinds\Purchase::motorVehicle(),
                 'displayName' => '',
                 'purchasePrice' => null,
-                'loanAmount' => null,
+                'loanAmount' => [
+                    'value' => '0.00',
+                    'currency' => '$0.00',
+                ],
                 'cashDeposit' => null,
                 'tradeInAmount' => null,
                 'tradeInDescription' => '',
