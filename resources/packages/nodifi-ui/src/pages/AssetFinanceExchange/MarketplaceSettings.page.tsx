@@ -94,7 +94,7 @@ export const MarketplaceSettings = () => {
         <PageLoader isLoading={isFetching} />
         <FormProvider {...methods}>
           <Stack spacing={3}>
-            <ReferralHubAvailabilityForm availability={referralHub?.available} />
+            <ReferralHubAvailabilityForm />
 
             <Divider />
 

@@ -1,7 +1,7 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper } from '@/components';
 import { FinanceAmountDefault } from '@/constants';
 import { ReferralFeePricingFormSchemaType } from '@/schemas';
-import { AddOutlined } from '@mui/icons-material';
+import { AddOutlined, RemoveOutlined } from '@mui/icons-material';
 import {
   Button,
   FormHelperText,
@@ -25,7 +25,7 @@ export const FinanceAmountTable = ({ parentIndex }: { parentIndex: number }) => 
     formState: { errors },
   } = useFormContext<{ referralFeePricing: ReferralFeePricingFormSchemaType }>();
 
-  const { fields, append } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
     name: `referralFeePricing.${parentIndex}.flatFee`,
   });
@@ -142,11 +142,30 @@ export const FinanceAmountTable = ({ parentIndex }: { parentIndex: number }) => 
           ))}
           <TableRow>
             <TableCell colSpan={5} align={'right'}>
+              {fields.length > 1 && (
+                <Button
+                  variant={'light'}
+                  size={'small'}
+                  startIcon={<RemoveOutlined />}
+                  onClick={() => remove(fields.length - 1)}
+                  sx={{ marginRight: 1 }}
+                >
+                  Tier
+                </Button>
+              )}
               <Button
                 variant={'light'}
                 size={'small'}
                 startIcon={<AddOutlined />}
-                onClick={() => append(FinanceAmountDefault)}
+                onClick={() =>
+                  append({
+                    ...FinanceAmountDefault,
+                    minimumNaf:
+                      fields.length > 0 && fields[fields.length - 1]?.maximumNaf
+                        ? String(parseInt(fields[fields.length - 1]?.maximumNaf || '0') + 1)
+                        : '0',
+                  })
+                }
               >
                 Tier
               </Button>

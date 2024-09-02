@@ -1,6 +1,7 @@
 import {
   FieldWrapper,
   MarketplaceProfileCard,
+  MaskedPhoneField,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -48,6 +49,7 @@ export const MarketplaceEditProfile = () => {
     register,
     watch,
     handleSubmit,
+    control,
   } = methods;
 
   const companyBackground = watch('companyBackground');
@@ -92,7 +94,7 @@ export const MarketplaceEditProfile = () => {
 
         <Stack spacing={2}>
           <Typography>
-            Your public profile is visible to referral partners within MyCRM as well as the {referralHub?.name}.
+            Your public profile is visible to referral partners within the Asset Finance Exchange.
           </Typography>
           <Typography color={'text.secondary'} variant={'small'}>
             Note: To change the logo shown please update to your brand settings.
@@ -111,7 +113,9 @@ export const MarketplaceEditProfile = () => {
                 error={!!errors?.contactPhone}
                 errorMessage={errors?.contactPhone?.message}
                 helpText={'A central contact number for people to contact your business.'}
-                renderField={(error, id) => <TextField id={id} {...register('contactPhone')} error={error} />}
+                renderField={(error) => (
+                  <MaskedPhoneField id={'contactPhone'} name={'contactPhone'} control={control} error={error} />
+                )}
               />
 
               <FieldWrapper

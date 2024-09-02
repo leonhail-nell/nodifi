@@ -33,6 +33,9 @@ export const useUpdateReferralSettings = () => {
   return useMutation({
     mutationKey: ['useUpdateReferralSettings'],
     mutationFn: (request: UpdateReferralSetttingsParam) => client.patch(`referral-hubs/owned/settings`, request.data),
-    onSuccess: () => queryClient.resetQueries({ queryKey: ['useGetReferralHub'] }),
+    onSuccess: () => {
+      queryClient.resetQueries({ queryKey: ['useGetReferralHub'] });
+      queryClient.resetQueries({ queryKey: ['useGetOwnedReferralHub'] });
+    },
   });
 };
