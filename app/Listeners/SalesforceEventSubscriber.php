@@ -90,6 +90,7 @@ class SalesforceEventSubscriber implements ShouldQueue
             case 'Agility Referral':
             case 'Car Buyers':
             case Form::nodifiCx()->value:
+            case Form::unbounce()->value:
                 LeadCompleted::dispatch($event);
 
                 break;
