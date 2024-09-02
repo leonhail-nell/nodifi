@@ -4,7 +4,10 @@
     body {
         font-family: 'Inter', 'Helvetica', 'Arial', 'Verdana', sans-serif;
         color: black;
-        font-size:15px;
+        line-height: 24px;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
     }
 
     .background {
@@ -54,15 +57,9 @@
         font-weight: 600;
         line-height: 28px;
         font-family: 'Inter', 'Helvetica', 'Arial', 'Verdana', sans-serif;
-        font-style: normal;
     }
 
     p {
-        font-family: 'Inter', 'Helvetica', 'Arial', 'Verdana', sans-serif;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 24px;
         overflow-wrap: break-word;
         margin-top: 12px;
         margin-bottom: 12px;
@@ -110,7 +107,5 @@
         opacity: 60%;
         margin-top: 30px;
         font-size: 14px;
-        font-weight: 400;
-        line-height: 24px;
     }    
 </style>

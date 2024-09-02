@@ -1,13 +1,29 @@
 @extends('emails.templates.asset-finance-exchange.shared.layout')
 
 @section('content')
-<img class="image" src="https://nodifi.cloud/assets/img/asset-finance-exchange-dark.png">
+<img style="width:200px;" src="https://nodifi.cloud/assets/img/asset-finance-exchange-dark.png">
 
-<div class="box">
-    <h3>New Referral Agreement</h3>
+<div style="margin-top: 12px; margin-bottom: 12px;">
+    <h3 style="
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 28px;
+        font-style: normal;">
+        New Referral Agreement
+    </h3>
 
-    <p>Hi {{ $firstName }}.</p> 
+    <p style="
+        overflow-wrap: break-word;
+        margin-top: 12px;
+        margin-bottom: 12px;">
+        Hi {{ $firstName }},
+    </p> 
 
-    <p>A new referral agreement with {{ $groupName }} has been created. You can view the details of the agreement within NodifiCRM.</p>
+    <p style="
+        overflow-wrap: break-word;
+        margin-top: 12px;
+        margin-bottom: 12px;">
+        A new referral agreement with {{ $groupName }} has been created. You can view the details of the agreement within NodifiCRM.
+    </p>
 </div>
 @endsection
