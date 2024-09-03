@@ -199,6 +199,11 @@ class Group extends Model implements LodataReadonly
         return $this->hasOne(ReferralHub::class);
     }
 
+    public function agreements(): HasMany
+    {
+        return $this->hasMany(ReferralHubAgreement::class);
+    }
+
     public function canOwnApps()
     {
         return $this->can_own_applications === 1;

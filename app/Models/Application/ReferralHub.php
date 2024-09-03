@@ -28,6 +28,7 @@ class ReferralHub extends Model
         'supports_co_pilot' => 'boolean',
         'trigger_assister_submission' => 'boolean',
         'only_enterprise_accessible' => 'boolean',
+        'automatically_create_default_agreement' => 'boolean',
         'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
         'states' => AsEnumCollection::class.':'.AuState::class,
         'phone' => 'string',
@@ -81,6 +82,11 @@ class ReferralHub extends Model
                         $query->where('available', true);
                     })
             );
+    }
+
+    public function scopeAutomaticallyCreateDefaultAgreement(Builder $query): void
+    {
+        $query->where('automatically_create_default_agreement', true);
     }
 
     public function scopeForEnterpriseId(Builder $query, Group $group): void

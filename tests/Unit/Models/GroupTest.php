@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Tests\Unit\Models;
 
 use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -99,4 +102,51 @@ it('can find all the group app managers', function () {
     expect($group->groupAppManagers())
         ->toHaveCount(1)
         ->first()->id->toBe($groupAppManager->id);
+});
+
+it('can find all agreements the group has engaged in.', function () {
+    $group = Group::factory()->create();
+
+    $executor = User::factory()
+        ->active()
+        ->referralAgreementExecutor()
+        ->create([
+            'default_group_id' => $group->id,
+        ]);
+
+    $hub = ReferralHub::factory()
+        ->open()
+        ->create([
+            'name' => 'LMG Asset Finance',
+        ]);
+
+    $terms = ReferralHubAgreementTerms::factory()
+        ->available()
+        ->create();
+
+    $hub->agreements()->create([
+        'group_id' => $group->id,
+        'referral_hub_agreement_terms_id' => $terms->id,
+        'created_by_id' => $executor->id,
+        'executed_by_id' => $executor->id,
+        'executed_at' => Date::now(),
+    ]);
+
+    $hub->agreements()->create([
+        'group_id' => $group->id,
+        'referral_hub_agreement_terms_id' => $terms->id,
+        'created_by_id' => $executor->id,
+        'executed_by_id' => $executor->id,
+        'executed_at' => Date::now(),
+        'terminated_at' => Date::now(),
+        'terminated_by_id' => $executor->id,
+    ]);
+
+    expect($group->agreements()->get())
+        ->toHaveCount(2)
+        ->and($group->agreements()->first())
+        ->referral_hub_agreement_terms_id->toBe($terms->id)
+        ->group_id->toBe($group->id)
+        ->created_by_id->toBe($executor->id)
+        ->executed_by_id->toBe($executor->id);
 });

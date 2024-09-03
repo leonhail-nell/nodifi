@@ -1,0 +1,193 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
+use App\Models\Application\ReferralHubAgreementTerms;
+use App\ReferralHubs\Actions\Agreement\CreateInitialReferralHubAgreements;
+use App\User;
+use Illuminate\Support\Facades\Date;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class);
+
+beforeEach(function () {});
+
+describe(CreateInitialReferralHubAgreements::class, function () {
+    it('fails when trying to create the default agreements when already exist', function () {
+        $group = Group::factory()->create();
+        $group->users()->save(
+            User::factory()
+                ->active()
+                ->referralAgreementExecutor()
+                ->create()
+        );
+
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'LMG Asset Finance',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        $terms = ReferralHubAgreementTerms::factory()
+            ->available()
+            ->create();
+
+        $hub->agreements()->create([
+            'group_id' => $group->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'created_by_id' => $userId = User::factory()->active()->create()->id,
+            'executed_by_id' => $userId,
+            'executed_at' => Date::now(),
+        ]);
+
+        expect(app(CreateInitialReferralHubAgreements::class)
+            ->__invoke($group));
+    })->throws(RuntimeException::class);
+
+    it('will not run the creation if no executors exist on the group', function () {
+        $group = Group::factory()->create();
+        $group->users()->save(
+            User::factory()
+                ->active()
+                ->create()
+        );
+
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'LMG Asset Finance',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        expect(app(CreateInitialReferralHubAgreements::class)
+            ->__invoke($group));
+
+        expect(ReferralHubAgreement::forHubAndGroup($hub, $group)->count())->toBe(0);
+    });
+
+    it('creates an agreement for a group and the default hubs', function () {
+        $group = Group::factory()->create();
+        $group->users()->save(
+            User::factory()
+                ->active()
+                ->referralAgreementExecutor()
+                ->create()
+        );
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'LMG Asset Finance',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'Positive Salary Packaging',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(5);
+
+        expect(app(CreateInitialReferralHubAgreements::class)
+            ->__invoke($group));
+
+        expect($group->agreements()->count())->toBe(2)
+            ->and($group->agreements()->first())
+            ->referral_hub_agreement_terms_id->toBe($terms->id);
+    });
+
+    it('will only create an agreement for the matched enterprise ids if the group has one set', function () {
+        $group = Group::factory()
+            ->create([
+                'enterprise_id' => 'loan-market',
+            ]);
+
+        $group->users()->save(
+            User::factory()
+                ->active()
+                ->referralAgreementExecutor()
+                ->create()
+        );
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'LMG Asset Finance',
+                'automatically_create_default_agreement' => true,
+                'enterprise_ids' => [$group->enterprise_id],
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'Positive Salary Packaging',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(5);
+
+        expect(app(CreateInitialReferralHubAgreements::class)
+            ->__invoke($group));
+
+        expect($group->agreements()->count())->toBe(1)
+            ->and($group->agreements()->first())
+            ->referral_hub_id->toEqual($hub->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id);
+    });
+
+    it('will not create an agreement for a referral hubs if it is only enterprise accessible', function () {
+        $group = Group::factory()
+            ->create();
+
+        $group->users()->save(
+            User::factory()
+                ->active()
+                ->referralAgreementExecutor()
+                ->create()
+        );
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'LMG Asset Finance',
+                'automatically_create_default_agreement' => true,
+                'only_enterprise_accessible' => true,
+                'enterprise_ids' => ['other-enterprise'],
+            ]);
+
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'Positive Salary Packaging',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(5);
+
+        expect(app(CreateInitialReferralHubAgreements::class)
+            ->__invoke($group));
+
+        expect($group->agreements()->count())->toBe(1)
+            ->and($group->agreements()->first())
+            ->referral_hub_id->toEqual($hub->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id);
+    });
+});
