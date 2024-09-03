@@ -7,6 +7,8 @@ class Factory extends BaseFactory<{ user: App.Data.UserData; tenant: App.Data.Te
       user: {
         id: faker.helpers.unique(faker.string.uuid),
         name: faker.person.fullName(),
+        firstName: faker.person.firstName(),
+        lastName: faker.person.lastName(),
         username: faker.internet.userName(),
         email: faker.internet.email(),
         groups: GroupDataFactory.createMany(2),

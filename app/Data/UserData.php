@@ -16,6 +16,8 @@ class UserData extends Data
     public function __construct(
         public string $id,
         public string $name,
+        public ?string $firstName,
+        public ?string $lastName,
         public string $username,
         public string $email,
         #[DataCollectionOf(GroupData::class)]
@@ -33,6 +35,8 @@ class UserData extends Data
         return new self(
             $user->id,
             $user->name ?: $user->username,
+            $user->first_name,
+            $user->last_name,
             $user->username,
             $user->email,
             $groups,
