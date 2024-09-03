@@ -92,7 +92,7 @@ export const QuoteWizardPage = () => {
       },
       quoteCustomisation: {
         originationFee: '',
-        customerRateReduction: '',
+        customerRateReduction: '0',
         preferredRate: '',
         brokerageMethod: BrokerageMethods.dollar,
         brokerageAmount: '',
