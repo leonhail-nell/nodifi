@@ -57,12 +57,14 @@ export const ReferralHubsOwnedAgreements = () => {
 
   return (
     <PageContainer size="lg">
-      {isContext(NodifiIntegrations.salesforce) && (
-        <PageHeader>
-          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate('/system-management') }} />
-          <PageTitle title={`Referral Agreements`} />
-        </PageHeader>
-      )}
+      <PageHeader>
+        <NavigationBack
+          label="Back"
+          buttonProps={{ onClick: () => navigate(-1) }}
+          hide={!isContext(NodifiIntegrations.salesforce)}
+        />
+        <PageTitle title={`Referral Agreements`} />
+      </PageHeader>
 
       <PageContent>
         <SearchField

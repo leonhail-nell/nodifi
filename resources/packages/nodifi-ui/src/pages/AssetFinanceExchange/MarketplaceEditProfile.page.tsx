@@ -83,9 +83,11 @@ export const MarketplaceEditProfile = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        {isContext(NodifiIntegrations.salesforce) && (
-          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
-        )}
+        <NavigationBack
+          label="Back"
+          buttonProps={{ onClick: () => navigate(-1) }}
+          hide={!isContext(NodifiIntegrations.salesforce)}
+        />
         <PageTitle title={'Marketplace Profile'} />
       </PageHeader>
 
