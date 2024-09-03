@@ -1,8 +1,10 @@
 import { EquifaxProductsData, equifaxReports } from '@/components';
+import { useRouter } from '@/hooks';
+import { equifaxRoutes } from '@/routes';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
-import type { StoryFn, StoryObj } from '@storybook/react';
+import type { StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import { Equifax } from './Equifax.component';
 import {
   equifaxPPSRSearchData,
@@ -21,11 +23,11 @@ const meta = {
   title: 'Features/Equifax/Equifax',
   component: Equifax,
   decorators: [
-    (Story: StoryFn) => (
-      <MemoryRouter initialEntries={['/equifax']}>
-        <Story />
-      </MemoryRouter>
-    ),
+    () => {
+      const router = useRouter(equifaxRoutes(), ['/equifax'], true);
+
+      return <RouterProvider router={router} />;
+    },
   ],
   parameters: {
     mocks: [

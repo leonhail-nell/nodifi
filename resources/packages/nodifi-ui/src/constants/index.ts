@@ -35,3 +35,4 @@ export * from './sms';
 export * from './staff';
 export * from './statementOfPosition';
 export * from './textEditorField';
+export * from './tools';

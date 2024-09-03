@@ -29,5 +29,5 @@ defineProps<{
 <template>
   <Head title="Equifax" />
 
-  <ReactWrapper :token="nodifiCloudAccessToken" :component="Equifax" />
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="Equifax" :router="true" />
 </template>

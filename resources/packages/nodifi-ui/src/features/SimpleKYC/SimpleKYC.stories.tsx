@@ -1,8 +1,10 @@
-import type { StoryFn, StoryObj } from '@storybook/react';
+import type { StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import { SimpleKYC } from './SimpleKYC.component';
 
+import { useRouter } from '@/hooks';
+import { simpleKYCRoutes } from '@/routes';
 import {
   connectorsData,
   entitySearchData,
@@ -16,11 +18,11 @@ const meta = {
   title: 'Features/Simple KYC/Simple KYC',
   component: SimpleKYC,
   decorators: [
-    (Story: StoryFn) => (
-      <MemoryRouter initialEntries={['/simplekyc']}>
-        <Story />
-      </MemoryRouter>
-    ),
+    () => {
+      const router = useRouter(simpleKYCRoutes(), ['/simplekyc'], true);
+
+      return <RouterProvider router={router} />;
+    },
   ],
   tags: ['features', 'SimpleKYC'],
 };

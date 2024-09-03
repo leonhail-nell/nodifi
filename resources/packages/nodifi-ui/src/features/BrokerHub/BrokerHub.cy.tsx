@@ -1,18 +1,21 @@
-import { BrokerHub } from '@/features';
+import { useRouter } from '@/hooks';
 import { BaseProvider } from '@/providers';
+import { brokerHubRoutes } from '@/routes';
 import { Container } from '@mui/material';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import { data } from './BrokerHub.fixtures';
 
 describe('BrokerHub Lender Resources SalesForce Embed', () => {
-  const WrappedComponent = () => (
-    <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <MemoryRouter initialEntries={['/broker-hub/lender-resources?embed="salesforce"']}>
-        <BrokerHub />
-      </MemoryRouter>
-    </BaseProvider>
-  );
+  const WrappedComponent = () => {
+    const router = useRouter(brokerHubRoutes(), ['/broker-hub/lender-resources?embed="salesforce"'], true);
+
+    return (
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  };
 
   before(() => {
     cy.mockEndpoint([
@@ -36,13 +39,15 @@ describe('BrokerHub Lender Resources SalesForce Embed', () => {
 });
 
 describe('BrokerHub', () => {
-  const WrappedComponent = () => (
-    <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <MemoryRouter initialEntries={['/broker-hub']}>
-        <BrokerHub />
-      </MemoryRouter>
-    </BaseProvider>
-  );
+  const WrappedComponent = () => {
+    const router = useRouter(brokerHubRoutes(), ['/broker-hub'], true);
+
+    return (
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  };
 
   before(() => {
     cy.mockEndpoint([

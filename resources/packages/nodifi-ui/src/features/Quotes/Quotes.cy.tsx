@@ -1,15 +1,21 @@
-import { GeneratePdf, GetQuote, ListQuotesPage1, ListQuotesPage2, ListTemplates, Quotes, RunQuote } from '@/features';
+import { GeneratePdf, GetQuote, ListQuotesPage1, ListQuotesPage2, ListTemplates, RunQuote } from '@/features';
+import { useRouter } from '@/hooks';
 import { BaseProvider } from '@/providers';
+import { quotesRoutes } from '@/routes';
 import { Paginator } from '@/types';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 
 describe('Quotes', () => {
-  const WrappedComponent = () => (
-    <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <Quotes />
-    </BaseProvider>
-  );
+  const WrappedComponent = () => {
+    const router = useRouter(quotesRoutes(), ['/quotes'], true);
+
+    return (
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  };
 
   before(() => {
     cy.mockEndpoint([
@@ -38,13 +44,9 @@ describe('Quotes', () => {
     ]);
   });
 
-  beforeEach(() =>
-    cy.mount(
-      <MemoryRouter initialEntries={['/quotes']}>
-        <WrappedComponent />
-      </MemoryRouter>
-    )
-  );
+  beforeEach(() => {
+    cy.mount(<WrappedComponent />);
+  });
 
   it('renders with a list of quotes', () => {
     cy.get('[data-testid="quotes-table"]').should('exist');

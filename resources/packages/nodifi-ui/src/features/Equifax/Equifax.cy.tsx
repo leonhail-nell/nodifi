@@ -1,19 +1,22 @@
 import { EquifaxProductsData, equifaxReports } from '@/components';
-import { Equifax } from '@/features';
+import { useRouter } from '@/hooks';
 import { BaseProvider } from '@/providers';
+import { equifaxRoutes } from '@/routes';
 import { Container } from '@mui/material';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import { equifaxPPSRMultipleResponseData, equifaxUserData } from './Equifax.fixtures';
 
 describe('Equifax', () => {
-  const WrappedComponent = () => (
-    <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <MemoryRouter initialEntries={['/equifax']}>
-        <Equifax />
-      </MemoryRouter>
-    </BaseProvider>
-  );
+  const WrappedComponent = () => {
+    const router = useRouter(equifaxRoutes(), ['/equifax'], true);
+
+    return (
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  };
 
   before(() => {
     cy.mockEndpoint([

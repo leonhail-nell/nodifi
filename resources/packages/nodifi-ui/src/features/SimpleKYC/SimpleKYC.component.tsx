@@ -1,16 +1,9 @@
-import { SimpleKYCNewReport, SimpleKYCPage, SimpleKYCTreeViewPage } from '@/pages/SimpleKYC';
-import { SimpleKYCProvider } from '@/providers';
+import { simpleKYCRoutes } from '@/routes';
 import { ReactElement } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 
 export const SimpleKYC = (): ReactElement => {
-  return (
-    <SimpleKYCProvider>
-      <Routes>
-        <Route path="/simplekyc" element={<SimpleKYCPage />} />
-        <Route path="/simplekyc/new" element={<SimpleKYCNewReport />} />
-        <Route path="/simplekyc/tree-view/:id" element={<SimpleKYCTreeViewPage />} />
-      </Routes>
-    </SimpleKYCProvider>
-  );
+  const router = createBrowserRouter(simpleKYCRoutes());
+
+  return <RouterProvider router={router} />;
 };

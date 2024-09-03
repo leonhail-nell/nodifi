@@ -105,7 +105,7 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
     const watchRelationshipStatus = watch('relationshipStatus');
 
     return (
-      <PageContainer>
+      <PageContainer size={'lg'}>
         <PageHeader>
           <PageTitle title="Servicing Calculator" />
         </PageHeader>

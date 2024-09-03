@@ -9,7 +9,8 @@ import {
   TypeOfNodifiEnumValuesAppLoanType,
 } from '@/types/enums';
 import { parseLenders } from '@/utils';
-import { ReactElement, ReactNode, createContext, useContext, useMemo, useState } from 'react';
+import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
+import { Outlet } from 'react-router-dom';
 
 interface BrokerHubContextInterface {
   loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;
@@ -25,13 +26,9 @@ interface BrokerHubContextInterface {
   setLoanCategory: (loanCategory: TypeOfNodifiEnumValuesAppLoanType | TypeOfNodifiBrokerBibleEnumsLoanType) => void;
 }
 
-interface BrokerHubProviderProps {
-  children: ReactNode;
-}
-
 export const BrokerHubContext = createContext<BrokerHubContextInterface | null>(null);
 
-export const BrokerHubProvider = ({ children }: BrokerHubProviderProps): ReactElement => {
+export const BrokerHubProvider = (): ReactElement => {
   const [applicantType, setApplicantType] = useState<TypeOfNodifiBrokerBibleEnumsApplicantType | null>();
   const [loanType, setLoanType] = useState<TypeOfNodifiBrokerBibleEnumsLoanType | null>();
   const [classification, setClassification] = useState<TypeOfNodifiBrokerBibleEnumsCategory | null>();
@@ -76,7 +73,11 @@ export const BrokerHubProvider = ({ children }: BrokerHubProviderProps): ReactEl
     [loanType, applicantType, classification, industry, loanCategory, parsedLenders]
   );
 
-  return <BrokerHubContext.Provider value={contextValue}>{children}</BrokerHubContext.Provider>;
+  return (
+    <BrokerHubContext.Provider value={contextValue}>
+      <Outlet />
+    </BrokerHubContext.Provider>
+  );
 };
 
 export const useBrokerHubContext = () => {

@@ -11,5 +11,5 @@ defineProps<{
 <template>
   <Head title="Quotes" />
 
-  <ReactWrapper :token="nodifiCloudAccessToken" :component="Quotes" />
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="Quotes" :router="true" />
 </template>

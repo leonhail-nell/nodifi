@@ -3,7 +3,7 @@ import { ReactElement } from 'react';
 
 export const AbnLookupFeature = (): ReactElement => {
   return (
-    <PageContainer>
+    <PageContainer size={'lg'}>
       <PageHeader>
         <PageTitle title="ABN Lookup" />
       </PageHeader>

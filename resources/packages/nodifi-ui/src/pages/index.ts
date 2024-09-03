@@ -8,6 +8,7 @@ export * from './ConsumerAsset';
 export * from './CreateCreditPaper';
 export * from './Enablement';
 export * from './Equifax';
+export * from './MyCRMTools';
 export * from './NodifiTools';
 export * from './Quotes';
 export * from './ReferralHubs';

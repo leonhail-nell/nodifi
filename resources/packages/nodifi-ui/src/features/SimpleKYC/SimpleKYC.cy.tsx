@@ -1,7 +1,8 @@
-import { SimpleKYC } from '@/features';
+import { useRouter } from '@/hooks';
 import { BaseProvider } from '@/providers';
+import { simpleKYCRoutes } from '@/routes';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import {
   connectorsData,
   entitySearchData,
@@ -13,13 +14,15 @@ import {
 } from './SimpleKYC.fixtures';
 
 describe('SimpleKYC', () => {
-  const WrappedComponent = () => (
-    <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <MemoryRouter initialEntries={['/simplekyc']}>
-        <SimpleKYC />
-      </MemoryRouter>
-    </BaseProvider>
-  );
+  const WrappedComponent = () => {
+    const router = useRouter(simpleKYCRoutes(), ['/simplekyc'], true);
+
+    return (
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  };
 
   before(() => {
     cy.mockEndpoint([

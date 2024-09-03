@@ -1,9 +1,5 @@
 import { useCurrentUser } from '@/hooks';
-
-type featureAccessType =
-  | Array<keyof App.Data.UserSettingData | keyof App.Data.FeatureData>
-  | keyof App.Data.UserSettingData
-  | keyof App.Data.FeatureData;
+import { featureAccessType } from '@/types';
 
 export const useFeatureAccess = () => {
   const { data: data } = useCurrentUser();

@@ -1,0 +1,41 @@
+import { ErrorBoundary } from '@/components';
+import { CreateQuote, EditQuoteTemplatePage, QuoteResultsPage, QuotesIndex, QuoteWizardPage } from '@/pages';
+import { RouteObject } from 'react-router-dom';
+
+export const quotesRoutes = (): RouteObject[] => [
+  {
+    path: `quotes`,
+    errorElement: <ErrorBoundary />,
+    children: [
+      {
+        index: true,
+        element: <QuotesIndex />,
+      },
+      {
+        path: 'create',
+        element: <CreateQuote />,
+      },
+      {
+        path: 'wizard',
+        element: <QuoteWizardPage />,
+      },
+      {
+        path: 'create/template',
+        element: <EditQuoteTemplatePage />,
+      },
+      {
+        path: ':id',
+        children: [
+          {
+            index: true,
+            element: <QuoteResultsPage />,
+          },
+          {
+            path: 'edit',
+            element: <EditQuoteTemplatePage />,
+          },
+        ],
+      },
+    ],
+  },
+];

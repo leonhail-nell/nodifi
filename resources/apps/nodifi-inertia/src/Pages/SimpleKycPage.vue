@@ -10,5 +10,5 @@ defineProps<{
 
 <template>
   <Head title="SimpleKYC" />
-  <ReactWrapper :token="nodifiCloudAccessToken" :component="SimpleKYC" />
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="SimpleKYC" :router="true" />
 </template>

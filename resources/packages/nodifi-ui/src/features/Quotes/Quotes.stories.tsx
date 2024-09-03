@@ -1,18 +1,20 @@
 import { GeneratePdf, GetQuote, ListQuotesPage1, ListQuotesPage2, ListTemplates, Quotes, RunQuote } from '@/features';
+import { useRouter } from '@/hooks';
+import { quotesRoutes } from '@/routes';
 import { Paginator } from '@/types';
-import type { Meta, StoryFn, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 
 const meta = {
   title: 'Features/Quotes/Quotes',
   component: Quotes,
   decorators: [
-    (Story: StoryFn) => (
-      <MemoryRouter initialEntries={['/quotes']}>
-        <Story />
-      </MemoryRouter>
-    ),
+    () => {
+      const router = useRouter(quotesRoutes(), ['/quotes'], true);
+
+      return <RouterProvider router={router} />;
+    },
   ],
   tags: ['autodocs', 'quotes', 'form'],
   parameters: {

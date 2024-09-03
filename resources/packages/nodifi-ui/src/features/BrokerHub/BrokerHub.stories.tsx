@@ -1,21 +1,20 @@
 import { BrokerHub } from '@/features';
-import { Container } from '@mui/material';
-import type { StoryFn, StoryObj } from '@storybook/react';
+import { useRouter } from '@/hooks';
+import { brokerHubRoutes } from '@/routes';
+import type { StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import { data } from './BrokerHub.fixtures';
 
 const meta = {
   title: 'Features/Broker Hub/Broker Hub',
   component: BrokerHub,
   decorators: [
-    (Story: StoryFn) => (
-      <Container sx={{ display: 'flex', height: '100vh' }}>
-        <MemoryRouter initialEntries={['/broker-hub']}>
-          <Story />
-        </MemoryRouter>
-      </Container>
-    ),
+    () => {
+      const router = useRouter(brokerHubRoutes(), ['/broker-hub'], true);
+
+      return <RouterProvider router={router} />;
+    },
   ],
   tags: ['features', 'brokerhub', 'autodocs'],
 };

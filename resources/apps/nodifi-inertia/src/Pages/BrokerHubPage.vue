@@ -11,5 +11,5 @@ defineProps<{
 <template>
   <Head title="Broker Hub" />
 
-  <ReactWrapper :token="nodifiCloudAccessToken" :component="BrokerHub" />
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="BrokerHub" :router="true" />
 </template>

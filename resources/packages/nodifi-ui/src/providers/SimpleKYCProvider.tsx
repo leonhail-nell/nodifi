@@ -1,8 +1,8 @@
 import { SimpleKYCGroupSelectDialog } from '@/components/SimpleKYC';
 import { useCurrentUser, useGenerateAppFromSimpleKYC, useUserConnectors } from '@/hooks';
 import { SimpleKYCData } from '@/pages/SimpleKYC';
-import { ReactElement, ReactNode, createContext, useContext, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
+import { Outlet, useNavigate } from 'react-router-dom';
 
 interface SimpleKYCContextInterface {
   selectedEntity: SimpleKYCData | null;
@@ -13,13 +13,9 @@ interface SimpleKYCContextInterface {
   isReady?: boolean;
 }
 
-interface SimpleKYCProviderProps {
-  children: ReactNode;
-}
-
 export const SimpleKYCHubContext = createContext<SimpleKYCContextInterface | null>(null);
 
-export const SimpleKYCProvider = ({ children }: SimpleKYCProviderProps): ReactElement => {
+export const SimpleKYCProvider = (): ReactElement => {
   const { data: currentUser, isSuccess: isCurrentUserSuccess } = useCurrentUser();
   const { data: connectors, isSuccess: isConnectorsSuccess } = useUserConnectors({ 'users[]': currentUser?.user.id });
   const [selectedEntity, setSelectedEntity] = useState<SimpleKYCData | null>(null);
@@ -68,7 +64,7 @@ export const SimpleKYCProvider = ({ children }: SimpleKYCProviderProps): ReactEl
 
   return (
     <SimpleKYCHubContext.Provider value={contextValue}>
-      {isReady ? children : null}
+      {isReady ? <Outlet /> : null}
       <SimpleKYCGroupSelectDialog
         dialog={groupsDialog}
         groups={currentUser?.user.groups ?? []}

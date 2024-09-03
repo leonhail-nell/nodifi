@@ -2,7 +2,7 @@ import { BrokerHubCards, PageContainer, PageHeader, PageTitle } from '@/componen
 
 export const BrokerHubPage = () => {
   return (
-    <PageContainer>
+    <PageContainer size={'lg'}>
       <PageHeader>
         <PageTitle title="Broker Hub" />
       </PageHeader>

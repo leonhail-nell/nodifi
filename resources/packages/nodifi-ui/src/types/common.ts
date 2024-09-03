@@ -1,5 +1,10 @@
 import { LoadingStatus, NodifiIntegrations } from '@/constants';
 
+export type featureAccessType =
+  | Array<keyof App.Data.UserSettingData | keyof App.Data.FeatureData>
+  | keyof App.Data.UserSettingData
+  | keyof App.Data.FeatureData;
+
 export type KeyOfTypeOfLoadingStatus = keyof typeof LoadingStatus;
 export type TypeOfLoadingStatus = (typeof LoadingStatus)[KeyOfTypeOfLoadingStatus];
 
