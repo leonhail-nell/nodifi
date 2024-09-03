@@ -31,7 +31,7 @@ it('does not add a person if one already exists', function () {
     expect($application->people()->count())->toBe(1);
 });
 
-it('creates a people record if no person applicant resources exist', function () {
+it('creates an applicant people record if no person applicant resources exist and loan type consumer', function () {
     $fixture = $this->fixture('lixi/package/mycrm-2521440');
     Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
 
@@ -91,4 +91,16 @@ it('creates a people record if person applicant is empty', function () {
         'parent_partable_id' => $application->loan->getKey(),
         'parent_partable_type' => 'loans',
     ]))->count())->toBe(1);
+});
+
+it('does not create a default person record if no person applicant resources exist and loan type commercial', function () {
+    $fixture = $this->fixture('lixi/package/mycrm-f0d15999-9bb2-4551-85d0-6b0b01f9464b-commercial-app');
+
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->withLoan()->create()
+    )->setLixiPackage(LixiPackage::make($fixture));
+
+    $this->invokeAction(AssociateDefaultPerson::class, $traveler);
+
+    expect($traveler->getApplication()->people()->doesntExist())->toBeTrue();
 });

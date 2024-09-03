@@ -507,7 +507,7 @@ it('identifies a tick n flick company application', function () {
     expect($application->calculation)->toBeNull();
 
     expect($application->addresses)->toHaveCount(5);
-    expect($application->people)->toHaveCount(1);
+    expect($application->people)->toHaveCount(0);
     expect($application->businesses)->toHaveCount(1);
     expect($application->liabilities)->toHaveCount(6);
     expect($application->assets)->toHaveCount(11);
@@ -515,7 +515,7 @@ it('identifies a tick n flick company application', function () {
     expect($application->expenses)->toHaveCount(6);
     expect($application->occupancies)->toHaveCount(0);
     expect($application->users)->toHaveCount(2);
-    expect($application->parts)->toHaveCount(2);
+    expect($application->parts)->toHaveCount(1);
     expect($application->hybrid_tnf)->toBeNull();
 
     $this->assertDatabaseHas(Lead::class, [
@@ -784,7 +784,7 @@ it('correctly sets the part when application is company', function () {
     expect($application)->not->toBeNull();
 
     expect($application->businesses->count())->toBe(1);
-    expect($application->parts->count())->toBe(2);
+    expect($application->parts->count())->toBe(1);
     expect($application->lead->person_1_part)->toBe(Part::director()->value);
 });
 

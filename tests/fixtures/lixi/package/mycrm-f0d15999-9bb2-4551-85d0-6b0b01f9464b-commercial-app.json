@@ -1,0 +1,195 @@
+{
+    "Package": {
+        "@ProductionData": "No",
+        "Content": {
+            "Application": {
+                "@UniqueID": "Engagement-9549-",
+                "Address": [
+                    {
+                        "@AustralianPostCode": "5085",
+                        "@AustralianState": "SA",
+                        "@City": "EDWARDSTOWN",
+                        "@Country": "AU",
+                        "@Latitude": -34.8606168,
+                        "@Longitude": 138.6007385,
+                        "@Suburb": "EDWARDSTOWN",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_8539796",
+                        "Standard": {
+                            "@StreetName": "SOUTH",
+                            "@StreetNumber": "962",
+                            "@StreetType": "Road"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "5043",
+                        "@AustralianState": "SA",
+                        "@City": "Ascot Park",
+                        "@Country": "AU",
+                        "@Latitude": -34.9826447,
+                        "@Longitude": 138.5636565,
+                        "@Suburb": "Ascot Park",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_8539802",
+                        "Standard": {
+                            "@StreetNumber": "48"
+                        }
+                    },
+                    {
+                        "@AustralianPostCode": "3152",
+                        "@AustralianState": "VIC",
+                        "@City": "KNOX CITY",
+                        "@Country": "AU",
+                        "@Suburb": "KNOX CITY",
+                        "@UniqueID": "Address_8924976",
+                        "NonStandard": {
+                            "@Line1": "PO Box 4300, Knox City VIC 3152 Australia"
+                        }
+                    }
+                ],
+                "BusinessChannel": {},
+                "CompanyApplicant": [
+                    {
+                        "@ABN": "65 664 243 814",
+                        "@ABNVerified": "Yes",
+                        "@ApplicantType": "Borrower",
+                        "@BusinessName": "Borderlab Dental Laboratory",
+                        "@BusinessStructure": "Company",
+                        "@CompanyName": "FABZ DENTAL PTY LTD",
+                        "@LicenceNumber": "",
+                        "@NumberOfDirectors": 0,
+                        "@NumberOfPartners": 0,
+                        "@NumberOfShareholders": 0,
+                        "@PrimaryApplicant": "No",
+                        "@UniqueID": "Family_387051",
+                        "Business": {
+                            "ConcentrationRisk": {
+                                "@CustomerOrSupplierConcentration": "No"
+                            },
+                            "Diversification": {},
+                            "ImportExport": {},
+                            "PropertyInvestment": {}
+                        },
+                        "Contact": {
+                            "@PreferredContact": "Office Phone",
+                            "ContactPerson": {
+                                "@FirstName": "Adil &",
+                                "@Surname": "Bushra"
+                            },
+                            "OfficePhone": {
+                                "@Number": ""
+                            }
+                        },
+                        "DeclaredIncome": {}
+                    }
+                ],
+                "CompanyFinancials": [
+                    {
+                        "@UniqueID": "Family_8313292",
+                        "BalanceSheet": {
+                            "@NetAssets": 0,
+                            "Assets": {
+                                "@Cash": 0,
+                                "@Intangibles": 0,
+                                "@TangibleAssets": 0,
+                                "@TotalAssets": 0,
+                                "@TotalCurrentAssets": 0
+                            },
+                            "Liabilities": {
+                                "@TotalCurrentLiabilities": 0,
+                                "@TotalLiabilities": 0
+                            }
+                        },
+                        "ProfitAndLoss": {
+                            "@TotalExpenses": 0
+                        }
+                    }
+                ],
+                "LoanDetails": [
+                    {
+                        "@AmountRequested": 259600,
+                        "@LoanType": "Term Loan",
+                        "@LVR": 0,
+                        "@Secured": "Yes",
+                        "@TaxDeductible": "No",
+                        "Borrowers": {},
+                        "FeaturesSelected": {
+                            "@ChequeBook": "No",
+                            "@CreditCard": "No",
+                            "@RateLock": "No",
+                            "@Redraw": "No"
+                        },
+                        "ProposedRepayment": {
+                            "RegularRepayment": [
+                                {
+                                    "@Frequency": "Monthly"
+                                }
+                            ]
+                        },
+                        "Term": {
+                            "@PaymentType": "Principal and Interest",
+                            "@TotalTermType": "Total Term",
+                            "@TotalTermUnits": "Years"
+                        }
+                    }
+                ],
+                "Overview": {
+                    "@ApplicationType": "Loan",
+                    "@BrokerApplicationReferenceNumber": "9549",
+                    "@IsBridgingFinance": "No"
+                },
+                "SalesChannel": {
+                    "@Type": "Mortgage Broker",
+                    "Aggregator": {
+                        "@ABN": "67632405504",
+                        "@UniqueID": "Aggregator_2",
+                        "Contact": {
+                            "OfficePhone": {
+                                "@Number": "1800 763 486 (free call)"
+                            }
+                        }
+                    },
+                    "Company": {
+                        "@ABN": "19619419028",
+                        "@CompanyName": "Nodifi Pty Ltd",
+                        "@LicenceNumber": ""
+                    },
+                    "LoanWriter": {
+                        "@FirstName": "Chris",
+                        "@NameTitle": "Mr",
+                        "@Surname": "Sims",
+                        "@UniqueID": "Family_4337445",
+                        "Contact": {
+                            "@Email": "chris.sims@nodifi.com.au",
+                            "@x_Address": "Address_3247730",
+                            "Fax": {},
+                            "Mobile": {
+                                "@Number": "0419812851"
+                            },
+                            "OfficePhone": {}
+                        }
+                    }
+                },
+                "Summary": {
+                    "LoanToValuationRatio": {}
+                }
+            },
+            "NeedsAnalysis": {}
+        },
+        "Instructions": {
+            "ApplicationInstructions": {
+                "Submit": {
+                    "@AssessmentType": "Full"
+                }
+            }
+        },
+        "Publisher": {},
+        "Recipient": [
+            {}
+        ],
+        "SchemaVersion": {
+            "@LIXITransactionType": "CAL",
+            "@LIXIVersion": "2.6.35"
+        }
+    }
+}

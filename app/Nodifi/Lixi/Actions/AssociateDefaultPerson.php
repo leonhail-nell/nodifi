@@ -16,6 +16,10 @@ class AssociateDefaultPerson extends LixiAction
             return;
         }
 
+        if (! empty($this->getPackage()->application()->companyApplicant)) {
+            return;
+        }
+
         tap($this->getApplication()->people()->create([
             'kind_id' => PersonKind::individual()->value,
         ]), function (Person $person) {
