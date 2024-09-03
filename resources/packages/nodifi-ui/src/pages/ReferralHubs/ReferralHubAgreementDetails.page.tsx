@@ -1,22 +1,54 @@
 import {
   AgreementDetails,
   AgreementStatusChip,
+  DeleteDialog,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageLoader,
   PageTitle,
+  ReferralHubFees,
 } from '@/components';
-import { useGetOwnedReferralHubAgreement } from '@/hooks';
-import { Box, Chip, Stack, Typography } from '@mui/material';
+import { Modal } from '@/constants';
+import { useGetOwnedReferralHubAgreement, useModal, useTerminateAgreement } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { EnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
+import { LoadingButton } from '@mui/lab';
+import { Box, Button, Chip, Stack, Typography } from '@mui/material';
+import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const ReferralHubAgreementDetails = () => {
   const { id } = useParams();
+  const { addNotification } = useNotifications();
   const { data, isFetching } = useGetOwnedReferralHubAgreement(id, { useErrorBoundary: true });
+  const { mutate: terminateAgreement, isLoading: terminating } = useTerminateAgreement();
 
   const navigate = useNavigate();
+
+  const [setOpen, setClose, isOpen] = useModal(Modal.TerminateAgreementDialog);
+
+  const handleTerminate = useCallback(() => {
+    setClose();
+    terminateAgreement(
+      {
+        id: id,
+      },
+      {
+        onSuccess: () =>
+          addNotification({
+            description: 'Terminated!',
+            severity: 'success',
+          }),
+        onError: () =>
+          addNotification({
+            title: 'Unable to Terminate',
+            severity: 'error',
+          }),
+      }
+    );
+  }, [setClose, terminateAgreement, addNotification, id]);
 
   if (isFetching) {
     return <PageLoader isLoading />;
@@ -34,7 +66,7 @@ export const ReferralHubAgreementDetails = () => {
           spacing={1}
         >
           <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
-          {data?.agreement?.executedAt && <AgreementStatusChip />}
+          {data?.agreement?.executedAt && <AgreementStatusChip agreementStatus={data.agreement.status} />}
         </Stack>
         <PageTitle title="Manage Referral Agreement" subtitle={data?.hub.name} />
       </PageHeader>
@@ -55,6 +87,28 @@ export const ReferralHubAgreementDetails = () => {
             </Stack>
           </Stack>
         </Stack>
+
+        {data?.agreement?.status === EnumsReferralHubsReferralHubAgreementStatus.AgreementActive ? (
+          <Stack
+            alignItems={'end'}
+            bgcolor={(theme) => theme.palette.grey['100']}
+            borderRadius={0.5}
+            padding={1.5}
+            spacing={0.5}
+          >
+            <Button variant={'contained'} onClick={() => navigate(`../${id}/agreement-update`)}>
+              Change Agreement
+            </Button>
+          </Stack>
+        ) : null}
+
+        {data?.agreement?.fees && (
+          <Stack spacing={1} my={2}>
+            <Typography variant={'h4'}>Referral Fees Paid</Typography>
+            <ReferralHubFees fees={data.agreement.fees} />
+          </Stack>
+        )}
+
         <Stack spacing={1} my={2}>
           <Typography variant={'h4'}>{data?.terms.name}</Typography>
           <Box
@@ -113,6 +167,30 @@ export const ReferralHubAgreementDetails = () => {
             executedAt={data?.agreement?.executedAt}
           />
         </Stack>
+
+        {data?.agreement?.status === EnumsReferralHubsReferralHubAgreementStatus.AgreementActive ? (
+          <Stack justifyContent={'center'} alignItems={'end'}>
+            <LoadingButton variant={'contained'} color={'error'} loading={terminating} onClick={setOpen}>
+              Terminate Agreement
+            </LoadingButton>
+          </Stack>
+        ) : null}
+
+        <DeleteDialog
+          title={'Terminate Agreement?'}
+          primaryActionText={'Terminate Agreement'}
+          onCancel={setClose}
+          onClose={setClose}
+          onDelete={handleTerminate}
+          open={isOpen}
+        >
+          <Stack spacing={2}>
+            <Typography>
+              The agreement partner will be notified of the agreement termination and will be unable to be send/receive
+              referrals.
+            </Typography>
+          </Stack>
+        </DeleteDialog>
       </PageContent>
     </PageContainer>
   );

@@ -6,6 +6,7 @@ export * from './useGetReferralHub';
 export * from './useGetReferralHubAgreement';
 export * from './useGetReferralHubs';
 export * from './useSendAgreementApproval';
+export * from './useTerminateAgreement';
 export * from './useToggleAvailability';
 export * from './useUpdateOwnedReferralHub';
 export * from './useUpdateOwnedReferralHubAgreement';

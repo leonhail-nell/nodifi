@@ -38,4 +38,5 @@ export const Modal = {
   EnablementChangeApplicationStatusDialog: 'enablement-change-application-status-dialog',
   EditLoanDetailsDrawer: 'edit-loan-details-drawer',
   ReferralHubAgreementUpdateDialog: 'referral-hub-agreement-update-dialog',
+  TerminateAgreementDialog: 'terminate-agreement-dialog',
 } as const;

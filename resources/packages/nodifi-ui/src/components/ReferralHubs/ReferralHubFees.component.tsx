@@ -5,8 +5,8 @@ import { Divider, Stack, Typography } from '@mui/material';
 export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.ReferralFees.ReferralFeeData[] }) => {
   return (
     <LayoutGrid spacing={4} breakPoints={{ xs: 12, sm: 6, xl: 4 }} width={'100%'}>
-      {fees?.map((fee) => (
-        <Stack spacing={1}>
+      {fees?.map((fee, index) => (
+        <Stack spacing={1} key={index}>
           <Typography variant={'h6'}>{fee.loanType}</Typography>
           <Divider />
 
@@ -17,9 +17,9 @@ export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.Referra
           )}
 
           <Stack spacing={1}>
-            {fee.fees.map((tier) =>
+            {fee.fees.map((tier, index) =>
               isFlatFeeData(tier) ? (
-                <LayoutGrid spacing={4} width={'100%'}>
+                <LayoutGrid spacing={4} width={'100%'} key={`flat-${index}`}>
                   <LayoutGridItem breakPoints={{ xs: 7 }}>
                     <Typography variant={'body2'}>
                       {formatCurrency(tier.minimumNaf?.value, 0)}
@@ -33,7 +33,7 @@ export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.Referra
                   </LayoutGridItem>
                 </LayoutGrid>
               ) : (
-                <LayoutGrid breakPoints={{ xs: 6 }}>
+                <LayoutGrid breakPoints={{ xs: 6 }} key={`percentage-${index}`}>
                   <Typography variant={'body2'}>
                     {tier.amount}% of upfront revenue {tier.maximum && `up to ${formatCurrency(tier.maximum.value, 0)}`}
                   </Typography>
