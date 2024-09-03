@@ -10,6 +10,7 @@ use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
 use App\Nodifi\Support\PartTree\PartTree;
+use Str;
 
 class CreditPaperDocument implements CanGeneratePdf, Document
 {
@@ -50,10 +51,10 @@ class CreditPaperDocument implements CanGeneratePdf, Document
     public function name(): string
     {
         return sprintf(
-            'Credit Paper (%s) - %s - %s',
+            '%s - %s - %s',
+            Str::of($this->application->applicationName())->limit(64, ''),
+            Str::of($this->creditPaper->name)->trim('\n\r\t\v\0.')->limit(64, ''),
             $this->creditPaper->id,
-            $this->application->applicationName(),
-            trim($this->creditPaper->name, "\n\r\t\v\0."),
         );
     }
 
