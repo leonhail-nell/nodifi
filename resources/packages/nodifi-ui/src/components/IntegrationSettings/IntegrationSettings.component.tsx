@@ -7,19 +7,7 @@ import {
 import { IntegrationSettingsApplicationType, LenderLogosFromSlug, OtherLenderConnectorsLogo } from '@/constants';
 import { TypeOfIntegrationSettingsApplicationType } from '@/types';
 import { Check, Close, ErrorOutline } from '@mui/icons-material';
-import {
-  Alert,
-  AlertTitle,
-  Box,
-  Chip,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Alert, Box, Chip, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { isEmpty } from 'lodash';
 import { memo, useCallback } from 'react';
 
@@ -126,7 +114,7 @@ export const IntegrationSettings = ({
       </Stack>
       {errorMessage && (
         <Alert severity={'error'} icon={<ErrorOutline fontSize={'small'} />} sx={{ width: '100%' }}>
-          <AlertTitle>{errorMessage}</AlertTitle>
+          {errorMessage}
         </Alert>
       )}
       <Stack spacing={1}>

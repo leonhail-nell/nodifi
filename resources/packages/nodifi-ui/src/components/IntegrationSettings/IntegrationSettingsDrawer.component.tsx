@@ -33,6 +33,7 @@ export const IntegrationSettingsDrawer = ({
 
   const methods = useForm<IntegrationSettingSchemaType>({
     resolver: zodResolver(integrationSettingSchema),
+    shouldUnregister: true,
     defaultValues: {
       credentials: {},
     },
@@ -81,10 +82,6 @@ export const IntegrationSettingsDrawer = ({
         onError: (error) => {
           const message = getErrorMessage(error as IntegrationSettingsErrorRequest);
           setErrorMessage(message);
-          addNotification({
-            title: message,
-            severity: 'error',
-          });
         },
       }
     );
@@ -105,10 +102,6 @@ export const IntegrationSettingsDrawer = ({
           onError: (error) => {
             const message = getErrorMessage(error as IntegrationSettingsErrorRequest);
             setErrorMessage(message);
-            addNotification({
-              title: message,
-              severity: 'error',
-            });
           },
         }
       );
@@ -136,10 +129,6 @@ export const IntegrationSettingsDrawer = ({
           onError: (error) => {
             const message = getErrorMessage(error as IntegrationSettingsErrorRequest);
             setErrorMessage(message);
-            addNotification({
-              title: message,
-              severity: 'error',
-            });
           },
         }
       );

@@ -82,43 +82,46 @@ export const IntegrationTable = ({
           </Table>
         </CalculatorTableContainer>
       </Stack>
-      <Stack spacing={1}>
-        <Typography variant={'h4'}>Other Integrations</Typography>
-        <CalculatorTableContainer>
-          <Table data-testid={'other-lender-integration-table'} stickyHeader aria-label="sticky table">
-            <TableHead>
-              <TableRow>
-                <TableCell width={200}>Integration</TableCell>
-                <TableCell />
-                <TableCell width={120}>API Status</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {otherConnectorTypes?.map((lender) => (
-                <TableRow key={lender.id} onClick={() => onRowClick(lender)}>
-                  <TableCell>
-                    <Box
-                      component={'img'}
-                      maxWidth={100}
-                      maxHeight={25}
-                      sx={{ display: 'block' }}
-                      src={OtherLenderConnectorsLogo[lender.slug as KeyOfOtherLenderConnectorsLogo]}
-                    ></Box>
-                  </TableCell>
+
+      {!!otherConnectorTypes?.length && (
+        <Stack spacing={1}>
+          <Typography variant={'h4'}>Other Integrations</Typography>
+          <CalculatorTableContainer>
+            <Table data-testid={'other-lender-integration-table'} stickyHeader aria-label="sticky table">
+              <TableHead>
+                <TableRow>
+                  <TableCell width={200}>Integration</TableCell>
                   <TableCell />
-                  <TableCell>
-                    <Chip
-                      size="small"
-                      variant={activeConnectors?.includes(lender.slug) ? 'success' : 'error'}
-                      label={activeConnectors?.includes(lender.slug) ? 'Enabled' : 'Disabled'}
-                    />
-                  </TableCell>
+                  <TableCell width={120}>API Status</TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CalculatorTableContainer>
-      </Stack>
+              </TableHead>
+              <TableBody>
+                {otherConnectorTypes?.map((lender) => (
+                  <TableRow key={lender.id} onClick={() => onRowClick(lender)}>
+                    <TableCell>
+                      <Box
+                        component={'img'}
+                        maxWidth={100}
+                        maxHeight={25}
+                        sx={{ display: 'block' }}
+                        src={OtherLenderConnectorsLogo[lender.slug as KeyOfOtherLenderConnectorsLogo]}
+                      ></Box>
+                    </TableCell>
+                    <TableCell />
+                    <TableCell>
+                      <Chip
+                        size="small"
+                        variant={activeConnectors?.includes(lender.slug) ? 'success' : 'error'}
+                        label={activeConnectors?.includes(lender.slug) ? 'Enabled' : 'Disabled'}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CalculatorTableContainer>
+        </Stack>
+      )}
     </Stack>
   );
 };
