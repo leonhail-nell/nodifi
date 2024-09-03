@@ -212,7 +212,7 @@ describe(ExecuteReferralHubAgreement::class, function () {
                 expect($mailable)
                     ->referralHub->toBe($this->hub)
                     ->hasSubject('New Referral Agreement Accepted | Asset Finance Exchange')
-                    ->and($mailable)->assertSeeInHtml("Hi {$principal->first_name}.")
+                    ->and($mailable)->assertSeeInHtml("Hi {$principal->first_name},")
                     ->and($mailable)->assertSeeInHtml('You can view the details of the agreement within NodifiCRM.');
 
                 return $mailable->hasTo($principal->email, $principal->name);
