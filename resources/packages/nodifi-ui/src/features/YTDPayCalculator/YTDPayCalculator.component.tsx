@@ -1,6 +1,6 @@
-import { PageContainer, PageHeader, PageTitle, YTDPayCalculatorForm } from '@/components';
-import { ytdPayCalculatorHeader } from '@/constants';
-import { useYTDPayCalculator } from '@/hooks';
+import { NavigationBack, PageContainer, PageHeader, PageTitle, YTDPayCalculatorForm } from '@/components';
+import { NodifiIntegrations, ytdPayCalculatorHeader } from '@/constants';
+import { useEmbed, useYTDPayCalculator } from '@/hooks';
 import { YTDPayCalculatorFormSchema, type YTDPayCalculatorFormSchemaType } from '@/schemas';
 import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,9 +8,12 @@ import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow
 import { format, subYears } from 'date-fns';
 import { ReactElement, useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export const YTDPayCalculator = (): ReactElement => {
   const [ytdPayCalculatorForm, setYTDPayCalculatorForm] = useState<YTDPayCalculatorFormSchemaType>();
+  const { isContext } = useEmbed();
+  const navigate = useNavigate();
 
   const { data: ytdPayCalculatorData, isFetching: ytdPayCalculatorFetching } =
     useYTDPayCalculator(ytdPayCalculatorForm);
@@ -62,6 +65,11 @@ export const YTDPayCalculator = (): ReactElement => {
   return (
     <PageContainer size="md">
       <PageHeader>
+        <NavigationBack
+          label="Tools"
+          buttonProps={{ onClick: () => navigate('/tools') }}
+          hide={!isContext(NodifiIntegrations.mycrm)}
+        />
         <PageTitle title="Year to Date Pay Calculator" />
       </PageHeader>
 

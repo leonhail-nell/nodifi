@@ -2,19 +2,20 @@ import {
   EquifaxEnableIntegrationDrawer,
   EquifaxReportCards,
   EquifaxReportIndex,
+  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
 } from '@/components';
-import { EquifaxTabs, LenderResultsLogo, Modal } from '@/constants';
-import { useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
+import { EquifaxTabs, LenderResultsLogo, Modal, NodifiIntegrations } from '@/constants';
+import { useEmbed, useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EquifaxThemeProvider } from '@/themes';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { Box, Button, Stack, Tab, Typography } from '@mui/material';
 import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 export const EquifaxPage = () => {
   const location = useLocation();
@@ -25,6 +26,8 @@ export const EquifaxPage = () => {
   const enableEquifax = useEquifaxEnable();
   const canUseEquifax = useMemo(() => equifaxCheck?.enabled, [equifaxCheck?.enabled]);
   const { addNotification } = useNotifications();
+  const { isContext } = useEmbed();
+  const navigate = useNavigate();
 
   const handleSave = () => {
     enableEquifax.mutate(undefined, {
@@ -50,6 +53,11 @@ export const EquifaxPage = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
+        <NavigationBack
+          label="Tools"
+          buttonProps={{ onClick: () => navigate('/tools') }}
+          hide={!isContext(NodifiIntegrations.mycrm)}
+        />
         <PageTitle
           logo={{
             src: LenderResultsLogo.equifax,

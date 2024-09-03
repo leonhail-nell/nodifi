@@ -2,12 +2,15 @@ import { YTDPayCalculator } from '@/features';
 import { BaseProvider } from '@/providers';
 import { format, getYear, setDay, setMonth, setYear } from 'date-fns';
 import { HttpResponse, http } from 'msw';
+import { MemoryRouter } from 'react-router-dom';
 import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
 describe('YTDPayCalculator', () => {
   const WrappedComponent = () => (
     <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <YTDPayCalculator />
+      <MemoryRouter>
+        <YTDPayCalculator />
+      </MemoryRouter>
     </BaseProvider>
   );
 

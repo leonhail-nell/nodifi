@@ -1,4 +1,5 @@
 import {
+  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
@@ -6,12 +7,16 @@ import {
   PageTitleProps,
   WeightedAverageLeaseExpiryForm,
 } from '@/components';
-import { useWeightedAverageLeaseExpiryForm, useWeightedAverageLeaseExpiryFormExport } from '@/hooks';
+import { NodifiIntegrations } from '@/constants';
+import { useEmbed, useWeightedAverageLeaseExpiryForm, useWeightedAverageLeaseExpiryFormExport } from '@/hooks';
 import { useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export const WeightedAverageLeaseExpiry = () => {
   const { methods } = useWeightedAverageLeaseExpiryForm();
+  const { isContext } = useEmbed();
+  const navigate = useNavigate();
 
   const { getValues, handleSubmit } = methods;
 
@@ -32,6 +37,11 @@ export const WeightedAverageLeaseExpiry = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
+        <NavigationBack
+          label="Tools"
+          buttonProps={{ onClick: () => navigate('/tools') }}
+          hide={!isContext(NodifiIntegrations.mycrm)}
+        />
         <PageTitle title={'Weighted Average Lease Expiry'} actions={pageActions} />
       </PageHeader>
       <PageContent>

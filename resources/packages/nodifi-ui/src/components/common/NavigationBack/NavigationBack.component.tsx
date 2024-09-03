@@ -6,9 +6,12 @@ export interface NavigationBackProps extends StackProps {
   to?: To;
   label?: string;
   buttonProps?: ButtonProps;
+  hide?: boolean;
 }
 
-export const NavigationBack = ({ to, label, buttonProps, ...rest }: NavigationBackProps) => {
+export const NavigationBack = ({ to, label, buttonProps, hide = false, ...rest }: NavigationBackProps) => {
+  if (hide) return;
+
   if (!to) {
     return (
       <Stack direction={'row'} {...rest}>

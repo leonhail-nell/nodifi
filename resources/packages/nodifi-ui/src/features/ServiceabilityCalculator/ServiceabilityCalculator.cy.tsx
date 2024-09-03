@@ -2,11 +2,14 @@ import { ServiceabilityCalculator } from '@/features';
 import { BaseProvider } from '@/providers';
 import { LenderResultsDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
+import { MemoryRouter } from 'react-router-dom';
 
 describe('ServiceabilityCalculatorFormWrapper', () => {
   const WrappedComponent = () => (
     <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <ServiceabilityCalculator />
+      <MemoryRouter>
+        <ServiceabilityCalculator />
+      </MemoryRouter>
     </BaseProvider>
   );
 

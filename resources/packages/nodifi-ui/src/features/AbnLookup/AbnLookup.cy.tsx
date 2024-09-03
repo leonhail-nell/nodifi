@@ -2,11 +2,14 @@ import { AbnLookupFeature } from '@/features';
 import { BaseProvider } from '@/providers';
 import { BusinessEntityDataFactory, SearchResultsDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
+import { MemoryRouter } from 'react-router-dom';
 
 describe('AbnLookupFeature', () => {
   const WrappedComponent = () => (
     <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <AbnLookupFeature />
+      <MemoryRouter>
+        <AbnLookupFeature />
+      </MemoryRouter>
     </BaseProvider>
   );
 

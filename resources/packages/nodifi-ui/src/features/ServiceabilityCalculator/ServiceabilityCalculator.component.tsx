@@ -4,13 +4,15 @@ import {
   IncomeForm,
   LenderResults,
   MonthlyCommitmentForm,
+  NavigationBack,
   PageContainer,
   PageHeader,
   PageLoader,
   PageTitle,
 } from '@/components';
+import { NodifiIntegrations } from '@/constants';
 import { ServiceabilityCalculatorHandle, ServiceabilityCalculatorProps } from '@/features';
-import { useServiceabilityCalculator } from '@/hooks';
+import { useEmbed, useServiceabilityCalculator } from '@/hooks';
 import { serviceabilityCalculatorSchema } from '@/schemas';
 import {
   EnumsAuState,
@@ -24,6 +26,7 @@ import { Stack, Typography } from '@mui/material';
 import { debounce } from 'lodash';
 import { forwardRef, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandle, ServiceabilityCalculatorProps>(
   () => {
@@ -90,6 +93,9 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
       hasChange
     );
 
+    const { isContext } = useEmbed();
+    const navigate = useNavigate();
+
     useEffect(() => {
       setHasChange(false);
     }, [data, setHasChange]);
@@ -107,6 +113,11 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
     return (
       <PageContainer size={'lg'}>
         <PageHeader>
+          <NavigationBack
+            label="Tools"
+            buttonProps={{ onClick: () => navigate('/tools') }}
+            hide={!isContext(NodifiIntegrations.mycrm)}
+          />
           <PageTitle title="Servicing Calculator" />
         </PageHeader>
 
