@@ -400,8 +400,9 @@ class Loan extends Model
                 $this->actual_required_loan_amount,
                 $this->ppsr_fee_financed ? $this->actual_ppsr_fee : 0,
                 $this->risk_fee_financed ? $this->actual_risk_fee : 0,
-                $this->actual_broker_fee,
-                $this->actual_bank_fees,
+                $this->origination_fee_financed ? $this->actual_broker_fee : 0,
+                $this->bank_fees_financed ? $this->actual_bank_fees : 0,
+                $this->other_bank_fees_financed ? $this->actual_other_bank_fees : 0,
             ]) ?: null,
         );
     }
