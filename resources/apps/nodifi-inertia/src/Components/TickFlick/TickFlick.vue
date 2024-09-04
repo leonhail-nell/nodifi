@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { CustomerDetailsStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
-import { CustomerDetailsStepValidator } from '@/Constants';
+import { Title } from '@/Components/Common/Page';
+import { useEmbed } from '@/Composables';
+import { CustomerDetailsStepValidator, NodifiIntegrations } from '@/Constants';
 import type { TickFlickLoanTypeOption } from '@/Types';
 import { NodifiEnumValuesAppLoanType } from '@/Types';
 import { useForm } from '@inertiajs/vue3';
@@ -60,6 +62,7 @@ const selectedUser = ref<App.Data.UserData | App.Data.UserListData | undefined>(
 const selectedGroup = ref<App.Data.Groups.GroupData | App.Data.Groups.GroupListData | undefined>();
 const selectedLoanType = ref<TickFlickLoanTypeOption>();
 const confirmBusinessUse = ref(false);
+const embed = useEmbed();
 
 const isBusinessUse = computed(
   () =>
@@ -155,11 +158,27 @@ const stepper = useStepper({
     },
   },
 });
+
+function onBack() {
+  window.location.href = route('inertia.new-referral');
+}
 </script>
 
 <template>
   <div class="mx-auto mt-6 max-w-3xl p-6">
-    <div class="text-4xl font-bold text-neutral-800">New Tick’n’Flick</div>
+    <Title sub-page="New Tick’n’Flick">
+      <template #actions>
+        <Button
+          class="!ml-auto"
+          outline
+          plain
+          label="Back"
+          @click="onBack"
+          v-if="embed === NodifiIntegrations.salesforce"
+        />
+      </template>
+    </Title>
+
     <div class="mt-9 flex flex-col space-y-9">
       <Stepper :step="stepper.index.value">
         <Step>

@@ -45,6 +45,7 @@ use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IndexPageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\MarketplaceController;
+use App\Http\Controllers\Pages\NewReferralController;
 use App\Http\Controllers\Pages\NodifiToolsController;
 use App\Http\Controllers\Pages\PrivacyPolicyController;
 use App\Http\Controllers\Pages\PropertyDevelopmentFundingWorksheetController;
@@ -245,6 +246,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('property-development-funding-worksheet', PropertyDevelopmentFundingWorksheetController::class)->name('property-development-funding-worksheet');
             Route::get('weighted-average-lease-expiry', WeightedAverageLeaseExpiryController::class)->name('weighted-average-lease-expiry');
             Route::get('system-management/{path?}', SystemManagementController::class)->where('path', '.*')->name('system-management');
+            Route::get('new-referral', NewReferralController::class)->name('new-referral');
 
             // Download documents.
             Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)

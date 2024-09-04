@@ -14,6 +14,7 @@ export * from './exposedNodifiRoutes.routes';
 export * from './feasibility.routes';
 export * from './loaders';
 export * from './loginRoutes.routes';
+export * from './newReferralRoutes.routes';
 export * from './nodifiTools.routes';
 export * from './quotes.routes';
 export * from './scenarios.routes';

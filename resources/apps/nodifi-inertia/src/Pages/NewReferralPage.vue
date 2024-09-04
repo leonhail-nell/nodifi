@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import { ReactWrapper } from '@/Components';
+import { Head } from '@inertiajs/vue3';
+import { NewReferral } from 'nodifi-ui';
+
+defineProps<{
+  nodifiCloudAccessToken: string;
+}>();
+</script>
+
+<template>
+  <Head title="New Referral" />
+
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="NewReferral" :router="true" />
+</template>

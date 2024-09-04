@@ -15,6 +15,7 @@ export * from './Expenses';
 export * from './FinancialScorecard';
 export * from './GlassGuide';
 export * from './ListDocuments';
+export * from './NewReferral';
 export * from './NodifiTools';
 export * from './PreferencesAndPriorities';
 export * from './PropertyDevelopmentFundingWorksheet';

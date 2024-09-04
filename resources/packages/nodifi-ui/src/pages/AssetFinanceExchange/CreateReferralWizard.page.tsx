@@ -1,13 +1,15 @@
 import {
   CreateReferralForm,
   CreateReferralSummaryForm,
+  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitleWithIcon,
 } from '@/components';
-import { useCreateReferral, useGetReferralHubs, useStepper } from '@/hooks';
+import { NodifiIntegrations } from '@/constants';
+import { useCreateReferral, useEmbed, useGetReferralHubs, useStepper } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CreateReferralWizardSchemaType, createReferralWizardSchema } from '@/schemas';
 import {
@@ -20,12 +22,15 @@ import { ChevronLeft, ChevronRight, ForwardToInbox, Send } from '@mui/icons-mate
 import { t } from 'i18next';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export const CreateReferralWizard = () => {
   const createReferral = useCreateReferral();
   const { addNotification } = useNotifications();
   const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
   const { items: referralHubs } = useGetReferralHubs({ perPage: 6, hasAgreement: true, loanType });
+  const navigate = useNavigate();
+  const { isContext } = useEmbed();
 
   const methods = useForm<CreateReferralWizardSchemaType>({
     defaultValues: {
@@ -168,6 +173,9 @@ export const CreateReferralWizard = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
+        {isContext(NodifiIntegrations.salesforce) && (
+          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
+        )}
         <PageTitleWithIcon title={'New Referral'} icon={ForwardToInbox} />
       </PageHeader>
 
