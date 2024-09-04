@@ -108,4 +108,110 @@ describe('Create individual applicant engagement', function () {
 
         expect($application->fresh())->source_external_reference->toBe('Engagement-1234-AssetFinance');
     });
+
+    it('transforms a sole trader application to create engagement request', function () {
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->withSoleTraderLead()->create([
+            'id' => '950197358750326784',
+            'guid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
+        ]);
+
+        expect(CreateIndividualAssetFinanceEngagement::fromApplication($application)->defaultBody())
+            ->toMatchArray([
+                'Title' => 'Commercial - Sole Trader - Asset Finance',
+                'NodifiApplicationId' => '950197358750326784',
+                'NodifiApplicationGuid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
+                'ContactGroup' => [
+                    'Persons' => [
+                        [
+                            'Email' => 'johnsmith@emailaddress.com',
+                            'Gender' => 'Unknown',
+                            'Firstname' => 'Jane',
+                            'LastName' => 'Smith',
+                            'MobilePhone' => '0413688492',
+                            'PreferredName' => 'Jane Smith',
+                            'DateOfBirth' => '1970-01-01',
+                            'Title' => '',
+                        ],
+                    ],
+                ],
+            ]);
+    });
+
+    it('creates an individual engagement (sole trader) in mycrm', function () {
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            CreateIndividualAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
+        ]);
+
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withSoleTraderLead()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
+
+        $response = MyCRMConnector::onBehalfOfUser('2435409')
+            ->engagement()
+            ->createIndividual($application);
+
+        expect($response)->ok()->toBeTrue();
+
+        expect($response->json())
+            ->engagementId->toBe(3706)
+            ->contactGroup->familyId->toBe(7809825)
+            ->contactGroup->persons->{0}->clientId->toBe(9613827);
+    });
+
+    it('transforms a PAYG chattel mortgage application to create engagement request', function () {
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->withPAYGChattelMortgageLead()->create([
+            'id' => '217478947179565056',
+            'guid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
+        ]);
+
+        expect(CreateIndividualAssetFinanceEngagement::fromApplication($application)->defaultBody())
+            ->toMatchArray([
+                'Title' => 'Commercial - PAYG Chattel Mortgage - Asset Finance',
+                'NodifiApplicationId' => '217478947179565056',
+                'NodifiApplicationGuid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
+                'ContactGroup' => [
+                    'Persons' => [
+                        [
+                            'Email' => 'mickeymousehere@disneytest.com',
+                            'Gender' => 'Unknown',
+                            'Firstname' => 'Mickey',
+                            'LastName' => 'Mouse',
+                            'MobilePhone' => '0412345678',
+                            'PreferredName' => 'Mickey Mouse',
+                            'DateOfBirth' => '1970-01-01',
+                            'Title' => '',
+                        ],
+                    ],
+                ],
+            ]);
+    });
+
+    it('creates an individual engagement (PAYG chattel mortgage) in mycrm', function () {
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            CreateIndividualAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
+        ]);
+
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withPAYGChattelMortgageLead()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
+
+        $response = MyCRMConnector::onBehalfOfUser('2435409')
+            ->engagement()
+            ->createIndividual($application);
+
+        expect($response)->ok()->toBeTrue();
+
+        expect($response->json())
+            ->engagementId->toBe(3706)
+            ->contactGroup->familyId->toBe(7809825)
+            ->contactGroup->persons->{0}->clientId->toBe(9613827);
+    });
 });

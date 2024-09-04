@@ -61,7 +61,7 @@ class CreateEngagementForApplication implements ShouldQueue
         $connector = MyCRMConnector::onBehalfOfUser($this->fetchContactReference());
 
         $response = match (true) {
-            $this->application->isConsumer() => $connector->engagement()->createIndividual($this->application),
+            ($this->application->isConsumer() || $this->application->isCommercialIndividual()) => $connector->engagement()->createIndividual($this->application),
             $this->application->isCommercial() => $connector->engagement()->createEntity($this->application),
             default => throw new RuntimeException("Unable to determine asset finance engagement type for {$this->application->guid}")
         };

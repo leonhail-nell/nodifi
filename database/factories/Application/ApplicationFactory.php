@@ -1831,4 +1831,22 @@ class ApplicationFactory extends Factory
             );
         });
     }
+
+    public function withSoleTraderLead(array $attributes = [])
+    {
+        return $this->afterCreating(function (Application $application) use ($attributes) {
+            $application->lead()->save(
+                Lead::factory()->commercialSoleTrader($attributes)->make()
+            );
+        });
+    }
+
+    public function withPAYGChattelMortgageLead(array $attributes = [])
+    {
+        return $this->afterCreating(function (Application $application) use ($attributes) {
+            $application->lead()->save(
+                Lead::factory()->commercialPAYGChattelMortage($attributes)->make()
+            );
+        });
+    }
 }

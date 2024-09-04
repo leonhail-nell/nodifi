@@ -212,4 +212,32 @@ class LeadFactory extends Factory
             }
         });
     }
+
+    public function commercialSoleTrader(array $attributes = [])
+    {
+        return $this->state(array_merge([
+            'application_type' => ApplicationType::commercialSoleTrader()->value,
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'person_1_first_name' => 'Jane',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'Smith',
+            'person_1_email' => 'johnsmith@emailaddress.com',
+            'person_1_mobile' => '0413688492',
+        ], $attributes));
+    }
+
+    public function commercialPAYGChattelMortage(array $attributes = [])
+    {
+        return $this->state(array_merge([
+            'application_type' => ApplicationType::commercialPAYGChattelMortgage()->value,
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'person_1_first_name' => 'Mickey',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'Mouse',
+            'person_1_email' => 'mickeymousehere@disneytest.com',
+            'person_1_mobile' => '0412345678',
+        ], $attributes));
+    }
 }

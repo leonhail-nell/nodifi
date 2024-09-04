@@ -1334,7 +1334,7 @@ class Application extends Model
 
     public function isCommercialIndividual(): bool
     {
-        return in_array($this->calculation->application_type, [
+        return in_array($this->calculation?->application_type ?: $this->type, [
             ApplicationType::commercialSoleTrader(),
             ApplicationType::commercialPAYGChattelMortgage(),
         ]);
