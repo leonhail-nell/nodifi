@@ -10,6 +10,7 @@ use App\Models\Application as Models;
 use App\Models\Application\Lender;
 use App\Nova\Resource;
 use App\Rules\Abn;
+use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
@@ -18,6 +19,7 @@ use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Http\Requests\UpdateResourceRequest;
+use Laravel\Nova\Panel;
 
 class Group extends Resource
 {
@@ -81,16 +83,25 @@ class Group extends Resource
 
             Email::make('Email'),
 
-            ...collect(range(0, 5))
-                ->map(function (int $index) {
-                    return Text::make(name: sprintf('Top Lender %d', $index + 1), resolveCallback: $this->getTopLenderByIndex($index))
-                        ->hideFromIndex()
-                        ->suggestions(Lender::pluck('name')->all())
-                        ->displayUsing($this->getTopLenderByIndex($index))
-                        ->fillUsing(function (UpdateResourceRequest $request, Models\Group $group, string $attribute) use ($index) {
-                            $group->settings->lenders->topSix[$index] = $request->request->get($attribute);
-                        });
-                }),
+            Panel::make('Settings', [
+                Boolean::make(
+                    name: 'Should Create Engagement?',
+                    resolveCallback: function (?string $value, Models\Group $group, string $attribute) {
+                        return $group->settings->shouldCreateEngagement;
+                    }
+                )
+                    ->hideFromIndex()
+                    ->fillUsing($this->storeShouldCreateEngagement()),
+
+                ...collect(range(0, 5))
+                    ->map(function (int $index) {
+                        return Text::make(name: sprintf('Top Lender %d', $index + 1), resolveCallback: $this->getTopLenderByIndex($index))
+                            ->hideFromIndex()
+                            ->suggestions(Lender::pluck('name')->all())
+                            ->displayUsing($this->getTopLenderByIndex($index))
+                            ->fillUsing($this->storeTopLenderByIndex($index));
+                    }),
+            ]),
 
             HasMany::make('Users'),
         ];
@@ -132,6 +143,20 @@ class Group extends Resource
     {
         return function (?string $value, Models\Group $group, string $attribute) use ($index) {
             return $group->settings->lenders->topSix[$index] ?? null;
+        };
+    }
+
+    private function storeTopLenderByIndex(int $index): callable
+    {
+        return function (UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) use ($index): mixed {
+            $group->settings->lenders->topSix[$index] = $request->request->get($attribute);
+        };
+    }
+
+    private function storeShouldCreateEngagement(): callable
+    {
+        return function (UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
+            $group->settings->shouldCreateEngagement = $request->boolean($attribute);
         };
     }
 }

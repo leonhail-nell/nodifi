@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Http\Middleware\PreventAccessFromTenantDomains;
+use App\Http\Middleware\RedirectTenantNovaLoginToAppLogin;
 use App\Nova\Dashboards\Main;
 use App\Nova\Resources\Central\Lender;
 use App\Nova\Resources\Central\Tenant;
@@ -18,7 +19,7 @@ use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
 use Laravel\Nova\Nova;
 use Laravel\Nova\NovaApplicationServiceProvider;
-use Route;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Visanduma\NovaTwoFactor\NovaTwoFactor;
 
 class NovaServiceProvider extends NovaApplicationServiceProvider
@@ -100,12 +101,8 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function routes(): void
     {
         Nova::routes()
-            ->withAuthenticationRoutes([PreventAccessFromTenantDomains::class, 'universal', 'web', 'nova'])
+            ->withAuthenticationRoutes([InitializeTenancyByDomain::class, RedirectTenantNovaLoginToAppLogin::class, PreventAccessFromTenantDomains::class, 'universal', 'web', 'nova'])
             ->register();
-
-        // Ordering is important here as this route will supersede the existing Nova login routes defined
-        // in the above statement.
-        Route::permanentRedirect('/admin/login', '/login');
     }
 
     /**

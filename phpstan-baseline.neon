@@ -9375,7 +9375,6 @@ parameters:
 			count: 1
 			path: app/Models/Application/Loan.php
 
-	
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
@@ -28125,11 +28124,6 @@ parameters:
 			message: "#^PHPDoc tag @param references unknown parameter\\: \\$requests$#"
 			count: 1
 			path: app/Nova/Resources/Tenant/Application.php
-
-		-
-			message: "#^Parameter \\#1 \\$fillCallback of method Laravel\\\\Nova\\\\Fields\\\\Field\\:\\:fillUsing\\(\\) expects callable\\(Laravel\\\\Nova\\\\Http\\\\Requests\\\\NovaRequest, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Laravel\\\\Nova\\\\Support\\\\Fluent, string, string\\)\\: mixed, Closure\\(Laravel\\\\Nova\\\\Http\\\\Requests\\\\UpdateResourceRequest, App\\\\Models\\\\Application\\\\Group, string\\)\\: void given\\.$#"
-			count: 1
-			path: app/Nova/Resources/Tenant/Group.php
 
 		-
 			message: "#^PHPDoc tag @param references unknown parameter\\: \\$requests$#"
