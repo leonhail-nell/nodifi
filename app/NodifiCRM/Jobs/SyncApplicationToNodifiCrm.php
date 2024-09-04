@@ -117,7 +117,7 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'COG_Record_ID__c' => '',
             'Customer_Rate__c' => $this->application->loan?->actual_customer_rate,
             'Establishment_Fee__c' => $this->application->loan?->actual_bank_fees,
-            'Establishment_Fee_Financed__c' => $this->application->loan?->actual_bank_fees ?: false,
+            'Establishment_Fee_Financed__c' => $this->application->loan?->bank_fees_financed ?: false,
             'Finance_for_Business_Purposes__c' => YesNo::tryFromNull($this->application->loan?->finance_for_business_purposes)?->toBoolean(),
             'Lender__c' => $this->application->loan?->actualLender?->name,
             'TRO_Lender_Rebate_inc_GST__c' => $this->application->loan?->actual_lender_rebate,
