@@ -96,6 +96,11 @@ class ReferralHub extends Model
         );
     }
 
+    public function scopeOnlyEnterpriseAccessible(Builder $query): void
+    {
+        $query->where('only_enterprise_accessible', true);
+    }
+
     public function scopeWithActiveAgreementForGroup(Builder $query, Group $group): void
     {
         $query->whereHas('agreements', function (Builder $query) use ($group) {

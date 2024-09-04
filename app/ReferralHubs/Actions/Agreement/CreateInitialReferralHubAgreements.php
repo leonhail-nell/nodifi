@@ -8,6 +8,8 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
+use App\User;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use RuntimeException;
 
@@ -21,9 +23,27 @@ class CreateInitialReferralHubAgreements
             return;
         }
 
-        $hubs = ReferralHub::automaticallyCreateDefaultAgreement()->get();
+        $this->createDefaultAgreements(
+            ReferralHub::automaticallyCreateDefaultAgreement()->get(),
+            $group,
+            $executor
+        );
 
-        $hubs->each(function (ReferralHub $hub) use ($executor, $group) {
+        $this->createDefaultAgreements(
+            ReferralHub::onlyEnterpriseAccessible()
+                ->forEnterpriseId($group)
+                ->get(),
+            $group,
+            $executor
+        );
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\ReferralHub>  $referralHubs
+     */
+    private function createDefaultAgreements(Collection $referralHubs, Group $group, User $executor): void
+    {
+        $referralHubs->each(function (ReferralHub $hub) use ($executor, $group) {
             // Only a single agreement can exist between a default referral hub and a group at any one time.
             throw_if(
                 ReferralHubAgreement::forHubAndGroup($hub, $group)->exists(),
