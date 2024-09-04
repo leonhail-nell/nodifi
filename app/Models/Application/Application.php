@@ -1305,9 +1305,15 @@ class Application extends Model
             ->fetchOpportunityById($this->getActiveAssisterSubmission()?->external_data['sf-opportunity']);
     }
 
-    public function ownerNotificationEmail(): string
+    public function ownerNotificationEmail(): array
     {
-        return $this->target?->isAssister() ? data_get($this->opportunityOwner(), '0.Owner.Email') : $this->owner?->email;
+        $emails = [$this->owner?->email];
+
+        if ($this->target?->isAssister()) {
+            array_push($emails, data_get($this->opportunityOwner(), '0.Owner.Email'));
+        }
+
+        return array_filter($emails);
     }
 
     public function getActiveAssisterSubmission(): ?AssisterSubmission

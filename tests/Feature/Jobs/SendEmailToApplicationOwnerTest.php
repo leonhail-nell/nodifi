@@ -52,7 +52,7 @@ it('will send notification to app owner if target is null', function () {
     });
 });
 
-it('will send notification to sf app owner if target is assister', function () {
+it('will send notification to sf app owner and app owner if target is assister', function () {
     $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
     Mail::fake();
@@ -67,13 +67,17 @@ it('will send notification to sf app owner if target is assister', function () {
         ->withSetOpportunityIdActiveAssisterSubmissions()
         ->create();
 
+    $application->owner->update([
+        'email' => 'cherry.on.top@test.com',
+    ]);
+
     SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
     $applicantName = $application->getPrimaryPerson()->name();
     $authUser = Auth::user();
 
     Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application, $applicantName, $authUser) {
-        return $mail->hasTo('Oppowner@pgatest.com')
+        return $mail->hasTo(['cherry.on.top@test.com', 'Oppowner@pgatest.com'])
         && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
         && $mail->data->body['name'] === $applicantName
             && $mail->data->body['username'] === $authUser->username
