@@ -112,20 +112,13 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
     {
         $application = $this->data();
 
-        $accommodationPayedByPartner = 0;
-        $livingExpensesPayedByPartner = 0;
-
         $applicantEmployerDetails = $this->getApplicantEmployerDetails($this->applicants, $this->enums);
 
         $livingExpensesDetails = $this->getLivingExpensesDetails($this->expenses, $this->enums);
         $accomodationExpensesDetails = $this->getAccommodationExpensesDetails($this->liabilities, $this->enums);
+        $expensePercentage = $this->getExpensePercentage($application->getNonBorrower());
 
-        $primaryApplicantExp = $this->primaryApplicant->expenses()->first();
         $primaryApplicantInc = $this->primaryApplicant->incomes()->first();
-
-        $accommodationPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_accommodations_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_accommodations_payed_by_partner : 0;
-
-        $livingExpensesPayedByPartner = (! empty($primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner)) ? $primaryApplicantExp->lender_now_finance_living_expenses_payed_by_partner : 0;
 
         $termsAndConditions = $this->commit(
             $application,
@@ -137,8 +130,8 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             'customer_id' => (string) $this->customerId,
             'hash' => (string) $this->hash,
             'partner_employed' => (data_get($primaryApplicantInc, 'lender_now_finance_partner_employed') == 'Yes') ? 1 : 0,
-            'accommodations_payed_by_partner' => $accommodationPayedByPartner,
-            'living_expenses_payed_by_partner' => $livingExpensesPayedByPartner,
+            'accommodations_payed_by_partner' => $expensePercentage['lender_now_finance_accommodations_payed_by_partner'],
+            'living_expenses_payed_by_partner' => $expensePercentage['lender_now_finance_living_expenses_payed_by_partner'],
         ], $termsAndConditions);
     }
 

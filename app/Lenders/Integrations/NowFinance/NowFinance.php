@@ -228,7 +228,7 @@ trait NowFinance
 
         $monthlyRentalExpenses = (int) ceil($expenses
             ->filter(fn ($expense) => in_array($expense->kind->name, $enums['monthly_rental_repayments']))
-            ->sum('shared_payment_amount'));
+            ->sum('payment_amount'));
 
         return $livingExpenses->merge(['monthly_rental_repayments' => $monthlyRentalExpenses])->toArray();
     }
@@ -345,6 +345,19 @@ trait NowFinance
         }
 
         return [];
+    }
+
+    public function getExpensePercentage($nonBorrowingSpouse)
+    {
+        $nonBorrowingSpouseExp = $nonBorrowingSpouse->expenses()
+            ->whereNotNull('lender_now_finance_accommodations_payed_by_partner')
+            ->orWhereNotNull('lender_now_finance_living_expenses_payed_by_partner')
+            ->first();
+
+        return [
+            'lender_now_finance_accommodations_payed_by_partner' => $nonBorrowingSpouseExp?->lender_now_finance_accommodations_payed_by_partner ?? 0,
+            'lender_now_finance_living_expenses_payed_by_partner' => $nonBorrowingSpouseExp?->lender_now_finance_living_expenses_payed_by_partner ?? 0,
+        ];
     }
 
     private function getSharedLivingExpenseAmount($sharedCount, $sumLivingExpenses): int

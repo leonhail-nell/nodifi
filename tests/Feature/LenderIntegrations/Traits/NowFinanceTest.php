@@ -754,7 +754,7 @@ it('correctly gets the shared amount for living expenses', function () {
         'residence_cost' => 100,
         'transport_insurance' => 50,
         'other_living_expenses' => 200,
-        'monthly_rental_repayments' => 400,
+        'monthly_rental_repayments' => 800,
     ]);
 });
 
@@ -857,7 +857,7 @@ it('correctly correctly round up the amount for living expenses', function () {
         'residence_cost' => 264,
         'transport_insurance' => 250,
         'other_living_expenses' => 159,
-        'monthly_rental_repayments' => 400,
+        'monthly_rental_repayments' => 800,
     ]);
 });
 
@@ -911,6 +911,51 @@ it('correctly combine debt details for 2 persons to be paid out', function () {
             'debt_payee_4' => 'Credit Card',
             'debt_amount_4' => '5432.00',
         ]);
+});
+
+it('returns full amount of monthly_rental_repayments', function () {
+    $application = Application::factory()->consumerNonBorrowingSpouse()->create();
+
+    $application->expenses()->save(
+        $rentalExpense = Expense::factory()->renterAgent()->create([
+            'payment_amount' => 800,
+        ])
+    );
+
+    $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
+
+    expect($expense)->toEqualCanonicalizing([
+        'general_wellbeing' => 150,
+        'residence_cost' => 100,
+        'transport_insurance' => 50,
+        'other_living_expenses' => 200,
+        'monthly_rental_repayments' => 800,
+    ]);
+});
+
+it('returns lender percentage from non borrower spouse expense', function () {
+    $application = Application::factory()->consumerNonBorrowingSpouse()->create();
+    $application->expenses()->delete();
+
+    $application->expenses()->saveMany([
+        $unsecuredLoan = Expense::factory()->unsecuredPersonalLoan()->create([
+            'lender_now_finance_accommodations_payed_by_partner' => 50,
+            'lender_now_finance_living_expenses_payed_by_partner' => 50,
+        ]),
+        $renterAgent = Expense::factory()->renterAgent()->create([
+            'payment_amount' => 800,
+        ]),
+    ]);
+
+    $unsecuredLoan->people()->attach($application->getNonBorrower());
+    $renterAgent->people()->attach($application->primaryApplicant());
+
+    $percentage = $this->getExpensePercentage($application->getNonBorrower());
+
+    expect($percentage)->toEqualCanonicalizing([
+        'lender_now_finance_accommodations_payed_by_partner' => 50.0,
+        'lender_now_finance_living_expenses_payed_by_partner' => 50.0,
+    ]);
 });
 
 dataset('monthlyFrequencyValueProvider', function () {
