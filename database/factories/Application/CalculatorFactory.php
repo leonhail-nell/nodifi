@@ -325,7 +325,8 @@ class CalculatorFactory extends Factory
                 monthlyFee: '0.00',
                 brokerage: new FixedPayment(method: FinancialMethod::Dollar, amount: '2000.00', percentage: '0'),
                 itcApplies: false,
-                structuredPayments: []
+                structuredPayments: [],
+                regularRepaymentAdjustment: '0.00',
             ),
         ]);
     }
@@ -378,7 +379,8 @@ class CalculatorFactory extends Factory
                         'paymentAmount' => '1500.00',
                         'plusRegularPayment' => false,
                     ],
-                ]
+                ],
+                regularRepaymentAdjustment: '0.00',
             ),
         ]);
     }

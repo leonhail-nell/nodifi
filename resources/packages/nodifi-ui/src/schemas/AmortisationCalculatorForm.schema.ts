@@ -45,6 +45,7 @@ export const amortisationCalculatorFormSchema = z
       percentage: z.string(),
     }),
     itcApplies: z.boolean(),
+    regularRepaymentAdjustment: z.string(),
     structuredPayments: z.array(
       z.object({
         period: z.number(),

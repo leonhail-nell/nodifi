@@ -56,7 +56,9 @@ class InArrears extends Amortise
             principal: Money::make($principal),
             interest: Money::make($interest),
             runningBalance: $this->runningBalance->toMoney(),
-            amount: Money::make($principal->plus($interest)),
+            amount: Money::make(
+                $principal->plus($interest),
+            ),
         );
     }
 
@@ -75,9 +77,8 @@ class InArrears extends Amortise
             // Sometimes the balanced payment will result in an interest payment < 0, which we don't want to show
             interest: Money::max(Money::make(0), Money::make($interest)),
             runningBalance: $this->runningBalance->toMoney(),
-            amount: Money::make($principal
-                ->plus($interest)
-                ->plus($this->balloon->amount->getAmount())
+            amount: Money::make(
+                $principal->plus($interest)->plus($this->balloon->amount->getAmount())
             ),
         );
     }
@@ -95,7 +96,9 @@ class InArrears extends Amortise
             principal: Money::make($principal),
             interest: Money::make($interest),
             runningBalance: $this->runningBalance->toMoney(),
-            amount: Money::make($principal->plus($interest)),
+            amount: Money::make(
+                $principal->plus($interest),
+            ),
         );
     }
 }

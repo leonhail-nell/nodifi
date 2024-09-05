@@ -14,11 +14,18 @@ use MathPHP\NumericalAnalysis\RootFinding\NewtonsMethod;
 
 class BalancedAmortisationCalculator extends AmortisationCalculator
 {
-    public function __construct(public Input $input)
-    {
+    public function __construct(
+        public Input $input,
+        ?Money $balancedPayment = null,
+    ) {
+        // If the balanced payment is zero, we need to convert it to null so we balance the payments
+        if ($balancedPayment?->isZero()) {
+            $balancedPayment = null;
+        }
+
         parent::__construct(
             input: $this->input,
-            balancedPayment: $this->balancePayments(),
+            balancedPayment: $balancedPayment ?: $this->balancePayments(),
         );
 
         $this->balanceLastPayment();

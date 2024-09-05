@@ -368,6 +368,15 @@ describe(BalancedAmortisationCalculator::class, function () {
             )),
         )->effectiveRate->toFloat()->toBe(0.0971109);
     });
+
+    it('uses explicit balanced payment when provided', function () {
+        expect(new BalancedAmortisationCalculator(balancedAmortisationInput(
+            additionalPayments: collect([
+                new AdditionalPayment(1, today()->addMonth(), Money::make(2_000)),
+                new AdditionalPayment(3, today()->addMonths(3), Money::make(2_000), true),
+            ])
+        ), $payment = Money::make(1_184.89)))->balancedPayment->toEqual($payment);
+    });
 });
 
 function balancedAmortisationInput(

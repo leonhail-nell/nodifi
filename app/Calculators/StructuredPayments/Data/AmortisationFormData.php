@@ -45,6 +45,7 @@ class AmortisationFormData extends CalculatorInput
         public bool $itcApplies,
         /** @var \App\Calculators\StructuredPayments\Data\Input\ScheduledPayment[] */
         public array $structuredPayments,
+        public string $regularRepaymentAdjustment,
     ) {}
 
     public static function fromArray(array $input): static
@@ -81,6 +82,7 @@ class AmortisationFormData extends CalculatorInput
             brokerage: FixedPayment::fromArray($input['brokerage'] ?? []),
             itcApplies: (bool) ($input['itcApplies'] ?? ''),
             structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->toArray(),
+            regularRepaymentAdjustment: $input['regularRepaymentAdjustment'] ?? '0.00',
         );
     }
 
@@ -96,6 +98,7 @@ class AmortisationFormData extends CalculatorInput
             periods: (int) $this->term,
             paymentTerm: $this->paymentTerms,
             balloonMethod: $this->balloon->method,
+            standardPaymentAdjustment: Money::make($this->regularRepaymentAdjustment),
             balloonAmount: Money::make($this->balloon->amount),
             fundingAmount: Money::make($this->purchaseAmount),
             depositAmount: Money::make($this->cashDeposit),

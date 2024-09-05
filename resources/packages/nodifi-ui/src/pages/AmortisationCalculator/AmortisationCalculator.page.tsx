@@ -5,6 +5,7 @@ import {
   AmortisationCalculatorFundingRequirements,
   AmortisationCalculatorLoanDetails,
   AmortisationCalculatorProduct,
+  AmortisationCalculatorRepaymentRoundingDialog,
   AmortisationCalculatorSummary,
   AutocompleteField,
   CheckboxField,
@@ -21,6 +22,7 @@ import {
 import {
   AmortisationCalculatorPaymentFrequencyDefault,
   AmortisationCalculatorType,
+  Modal,
   TypeOfAmortisationCalculatorType,
 } from '@/constants';
 import {
@@ -28,6 +30,7 @@ import {
   useAmortisationCalculator,
   useDownloadAmortisationCalculator,
   useGetAmortisationCalculator,
+  useModal,
   useStoreAmortisationCalculator,
   useStructuredPaymentPeriods,
 } from '@/hooks';
@@ -81,6 +84,7 @@ export const AmortisationCalculator = () => {
     isFetching: storedCalculatorIsFetching,
   } = useGetAmortisationCalculator(application);
   const { addNotification } = useNotifications();
+  const [open, close, isOpen] = useModal(Modal.AmortisationCalculatorRepaymentRounding);
 
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule'>('configuration');
   const { control, watch, register, trigger, setValue, reset, handleSubmit, clearErrors, getValues } =
@@ -119,6 +123,7 @@ export const AmortisationCalculator = () => {
           amount: '',
           percentage: '',
         },
+        regularRepaymentAdjustment: '',
         itcApplies: false,
         structuredPayments: [],
       },
@@ -245,11 +250,46 @@ export const AmortisationCalculator = () => {
     [clearErrors, setValue]
   );
 
+  const handleSave = useCallback(() => {
+    if (!application) return;
+
+    storeAmortisationCalculator(
+      {
+        application,
+        type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
+        input: getValues(),
+      },
+      {
+        onSuccess: () =>
+          addNotification({
+            title: 'Saved loan calculator',
+            severity: 'success',
+          }),
+        onError: () =>
+          addNotification({
+            title: 'Failed to save loan calculator',
+            severity: 'error',
+          }),
+      }
+    );
+  }, [addNotification, application, getValues, storeAmortisationCalculator]);
+
   const handleCalculate = useCallback(() => {
     handleSubmit(
       (data) => {
-        setFormData(data);
-        reset(data, { keepValues: true });
+        // Clear the regular repayment adjustment when we run a new calculation so it doesn't break results
+        setFormData({
+          ...data,
+          regularRepaymentAdjustment: '',
+        });
+
+        reset(
+          {
+            ...data,
+            regularRepaymentAdjustment: '',
+          },
+          { keepValues: false }
+        );
       },
       (errors) => console.warn('Form errors:', errors)
     )();
@@ -282,30 +322,6 @@ export const AmortisationCalculator = () => {
     [remove]
   );
 
-  const handleSave = () => {
-    if (!application) return;
-
-    storeAmortisationCalculator(
-      {
-        application,
-        type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
-        input: getValues(),
-      },
-      {
-        onSuccess: () =>
-          addNotification({
-            title: 'Saved loan calculator',
-            severity: 'success',
-          }),
-        onError: () =>
-          addNotification({
-            title: 'Failed to save loan calculator',
-            severity: 'error',
-          }),
-      }
-    );
-  };
-
   const handleExportCsv = useCallback(async () => {
     if (!application) return;
 
@@ -324,6 +340,46 @@ export const AmortisationCalculator = () => {
       },
     ];
   }, [handleExportCsv, downloadCsvIsLoading]);
+
+  const results = calculatedResults || storedCalculator?.results;
+
+  const handleSetAdjustment = useCallback(
+    (adjustment: number) => {
+      setValue(
+        'regularRepaymentAdjustment',
+        String(
+          Number(calculatedResults?.regularPayment.value || storedCalculator?.results.regularPayment.value) + adjustment
+        )
+      );
+
+      handleSubmit(
+        (data) => {
+          setFormData(data);
+          handleSave();
+          reset(data, { keepValues: false });
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+
+      close();
+    },
+    [
+      calculatedResults?.regularPayment.value,
+      close,
+      handleSave,
+      handleSubmit,
+      reset,
+      setValue,
+      storedCalculator?.results.regularPayment.value,
+    ]
+  );
+
+  const showRegularRepaymentAdjustment = useMemo(() => {
+    const existingRegularRepaymentAdjustment =
+      Number(getValues('regularRepaymentAdjustment')) < 0 || Number(getValues('regularRepaymentAdjustment')) > 0;
+
+    return !!results?.regularPayment && !existingRegularRepaymentAdjustment;
+  }, [getValues, results?.regularPayment]);
 
   useEffect(() => {
     const formWatch = watch(
@@ -406,8 +462,6 @@ export const AmortisationCalculator = () => {
 
     return () => formWatch.unsubscribe();
   }, [setValue, watch]);
-
-  const results = calculatedResults || storedCalculator?.results;
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -590,7 +644,9 @@ export const AmortisationCalculator = () => {
                   nonClaimableGst={results?.nonClaimableGst.currency ?? '-'}
                   gstAmount={results?.gstAmount.currency ?? '-'}
                   onCalculate={handleCalculate}
+                  onEditRegularRepayment={open}
                   showError={isError}
+                  showRegularRepaymentAdjustment={showRegularRepaymentAdjustment}
                   errorMessage={isError ? t('serverError', { ns: 'amortisationCalculator' }) : undefined}
                   isLoading={isFetching}
                 />
@@ -797,6 +853,18 @@ export const AmortisationCalculator = () => {
           </Stack>
         )}
       </PageContent>
+
+      <AmortisationCalculatorRepaymentRoundingDialog
+        repayment={Number(
+          (type === AmortisationCalculatorType.LeaseNovatedLease
+            ? results?.repaymentExGst.value
+            : results?.regularPayment.value) ?? 0
+        )}
+        regularRepaymentAdjustment={storedCalculator?.regularRepaymentAdjustment || '0'}
+        onClose={close}
+        onSave={handleSetAdjustment}
+        open={isOpen}
+      />
 
       <PageActions
         primaryAction={{

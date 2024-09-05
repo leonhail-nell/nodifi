@@ -66,8 +66,8 @@ class AmortisationCalculator
     public static function fromInput(Input $input): static
     {
         return match (true) {
-            $input->additionalPayments->isNotEmpty() => new BalancedAmortisationCalculator($input),
-            default => new AmortisationCalculator($input),
+            $input->additionalPayments->isNotEmpty() => new BalancedAmortisationCalculator($input, $input->standardPaymentAdjustment),
+            default => new AmortisationCalculator($input, $input->standardPaymentAdjustment),
         };
     }
 

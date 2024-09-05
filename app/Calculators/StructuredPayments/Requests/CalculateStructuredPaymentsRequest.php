@@ -160,6 +160,11 @@ class CalculateStructuredPaymentsRequest extends FormRequest implements HasOpenA
             'itcApplies' => [
                 'boolean',
             ],
+            'regularRepaymentAdjustment' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
         ];
     }
 

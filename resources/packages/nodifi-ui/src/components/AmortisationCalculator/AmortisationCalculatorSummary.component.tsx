@@ -2,7 +2,8 @@ import { AmortisationCalculatorAction, KeyValue, LayoutGrid } from '@/components
 import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { itemExists } from '@/utils';
-import { Box, Divider, Stack, Typography } from '@mui/material';
+import { CreateOutlined } from '@mui/icons-material';
+import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import { Control } from 'react-hook-form';
 
@@ -30,9 +31,11 @@ type AmortisationCalculatorSummaryProps = {
   totalRepayments: string;
   totalInterestPayable: string;
   onCalculate: () => void;
+  onEditRegularRepayment?: () => void;
   showError: boolean;
   errorMessage?: string;
   isLoading?: boolean;
+  showRegularRepaymentAdjustment?: boolean;
 };
 
 export const AmortisationCalculatorSummary = ({
@@ -59,8 +62,10 @@ export const AmortisationCalculatorSummary = ({
   totalRepayments,
   totalInterestPayable,
   onCalculate,
+  onEditRegularRepayment,
   isLoading,
   errorMessage,
+  showRegularRepaymentAdjustment = false,
   showError = false,
 }: AmortisationCalculatorSummaryProps) => {
   return (
@@ -125,7 +130,15 @@ export const AmortisationCalculatorSummary = ({
               type
             ) && (
               <Grid xs={4}>
-                <KeyValue keyText={'Regular Repayment'} valueText={regularRepayment} />
+                <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+                  <KeyValue keyText={'Regular Repayment'} valueText={regularRepayment} />
+
+                  {showRegularRepaymentAdjustment && (
+                    <IconButton size={'small'} onClick={onEditRegularRepayment} color="info">
+                      <CreateOutlined />
+                    </IconButton>
+                  )}
+                </Stack>
               </Grid>
             )}
 
@@ -203,15 +216,23 @@ export const AmortisationCalculatorSummary = ({
               </Stack>
 
               <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-                <Typography>Repayment (Ex GST)</Typography>
+                <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} width={'100%'}>
+                  <Typography>Repayment (Ex GST)</Typography>
 
-                <Typography>{repaymentExGst}</Typography>
+                  <Stack direction={'row'} alignItems={'center'}>
+                    <IconButton size={'small'} onClick={onEditRegularRepayment} color="info">
+                      <CreateOutlined />
+                    </IconButton>
+
+                    <Typography>{repaymentExGst}</Typography>
+                  </Stack>
+                </Stack>
               </Stack>
 
               <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
                 <Typography>Repayment GST Amount</Typography>
 
-                <Typography>{repaymentGstAmount}</Typography>
+                {showRegularRepaymentAdjustment && <Typography>{repaymentGstAmount}</Typography>}
               </Stack>
 
               <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>

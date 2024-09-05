@@ -83,6 +83,7 @@ final readonly class Input
         public PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
         public FinancialMethod $balloonMethod = FinancialMethod::Dollar,
         public Money $balloonAmount = new Money(0),
+        public Money $standardPaymentAdjustment = new Money(0),
 
         // Funding requirements
         public Money $fundingAmount = new Money(0),
@@ -152,6 +153,7 @@ final readonly class Input
             paymentTerm: PaymentTerm::from($request->string('paymentTerms')),
             balloonMethod: $request->enum('balloon.method', FinancialMethod::class),
             balloonAmount: $request->money('balloon.amount'),
+            standardPaymentAdjustment: $request->money('regularRepaymentAdjustment'),
             fundingAmount: $request->money('purchaseAmount'),
             depositAmount: $request->money('cashDeposit'),
             tradeInAmount: $request->money('tradeInAmount'),

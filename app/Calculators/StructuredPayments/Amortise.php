@@ -38,6 +38,8 @@ abstract class Amortise
 
     protected RationalMoney $balancedPayment;
 
+    protected RationalMoney $standardPayment;
+
     protected RationalMoney $totalFinancedAmount;
 
     /**
@@ -49,6 +51,7 @@ abstract class Amortise
     ) {
         $this->interestRatePerPeriod = $this->calculator->input->interestRatePerPeriod;
         $this->balancedPayment = $this->calculator->balancedPayment->toRational();
+        $this->standardPayment = $this->calculator->standardPayment->toRational();
         $this->paymentTerm = $this->calculator->input->paymentTerm;
         $this->balloon = $this->calculator->input->balloon;
         $this->totalFinancedAmount = $this->calculator->input->totalFinancedAmount->toRational();
@@ -109,7 +112,7 @@ abstract class Amortise
 
     protected function calculateInterest(): BigDecimal
     {
-        return BigDecimal::of(Finance::ipmt(
+        $interest = BigDecimal::of(Finance::ipmt(
             rate: $this->interestRatePerPeriod->toFloat(),
             period: $this->currentPeriod,
             periods: $this->calculator->periodCount,
@@ -117,6 +120,14 @@ abstract class Amortise
             future_value: $this->balloon->amount->toFloat(),
             beginning: $this->paymentTerm->isInAdvance(),
         ));
+
+        // We need to calculate the delta between standard and balanced payments, in order
+        // to handle situations where a user will explicitly pass an arbitrary value in.
+        // We add this to the interest, such that we don't impact the paid principal.
+        $delta = $this->standardPayment->minus($this->balancedPayment);
+        $interest = $interest->minus($delta->getAmount());
+
+        return $interest;
     }
 
     protected function calculatePrincipal(): BigDecimal

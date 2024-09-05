@@ -401,6 +401,12 @@ describe('rental lease schedules', function () {
         'GST exempt' => [true, 1_946.61, 0.0935561, 0.00, 1_946.61],
         'GST not exempt' => [false, 1_946.61, 0.0935561, 194.66, 2_141.27],
     ]);
+
+    it('uses explicit balanced payment when provided', function () {
+        expect(
+            new AmortisationCalculator(standardAmortisationInput(), $payment = Money::make(1_247.70)),
+        )->balancedPayment->toEqual($payment);
+    });
 });
 
 function standardAmortisationInput(
