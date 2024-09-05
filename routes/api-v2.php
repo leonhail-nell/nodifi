@@ -340,6 +340,7 @@ Route::middleware([
                 Route::get('application-type', Enablement\GetApplicationTypeController::class)->name('application-type');
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
                 Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');
+                Route::patch('loan-details', Enablement\UpdateLoanDetailsController::class)->name('loan-details');
                 Route::get('individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
                 Route::get('loan-details', Enablement\GetLoanDetailsController::class)->name('loan-details');
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
