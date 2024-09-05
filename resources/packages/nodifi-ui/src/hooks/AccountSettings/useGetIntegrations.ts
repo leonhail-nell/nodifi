@@ -1,11 +1,11 @@
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetConnectors = () => {
+export const useGetIntegrations = () => {
   const { client } = useHttpClientContext();
 
-  return useQuery<App.AccountSettings.Integrations.Data.UserConnectorsData>({
-    queryKey: ['getConnectors'],
+  return useQuery<Array<App.AccountSettings.Integrations.Data.Responses.IntegrationData>>({
+    queryKey: ['useGetIntegrations'],
     queryFn: () => client.get(`account-settings/integrations`),
   });
 };

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\AccountSettings\Integrations\Requests;
 
-use App\Http\Requests\Concerns\AuthorizesAfterValidation;
 use App\Http\Requests\Concerns\TestsCredentials;
 use App\Models\Application\ConnectorType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
@@ -16,52 +15,32 @@ use Illuminate\Validation\Rule;
 
 class AddConnectorRequest extends FormRequest implements HasOpenApiSchema
 {
-    use AuthorizesAfterValidation;
     use ResolvesOpenApiSchema;
     use TestsCredentials;
-
-    public function authorizeValidated()
-    {
-        // Authorize if the connector(s) are owned by user, or the user
-        // has the read all users permission.
-        return $this->user()->id === $this->input('users.0')
-            || $this->user()->hasPermission('read', 'users', 'all');
-    }
 
     public function rules(): array
     {
         return [
-            'connector-type' => [
+            'connectorType' => [
                 'required',
-                Rule::exists('connector_types', 'slug'),
+                Rule::exists('connector_types', 'slug')->where('active', true),
                 App::make(SingleConnectorOfType::class),
             ],
             'settings' => [
                 'required',
                 'array',
             ],
-            'users' => [
-                'required',
-                'array',
-                'size:1',
-                Rule::exists('users', 'id')->where('active', '1'),
-            ],
-            'users.*' => [
-                'string',
-            ],
         ];
     }
 
     public function withValidator($validator)
     {
-        $this->authorizeWithValidator($validator);
-
         $this->testCredentialsWithValidator($validator);
     }
 
     public function connectorType(): ConnectorType
     {
-        return ConnectorType::active()->firstWhere('slug', $this->input('connector-type'));
+        return ConnectorType::active()->firstWhere('slug', $this->input('connectorType'));
     }
 
     private function credentialsSettings(): array

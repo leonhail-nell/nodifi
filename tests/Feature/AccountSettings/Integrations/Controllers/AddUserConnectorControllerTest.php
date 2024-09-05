@@ -34,7 +34,7 @@ describe(Integrations\Controllers\AddUserConnectorController::class, function ()
         ]);
 
         postJson(
-            uri: route('api.v2.account.settings.integrations.store'),
+            uri: route('api.v2.account-settings.integrations.store'),
             headers: $this->authenticateAs($actor)
         )->assertForbidden();
     });
@@ -51,7 +51,7 @@ describe(Integrations\Controllers\AddUserConnectorController::class, function ()
         ])->type()->associate($connectorType)->save();
 
         postJson(
-            uri: route('api.v2.account.settings.integrations.store', [
+            uri: route('api.v2.account-settings.integrations.store', [
                 'connector-type' => ConnectorType::NOW_FINANCE,
                 'users' => [$actor->id],
                 'settings' => [
@@ -92,8 +92,8 @@ describe(Integrations\Controllers\AddUserConnectorController::class, function ()
         $actor = $this->resolveActor('user');
 
         postJson(
-            uri: route('api.v2.account.settings.integrations.store', [
-                'connector-type' => $type,
+            uri: route('api.v2.account-settings.integrations.store', [
+                'connectorType' => $type,
                 'users' => [$actor->id],
                 'settings' => $settings,
             ]),
@@ -206,8 +206,8 @@ describe(Integrations\Controllers\AddUserConnectorController::class, function ()
         $actor = $this->resolveActor('user');
 
         postJson(
-            uri: route('api.v2.account.settings.integrations.store', [
-                'connector-type' => $type,
+            uri: route('api.v2.account-settings.integrations.store', [
+                'connectorType' => $type,
                 'users' => [$actor->id],
                 'settings' => [],
             ]),

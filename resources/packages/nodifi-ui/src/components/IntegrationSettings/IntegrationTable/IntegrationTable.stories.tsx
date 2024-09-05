@@ -1,7 +1,6 @@
 import { IntegrationTable, PageContainer } from '@/components';
 import type { Meta, StoryObj } from '@storybook/react';
 import { StoryFn } from '@storybook/react';
-import { ConnectorTypesData, UserConnectorTypesData } from './IntegrationTable.fixtures';
 
 const meta = {
   title: 'Components/Integration Settings/Integration Table',
@@ -27,9 +26,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {
-    userConnectors: UserConnectorTypesData,
-    connectorTypes: ConnectorTypesData,
-    onRowClick: (data) => data,
-  },
+  args: {},
 };

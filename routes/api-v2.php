@@ -1,6 +1,9 @@
 <?php
 
-use App\AccountSettings\Integrations\Controllers as AccountSettings;
+use App\AccountSettings\Integrations\Controllers\AddUserConnectorController;
+use App\AccountSettings\Integrations\Controllers\DeleteUserConnectorController;
+use App\AccountSettings\Integrations\Controllers\UpdateUserConnectorController;
+use App\AccountSettings\Integrations\Http\Controllers as Integrations;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\InvestmentPropertyAsset;
@@ -504,12 +507,13 @@ Route::middleware([
             });
         });
 
-        Route::prefix('account-settings')->name('account.settings.')->group(function () {
+        Route::prefix('account-settings')->name('account-settings.')->group(function () {
             Route::middleware(EnsureFeaturesAreActive::using(Integration::class))->prefix('integrations')->name('integrations.')->group(function () {
-                Route::get('/', AccountSettings\GetUserConnectorsController::class)->name('index');
-                Route::post('/add-connector', AccountSettings\AddUserConnectorController::class)->name('store');
-                Route::delete('{connector:id}', AccountSettings\DeleteUserConnectorController::class)->name('delete');
-                Route::put('{connector:id}', AccountSettings\UpdateUserConnectorController::class)->name('update');
+                Route::get('/', Integrations\GetIntegrationsController::class)->name('index');
+
+                Route::post('/add-connector', AddUserConnectorController::class)->name('store');
+                Route::delete('{connector:id}', DeleteUserConnectorController::class)->name('delete');
+                Route::put('{connector:id}', UpdateUserConnectorController::class)->name('update');
             });
         });
 

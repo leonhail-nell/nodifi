@@ -39,7 +39,7 @@ describe(UpdateUserConnectorController::class, function () {
         ]);
 
         putJson(
-            uri: route('api.v2.account.settings.integrations.update', [
+            uri: route('api.v2.account-settings.integrations.update', [
                 'connector' => Connector::first()->id,
                 'settings' => ['token-key' => 'def'],
             ]),
@@ -49,7 +49,7 @@ describe(UpdateUserConnectorController::class, function () {
 
     it('can update connector', function () {
         putJson(
-            uri: route('api.v2.account.settings.integrations.update', [
+            uri: route('api.v2.account-settings.integrations.update', [
                 'connector' => Connector::first()->id,
                 'settings' => ['token-key' => 'def'],
             ]),
@@ -66,7 +66,7 @@ describe(UpdateUserConnectorController::class, function () {
         $connector->save();
 
         putJson(
-            uri: route('api.v2.account.settings.integrations.update', [
+            uri: route('api.v2.account-settings.integrations.update', [
                 'connector' => Connector::first()->id,
                 'settings' => ['token-key' => 'def'],
             ]),

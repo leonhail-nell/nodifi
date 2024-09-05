@@ -1,11 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/AccountSettings/Integrations/Data/UserConnectorsData.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Actions/Action.php
@@ -399,11 +394,6 @@ parameters:
 			message: "#^PHPDoc tag @param references unknown parameter\\: \\$lenderSlugs$#"
 			count: 1
 			path: app/Actions/Quotes/GenerateQuotePDF.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Actions/Quotes/RunQuote.php
 
 		-
 			message: "#^Method App\\\\Actions\\\\Quotes\\\\RunQuote\\:\\:__invoke\\(\\) should return Spatie\\\\LaravelData\\\\DataCollection\\<\\(int\\|string\\), App\\\\Data\\\\Quotes\\\\ResultData\\> but returns Illuminate\\\\Support\\\\Collection\\<int, App\\\\Data\\\\Quotes\\\\ResultData\\>\\.$#"
@@ -2071,11 +2061,6 @@ parameters:
 			path: app/Console/Commands/HydrateTenantFlows.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Console/Commands/ListLenders.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Console/Commands/ListLenders.php
@@ -2281,22 +2266,12 @@ parameters:
 			path: app/Data/Applications/ApplicationData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Data/Applications/ApplicationData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Data/Applications/ApplicationData.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\AssisterSubmission\\:\\:\\$referralNumber\\.$#"
-			count: 1
-			path: app/Data/Applications/ApplicationListData.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
 			count: 1
 			path: app/Data/Applications/ApplicationListData.php
 
@@ -2471,11 +2446,6 @@ parameters:
 			path: app/Data/Groups/GroupListData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Data/Integrations/ConnectorType.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Data/LeadData.php
@@ -2491,11 +2461,6 @@ parameters:
 			path: app/Data/Leads/LeadPurchase.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Data/LenderData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 3
 			path: app/Data/PersonData.php
@@ -2509,11 +2474,6 @@ parameters:
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\Application\\\\Person\\. Use \\-\\> instead\\.$#"
 			count: 2
 			path: app/Data/PersonData.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Data/Quotes/ResultData.php
 
 		-
 			message: "#^Method App\\\\Data\\\\Quotes\\\\ResultData\\:\\:fromQuoteSetting\\(\\) should return Spatie\\\\LaravelData\\\\DataCollection\\<\\(int\\|string\\), App\\\\Data\\\\Quotes\\\\ResultData\\> but returns Spatie\\\\LaravelData\\\\DataCollection\\<\\(int\\|string\\), static\\(App\\\\Data\\\\Quotes\\\\ResultData\\)\\>\\.$#"
@@ -4396,11 +4356,6 @@ parameters:
 			path: app/Http/Resources/Lenders/ConnectorType.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Http/Resources/MyCrm/Application.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Http/Resources/MyCrm/Application.php
@@ -5906,11 +5861,6 @@ parameters:
 			path: app/JsonApi/V1/Visas/Validators.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 2
-			path: app/Lender/Submission/PendingSubmission.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Lender/Submission/PendingSubmission.php
@@ -5951,11 +5901,6 @@ parameters:
 			path: app/Lender/Submit.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 9
-			path: app/Lenders/BaseApi.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Lenders/BaseApi.php
@@ -5969,11 +5914,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Lenders/CommonHelper.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Lenders/Credentials/Credentials.php
 
 		-
 			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$ownedConnectors\\.$#"
@@ -8349,11 +8289,6 @@ parameters:
 			message: "#^Instanceof between string and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/ApplicantType.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Enum/Application/LenderName.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -27569,11 +27504,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Services/LeadExpandService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Nodifi/Services/LenderFlowService.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"

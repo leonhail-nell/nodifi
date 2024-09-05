@@ -39,7 +39,7 @@ describe(Integrations\Controllers\DeleteUserConnectorController::class, function
         ]);
 
         deleteJson(
-            uri: route('api.v2.account.settings.integrations.delete', [
+            uri: route('api.v2.account-settings.integrations.delete', [
                 'connector' => Connector::first()->id,
             ]),
             headers: $this->authenticateAs($this->actor)
@@ -48,7 +48,7 @@ describe(Integrations\Controllers\DeleteUserConnectorController::class, function
 
     it('can delete connector', function () {
         deleteJson(
-            uri: route('api.v2.account.settings.integrations.delete', [
+            uri: route('api.v2.account-settings.integrations.delete', [
                 'connector' => $connectorId = Connector::first()->id,
             ]),
             headers: $this->authenticateAs($this->actor)
@@ -64,7 +64,7 @@ describe(Integrations\Controllers\DeleteUserConnectorController::class, function
         $connector->save();
 
         deleteJson(
-            uri: route('api.v2.account.settings.integrations.delete', [
+            uri: route('api.v2.account-settings.integrations.delete', [
                 'connector' => Connector::first()->id,
             ]),
             headers: $this->authenticateAs($this->actor)

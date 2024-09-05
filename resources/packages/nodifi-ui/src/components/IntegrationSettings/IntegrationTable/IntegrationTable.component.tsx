@@ -1,47 +1,71 @@
-import { CalculatorTableContainer } from '@/components/common';
 import {
   KeyOfLenderLogosFromSlug,
   KeyOfOtherLenderConnectorsLogo,
   LenderLogosFromSlug,
+  Modal,
   OtherLenderConnectorsLogo,
 } from '@/constants';
-import { Box, Chip, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
-import { useMemo } from 'react';
+import { useModal } from '@/hooks';
+import { useGetIntegrations } from '@/hooks/AccountSettings/useGetIntegrations';
+import { Info } from '@mui/icons-material';
+import {
+  Alert,
+  Box,
+  Chip,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from '@mui/material';
+import { useCallback, useMemo, useState } from 'react';
+import { IntegrationSettingsDrawer } from '../IntegrationSettingsDrawer.component';
 
-export const IntegrationTable = ({
-  connectorTypes,
-  userConnectors,
-  onRowClick,
-}: {
-  connectorTypes?: App.Data.Integrations.ConnectorType[];
-  userConnectors?: App.Data.Integrations.Connector[];
-  onRowClick: (data: App.Data.Integrations.ConnectorType) => void;
-}) => {
-  const activeConnectors = useMemo(() => userConnectors?.map((connector) => connector.type.slug), [userConnectors]);
+export const IntegrationTable = () => {
+  const [openModal] = useModal(Modal.IntegrationSettingsDrawer);
+  const { data: integrations } = useGetIntegrations();
+  const [integration, setIntegration] = useState<App.AccountSettings.Integrations.Data.Responses.IntegrationData>();
 
-  const lenderConnectorTypes = useMemo(
-    () => connectorTypes?.filter((connectorType) => connectorType.lenderSlug !== null),
-    [connectorTypes]
+  const lenderIntegrations = useMemo(
+    () => integrations?.filter((integration) => integration.connectorType.isLenderIntegration),
+    [integrations]
   );
 
-  const otherConnectorTypes = useMemo(
-    () => connectorTypes?.filter((connectorType) => connectorType.lenderSlug === null),
-    [connectorTypes]
+  const otherIntegrations = useMemo(
+    () => integrations?.filter((integration) => !integration.connectorType.isLenderIntegration),
+    [integrations]
   );
 
-  const duplicateLender = useMemo(
-    () =>
-      connectorTypes
-        ?.filter((item, index, self) => self.findIndex((t) => t.lenderSlug === item.lenderSlug) !== index)
-        .map((item) => item.lenderSlug),
-    [connectorTypes]
+  const isDuplicateLender = useCallback(
+    (integration: App.AccountSettings.Integrations.Data.Responses.IntegrationData) =>
+      (integrations?.filter((i) => i.connectorType.lenderSlug === integration.connectorType.lenderSlug)?.length ?? 0) >
+      1,
+    [integrations]
+  );
+
+  const handleSelectIntegration = useCallback(
+    (integration: App.AccountSettings.Integrations.Data.Responses.IntegrationData) => {
+      setIntegration(integration);
+      openModal();
+    },
+    [openModal, setIntegration]
   );
 
   return (
     <Stack spacing={4}>
+      <IntegrationSettingsDrawer integration={integration} />
+
+      <Alert severity={'info'} icon={<Info fontSize={'small'} />} sx={{ width: '100%' }}>
+        Integrations require an accreditation / agreement with the lender. Please speak to your Nodifi representative to
+        discuss how to obtain accreditation.
+      </Alert>
+
       <Stack spacing={1}>
         <Typography variant={'h4'}>Lenders</Typography>
-        <CalculatorTableContainer>
+        <TableContainer>
           <Table data-testid={'lender-integration-table'} stickyHeader aria-label="sticky table">
             <TableHead>
               <TableRow>
@@ -51,42 +75,42 @@ export const IntegrationTable = ({
               </TableRow>
             </TableHead>
             <TableBody>
-              {lenderConnectorTypes?.map((lender) => (
-                <TableRow key={lender.id} onClick={() => onRowClick(lender)}>
+              {lenderIntegrations?.map((integration) => (
+                <TableRow key={integration.connectorType.id} onClick={() => handleSelectIntegration(integration)}>
                   <TableCell>
                     <Box
                       component={'img'}
                       maxWidth={100}
                       maxHeight={25}
                       sx={{ display: 'block' }}
-                      src={LenderLogosFromSlug[lender.lenderSlug as KeyOfLenderLogosFromSlug]}
+                      alt={integration.connectorType.name}
+                      src={LenderLogosFromSlug[integration.connectorType.lenderSlug as KeyOfLenderLogosFromSlug]}
                     ></Box>
                   </TableCell>
                   <TableCell>
-                    {duplicateLender?.includes(lender.lenderSlug)
-                      ? lender.features.map((feature) => (
-                          <Chip key={`${feature}-${lender.id}`} size="small" label={feature} />
-                        ))
-                      : null}
+                    {isDuplicateLender(integration) &&
+                      integration.connectorType.features.map((feature) => (
+                        <Chip key={`${feature}${integration.connectorType.id}`} size="small" label={feature} />
+                      ))}
                   </TableCell>
                   <TableCell>
                     <Chip
                       size="small"
-                      variant={activeConnectors?.includes(lender.slug) ? 'success' : 'error'}
-                      label={activeConnectors?.includes(lender.slug) ? 'Enabled' : 'Disabled'}
+                      variant={integration.connector ? 'success' : 'error'}
+                      label={integration.connector ? 'Enabled' : 'Disabled'}
                     />
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </CalculatorTableContainer>
+        </TableContainer>
       </Stack>
 
-      {!!otherConnectorTypes?.length && (
+      {!!otherIntegrations?.length && (
         <Stack spacing={1}>
           <Typography variant={'h4'}>Other Integrations</Typography>
-          <CalculatorTableContainer>
+          <TableContainer>
             <Table data-testid={'other-lender-integration-table'} stickyHeader aria-label="sticky table">
               <TableHead>
                 <TableRow>
@@ -96,30 +120,34 @@ export const IntegrationTable = ({
                 </TableRow>
               </TableHead>
               <TableBody>
-                {otherConnectorTypes?.map((lender) => (
-                  <TableRow key={lender.id} onClick={() => onRowClick(lender)}>
+                {otherIntegrations?.map((integration) => (
+                  <TableRow key={integration.connectorType.id} onClick={() => {}}>
                     <TableCell>
                       <Box
                         component={'img'}
                         maxWidth={100}
                         maxHeight={25}
                         sx={{ display: 'block' }}
-                        src={OtherLenderConnectorsLogo[lender.slug as KeyOfOtherLenderConnectorsLogo]}
+                        src={
+                          OtherLenderConnectorsLogo[
+                            integration.connectorType.lenderSlug as KeyOfOtherLenderConnectorsLogo
+                          ]
+                        }
                       ></Box>
                     </TableCell>
                     <TableCell />
                     <TableCell>
                       <Chip
                         size="small"
-                        variant={activeConnectors?.includes(lender.slug) ? 'success' : 'error'}
-                        label={activeConnectors?.includes(lender.slug) ? 'Enabled' : 'Disabled'}
+                        variant={integration.connector ? 'success' : 'error'}
+                        label={integration.connector ? 'Enabled' : 'Disabled'}
                       />
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          </CalculatorTableContainer>
+          </TableContainer>
         </Stack>
       )}
     </Stack>

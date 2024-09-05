@@ -16,6 +16,6 @@ export const useUpdateConnectors = () => {
     mutationKey: ['useUpdateConnectors'],
     mutationFn: (request: UpdateConnectorsParam) =>
       client.put(`account-settings/integrations/${request.connector}`, request.data),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getConnectors'] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useGetIntegrations'] }),
   });
 };

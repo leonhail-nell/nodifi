@@ -3,12 +3,14 @@
 namespace App\Models\Application;
 
 use App\Enums\ConnectorTypeSlug;
+use App\Enums\LenderFeature;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Concerns\SupportsFeatures;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection;
 
 class ConnectorType extends Model
 {
@@ -54,7 +56,7 @@ class ConnectorType extends Model
     ];
 
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'lender_id' => 'string',
         'name' => 'string',
         'description' => 'string',
@@ -90,5 +92,15 @@ class ConnectorType extends Model
         $credentials = Credentials::forConnectorType($this);
 
         return call_user_func_array([$credentials, 'make'], [$settings]);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Enums\LenderFeature>
+     */
+    public function lenderFeatures(): Collection
+    {
+        return collect(LenderFeature::cases())
+            ->filter(fn ($feature) => $this->supports($feature))
+            ->values();
     }
 }

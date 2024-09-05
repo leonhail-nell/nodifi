@@ -12,6 +12,6 @@ export const useDeleteConnectors = () => {
   return useMutation({
     mutationKey: ['useDeleteConnectors'],
     mutationFn: ({ connector }: DeleteConnectorsParam) => client.delete(`account-settings/integrations/${connector}`),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getConnectors'] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useGetIntegrations'] }),
   });
 };

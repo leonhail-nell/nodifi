@@ -1,14 +1,8 @@
-import {
-  CalculatorTableContainer,
-  IntegrationSettingsDescription,
-  IntegrationSettingsForm,
-  IntegrationSettingsProps,
-} from '@/components';
+import { CalculatorTableContainer, IntegrationSettingsDescription } from '@/components';
 import { IntegrationSettingsApplicationType, LenderLogosFromSlug, OtherLenderConnectorsLogo } from '@/constants';
 import { TypeOfIntegrationSettingsApplicationType } from '@/types';
-import { Check, Close, ErrorOutline } from '@mui/icons-material';
-import { Alert, Box, Chip, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
-import { isEmpty } from 'lodash';
+import { Check, Close } from '@mui/icons-material';
+import { Box, Chip, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { memo, useCallback } from 'react';
 
 const IntegrationSettingsApplicationTypeIcon = memo(
@@ -16,7 +10,7 @@ const IntegrationSettingsApplicationTypeIcon = memo(
     connectorType,
     type,
   }: {
-    connectorType: App.Data.Integrations.ConnectorType;
+    connectorType: App.AccountSettings.Integrations.Data.Responses.ConnectorTypeData;
     type: TypeOfIntegrationSettingsApplicationType;
   }) => {
     const checkApplicationType = useCallback(
@@ -32,12 +26,11 @@ const IntegrationSettingsApplicationTypeIcon = memo(
   }
 );
 
-export const IntegrationSettings = ({
-  connectorType,
-  isLender = true,
-  enabled,
-  errorMessage,
-}: IntegrationSettingsProps) => {
+interface IntegrationSettingsProps {
+  integration: App.AccountSettings.Integrations.Data.Responses.IntegrationData;
+}
+
+export const IntegrationSettings = ({ integration }: IntegrationSettingsProps) => {
   return (
     <Stack spacing={3}>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
@@ -46,21 +39,21 @@ export const IntegrationSettings = ({
           maxWidth={256}
           maxHeight={32}
           src={
-            isLender && connectorType.lenderSlug
-              ? LenderLogosFromSlug[connectorType.lenderSlug]
-              : OtherLenderConnectorsLogo[connectorType.slug]
+            integration.connectorType.isLenderIntegration
+              ? LenderLogosFromSlug[integration.connectorType.lenderSlug]
+              : OtherLenderConnectorsLogo[integration.connectorType.slug]
           }
         />
         <Chip
           size="small"
           sx={(theme) => ({
-            backgroundColor: enabled ? theme.palette.success.lighter : theme.palette.error.lighter,
-            color: enabled ? theme.palette.success.main : theme.palette.error.main,
+            backgroundColor: integration.connector ? theme.palette.success.lighter : theme.palette.error.lighter,
+            color: integration.connector ? theme.palette.success.main : theme.palette.error.main,
           })}
-          label={enabled ? 'Enabled' : 'Disabled'}
+          label={integration.connector ? 'Enabled' : 'Disabled'}
         />
       </Stack>
-      {!isEmpty(connectorType.lenderSlug) && (
+      {integration.connectorType.isLenderIntegration && (
         <Stack spacing={1}>
           <Typography variant={'h6'}>Application Types Supported</Typography>
           <CalculatorTableContainer>
@@ -77,13 +70,13 @@ export const IntegrationSettings = ({
                   <TableCell>Consumer</TableCell>
                   <TableCell>
                     <IntegrationSettingsApplicationTypeIcon
-                      connectorType={connectorType}
+                      connectorType={integration.connectorType}
                       type={IntegrationSettingsApplicationType.ConsumerSecured}
                     />
                   </TableCell>
                   <TableCell>
                     <IntegrationSettingsApplicationTypeIcon
-                      connectorType={connectorType}
+                      connectorType={integration.connectorType}
                       type={IntegrationSettingsApplicationType.ConsumerUnsecured}
                     />
                   </TableCell>
@@ -92,13 +85,13 @@ export const IntegrationSettings = ({
                   <TableCell>Commercial</TableCell>
                   <TableCell>
                     <IntegrationSettingsApplicationTypeIcon
-                      connectorType={connectorType}
+                      connectorType={integration.connectorType}
                       type={IntegrationSettingsApplicationType.CommercialSecured}
                     />
                   </TableCell>
                   <TableCell>
                     <IntegrationSettingsApplicationTypeIcon
-                      connectorType={connectorType}
+                      connectorType={integration.connectorType}
                       type={IntegrationSettingsApplicationType.CommercialUnsecured}
                     />
                   </TableCell>
@@ -110,16 +103,11 @@ export const IntegrationSettings = ({
       )}
       <Stack spacing={1}>
         <Typography variant={'h6'}>Credentials</Typography>
-        <IntegrationSettingsForm fieldNames={connectorType.fields} />
+        {/* TODO: Add form here with correct fields. */}
       </Stack>
-      {errorMessage && (
-        <Alert severity={'error'} icon={<ErrorOutline fontSize={'small'} />} sx={{ width: '100%' }}>
-          {errorMessage}
-        </Alert>
-      )}
       <Stack spacing={1}>
         <Typography variant={'h6'}>How to obtain credentials</Typography>
-        <IntegrationSettingsDescription connector={connectorType.slug} />
+        <IntegrationSettingsDescription connector={integration.connectorType.slug} />
       </Stack>
     </Stack>
   );
