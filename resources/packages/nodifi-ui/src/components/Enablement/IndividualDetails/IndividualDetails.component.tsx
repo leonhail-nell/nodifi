@@ -20,28 +20,23 @@ export const IndividualDetails = ({ application, applicationType }: IndividualDe
   }
 
   return (
-    <Stack height={isLoading ? 100 : 'auto'} divider={<Divider />} spacing={1}>
+    <Stack height={isLoading ? 100 : 'auto'} divider={<Divider />}>
       {data?.map((person) => (
-        <Stack
-          direction={'row'}
-          flexWrap="wrap"
-          justifyContent={'space-between'}
-          mt={{ md: 1, lg: 1.5 }}
-          mb={{ md: 1, lg: 1.5 }}
-          key={person.id}
-        >
+        <Stack direction={'row'} flexWrap="wrap" justifyContent={'space-between'} my={1} key={person.id}>
           <Stack direction={'row'} alignItems={'center'} justifyContent={'start'} spacing={2}>
             <Typography variant="h6" noWrap>
               {person.name}
             </Typography>
-            <Typography noWrap>{person.role}</Typography>
+            <Typography noWrap color={'text.secondary'}>
+              {person.role}
+            </Typography>
             <Stack direction="row" spacing={1} alignItems="center">
               <Phone sx={{ fontSize: 14 }} />
-              <Typography variant={'body2'}>{person.mobileNumber}</Typography>
+              <Typography variant={'label'}>{person.mobileNumber}</Typography>
             </Stack>
             <Stack direction="row" spacing={1} alignItems="center">
               <MailOutline sx={{ fontSize: 14 }} />
-              <Typography variant={'body2'}>{person.email}</Typography>
+              <Typography variant={'label'}>{person.email}</Typography>
             </Stack>
           </Stack>
 
