@@ -26,10 +26,4 @@
         You can view the terminated agreement at the link below.
     </p>
 </div>
-
-@include(
-    'emails.templates.asset-finance-exchange.components.button', [
-        'url' =>  $urlRedirect, 
-        'label' => 'View Agreement'
-])
 @endsection

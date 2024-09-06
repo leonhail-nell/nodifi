@@ -9,10 +9,10 @@ export const flatFee = z
     feePaid: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Fee Paid' }) }),
   })
   .superRefine(({ minimumNaf, maximumNaf }, ctx) => {
-    if (maximumNaf === '' || (maximumNaf && minimumNaf && parseFloat(maximumNaf) <= parseFloat(minimumNaf))) {
+    if (maximumNaf && minimumNaf && parseFloat(maximumNaf) <= parseFloat(minimumNaf)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Error. Amount to can not be less than amount from.',
+        message: 'Amount to can not be less than amount from.',
         path: ['maximumNaf'],
       });
     }
@@ -56,7 +56,19 @@ export const referralFeePricingSchema = z.object({
   feeType: z.nativeEnum(EnumsReferralHubsReferralHubFeeType, {
     required_error: t('common.required', { ns: 'fields', field: 'Pricing Method' }),
   }),
-  flatFee: z.array(flatFee),
+  flatFee: z.array(flatFee).superRefine((items, ctx) => {
+    items.forEach((item, index) => {
+      const isLastItem = index === items.length - 1;
+
+      if (item.maximumNaf === '' && !isLastItem) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Amount to can not be less than amount from.',
+          path: [index, 'maximumNaf'],
+        });
+      }
+    });
+  }),
   percentageFee: z.array(percentageFee),
 });
 

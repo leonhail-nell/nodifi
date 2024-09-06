@@ -25,6 +25,7 @@ class UpdatedReferralHubAgreement extends ReferralHubMailable
                 'requestedByName' => $this->requestedBy->first_name,
                 'referralHubName' => $this->referralHub->name,
                 'urlRedirect' => $this->resolveRedirectUrl("/marketplace/{$this->referralHub->id}/agreement"),
+                'buttonLabel' => $this->getButtonLabel(),
             ],
         );
     }

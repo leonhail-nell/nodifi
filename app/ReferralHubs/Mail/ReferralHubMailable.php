@@ -32,6 +32,15 @@ abstract class ReferralHubMailable extends Mailable
         return sprintf('%s%s', config('app.afx_domains')[0], $urlPath);
     }
 
+    protected function getButtonLabel(): string
+    {
+        if ($this->group->crm === Crm::MyCRM) {
+            return 'Go To MyCRM';
+        }
+
+        return 'View Agreement';
+    }
+
     protected function getFromAddress(): Address
     {
         return new Address(config('mail.from.afx.address'), config('mail.from.afx.name'));

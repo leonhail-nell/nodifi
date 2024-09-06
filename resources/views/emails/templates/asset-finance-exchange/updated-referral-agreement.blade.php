@@ -44,6 +44,6 @@
 @include(
     'emails.templates.asset-finance-exchange.components.button', [
         'url' =>  $urlRedirect, 
-        'label' => 'View Agreement'
+        'label' => $buttonLabel
 ])
 @endsection

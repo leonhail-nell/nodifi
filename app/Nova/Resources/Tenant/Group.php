@@ -150,7 +150,7 @@ class Group extends Resource
 
     private function storeTopLenderByIndex(int $index): callable
     {
-        return function (UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) use ($index): mixed {
+        return function (UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) use ($index) {
             $group->settings->lenders->topSix[$index] = $request->request->get($attribute);
         };
     }

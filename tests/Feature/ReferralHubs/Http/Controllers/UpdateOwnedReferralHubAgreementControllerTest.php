@@ -205,7 +205,6 @@ describe(UpdateOwnedReferralHubAgreementController::class, function () {
             ->referralHub->id->toBe($this->referralHub->id)
             ->hasSubject('Referral Agreement for Sign Off | Asset Finance Exchange')
             ->and($mailable)->assertSeeInHtml('Referral Agreement Updated')
-            ->and($mailable)->assertSeeInHtml('View Agreement')
             ->and($mailable)->hasTo($this->agreementUser->email, $this->agreementUser->name);
 
         expect($mailable = $queuedEmails[1])

@@ -182,7 +182,7 @@ export const ReferralHubAgreementCreate = () => {
           )}
         </Stack>
       </PageContent>
-      {data?.canSend && !data?.agreement?.executedAt && (
+      {data?.canSend && (!data?.agreement?.executedAt || data?.agreement?.terminatedAt) && (
         <PageActions
           primaryAction={{
             text: 'Send for Approval',

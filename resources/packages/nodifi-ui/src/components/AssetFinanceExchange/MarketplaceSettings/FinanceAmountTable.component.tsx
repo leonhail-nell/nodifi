@@ -1,5 +1,4 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper } from '@/components';
-import { FinanceAmountDefault } from '@/constants';
 import { ReferralFeePricingFormSchemaType } from '@/schemas';
 import { AddOutlined, RemoveOutlined } from '@mui/icons-material';
 import {
@@ -13,14 +12,12 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { isEmpty } from 'lodash';
-import { useEffect } from 'react';
+import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
 export const FinanceAmountTable = ({ parentIndex }: { parentIndex: number }) => {
   const {
     control,
-    watch,
     setValue,
     formState: { errors },
   } = useFormContext<{ referralFeePricing: ReferralFeePricingFormSchemaType }>();
@@ -30,32 +27,31 @@ export const FinanceAmountTable = ({ parentIndex }: { parentIndex: number }) => 
     name: `referralFeePricing.${parentIndex}.flatFee`,
   });
 
-  useEffect(() => {
-    const formWatch = watch(({ referralFeePricing }, { type }) => {
-      const flatFees = referralFeePricing?.[parentIndex]?.flatFee;
+  const handleAppend = useCallback(() => {
+    const minimumNaf = parseFloat(fields[fields.length - 1]?.maximumNaf ?? '0') + 1;
 
-      flatFees?.forEach((field, index) => {
-        if (field?.maximumNaf === null && index !== flatFees.length - 1) {
-          setValue(`referralFeePricing.${parentIndex}.flatFee.${index}.maximumNaf`, '');
-        }
-      });
+    append({ minimumNaf: minimumNaf.toString(), maximumNaf: '', feePaid: '' });
+  }, [append, fields]);
 
-      if (type === 'change' && flatFees) {
-        flatFees.forEach((value, index) => {
-          const maximumNaf = value?.maximumNaf;
+  const handleMinimumNafChange = useCallback(
+    (maximumNaf: string, index: number) => {
+      const minimumNaf = parseFloat(maximumNaf) + 1;
 
-          if (maximumNaf === '' || maximumNaf) {
-            setValue(
-              `referralFeePricing.${parentIndex}.flatFee.${index + 1}.minimumNaf`,
-              (isEmpty(maximumNaf) ? maximumNaf : parseFloat(maximumNaf) + 1).toString()
-            );
-          }
-        });
-      }
-    });
+      setValue(`referralFeePricing.${parentIndex}.flatFee.${index + 1}.minimumNaf`, minimumNaf.toString());
+    },
+    [parentIndex, setValue]
+  );
 
-    return () => formWatch.unsubscribe();
-  }, [watch, setValue, parentIndex]);
+  const errorMessage = useCallback(
+    (index: number) => {
+      return (
+        errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.minimumNaf?.message ||
+        errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.maximumNaf?.message ||
+        errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.feePaid?.message
+      );
+    },
+    [errors, parentIndex]
+  );
 
   return (
     <CalculatorTableContainer>
@@ -73,7 +69,7 @@ export const FinanceAmountTable = ({ parentIndex }: { parentIndex: number }) => 
         <TableBody>
           {fields.map((field, index) => (
             <TableRow key={field.id}>
-              <TableCell size="small">
+              <TableCell size="small" colSpan={5}>
                 <Stack direction={'row'} spacing={2} alignItems={'center'}>
                   <FieldWrapper
                     fieldId="minimumNaf"
@@ -106,37 +102,33 @@ export const FinanceAmountTable = ({ parentIndex }: { parentIndex: number }) => 
                           name={`referralFeePricing.${parentIndex}.flatFee.${index}.maximumNaf`}
                           decimalScale={0}
                           placeholder="0"
+                          onChange={(val) => handleMinimumNafChange(val, index)}
                           error={error}
                         />
                       )}
                     />
                   )}
+                  <FieldWrapper
+                    fieldId="feePaid"
+                    error={!!errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.feePaid}
+                    disableHelperText
+                    renderField={(error, id) => (
+                      <CurrencyField
+                        control={control}
+                        id={id}
+                        name={`referralFeePricing.${parentIndex}.flatFee.${index}.feePaid`}
+                        decimalScale={0}
+                        placeholder="0"
+                        error={error}
+                      />
+                    )}
+                  />
                 </Stack>
-                {errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.maximumNaf && (
-                  <FormHelperText error>
-                    {errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.maximumNaf?.message}
+                {errorMessage(index) && (
+                  <FormHelperText error sx={{ marginTop: 0.5, mx: 0 }}>
+                    {errorMessage(index)}
                   </FormHelperText>
                 )}
-              </TableCell>
-              <TableCell size="small">
-                <FieldWrapper
-                  fieldId="feePaid"
-                  error={!!errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.feePaid}
-                  disableHelperText
-                  sx={{
-                    marginBottom: errors?.referralFeePricing?.[parentIndex]?.flatFee?.[index]?.maximumNaf && 2,
-                  }}
-                  renderField={(error, id) => (
-                    <CurrencyField
-                      control={control}
-                      id={id}
-                      name={`referralFeePricing.${parentIndex}.flatFee.${index}.feePaid`}
-                      decimalScale={0}
-                      placeholder="0"
-                      error={error}
-                    />
-                  )}
-                />
               </TableCell>
             </TableRow>
           ))}
@@ -153,20 +145,7 @@ export const FinanceAmountTable = ({ parentIndex }: { parentIndex: number }) => 
                   Tier
                 </Button>
               )}
-              <Button
-                variant={'light'}
-                size={'small'}
-                startIcon={<AddOutlined />}
-                onClick={() =>
-                  append({
-                    ...FinanceAmountDefault,
-                    minimumNaf:
-                      fields.length > 0 && fields[fields.length - 1]?.maximumNaf
-                        ? String(parseInt(fields[fields.length - 1]?.maximumNaf || '0') + 1)
-                        : '0',
-                  })
-                }
-              >
+              <Button variant={'light'} size={'small'} startIcon={<AddOutlined />} onClick={handleAppend}>
                 Tier
               </Button>
             </TableCell>

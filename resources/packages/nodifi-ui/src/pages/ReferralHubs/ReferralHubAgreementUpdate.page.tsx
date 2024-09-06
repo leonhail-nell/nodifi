@@ -42,9 +42,17 @@ export const ReferralHubAgreementUpdate = () => {
     mode: 'onBlur',
   });
 
-  const { watch, handleSubmit } = methods;
+  const { watch, handleSubmit, trigger } = methods;
 
   const referralFeePricing = watch('referralFeePricing');
+
+  const handleOpenDialog = useCallback(() => {
+    trigger().then((isValid) => {
+      if (isValid) {
+        setOpen();
+      }
+    });
+  }, [trigger, setOpen]);
 
   const handleSendAgreement = useCallback(() => {
     setClose();
@@ -121,7 +129,7 @@ export const ReferralHubAgreementUpdate = () => {
       <PageActions
         primaryAction={{
           text: 'Send New Agreement',
-          onClick: setOpen,
+          onClick: handleOpenDialog,
           buttonProps: {
             loading: isUpdating,
           },

@@ -23,7 +23,6 @@ class TerminateReferralHubAgreement extends ReferralHubMailable
             view: 'emails.templates.asset-finance-exchange.terminate-referral-agreement',
             with: [
                 'referralHubName' => $this->referralHub->name,
-                'urlRedirect' => $this->resolveRedirectUrl("/marketplace/{$this->referralHub->id}/agreement"),
             ],
         );
     }

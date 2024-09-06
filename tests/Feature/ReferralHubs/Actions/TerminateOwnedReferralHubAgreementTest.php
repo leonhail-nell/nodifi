@@ -94,8 +94,7 @@ describe(TerminateOwnedReferralHubAgreement::class, function () {
                 expect($mailable)
                     ->referralHub->id->toBe($this->hub->id)
                     ->hasSubject('Referral Agreement Terminated | Asset Finance Exchange')
-                    ->and($mailable)->assertSeeInHtml('Referral Agreement Terminated')
-                    ->and($mailable)->assertSeeInHtml('View Agreement');
+                    ->and($mailable)->assertSeeInHtml('Referral Agreement Terminated');
 
                 return $mailable->hasTo($this->agreementUser->email, $this->agreementUser->name);
             }
