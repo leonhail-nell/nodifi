@@ -69,6 +69,7 @@ class Group extends Model implements LodataReadonly
         'mycrm_id',
         'sms_from_name',
         'enterprise_id',
+        'postcode',
         'state',
         'suburb',
         'address',

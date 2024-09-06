@@ -7,12 +7,12 @@ namespace App\MyCRM\Subscription\Data;
 final readonly class Address
 {
     public function __construct(
-        public ?string $streetNumber,
-        public ?string $streetName,
-        public ?string $streetType,
-        public ?string $suburb,
-        public ?string $state,
-        public ?string $postCode,
+        public ?string $streetNumber = null,
+        public ?string $streetName = null,
+        public ?string $streetType = null,
+        public ?string $suburb = null,
+        public ?string $state = null,
+        public ?string $postCode = null,
     ) {}
 
     /**
@@ -28,6 +28,11 @@ final readonly class Address
             state: $address['state'],
             postCode: $address['postCode'],
         );
+    }
+
+    public function addressLine1(): string
+    {
+        return implode(' ', array_filter([$this->streetNumber, $this->streetName, $this->streetType]));
     }
 
     public function __toString(): string

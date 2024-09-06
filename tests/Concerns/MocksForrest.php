@@ -26,6 +26,11 @@ trait MocksForrest
         );
     }
 
+    public function mockLevin(callable $callback): void
+    {
+        $this->mockForrest($callback, 'forrest.levin');
+    }
+
     public function mockPartnerLookup(
         string $key,
         string $username,

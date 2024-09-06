@@ -149,6 +149,7 @@ class InitPageService extends Service
                     'abn',
                     'phone',
                     'email',
+                    'postcode',
                 ],
             ],
             [
@@ -164,6 +165,7 @@ class InitPageService extends Service
                     'abn',
                     'phone',
                     'email',
+                    'postcode',
                 ],
             ],
             [

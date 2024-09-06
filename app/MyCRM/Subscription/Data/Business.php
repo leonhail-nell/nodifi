@@ -7,6 +7,7 @@ namespace App\MyCRM\Subscription\Data;
 final readonly class Business
 {
     public function __construct(
+        public string $partnerRt,
         public string $inboundPartnerId,
         public string $abn,
         public string $partnerName,
@@ -29,6 +30,7 @@ final readonly class Business
     public static function fromArray(array $business): Business
     {
         return new self(
+            partnerRt: $business['partnerRt'],
             inboundPartnerId: $business['inboundPartnerId'],
             abn: $business['abn'],
             partnerName: $business['partnerName'],

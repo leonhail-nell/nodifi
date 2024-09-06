@@ -76,6 +76,8 @@ class Group extends Resource
                 ->filterable()
                 ->options(array_flip(AuState::options())),
 
+            Text::make('Postcode'),
+
             Text::make('ABN')
                 ->rules(new Abn()),
 

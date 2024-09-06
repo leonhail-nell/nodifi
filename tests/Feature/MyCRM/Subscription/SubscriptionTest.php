@@ -40,7 +40,8 @@ describe('it can process subscriptions from mycrm', function () {
             ->crm->toBe(Crm::MyCRM)
             ->suburb->toBe('Port Melbourne')
             ->state->toBe(AuState::VIC)
-            ->address->toBe('100 Collins Street Port Melbourne Victoria 3207');
+            ->address->toBe('100 Collins Street')
+            ->postcode->toBe('3207');
 
         expect($group->settings)
             ->not()->toBeNull()

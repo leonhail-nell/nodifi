@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\MyCRM\Jobs\CreateEngagementForApplication;
+use App\MyCRM\Subscription\Actions\SendSubscriptionToLevin;
 use App\Nodifi\Salesforce\Salesforce;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
@@ -48,6 +49,7 @@ class SalesforceServiceProvider extends ServiceProvider
             PushLeadToNodifiCrm::class => 'forrest.nodificrm',
             CreateEngagementForApplication::class => 'forrest.levin',
             SyncIntroducer::class => 'forrest.nodificrm',
+            SendSubscriptionToLevin::class => 'forrest.levin',
         ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)
