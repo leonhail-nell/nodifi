@@ -7,6 +7,7 @@ namespace App\Data\Applications;
 use App\Data\Data;
 use App\Data\MoneyData;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -30,6 +31,7 @@ class ApplicationData extends Data
         public string $name,
         public ?AppLoanType $type,
         public ?ApplicationType $applicationType,
+        public ?ApplicantType $applicantType,
         public bool $isCommercial,
         public ?ApplicationTarget $target,
         public string $referralType,
@@ -71,6 +73,7 @@ class ApplicationData extends Data
             $application->applicationName() ?: sprintf('Application #%s', $application->id),
             AppLoanType::tryFrom($application->appLoanType()),
             $application->type,
+            $application->applicant_type,
             $application->isCommercial(),
             $application->target,
             $application->getSalesforceReferralTypeAttribute(),

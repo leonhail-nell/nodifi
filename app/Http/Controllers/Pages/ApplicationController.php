@@ -156,7 +156,7 @@ class ApplicationController extends Controller
                     ->put('incomes', IncomeData::collection($person->incomes))
                     ->put('occupancies', OccupancyData::collection($person->occupancies))
             ),
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('people', PersonData::collection($people)),
         ]);
     }
@@ -184,7 +184,7 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/RolesPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('loan', LoanData::from($application->loan))
                 ->put('roles', RoleData::from($application->loan->childParts->first()))
                 ->put('expenses', ExpenseData::collection($expenses))
@@ -245,7 +245,7 @@ class ApplicationController extends Controller
                             ->put('people', PersonData::collection($expense->people))
                     ))
             ),
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('assets', $assets->map(
                     fn ($asset) => collect(AssetData::from($asset))
                         ->put('people', PersonData::collection($asset->people))
@@ -277,7 +277,7 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/ExpensesPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('expenses', ExpenseData::collection($expenses))
                 ->put('totalExpenses', TotalExpensesData::from($expenses))
                 ->put('people', PersonData::collection($people)),
@@ -296,7 +296,7 @@ class ApplicationController extends Controller
         return Inertia::render('Applications/PurchasesPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
             'purchases' => PurchaseData::collection($application->purchases),
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('people', PersonData::collection($people)),
         ]);
     }
@@ -312,7 +312,7 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/ReferencesPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('references', ReferenceData::collection($application->references))
                 ->put('people', PersonData::collection($people)),
         ]);
@@ -333,7 +333,7 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/ServicesPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('expenses', ExpenseData::collection($expenses))
                 ->put('totalExpenses', TotalExpensesData::from($expenses))
                 ->put('loan', LoanData::from($application->loan))
@@ -363,7 +363,7 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/LoanDetailsPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('loan', LoanData::from($application->loan))
                 ->put('people', PersonData::collection($people)),
         ]);
@@ -382,7 +382,7 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/LoanCalculatorPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('people', PersonData::collection($people)),
         ]);
     }
@@ -412,7 +412,7 @@ class ApplicationController extends Controller
 
         return Inertia::render('Applications/DocumentsPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'application' => collect(ApplicationData::from($application))
+            'application' => collect(ApplicationData::from($application)->toArray())
                 ->put('people', PersonData::collection($people)),
             'boxReady' => filled($folderId),
             'boxFolder' => $folderId,

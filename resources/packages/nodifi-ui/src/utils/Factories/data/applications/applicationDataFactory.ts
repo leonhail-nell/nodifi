@@ -1,5 +1,6 @@
 import {
   EnumsLenderSlug,
+  NodifiEnumApplicantType,
   NodifiEnumValuesAppLoanType,
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
@@ -24,6 +25,7 @@ class Factory extends BaseFactory<App.Data.Applications.ApplicationData & { type
       type: faker.helpers.objectValue(NodifiEnumValuesAppLoanType),
       loanType: faker.helpers.objectValue(NodifiEnumValuesAppLoanType),
       applicationType: faker.helpers.objectValue(NodifiEnumValuesApplicationType),
+      applicantType: faker.helpers.objectValue(NodifiEnumApplicantType),
       isCommercial: faker.datatype.boolean(),
       target: faker.helpers.objectValue(NodifiEnumValuesApplicationTarget),
       referralType: faker.lorem.word(),
