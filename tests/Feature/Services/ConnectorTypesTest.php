@@ -30,8 +30,8 @@ it('returns active connector types', function () {
                 ],
             ],
         ])
-        ->assertJsonCount(14, 'data')
-        ->assertJsonPath('data.7', [
+        ->assertJsonCount(12, 'data')
+        ->assertJsonPath('data.6', [
             'id' => '5',
             'name' => 'Pepper Submission',
             'description' => 'Submit a Pepper finance application.',

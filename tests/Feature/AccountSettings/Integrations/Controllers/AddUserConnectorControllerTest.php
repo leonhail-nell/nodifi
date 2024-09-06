@@ -178,12 +178,6 @@ describe(Integrations\Controllers\AddUserConnectorController::class, function ()
                 'broker-id' => '4567',
             ],
         ],
-        'Macquarie' => [
-            ConnectorType::MACQUARIE,
-            [
-                'access-token' => 'testing-token',
-            ],
-        ],
         'Westpac' => [
             ConnectorType::WESTPAC,
             [
@@ -226,7 +220,6 @@ describe(Integrations\Controllers\AddUserConnectorController::class, function ()
         'Money Place' => [ConnectorType::MONEY_PLACE],
         'Money 3' => [ConnectorType::MONEY3],
         'Finance One' => [ConnectorType::FINANCE_ONE],
-        'Macquarie' => [ConnectorType::MACQUARIE],
         'Westpac' => [ConnectorType::WESTPAC],
         'Capital' => [ConnectorType::CAPITAL],
     ]);

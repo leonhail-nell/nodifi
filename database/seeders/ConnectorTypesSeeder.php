@@ -124,7 +124,7 @@ class ConnectorTypesSeeder extends Seeder
                 'slug' => 'connector-simple-kyc',
                 'lender_submission_flow_slug' => '',
                 'features' => null,
-                'active' => true,
+                'active' => false,
             ],
             [
                 'id' => 12,
@@ -164,7 +164,7 @@ class ConnectorTypesSeeder extends Seeder
                 'slug' => 'connector-submission-macquarie',
                 'lender_submission_flow_slug' => 'lender-submission-macquarie',
                 'features' => ConnectorTypeFeature::ConsumerSecured->value | ConnectorTypeFeature::CommercialSecured->value,
-                'active' => true,
+                'active' => false,
             ],
             [
                 'id' => 14,

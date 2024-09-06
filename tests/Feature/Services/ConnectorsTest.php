@@ -33,15 +33,6 @@ class ConnectorsTest extends TenantedTestCase
 
     public static function createWorkingConnectorDataProvider(): iterable
     {
-        yield 'SimpleKYC' => [
-            'simple-kyc',
-            fn ($credentials) => [
-                'username' => $credentials->username,
-                'password' => $credentials->password,
-                'subscription-key' => $credentials->subscriptionKey,
-            ],
-        ];
-
         yield 'Pepper - Consumer' => [
             'pepper-consumer',
             fn ($credentials) => [
@@ -82,11 +73,6 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
         ];
 
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'fake user', 'password' => 'fakepassword', 'subscription-key' => 'fake-subscription-key'],
-        ];
-
         yield 'Pepper' => [
             'connector-submission-pepper',
             ['loan-writer' => 'bar@baz', 'merchant' => '1234'],
@@ -110,13 +96,6 @@ class ConnectorsTest extends TenantedTestCase
             'connector-submission-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'the-username', 'password' => 'the-password', 'subscription-key' => 'the-subscription-key'],
-            ['username' => 'the-username', 'password' => 'the-password', 'subscription_key' => 'the-subscription-key'],
-            ['response' => 200, 'message' => '', 'token' => ''],
         ];
 
         yield 'Pepper' => [
@@ -162,15 +141,6 @@ class ConnectorsTest extends TenantedTestCase
             ['connector-type'],
         ];
 
-        yield 'SimpleKYC - Invalid settings' => [
-            [
-                'connector-type' => 'connector-simple-kyc',
-                'settings' => ['username' => '', 'password' => '', 'subscription-key' => ''],
-                'users' => [static::ACTOR_ID],
-            ],
-            ['username', 'password', 'subscription-key'],
-        ];
-
         yield 'Pepper - Invalid settings' => [
             [
                 'connector-type' => 'connector-submission-pepper',
@@ -199,16 +169,6 @@ class ConnectorsTest extends TenantedTestCase
                 'aggregator-id' => $credentials->aggregatorId,
                 'broker-id' => $credentials->brokerId,
                 'api-key' => $credentials->apiKey,
-            ],
-        ];
-
-        yield 'SimpleKYC' => [
-            'simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-            fn ($credentials) => [
-                'username' => $credentials->username,
-                'password' => $credentials->password,
-                'subscription-key' => $credentials->subscriptionKey,
             ],
         ];
 
@@ -249,13 +209,6 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
         ];
 
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
-            ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
-        ];
-
         yield 'Pepper' => [
             'connector-submission-pepper',
             ['loan-writer' => 'bar@baz', 'merchant' => '123'],
@@ -287,14 +240,6 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator_id' => 'updated_test_aggregator', 'broker_id' => 'updated_test_broker', 'api_key' => 'updated_test_api_key'],
         ];
 
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => 'baz_updated'],
-            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription_key' => 'baz_updated'],
-            ['response' => 200, 'message' => '', 'token' => ''],
-        ];
-
         yield 'Pepper' => [
             'connector-submission-pepper',
             ['loan-writer' => 'test@nodifi.com.au', 'merchant' => '123'],
@@ -321,11 +266,6 @@ class ConnectorsTest extends TenantedTestCase
         yield 'Society One' => [
             'connector-submission-society-one',
             ['aggregator-id' => 'test_aggregator', 'broker-id' => 'test_broker', 'api-key' => 'test_api_key'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
         ];
 
         yield 'Pepper' => [
@@ -355,14 +295,6 @@ class ConnectorsTest extends TenantedTestCase
             ['aggregator-id' => 'updated_test_aggregator', 'broker-ids' => 'updated_test_broker', 'api-key' => 'updated_test_api_key'],
             ['aggregator_id' => 'test_aggregator', 'broker_id' => 'test_broker', 'api_key' => 'test_api_key'],
             ['broker-id'],
-        ];
-
-        yield 'SimpleKYC' => [
-            'connector-simple-kyc',
-            ['username' => 'foo', 'password' => 'bar', 'subscription-key' => 'baz'],
-            ['username' => 'foo_updated', 'password' => 'bar_updated', 'subscription-key' => ''],
-            ['username' => 'foo', 'password' => 'bar', 'subscription_key' => 'baz'],
-            ['subscription-key'],
         ];
 
         yield 'Pepper' => [
