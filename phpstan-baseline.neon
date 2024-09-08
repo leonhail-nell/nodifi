@@ -27886,16 +27886,6 @@ parameters:
 			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
 
 		-
-			message: "#^Access to an undefined property App\\\\User\\:\\:\\$AccountId\\.$#"
-			count: 1
-			path: app/NodifiCRM/Jobs/SyncIntroducer.php
-
-		-
-			message: "#^Access to an undefined property App\\\\User\\:\\:\\$ContactId\\.$#"
-			count: 1
-			path: app/NodifiCRM/Jobs/SyncIntroducer.php
-
-		-
 			message: "#^Call to function is_null\\(\\) with array\\|string will always evaluate to false\\.$#"
 			count: 2
 			path: app/NodifiCRM/Jobs/SyncIntroducer.php

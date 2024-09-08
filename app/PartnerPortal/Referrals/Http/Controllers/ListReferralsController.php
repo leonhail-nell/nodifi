@@ -33,7 +33,7 @@ readonly class ListReferralsController
                 page: $request->page(),
                 perPage: $request->rowsPerPage(),
                 referralHub: ReferralHub::find($request->input('referralHub')),
-                status: ApplicationStatus::tryFrom($request->input('status')),
+                statuses: $request->collect('statuses')->map(fn ($status) => ApplicationStatus::tryFrom($status))->toArray(),
                 dateFrom: $request->date('dateFrom'),
                 dateTo: $request->date('dateTo'),
                 name: $request->nameFilter(),

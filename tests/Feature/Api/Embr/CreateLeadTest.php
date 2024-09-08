@@ -147,7 +147,7 @@ NOTES;
             'body' => [
                 'ShareType' => 'V',
                 'LinkedEntityId' => 'abc123DEf',
-                'ContentNoteId' => '567hjk',
+                'ContentDocumentId' => '567hjk',
             ],
         ])->once()->andReturn([
             'id' => 'lmno987',

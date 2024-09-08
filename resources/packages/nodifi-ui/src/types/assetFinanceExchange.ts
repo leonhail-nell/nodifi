@@ -17,9 +17,9 @@ export type DashboardFiltersType = {
     active: boolean;
     value: string;
   };
-  status: {
+  statuses: {
     active: boolean;
-    value: string;
+    value: string[];
   };
 };
 

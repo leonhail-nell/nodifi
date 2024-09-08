@@ -7,6 +7,7 @@ namespace App\NodifiCRM\Jobs;
 use App\Enums\LeadSource;
 use App\Enums\YesNo;
 use App\Models\Application\Lead;
+use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
@@ -87,12 +88,12 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                     'nodifi_crm_reference' => data_get($response, 'id'),
                 ]);
 
-                if ($this->lead->notes) {
+                if ($notes = $this->formatNotes($this->lead->notes, Purchase::tryFrom($this->lead->purchase_1_kind))) {
                     $noteResponse = $salesforce->sobjects('ContentNote', [
                         'method' => 'POST',
                         'body' => [
                             'Title' => 'Submission Notes',
-                            'Content' => base64_encode($this->lead->notes),
+                            'Content' => base64_encode($notes),
                         ]]);
 
                     $salesforce->sobjects('ContentDocumentLink', [
@@ -100,7 +101,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                         'body' => [
                             'ShareType' => 'V',
                             'LinkedEntityId' => data_get($response, 'id'),
-                            'ContentNoteId' => data_get($noteResponse, 'id'),
+                            'ContentDocumentId' => data_get($noteResponse, 'id'),
                         ]]);
                 }
             } else {
@@ -113,5 +114,14 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                 'response' => $e instanceof ClientException ? $e->getResponse()->getBody() : '',
             ]);
         }
+    }
+
+    private function formatNotes(?string $notes, ?Purchase $purchaseKind): ?string
+    {
+        return match (true) {
+            filled($notes) && filled($purchaseKind) => sprintf('%s \n\nLoan Purpose: %s', $notes, $purchaseKind->label),
+            is_null($notes) && filled($purchaseKind) => sprintf('Loan Purpose: %s', $purchaseKind->label),
+            default => $notes,
+        };
     }
 }

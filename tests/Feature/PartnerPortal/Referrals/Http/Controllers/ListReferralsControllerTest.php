@@ -34,7 +34,7 @@ beforeEach(function () {
         ->for($this->group)
         ->for($this->referralHub, 'referredTo')
         ->for($this->actor, 'referredBy')
-        ->for($this->group->referralAgreementExecutors()->first(), 'owner')
+        ->for($this->referralHubOwner = $this->group->referralAgreementExecutors()->first(), 'owner')
         ->create();
 
     $this->application1->leads()->save(
@@ -48,7 +48,7 @@ beforeEach(function () {
         ->for($this->group)
         ->for($this->referralHub, 'referredTo')
         ->for($this->otherUser, 'referredBy')
-        ->for($this->group->referralAgreementExecutors()->first(), 'owner')
+        ->for($this->referralHubOwner, 'owner')
         ->create();
 
     $this->application2->leads()->save(
@@ -261,7 +261,7 @@ describe(ListReferralsController::class, function () {
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.index', [
-                'status' => ApplicationStatus::review()->value,
+                'statuses' => [ApplicationStatus::review()->value],
             ]),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
         )
@@ -270,6 +270,46 @@ describe(ListReferralsController::class, function () {
                 ->toHaveCount(1)
                 ->{0}->id->toBe($this->application1->id)
                 ->{0}->status->toBe(ApplicationStatus::review()->value)
+            );
+    });
+
+    it('defaults to active applications only', function () {
+        Application::factory()
+            ->for($this->referralHub, 'referredTo')
+            ->for($this->actor, 'referredBy')
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
+            ->lost()
+            ->withReferral()
+            ->createMany(10);
+
+        $this->travel(5)->days(function () {
+            Application::factory()
+                ->for($this->referralHub, 'referredTo')
+                ->for($this->actor, 'referredBy')
+                ->for($this->referralHubOwner, 'owner')
+                ->for($this->referralHub->group)
+                ->settled()
+                ->withReferral()
+                ->createMany(10);
+
+            Application::factory()
+                ->for($this->referralHub, 'referredTo')
+                ->for($this->actor, 'referredBy')
+                ->for($this->referralHubOwner, 'owner')
+                ->for($this->referralHub->group)
+                ->lost()
+                ->withReferral()
+                ->createMany(10);
+        });
+
+        getJson(
+            uri: route('api.v2.partner-portal.referrals.index'),
+            headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
+        )
+            ->assertOk()
+            ->tap(
+                fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(2)
             );
     });
 
@@ -315,7 +355,7 @@ describe(ListReferralsController::class, function () {
         getJson(
             uri: route('api.v2.partner-portal.referrals.index', [
                 'user' => $this->actor,
-                'status' => ApplicationStatus::draft()->value,
+                'statuses' => [ApplicationStatus::draft()->value],
                 'referralHub' => $this->referralHub->id,
                 'dateFrom' => Date::now()->subDays(10)->format('Y-m-d'),
                 'dateTo' => Date::now()->format('Y-m-d'),

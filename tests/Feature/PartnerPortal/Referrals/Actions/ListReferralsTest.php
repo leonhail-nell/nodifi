@@ -229,12 +229,12 @@ describe(ListReferrals::class, function () {
             ->lastPage()->toBe(4);
     });
 
-    it('will filter the referrals by application status', function () {
+    it('will filter the referrals by a single application status', function () {
         $referrals = $this->action->__invoke(
             user: $this->actor,
             page: 1,
             perPage: 10,
-            status: ApplicationStatus::draft(),
+            statuses: [ApplicationStatus::draft()],
         );
 
         expect($referrals)
@@ -256,7 +256,7 @@ describe(ListReferrals::class, function () {
             user: $this->actor,
             page: 1,
             perPage: 10,
-            status: ApplicationStatus::approved(),
+            statuses: [ApplicationStatus::approved()],
         );
 
         expect($referrals)
@@ -264,6 +264,74 @@ describe(ListReferrals::class, function () {
             ->total()->toBe(10)
             ->currentPage()->toBe(1)
             ->lastPage()->toBe(1);
+    });
+
+    it('will filter the referrals by multiple application statuses', function () {
+        Application::factory()
+            ->for($this->referralHub, 'referredTo')
+            ->for($this->user, 'referredBy')
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
+            ->submitted()
+            ->withReferral()
+            ->createMany(5);
+
+        $this->travel(5)->days(function () {
+            Application::factory()
+                ->for($this->referralHub, 'referredTo')
+                ->for($this->user, 'referredBy')
+                ->for($this->referralHubOwner, 'owner')
+                ->for($this->referralHub->group)
+                ->approved()
+                ->withReferral()
+                ->createMany(5);
+        });
+
+        $referrals = $this->action->__invoke(
+            user: $this->actor,
+            page: 1,
+            perPage: 10,
+            statuses: [ApplicationStatus::submitted(), ApplicationStatus::approved()],
+        );
+
+        expect($referrals)
+            ->items()->{0}->status->toBe(ApplicationStatus::approved())
+            ->items()->{6}->status->toBe(ApplicationStatus::submitted())
+            ->total()->toBe(10)
+            ->currentPage()->toBe(1)
+            ->lastPage()->toBe(1);
+    });
+
+    it('will filter out the closed referrals by default', function () {
+        Application::factory()
+            ->for($this->referralHub, 'referredTo')
+            ->for($this->user, 'referredBy')
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
+            ->lost()
+            ->withReferral()
+            ->createMany(10);
+
+        Application::factory()
+            ->for($this->referralHub, 'referredTo')
+            ->for($this->user, 'referredBy')
+            ->for($this->referralHubOwner, 'owner')
+            ->for($this->referralHub->group)
+            ->settled()
+            ->withReferral()
+            ->createMany(10);
+
+        $referrals = $this->action->__invoke(
+            user: $this->actor,
+            page: 1,
+            perPage: 10,
+        );
+
+        expect($referrals)
+            ->items()->{0}->status->toBe(ApplicationStatus::draft())
+            ->total()->toBe(50)
+            ->currentPage()->toBe(1)
+            ->lastPage()->toBe(5);
     });
 
     it('will filter after a specific date provided', function () {

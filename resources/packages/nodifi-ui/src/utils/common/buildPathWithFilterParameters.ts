@@ -1,6 +1,6 @@
 export type FilterObject = {
   active: boolean;
-  value?: string | null;
+  value?: string[] | string | null;
 };
 
 export type FiltersType = Record<string, FilterObject>;
@@ -28,6 +28,15 @@ export const buildPathWithFilterParameters = <T extends FiltersType>(
     Object.entries(filters).forEach(([key, value]) => {
       const { value: setValue } = value;
       if (value.active && setValue && !setValue.includes('all')) {
+        if (Array.isArray(setValue)) {
+          setValue.forEach((val) => {
+            if (!val.includes('all')) {
+              params.append(`${key}[]`, val);
+            }
+          });
+          return;
+        }
+
         params.set(key, setValue);
       }
     });

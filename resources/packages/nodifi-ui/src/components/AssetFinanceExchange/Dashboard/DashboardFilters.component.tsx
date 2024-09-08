@@ -3,7 +3,7 @@ import { ApplicationStatusFilterOptions, DashboardFilterFields, DateFormat } fro
 import { useAccessibleUsers } from '@/hooks';
 import { DashboardFiltersType } from '@/types';
 import { FilterList } from '@mui/icons-material';
-import { Button, MenuItem, Popover, Select, Stack, Typography } from '@mui/material';
+import { Autocomplete, Button, MenuItem, Popover, Select, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { format } from 'date-fns';
 import { MouseEvent, ReactElement, useCallback, useMemo, useRef, useState } from 'react';
@@ -42,7 +42,7 @@ export const DashboardFilters = ({
   );
 
   const handleChangeFilter = useCallback(
-    (type: string, value: string | null) =>
+    (type: string, value: string[] | string | null) =>
       onChange({
         ...filter,
         [type]: {
@@ -116,7 +116,7 @@ export const DashboardFilters = ({
                   value={filter.user.value}
                   onChange={(e) => handleChangeFilter(DashboardFilterFields.user, e.target.value)}
                 >
-                  <MenuItem value={'all-users'}>All Users</MenuItem>
+                  <MenuItem value={'all'}>All</MenuItem>
                   {users?.map((user) => (
                     <MenuItem key={user.id} value={user.id}>
                       {user.name}
@@ -144,19 +144,27 @@ export const DashboardFilters = ({
             )}
           />
           <FieldWrapper
-            fieldId="status"
+            fieldId="statuses"
             label="Current Status"
             renderField={() => (
-              <Select
-                value={filter.status.value}
-                onChange={(e) => handleChangeFilter(DashboardFilterFields.status, e.target.value)}
-              >
-                {ApplicationStatusFilterOptions.map((status) => (
-                  <MenuItem key={status.value} value={status.value}>
-                    {status.label}
-                  </MenuItem>
-                ))}
-              </Select>
+              <Autocomplete
+                id={'statuses'}
+                ChipProps={{ size: 'small' }}
+                value={ApplicationStatusFilterOptions.filter((value) => filter.statuses.value.includes(value.value))}
+                onChange={(_, val) =>
+                  handleChangeFilter(
+                    DashboardFilterFields.statuses,
+                    val.map((v) => v.value)
+                  )
+                }
+                isOptionEqualToValue={(option, value) => option.value === value.value}
+                options={ApplicationStatusFilterOptions ?? []}
+                renderInput={(params) => <TextField {...params} />}
+                multiple
+                selectOnFocus
+                filterSelectedOptions
+                limitTags={3}
+              />
             )}
           />
           <Stack direction="row" justifyContent="flex-end" alignItems="center" spacing={1}>

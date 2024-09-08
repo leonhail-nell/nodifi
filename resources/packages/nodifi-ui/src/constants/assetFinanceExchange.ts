@@ -57,10 +57,6 @@ export const FinancialYearOptions = [
 
 export const ApplicationStatusFilterOptions = [
   {
-    label: 'All',
-    value: 'all',
-  },
-  {
     label: NodifiEnumValuesApplicationStatus.Approved,
     value: NodifiEnumValuesApplicationStatus.Approved,
   },
@@ -116,7 +112,7 @@ export const DashboardFilterFields = {
   dateTo: 'dateTo',
   user: 'user',
   referralHub: 'referralHub',
-  status: 'status',
+  statuses: 'statuses',
 } as const;
 
 export const DashboardDefaultFilter: DashboardFiltersType = {
@@ -130,15 +126,15 @@ export const DashboardDefaultFilter: DashboardFiltersType = {
   },
   user: {
     active: true,
-    value: 'all-users',
+    value: 'all',
   },
   referralHub: {
     active: true,
     value: 'all',
   },
-  status: {
+  statuses: {
     active: true,
-    value: 'all',
+    value: ['all'],
   },
 };
 

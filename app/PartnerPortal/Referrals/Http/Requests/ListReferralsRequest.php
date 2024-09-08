@@ -12,7 +12,6 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\OpenApi\Concerns\ResolvesOpenApiParameters;
 use App\OpenApi\Contracts\HasOpenApiSchema;
-use App\Rules\AcceptedEnum;
 use App\Rules\UserAccessible;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -26,9 +25,10 @@ class ListReferralsRequest extends FormRequest implements HasApplicationFilters,
     public function rules(): array
     {
         return [
-            'status' => [
+            'statuses' => [
                 'nullable',
-                new AcceptedEnum(ApplicationStatus::class),
+                'array',
+                Rule::in(ApplicationStatus::toValues()),
             ],
             'dateFrom' => [
                 'nullable',

@@ -15,7 +15,7 @@ export const ReferralsTable = ({ referralHubs }: { referralHubs: App.ReferralHub
     return {
       user: {
         active: isAccessible('canSelectAppOwnerOthers'),
-        value: 'all-users',
+        value: 'all',
       },
     };
   }, [isAccessible]);

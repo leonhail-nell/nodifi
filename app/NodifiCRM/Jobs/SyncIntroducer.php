@@ -14,7 +14,7 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
 {
     public function __construct(public User $introducer, public User $owner) {}
 
-    public function handle(Client $salesforce)
+    public function handle(Client $salesforce): void
     {
         $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->owner->id)), 'records.0.Id');
         throw_unless($ownerId, new RuntimeException("No Salesforce User found for user {$this->owner->id}"));
@@ -28,8 +28,8 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
         $contactRecordTypeId = $recordTypes->where('SobjectType', 'Contact')->where('Name', 'Contact')->pluck('Id')->first();
         throw_unless($accountRecordTypeId, new RuntimeException('No RecordTypeId found for Contact - Contact'));
 
-        $this->introducer->AccountId = data_get($salesforce->query("SELECT Id FROM Account WHERE NodifiID__c = '{$this->introducer->default_group_id}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
-        $this->introducer->ContactId = data_get($salesforce->query("SELECT Id FROM Contact WHERE NodifiID__c = '{$this->introducer->id}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
+        $introducerAccountId = data_get($salesforce->query("SELECT Id FROM Account WHERE NodifiID__c = '{$this->introducer->default_group_id}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
+        $introducerContactId = data_get($salesforce->query("SELECT Id FROM Contact WHERE NodifiID__c = '{$this->introducer->id}' AND OwnerId = '{$ownerId}'"), 'records.0.Id');
 
         $accountData = [
             'RecordTypeId' => $accountRecordTypeId,
@@ -48,15 +48,15 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
 
         Log::info('Syncing Introducer Account', $accountData);
 
-        $response = is_null($this->introducer->AccountId)
+        $response = is_null($introducerAccountId)
             ? $salesforce->sobjects('Account', ['method' => 'POST', 'body' => $accountData])
-            : $salesforce->sobjects("Account/{$this->introducer->AccountId}", ['method' => 'PATCH', 'body' => $accountData]);
+            : $salesforce->sobjects("Account/{$introducerAccountId}", ['method' => 'PATCH', 'body' => $accountData]);
 
         // Patch response will return a 204 so null body
         throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update Account'));
 
         if (filled($response)) {
-            $this->introducer->AccountId = data_get($response, 'id');
+            $introducerAccountId = data_get($response, 'id');
         }
 
         $contactData = [
@@ -67,16 +67,16 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
             'MobilePhone' => $this->introducer->phone,
             'Email' => $this->introducer->email,
             'OtherState' => $this->introducer->state,
-            'AccountId' => $this->introducer->AccountId,
+            'AccountId' => $introducerAccountId,
             'IsIntroducer__c' => true,
             'NodifiID__c' => $this->introducer->id,
         ];
 
         Log::info('Syncing Introducer Contact', $contactData);
 
-        $response = is_null($this->introducer->ContactId)
+        $response = is_null($introducerContactId)
             ? $salesforce->sobjects('Contact', ['method' => 'POST', 'body' => $contactData])
-            : $salesforce->sobjects("Contact/{$this->introducer->ContactId}", ['method' => 'PATCH', 'body' => $contactData]);
+            : $salesforce->sobjects("Contact/{$introducerContactId}", ['method' => 'PATCH', 'body' => $contactData]);
 
         throw_unless(is_null($response) || data_get($response, 'success'), new RuntimeException('Failed to Create or Update Contact'));
     }
