@@ -48,6 +48,13 @@ class ReferralHubFactory extends Factory
         ]);
     }
 
+    public function supportsCoPilots(): self
+    {
+        return $this->state(fn () => [
+            'supports_co_pilot' => true,
+        ]);
+    }
+
     public function closed(): self
     {
         return $this->state(fn () => [

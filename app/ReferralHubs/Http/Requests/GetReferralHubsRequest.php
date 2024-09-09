@@ -41,6 +41,10 @@ class GetReferralHubsRequest extends FormRequest implements HasOpenApiSchema, Ha
                 'nullable',
                 'string',
             ],
+            'supports_co_pilot' => [
+                'nullable',
+                'in:true,false',
+            ],
         ];
     }
 }

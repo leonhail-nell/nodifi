@@ -346,4 +346,37 @@ describe(GetReferralHubs::class, function () {
             ->first()
             ->id->not->toBe($open->first()->id);
     });
+
+    it('will scope the hubs for only ones which support co-pilot leads', function () {
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        $coPilot = ReferralHub::factory()
+            ->open()
+            ->supportsCoPilots()
+            ->create();
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user, supportsCoPilot: true))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->id->toBe($coPilot->id);
+    });
+
+    it('will exclude the hubs who support co-pilot leads', function () {
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        $coPilot = ReferralHub::factory()
+            ->open()
+            ->supportsCoPilots()
+            ->create();
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user, supportsCoPilot: false))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(3)
+            ->each(fn ($hub) => $hub->id->not->toBe($coPilot->id));
+    });
 });

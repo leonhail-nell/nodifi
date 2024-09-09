@@ -36,6 +36,7 @@ class GetReferralHubsController extends Controller
                 hasAgreement: $request->boolean('has_agreement'),
                 loanTypes: $request->input('loan_types'),
                 name: $request->input('name'),
+                supportsCoPilot: $request->input('supports_co_pilot'),
             )->through(fn (ReferralHub $hub) => ReferralHubData::fromReferralHub(
                 referralHub: $hub,
                 user: $request->user(),
