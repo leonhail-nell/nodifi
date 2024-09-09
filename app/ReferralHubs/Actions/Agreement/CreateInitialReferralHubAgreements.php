@@ -7,14 +7,16 @@ namespace App\ReferralHubs\Actions\Agreement;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
-use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Date;
 use RuntimeException;
 
 class CreateInitialReferralHubAgreements
 {
+    public function __construct(
+        private ExecuteReferralHubAgreement $executeReferralHubAgreement,
+    ) {}
+
     public function __invoke(Group $group): void
     {
         $executor = $group->referralAgreementExecutors()->first();
@@ -56,19 +58,7 @@ class CreateInitialReferralHubAgreements
                 return;
             }
 
-            $terms = $hub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
-
-            $hub->agreements()->create([
-                'group_id' => $group->id,
-                'referral_hub_agreement_terms_id' => $terms->id,
-                'rendered_terms' => $terms->rendered(
-                    broker: $hub->group,
-                    referrer: $group
-                ),
-                'created_by_id' => $executor->id,
-                'executed_by_id' => $executor->id,
-                'executed_at' => Date::now(),
-            ]);
+            $this->executeReferralHubAgreement->__invoke($executor, $hub);
         });
     }
 

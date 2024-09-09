@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
+use App\Models\Application\ReferralHubFee;
 use App\ReferralHubs\Actions\Agreement\CreateInitialReferralHubAgreements;
 use App\User;
 use Illuminate\Support\Facades\Date;
@@ -22,7 +24,9 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             User::factory()
                 ->active()
                 ->referralAgreementExecutor()
-                ->create()
+                ->create([
+                    'default_group_id' => $group->id,
+                ])
         );
 
         $hub = ReferralHub::factory()
@@ -53,7 +57,9 @@ describe(CreateInitialReferralHubAgreements::class, function () {
         $group->users()->save(
             User::factory()
                 ->active()
-                ->create()
+                ->create([
+                    'default_group_id' => $group->id,
+                ])
         );
 
         $hub = ReferralHub::factory()
@@ -75,7 +81,9 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             User::factory()
                 ->active()
                 ->referralAgreementExecutor()
-                ->create()
+                ->create([
+                    'default_group_id' => $group->id,
+                ])
         );
 
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
@@ -116,7 +124,9 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             User::factory()
                 ->active()
                 ->referralAgreementExecutor()
-                ->create()
+                ->create([
+                    'default_group_id' => $group->id,
+                ])
         );
 
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
@@ -157,7 +167,9 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             User::factory()
                 ->active()
                 ->referralAgreementExecutor()
-                ->create()
+                ->create([
+                    'default_group_id' => $group->id,
+                ])
         );
 
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
@@ -201,7 +213,9 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             User::factory()
                 ->active()
                 ->referralAgreementExecutor()
-                ->create()
+                ->create([
+                    'default_group_id' => $group->id,
+                ])
         );
 
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
@@ -241,5 +255,51 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             ->and($group->agreements()->first())
             ->referral_hub_id->toEqual($hub->id)
             ->referral_hub_agreement_terms_id->toBe($terms->id);
+    });
+
+    it('will also copy the fees to the agreement when they are created', function () {
+        $group = Group::factory()->create();
+        $group->users()->save(
+            User::factory()
+                ->active()
+                ->referralAgreementExecutor()
+                ->create([
+                    'default_group_id' => $group->id,
+                ])
+        );
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        $lmg = ReferralHub::factory()
+            ->has(ReferralHubFee::factory()->commercialAsset()->percentage(), 'fees')
+            ->open()
+            ->create([
+                'name' => 'LMG Asset Finance',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        $positive = ReferralHub::factory()
+            ->has(ReferralHubFee::factory()->businessFunding()->percentage(), 'fees')
+            ->open()
+            ->create([
+                'name' => 'Positive Salary Packaging',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(5);
+
+        expect(app(CreateInitialReferralHubAgreements::class)
+            ->__invoke($group));
+
+        expect($group->agreements()->count())->toBe(2)
+            ->and($group->agreements()->get())
+            ->first()->referral_hub_id->toEqual($lmg->id)
+            ->first()->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->first()->fees()->first()->loan_type->toBe(ReferralHubLoanType::CommercialAsset)
+            ->last()->referral_hub_id->toEqual($positive->id)
+            ->last()->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->last()->fees()->first()->loan_type->toBe(ReferralHubLoanType::BusinessFunding);
     });
 });

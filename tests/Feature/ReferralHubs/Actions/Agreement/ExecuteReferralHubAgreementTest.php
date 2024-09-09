@@ -252,4 +252,52 @@ describe(ExecuteReferralHubAgreement::class, function () {
         )->toBeInstanceOf(ReferralHubAgreement::class)
             ->rendered_terms->toBe('Default terms');
     });
+
+    it('will not dispatch the mailable if a first time agreement for a default hub', function () {
+        $this->hub->update([
+            'automatically_create_default_agreement' => true,
+        ]);
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Mail::assertNotQueued(NewReferralAgreementAcceptedMailable::class);
+    });
+
+    it('will dispatch the mailable if a not a first time agreement for a default hub', function () {
+        $this->hub->update([
+            'automatically_create_default_agreement' => true,
+        ]);
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        $this->hub->agreements()->create([
+            'group_id' => $this->user->defaultGroup->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'created_by_id' => $this->user->id,
+            'executed_by_id' => $this->user->id,
+            'executed_at' => Date::now(),
+            'terminated_by_id' => $this->user->id,
+            'terminated_at' => Date::now(),
+        ]);
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Mail::assertQueuedCount(2);
+    });
 });

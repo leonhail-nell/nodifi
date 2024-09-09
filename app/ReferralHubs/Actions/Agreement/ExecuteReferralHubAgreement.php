@@ -41,7 +41,7 @@ class ExecuteReferralHubAgreement
             'An active referral hub agreement already exists between these two parties'
         );
 
-        if (is_null($referralHubAgreement) || $referralHubAgreement->isTerminated()) {
+        if (($firstTimeAgreement = is_null($referralHubAgreement)) || $referralHubAgreement->isTerminated()) {
             $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
 
             $referralHubAgreement = $referralHub->agreements()->create([
@@ -64,7 +64,7 @@ class ExecuteReferralHubAgreement
                 'percentage_fees' => $fee->percentage_fees,
             ]));
 
-            $this->sendHubAgreementAcceptedEmail($referralHub, $user);
+            $this->sendHubAgreementAcceptedEmail($referralHub, $user, $firstTimeAgreement);
 
             return $referralHubAgreement;
         }
@@ -79,8 +79,12 @@ class ExecuteReferralHubAgreement
         return $referralHubAgreement;
     }
 
-    private function sendHubAgreementAcceptedEmail(ReferralHub $referralHub, User $user): void
+    private function sendHubAgreementAcceptedEmail(ReferralHub $referralHub, User $user, bool $firstTimeAgreement = false): void
     {
+        if ($firstTimeAgreement && $referralHub->automatically_create_default_agreement) {
+            return;
+        }
+
         $referralHub->group->referralAgreementExecutors()->each(
             fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
                 ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor))
