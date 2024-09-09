@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 use Omniphx\Forrest\Exceptions\SalesforceException;
 use RuntimeException;
+use Throwable;
 
 class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
@@ -77,8 +78,8 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             $amortisationReport = filled($amortisationCalculator)
                 ? new AmortisationReport($amortisationCalculator)
                 : null;
-        } catch (Exception $e) {
-            Log::error(sprintf('An error has occurred creating an Amortisation Report while syncing a TRO object: %s', $e->getMessage()), [
+        } catch (Throwable $t) {
+            Log::error(sprintf('An error has occurred creating an Amortisation Report while syncing a TRO object: %s', $t->getMessage()), [
                 'application' => $this->application->id,
             ]);
 
