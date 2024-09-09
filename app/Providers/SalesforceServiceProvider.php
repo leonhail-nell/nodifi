@@ -8,6 +8,7 @@ use App\Nodifi\Salesforce\Salesforce;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncIntroducer;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Omniphx\Forrest\Client;
@@ -50,6 +51,7 @@ class SalesforceServiceProvider extends ServiceProvider
             CreateEngagementForApplication::class => 'forrest.levin',
             SyncIntroducer::class => 'forrest.nodificrm',
             SendSubscriptionToLevin::class => 'forrest.levin',
+            SyncTRODataToNodifiCrm::class => 'forrest.nodificrm',
         ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)

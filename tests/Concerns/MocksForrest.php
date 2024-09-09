@@ -26,6 +26,11 @@ trait MocksForrest
         );
     }
 
+    public function mockNodifiCrm(callable $callback): void
+    {
+        $this->mockForrest($callback);
+    }
+
     public function mockLevin(callable $callback): void
     {
         $this->mockForrest($callback, 'forrest.levin');

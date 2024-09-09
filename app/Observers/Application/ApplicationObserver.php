@@ -8,6 +8,7 @@ use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 
 class ApplicationObserver
 {
@@ -21,6 +22,7 @@ class ApplicationObserver
 
         if ($application->group?->usesNodifiCrm() && $application->isDirty(['status', 'stage'])) {
             SyncApplicationToNodifiCrm::dispatch($application);
+            SyncTRODataToNodifiCrm::dispatch($application);
         }
 
         if ($application->isDirty('status') &&

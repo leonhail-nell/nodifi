@@ -6,6 +6,7 @@ namespace App\Observers\Application;
 
 use App\Models\Application as Models;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 
 class LoanObserver
 {
@@ -28,6 +29,7 @@ class LoanObserver
     {
         if ($loan->application?->group?->usesNodifiCrm() && $loan->isDirty()) {
             SyncApplicationToNodifiCrm::dispatch($loan->application);
+            SyncTRODataToNodifiCrm::dispatch($loan->application);
         }
     }
 }
