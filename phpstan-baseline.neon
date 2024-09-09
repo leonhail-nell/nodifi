@@ -861,7 +861,7 @@ parameters:
 			path: app/ApplicationForms/Feasibility/Data/PersonCalculatorData.php
 
 		-
-			message: "#^Call to an undefined method Illuminate\\\\Support\\\\HigherOrderTapProxy\\:\\:setOwnedOutright\\(\\)\\.$#"
+			message: "#^Cannot call method setOwnedOutright\\(\\) on Illuminate\\\\Support\\\\HigherOrderTapProxy\\|null\\.$#"
 			count: 1
 			path: app/ApplicationForms/Incomes/Actions/SaveIncomeRentalDetails.php
 
@@ -1081,7 +1081,7 @@ parameters:
 			path: app/ApplicationForms/RoleTree/Controllers/RoleTreeController.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$consolidated_group_name\\.$#"
+			message: "#^Cannot access property \\$consolidated_group_name on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/ApplicationForms/RoleTree/Controllers/UpdateRoleTreeController.php
 
@@ -2541,7 +2541,7 @@ parameters:
 			path: app/DataTransferObjects/Kyc/SearchResult.php
 
 		-
-			message: "#^Call to an undefined method ReflectionType\\:\\:getName\\(\\)\\.$#"
+			message: "#^Cannot call method getName\\(\\) on ReflectionType\\|null\\.$#"
 			count: 2
 			path: app/DataTransferObjects/Lender.php
 
@@ -2591,7 +2591,7 @@ parameters:
 			path: app/Documents/Jobs/MoveDocumentToPartnerFolder.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Bid\\:\\:\\$bidFilename\\.$#"
+			message: "#^Cannot access property \\$bidFilename on App\\\\Models\\\\Application\\\\Bid\\|null\\.$#"
 			count: 1
 			path: app/Documents/Jobs/SendBidDocumentToSign.php
 
@@ -3821,12 +3821,12 @@ parameters:
 			path: app/Http/Helpers/LeadRelatedDataHelpers.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
+			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$current_step\\.$#"
 			count: 1
 			path: app/Http/Helpers/LenderHelpers.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$current_step\\.$#"
+			message: "#^Cannot access property \\$slug on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
 			count: 1
 			path: app/Http/Helpers/LenderHelpers.php
 
@@ -4361,11 +4361,6 @@ parameters:
 			path: app/Jobs/LenderSubmitApplication.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$parent_flow_id\\.$#"
-			count: 1
-			path: app/Jobs/MigrateTenantGroup.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
 			count: 1
 			path: app/Jobs/MigrateTenantGroup.php
@@ -4383,6 +4378,11 @@ parameters:
 		-
 			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$id\\.$#"
 			count: 4
+			path: app/Jobs/MigrateTenantGroup.php
+
+		-
+			message: "#^Cannot access property \\$parent_flow_id on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
+			count: 1
 			path: app/Jobs/MigrateTenantGroup.php
 
 		-
@@ -4406,7 +4406,7 @@ parameters:
 			path: app/Jobs/ParseProductBible.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
+			message: "#^Cannot access property \\$slug on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
 			count: 3
 			path: app/Jobs/Salesforce/FlowCompleted.php
 
@@ -4436,11 +4436,6 @@ parameters:
 			path: app/Jobs/Salesforce/ScenarioCompleted.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$completed\\.$#"
 			count: 1
 			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
@@ -4457,6 +4452,11 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$updated_at\\.$#"
+			count: 1
+			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
+
+		-
+			message: "#^Cannot access property \\$slug on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
 			count: 1
 			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
 
@@ -5941,7 +5941,7 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/Commercial.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/Company.php
 
@@ -5951,22 +5951,22 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/GuarantorEmployment.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/Partnership.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/SoleTrader.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/TrustCompany.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/TrustIndividual.php
 
@@ -6101,9 +6101,14 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Security/Watercraft.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/SubmitApplication.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/Basis.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\Basis\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6111,9 +6116,19 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/Basis.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/BenefitType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\BenefitType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/BenefitType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/CreditFacility.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\CreditFacility\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6121,9 +6136,19 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/CreditFacility.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/ExpenseType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\ExpenseType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/ExpenseType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/Frequency.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\Frequency\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6131,9 +6156,19 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/Frequency.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/Gender.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\Gender\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/Gender.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/IncomeType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\IncomeType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6141,9 +6176,19 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/IncomeType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/LoanPurpose.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\LoanPurpose\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/LoanPurpose.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/MaritalStatus.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\MaritalStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6151,9 +6196,19 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/MaritalStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/MotorBikeType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\MotorBikeType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/MotorBikeType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/RecreationalAssetType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\RecreationalAssetType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6161,9 +6216,19 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/RecreationalAssetType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/ResidentialStatus.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\ResidentialStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/ResidentialStatus.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/StandardLiability.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\StandardLiability\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6171,9 +6236,19 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/StandardLiability.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/State.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\State\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/State.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/VisaType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\VisaType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6184,6 +6259,11 @@ parameters:
 			message: "#^Method App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\VisaType\\:\\:nodifiEnum\\(\\) should return class\\-string\\<App\\\\Nodifi\\\\Enum\\\\Enum\\|UnitEnum\\> but returns string\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Enum/VisaType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/FinanceOne/Enum/WaterCraftType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Enum\\\\WaterCraftType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6206,7 +6286,7 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$acn\\.$#"
+			message: "#^Cannot access property \\$acn on App\\\\Models\\\\Application\\\\Income\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/DataTransferObjects/Applicant/Employment.php
 
@@ -6276,7 +6356,7 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/DataTransferObjects/Commercial/StreamlineProcessing.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Person\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/DataTransferObjects/Commercial/SubmitApplication.php
 
@@ -6301,7 +6381,7 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/DataTransferObjects/Consumer/IndividualApplicant.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Person\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/DataTransferObjects/Consumer/SubmitApplication.php
 
@@ -6351,9 +6431,19 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/DataTransferObjects/SubmitQuote.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/ApplicantType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\ApplicantType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/ApplicantType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/ApplicationType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\ApplicationType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6361,14 +6451,29 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ApplicationType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/AssetSubtype.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\AssetSubtype\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/AssetSubtype.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/Basis.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\Basis\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/Basis.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/BodyType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\BodyType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6381,6 +6486,11 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/BodyType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/BrokerageType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\BrokerageType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/BrokerageType.php
@@ -6391,9 +6501,19 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/BrokerageType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/Condition.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\Condition\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/Condition.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/ContractType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\ContractType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6406,9 +6526,19 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ContractType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/EmploymentType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\EmploymentType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/EmploymentType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/FinanceType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\FinanceType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6416,14 +6546,29 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/FinanceType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/FinancialAssetType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\FinancialAssetType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/FinancialAssetType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/FinancialLiabilityType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\FinancialLiabilityType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/FinancialLiabilityType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/FinancialStatementApplication.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\FinancialStatementApplication\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6436,9 +6581,19 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/FinancialStatementApplication.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/Financier.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\Financier\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/Financier.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/HouseholdReason.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\HouseholdReason\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6451,6 +6606,11 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/HouseholdReason.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/IndividualApplicantType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\IndividualApplicantType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/IndividualApplicantType.php
@@ -6459,6 +6619,11 @@ parameters:
 			message: "#^Method App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\IndividualApplicantType\\:\\:nodifiEnum\\(\\) should return class\\-string\\<App\\\\Nodifi\\\\Enum\\\\Enum\\|UnitEnum\\> but returns string\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/IndividualApplicantType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/LicenceType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\LicenceType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6471,6 +6636,11 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/LicenceType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/LvrBand.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\LvrBand\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/LvrBand.php
@@ -6481,14 +6651,29 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/LvrBand.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/MaritalStatus.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\MaritalStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/MaritalStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/PaymentFrequency.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\PaymentFrequency\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/PaymentFrequency.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/ReplacementStatus.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\ReplacementStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6501,9 +6686,19 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ReplacementStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/ResidentialStatus.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\ResidentialStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/ResidentialStatus.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/ResidualMode.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\ResidualMode\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6516,6 +6711,11 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ResidualMode.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/ResidualType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\ResidualType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/ResidualType.php
@@ -6526,9 +6726,19 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Enum/ResidualType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/SaleType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\SaleType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/SaleType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/SolveFor.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\SolveFor\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6539,6 +6749,11 @@ parameters:
 			message: "#^Method App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\SolveFor\\:\\:nodifiEnum\\(\\) should return class\\-string\\<App\\\\Nodifi\\\\Enum\\\\Enum\\|UnitEnum\\> but returns string\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Enum/SolveFor.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Macquarie/Enum/State.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Enum\\\\State\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6626,7 +6841,7 @@ parameters:
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SecurityVehicle.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
 
@@ -6641,9 +6856,19 @@ parameters:
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/AddressType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\AddressType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/AddressType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/AssetType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\AssetType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6651,9 +6876,19 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/AssetType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/EmploymentStatus.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\EmploymentStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/EmploymentStatus.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/ExpenseType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\ExpenseType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6666,9 +6901,19 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/ExpenseType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/Frequency.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\Frequency\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/Frequency.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/Gender.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\Gender\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6676,9 +6921,19 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/Gender.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/IncomeType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\IncomeType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/IncomeType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/LiabilityType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\LiabilityType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6686,9 +6941,19 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/LiabilityType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/LoanType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\LoanType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/LoanType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/MaritalStatus.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\MaritalStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6726,9 +6991,19 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/Occupation.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/ResidentialStatus.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\ResidentialStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/Enum/ResidentialStatus.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Money3/Enum/State.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\State\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6787,17 +7062,12 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Address\\:\\:\\$complete\\.$#"
-			count: 2
+			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$months_active\\.$#"
 			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
-			count: 2
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
 
 		-
@@ -6808,6 +7078,16 @@ parameters:
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$get_kind\\.$#"
 			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
+
+		-
+			message: "#^Cannot access property \\$complete on App\\\\Models\\\\Application\\\\Address\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
+
+		-
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
+			count: 2
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
 
 		-
@@ -6871,11 +7151,6 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/RunQuote.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Address\\:\\:\\$complete\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Application\\:\\:\\$lender\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
@@ -6886,7 +7161,12 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$previous_employment\\.$#"
+			message: "#^Cannot access property \\$complete on App\\\\Models\\\\Application\\\\Address\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
+
+		-
+			message: "#^Cannot access property \\$previous_employment on App\\\\Models\\\\Application\\\\Person\\|null\\.$#"
 			count: 6
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
 
@@ -6931,22 +7211,22 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitQuote.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
-			count: 2
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitQuote.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$get_kind\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitQuote.php
 
 		-
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
+			count: 2
+			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitQuote.php
+
+		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitQuote.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/UpdateEstimateOffer.php
 
@@ -6954,6 +7234,11 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/UpdateEstimateOffer.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/AddressStatus.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\AddressStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6961,9 +7246,19 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/AddressStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/AssetPurchaseType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\AssetPurchaseType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/AssetPurchaseType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/CreditCardIssuer.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\CreditCardIssuer\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6971,9 +7266,19 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/CreditCardIssuer.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/Employment.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\Employment\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/Employment.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/Frequency.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\Frequency\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6981,9 +7286,19 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/Frequency.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/IncomeSource.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\IncomeSource\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/IncomeSource.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/LoanLender.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\LoanLender\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -6991,9 +7306,19 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/LoanLender.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/LoanType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\LoanType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/LoanType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/MaritalStatus.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\MaritalStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7001,9 +7326,19 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Enum/MaritalStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/Purpose.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\Purpose\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Enum/Purpose.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/MoneyPlace/Enum/State.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Enum\\\\State\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7051,12 +7386,12 @@ parameters:
 			path: app/Lenders/Integrations/Morris/Credentials/Morris.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$vendor_name\\.$#"
+			message: "#^Cannot access property \\$vendor_name on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Morris/SubmitApplication.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$vendor_phone\\.$#"
+			message: "#^Cannot access property \\$vendor_phone on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Morris/SubmitApplication.php
 
@@ -7094,11 +7429,6 @@ parameters:
 			message: "#^Unreachable statement \\- code above always terminates\\.$#"
 			count: 5
 			path: app/Lenders/Integrations/NowFinance/AccessSeeker.php
-
-		-
-			message: "#^Cannot cast App\\\\Lenders\\\\Integrations\\\\NowFinance\\\\Enum\\\\AdditionalLoanPurpose\\|null to string\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/NowFinance/DataTransferObjects/Fields/Loan.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -7271,7 +7601,7 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/PrimaryApplicant/AbnContinuity.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/SubmitApplication.php
 
@@ -7316,7 +7646,7 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Nodifi\\\\Enum\\\\Kinds\\\\Income\\:\\:isPaygEmployment\\(\\)\\.$#"
+			message: "#^Cannot call method isPaygEmployment\\(\\) on App\\\\Nodifi\\\\Enum\\\\Kinds\\\\Income\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant.php
 
@@ -7356,6 +7686,11 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/TermsAndConditions.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/ApplicationType.php
+
+		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/ApplicationType.php
@@ -7371,9 +7706,19 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/ApplicationType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/BikeType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\BikeType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/BikeType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Commercial/AssetCategory.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Commercial\\\\AssetCategory\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7381,9 +7726,19 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Commercial/AssetCategory.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Commercial/AssetType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Commercial\\\\AssetType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Commercial/AssetType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Commercial/RelationshipType.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -7396,14 +7751,29 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Commercial/RelationshipType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Consumer/ApplicantAssetType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Consumer\\\\ApplicantAssetType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/ApplicantAssetType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Consumer/AssetCategory.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Consumer\\\\AssetCategory\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/AssetCategory.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Consumer/AssetType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Consumer\\\\AssetType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7416,14 +7786,29 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/BasicExpenseType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Consumer/EmploymentType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Consumer\\\\EmploymentType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/EmploymentType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Consumer/IncomeStatus.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Consumer\\\\IncomeStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/IncomeStatus.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Consumer/IncomeType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Consumer\\\\IncomeType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7436,9 +7821,19 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/OtherExpenseType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Consumer/OtherExpensesLiabilities.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Consumer\\\\OtherExpensesLiabilities\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Consumer/OtherExpensesLiabilities.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Frequency.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Frequency\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7446,9 +7841,19 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/Frequency.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/Gender.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Gender\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/Gender.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/LiabilitiesExpenses.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\LiabilitiesExpenses\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7456,9 +7861,19 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/LiabilitiesExpenses.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/LiabilityType.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\LiabilityType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/LiabilityType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/MaritalStatus.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\MaritalStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7466,9 +7881,19 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/MaritalStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/ResidentialStatus.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\ResidentialStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/ResidentialStatus.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/RiskTier.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -7486,9 +7911,19 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/Enum/RiskTier.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/State.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\State\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/Enum/State.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Pepper/Enum/SupplierType.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\SupplierType\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7881,9 +8316,19 @@ parameters:
 			path: app/Lenders/Integrations/SocietyOne/DataTransferObjects/TermsAndConditions.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/SocietyOne/Enum/DebtRepaymentFrequency.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\SocietyOne\\\\Enum\\\\DebtRepaymentFrequency\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/SocietyOne/Enum/DebtRepaymentFrequency.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/SocietyOne/Enum/RepaymentFrequency.php
 
 		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Lenders\\\\Integrations\\\\SocietyOne\\\\Enum\\\\RepaymentFrequency\\)\\> and UnitEnum will always evaluate to false\\.$#"
@@ -7931,11 +8376,6 @@ parameters:
 			path: app/Lenders/Integrations/SocietyOne/RunQuoteFactory.php
 
 		-
-			message: "#^Parameter \\$residentialStatus of static method App\\\\Lenders\\\\Integrations\\\\Westpac\\\\DataTransferObjects\\\\AddressType\\:\\:fromAddress\\(\\) expects App\\\\Lenders\\\\Integrations\\\\Westpac\\\\Enum\\\\Address\\\\ResidentialStatus\\|null, Spatie\\\\Enum\\\\Enum\\|UnitEnum\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/AddressType.php
-
-		-
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\DataTransferObjects\\\\Lender\\\\Address\\. Use \\-\\> instead\\.$#"
 			count: 2
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/AddressType.php
@@ -7951,7 +8391,7 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/AgriculturalsType.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$lender\\.$#"
+			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/ApplicationType.php
 
@@ -8146,6 +8586,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Address/BusinessPremisesStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/Address/ResidentialStatus.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Address/ResidentialStatus.php
@@ -8159,6 +8604,11 @@ parameters:
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Address/ResidentialStatus.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/Agricultural/SubFinancedGoodType.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8181,6 +8631,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Aircraft/SubFinancedGoodType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/ApplicantRole.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/ApplicantRole.php
@@ -8191,6 +8646,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/ApplicantRole.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/ApplicantType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/ApplicantType.php
@@ -8199,6 +8659,11 @@ parameters:
 			message: "#^Instanceof between string and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/ApplicantType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/Asset/AssetType.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8231,6 +8696,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/CompanyType/CompanyTypeName.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/Condition.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Condition.php
@@ -8246,6 +8716,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Country.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/EarthMovingFinancedGood/SubFinancedGoodType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/EarthMovingFinancedGood/SubFinancedGoodType.php
@@ -8259,6 +8734,11 @@ parameters:
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/EarthMovingFinancedGood/SubFinancedGoodType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/EmploymentType.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8286,6 +8766,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/FeesType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/FinancedGoodType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/FinancedGoodType.php
@@ -8311,6 +8796,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/FuelType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/GeneralPlantEquipment/SubFinancedGoodType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/GeneralPlantEquipment/SubFinancedGoodType.php
@@ -8329,6 +8819,11 @@ parameters:
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/HospitalityFinancedGood/SubFinancedGoodType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/ITandAVFinancedGood/SubFinancedGoodType.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8351,6 +8846,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Industry.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/Lender/LenderName.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Lender/LenderName.php
@@ -8371,6 +8871,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Liability/LiabilityStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/Liability/LiabilityType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Liability/LiabilityType.php
@@ -8386,6 +8891,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Liability/LiabilityType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/Loan/FinanceType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Loan/FinanceType.php
@@ -8399,6 +8909,11 @@ parameters:
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Loan/FinanceType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/MaritalStatus/MaritalStatusName.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8411,6 +8926,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/MaritalStatus/MaritalStatusName.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/MaterialHandlingFinancedGood/SubFinancedGoodType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/MaterialHandlingFinancedGood/SubFinancedGoodType.php
@@ -8424,6 +8944,11 @@ parameters:
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/MaterialHandlingFinancedGood/SubFinancedGoodType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/MedicalFinancedGood/SubFinancedGoodType.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8441,6 +8966,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/MedicalFinancedGood/SubFinancedGoodType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/MobileComputingFinancedGood/SubFinancedGoodType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/MobileComputingFinancedGood/SubFinancedGoodType.php
@@ -8454,6 +8984,11 @@ parameters:
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/MobileComputingFinancedGood/SubFinancedGoodType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/MotorVehicleCarExistLoan/SubFinancedGoodType.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8471,6 +9006,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/MotorVehicleCarExistLoan/SubFinancedGoodType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/OfficeEquipmentFinancedGood/SubFinancedGoodType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/OfficeEquipmentFinancedGood/SubFinancedGoodType.php
@@ -8486,6 +9026,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/OfficeEquipmentFinancedGood/SubFinancedGoodType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/OtherFinancedGood/SubFinancedGoodType.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/OtherFinancedGood/SubFinancedGoodType.php
@@ -8499,6 +9044,11 @@ parameters:
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/OtherFinancedGood/SubFinancedGoodType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/PaymentPeriod/PeriodUnit.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8509,6 +9059,11 @@ parameters:
 			message: "#^Instanceof between string and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/PaymentPeriod/PeriodUnit.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/PaymentPeriod/RepaymentIn.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8526,6 +9081,11 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/PrivacyConsentType.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/Sex.php
+
+		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Sex.php
@@ -8534,6 +9094,11 @@ parameters:
 			message: "#^Instanceof between string and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/Sex.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/State.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8549,6 +9114,11 @@ parameters:
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Enum/State.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Lenders/Integrations/Westpac/Enum/SupplierType.php
 
 		-
 			message: "#^Instanceof between \\*NEVER\\* and UnitEnum will always evaluate to false\\.$#"
@@ -8701,7 +9271,7 @@ parameters:
 			path: app/Listeners/ApplicationEventSubscriber.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\:\\:\\$name\\.$#"
+			message: "#^Cannot access property \\$name on Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
 			count: 1
 			path: app/Listeners/BidSubscriber.php
 
@@ -9591,11 +10161,6 @@ parameters:
 			path: app/Models/Flex/Flow.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\StateType\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Step\\:\\:\\$can_bypass\\.$#"
 			count: 1
 			path: app/Models/Flex/Flow.php
@@ -9622,6 +10187,11 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Tag\\:\\:\\$name\\.$#"
+			count: 1
+			path: app/Models/Flex/Flow.php
+
+		-
+			message: "#^Cannot access property \\$name on App\\\\Models\\\\Flex\\\\StateType\\|null\\.$#"
 			count: 1
 			path: app/Models/Flex/Flow.php
 
@@ -9836,7 +10406,7 @@ parameters:
 			path: app/MyCRM/Requests/CreateEntityAssetFinanceEngagement.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Lead\\:\\:\\$leadName\\.$#"
+			message: "#^Cannot access property \\$leadName on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
 			count: 1
 			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
 
@@ -10086,7 +10656,7 @@ parameters:
 			path: app/Nodifi/DataTransferObjects/LenderSubmissionFields.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\:\\:\\$tenant_key\\.$#"
+			message: "#^Cannot access property \\$tenant_key on Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Encryption/Encrypter.php
 
@@ -10356,6 +10926,11 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/NowFinance/BillingFrequency.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Plenti/OwnershipStatus.php
+
+		-
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Nodifi\\\\Enum\\\\Values\\\\Lookups\\\\Plenti\\\\OwnershipStatus\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Plenti/OwnershipStatus.php
@@ -10364,6 +10939,11 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/BankStatementPreference.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Wisr/EmploymentStatus.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -10376,6 +10956,11 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/EmploymentStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Wisr/Frequency.php
+
+		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/Frequency.php
@@ -10384,6 +10969,11 @@ parameters:
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Nodifi\\\\Enum\\\\Values\\\\Lookups\\\\Wisr\\\\Frequency\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/Frequency.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Wisr/Income/Source.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -10401,6 +10991,11 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/Industry.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Wisr/LoanPurpose.php
+
+		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/LoanPurpose.php
@@ -10409,6 +11004,11 @@ parameters:
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Nodifi\\\\Enum\\\\Values\\\\Lookups\\\\Wisr\\\\LoanPurpose\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/LoanPurpose.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Wisr/MaritalStatus.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -10426,6 +11026,11 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/Occupation.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Wisr/ResidencyStatus.php
+
+		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/ResidencyStatus.php
@@ -10436,6 +11041,11 @@ parameters:
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/ResidencyStatus.php
 
 		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Wisr/SaleType.php
+
+		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/SaleType.php
@@ -10444,6 +11054,11 @@ parameters:
 			message: "#^Instanceof between class\\-string\\<static\\(App\\\\Nodifi\\\\Enum\\\\Values\\\\Lookups\\\\Wisr\\\\SaleType\\)\\> and UnitEnum will always evaluate to false\\.$#"
 			count: 1
 			path: app/Nodifi/Enum/Values/Lookups/Wisr/SaleType.php
+
+		-
+			message: "#^Cannot access constant class on Spatie\\\\Enum\\\\Enum\\|string\\|UnitEnum\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Enum/Values/Lookups/Wisr/State.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -10586,12 +11201,17 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
 
 		-
-			message: "#^Parameter \\#1 \\$items of method Illuminate\\\\Support\\\\Collection\\<int,string\\>\\:\\:merge\\(\\) expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<0, string\\>\\|iterable\\<0, string\\>, array\\<int, string\\|null\\> given\\.$#"
+			message: "#^Cannot call static method find\\(\\) on string\\|null\\.$#"
 			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
+			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
 
 		-
-			message: "#^Parameter \\#1 \\$value of function collect expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<\\(int\\|string\\), mixed\\>\\|iterable\\<\\(int\\|string\\), mixed\\>\\|null, string\\|null given\\.$#"
+			message: "#^Cannot call static method make\\(\\) on string\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method Illuminate\\\\Support\\\\Collection\\<int,string\\>\\:\\:merge\\(\\) expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<0, string\\>\\|iterable\\<0, string\\>, array\\<int, string\\|null\\> given\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
 
@@ -10646,12 +11266,12 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
 
 		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\AssociatePersonApplicantIncome\\:\\:contactPerson\\(\\) should return App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\RelatedPerson\\|null but returns App\\\\Nodifi\\\\Lixi\\\\LixiDataTransferObject\\|null\\.$#"
+			message: "#^Cannot call static method find\\(\\) on string\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
 
 		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\AssociatePersonApplicantIncome\\:\\:employer\\(\\) should return App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\RelatedCompany\\|null but returns App\\\\Nodifi\\\\Lixi\\\\LixiDataTransferObject\\|null\\.$#"
+			message: "#^Cannot call static method make\\(\\) on string\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
 
@@ -10666,14 +11286,14 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateRealEstateIncome.php
 
 		-
-			message: "#^Property App\\\\Models\\\\Application\\\\Application\\:\\:\\$hybrid_tnf \\(int\\|null\\) does not accept bool\\|null\\.$#"
+			message: "#^Cannot call static method find\\(\\) on string\\|null\\.$#"
 			count: 1
-			path: app/Nodifi/Lixi/Actions/CreateApplication.php
+			path: app/Nodifi/Lixi/Actions/AssociateRealEstateIncome.php
 
 		-
-			message: "#^Property App\\\\Models\\\\Application\\\\Application\\:\\:\\$tnf \\(int\\|null\\) does not accept true\\|null\\.$#"
+			message: "#^Cannot call static method make\\(\\) on string\\|null\\.$#"
 			count: 1
-			path: app/Nodifi/Lixi/Actions/CreateApplication.php
+			path: app/Nodifi/Lixi/Actions/AssociateRealEstateIncome.php
 
 		-
 			message: "#^Using nullsafe method call on non\\-nullable type App\\\\Nodifi\\\\Enum\\\\Values\\\\Form\\. Use \\-\\> instead\\.$#"
@@ -26576,7 +27196,7 @@ parameters:
 			path: app/Nodifi/Mapping/Salesforce/ApplicationToRelatedData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
+			message: "#^Cannot access property \\$slug on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Mapping/Salesforce/ApplicationToUnbounceFileNote.php
 
@@ -27271,7 +27891,7 @@ parameters:
 			path: app/Nodifi/Services/CalculateService.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Application\\:\\:\\$file_path\\.$#"
+			message: "#^Cannot access property \\$file_path on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 2
 			path: app/Nodifi/Services/DeleteFileService.php
 
@@ -27316,16 +27936,6 @@ parameters:
 			path: app/Nodifi/Services/GreetingService.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$config\\.$#"
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$parent_flow_id\\.$#"
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$entity_id\\.$#"
 			count: 2
 			path: app/Nodifi/Services/InitDataService.php
@@ -27337,6 +27947,16 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$flow_id\\.$#"
+			count: 1
+			path: app/Nodifi/Services/InitDataService.php
+
+		-
+			message: "#^Cannot access property \\$config on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
+			count: 1
+			path: app/Nodifi/Services/InitDataService.php
+
+		-
+			message: "#^Cannot access property \\$parent_flow_id on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Services/InitDataService.php
 
@@ -27496,7 +28116,7 @@ parameters:
 			path: app/Nodifi/Services/RegisterUserService.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Application\\:\\:\\$file_path\\.$#"
+			message: "#^Cannot access property \\$file_path on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Services/RetrieveFileService.php
 
@@ -27532,7 +28152,12 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Application\\:\\:\\$file_path\\.$#"
-			count: 2
+			count: 1
+			path: app/Nodifi/Services/UploadFileService.php
+
+		-
+			message: "#^Cannot access property \\$file_path on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
+			count: 1
 			path: app/Nodifi/Services/UploadFileService.php
 
 		-
@@ -27616,11 +28241,6 @@ parameters:
 			path: app/Nodifi/SimpleKyc/Verify/SimpleKycVerifyClient.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Step\\:\\:\\$index\\.$#"
-			count: 3
-			path: app/Nodifi/StateMethods/StateMethod.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\StepStatus\\:\\:\\$enabled\\.$#"
 			count: 3
 			path: app/Nodifi/StateMethods/StateMethod.php
@@ -27632,6 +28252,11 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\StepStatus\\:\\:\\$value\\.$#"
+			count: 3
+			path: app/Nodifi/StateMethods/StateMethod.php
+
+		-
+			message: "#^Cannot access property \\$index on App\\\\Models\\\\Flex\\\\Step\\|null\\.$#"
 			count: 3
 			path: app/Nodifi/StateMethods/StateMethod.php
 
@@ -27786,7 +28411,7 @@ parameters:
 			path: app/Nodifi/Support/OriginationFee.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$consolidated_group_name\\.$#"
+			message: "#^Cannot access property \\$consolidated_group_name on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Support/PartTree/PartTree.php
 
@@ -27876,7 +28501,7 @@ parameters:
 			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
 
 		-
-			message: "#^Call to an undefined method App\\\\Nodifi\\\\Enum\\\\Values\\\\Form\\:\\:isNodifiCX\\(\\)\\.$#"
+			message: "#^Cannot call method isNodifiCX\\(\\) on App\\\\Nodifi\\\\Enum\\\\Values\\\\Form\\|null\\.$#"
 			count: 1
 			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
 
@@ -27921,11 +28546,6 @@ parameters:
 			path: app/Nova/Actions/Tenants/Seed.php
 
 		-
-			message: "#^Method App\\\\Nova\\\\Actions\\\\Tenants\\\\Seed\\:\\:getTenant\\(\\) should return App\\\\Tenant\\|null but returns Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, Illuminate\\\\Database\\\\Eloquent\\\\Model\\>\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\>\\|Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Nova/Actions/Tenants/Seed.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nova/Dashboards/Main.php
@@ -27946,7 +28566,7 @@ parameters:
 			path: app/Nova/Resources/Central/Domain.php
 
 		-
-			message: "#^Call to an undefined method Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:lixiId\\(\\)\\.$#"
+			message: "#^Cannot call method lixiId\\(\\) on Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null\\.$#"
 			count: 1
 			path: app/Nova/Resources/Tenant/Application.php
 
@@ -28071,12 +28691,12 @@ parameters:
 			path: app/OpenApi/SchemaResolvers/FormRequestSchemaResolver.php
 
 		-
-			message: "#^Call to an undefined method ReflectionType\\:\\:getName\\(\\)\\.$#"
+			message: "#^Cannot call method getName\\(\\) on ReflectionType\\|null\\.$#"
 			count: 8
 			path: app/OpenApi/SchemaResolvers/LaravelDataSchemaResolver.php
 
 		-
-			message: "#^Call to an undefined method ReflectionType\\:\\:isBuiltin\\(\\)\\.$#"
+			message: "#^Cannot call method isBuiltin\\(\\) on ReflectionType\\|null\\.$#"
 			count: 1
 			path: app/OpenApi/SchemaResolvers/LaravelDataSchemaResolver.php
 
@@ -28142,7 +28762,12 @@ parameters:
 
 		-
 			message: "#^Access to property \\$tag on an unknown class App\\\\OpenApi\\\\Data\\\\RouteData\\.$#"
-			count: 4
+			count: 2
+			path: app/OpenApi/Writers/TagsWriter.php
+
+		-
+			message: "#^Cannot access property \\$tag on App\\\\OpenApi\\\\Data\\\\RouteData\\|null\\.$#"
+			count: 2
 			path: app/OpenApi/Writers/TagsWriter.php
 
 		-
@@ -28184,16 +28809,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/PartnerPortal/Referrals/Data/Responses/ReferrerData.php
-
-		-
-			message: "#^Parameter \\$dateFrom of callable App\\\\PartnerPortal\\\\Referrals\\\\Actions\\\\ListReferrals expects Carbon\\\\CarbonImmutable\\|null, Illuminate\\\\Support\\\\Carbon\\|null given\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Controllers/ListReferralsController.php
-
-		-
-			message: "#^Parameter \\$dateTo of callable App\\\\PartnerPortal\\\\Referrals\\\\Actions\\\\ListReferrals expects Carbon\\\\CarbonImmutable\\|null, Illuminate\\\\Support\\\\Carbon\\|null given\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Controllers/ListReferralsController.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -28394,11 +29009,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Providers/StringableServiceProvider.php
-
-		-
-			message: "#^Anonymous function should return App\\\\Tenant\\|null but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Providers/TenancyServiceProvider.php
 
 		-
 			message: "#^Access to an undefined property Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\:\\:\\$tenant_key\\.$#"
@@ -28841,12 +29451,12 @@ parameters:
 			path: app/View/Components/ApexTree/Content.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\CommercialScenario\\:\\:\\$debt_service_method\\.$#"
+			message: "#^Cannot access property \\$debt_service_method on App\\\\Models\\\\Application\\\\CommercialScenario\\|null\\.$#"
 			count: 1
 			path: app/View/Components/CreditPapers/ProposedFacilities.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$consolidated_group_name\\.$#"
+			message: "#^Cannot access property \\$consolidated_group_name on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/View/Components/CreditPapers/TableOfContents.php
 

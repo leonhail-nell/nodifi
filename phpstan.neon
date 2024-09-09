@@ -23,6 +23,7 @@ parameters:
         - tests/
 
     noModelMake: false
+    checkNullables: true
 
     ergebnis:
         declareStrictTypes:
