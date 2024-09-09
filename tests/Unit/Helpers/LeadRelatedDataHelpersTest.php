@@ -68,6 +68,8 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         yield 'Lead from AFX Referrals' => ['Lead', 'AFX Tick Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
 
         yield 'Lead from MyCRM Referrals' => ['Lead', 'MyCRM Tick Flick', ['hybrid-tnf' => 0, 'tnf' => 0]];
+
+        yield 'Lead from Unbounce Referrals' => ['Lead', 'Unbounce', ['hybrid-tnf' => 0, 'tnf' => 0]];
     }
 
     public static function childProvider(): array

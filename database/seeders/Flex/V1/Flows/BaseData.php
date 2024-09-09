@@ -428,6 +428,11 @@ class BaseData
             'description' => 'B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=1, customerDiscountRate=1.0, originationFee=495.00.',
             'config' => 'b2c/flow-5-6.json',
         ],
+        [
+            'slug' => 'flow-5-7',
+            'description' => 'B2C flow 5 application for consumer asset loans. QuoteResult2 component settings: hideLenderNames=1, customerDiscountRate=1.0, originationFee=495.00.',
+            'config' => 'b2c/flow-5-7.json',
+        ],
 
         // FLEX1-5190
 

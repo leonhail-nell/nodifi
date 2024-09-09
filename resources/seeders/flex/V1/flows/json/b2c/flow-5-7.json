@@ -1,0 +1,395 @@
+{
+  "flow": {
+    "redirect": {
+      "on-complete-flow": "completed-flows/b2c/on-complete/{flow}/{application}",
+      "on-request-completed-flow": "completed-flows/b2c/completed/{flow}/{application}"
+    },
+    "steps": [
+      {
+        "name": "Residential",
+        "icon": "mdi-home",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header2"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIndicator2"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "StepHeader2"
+                  },
+                  "subscriptions": []
+                },
+                {
+                  "component": {
+                    "name": "ResidentialHistoryEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer2"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Employment",
+        "icon": "mdi-handshake",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header2"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIndicator2"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "StepHeader2"
+                  },
+                  "subscriptions": []
+                },
+                {
+                  "component": {
+                    "name": "EmploymentHistoryEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer2"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Loan",
+        "icon": "mdi-file-document-edit-outline",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header2"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIndicator2"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "StepHeader2"
+                  },
+                  "subscriptions": []
+                },
+                {
+                  "component": {
+                    "name": "LoanEditor1"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer2"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "You",
+        "icon": "mdi-account",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header2"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIndicator2"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "StepHeader2"
+                  },
+                  "subscriptions": []
+                },
+                {
+                  "component": {
+                    "name": "ApplicantEditor2"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                },
+                {
+                  "component": {
+                    "name": "StepIncrementer2"
+                  },
+                  "subscriptions": [
+                    "Navable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Quote",
+        "icon": "mdi-comment-quote-outline",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header2"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                },
+                {
+                  "component": {
+                    "name": "StepIndicator2"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "StepHeader2"
+                  },
+                  "subscriptions": []
+                },
+                {
+                  "component": {
+                    "name": "QuoteResult2"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ],
+                  "settings": [
+                    {
+                      "name": "hideLenderNames",
+                      "value": 0,
+                      "context": "component"
+                    },
+                    {
+                      "name": "customerDiscountRate",
+                      "value": 1.0,
+                      "context": "component"
+                    },
+                    {
+                      "name": "originationFee",
+                      "value": 495.00,
+                      "context": "component"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Apply",
+        "icon": "mdi-check-decagram",
+        "can-bypass": 0,
+        "layout": {
+          "name": "FullWidth1",
+          "spaces": [
+            {
+              "name": "Header",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Header2"
+                  },
+                  "subscriptions": [],
+                  "settings": []
+                }
+              ]
+            },
+            {
+              "name": "Footer",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "Footer1"
+                  },
+                  "subscriptions": []
+                }
+              ]
+            },
+            {
+              "name": "Page",
+              "blocks": [
+                {
+                  "component": {
+                    "name": "CallToAction2"
+                  },
+                  "subscriptions": [
+                    "Stepable"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
