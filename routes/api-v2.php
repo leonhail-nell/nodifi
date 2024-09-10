@@ -348,6 +348,8 @@ Route::middleware([
                 Route::get('loan-details', Enablement\GetLoanDetailsController::class)->name('loan-details');
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
                 Route::get('securities', Enablement\GetSecuritiesController::class)->name('securities');
+                Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
+                Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
             });
         });
 

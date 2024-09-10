@@ -23,6 +23,6 @@ class SubmitToLender
             ],
         ], false))->run();
 
-        return $application;
+        return $application->fresh();
     }
 }

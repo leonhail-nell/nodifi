@@ -6,7 +6,9 @@ import {
   PageTitle,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useApplication, useModal, usePrintApplication } from '@/hooks';
+import { useApplication, useGetLenderFlow, useModal, usePrintApplication, useSubmitToLender } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { NodifiEnumValuesApplicationStatus } from '@/types/enums';
 import { ArrowDropDown, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
 import { ListItemIcon, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
@@ -20,6 +22,9 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const { data: applicationData } = useApplication(application);
   const { mutateAsync: printApplication } = usePrintApplication(application);
+  const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
+  const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(application);
+  const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
@@ -35,10 +40,27 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     setAnchorEl(null);
   }, []);
 
-  const handleSubmitToLender = useCallback(() => {
-    console.log('Handle Submit to Lender');
-    return;
-  }, []);
+  const handleSubmitToLender = useCallback(async () => {
+    submitToLender(
+      {
+        application,
+      },
+      {
+        onSuccess: () => {
+          addNotification({
+            title: 'Details submitted to lender successfully!',
+            severity: 'success',
+          });
+        },
+        onError: () => {
+          addNotification({
+            title: 'Failed to submit details to lender.',
+            severity: 'error',
+          });
+        },
+      }
+    );
+  }, [addNotification, application, submitToLender]);
 
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {
@@ -84,7 +106,8 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       {
         label: 'Submit To Lender',
         onClick: handleSubmitToLender,
-        disabled: true,
+        disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
+        loading: isLenderFlowFetching || isSubmittingToLender,
       },
       {
         label: 'Edit Application',
@@ -96,7 +119,21 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         onClick: handleOpenMenu,
       },
     ],
-    [handleOpenMenu, handleSubmitToLender, handleEditApplication]
+    [
+      handleOpenMenu,
+      handleSubmitToLender,
+      handleEditApplication,
+      isLenderFlowFetching,
+      isSubmittingToLender,
+      lenderFlow,
+    ]
+  );
+
+  const isApplicationClosed = useMemo(
+    () =>
+      applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedWon ||
+      applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedLost,
+    [applicationData]
   );
 
   return (
@@ -128,7 +165,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             },
           }}
         >
-          <MenuItem disabled onClick={handleSendDocuments}>
+          <MenuItem disabled={isApplicationClosed} onClick={handleSendDocuments}>
             <ListItemIcon>
               <DescriptionOutlined />
             </ListItemIcon>
