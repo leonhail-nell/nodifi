@@ -477,7 +477,7 @@ it('should not expand scenario lead', function () {
 it('will not push a lead to salesforce if a referral hub is provided without assister submission enabled', function () {
     test()->mock(FakeSalesforceController::class, fn ($mock) => $mock->shouldNotReceive('fetchLead'));
 
-    Log::shouldReceive('debug')
+    Log::shouldReceive('info')
         ->with('Referral hub does not support assister submission.')
         ->once();
 

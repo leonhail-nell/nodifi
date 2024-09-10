@@ -61,7 +61,7 @@ class Form extends Value
             self::quickQuote() => LeadSource::ReferralLMGIntroducer,
             self::scenario() => LeadSource::RepeatClientEmailCampaign,
             self::startQuote() => LeadSource::ReferralPrivateIntroducer,
-            self::tickNFlick() => LeadSource::AssetFinanceExchange,
+            self::tickNFlick() => LeadSource::RepeatClientReactive,
             self::afxCoPilot() => LeadSource::AssetFinanceExchange,
             self::afxTickFlick() => LeadSource::AssetFinanceExchange,
             self::myCrmTickFlick() => LeadSource::AssetFinanceExchange,
