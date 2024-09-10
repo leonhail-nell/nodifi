@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Events\Application\Cloned;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Service;
@@ -180,10 +181,15 @@ class AppCloneService extends Service
                 $resourceClone = $this->getClone($resource);
 
                 if ($parent->$relationship() instanceof MorphTo) {
+                    if ($resource instanceof Business && $relationship === 'parent') {
+                        continue;
+                    }
+
                     $resourceClone = $this->cloneProcess($resource, $relModelInstance, $clone, $relationship);
+
                     $this->cloneRelationships($resource, $resourceClone, $relResRelationships);
                 } elseif (is_null($resourceClone) && $this->isCloneable($relModelClass) && $relationship != 'people') {
-                    if ($this->app->applicationType() == ApplicationType::consumerIndividual()->value && $resource->type == 'person') {
+                    if (($this->app->applicationType() === ApplicationType::consumerIndividual()->value && $resource->type === 'person') || ($resource instanceof Business && $relationship === 'businesses')) {
                         continue;
                     }
 

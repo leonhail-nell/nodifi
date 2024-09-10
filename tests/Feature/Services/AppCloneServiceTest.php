@@ -3,11 +3,14 @@
 declare(strict_types=1);
 
 use App\Events\Application\Cloned;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\MocksSnowflakes;
@@ -306,4 +309,42 @@ it('excludes resources that should not be cloned between applications', function
         expect($clonedApplication->purchases()->doesntExist())->toBeTrue();
         expect($clonedApplication->box()->doesntExist())->toBeTrue();
     });
+});
+
+it('clones correctly when address and occupancy is attached to both a person and a business', function () {
+    $application = Application::factory()->grouped()->commercialEntity()->create();
+
+    $address = $application->addresses()->save(
+        Address::factory()->make()
+    );
+
+    $address->businesses()->attach($application->businesses->first());
+
+    $occupancy = $application->occupancies()->save(
+        Occupancy::factory()->current()->make([
+            'start_date' => Date::now()->subDays(30),
+        ])
+    );
+
+    $occupancy->address()->associate($address);
+    $occupancy->person()->associate($application->people->first());
+    $occupancy->save();
+
+    $clonedAppId = $this
+        ->postJson(route('run-service', 'clone'), [
+            'data' => [
+                'source-application-id' => $application->id,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->json('data.clone-application-id');
+
+    $clonedApplication = Application::query()
+        ->with('people.parentParts.kind')
+        ->withCount('businesses', 'people', 'parts')
+        ->find($clonedAppId);
+
+    expect($clonedApplication->businesses_count)->toBe(1);
+    expect($clonedApplication->people_count)->toBe(3);
+    expect($clonedApplication->parts_count)->toBe(4);
 });

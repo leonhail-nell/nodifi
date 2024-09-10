@@ -72,6 +72,7 @@ class PartFactory extends Factory
     {
         return $this->state(fn () => [
             'kind_id' => (string) PartKind::partner(),
+            'priority' => null,
         ]);
     }
 
