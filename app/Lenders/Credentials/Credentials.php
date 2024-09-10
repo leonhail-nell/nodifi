@@ -116,7 +116,7 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
     }
 
     /**
-     * @return class-string
+     * @return class-string<\App\Lenders\Credentials\Credentials>
      *
      * @throws \App\Lenders\Credentials\Exceptions\CredentialsException
      */

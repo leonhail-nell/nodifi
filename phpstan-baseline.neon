@@ -5862,11 +5862,6 @@ parameters:
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 12
-			path: app/Lenders/Credentials/Exceptions/CredentialsException.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Credentials/Soap/WsSecurityHeaders.php
 

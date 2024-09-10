@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Enums\ConnectorTypeSlug;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Model;
 use App\User;
@@ -45,6 +46,15 @@ class Connector extends Model
     public function type(): BelongsTo
     {
         return $this->belongsTo(ConnectorType::class, 'connector_type_id', 'id');
+    }
+
+    public function isType(ConnectorType|ConnectorTypeSlug|string $connectorType): bool
+    {
+        return match (true) {
+            $connectorType instanceof ConnectorType => $this->connector_type_id === $connectorType->id,
+            $connectorType instanceof ConnectorTypeSlug => $this->type->slug === $connectorType->value,
+            default => $this->connector_type_id === $connectorType,
+        };
     }
 
     public function setSettingsAttribute(?Credentials $credentials): void

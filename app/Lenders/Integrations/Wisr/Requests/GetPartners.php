@@ -57,6 +57,6 @@ final class GetPartners extends Request
                 partnerCompanyId: $this->partnerCompanyId,
                 bdm: $data['bdm'],
             ))
-            ->toArray();
+            ->all();
     }
 }

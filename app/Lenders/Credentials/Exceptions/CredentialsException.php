@@ -4,68 +4,78 @@ declare(strict_types=1);
 
 namespace App\Lenders\Credentials\Exceptions;
 
+use App\AccountSettings\Integrations\CredentialsAdapters\DefaultCredentialsAdapter;
 use App\Models\Application\ConnectorType;
 use Exception;
 
-class CredentialsException extends Exception
+final class CredentialsException extends Exception
 {
     public static function noActiveCredentials(): self
     {
-        return new static('No active credentials for the selected lender.');
+        return new self('No active credentials for the selected lender.');
     }
 
     public static function noSupportedConnectors(): self
     {
-        return new static('The application cannot be submitted with any available connectors.');
+        return new self('The application cannot be submitted with any available connectors.');
     }
 
     public static function noApplicationOwner(): self
     {
-        return new static('The application has no owner.');
+        return new self('The application has no owner.');
     }
 
     public static function noDefaults(string $slug): self
     {
-        return new static("There are no default credentials for `{$slug}`.");
+        return new self("There are no default credentials for `{$slug}`.");
     }
 
     public static function noDirectAccess(): self
     {
-        return new static('Do not access lender credentials directly.');
+        return new self('Do not access lender credentials directly.');
     }
 
     public static function noDynamicProperties(): self
     {
-        return new static('Setting of dynamic credential properties is disallowed.');
+        return new self('Setting of dynamic credential properties is disallowed.');
     }
 
     public static function noLenderQuoteAlgorithm(): self
     {
-        return new static('The application is not associated with a lender quote algorithm.');
+        return new self('The application is not associated with a lender quote algorithm.');
     }
 
     public static function noLenderSelected(): self
     {
-        return new static('The application has not selected a lender.');
+        return new self('The application has not selected a lender.');
     }
 
     public static function undefinedProperty(string $property, string $class): self
     {
-        return new static("The property `{$property}` does not exist on `{$class}`.");
+        return new self("The property `{$property}` does not exist on `{$class}`.");
     }
 
     public static function unassociatedType(): self
     {
-        return new static('The connector does not have an associated type');
+        return new self('The connector does not have an associated type');
     }
 
     public static function unhandledConnectorType(ConnectorType $type): self
     {
-        return new static("There is no credential for connector type `{$type->slug}`.");
+        return new self("There is no credential for connector type `{$type->slug}`.");
     }
 
     public static function unhandledLenderQuoteAlgorithm(string $slug): self
     {
-        return new static("There is no credential for lender quote algorithm `{$slug}`.");
+        return new self("There is no credential for lender quote algorithm `{$slug}`.");
+    }
+
+    public static function noAdapter(string $class): self
+    {
+        return new self(sprintf(
+            'The provided credentials class `%s` has not been adapted for use with this feature. You will need to create an adapter, or use `%s`.',
+            $class,
+            DefaultCredentialsAdapter::class
+        ));
     }
 }
