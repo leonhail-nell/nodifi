@@ -65,12 +65,12 @@ jobs:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
-      - name: Cache pint.json
+      - name: Cache pint.cache
         uses: actions/cache@v3
         with:
-          path: pint.json
-          key: ${{ runner.os }}-pint
-          restore-keys: ${{ runner.os }}-pint
+          path: pint.cache
+          key: ${{ runner.os }}-pint-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-pint-
       - name: Install dependencies
         run: |
           cp .env.example .env
@@ -112,8 +112,8 @@ jobs:
         uses: actions/cache@v3
         with:
           path: phpstan-temp
-          key: ${{ runner.os }}-pint-${{ hashFiles('**/composer.lock') }}
-          restore-keys: ${{ runner.os }}-pint-
+          key: ${{ runner.os }}-phpstan-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-phpstan-
       - name: Static analysis
         run: |
           composer stan -- -v
@@ -293,6 +293,15 @@ jobs:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
+      - name: Cache node dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            node_modules
+            resources/apps/nodifi-inertia/node_modules
+            resources/packages/nodifi-ui/node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
         run: |
           cp .env.example .env
@@ -328,6 +337,15 @@ jobs:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
+      - name: Cache node dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            node_modules
+            resources/apps/nodifi-inertia/node_modules
+            resources/packages/nodifi-ui/node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
         run: |
           cp .env.example .env
@@ -355,6 +373,15 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 18
+      - name: Cache node dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            node_modules
+            resources/apps/nodifi-inertia/node_modules
+            resources/packages/nodifi-ui/node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: ${{ runner.os }}-node-modules-
       - run: npm install -g yarn
       - run: yarn
       - run: yarn workspace nodifi-ui lint
@@ -362,7 +389,7 @@ jobs:
   cypress:
     runs-on: ubuntu-latest-8-cores
     needs: ["changed-files"]
-    if: needs.changed-files.outputs.frontend-files == 'true'
+    if: needs.changed-files.outputs.frontend-files == 'true' && github.event.pull_request.draft == false
     steps:
       - uses: actions/checkout@v3
       - name: Setup PHP
@@ -379,6 +406,16 @@ jobs:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
+      - name: Cache node dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            /home/runner/.cache/Cypress
+            node_modules
+            resources/apps/nodifi-inertia/node_modules
+            resources/packages/nodifi-ui/node_modules
+          key: ${{ runner.os }}-cypress-node-modules-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: ${{ runner.os }}-cypress-node-modules-
       - name: Install dependencies
         run: |
           cp .env.example .env
@@ -479,6 +516,15 @@ jobs:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
+      - name: Cache node dependencies
+        uses: actions/cache@v3
+        with:
+          path: |
+            node_modules
+            resources/apps/nodifi-inertia/node_modules
+            resources/packages/nodifi-ui/node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
         run: |
           cp .env.example .env
@@ -518,7 +564,7 @@ jobs:
           php artisan dusk
       - name: Upload Screenshots
         if: failure()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: screenshots
           path: tests/Browser/screenshots

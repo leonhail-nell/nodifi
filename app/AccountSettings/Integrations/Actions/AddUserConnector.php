@@ -8,6 +8,9 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\User;
 
+/**
+ * BOOP
+ */
 class AddUserConnector
 {
     public function __invoke(
