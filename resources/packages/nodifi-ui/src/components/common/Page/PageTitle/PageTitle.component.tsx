@@ -12,7 +12,7 @@ import {
   Typography,
   TypographyProps,
 } from '@mui/material';
-import { ElementType, ReactElement, ReactNode, isValidElement } from 'react';
+import { ElementType, MouseEvent, ReactElement, ReactNode, isValidElement } from 'react';
 
 export interface PageTitleProps {
   title?: string;
@@ -24,7 +24,7 @@ export interface PageTitleProps {
     icon?: SvgIconComponent;
     endIcon?: SvgIconComponent;
     variant?: ButtonProps['variant'];
-    onClick?: () => void;
+    onClick?: (e: MouseEvent<HTMLElement>) => void;
     component?: ButtonProps['component'];
     disabled?: ButtonProps['disabled'];
     href?: string;

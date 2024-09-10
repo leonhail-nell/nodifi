@@ -1,4 +1,15 @@
 import { ErrorBoundary } from '@/components';
+import {
+  AmortisationCalculator,
+  ApplicationDetails,
+  ApplicationLayout,
+  Documents,
+  Entities,
+  LoanDetails,
+  Quotes,
+  Securities,
+  Servicing,
+} from '@/pages';
 import { NavigationProvider } from '@/providers/NavigationProvider';
 import {
   ApplicationLoader,
@@ -6,7 +17,6 @@ import {
   consumerApplicationRoutes,
   creditPaperRoutes,
   discoveryRoutes,
-  enablementRoutes,
   enquiryRoutes,
   feasibilityRoutes,
   scenariosRoutes,
@@ -25,7 +35,6 @@ export const applicationRoutes = (): RouteObject[] => [
             index: true,
             element: <ApplicationLoader />,
           },
-
           ...enquiryRoutes(),
           ...discoveryRoutes(),
           ...feasibilityRoutes(),
@@ -35,7 +44,43 @@ export const applicationRoutes = (): RouteObject[] => [
           ...commercialAssetRoutes(),
         ],
       },
-      ...enablementRoutes(),
+      {
+        element: <ApplicationLayout />,
+        children: [
+          {
+            path: 'loan-details',
+            element: <LoanDetails />,
+          },
+          {
+            path: 'securities',
+            element: <Securities />,
+          },
+          {
+            path: 'servicing',
+            element: <Servicing />,
+          },
+          {
+            path: 'application',
+            element: <ApplicationDetails />,
+          },
+          {
+            path: 'documents',
+            element: <Documents />,
+          },
+          {
+            path: 'quotes',
+            element: <Quotes />,
+          },
+          {
+            path: 'loan-calculator',
+            element: <AmortisationCalculator />,
+          },
+          {
+            path: 'entities',
+            element: <Entities />,
+          },
+        ],
+      },
     ],
   },
 ];

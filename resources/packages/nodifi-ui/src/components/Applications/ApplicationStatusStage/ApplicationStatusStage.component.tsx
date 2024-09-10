@@ -5,11 +5,12 @@ import {
 } from '@/types/enums';
 import { EditOutlined } from '@mui/icons-material';
 import { IconButton, Stack, Typography } from '@mui/material';
+import { MouseEvent } from 'react';
 
 export interface ApplicationStatusStageProps {
-  status: TypeOfNodifiEnumValuesApplicationStatus;
-  stage: TypeOfNodifiEnumValuesApplicationStage;
-  onClick: () => void;
+  status?: TypeOfNodifiEnumValuesApplicationStatus;
+  stage?: TypeOfNodifiEnumValuesApplicationStage;
+  onClick: (e: MouseEvent<HTMLElement>) => void;
 }
 
 export const ApplicationStatusStage = ({ status, stage, onClick }: ApplicationStatusStageProps) => {

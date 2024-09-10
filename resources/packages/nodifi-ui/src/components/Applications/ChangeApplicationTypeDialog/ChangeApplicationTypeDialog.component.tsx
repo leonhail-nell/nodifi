@@ -1,33 +1,38 @@
 import { BaseDialog, FieldWrapper } from '@/components';
-import { ApplicationType, Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
-import { getApplicationType } from '@/utils';
+import { Modal } from '@/constants';
+import { useChangeApplicationType, useModal } from '@/hooks';
+import { useGetApplicationType } from '@/hooks/Applications/useGetApplicationType';
+import { useNotifications } from '@/providers';
+import { ChangeApplicationTypeSchemaType, changeApplicationTypeSchema } from '@/schemas';
+import { NodifiEnumApplicantType } from '@/types/enums';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, MenuItem, Select, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { t } from 'i18next';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 
-export interface ChangeApplicationTypeDialogProps {
-  applicationType?: TypeOfNodifiEnumValuesApplicationType;
-  isCommercial: boolean;
-  onSubmit: (data: { type: string; forBusiness: boolean }) => void;
-}
+export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean }) => {
+  const { application } = useParams();
+  const { data, isSuccess } = useGetApplicationType(application, open);
+  const { addNotification } = useNotifications();
+  const changeApplicationType = useChangeApplicationType();
 
-export const ChangeApplicationTypeDialog = ({
-  applicationType,
-  isCommercial,
-  onSubmit,
-}: ChangeApplicationTypeDialogProps) => {
-  const methods = useForm({
+  const methods = useForm<ChangeApplicationTypeSchemaType>({
+    resolver: zodResolver(changeApplicationTypeSchema),
     defaultValues: {
-      type: '',
-      forBusiness: false,
+      type: NodifiEnumApplicantType.Business,
+      isForBusinessUse: false,
     },
     mode: 'onChange',
-    values: {
-      type: getApplicationType(applicationType),
-      forBusiness: isCommercial,
-    },
+    ...(isSuccess && data
+      ? {
+          values: {
+            type: data.type,
+            isForBusinessUse: data.isForBusinessUse,
+          },
+        }
+      : {}),
   });
 
   const {
@@ -43,15 +48,38 @@ export const ChangeApplicationTypeDialog = ({
   const typeValue = watch('type');
 
   const handleApplicationTypeChange = useCallback(
-    (value: string) => {
-      if (value === ApplicationType.business) {
-        setValue('forBusiness', true, {
+    (value: string | null) => {
+      if (value === NodifiEnumApplicantType.Business) {
+        setValue('isForBusinessUse', true, {
           shouldValidate: true,
         });
       }
     },
     [setValue]
   );
+
+  const handleSubmitApplicationType = useCallback(() => {
+    handleSubmit((data) => {
+      changeApplicationType.mutate(
+        { application, data: { type: data.type, isForBusinessUse: data.isForBusinessUse } },
+        {
+          onSuccess: () => {
+            close();
+            addNotification({
+              title: `Changes have been saved.`,
+              severity: 'success',
+            });
+          },
+          onError: () => {
+            addNotification({
+              title: 'Error changing application type',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    })();
+  }, [application, changeApplicationType, addNotification, handleSubmit, close]);
 
   return (
     <BaseDialog
@@ -61,10 +89,12 @@ export const ChangeApplicationTypeDialog = ({
       }}
       primaryAction={{
         text: 'Submit',
-        onClick: handleSubmit(onSubmit),
+        onClick: handleSubmitApplicationType,
         buttonProps: {
           variant: 'contained',
           color: 'primary',
+          loading: changeApplicationType.isLoading,
+          disabled: changeApplicationType.isLoading,
         },
       }}
       secondaryAction={{
@@ -98,9 +128,9 @@ export const ChangeApplicationTypeDialog = ({
                   handleApplicationTypeChange(e.target.value);
                 }}
               >
-                {Object.values(ApplicationType).map((type) => (
+                {Object.values(NodifiEnumApplicantType).map((type) => (
                   <MenuItem key={type} value={type}>
-                    {type}
+                    {t(type, { ns: 'applicantType' })}
                   </MenuItem>
                 ))}
               </Select>
@@ -109,16 +139,16 @@ export const ChangeApplicationTypeDialog = ({
         )}
       />
 
-      {typeValue === ApplicationType.individual && (
+      {typeValue === NodifiEnumApplicantType.Person && (
         <FieldWrapper
           fieldId="forBusiness"
           label="Is this for at least 50% business use?"
-          error={!!errors.forBusiness}
-          errorMessage={errors.forBusiness?.message}
+          error={!!errors.isForBusinessUse}
+          errorMessage={errors.isForBusinessUse?.message}
           renderField={() => (
             <Controller
               control={control}
-              name="forBusiness"
+              name="isForBusinessUse"
               render={({ field: { onChange, value, ...field } }) => (
                 <ToggleButtonGroup {...field} value={value} onChange={(_e, d) => onChange(d)} exclusive fullWidth>
                   <ToggleButton value={false} data-testid="business-no">

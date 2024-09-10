@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
 
-export const EnablementEntities = () => {
+export const Entities = () => {
   return <Box>Entities page coming soon!</Box>;
 };

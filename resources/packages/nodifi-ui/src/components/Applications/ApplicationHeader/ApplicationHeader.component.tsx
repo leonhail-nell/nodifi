@@ -1,0 +1,155 @@
+import {
+  ApplicationStatusStage,
+  ApplicationType,
+  ChangeApplicationStatusDialog,
+  ChangeApplicationTypeDialog,
+  PageTitle,
+} from '@/components';
+import { Modal } from '@/constants';
+import { useApplication, useModal, usePrintApplication } from '@/hooks';
+import { ArrowDropDown, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
+import { ListItemIcon, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
+import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+export interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
+  application?: string;
+}
+
+export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderProps): ReactElement => {
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const { data: applicationData } = useApplication(application);
+  const { mutateAsync: printApplication } = usePrintApplication(application);
+  const navigate = useNavigate();
+
+  const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
+  const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
+
+  const handleOpenMenu = useCallback((e: MouseEvent<HTMLElement>) => {
+    e.stopPropagation();
+    setAnchorEl(e.currentTarget);
+  }, []);
+
+  const handleClose = useCallback((e: MouseEvent<HTMLElement>) => {
+    e.stopPropagation();
+    setAnchorEl(null);
+  }, []);
+
+  const handleSubmitToLender = useCallback(() => {
+    console.log('Handle Submit to Lender');
+    return;
+  }, []);
+
+  const handleEditApplication = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      navigate(`/v2/applications/${application}`);
+      handleClose(e);
+    },
+    [navigate, application, handleClose]
+  );
+
+  const handleEditStatus = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openChangeApplicationStatus();
+      handleClose(e);
+    },
+    [handleClose, openChangeApplicationStatus]
+  );
+
+  const handlePrintApplication = useCallback(
+    async (e: MouseEvent<HTMLElement>) => {
+      const { uri } = await printApplication();
+
+      window.open(uri, '_blank');
+      handleClose(e);
+    },
+    [printApplication, handleClose]
+  );
+
+  const handleSendDocuments = useCallback(() => {
+    console.log('Handle Send Documents');
+    return;
+  }, []);
+
+  const handleChangeApplicationType = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openChangeApplicationType();
+      handleClose(e);
+    },
+    [openChangeApplicationType, handleClose]
+  );
+
+  const applicationActionsMap = useMemo(
+    () => [
+      {
+        label: 'Submit To Lender',
+        onClick: handleSubmitToLender,
+        disabled: true,
+      },
+      {
+        label: 'Edit Application',
+        onClick: handleEditApplication,
+      },
+      {
+        label: 'More',
+        endIcon: ArrowDropDown,
+        onClick: handleOpenMenu,
+      },
+    ],
+    [handleOpenMenu, handleSubmitToLender, handleEditApplication]
+  );
+
+  return (
+    <Stack>
+      <Stack {...rest}>
+        <PageTitle
+          title={applicationData?.name}
+          subtitle={
+            applicationData?.applicationType && <ApplicationType applicationType={applicationData.applicationType} />
+          }
+          actions={applicationActionsMap}
+          subaction={
+            <ApplicationStatusStage
+              status={applicationData?.status}
+              stage={applicationData?.stage}
+              onClick={handleEditStatus}
+            />
+          }
+        />
+        <Menu
+          anchorEl={anchorEl}
+          open={Boolean(anchorEl)}
+          onClose={handleClose}
+          slotProps={{
+            paper: {
+              sx: {
+                minWidth: 260,
+              },
+            },
+          }}
+        >
+          <MenuItem disabled onClick={handleSendDocuments}>
+            <ListItemIcon>
+              <DescriptionOutlined />
+            </ListItemIcon>
+            <ListItemText>Send Documents</ListItemText>
+          </MenuItem>
+          <MenuItem onClick={handlePrintApplication} divider>
+            <ListItemIcon>
+              <PrintOutlined />
+            </ListItemIcon>
+            <ListItemText>Print Application</ListItemText>
+          </MenuItem>
+          <MenuItem onClick={handleChangeApplicationType}>
+            <ListItemIcon>
+              <SwapHoriz />
+            </ListItemIcon>
+            <ListItemText>Change Application Type</ListItemText>
+          </MenuItem>
+        </Menu>
+      </Stack>
+      <ChangeApplicationTypeDialog open={isChangeApplicationTypeOpen} />
+      <ChangeApplicationStatusDialog />
+    </Stack>
+  );
+};

@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
 
-export const EnablementLoanDetails = () => {
+export const LoanDetails = () => {
   return <Box>Loan details page coming soon!</Box>;
 };

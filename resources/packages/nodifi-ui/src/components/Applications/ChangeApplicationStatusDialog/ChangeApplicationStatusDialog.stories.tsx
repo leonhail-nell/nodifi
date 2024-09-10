@@ -1,16 +1,8 @@
 import { ChangeApplicationStatusDialog } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { TypeOfNodifiEnumValuesApplicationStage, TypeOfNodifiEnumValuesApplicationStatus } from '@/types/enums';
-import { ApplicationDataFactory } from '@/utils/Factories';
 import { Button, Stack } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
-
-const ApplicationData: App.Data.Applications.ApplicationData = ApplicationDataFactory.create({
-  status: 'Draft',
-  stage: 'Active',
-});
 
 const meta = {
   title: 'Features/Enablement/Enablement Change Application Status',
@@ -18,29 +10,13 @@ const meta = {
   decorators: [
     () => {
       const [open] = useModal(Modal.ChangeApplicationStatusDialog);
-      const { addNotification } = useNotifications();
-
-      const handleSubmit = async ({
-        status,
-        stage,
-      }: {
-        status: TypeOfNodifiEnumValuesApplicationStatus;
-        stage: TypeOfNodifiEnumValuesApplicationStage;
-      }) => {
-        addNotification({
-          title: `Application Updated`,
-          description: `Transition to ${status} · ${stage}`,
-          severity: 'success',
-        });
-        close();
-      };
 
       return (
         <Stack alignContent={'center'}>
           <Button variant={'contained'} onClick={() => open()}>
             Edit Application Status
           </Button>
-          <ChangeApplicationStatusDialog application={ApplicationData} onSubmit={handleSubmit} />
+          <ChangeApplicationStatusDialog />
         </Stack>
       );
     },
@@ -60,8 +36,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {
-    application: ApplicationData,
-    onSubmit: () => {},
-  },
+  args: {},
 };

@@ -7,7 +7,9 @@ namespace App\Enablement\Data;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 final class ApplicationTypeData extends Data
 {
     public function __construct(

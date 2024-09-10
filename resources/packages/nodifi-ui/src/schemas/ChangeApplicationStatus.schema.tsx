@@ -2,7 +2,7 @@ import { NodifiEnumValuesApplicationStage, NodifiEnumValuesApplicationStatus } f
 import { t } from 'i18next';
 import z from 'zod';
 
-export const ChangeApplicationStatusDialogSchema = z.object({
+export const changeApplicationStatusSchema = z.object({
   status: z.nativeEnum(NodifiEnumValuesApplicationStatus, {
     message: t('common.required', { ns: 'fields', field: 'Status' }),
   }),
@@ -11,4 +11,4 @@ export const ChangeApplicationStatusDialogSchema = z.object({
   }),
 });
 
-export type ChangeApplicationStatusDialogType = z.infer<typeof ChangeApplicationStatusDialogSchema>;
+export type ChangeApplicationStatusSchemaType = z.infer<typeof changeApplicationStatusSchema>;

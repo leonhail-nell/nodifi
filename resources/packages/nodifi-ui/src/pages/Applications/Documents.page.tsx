@@ -1,5 +1,5 @@
 import { Stack } from '@mui/material';
 
-export const EnablementDocuments = () => {
+export const Documents = () => {
   return <Stack>Documents Page Placeholder</Stack>;
 };

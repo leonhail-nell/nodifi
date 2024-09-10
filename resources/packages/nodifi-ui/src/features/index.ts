@@ -1,6 +1,7 @@
 export * from './AbnLookup';
 export * from './AccountSettings';
 export * from './Amortisation';
+export * from './Application';
 export * from './ApplicationFlow';
 export * from './AssetFinanceExchange';
 export * from './BASCalculator';
@@ -9,7 +10,6 @@ export * from './BrokerageAndOriginationFeeInvoice';
 export * from './Contacts';
 export * from './CreateCreditPaper';
 export * from './DataRequest';
-export * from './Enablement';
 export * from './Equifax';
 export * from './Expenses';
 export * from './FinancialScorecard';

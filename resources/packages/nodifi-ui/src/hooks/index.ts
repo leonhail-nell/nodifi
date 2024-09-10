@@ -1,5 +1,6 @@
 export * from './AccountSettings';
 export * from './AmortisationCalculator';
+export * from './Applications';
 export * from './AssetFinanceExchange';
 export * from './BrokerHub';
 export * from './BusinessActivityStatement';
@@ -7,7 +8,6 @@ export * from './Calculators';
 export * from './CommercialAsset';
 export * from './CommercialLending';
 export * from './ConsumerAsset';
-export * from './Enablement';
 export * from './Equifax';
 export * from './FinancialScorecard';
 export * from './PropertyDevelopmentFundingWorksheet';

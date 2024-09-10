@@ -21,6 +21,7 @@ import { Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+
 export const ReferralHubAgreementUpdate = () => {
   const { id } = useParams();
   const navigate = useNavigate();

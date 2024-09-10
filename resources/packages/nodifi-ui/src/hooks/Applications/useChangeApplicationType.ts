@@ -1,0 +1,22 @@
+import { useHttpClientContext } from '@/providers';
+import { ChangeApplicationTypeSchemaType } from '@/schemas';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+interface useChangeApplicationTypeRequest {
+  application?: string;
+  data: ChangeApplicationTypeSchemaType;
+}
+
+export const useChangeApplicationType = () => {
+  const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ application, data }: useChangeApplicationTypeRequest) =>
+      client.patch(`applications/${application}/enablement/change-application-type`, data),
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries(['getApplication', application]);
+      queryClient.resetQueries(['useGetApplicationType', application]);
+    },
+  });
+};

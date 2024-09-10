@@ -1,8 +1,10 @@
 import { BaseDialog, FieldWrapper } from '@/components';
 import { EnablementApplicationStatusStageOptions, Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { ChangeApplicationStatusDialogSchema, ChangeApplicationStatusDialogType } from '@/schemas';
+import { useApplication, useChangeApplicationStatus, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { ChangeApplicationStatusSchemaType, changeApplicationStatusSchema } from '@/schemas';
 import {
+  NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
   TypeOfNodifiEnumValuesApplicationStage,
   TypeOfNodifiEnumValuesApplicationStatus,
@@ -11,40 +13,74 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { MenuItem, Select, Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 
-export interface ChangeApplicationStatusDialogProps {
-  application: App.Data.Applications.ApplicationData;
-  onSubmit: (data: {
-    status: TypeOfNodifiEnumValuesApplicationStatus;
-    stage: TypeOfNodifiEnumValuesApplicationStage;
-  }) => void;
-}
+export const ChangeApplicationStatusDialog = () => {
+  const { application } = useParams();
+  const { data, isSuccess } = useApplication(application);
+  const { addNotification } = useNotifications();
+  const changeApplicationStatus = useChangeApplicationStatus();
 
-export const ChangeApplicationStatusDialog = ({ application, onSubmit }: ChangeApplicationStatusDialogProps) => {
+  const methods = useForm<ChangeApplicationStatusSchemaType>({
+    resolver: zodResolver(changeApplicationStatusSchema),
+    defaultValues: {
+      status: NodifiEnumValuesApplicationStatus.Draft,
+      stage: NodifiEnumValuesApplicationStage.Active,
+    },
+    mode: 'onChange',
+    ...(isSuccess && data
+      ? {
+          values: {
+            stage: data.stage,
+            status: data.status,
+          },
+        }
+      : {}),
+  });
+
   const {
+    handleSubmit,
+    watch,
     formState: { errors },
     control,
     setValue,
-    watch,
-    handleSubmit,
-  } = useForm<ChangeApplicationStatusDialogType>({
-    resolver: zodResolver(ChangeApplicationStatusDialogSchema),
-    defaultValues: {
-      status: application.status,
-      stage: application.stage,
-    },
-    mode: 'onChange',
-  });
+  } = methods;
 
   const [, close, isOpen] = useModal(Modal.ChangeApplicationStatusDialog);
 
-  const statusValue = watch('status');
+  const statusValue: TypeOfNodifiEnumValuesApplicationStatus = watch('status');
 
   const getApplicationStageDefault = useCallback(
     (value: TypeOfNodifiEnumValuesApplicationStatus): TypeOfNodifiEnumValuesApplicationStage =>
       EnablementApplicationStatusStageOptions[value][0],
     []
   );
+
+  const handleSubmitApplicationStatus = useCallback(() => {
+    handleSubmit((data) => {
+      changeApplicationStatus.mutate(
+        {
+          application,
+          data: { status: data.status, stage: data.stage },
+        },
+        {
+          onSuccess: () => {
+            close();
+            addNotification({
+              title: 'Changes have been saved.',
+              severity: 'success',
+            });
+          },
+          onError: () => {
+            addNotification({
+              title: 'Error changing application status',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    })();
+  }, [handleSubmit, application, addNotification, changeApplicationStatus, close]);
 
   return (
     <BaseDialog
@@ -54,10 +90,12 @@ export const ChangeApplicationStatusDialog = ({ application, onSubmit }: ChangeA
       }}
       primaryAction={{
         text: 'Submit',
-        onClick: () => handleSubmit(onSubmit)(),
+        onClick: handleSubmitApplicationStatus,
         buttonProps: {
           variant: 'contained',
           color: 'primary',
+          loading: changeApplicationStatus.isLoading,
+          disabled: changeApplicationStatus.isLoading,
         },
       }}
       secondaryAction={{
@@ -85,7 +123,7 @@ export const ChangeApplicationStatusDialog = ({ application, onSubmit }: ChangeA
               render={({ field: { ref, onChange, ...field } }) => (
                 <Select
                   inputRef={ref}
-                  defaultValue={application.status}
+                  defaultValue={data?.status}
                   error={error}
                   {...field}
                   onChange={(e) => {
@@ -119,18 +157,20 @@ export const ChangeApplicationStatusDialog = ({ application, onSubmit }: ChangeA
                 <Select
                   inputRef={ref}
                   value={value ?? getApplicationStageDefault(statusValue)}
-                  defaultValue={application.stage}
+                  defaultValue={data?.stage}
                   error={error}
                   onChange={(e) => {
                     onChange(e.target.value);
                   }}
                   {...field}
                 >
-                  {EnablementApplicationStatusStageOptions[statusValue].map((stage) => (
-                    <MenuItem key={stage} value={stage}>
-                      {stage}
-                    </MenuItem>
-                  ))}
+                  {EnablementApplicationStatusStageOptions[statusValue].map(
+                    (stage: TypeOfNodifiEnumValuesApplicationStage) => (
+                      <MenuItem key={stage} value={stage}>
+                        {stage}
+                      </MenuItem>
+                    )
+                  )}
                 </Select>
               )}
             />

@@ -1,9 +1,9 @@
-import { enablementRoutes } from '@/routes';
+import { applicationRoutes } from '@/routes';
 import { ReactElement } from 'react';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 
-export const Enablement = (): ReactElement => {
-  const router = createBrowserRouter(enablementRoutes());
+export const Application = (): ReactElement => {
+  const router = createBrowserRouter(applicationRoutes());
 
   return <RouterProvider router={router} />;
 };

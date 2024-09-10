@@ -6,7 +6,7 @@ import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { ReactElement, useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';
 
-export const EnablementLayout = (): ReactElement => {
+export const ApplicationLayout = (): ReactElement => {
   const { application } = useParams();
   const { data: applicationData, isLoading } = useApplication(application);
   const { routeMatch } = useRouteMatch(enablementPages.map((page) => page.route));
@@ -52,7 +52,7 @@ export const EnablementLayout = (): ReactElement => {
                 label={
                   <Stack direction={'row'} alignItems={'center'} justifyContent={'between'} spacing={2}>
                     <Box component={page.icon} />
-                    <Typography color={'inherit'} textTransform={'capitalize'}>
+                    <Typography color={'inherit'} textTransform={'capitalize'} variant={'label'}>
                       {page.label}
                     </Typography>
                   </Stack>

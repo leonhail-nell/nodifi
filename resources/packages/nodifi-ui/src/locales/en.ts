@@ -1,4 +1,5 @@
 import {
+  NodifiEnumApplicantType,
   NodifiEnumKindsAsset,
   NodifiEnumKindsExpense,
   NodifiEnumKindsIncome,
@@ -198,6 +199,10 @@ export default {
     serverError: 'There was an error calculating the result. Please change your configuration and re-calculate.',
     validationError: 'There are errors with the configuration, please check the fields.',
   },
+  applicantType: {
+    [NodifiEnumApplicantType.Person]: 'Individual',
+    [NodifiEnumApplicantType.Business]: 'Business',
+  },
   enablementApplicationType: {
     [NodifiEnumValuesApplicationType.ConsumerIndividual]: {
       type: 'Individual Application',
@@ -220,8 +225,8 @@ export default {
       description: '',
     },
     [NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage]: {
-      type: 'Business Application',
-      description: '',
+      type: 'Individual Application',
+      description: 'for Business Use',
     },
     [NodifiEnumValuesApplicationType.CommercialSoleTrader]: {
       type: 'Individual Application',

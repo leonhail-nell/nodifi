@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
 
-export const EnablementSecurities = () => {
+export const Securities = () => {
   return <Box>Securities page coming soon!</Box>;
 };
