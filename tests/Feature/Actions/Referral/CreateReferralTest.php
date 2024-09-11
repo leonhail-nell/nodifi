@@ -36,6 +36,13 @@ describe(CreateReferral::class, function () {
             LeadCreated::class,
         ]);
 
+        $referralHub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'trigger_assister_submission' => true,
+                'supports_co_pilot' => true,
+            ]);
+
         $payload = ReferralData::fromCreateTickFlickRequest(
             CreateTickFlickRequest::create('/', 'POST', [
                 'group_id' => $this->actor->groups->first()->id,
@@ -60,8 +67,8 @@ describe(CreateReferral::class, function () {
         expect($application)
             ->group->id->toBe($this->actor->groups->first()->id)
             ->owner->id->toBe($this->actor->id)
-            ->referredBy->toBeNull()
-            ->referredTo->toBeNull();
+            ->referred_to_id->toBe($referralHub->id)
+            ->referred_by_id->toBeNull();
 
         expect($lead)
             ->application_id->toBe($application->id)

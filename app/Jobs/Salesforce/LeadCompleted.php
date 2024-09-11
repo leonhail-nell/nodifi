@@ -43,13 +43,6 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             return;
         }
 
-        // Exit if the lead is not for NodifiCRM
-        if ($this->lead->application->group->usesNodifiCrm()) {
-            Log::info('Prevent submission to Levin Salesforce for NodifiCRM users.');
-
-            return;
-        }
-
         // We want to exit asap if flow from AFX and referredTo shouldn't trigger SF Levin
         if (filled($this->application->referredTo) && $this->application->referredTo->trigger_assister_submission === false) {
             Log::info('Referral hub does not support assister submission.');

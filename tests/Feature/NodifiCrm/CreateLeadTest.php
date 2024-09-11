@@ -607,3 +607,41 @@ it('will append the purchase kind to the notes if the notes do not exists', func
         'nodifi_crm_reference' => 'abc123DEf',
     ]);
 });
+
+it('does not create the lead in NodifiCRM when from an assister submission hub', function () {
+    $hub = ReferralHub::factory()->create([
+        'trigger_assister_submission' => true,
+    ]);
+
+    $owner = User::factory()->create([
+        'id' => '885043203943370752',
+        'first_name' => 'Distinguished',
+        'last_name' => 'Introducer',
+        'email' => 'distinguished.introducer@lmgaf.test',
+    ]);
+
+    $group = Group::factory()->nodifiCrm()->create([
+        'id' => '885043016017580032',
+    ]);
+
+    $application = Application::factory()->create([
+        'id' => '885042140821524480',
+        'owner_user_id' => $owner->id,
+        'group_id' => $group->id,
+        'referred_by_id' => $owner->id,
+        'referred_to_id' => $hub->id,
+    ]);
+
+    Lead::factory()->withoutApplication()->create([
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'lorenza.ruecker@example.net',
+        'person_1_first_name' => 'Lorenza',
+        'person_1_last_name' => 'Ruecker',
+        'person_1_mobile' => '0400000000',
+        'application_id' => $application->id,
+    ]);
+
+    assertDatabaseHas(Lead::class, [
+        'nodifi_crm_reference' => null,
+    ]);
+});

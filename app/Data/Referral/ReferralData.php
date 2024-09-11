@@ -41,7 +41,13 @@ class ReferralData extends Data
 
     public static function fromCreateTickFlickRequest(CreateTickFlickRequest $request): self
     {
+        $lmgafReferralHub = ReferralHub::triggerAssisterSubmission()
+            ->supportsCoPilot()
+            ->first();
+
         return new static(
+            referredToId: $lmgafReferralHub?->id,
+            referredById: $request->user()?->id,
             groupId: $request->input('group_id'),
             ownerId: $request->input('owner_user_id'),
             applicationType: ApplicationType::from($request->input('application_type')),
