@@ -186,7 +186,7 @@ final readonly class Input
     {
         $this->balloon = FixedPayment::forMethod(
             method: $this->balloonMethod,
-            ofAmount: $this->totalFinancedAmount,
+            ofAmount: $this->financedAmountExBrokerage,
             amount: $this->balloonAmount,
             percentage: $this->balloonPercentage,
         );

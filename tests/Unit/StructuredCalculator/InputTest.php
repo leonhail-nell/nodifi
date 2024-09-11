@@ -97,7 +97,7 @@ describe(Input::class, function () {
 
     it('correctly calculates balloon figures', function () {
         expect(inputStructuredInput())
-            ->balloon->percentage->toFloat()->toEqual(0.1491424)
+            ->balloon->percentage->toFloat()->toEqual(0.1538462)
             ->balloonExInterest->toEqual(Money::make(9_929.34));
     });
 
