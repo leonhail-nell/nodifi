@@ -6,6 +6,7 @@ namespace App\Lenders\Credentials\Exceptions;
 
 use App\AccountSettings\Integrations\CredentialsAdapters\DefaultCredentialsAdapter;
 use App\Models\Application\ConnectorType;
+use App\User;
 use Exception;
 
 final class CredentialsException extends Exception
@@ -76,6 +77,15 @@ final class CredentialsException extends Exception
             'The provided credentials class `%s` has not been adapted for use with this feature. You will need to create an adapter, or use `%s`.',
             $class,
             DefaultCredentialsAdapter::class
+        ));
+    }
+
+    public static function multipleCredentialsFound(User $user, ConnectorType $connectorType): self
+    {
+        return new self(sprintf(
+            'Multiple credentials found for user `%s` and connector type `%s`. A user should only have one set of credentials per connector type.',
+            $user->id,
+            $connectorType->slug,
         ));
     }
 }

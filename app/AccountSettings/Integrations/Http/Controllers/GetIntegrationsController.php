@@ -24,7 +24,7 @@ class GetIntegrationsController
             ->get()
             ->map(fn (ConnectorType $connectorType) => IntegrationData::fromUserAndConnectorType(
                 $request->user(),
-                $connectorType
+                $connectorType,
             ));
     }
 }

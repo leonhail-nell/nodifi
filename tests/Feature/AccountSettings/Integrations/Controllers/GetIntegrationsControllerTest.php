@@ -30,7 +30,7 @@ it('return 403 on get when feature flag not enabled', function () {
     $actor = $this->resolveActor('user');
 
     getJson(
-        uri: route('api.v2.account-settings.integrations.index'),
+        uri: route('api.v2.account-settings.integrations.connector-types.index'),
         headers: $this->authenticateAs($actor)
     )->assertForbidden();
 });
@@ -70,7 +70,7 @@ it('returns connector types and user connectors for authorised users', function 
     ]));
 
     getJson(
-        uri: route('api.v2.account-settings.integrations.index'),
+        uri: route('api.v2.account-settings.integrations.connector-types.index'),
     )
         ->assertOk()
         ->assertJsonCount(2)
