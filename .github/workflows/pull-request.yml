@@ -69,7 +69,7 @@ jobs:
         uses: actions/cache@v3
         with:
           path: pint.cache
-          key: ${{ runner.os }}-pint-${{ hashFiles('**/composer.lock') }}
+          key: ${{ runner.os }}-pint-${{ github.run_id }}
           restore-keys: ${{ runner.os }}-pint-
       - name: Install dependencies
         run: |
@@ -112,7 +112,7 @@ jobs:
         uses: actions/cache@v3
         with:
           path: phpstan-temp
-          key: ${{ runner.os }}-phpstan-${{ hashFiles('**/composer.lock') }}
+          key: ${{ runner.os }}-phpstan-${{ github.run_id }}
           restore-keys: ${{ runner.os }}-phpstan-
       - name: Static analysis
         run: |

@@ -10,6 +10,8 @@ use App\User;
 
 /**
  * BOOP
+ * BOOP
+ * BOOP
  */
 class AddUserConnector
 {
