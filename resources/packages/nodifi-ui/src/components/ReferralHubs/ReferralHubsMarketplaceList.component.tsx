@@ -8,7 +8,6 @@ import { Link } from 'react-router-dom';
 interface ReferralHubNavigationCardProps {
   logo: string;
   name: string;
-  loanTypes: string[];
   description: string;
   fees: App.ReferralHubs.Data.ReferralFees.ReferralFeeData[];
   agreementStatus?: TypeOfEnumsReferralHubsReferralHubAgreementStatus;
@@ -34,7 +33,6 @@ const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
 export const ReferralHubNavigationCard = ({
   logo,
   name,
-  loanTypes,
   description,
   fees,
   agreementStatus,
@@ -71,9 +69,6 @@ export const ReferralHubNavigationCard = ({
               <KeyValue key={`fee-${index}`} keyText={fee.loanType} valueText={fee.description} />
             ))}
           </LayoutGrid>
-          <Typography variant={'small'} color={(theme) => theme.palette.text.secondary}>
-            {loanTypes.join(', ')}
-          </Typography>
           <Typography
             variant={'small'}
             color={(theme) => theme.palette.text.primary}
@@ -101,7 +96,6 @@ export const ReferralHubsMarketplaceList = () => {
             <ReferralHubNavigationCard
               name={referralHub.name}
               logo={referralHub.logoPath || ''}
-              loanTypes={referralHub.loanTypes}
               description={referralHub.description}
               agreementStatus={referralHub.agreementStatus}
               fees={referralHub.fees}
