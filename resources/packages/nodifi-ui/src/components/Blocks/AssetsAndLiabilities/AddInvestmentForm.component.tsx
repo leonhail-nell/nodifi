@@ -1,5 +1,6 @@
 import { PageActions, PropertyInvestmentForm } from '@/components';
 import { useCreateInvestmentProperty } from '@/hooks';
+import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import {
   AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
@@ -8,26 +9,31 @@ import {
 import { TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 type AddInvestmentFormProps = {
   liability?: Extract<TypeOfNodifiEnumKindsLiability, '13-19' | '13-20'>;
-  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  household?: boolean;
-};
+} & ComponentMapperFormProps;
 
-export const AddInvestmentForm = ({ liability, applicants, household = false }: AddInvestmentFormProps) => {
+export const AddInvestmentForm = ({
+  liability,
+  assignedTo,
+  assignedToKind,
+  applicants,
+  backButtonProps,
+}: AddInvestmentFormProps) => {
   const navigate = useNavigate();
-  const { application, person } = useParams();
+  const { application } = useParams();
   const { mutate: createInvestmentProperty } = useCreateInvestmentProperty();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesPropertyInvestmentFormSchema),
     defaultValues: {
-      assignedTo: [person],
+      assignedTo,
+      assignedToKind,
       value: '',
       address: {
         placeId: undefined,
@@ -57,7 +63,7 @@ export const AddInvestmentForm = ({ liability, applicants, household = false }: 
     },
     mode: 'onBlur',
   });
-  const { setValue, handleSubmit } = methods;
+  const { handleSubmit } = methods;
 
   const handleSave = useCallback(() => {
     if (!application) return;
@@ -70,7 +76,7 @@ export const AddInvestmentForm = ({ liability, applicants, household = false }: 
             data,
           },
           {
-            onSuccess: () => navigate('../'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () =>
               addNotification({
                 title: 'Failed to add asset',
@@ -81,16 +87,7 @@ export const AddInvestmentForm = ({ liability, applicants, household = false }: 
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, createInvestmentProperty, handleSubmit, navigate]);
-
-  useEffect(() => {
-    if (household) {
-      setValue(
-        'assignedTo',
-        applicants.map((applicant) => applicant.entity.id)
-      );
-    }
-  }, [applicants, household, setValue]);
+  }, [addNotification, application, backButtonProps.to, createInvestmentProperty, handleSubmit, navigate]);
 
   return (
     <Stack height={'100%'}>
@@ -105,7 +102,7 @@ export const AddInvestmentForm = ({ liability, applicants, household = false }: 
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(backButtonProps.to),
         }}
       />
     </Stack>

@@ -192,6 +192,11 @@ class Liability extends Model
         ]);
     }
 
+    public function isForPeople(): bool
+    {
+        return $this->people->isNotEmpty();
+    }
+
     public function isRealEstate(): bool
     {
         return Kinds\Liability::tryFrom($this->kind?->parent?->name)?->equals(

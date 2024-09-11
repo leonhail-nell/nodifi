@@ -12,15 +12,26 @@ import {
 } from '@/components';
 import { EditInvestmentForm } from '@/components/Blocks/AssetsAndLiabilities/EditInvestmentForm.component';
 import { subtitleMap } from '@/constants';
-import { useApplicants } from '@/hooks';
+import { useApplicants, useNode } from '@/hooks';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
 import { useIsFetching } from '@tanstack/react-query';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const EditAssetsAndLiabilities = () => {
-  const { application, kind } = useParams();
-  const { data: applicants, isSuccess } = useApplicants(application);
+type EditAssetsAndLiabilitiesProps = {
+  commercialAsset?: boolean;
+  backButtonProps: {
+    to: string;
+  };
+};
+
+export const EditAssetsAndLiabilities = ({
+  commercialAsset = false,
+  backButtonProps,
+}: EditAssetsAndLiabilitiesProps) => {
+  const { application, kind, node: nodeId } = useParams();
+  const { data: node } = useNode(application, nodeId);
+  const { data: dataApplicants, isSuccess } = useApplicants(application);
   const navigate = useNavigate();
   const isAssetFetching = Boolean(useIsFetching({ queryKey: ['useAsset'] }));
   const isLiabilityFetching = Boolean(useIsFetching({ queryKey: ['useLiability'] }));
@@ -30,16 +41,28 @@ export const EditAssetsAndLiabilities = () => {
     throw new Error('Kind is required');
   }
 
+  const applicants = useMemo(() => {
+    if (commercialAsset && node) {
+      return [node];
+    }
+
+    return dataApplicants ?? [];
+  }, [commercialAsset, dataApplicants, node]);
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack buttonProps={{ onClick: () => navigate('../../..') }} label="Assets & Liabilities" />
+        <NavigationBack buttonProps={{ onClick: () => navigate(backButtonProps.to) }} label="Assets & Liabilities" />
 
         <PageTitle title={'Edit Record'} subtitle={subtitleMap(kind)} />
       </PageHeader>
 
       <PageContent pb={0} isLoading={isAssetFetching || isLiabilityFetching || isAssetWithLiabilityFetching}>
-        {isSuccess && kind ? <ComponentMapper kind={kind} applicants={applicants} /> : <PageLoader isLoading />}
+        {isSuccess && kind ? (
+          <ComponentMapper kind={kind} applicants={applicants} backButtonProps={backButtonProps} />
+        ) : (
+          <PageLoader isLoading />
+        )}
       </PageContent>
     </PageContainer>
   );
@@ -48,9 +71,12 @@ export const EditAssetsAndLiabilities = () => {
 type ComponentMapperProps = {
   kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  backButtonProps: {
+    to: string;
+  };
 };
 
-const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
+const ComponentMapper = memo(({ kind, applicants, backButtonProps }: ComponentMapperProps) => {
   switch (kind) {
     case NodifiEnumKindsAsset.BusinessAccount:
     case NodifiEnumKindsAsset.PersonalAccount:
@@ -63,7 +89,7 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
     case NodifiEnumKindsAsset.Superannuation:
     case NodifiEnumKindsAsset.Stock:
     case NodifiEnumKindsAsset.ToolsOfTrade:
-      return <EditAssetForm kind={kind} applicants={applicants} />;
+      return <EditAssetForm kind={kind} applicants={applicants} backButtonProps={backButtonProps} />;
     case NodifiEnumKindsAsset.MotorVehicle:
     case NodifiEnumKindsAsset.Boat:
     case NodifiEnumKindsAsset.CamperTrailer:
@@ -89,7 +115,7 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
     case NodifiEnumKindsAsset.Bus:
     case NodifiEnumKindsAsset.Crane:
     case NodifiEnumKindsLiability.NovatedLease:
-      return <EditAssetAndLiabilitiesForm kind={kind} applicants={applicants} />;
+      return <EditAssetAndLiabilitiesForm kind={kind} applicants={applicants} backButtonProps={backButtonProps} />;
     case NodifiEnumKindsLiability.CreditCard:
     case NodifiEnumKindsLiability.FuelCard:
     case NodifiEnumKindsLiability.LineOfCreditUnsecured:
@@ -103,13 +129,13 @@ const ComponentMapper = memo(({ kind, applicants }: ComponentMapperProps) => {
     case NodifiEnumKindsLiability.HECSHELP:
     case NodifiEnumKindsLiability.OutstandingTaxation:
     case NodifiEnumKindsLiability.OtherLiability:
-      return <EditLiabilityForm kind={kind} applicants={applicants} />;
+      return <EditLiabilityForm kind={kind} applicants={applicants} backButtonProps={backButtonProps} />;
     case NodifiEnumKindsAsset.PropertyOwnerOccupied:
     case NodifiEnumKindsAsset.OwnerOccupied:
-      return <EditOwnerOccupiedForm applicants={applicants} />;
+      return <EditOwnerOccupiedForm applicants={applicants} backButtonProps={backButtonProps} />;
     case NodifiEnumKindsAsset.PropertyInvestment:
     case NodifiEnumKindsAsset.InvestmentProperty:
-      return <EditInvestmentForm applicants={applicants} />;
+      return <EditInvestmentForm applicants={applicants} backButtonProps={backButtonProps} />;
     default:
       throw new Error(`No mapping defined kind: ${kind}`);
   }

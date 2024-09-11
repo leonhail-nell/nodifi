@@ -13,9 +13,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 type EditOwnerOccupiedFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  backButtonProps: {
+    to: string;
+  };
 };
 
-export const EditOwnerOccupiedForm = ({ applicants }: EditOwnerOccupiedFormProps) => {
+export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwnerOccupiedFormProps) => {
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { data, isSuccess } = useOwnerOccupiedProperty(application, asset, { useErrorBoundary: true });
@@ -53,11 +56,11 @@ export const EditOwnerOccupiedForm = ({ applicants }: EditOwnerOccupiedFormProps
     deleteAsset(
       { application, asset },
       {
-        onSuccess: () => navigate('../../..'),
+        onSuccess: () => navigate(backButtonProps.to),
         onError: () => addNotification({ title: 'Failed to delete asset' }),
       }
     );
-  }, [addNotification, application, asset, deleteAsset, navigate]);
+  }, [addNotification, application, asset, backButtonProps.to, deleteAsset, navigate]);
 
   const handleSave = useCallback(() => {
     if (!application || !asset) return;
@@ -74,7 +77,7 @@ export const EditOwnerOccupiedForm = ({ applicants }: EditOwnerOccupiedFormProps
             },
           },
           {
-            onSuccess: () => navigate('../../..'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () =>
               addNotification({
                 title: 'Failed to add asset',
@@ -85,7 +88,7 @@ export const EditOwnerOccupiedForm = ({ applicants }: EditOwnerOccupiedFormProps
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, asset, handleSubmit, navigate, updateOwnerOccupiedProperty]);
+  }, [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateOwnerOccupiedProperty]);
 
   return (
     <Stack height={'100%'}>
@@ -109,7 +112,7 @@ export const EditOwnerOccupiedForm = ({ applicants }: EditOwnerOccupiedFormProps
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../../..'),
+          onClick: () => navigate(backButtonProps.to),
         }}
         tertiaryAction={{
           text: 'Delete',

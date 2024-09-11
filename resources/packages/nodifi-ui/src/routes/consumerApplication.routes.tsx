@@ -132,7 +132,7 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
           children: [
             {
               path: 'create',
-              element: <AddAssetsAndLiabilities household />,
+              element: <AddAssetsAndLiabilities household backButtonProps={{ to: '../' }} />,
             },
             {
               path: ':asset',
@@ -142,7 +142,7 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
                   children: [
                     {
                       path: 'edit',
-                      element: <EditAssetsAndLiabilities />,
+                      element: <EditAssetsAndLiabilities backButtonProps={{ to: '../../../' }} />,
                     },
                   ],
                 },
@@ -155,7 +155,7 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
           children: [
             {
               path: 'create',
-              element: <AddAssetsAndLiabilities />,
+              element: <AddAssetsAndLiabilities backButtonProps={{ to: '../' }} />,
             },
             {
               path: ':asset',
@@ -165,7 +165,7 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
                   children: [
                     {
                       path: 'edit',
-                      element: <EditAssetsAndLiabilities />,
+                      element: <EditAssetsAndLiabilities backButtonProps={{ to: '../../../' }} />,
                     },
                   ],
                 },

@@ -8,6 +8,7 @@ use App\ApplicationForms\Data\Models\UpdateAssetData;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use Illuminate\Support\Collection;
 
 /**
  * Saves an asset without liabilities.
@@ -15,21 +16,23 @@ use App\Nodifi\Support\FinancialObjects\FinancialObject;
 class SaveAsset
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>  $people
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>|\Illuminate\Support\Collection<array-key, \App\Models\Application\Business>  $parties
      */
     public function __invoke(
         UpdateAssetData $assetData,
         Application $application,
-        iterable $people = [],
+        Collection $parties = new Collection(),
         ?Asset $asset = null,
     ): Asset {
         $asset ??= Asset::create();
         $asset->update($assetData->toArray());
 
         $asset->people()->detach();
+        $asset->businesses()->detach();
+
         FinancialObject::from($asset->refresh())
             ->attachApplication($application)
-            ->attachParties($people);
+            ->attachParties($parties);
 
         return $asset->refresh();
     }

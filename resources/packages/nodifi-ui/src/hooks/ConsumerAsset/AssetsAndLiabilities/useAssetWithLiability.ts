@@ -1,5 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
+import { NodifiEnumKindsPerson } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (
@@ -7,6 +8,7 @@ const transformResponse = (
 ): AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType => {
   return {
     assignedTo: data.assignedTo,
+    assignedToKind: NodifiEnumKindsPerson.Person,
     kind: data.kind,
     value: data.value.value ?? '',
     description: data.description,

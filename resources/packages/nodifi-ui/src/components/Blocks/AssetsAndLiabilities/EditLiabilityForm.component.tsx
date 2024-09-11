@@ -12,9 +12,12 @@ type EditLiabilityFormProps = {
   kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   household?: boolean;
+  backButtonProps: {
+    to: string;
+  };
 };
 
-export const EditLiabilityForm = ({ kind, applicants }: EditLiabilityFormProps) => {
+export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLiabilityFormProps) => {
   const { application, asset: liability } = useParams();
   const { data, isSuccess } = useLiability(application, liability, { useErrorBoundary: true });
   const { mutate: updateLiability } = useUpdateLiability();
@@ -48,11 +51,11 @@ export const EditLiabilityForm = ({ kind, applicants }: EditLiabilityFormProps) 
     deleteLiability(
       { application, liability: liability },
       {
-        onSuccess: () => navigate('../../..'),
+        onSuccess: () => navigate(backButtonProps.to),
         onError: () => addNotification({ title: 'Failed to delete liability' }),
       }
     );
-  }, [addNotification, application, deleteLiability, liability, navigate]);
+  }, [addNotification, application, backButtonProps.to, deleteLiability, liability, navigate]);
 
   const handleSave = useCallback(() => {
     if (!application || !liability) return;
@@ -62,13 +65,13 @@ export const EditLiabilityForm = ({ kind, applicants }: EditLiabilityFormProps) 
         updateLiability(
           { application, liability: liability, data },
           {
-            onSuccess: () => navigate('../../..'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () => addNotification({ title: 'Failed to update liability', severity: 'error' }),
           }
         ),
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, handleSubmit, liability, navigate, updateLiability]);
+  }, [addNotification, application, backButtonProps.to, handleSubmit, liability, navigate, updateLiability]);
 
   return (
     <Stack height={'100%'}>
@@ -92,7 +95,7 @@ export const EditLiabilityForm = ({ kind, applicants }: EditLiabilityFormProps) 
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../../..'),
+          onClick: () => navigate(backButtonProps.to),
         }}
         tertiaryAction={{
           text: 'Delete',

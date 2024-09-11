@@ -1,0 +1,12 @@
+import { useHttpClientContext } from '@/providers';
+import { useQuery } from '@tanstack/react-query';
+
+export const useBusinessAssetsAndLiabilities = (application?: string, business?: string | null, enabled?: boolean) => {
+  const { client } = useHttpClientContext();
+
+  return useQuery<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData>({
+    queryKey: ['useAssetsAndLiabilities', application, business],
+    queryFn: () => client.get(`applications/${application}/forms/assets-liabilities/businesses/${business}`),
+    enabled: !!application && !!business && !!enabled,
+  });
+};

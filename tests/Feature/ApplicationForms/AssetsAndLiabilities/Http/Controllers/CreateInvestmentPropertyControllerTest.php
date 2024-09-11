@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Enums\Kind;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -42,6 +44,7 @@ it('saves asset details', function () {
                 $this->primaryPerson->id,
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
         ]
     )
         ->assertCreated()
@@ -66,6 +69,7 @@ it('saves asset address details', function () {
             'assignedTo' => [
                 $this->primaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'address' => [
                 'streetNumber' => '123',
                 'streetName' => 'Fake',
@@ -127,6 +131,7 @@ it('saves multiple liabilities', function () {
             'assignedTo' => [
                 $this->primaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
         ]
     )
         ->assertCreated()
@@ -178,7 +183,64 @@ it('saves multiple liabilities', function () {
         ]);
 });
 
-it('saves the income', function () {
+it('saves the income for commercial asset application', function () {
+    $application = Application::factory()->commercialPartnership()->create([
+        'owner_user_id' => $this->actor = $this->resolveActor('user'),
+    ]);
+
+    $application->people()->saveMany([
+        $person = Person::factory()->director()->create(),
+    ]);
+
+    Passport::actingAs($this->actor);
+
+    postJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.store', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'liabilities' => [],
+            'assignedTo' => [
+                $person->id,
+            ],
+            'assignedToKind' => Kind::Person->value,
+            'income' => [
+                'start' => '2020-01-01',
+                'frequency' => (string) Frequency::weekly(),
+                'amount' => '400.00',
+                'split' => [
+                    'primary' => [
+                        'percentage' => 50,
+                    ],
+                ],
+            ],
+        ]
+    )
+        ->assertCreated()
+        ->assertJson([
+            'income' => [
+                'start' => '2020-01-01',
+                'frequency' => (string) Frequency::weekly(),
+                'amount' => [
+                    'value' => '400.00',
+                ],
+                'split' => [
+                    'splitRentalIncome' => false,
+                    'primaryPerson' => [
+                        'percentage' => 100,
+                        'amount' => [
+                            'value' => '400.00',
+                        ],
+                    ],
+                    'secondaryPerson' => [
+                        'percentage' => 0,
+                    ],
+                ],
+            ],
+        ]);
+});
+
+it('handles create investment property for commercial application', function () {
     postJson(
         uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.store', [
             'application' => $this->application->guid,
@@ -189,6 +251,7 @@ it('saves the income', function () {
                 $this->primaryPerson->id,
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'income' => [
                 'start' => '2020-01-01',
                 'frequency' => (string) Frequency::weekly(),
@@ -236,6 +299,7 @@ it('saves income data when creating an income for the property', function () {
                 $this->primaryPerson->id,
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'income' => [
                 'start' => '2020-01-01',
                 'frequency' => (string) Frequency::weekly(),
@@ -256,6 +320,31 @@ it('saves income data when creating an income for the property', function () {
         ->income_situation->toBe((string) IncomeSituation::current());
 });
 
+it('saves an income to business', function () {
+    $application = Application::factory()->commercialPartnership()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.store', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'liabilities' => [],
+            'assignedTo' => [
+                Business::factory()->for($application)->create()->id,
+            ],
+            'assignedToKind' => Kind::Business->value,
+        ]
+    )
+        ->assertCreated()
+        ->assertJson([
+            'income' => null,
+        ]);
+});
+
 it('saves an income to the primary person', function () {
     postJson(
         uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.store', [
@@ -266,6 +355,7 @@ it('saves an income to the primary person', function () {
             'assignedTo' => [
                 $this->primaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'income' => [
                 'start' => '2020-01-01',
                 'frequency' => (string) Frequency::weekly(),
@@ -307,6 +397,7 @@ it('saves an income to the secondary person', function () {
             'assignedTo' => [
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'income' => [
                 'start' => '2020-01-01',
                 'frequency' => (string) Frequency::weekly(),

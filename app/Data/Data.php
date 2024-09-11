@@ -25,7 +25,7 @@ abstract class Data extends LaravelData implements HasOpenApiSchema
             ->toArray();
     }
 
-    public static function defaultOptional(?array $input = null): self
+    public static function defaultOptional(?array $input = null): static
     {
         return static::from(
             collect(static::structure())

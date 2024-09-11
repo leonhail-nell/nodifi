@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Kind;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
@@ -48,6 +49,7 @@ it('saves asset details', function () {
                 $this->primaryPerson->id,
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
         ]
     )
         ->assertOk()
@@ -76,6 +78,7 @@ it('saves asset address details', function () {
             'assignedTo' => [
                 $this->primaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'address' => [
                 'streetNumber' => '123',
                 'streetName' => 'Fake',
@@ -140,6 +143,7 @@ it('saves multiple liabilities', function () {
             'assignedTo' => [
                 $this->primaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
         ]
     )
         ->assertOk()
@@ -204,6 +208,7 @@ it('saves the income', function () {
                 $this->primaryPerson->id,
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'income' => [
                 'start' => '2020-01-01',
                 'frequency' => (string) Frequency::weekly(),
@@ -242,6 +247,76 @@ it('saves the income', function () {
     expect(Income::count())->toBe(1);
 });
 
+it('updates the income for commercial asset application', function () {
+    $application = Application::factory()->commercialPartnership()->create([
+        'owner_user_id' => $this->actor = $this->resolveActor('user'),
+    ]);
+
+    $asset = Asset::factory()
+        ->investmentProperty()
+        ->create();
+
+    $application->people()->saveMany([
+        $person = Person::factory()->director()->create(),
+    ]);
+
+    FinancialObject::from($asset)->attachApplication($application);
+
+    Passport::actingAs($this->actor);
+
+    patchJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.investment-properties.update', [
+            'application' => $application->guid,
+            'asset' => $asset->id,
+        ]),
+        data: [
+            'liabilities' => [],
+            'assignedTo' => [
+                $person->id,
+            ],
+            'assignedToKind' => Kind::Person->value,
+            'income' => [
+                'start' => '2020-01-01',
+                'frequency' => (string) Frequency::weekly(),
+                'amount' => '50.00',
+                'split' => [
+                    'primary' => [
+                        'percentage' => 50,
+                    ],
+                ],
+            ],
+        ]
+    )
+        ->assertOk()
+        ->assertJson([
+            'income' => [
+                'start' => '2020-01-01',
+                'frequency' => (string) Frequency::weekly(),
+                'amount' => [
+                    'value' => '50.00',
+                    'currency' => '$50.00',
+                ],
+                'split' => [
+                    'splitRentalIncome' => false,
+                    'primaryPerson' => [
+                        'percentage' => 100,
+                        'amount' => [
+                            'value' => '50.00',
+                            'currency' => '$50.00',
+                        ],
+                    ],
+                    'secondaryPerson' => [
+                        'percentage' => 0,
+                        'amount' => [
+                            'value' => '0.00',
+                            'currency' => '$0.00',
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+});
+
 it('saves an asset without an income', function () {
     $this->asset->incomes()->delete();
 
@@ -256,6 +331,7 @@ it('saves an asset without an income', function () {
                 $this->primaryPerson->id,
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
         ]
     )
         ->assertOk();
@@ -275,6 +351,7 @@ it('removes an income', function () {
                 $this->primaryPerson->id,
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
         ]
     )
         ->assertOk();
@@ -301,6 +378,7 @@ it('removes a person', function () {
             'assignedTo' => [
                 $this->secondaryPerson->id,
             ],
+            'assignedToKind' => Kind::Person->value,
         ]
     )
         ->assertOk()

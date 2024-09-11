@@ -13,15 +13,13 @@ import {
   Typography,
 } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 type AssetsAndLiabilitiesTableProps = {
   data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData;
+  onClickRow: (id: string, kindId: string) => void;
 };
 
-export const AssetsAndLiabilitiesTable = ({ data }: AssetsAndLiabilitiesTableProps) => {
-  const navigate = useNavigate();
-
+export const AssetsAndLiabilitiesTable = ({ data, onClickRow }: AssetsAndLiabilitiesTableProps) => {
   const sections = useMemo(
     () => [
       { name: AssetsAndLiabilitiesTableSections.Property, data: data.property },
@@ -57,7 +55,9 @@ export const AssetsAndLiabilitiesTable = ({ data }: AssetsAndLiabilitiesTablePro
   }, [allExpanded, expandAll]);
 
   const handleClickRow = (row: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexRowData) => {
-    navigate(`../household/${row.id}/${row.kind}/edit`);
+    if (!row.id || !row.kind) return;
+
+    onClickRow(row.id, row.kind);
   };
 
   return (

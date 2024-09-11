@@ -1,5 +1,6 @@
 export * from './AddAssetForm.component';
 export * from './AddAssetsAndLiabilitiesForm.component';
+export * from './AddInvestmentForm.component';
 export * from './AddLiabilityForm.component';
 export * from './AddOwnerOccupiedForm.component';
 export * from './AssetAndLiabilityForm';

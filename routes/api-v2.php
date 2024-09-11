@@ -170,6 +170,8 @@ Route::middleware([
 
                 Route::prefix('assets-liabilities')->name('assets-liabilities.')->group(function () {
                     Route::get('/', AssetsAndLiabilities\GetAssetsAndLiabilitiesController::class)->name('index');
+                    Route::get('/businesses/{business:id}', AssetsAndLiabilities\GetBusinessAssetsAndLiabilitiesController::class)->name('business.show');
+                    Route::get('/people/{person:id}', AssetsAndLiabilities\GetPersonAssetsAndLiabilitiesController::class)->name('people.show');
 
                     Route::post('/liabilities', AssetsAndLiabilities\CreateLiabilityController::class)->name('liabilities.store');
                     Route::get('/liabilities/{liability:id}', AssetsAndLiabilities\GetLiabilityController::class)->name('liabilities.show');

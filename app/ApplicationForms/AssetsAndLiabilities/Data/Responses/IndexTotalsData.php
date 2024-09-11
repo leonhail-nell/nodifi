@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\AssetsAndLiabilities\Data\Responses;
 
 use App\Data\Data;
+use App\Models\Application\Business;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
@@ -53,6 +54,27 @@ class IndexTotalsData extends Data
             ->map(FinancialObject::from(...));
 
         $liabilities = $person
+            ->liabilities
+            ->filter(fn (Liability $liability) => $liability->assets->isEmpty())
+            ->map(FinancialObject::from(...));
+
+        $assetsAndLiabilities = $assets->concat($liabilities);
+
+        return new self(
+            assetValue: Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->asset?->asset_value ?: 0)),
+            borrowed: Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->liabilities->sum->amount_financed ?: 0)),
+            owing: Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->liabilities->sum->amount_owing ?: 0)),
+            monthlyExpense: Money::make(0)->add(...$assetsAndLiabilities->flatMap(fn (FinancialObject $fo) => $fo->expenses->pluck('monthly_amount'))),
+        );
+    }
+
+    public static function fromBusiness(Business $business): self
+    {
+        $assets = $business
+            ->assets
+            ->map(FinancialObject::from(...));
+
+        $liabilities = $business
             ->liabilities
             ->filter(fn (Liability $liability) => $liability->assets->isEmpty())
             ->map(FinancialObject::from(...));

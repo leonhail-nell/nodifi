@@ -11,6 +11,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Liability;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use Illuminate\Support\Collection;
 
 /**
  * Saves an asset with a single liability.
@@ -23,14 +24,14 @@ class SaveAssetWithLiability
     ) {}
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>  $people
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>|\Illuminate\Support\Collection<array-key, \App\Models\Application\Business>  $parties
      */
     public function __invoke(
         UpdateAssetData $assetData,
         UpdateLiabilityData $liabilityData,
         UpdateExpenseData $expenseData,
         Application $application,
-        iterable $people = [],
+        Collection $parties = new Collection(),
         ?Asset $asset = null,
     ): Asset {
         $asset ??= Asset::create();
@@ -54,7 +55,7 @@ class SaveAssetWithLiability
                 liability: $liability,
                 attachedExpense: $liability->expenses->first()
             )
-            ->attachParties($people);
+            ->attachParties($parties);
 
         return $asset->refresh();
     }

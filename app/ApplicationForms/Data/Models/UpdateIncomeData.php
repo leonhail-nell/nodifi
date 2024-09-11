@@ -52,4 +52,20 @@ class UpdateIncomeData extends Data
             },
         ]);
     }
+
+    public static function fromSaveInvestmentPropertyRequestForCommercialAsset(SaveInvestmentPropertyRequest $request): self
+    {
+        return static::defaultOptional([
+            'kind_id' => (string) Kinds\Income::rentalIncome(),
+            'start_date' => $request->optional(
+                'income.start',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
+            'investment_income' => $request->optional(
+                'income.amount',
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            'income_period' => $request->optional('income.frequency'),
+        ]);
+    }
 }

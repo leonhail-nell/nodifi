@@ -11,9 +11,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 type EditAssetFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   kind: string;
+  backButtonProps: {
+    to: string;
+  };
 };
 
-export const EditAssetForm = ({ kind, applicants }: EditAssetFormProps) => {
+export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFormProps) => {
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { data, isSuccess } = useAsset(application, asset, { useErrorBoundary: true });
@@ -43,11 +46,11 @@ export const EditAssetForm = ({ kind, applicants }: EditAssetFormProps) => {
     deleteAsset(
       { application, asset },
       {
-        onSuccess: () => navigate('../../..'),
+        onSuccess: () => navigate(backButtonProps.to),
         onError: () => addNotification({ title: 'Failed to delete asset' }),
       }
     );
-  }, [addNotification, application, asset, deleteAsset, navigate]);
+  }, [addNotification, application, asset, backButtonProps.to, deleteAsset, navigate]);
 
   const handleSave = useCallback(() => {
     if (!application || !asset) return;
@@ -57,7 +60,7 @@ export const EditAssetForm = ({ kind, applicants }: EditAssetFormProps) => {
         updateAsset(
           { application, asset, data },
           {
-            onSuccess: () => navigate('../../..'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () =>
               addNotification({
                 title: 'Failed to add asset',
@@ -68,7 +71,7 @@ export const EditAssetForm = ({ kind, applicants }: EditAssetFormProps) => {
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, asset, handleSubmit, navigate, updateAsset]);
+  }, [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateAsset]);
 
   return (
     <Stack height={'100%'}>
@@ -92,7 +95,7 @@ export const EditAssetForm = ({ kind, applicants }: EditAssetFormProps) => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../../..'),
+          onClick: () => navigate(backButtonProps.to),
         }}
         tertiaryAction={{
           text: 'Delete',

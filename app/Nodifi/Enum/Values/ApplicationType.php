@@ -56,4 +56,16 @@ class ApplicationType extends Value
             static::consumerJoint(),
         ]);
     }
+
+    public function isCommercialAsset(): bool
+    {
+        return in_array($this, [
+            static::commercialCompany(),
+            static::commercialPartnership(),
+            static::commercialPAYGChattelMortgage(),
+            static::commercialSoleTrader(),
+            static::commercialTrustIndividualTrustee(),
+            static::commercialTrustCompanyTrustee(),
+        ]);
+    }
 }

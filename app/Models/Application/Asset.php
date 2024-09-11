@@ -303,6 +303,11 @@ class Asset extends Model implements Nameable
             ->whereHas('people', fn ($query) => $query->where('id', $person->id));
     }
 
+    public function isForPeople(): bool
+    {
+        return $this->people->isNotEmpty();
+    }
+
     protected function description(): Attribute
     {
         return Attribute::make(

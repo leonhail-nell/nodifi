@@ -1,29 +1,27 @@
 import { AssetForm, PageActions } from '@/components';
 import { useCreateAsset } from '@/hooks';
+import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-type AssetFormProps = {
-  kind: string;
-  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  household?: boolean;
-};
+type AddAssetFormProps = { kind: string } & ComponentMapperFormProps;
 
-export const AddAssetForm = ({ kind, applicants, household = false }: AssetFormProps) => {
+export const AddAssetForm = ({ kind, applicants, assignedToKind, backButtonProps, assignedTo }: AddAssetFormProps) => {
   const navigate = useNavigate();
-  const { application, person } = useParams();
+  const { application } = useParams();
   const { mutate: createAsset } = useCreateAsset();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetFormSchema),
     defaultValues: {
-      assignedTo: [person],
+      assignedTo,
+      assignedToKind,
       kind,
       value: '',
       financialInstitution: null,
@@ -32,7 +30,7 @@ export const AddAssetForm = ({ kind, applicants, household = false }: AssetFormP
     },
     mode: 'onBlur',
   });
-  const { setValue, handleSubmit } = methods;
+  const { handleSubmit } = methods;
 
   const handleSave = useCallback(() => {
     if (!application) return;
@@ -42,7 +40,7 @@ export const AddAssetForm = ({ kind, applicants, household = false }: AssetFormP
         createAsset(
           { application, data },
           {
-            onSuccess: () => navigate('../'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () =>
               addNotification({
                 title: 'Failed to add asset',
@@ -53,21 +51,12 @@ export const AddAssetForm = ({ kind, applicants, household = false }: AssetFormP
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, createAsset, handleSubmit, navigate]);
-
-  useEffect(() => {
-    if (household) {
-      setValue(
-        'assignedTo',
-        applicants.map((applicant) => applicant.entity.id)
-      );
-    }
-  }, [applicants, household, setValue]);
+  }, [addNotification, application, backButtonProps.to, createAsset, handleSubmit, navigate]);
 
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <AssetForm kind={kind} household={household} applicants={applicants} />
+        <AssetForm kind={kind} applicants={applicants} />
       </FormProvider>
 
       <PageActions
@@ -77,7 +66,7 @@ export const AddAssetForm = ({ kind, applicants, household = false }: AssetFormP
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(backButtonProps.to),
         }}
       />
     </Stack>

@@ -1,6 +1,7 @@
 import { AssetsAndLiabilitiesTable, PageLoader } from '@/components';
 import { useAssetsAndLiabilities } from '@/hooks';
-import { useParams } from 'react-router-dom';
+import { useCallback } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export interface AssetsAndLiabilitiesIndexProps {
   household?: boolean;
@@ -8,7 +9,23 @@ export interface AssetsAndLiabilitiesIndexProps {
 
 export const AssetsAndLiabilitiesIndex = ({ household = false }: AssetsAndLiabilitiesIndexProps) => {
   const { application, person } = useParams();
-  const { data: assetsAndLiabilities, isFetching, isSuccess } = useAssetsAndLiabilities(application);
+  const {
+    data: assetsAndLiabilities,
+    isFetching,
+    isSuccess,
+  } = useAssetsAndLiabilities(application, { useErrorBoundary: true });
+  const navigate = useNavigate();
+
+  const handleClickRow = useCallback(
+    (id: string, kind: string) => {
+      if (household) {
+        return navigate(`../household/${id}/${kind}/edit`);
+      }
+
+      navigate(`../${person}/${id}/${kind}/edit`);
+    },
+    [household, navigate, person]
+  );
 
   if (isFetching && !isSuccess) {
     return <PageLoader isLoading />;
@@ -22,5 +39,5 @@ export const AssetsAndLiabilitiesIndex = ({ household = false }: AssetsAndLiabil
     throw new Error('No data found');
   }
 
-  return <AssetsAndLiabilitiesTable key={data.id} data={data} />;
+  return <AssetsAndLiabilitiesTable key={data.id} data={data} onClickRow={handleClickRow} />;
 };

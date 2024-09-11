@@ -6,6 +6,7 @@ namespace App\ApplicationForms\Rules;
 
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\CommercialLending\DebtServicingMethod;
+use App\Enums\Kind;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Liability;
@@ -315,19 +316,39 @@ class Ruleset
         ];
     }
 
-    public static function assignedToPeople(?string $prefix = null, ?Application $application = null): array
+    public static function assignedTo(?Application $application, ?string $kind, ?string $prefix = ''): array
     {
-        return [
+        $defaultRules = [
             "{$prefix}assignedTo" => [
                 'required',
                 'array',
                 'min:1',
                 'max:2',
             ],
-            "{$prefix}assignedTo.*" => [
-                'string',
-                Rule::exists(Person::class, 'id')->where('application_id', $application?->id),
+            "{$prefix}assignedToKind" => [
+                'required',
+                Rule::in([
+                    Kind::Person,
+                    Kind::Business,
+                ]),
             ],
         ];
+
+        return match ($kind) {
+            Kind::Business->value => [
+                ...$defaultRules,
+                "{$prefix}assignedTo.*" => [
+                    'string',
+                    Rule::exists(Business::class, 'id')->where('application_id', $application?->id),
+                ],
+            ],
+            default => [
+                ...$defaultRules,
+                "{$prefix}assignedTo.*" => [
+                    'string',
+                    Rule::exists(Person::class, 'id')->where('application_id', $application?->id),
+                ],
+            ],
+        };
     }
 }

@@ -14,9 +14,16 @@ import { useNavigate, useParams } from 'react-router-dom';
 export type EditAssetAndLiabilitiesFormProps = {
   kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  backButtonProps: {
+    to: string;
+  };
 };
 
-export const EditAssetAndLiabilitiesForm = ({ kind, applicants }: EditAssetAndLiabilitiesFormProps) => {
+export const EditAssetAndLiabilitiesForm = ({
+  kind,
+  applicants,
+  backButtonProps,
+}: EditAssetAndLiabilitiesFormProps) => {
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { data, isSuccess } = useAssetWithLiability(application, asset, { useErrorBoundary: true });
@@ -50,11 +57,11 @@ export const EditAssetAndLiabilitiesForm = ({ kind, applicants }: EditAssetAndLi
     deleteAsset(
       { application, asset },
       {
-        onSuccess: () => navigate('../../..'),
+        onSuccess: () => navigate(backButtonProps.to),
         onError: () => addNotification({ title: 'Failed to delete asset' }),
       }
     );
-  }, [addNotification, application, asset, deleteAsset, navigate]);
+  }, [addNotification, application, asset, backButtonProps.to, deleteAsset, navigate]);
 
   const handleRemoveLiability = useCallback(() => {
     setValue('liability', null);
@@ -88,7 +95,7 @@ export const EditAssetAndLiabilitiesForm = ({ kind, applicants }: EditAssetAndLi
         updateAsset(
           { application, asset, data },
           {
-            onSuccess: () => navigate('../../..'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () =>
               addNotification({
                 title: 'Failed to add asset',
@@ -99,7 +106,7 @@ export const EditAssetAndLiabilitiesForm = ({ kind, applicants }: EditAssetAndLi
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, asset, handleSubmit, navigate, updateAsset]);
+  }, [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateAsset]);
 
   return (
     <Stack height={'100%'}>
@@ -129,7 +136,7 @@ export const EditAssetAndLiabilitiesForm = ({ kind, applicants }: EditAssetAndLi
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../../..'),
+          onClick: () => navigate(backButtonProps.to),
         }}
         tertiaryAction={{
           text: 'Delete',

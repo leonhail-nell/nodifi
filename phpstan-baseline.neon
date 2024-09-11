@@ -426,21 +426,6 @@ parameters:
 			path: app/ApplicationForms/Actions/SaveLiabilityForOccupancy.php
 
 		-
-			message: "#^Default value of the parameter \\#3 \\$people \\(array\\{\\}\\) of method App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Actions\\\\SaveAsset\\:\\:__invoke\\(\\) is incompatible with type Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\Models\\\\Application\\\\Person\\>\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Actions/SaveAsset.php
-
-		-
-			message: "#^Default value of the parameter \\#5 \\$people \\(array\\{\\}\\) of method App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Actions\\\\SaveAssetWithLiability\\:\\:__invoke\\(\\) is incompatible with type Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\Models\\\\Application\\\\Person\\>\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Actions/SaveAssetWithLiability.php
-
-		-
-			message: "#^Default value of the parameter \\#4 \\$people \\(array\\{\\}\\) of method App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Actions\\\\SaveLiability\\:\\:__invoke\\(\\) is incompatible with type Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\Models\\\\Application\\\\Person\\>\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Actions/SaveLiability.php
-
-		-
 			message: "#^Unsafe call to private method App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\IndexRowData\\:\\:description\\(\\) through static\\:\\:\\.$#"
 			count: 1
 			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/IndexRowData.php
@@ -611,44 +596,9 @@ parameters:
 			path: app/ApplicationForms/Data/Models/UpdateAddressData.php
 
 		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateAssetData\\:\\:fromSaveAssetRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateAssetData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateAssetData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateAssetData\\:\\:fromSavePropertyRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateAssetData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateAssetData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateAssetData\\:\\:fromUpdateAddressRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateAssetData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateAssetData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateAssetData\\:\\:withKind\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateAssetData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateAssetData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdateBidData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateBusinessData\\:\\:fromAddBusinessToRoleTreeRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateBusinessData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateBusinessData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateBusinessData\\:\\:fromCreateBusinessRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateBusinessData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateBusinessData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateBusinessData\\:\\:fromUpdateBusinessRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateBusinessData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateBusinessData.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -671,59 +621,14 @@ parameters:
 			path: app/ApplicationForms/Data/Models/UpdateCommercialScenarioEntityData.php
 
 		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData\\:\\:fromSaveAssetRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData but returns App\\\\Data\\\\Data\\.$#"
+			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData\\:\\:fromSavePropertyRequest\\(\\) should return Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData\\> but returns Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData\\>\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdateExpenseData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData\\:\\:fromSaveLiabilityRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateExpenseData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData\\:\\:fromSavePropertyRequest\\(\\) should return Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData\\> but returns Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\Data\\\\Data\\>\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateExpenseData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData\\:\\:withKind\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateExpenseData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateIncomeData\\:\\:fromSaveInvestmentPropertyRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateIncomeData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateIncomeData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateIncomeData\\:\\:fromUpdatePersonRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateIncomeData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateIncomeData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData\\:\\:fromSavePropertyRequest\\(\\) should return Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData\\> but returns Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\Data\\\\Data\\>\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateLiabilityData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData\\:\\:fromUpdateAddressRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateLiabilityData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData\\:\\:withKind\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateLiabilityData.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdateLoanData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateOccupancyData\\:\\:fromUpdateAccommodationExpenseRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateOccupancyData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateOccupancyData.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -732,16 +637,6 @@ parameters:
 
 		-
 			message: "#^Binary operation \"\\.\" between 'Unknown bankruptcy…' and App\\\\Enums\\\\Applications\\\\BankruptcyClaimed results in an error\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdatePersonData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdatePersonData\\:\\:fromCreatePersonRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdatePersonData but returns App\\\\Data\\\\Data\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdatePersonData.php
-
-		-
-			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdatePersonData\\:\\:fromUpdateKeyContactRequest\\(\\) should return App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdatePersonData but returns App\\\\Data\\\\Data\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdatePersonData.php
 
@@ -764,11 +659,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Responses/PersonData.php
-
-		-
-			message: "#^Parameter \\$occupancyData of method App\\\\ApplicationForms\\\\Actions\\\\SaveOccupancyForPerson\\:\\:__invoke\\(\\) expects App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateOccupancyData, App\\\\Data\\\\Data given\\.$#"
-			count: 1
-			path: app/ApplicationForms/Enquiry/Actions/CreateOrUpdateKeyContact.php
 
 		-
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\ApplicationForms\\\\Enquiry\\\\Data\\\\Responses\\\\CommercialLenderData\\. Use \\-\\> instead\\.$#"
@@ -1074,11 +964,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/References/Data/Responses/ReferenceData.php
-
-		-
-			message: "#^Parameter \\$occupancyData of method App\\\\ApplicationForms\\\\Actions\\\\SaveOccupancyForPerson\\:\\:__invoke\\(\\) expects App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateOccupancyData, App\\\\Data\\\\Data given\\.$#"
-			count: 1
-			path: app/ApplicationForms/RoleTree/Controllers/RoleTreeController.php
 
 		-
 			message: "#^Cannot access property \\$consolidated_group_name on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"

@@ -1,6 +1,7 @@
 export * from './useAsset';
 export * from './useAssetWithLiability';
 export * from './useAssetsAndLiabilities';
+export * from './useBusinessAssetsAndLiabilities';
 export * from './useCreateAsset';
 export * from './useCreateAssetWithLiability';
 export * from './useCreateInvestmentProperty';
@@ -11,6 +12,7 @@ export * from './useDeleteLiability';
 export * from './useInvestmentProperty';
 export * from './useLiability';
 export * from './useOwnerOccupiedProperty';
+export * from './usePersonAssetsAndLiabilities';
 export * from './useUpdateAsset';
 export * from './useUpdateAssetWithLiability';
 export * from './useUpdateInvestmentProperty';

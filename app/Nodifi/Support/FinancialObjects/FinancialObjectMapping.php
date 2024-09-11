@@ -207,6 +207,7 @@ final readonly class FinancialObjectMapping
                 Kinds\Asset::motorBike()->value,
                 Kinds\Asset::motorHome()->value,
                 Kinds\Asset::otherVehicle()->value,
+                Kinds\Asset::agriculturalMachinery()->value,
             ],
         ];
     }

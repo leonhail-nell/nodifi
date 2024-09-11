@@ -1,29 +1,33 @@
 import { LiabilityForm, PageActions } from '@/components';
 import { useCreateLiability } from '@/hooks';
+import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-type AddLiabilityFormProps = {
-  kind: string;
-  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  household?: boolean;
-};
+type AddLiabilityFormProps = { kind: string } & ComponentMapperFormProps;
 
-export const AddLiabilityForm = ({ kind, applicants, household = false }: AddLiabilityFormProps) => {
+export const AddLiabilityForm = ({
+  kind,
+  applicants,
+  assignedTo,
+  assignedToKind,
+  backButtonProps,
+}: AddLiabilityFormProps) => {
   const navigate = useNavigate();
-  const { application, person } = useParams();
+  const { application } = useParams();
   const { mutate: addLiability } = useCreateLiability();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesLiabilityFormSchema),
     defaultValues: {
-      assignedTo: [person],
+      assignedTo,
+      assignedToKind,
       kind,
       description: '',
       amountOwing: '',
@@ -37,7 +41,7 @@ export const AddLiabilityForm = ({ kind, applicants, household = false }: AddLia
     },
     mode: 'onBlur',
   });
-  const { setValue, handleSubmit } = methods;
+  const { handleSubmit } = methods;
 
   const handleSave = useCallback(() => {
     if (!application) return;
@@ -50,22 +54,13 @@ export const AddLiabilityForm = ({ kind, applicants, household = false }: AddLia
             data,
           },
           {
-            onSuccess: () => navigate('../'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () => addNotification({ title: 'Failed to create liability', severity: 'error' }),
           }
         ),
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addLiability, addNotification, application, handleSubmit, navigate]);
-
-  useEffect(() => {
-    if (household) {
-      setValue(
-        'assignedTo',
-        applicants.map((applicant) => applicant.entity.id)
-      );
-    }
-  }, [applicants, household, setValue]);
+  }, [addLiability, addNotification, application, backButtonProps.to, handleSubmit, navigate]);
 
   return (
     <Stack height={'100%'}>
@@ -80,7 +75,7 @@ export const AddLiabilityForm = ({ kind, applicants, household = false }: AddLia
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(backButtonProps.to),
         }}
       />
     </Stack>

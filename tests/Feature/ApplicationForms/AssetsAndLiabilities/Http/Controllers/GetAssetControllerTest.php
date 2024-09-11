@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\ApplicationForms\AssetsAndLiabilities\Data\Responses\AssetFormData;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
@@ -54,6 +55,46 @@ it('returns an asset', function () {
                 ->assignedTo->toEqualCanonicalizing([
                     $person1->id,
                     $person2->id,
+                ]);
+        });
+});
+
+it('returns an asset for business', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $asset = $application->assets()->save(Asset::factory()->create([
+        'kind_id' => (string) Kinds\Asset::cashInBank(),
+        'asset_value' => 123.45,
+        'financial_institution' => (string) FinancialInstitution::CBA(),
+        'other_institution' => 'Bank of Haydn',
+        'asset_description' => 'There is some cash in this bank.',
+    ]));
+
+    $asset->businesses()->saveMany([
+        $business1 = Business::factory()->create(),
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.assets-liabilities.assets.show', [
+        'application' => $application->guid,
+        'asset' => $asset->id,
+    ]))
+        ->assertOk()
+        ->tap(function (TestResponse $response) use ($asset, $business1) {
+            expect($response)->toHaveDataStructure(AssetFormData::class);
+
+            expect($response->json())
+                ->id->toBe($asset->id)
+                ->kind->toBe((string) Kinds\Asset::cashInBank())
+                ->value->value->toBe('123.45')
+                ->financialInstitution->toBe((string) FinancialInstitution::CBA())
+                ->otherInstitution->toBe('Bank of Haydn')
+                ->description->toBe('There is some cash in this bank.')
+                ->assignedTo->toEqualCanonicalizing([
+                    $business1->id,
                 ]);
         });
 });

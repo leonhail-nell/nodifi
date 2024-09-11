@@ -1,5 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas';
+import { ensurePersonOrBusinessKindId } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (
@@ -7,6 +8,7 @@ const transformResponse = (
 ): AssetsAndLiabilitiesPropertyInvestmentFormSchemaType => {
   return {
     assignedTo: data.assignedTo,
+    assignedToKind: ensurePersonOrBusinessKindId(data.assignedToKind),
     value: data.value.value ?? '',
     address: data.address,
     liabilities: data.liabilities.map((liability) => ({

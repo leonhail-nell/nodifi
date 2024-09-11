@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\AssetsAndLiabilities\Data\Responses\AssetFormData;
+use App\Enums\Kind;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Business;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -46,6 +48,7 @@ it('updates an asset', function () {
         ]),
         data: [
             'kind' => (string) Kinds\Asset::bus(),
+            'assignedToKind' => Kind::Person->value,
             'value' => 678.90,
             'financialInstitution' => (string) FinancialInstitution::other(),
             'otherInstitution' => 'Bank of Morgo',
@@ -75,6 +78,64 @@ it('updates an asset', function () {
                 ->assignedTo->toEqualCanonicalizing([
                     $person1,
                     $person2,
+                ]);
+        });
+});
+
+it('updates an asset with business assigned', function () {
+    $application = Application::factory()->commercialPartnership()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $asset = $application->assets()->save(Asset::factory()->create([
+        'kind_id' => (string) Kinds\Asset::cashInBank(),
+        'asset_value' => 123.45,
+        'financial_institution' => (string) FinancialInstitution::CBA(),
+        'other_institution' => 'Bank of Haydn',
+        'asset_description' => 'There is some cash in this bank.',
+    ]));
+
+    $asset->businesses()->saveMany([
+        Business::factory()->create(),
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.assets.update', [
+            'application' => $application->guid,
+            'asset' => $asset->id,
+        ]),
+        data: [
+            'kind' => (string) Kinds\Asset::bus(),
+            'assignedToKind' => Kind::Business->value,
+            'value' => 678.90,
+            'financialInstitution' => (string) FinancialInstitution::other(),
+            'otherInstitution' => 'Bank of Morgo',
+            'description' => 'Foo bar baz',
+            'year' => '2022',
+            'make' => 'Ford',
+            'model' => 'Focus',
+            'assignedTo' => [
+                $business1 = Business::factory()->for($application)->create()->id,
+            ],
+        ]
+    )
+        ->assertOk()
+        ->tap(function (TestResponse $response) use ($business1) {
+            expect($response)->toHaveDataStructure(AssetFormData::class);
+
+            expect($response->json())
+                ->kind->toBe((string) Kinds\Asset::bus())
+                ->value->value->toBe('678.90')
+                ->financialInstitution->toBe((string) FinancialInstitution::other())
+                ->otherInstitution->toBe('Bank of Morgo')
+                ->description->toBe('Foo bar baz')
+                ->year->toBe('2022')
+                ->make->toBe('Ford')
+                ->model->toBe('Focus')
+                ->assignedTo->toEqualCanonicalizing([
+                    $business1,
                 ]);
         });
 });
@@ -109,6 +170,7 @@ it('validates an asset', function () {
         ->assertBadRequest()
         ->assertValidationFields(
             'kind',
+            'assignedToKind',
             'value',
             'financialInstitution',
             'otherInstitution',
@@ -147,6 +209,7 @@ it('updates an asset with a new liability', function () {
         ]),
         data: [
             'kind' => (string) Kinds\Asset::bus(),
+            'assignedToKind' => Kind::Person->value,
             'value' => 678.90,
             'financialInstitution' => (string) FinancialInstitution::other(),
             'otherInstitution' => 'Bank of Morgo',
@@ -232,6 +295,7 @@ it('updates an asset with an existing liability', function () {
         ]),
         data: [
             'kind' => (string) Kinds\Asset::bus(),
+            'assignedToKind' => Kind::Person->value,
             'value' => 678.90,
             'financialInstitution' => (string) FinancialInstitution::other(),
             'otherInstitution' => 'Bank of Morgo',
@@ -327,6 +391,7 @@ it('updates an asset without changing an existing liability', function () {
         ]),
         data: [
             'kind' => (string) Kinds\Asset::bus(),
+            'assignedToKind' => Kind::Person->value,
             'value' => 678.90,
             'financialInstitution' => (string) FinancialInstitution::other(),
             'otherInstitution' => 'Bank of Morgo',

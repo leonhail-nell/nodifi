@@ -12,6 +12,7 @@ use App\Models\Application\Asset;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\FinancialObjects\AssetOwnership;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use Illuminate\Support\Collection;
 
 class SaveOwnerOccupiedProperty
 {
@@ -22,14 +23,14 @@ class SaveOwnerOccupiedProperty
 
     /**
      * @param  iterable<\App\ApplicationForms\AssetsAndLiabilities\Data\LiabilityWithData>  $liabilityData
-     * @param  iterable<\App\Models\Application\Person>  $people
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>|\Illuminate\Support\Collection<array-key, \App\Models\Application\Business>  $parties
      */
     public function __invoke(
         UpdateAssetData $assetData,
         iterable $liabilityData,
         UpdateAddressData $addressData,
         Application $application,
-        iterable $people = [],
+        Collection $parties = new Collection(),
         ?Asset $asset = null,
         bool $ownedOutright = false,
     ): Asset {
@@ -67,7 +68,7 @@ class SaveOwnerOccupiedProperty
 
         return FinancialObject::from($asset->refresh())
             ->attachAddress($address)
-            ->attachParties($people)
+            ->attachParties($parties)
             ->attachApplication($application)
             ->asset->refresh();
     }

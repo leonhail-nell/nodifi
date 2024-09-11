@@ -23,7 +23,10 @@ class SaveLiabilityRequest extends FormRequest implements HasOpenApiSchema
                 new AcceptedEnum(Kinds\Liability::class),
             ],
             ...Ruleset::liability(),
-            ...Ruleset::assignedToPeople(application: $this->route('application')),
+            ...Ruleset::assignedTo(
+                application: $this->route('application'),
+                kind: $this->input('assignedToKind')
+            ),
         ];
     }
 }

@@ -6,6 +6,7 @@ namespace App\ApplicationForms\AssetsAndLiabilities\Data\Responses;
 
 use App\ApplicationForms\Data\Responses\AddressData;
 use App\Data\Data;
+use App\Enums\Kind;
 use App\Models\Application\Asset;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
@@ -22,6 +23,7 @@ final class InvestmentPropertyFormData extends Data
         public array $liabilities,
         /** @var array<string> $assignedTo */
         public array $assignedTo,
+        public Kind $assignedToKind,
         public ?InvestmentPropertyIncomeData $income,
     ) {}
 
@@ -36,7 +38,12 @@ final class InvestmentPropertyFormData extends Data
             liabilities: $financialObject->liabilities
                 ->map(PropertyLiabilityData::fromLiability(...))
                 ->all(),
-            assignedTo: $financialObject->people()->pluck('id')->all(),
+            assignedTo: $financialObject->isForPeople()
+                ? $financialObject->people()->pluck('id')->all()
+                : $financialObject->businesses()->pluck('id')->all(),
+            assignedToKind: $financialObject->isForPeople()
+                ? Kind::Person
+                : Kind::Business,
             income: InvestmentPropertyIncomeData::tryFrom($financialObject->income),
         );
     }

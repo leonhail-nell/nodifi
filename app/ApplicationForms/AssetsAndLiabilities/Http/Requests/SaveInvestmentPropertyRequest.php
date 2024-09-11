@@ -61,7 +61,10 @@ class SaveInvestmentPropertyRequest extends FormRequest implements HasOpenApiSch
                 'min:0',
                 'max:100',
             ],
-            ...Ruleset::assignedToPeople(application: $this->route('application')),
+            ...Ruleset::assignedTo(
+                application: $this->route('application'),
+                kind: $this->input('assignedToKind')
+            ),
             ...Ruleset::address('address.'),
             ...Ruleset::liability(
                 prefix: 'liabilities.*.',

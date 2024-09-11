@@ -30,7 +30,10 @@ class SaveOwnerOccupiedPropertyRequest extends FormRequest implements HasOpenApi
                 'array',
                 'max:50',
             ],
-            ...Ruleset::assignedToPeople(application: $this->route('application')),
+            ...Ruleset::assignedTo(
+                application: $this->route('application'),
+                kind: $this->input('assignedToKind')
+            ),
             ...Ruleset::address('address.'),
             ...Ruleset::liability(
                 prefix: 'liabilities.*.',

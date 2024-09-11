@@ -14,7 +14,6 @@ export type AssetAndLiabilityFormProps = {
   onClickAddLiability?: (liabilityKind?: string) => void;
   onClickRemoveLiability?: () => void;
   liability?: string;
-  household?: boolean;
 };
 
 export const AssetAndLiabilityForm = ({

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\AssetsAndLiabilities\Data\Responses;
 
 use App\Data\Data;
+use App\Enums\Kind;
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
@@ -26,6 +27,7 @@ final class AssetFormData extends Data
         public string $model,
         /** @var array<string> $assignedTo */
         public array $assignedTo,
+        public Kind $assignedToKind,
         public ?LiabilityFormData $liability = null,
     ) {}
 
@@ -41,7 +43,12 @@ final class AssetFormData extends Data
             year: $asset->year_of_manufacture ?: '',
             make: $asset->make ?: '',
             model: $asset->model ?: '',
-            assignedTo: $asset->people->pluck('id')->all(),
+            assignedTo: $asset->isForPeople()
+                ? $asset->people->pluck('id')->all()
+                : $asset->businesses->pluck('id')->all(),
+            assignedToKind: $asset->isForPeople()
+                ? Kind::Person
+                : Kind::Business,
             // This form supports up to one liability. Assets with multiple
             // liabilities are handled by other forms.
             liability: LiabilityFormData::tryFrom($asset->liabilities->first()),

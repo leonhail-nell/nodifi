@@ -1,9 +1,13 @@
 import { ApplicationErrorBoundary, PageContainer, PageHeader, PageLoader, PageTitle } from '@/components';
 import { useNode } from '@/hooks';
 import {
+  AddAssetsAndLiabilities,
   AddEmployment,
   AddIncome,
   AddPrimaryBorrower,
+  AssetsAndLiabilitiesOverview,
+  EditAssetsAndLiabilities,
+  EditBusinessIncome,
   EditEmployment,
   EditIncome,
   EntityStructure,
@@ -17,7 +21,6 @@ import {
   RoleTreeAddPerson,
   RoleTreeEditDetails,
 } from '@/pages';
-import { EditBusinessIncome } from '@/pages/CommercialAsset/EditBusinessIncome.page';
 import { NodifiEnumKindsPerson } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { Navigate, RouteObject, useParams } from 'react-router-dom';
@@ -157,21 +160,31 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      element: <>assets and liabilities loader</>,
+                      element: <AssetsAndLiabilitiesOverview />,
                     },
                     {
-                      path: 'create',
-                      element: <>create</>,
-                    },
-                    {
-                      path: ':asset',
+                      path: ':node',
                       children: [
                         {
-                          path: ':kind',
+                          path: 'create',
+                          element: <AddAssetsAndLiabilities commercialAsset backButtonProps={{ to: '../../' }} />,
+                        },
+                        {
+                          path: ':asset',
                           children: [
                             {
-                              path: 'edit',
-                              element: <>edit</>,
+                              path: ':kind',
+                              children: [
+                                {
+                                  path: 'edit',
+                                  element: (
+                                    <EditAssetsAndLiabilities
+                                      commercialAsset
+                                      backButtonProps={{ to: '../../../../' }}
+                                    />
+                                  ),
+                                },
+                              ],
                             },
                           ],
                         },

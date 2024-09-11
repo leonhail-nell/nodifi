@@ -1,5 +1,6 @@
 import { MortgageOwnerOccupiedForm, PageActions } from '@/components';
 import { useCreateOwnerOccupiedProperty } from '@/hooks';
+import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import {
   AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
@@ -8,26 +9,31 @@ import {
 import { TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 type AddOwnerOccupiedFormProps = {
   liability?: Extract<TypeOfNodifiEnumKindsLiability, '13-21'>;
-  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  household?: boolean;
-};
+} & ComponentMapperFormProps;
 
-export const AddOwnerOccupiedForm = ({ liability, applicants, household = false }: AddOwnerOccupiedFormProps) => {
+export const AddOwnerOccupiedForm = ({
+  liability,
+  assignedTo,
+  assignedToKind,
+  applicants,
+  backButtonProps,
+}: AddOwnerOccupiedFormProps) => {
   const navigate = useNavigate();
-  const { application, person } = useParams();
+  const { application } = useParams();
   const { mutate: createOwnerOccupiedProperty } = useCreateOwnerOccupiedProperty();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema),
     defaultValues: {
-      assignedTo: [person],
+      assignedTo,
+      assignedToKind,
       value: '',
       ownedOutright: false,
       address: {
@@ -56,7 +62,7 @@ export const AddOwnerOccupiedForm = ({ liability, applicants, household = false 
     },
     mode: 'onBlur',
   });
-  const { setValue, handleSubmit } = methods;
+  const { handleSubmit } = methods;
 
   const handleSave = useCallback(() => {
     if (!application) return;
@@ -72,7 +78,7 @@ export const AddOwnerOccupiedForm = ({ liability, applicants, household = false 
             },
           },
           {
-            onSuccess: () => navigate('../'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () =>
               addNotification({
                 title: 'Failed to add asset',
@@ -83,16 +89,7 @@ export const AddOwnerOccupiedForm = ({ liability, applicants, household = false 
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, createOwnerOccupiedProperty, handleSubmit, navigate]);
-
-  useEffect(() => {
-    if (household) {
-      setValue(
-        'assignedTo',
-        applicants.map((applicant) => applicant.entity.id)
-      );
-    }
-  }, [applicants, household, setValue]);
+  }, [addNotification, application, backButtonProps.to, createOwnerOccupiedProperty, handleSubmit, navigate]);
 
   return (
     <Stack height={'100%'}>
@@ -107,7 +104,7 @@ export const AddOwnerOccupiedForm = ({ liability, applicants, household = false 
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(backButtonProps.to),
         }}
       />
     </Stack>

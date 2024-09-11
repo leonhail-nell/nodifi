@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\AssetsAndLiabilities\Data\Responses;
 
 use App\Data\Data;
+use App\Enums\Kind;
 use App\Enums\YesNo;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
@@ -29,6 +30,7 @@ final class LiabilityFormData extends Data
         public ?Frequency $paymentFrequency,
         /** @var array<string> $assignedTo */
         public array $assignedTo,
+        public Kind $assignedToKind,
     ) {}
 
     public static function fromLiability(Liability $liability): self
@@ -44,7 +46,12 @@ final class LiabilityFormData extends Data
             toBePaidOut: YesNo::tryFromNull($liability->to_be_paid_out)?->toBoolean() ?: false,
             paymentAmount: Money::makeWhen($liability->expenses->first()?->payment_amount),
             paymentFrequency: Frequency::whenFilled($liability->expenses->first()?->payment_frequency),
-            assignedTo: $liability->people->pluck('id')->all(),
+            assignedTo: $liability->isForPeople()
+                ? $liability->people->pluck('id')->all()
+                : $liability->businesses->pluck('id')->all(),
+            assignedToKind: $liability->isForPeople()
+                ? Kind::Person
+                : Kind::Business
         );
     }
 }

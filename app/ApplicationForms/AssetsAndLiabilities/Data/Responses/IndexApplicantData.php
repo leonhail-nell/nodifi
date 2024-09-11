@@ -8,6 +8,7 @@ use App\ApplicationForms\AssetsAndLiabilities\AssetKindsMap;
 use App\ApplicationForms\AssetsAndLiabilities\LiabilityKindsMap;
 use App\Data\Data;
 use App\Data\KindData;
+use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Illuminate\Support\Collection;
@@ -75,6 +76,24 @@ class IndexApplicantData extends Data
             otherLoans: self::group($person->liabilities, LiabilityKindsMap::otherLoans()),
             otherLiabilities: self::group($person->liabilities, LiabilityKindsMap::otherLiabilities()),
             homeContents: self::group($person->assets, AssetKindsMap::homeContents()),
+        );
+    }
+
+    public static function fromBusiness(Business $business): self
+    {
+        return new self(
+            name: $business->display_name,
+            id: $business->id,
+            kind: KindData::tryFrom($business->parentParts->first()?->kind),
+            totals: IndexTotalsData::fromBusiness($business),
+            property: self::group($business->assets, AssetKindsMap::property()),
+            vehicles: self::group($business->assets, AssetKindsMap::vehicles()),
+            cashInBank: self::group($business->assets, AssetKindsMap::cashInBank()),
+            otherInvestments: self::group($business->assets, AssetKindsMap::otherInvestmentsStockAndEquipment()),
+            cardsAndCredit: self::group($business->liabilities, LiabilityKindsMap::cardsAndCredit()),
+            otherLoans: self::group($business->liabilities, LiabilityKindsMap::otherLoans()),
+            otherLiabilities: self::group($business->liabilities, LiabilityKindsMap::otherLiabilities()),
+            homeContents: self::group($business->assets, AssetKindsMap::homeContents()),
         );
     }
 

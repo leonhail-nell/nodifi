@@ -15,6 +15,7 @@ use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Support\FinancialObjects\AssetOwnership;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\Nodifi\Support\FinancialObjects\IncomeSplit;
+use Illuminate\Support\Collection;
 
 class SaveInvestmentProperty
 {
@@ -25,7 +26,7 @@ class SaveInvestmentProperty
 
     /**
      * @param  iterable<\App\ApplicationForms\AssetsAndLiabilities\Data\LiabilityWithData>  $liabilityData
-     * @param  iterable<\App\Models\Application\Person>  $people
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>|\Illuminate\Support\Collection<array-key, \App\Models\Application\Business>  $parties
      */
     public function __invoke(
         UpdateAssetData $assetData,
@@ -33,7 +34,7 @@ class SaveInvestmentProperty
         UpdateAddressData $addressData,
         Application $application,
         ?UpdateIncomeData $incomeData = null,
-        iterable $people = [],
+        Collection $parties = new Collection(),
         ?Asset $asset = null,
     ): Asset {
         $asset ??= Asset::create();
@@ -69,7 +70,7 @@ class SaveInvestmentProperty
         AssetOwnership::make($asset)->setOwnedOutright(false);
         FinancialObject::from($asset->refresh())
             ->attachAddress($address)
-            ->attachParties($people)
+            ->attachParties($parties)
             ->attachApplication($application)
             ->asset->refresh();
 

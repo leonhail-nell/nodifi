@@ -996,6 +996,14 @@ describe('checking constraints on financial objects', function () {
         exceptionCode: FinancialObjectException::DETACHED_ENTITY
     );
 
+    it('allows adding other asset liability to agricultural machinery asset', function () {
+        FinancialObject::from(Asset::factory()->create([
+            'kind_id' => Kinds\Asset::agriculturalMachinery()->value,
+        ]))->addLiability(Liability::factory()->create([
+            'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+        ]));
+    })->throwsNoExceptions();
+
     it('fails to add entities that do not conform to the financial object kind mappings', fn (callable $builder) => $builder())
         ->throws(
             exception: FinancialObjectException::class,

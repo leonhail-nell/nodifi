@@ -1,3 +1,4 @@
+import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@/types/enums';
 import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
 import { t } from 'i18next';
 import { z } from 'zod';
@@ -5,6 +6,7 @@ import { addressFieldFormSchema } from './AddressField.schema';
 
 export const assetsAndLiabilitiesPropertyInvestmentFormSchema = z.object({
   assignedTo: z.array(z.string()).min(1, { message: 'Assigned to is required' }),
+  assignedToKind: z.union([z.literal(NodifiEnumKindsPerson.Person), z.literal(NodifiEnumKindsBusiness.Business)]),
   value: z.string(),
   address: addressFieldFormSchema.nullable(),
   liabilities: z.array(

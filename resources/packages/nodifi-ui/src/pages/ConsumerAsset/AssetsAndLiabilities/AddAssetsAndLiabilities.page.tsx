@@ -2,6 +2,7 @@ import {
   AccordionSelectorItem,
   AddAssetAndLiabilitiesForm,
   AddAssetForm,
+  AddInvestmentForm,
   AddLiabilityForm,
   AddOwnerOccupiedForm,
   AssetsAndLiabilitiesTypeSelector,
@@ -11,20 +12,33 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { AddInvestmentForm } from '@/components/Blocks/AssetsAndLiabilities/AddInvestmentForm.component';
 import { AssetsAndLiabilitiesTypeSelectorValue } from '@/constants';
-import { useApplicant, useApplicants } from '@/hooks';
+import { useNode, useApplicants as usePeopleApplicants } from '@/hooks';
+import {
+  NodifiEnumKindsBusiness,
+  NodifiEnumKindsPerson,
+  TypeOfNodifiEnumKindsBusiness,
+  TypeOfNodifiEnumKindsPerson,
+} from '@/types/enums';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
 type AddAssetsAndLiabilitiesProps = {
   household?: boolean;
+  commercialAsset?: boolean;
+  backButtonProps: {
+    to: string;
+  };
 };
 
-export const AddAssetsAndLiabilities = ({ household = false }: AddAssetsAndLiabilitiesProps) => {
-  const { application, person } = useParams();
-  const { data: applicant } = useApplicant(application, person, { useErrorBoundary: true });
-  const { data: applicants } = useApplicants(application);
+export const AddAssetsAndLiabilities = ({
+  backButtonProps,
+  commercialAsset = false,
+  household = false,
+}: AddAssetsAndLiabilitiesProps) => {
+  const { application, node: nodeId, person } = useParams();
+  const { data: node } = useNode(application, nodeId);
+  const { data: dataApplicants } = usePeopleApplicants(application);
   const [showSelector, setShowSelector] = useState(true);
   const [currentValue, setCurrentValue] = useState<AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>>();
 
@@ -34,6 +48,8 @@ export const AddAssetsAndLiabilities = ({ household = false }: AddAssetsAndLiabi
     setShowSelector(!!item.children);
     setCurrentValue(item);
   }, []);
+
+  const name = useMemo(() => node?.entity.name, [node?.entity.name]);
 
   const noChildren = useMemo(() => !currentValue?.children?.find((child) => child?.children), [currentValue?.children]);
 
@@ -47,23 +63,66 @@ export const AddAssetsAndLiabilities = ({ household = false }: AddAssetsAndLiabi
 
   const subTitle = useMemo(() => {
     if (showSelector) {
-      return household ? 'Household' : applicant?.name ?? 'Applicant';
+      switch (commercialAsset) {
+        case true:
+          return name ?? 'Business';
+        default:
+          return household ? 'Household' : name ?? 'Applicant';
+      }
     }
 
     return currentValue?.value.subtitle;
-  }, [applicant?.name, currentValue?.value.subtitle, household, showSelector]);
+  }, [commercialAsset, currentValue?.value.subtitle, household, name, showSelector]);
+
+  const applicants = useMemo(() => {
+    if (commercialAsset && node) {
+      return [node];
+    }
+
+    return dataApplicants ?? [];
+  }, [commercialAsset, dataApplicants, node]);
+
+  // If the application is commercial asset we expect the assignedTo kinds to be either people or businesses
+  // If the application is consumer asset we expect the assignedTo kinds to always be people
+  const assignedToKind = useMemo(() => {
+    if (!commercialAsset) {
+      return NodifiEnumKindsPerson.Person;
+    }
+
+    return node?.entity.parentKind.id === NodifiEnumKindsBusiness.Business
+      ? NodifiEnumKindsBusiness.Business
+      : NodifiEnumKindsPerson.Person;
+  }, [commercialAsset, node]);
+
+  const assignedTo = useMemo(() => {
+    if (commercialAsset && node?.entity.id) {
+      return [node.entity.id];
+    }
+
+    if (person) {
+      return household ? applicants.map((applicant) => applicant.entity.id) : [person];
+    }
+
+    return [];
+  }, [applicants, commercialAsset, household, node?.entity.id, person]);
 
   return (
     <PageContainer size={showSelector ? 'xs' : 'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={'../'} label="Assets & Liabilities" />
+        <NavigationBack to={backButtonProps.to} label="Assets & Liabilities" />
 
         <PageTitle title={pageTitle} subtitle={subTitle} />
       </PageHeader>
 
       <PageContent pb={0}>
         {currentValue && !showSelector ? (
-          <ComponentMapper option={currentValue.value} household={household} applicants={applicants ?? []} />
+          <ComponentMapper
+            option={currentValue.value}
+            applicants={applicants}
+            assignedTo={assignedTo}
+            assignedToKind={assignedToKind}
+            backButtonProps={backButtonProps}
+          />
         ) : (
           <AssetsAndLiabilitiesTypeSelector onSelected={handleTypeSelected} noChildren={noChildren} />
         )}
@@ -72,32 +131,77 @@ export const AddAssetsAndLiabilities = ({ household = false }: AddAssetsAndLiabi
   );
 };
 
-type ComponentMapperProps = {
+export type ComponentMapperProps = {
   option: AssetsAndLiabilitiesTypeSelectorValue;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  household: boolean;
+  assignedTo: string[];
+  assignedToKind: Extract<TypeOfNodifiEnumKindsPerson, '4-1'> | Extract<TypeOfNodifiEnumKindsBusiness, '5-1'>;
+  backButtonProps: {
+    to: string;
+  };
 };
 
-export const ComponentMapper = memo(({ option, household, applicants }: ComponentMapperProps) => {
-  switch (option.type) {
-    case 'AssetForm':
-      return <AddAssetForm kind={option.kind} household={household} applicants={applicants} />;
-    case 'LiabilityForm':
-      return <AddLiabilityForm kind={option.kind} household={household} applicants={applicants} />;
-    case 'AssetAndLiabilityForm':
-      return (
-        <AddAssetAndLiabilitiesForm
-          kind={option.kind}
-          liability={option.liability}
-          household={household}
-          applicants={applicants}
-        />
-      );
-    case 'MortgageOwnerOccupiedForm':
-      return <AddOwnerOccupiedForm applicants={applicants} liability={option.liability} household={household} />;
-    case 'PropertyInvestmentForm':
-      return <AddInvestmentForm applicants={applicants} liability={option.liability} household={household} />;
-    default:
-      throw new Error('No mapping defined for this form type');
+export type ComponentMapperFormProps = Pick<
+  ComponentMapperProps,
+  'applicants' | 'assignedTo' | 'assignedToKind' | 'backButtonProps'
+>;
+
+export const ComponentMapper = memo(
+  ({ option, applicants, assignedToKind, backButtonProps, assignedTo }: ComponentMapperProps) => {
+    switch (option.type) {
+      case 'AssetForm':
+        return (
+          <AddAssetForm
+            kind={option.kind}
+            applicants={applicants}
+            assignedTo={assignedTo}
+            assignedToKind={assignedToKind}
+            backButtonProps={backButtonProps}
+          />
+        );
+      case 'LiabilityForm':
+        return (
+          <AddLiabilityForm
+            kind={option.kind}
+            applicants={applicants}
+            assignedToKind={assignedToKind}
+            assignedTo={assignedTo}
+            backButtonProps={backButtonProps}
+          />
+        );
+      case 'AssetAndLiabilityForm':
+        return (
+          <AddAssetAndLiabilitiesForm
+            kind={option.kind}
+            liability={option.liability}
+            applicants={applicants}
+            assignedTo={assignedTo}
+            assignedToKind={assignedToKind}
+            backButtonProps={backButtonProps}
+          />
+        );
+      case 'MortgageOwnerOccupiedForm':
+        return (
+          <AddOwnerOccupiedForm
+            applicants={applicants}
+            liability={option.liability}
+            assignedTo={assignedTo}
+            assignedToKind={assignedToKind}
+            backButtonProps={backButtonProps}
+          />
+        );
+      case 'PropertyInvestmentForm':
+        return (
+          <AddInvestmentForm
+            applicants={applicants}
+            liability={option.liability}
+            assignedTo={assignedTo}
+            assignedToKind={assignedToKind}
+            backButtonProps={backButtonProps}
+          />
+        );
+      default:
+        throw new Error('No mapping defined for this form type');
+    }
   }
-});
+);

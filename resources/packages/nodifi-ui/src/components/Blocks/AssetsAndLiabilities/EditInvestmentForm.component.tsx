@@ -13,9 +13,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 type EditInvestmentFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  backButtonProps: {
+    to: string;
+  };
 };
 
-export const EditInvestmentForm = ({ applicants }: EditInvestmentFormProps) => {
+export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestmentFormProps) => {
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { data, isSuccess } = useInvestmentProperty(application, asset, { useErrorBoundary: true });
@@ -53,7 +56,7 @@ export const EditInvestmentForm = ({ applicants }: EditInvestmentFormProps) => {
     deleteAsset(
       { application, asset },
       {
-        onSuccess: () => navigate('../../..'),
+        onSuccess: () => navigate(backButtonProps.to),
         onError: () =>
           addNotification({
             title: 'Failed to delete asset',
@@ -61,7 +64,7 @@ export const EditInvestmentForm = ({ applicants }: EditInvestmentFormProps) => {
           }),
       }
     );
-  }, [addNotification, application, asset, deleteAsset, navigate]);
+  }, [addNotification, application, asset, backButtonProps.to, deleteAsset, navigate]);
 
   const handleSave = useCallback(() => {
     if (!application || !asset) return;
@@ -75,7 +78,7 @@ export const EditInvestmentForm = ({ applicants }: EditInvestmentFormProps) => {
             data,
           },
           {
-            onSuccess: () => navigate('../../..'),
+            onSuccess: () => navigate(backButtonProps.to),
             onError: () =>
               addNotification({
                 title: 'Failed to add asset',
@@ -86,7 +89,7 @@ export const EditInvestmentForm = ({ applicants }: EditInvestmentFormProps) => {
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, updateInvestmentProperty, handleSubmit, navigate, asset]);
+  }, [application, asset, handleSubmit, updateInvestmentProperty, navigate, backButtonProps.to, addNotification]);
 
   return (
     <Stack height={'100%'}>
@@ -110,7 +113,7 @@ export const EditInvestmentForm = ({ applicants }: EditInvestmentFormProps) => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate(backButtonProps.to),
         }}
         tertiaryAction={{
           text: 'Delete',

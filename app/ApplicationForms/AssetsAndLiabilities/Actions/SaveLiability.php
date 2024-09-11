@@ -10,6 +10,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Liability;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\Nodifi\Support\FinancialObjects\FinancialObjectMapping;
+use Illuminate\Support\Collection;
 
 /**
  * Saves a liability without an asset.
@@ -17,13 +18,13 @@ use App\Nodifi\Support\FinancialObjects\FinancialObjectMapping;
 class SaveLiability
 {
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>  $people
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>|\Illuminate\Support\Collection<array-key, \App\Models\Application\Business>  $parties
      */
     public function __invoke(
         UpdateLiabilityData $liabilityData,
         UpdateExpenseData $expenseData,
         Application $application,
-        iterable $people = [],
+        Collection $parties = new Collection(),
         ?Liability $liability = null,
     ): Liability {
         $liability ??= Liability::create();
@@ -40,9 +41,13 @@ class SaveLiability
 
         $liability->people()->detach();
         $expense->people()->detach();
+
+        $liability->businesses()->detach();
+        $expense->businesses()->detach();
+
         FinancialObject::from($liability->refresh())
             ->attachApplication($application)
-            ->attachParties($people);
+            ->attachParties($parties);
 
         return $liability->refresh();
     }

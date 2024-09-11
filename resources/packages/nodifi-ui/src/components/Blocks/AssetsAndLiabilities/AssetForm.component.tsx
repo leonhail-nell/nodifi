@@ -8,7 +8,6 @@ import { Controller, useFormContext } from 'react-hook-form';
 type AssetFormProps = {
   kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  household?: boolean;
 };
 
 export const AssetForm = ({ kind, applicants }: AssetFormProps) => {

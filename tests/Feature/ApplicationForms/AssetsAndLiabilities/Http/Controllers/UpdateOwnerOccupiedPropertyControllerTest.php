@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Kind;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Expense;
@@ -45,6 +46,7 @@ it('updates an asset of kind owner occupied property', function () {
                 $person1->id,
                 $person2->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'value' => '425000.12',
             'address' => [
                 'streetNumber' => '123',
@@ -214,6 +216,7 @@ it('updates an asset of kind owner occupied property without a liability or addr
             'assignedTo' => [
                 $person1->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'value' => '425000.12',
             'address' => null,
             'liabilities' => [],
@@ -224,6 +227,7 @@ it('updates an asset of kind owner occupied property without a liability or addr
             [
                 'id' => $asset->refresh()->id,
                 'kind' => (string) Kinds\Asset::ownerOccupied(),
+                'assignedToKind' => Kind::Person->value,
                 'value' => [
                     'value' => '425000.12',
                     'currency' => '$425,000.12',
@@ -282,6 +286,7 @@ it('removes address, people, and liabilities that are not in the request', funct
             'assignedTo' => [
                 $person2->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'value' => '425000.12',
             'address' => [
                 'streetNumber' => '',
@@ -359,6 +364,7 @@ it('sets the property to owned outright', function () {
             'assignedTo' => [
                 $person1->id,
             ],
+            'assignedToKind' => Kind::Person->value,
             'value' => '425000.12',
             'ownedOutright' => true,
             'address' => null,

@@ -344,6 +344,11 @@ final readonly class FinancialObject
         return ! $this->isEmpty();
     }
 
+    public function isForPeople(): bool
+    {
+        return $this->people()->isNotEmpty();
+    }
+
     private function syncEntityRelationships(Asset|Income|Liability|Expense $entity): self
     {
         return $this
