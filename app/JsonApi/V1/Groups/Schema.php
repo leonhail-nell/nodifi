@@ -15,6 +15,7 @@ class Schema extends BaseSchema
             'original-tenant-id',
             'sms-from-name',
             'enterprise-id',
+            'platform',
         ]);
     }
 

@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Fortify;
+
+use App\Auth\Concerns\ConfiguresTwoFactorAuthentication;
+use Illuminate\Validation\ValidationException;
+use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
+use Laravel\Fortify\Fortify;
+
+class PreventLoginIfNodifiCrmUser extends RedirectIfTwoFactorAuthenticatable
+{
+    use ConfiguresTwoFactorAuthentication;
+
+    public function handle($request, $next)
+    {
+        /** @var \App\User $user */
+        $user = $this->validateCredentials($request);
+
+        throw_if(
+            $this->shouldLogInWithNodifiCrm($user),
+            ValidationException::withMessages([
+                Fortify::username() => [__('auth.nodificrm_login_required')],
+            ])
+        );
+
+        return $next($request);
+    }
+}

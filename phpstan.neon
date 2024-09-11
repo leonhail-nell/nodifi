@@ -11,6 +11,9 @@ parameters:
         - database/seeders
         - tests
 
+    stubFiles:
+        - phpstan.stub
+
     # The level 9 is the highest level
     level: 5
 

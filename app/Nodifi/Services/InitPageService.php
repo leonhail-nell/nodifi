@@ -150,6 +150,7 @@ class InitPageService extends Service
                     'phone',
                     'email',
                     'postcode',
+                    'platform',
                 ],
             ],
             [
@@ -166,6 +167,7 @@ class InitPageService extends Service
                     'phone',
                     'email',
                     'postcode',
+                    'platform',
                 ],
             ],
             [

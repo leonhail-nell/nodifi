@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Enums\Platform;
 use App\Events\User\Saved;
 use App\Lodata\LodataReadonly;
 use App\Models\Application\Application;
@@ -468,5 +469,15 @@ class User extends Authenticatable implements LodataReadonly
     public function isTwoFactorConfirmed(): bool
     {
         return $this->isTwoFactorEnabled() && (bool) ($this->two_factor_confirmed);
+    }
+
+    public function isAfxUser(): bool
+    {
+        return is_null($this->defaultGroup) || $this->defaultGroup->platform === Platform::Afx;
+    }
+
+    public function isNodifiUser(): bool
+    {
+        return is_null($this->defaultGroup) || $this->defaultGroup->platform === Platform::Nodifi;
     }
 }

@@ -97,8 +97,8 @@ class TokenObserver
 
     private function twoFactorConfirmed(Token $token): bool
     {
-        return filled($token->user?->two_factor_secret)
-            && $token->user?->two_factor_confirmed
+        return filled($token->user->two_factor_secret)
+            && $token->user->two_factor_confirmed
             && in_array(TwoFactorAuthenticatable::class, class_uses_recursive($token->user));
     }
 

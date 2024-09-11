@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Enums\Platform;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\Group;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
@@ -137,6 +139,40 @@ it('correctly returns a users', function (
 
     $this->assertSame($expected, $user->name);
 })->with('usernameDataProvider');
+
+it('correctly returns whether a user has Nodifi access', function (
+    ?Group $group,
+    bool $expected,
+) {
+    $user = User::factory()
+        ->hasAttached($group ?? Group::factory()->create())
+        ->create([
+            'default_group_id' => $group?->id,
+        ]);
+
+    expect($user->isNodifiUser())->toBe($expected);
+})->with([
+    'No Default Group' => [null, true],
+    'Group with Nodifi access' => [fn () => Group::factory()->create(['platform' => Platform::Nodifi]), true],
+    'Group with Afx access' => [fn () => Group::factory()->create(['platform' => Platform::Afx]), false],
+]);
+
+it('correctly returns whether a user has Afx access', function (
+    ?Group $group,
+    bool $expected,
+) {
+    $user = User::factory()
+        ->hasAttached($group ?? Group::factory()->create())
+        ->create([
+            'default_group_id' => $group?->id,
+        ]);
+
+    expect($user->isAfxUser())->toBe($expected);
+})->with([
+    'No Default Group' => [null, true],
+    'Group with Nodifi access' => [fn () => Group::factory()->create(['platform' => Platform::Nodifi]), false],
+    'Group with Afx access' => [fn () => Group::factory()->create(['platform' => Platform::Afx]), true],
+]);
 
 dataset('usernameDataProvider', function () {
     yield 'All null' => [null, null, null, 'michael.scott'];

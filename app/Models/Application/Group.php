@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Data\Groups\GroupSettingsData;
 use App\Enums\AuState;
 use App\Enums\Crm;
+use App\Enums\Platform;
 use App\Lodata\LodataReadonly;
 use App\Models\Model;
 use App\Nodifi\Enum\RoleName;
@@ -79,6 +80,7 @@ class Group extends Model implements LodataReadonly
     protected $hidden = [
         'settings',
         'crm',
+        'platform',
     ];
 
     /**
@@ -100,6 +102,7 @@ class Group extends Model implements LodataReadonly
         'updated_at' => 'datetime',
         'settings' => GroupSettingsData::class,
         'crm' => Crm::class,
+        'platform' => Platform::class,
         'mycrm_id' => 'string',
         'sms_from_name' => 'string',
         'original_tenant_id' => 'string',

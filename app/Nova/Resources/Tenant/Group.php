@@ -6,6 +6,7 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
 use App\Enums\Crm;
+use App\Enums\Platform;
 use App\Models\Application as Models;
 use App\Models\Application\Lender;
 use App\Nova\Resource;
@@ -44,6 +45,13 @@ class Group extends Resource
 
             Select::make('CRM')
                 ->options(array_flip(Crm::options()))
+                ->displayUsingLabels()
+                ->nullable()
+                ->searchable()
+                ->sortable(),
+
+            Select::make('Platform')
+                ->options(array_flip(Platform::options()))
                 ->displayUsingLabels()
                 ->nullable()
                 ->searchable()

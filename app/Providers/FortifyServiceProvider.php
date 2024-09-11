@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Actions\Fortify\PrepareTokenOrAuthenticatedSession;
 use App\Actions\Fortify\PreventLoginIfMyCrmUser;
+use App\Actions\Fortify\PreventLoginIfNodifiCrmUser;
 use App\Actions\Fortify\RedirectIfTwoFactorConfirmed;
 use App\Actions\Fortify\RedirectToTwoFactorSetup;
 use App\Actions\Fortify\ResetUserPassword;
@@ -57,8 +58,9 @@ class FortifyServiceProvider extends ServiceProvider
                 ->first();
 
             if (
-                $user &&
-                Hash::check($request->password, $user->password)
+                $user
+                && Hash::check($request->password, $user->password)
+                && $this->checkPlatformAccess($user)
             ) {
                 return $user;
             }
@@ -68,6 +70,7 @@ class FortifyServiceProvider extends ServiceProvider
             return array_filter([
                 config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
                 PreventLoginIfMyCrmUser::class,
+                PreventLoginIfNodifiCrmUser::class,
                 RedirectToTwoFactorSetup::class,
                 Features::enabled(Features::twoFactorAuthentication()) ? RedirectIfTwoFactorConfirmed::class : null,
                 AttemptToAuthenticate::class,
@@ -118,5 +121,11 @@ class FortifyServiceProvider extends ServiceProvider
             FailedPasswordResetLinkRequestResponse::class,
             fn () => new SuccessfulPasswordResetLinkRequestResponse(Password::RESET_LINK_SENT)
         );
+    }
+
+    private function checkPlatformAccess(User $user): bool
+    {
+        return ($user->isAfxUser() && isAfx())
+            || ($user->isNodifiUser() && isNodifi());
     }
 }

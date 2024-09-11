@@ -321,27 +321,7 @@ parameters:
 			path: app/Actions/Fortify/PrepareTokenOrAuthenticatedSession.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Actions/Fortify/PreventLoginIfMyCrmUser.php
-
-		-
-			message: "#^Parameter \\#1 \\$user of method App\\\\Actions\\\\Fortify\\\\PreventLoginIfMyCrmUser\\:\\:enforcesTwoFactorForUser\\(\\) expects App\\\\User, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null given\\.$#"
-			count: 1
-			path: app/Actions/Fortify/PreventLoginIfMyCrmUser.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php
-
-		-
 			message: "#^Method App\\\\Actions\\\\Fortify\\\\RedirectToTwoFactorSetup\\:\\:prepareTwoFactorSetupRequiredResponse\\(\\) never returns Illuminate\\\\Http\\\\Response so it can be removed from the return type\\.$#"
-			count: 1
-			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php
-
-		-
-			message: "#^Parameter \\#1 \\$user of method App\\\\Actions\\\\Fortify\\\\RedirectToTwoFactorSetup\\:\\:enforcesTwoFactorForUser\\(\\) expects App\\\\User, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null given\\.$#"
 			count: 1
 			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php
 
@@ -28489,56 +28469,6 @@ parameters:
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$recalculated_required_loan_amount\\.$#"
 			count: 1
 			path: app/Observers/Application/PurchaseObserver.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$password_client\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$two_factor_confirmed\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$two_factor_secret\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Parameter \\#1 \\$user of method App\\\\Actions\\\\Fortify\\\\ConfirmTwoFactor\\:\\:__invoke\\(\\) expects App\\\\User, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null given\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Parameter \\#1 \\$user of method App\\\\Observers\\\\TokenObserver\\:\\:codePasses\\(\\) expects App\\\\User, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null given\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Parameter \\#1 \\$user of method App\\\\Observers\\\\TokenObserver\\:\\:enforcesTwoFactorForUser\\(\\) expects App\\\\User, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null given\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Parameter \\#1 \\$user of method App\\\\Observers\\\\TokenObserver\\:\\:prepareTwoFactorSetupRequiredException\\(\\) expects App\\\\User, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null given\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Parameter \\#1 \\$user of method App\\\\Observers\\\\TokenObserver\\:\\:shouldLogInWithMyCrm\\(\\) expects App\\\\User, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null given\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
-
-		-
-			message: "#^Using nullsafe property access on non\\-nullable type Illuminate\\\\Database\\\\Eloquent\\\\Model\\. Use \\-\\> instead\\.$#"
-			count: 1
-			path: app/Observers/TokenObserver.php
 
 		-
 			message: "#^Call to function is_float\\(\\) with mixed will always evaluate to false\\.$#"
