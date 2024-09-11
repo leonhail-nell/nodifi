@@ -9,3 +9,4 @@ export * from './IndividualDetails';
 export * from './PrimaryLenderDetails';
 export * from './SendDocumentsDialog';
 export * from './SendDocumentsIndividualDetails';
+export * from './Servicing';

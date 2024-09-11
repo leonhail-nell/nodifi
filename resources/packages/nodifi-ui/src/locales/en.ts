@@ -245,4 +245,13 @@ export default {
       description: '',
     },
   },
+  servicingExpenseItems: {
+    PropertyLoans: 'Property Loans',
+    AssetLoans: 'Asset Loans',
+    UnsecuredLoans: 'Unsecured Loans',
+    CardsAndCredit: 'Cards + Credit',
+    OtherExpenses: 'Other Expenses',
+    RentAndBoard: 'Rent / Board',
+    Living: 'Living',
+  },
 } as const;
