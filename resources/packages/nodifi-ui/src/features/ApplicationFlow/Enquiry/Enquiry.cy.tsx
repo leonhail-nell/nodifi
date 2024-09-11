@@ -164,7 +164,7 @@ describe('Enquiry', () => {
     const randomText = '12341912 3adasjl$%#$# @#120sdpzxczz~121 ...!';
 
     cy.get('[data-testid="questionnaire-initial-requirements"]').as('questionnaireInitialRequirements').should('exist');
-    cy.get('@questionnaireInitialRequirements').type(randomText).find('div.tiptap').find('p').contains(`${randomText}`);
+    cy.get('@questionnaireInitialRequirements').type(randomText).find('div.tiptap').contains(`${randomText}`);
 
     cy.get('[data-testid="questionnaire-customer-background"]').should('exist').find('button').first().click();
 
