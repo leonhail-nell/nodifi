@@ -430,4 +430,57 @@ describe(GetReferralHubsController::class, function () {
                 ->fees->{1}->loanType->toBe(ReferralHubLoanType::ConsumerAsset->value)
             );
     });
+
+    it('will filter the hubs with a co-pilot when the param is provided', function () {
+        $user = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(5);
+
+        $coPilot = ReferralHub::factory()
+            ->open()
+            ->supportsCoPilots()
+            ->create();
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index', [
+                'supports_co_pilot' => 'true',
+            ]),
+            headers: $this->authenticateAs($user),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
+                ->toHaveCount(1)
+                ->and($response->json('data.0'))
+                ->id->toBe($coPilot->id)
+                ->supportsCoPilot->toBeTrue()
+            );
+    });
+
+    it('will filter show all the hubs when the co-pilot param is not provided', function () {
+        $user = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(5);
+
+        ReferralHub::factory()
+            ->open()
+            ->supportsCoPilots()
+            ->createMany(5);
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index'),
+            headers: $this->authenticateAs($user),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
+                ->toHaveCount(10)
+            );
+    });
 });
