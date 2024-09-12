@@ -1,4 +1,12 @@
-import { BaseDrawer, FeesRequirements, KeyValue, LayoutGrid, LenderLoanDetails } from '@/components';
+import {
+  BaseDrawer,
+  CurrencyField,
+  FeesRequirements,
+  FieldWrapper,
+  KeyValue,
+  LayoutGrid,
+  LenderLoanDetails,
+} from '@/components';
 import { Modal } from '@/constants';
 import { useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
@@ -11,49 +19,59 @@ import { useParams } from 'react-router-dom';
 import { PayoutDetails } from './PayoutDetails';
 
 type EditLoanDetailsDrawerProps = {
-  loan: App.Data.Applications.LoanData;
+  loan: App.Enablement.Data.Responses.LoanDetailsData;
 };
 
 export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
   const { application } = useParams();
   const { data: lenders } = useLenders();
-  const { mutate: updateLoanDetails, isLoading: updatingLoanDetails } = useUpdateLoanSpecificDetails();
+  const { mutate: updateLoanDetails, isLoading: updatingLoanDetails } = useUpdateLoanSpecificDetails(application);
   const { addNotification } = useNotifications();
 
-  const { control, handleSubmit, register, reset, watch } = useForm<EditLoanSpecificDetailsSchemaType>({
+  const {
+    control,
+    formState: { errors },
+    handleSubmit,
+    register,
+    reset,
+    watch,
+  } = useForm<EditLoanSpecificDetailsSchemaType>({
     resolver: zodResolver(editLoanSpecificDetailsSchema),
     mode: 'onBlur',
     defaultValues: {
-      lender: '',
-      loanReference: '',
-      loanTerm: null,
-      balloon: '',
-      loanRate: '',
-      baseRate: '',
-      brokerage: '',
-      paymentFrequency: null,
-      paymentTerms: null,
-      monthlyAccountFees: '',
-      monthlyRepayment: '',
-      lenderNotes: '',
+      requiredLoanAmount: loan.lenderDetailsData.requiredAmount?.value,
+      lender: loan.lenderDetailsData.lender?.id.toString() ?? '',
+      loanReference: loan.lenderDetailsData.loanReference ?? '',
+      loanTerm: loan.lenderDetailsData?.loanTerm
+        ? String(loan.lenderDetailsData.loanTerm)
+        : loan.lenderDetailsData.loanTerm,
+      balloon: loan.lenderDetailsData.balloon?.value ?? '',
+      loanRate: loan.lenderDetailsData.loanRate?.toString() ?? '',
+      baseRate: loan.lenderDetailsData.baseRate?.toString() ?? '',
+      brokerage: loan.lenderDetailsData.brokerageIncGst?.value ?? '',
+      paymentFrequency: loan.lenderDetailsData.paymentFrequency,
+      paymentTerms: loan.lenderDetailsData.paymentTerms,
+      monthlyAccountFees: loan.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
+      monthlyRepayment: loan.lenderDetailsData.monthlyRepayment?.value ?? '',
+      lenderNotes: loan.lenderDetailsData.lenderNotes ?? '',
       feeRequirements: {
-        saleType: null,
-        originationFee: '',
-        originationFeeFinanced: false,
-        lenderRebate: '',
-        establishmentFee: '',
-        establishmentFeeFinanced: false,
-        riskFee: '',
-        riskFeeFinanced: false,
-        ppsrFee: '',
-        ppsrFeeFinanced: false,
-        otherBankFees: '',
-        otherBankFeesFinanced: false,
+        saleType: loan.fundingRequirementsData?.saleType ?? null,
+        originationFee: loan.fundingInsuranceData.originationFee?.value ?? '',
+        originationFeeFinanced: loan.fundingInsuranceData.originationFeeFinanced,
+        lenderRebate: loan.fundingInsuranceData.lenderRebate?.value ?? '',
+        establishmentFee: loan.fundingInsuranceData.establishmentFee?.value ?? '',
+        establishmentFeeFinanced: loan.fundingInsuranceData.establishmentFeeFinanced,
+        riskFee: loan.fundingInsuranceData.riskFee?.value ?? '',
+        riskFeeFinanced: loan.fundingInsuranceData.riskFeeFinanced,
+        ppsrFee: loan.fundingInsuranceData.ppsrFee?.value ?? '',
+        ppsrFeeFinanced: loan.fundingInsuranceData.ppsrFeeFinanced,
+        otherBankFees: loan.fundingInsuranceData.otherBankFees?.value ?? '',
+        otherBankFeesFinanced: loan.fundingInsuranceData.otherBankFeesFinanced,
       },
       payout: {
-        payoutQuote: '',
-        payoutQuoteExpiry: null,
-        actualPayoutAmount: '',
+        payoutQuote: loan.payoutData.payoutQuote?.value ?? '',
+        payoutQuoteExpiry: loan.payoutData.payoutExpiry ? new Date(loan.payoutData.payoutExpiry) : null,
+        actualPayoutAmount: loan.payoutData.actualPayoutAmount?.value ?? '',
       },
     },
   });
@@ -65,31 +83,33 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
   }, [close, reset]);
 
   const handleSave = useCallback(() => {
-    handleSubmit((data) => {
-      updateLoanDetails(
-        {
-          application,
-          data,
-        },
-        {
-          onSuccess: () => {
-            addNotification({
-              title: 'Loan details updated',
-              severity: 'success',
-            });
-            handleClose();
+    handleSubmit(
+      (data) => {
+        updateLoanDetails(
+          {
+            application,
+            data,
           },
-          onError: () => {
-            addNotification({
-              title: 'Failed to update loan details',
-              severity: 'error',
-            });
-            handleClose();
-          },
-        }
-      );
-    });
-    handleClose();
+          {
+            onSuccess: () => {
+              addNotification({
+                title: 'Loan details updated',
+                severity: 'success',
+              });
+              handleClose();
+            },
+            onError: () => {
+              addNotification({
+                title: 'Failed to update loan details',
+                severity: 'error',
+              });
+              handleClose();
+            },
+          }
+        );
+      },
+      (error) => console.log(error)
+    )();
   }, [handleSubmit, handleClose, updateLoanDetails, application, addNotification]);
 
   return (
@@ -113,16 +133,41 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
       }}
     >
       <Stack spacing={2}>
-        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
-          <KeyValue keyText={'Required Amount'} valueText={loan.requiredLoanAmount.currency} />
-          <KeyValue keyText={'Total Amount Financed'} valueText={loan.actualTotalAmountFinanced.currency} />
+        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }} alignItems={'center'}>
+          {loan.isUnsecured ? (
+            <FieldWrapper
+              fieldId={'requiredLoanAmount'}
+              label={'Amount Required'}
+              error={!!errors.requiredLoanAmount}
+              errorMessage={errors.requiredLoanAmount?.message}
+              renderField={(error, id) => (
+                <CurrencyField
+                  id={id}
+                  control={control}
+                  name={'requiredLoanAmount'}
+                  error={error}
+                  decimalScale={2}
+                  placeholder={'0.00'}
+                />
+              )}
+            />
+          ) : (
+            <KeyValue keyText={'Required Amount'} valueText={loan.lenderDetailsData.requiredAmount.currency} />
+          )}
+          <KeyValue keyText={'Total Amount Financed'} valueText={loan.lenderDetailsData.totalAmountFinanced.currency} />
         </LayoutGrid>
 
         <Divider />
 
-        <LenderLoanDetails control={control} lenders={lenders} register={register} />
+        <LenderLoanDetails control={control} lenders={lenders} register={register} isSecured={!loan.isUnsecured} />
 
-        <FeesRequirements control={control} watch={watch} />
+        <FeesRequirements
+          control={control}
+          watch={watch}
+          initialTotalUpfrontFees={Number(loan.fundingInsuranceData.totalUpfrontFees?.value)}
+          initialTotalFinancedFees={Number(loan.fundingInsuranceData.totalFinancedFees?.value)}
+          isSecured={!loan.isUnsecured}
+        />
 
         <PayoutDetails control={control} />
       </Stack>

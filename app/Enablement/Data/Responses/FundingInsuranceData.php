@@ -24,11 +24,11 @@ class FundingInsuranceData extends Data
         public bool $originationFeeFinanced,
         public Money $otherBankFees,
         public bool $otherBankFeesFinanced,
-        public ?Money $totalBankFees,
-        public ?Money $totalFinancedFees,
-        public ?Money $totalUpfrontFees,
         public Money $lenderRebate,
-        public ?Money $nafBeforeInsurance,
+        public ?Money $totalBankFees = null,
+        public ?Money $totalFinancedFees = null,
+        public ?Money $totalUpfrontFees = null,
+        public ?Money $nafBeforeInsurance = null,
     ) {}
 
     public static function fromLoan(Loan $loan): self
@@ -61,21 +61,17 @@ class FundingInsuranceData extends Data
     public static function fromUpdateLoanDetailsRequest(UpdateLoanDetailsRequest $request): self
     {
         return new self(
-            establishmentFee: Money::make($request->input('establishmentFee')),
-            establishmentFeeFinanced: $request->boolean('establishmentFeeFinanced'),
-            riskFee: Money::make($request->input('riskFee')),
-            riskFeeFinanced: $request->boolean('riskFeeFinanced'),
-            ppsrFee: Money::make($request->input('ppsrFee')),
-            ppsrFeeFinanced: $request->boolean('ppsrFeeFinanced'),
-            otherBankFees: Money::make($request->input('otherBankFees')),
-            otherBankFeesFinanced: $request->boolean('otherBankFeesFinanced'),
-            originationFee: Money::make($request->input('originationFee')),
-            originationFeeFinanced: $request->boolean('originationFeeFinanced'),
-            totalBankFees: null,
-            totalFinancedFees: null,
-            totalUpfrontFees: null,
-            lenderRebate: Money::make($request->input('lenderRebate')),
-            nafBeforeInsurance: null
+            establishmentFee: Money::make($request->input('feeRequirements.establishmentFee')),
+            establishmentFeeFinanced: $request->boolean('feeRequirements.establishmentFeeFinanced'),
+            riskFee: Money::make($request->input('feeRequirements.riskFee')),
+            riskFeeFinanced: $request->boolean('feeRequirements.riskFeeFinanced'),
+            ppsrFee: Money::make($request->input('feeRequirements.ppsrFee')),
+            ppsrFeeFinanced: $request->boolean('feeRequirements.ppsrFeeFinanced'),
+            otherBankFees: Money::make($request->input('feeRequirements.otherBankFees')),
+            otherBankFeesFinanced: $request->boolean('feeRequirements.otherBankFeesFinanced'),
+            originationFee: Money::make($request->input('feeRequirements.originationFee')),
+            originationFeeFinanced: $request->boolean('feeRequirements.originationFeeFinanced'),
+            lenderRebate: Money::make($request->input('feeRequirements.lenderRebate')),
         );
     }
 }

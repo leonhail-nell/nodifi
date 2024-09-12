@@ -1,4 +1,4 @@
-import { EnumsQuoteTermRequested, NodifiEnumValuesFrequency, NodifiEnumValuesSaleType } from '@/types/enums';
+import { NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm, NodifiEnumValuesSaleType } from '@/types/enums';
 import { dateInUtc } from '@/utils';
 import { z } from 'zod';
 
@@ -24,15 +24,16 @@ export const payoutFeesSchema = z.object({
 });
 
 export const editLoanSpecificDetailsSchema = z.object({
-  lender: z.string(),
+  requiredLoanAmount: z.string(),
+  lender: z.string().nullable(),
   loanReference: z.string(),
-  loanTerm: z.nativeEnum(EnumsQuoteTermRequested).nullable(),
+  loanTerm: z.string().nullable(),
   balloon: z.string(),
   loanRate: z.string(),
   baseRate: z.string(),
   brokerage: z.string(),
   paymentFrequency: z.nativeEnum(NodifiEnumValuesFrequency).nullable(),
-  paymentTerms: z.nativeEnum(EnumsQuoteTermRequested).nullable(),
+  paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm).nullable(),
   monthlyAccountFees: z.string(),
   monthlyRepayment: z.string(),
   lenderNotes: z.string(),

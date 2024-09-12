@@ -13,9 +13,11 @@ final class LoanDetailsData extends Data
 {
     public function __construct(
         public string $id,
+        public bool $isApplicationClosed,
         public bool $isUnsecured,
         public LenderDetailsData $lenderDetailsData,
         public FundingInsuranceData $fundingInsuranceData,
+        public PayoutData $payoutData,
         public ?FundingRequirementsData $fundingRequirementsData,
     ) {}
 
@@ -23,12 +25,14 @@ final class LoanDetailsData extends Data
     {
         return new self(
             id: $loan->id,
+            isApplicationClosed: $loan->application->isClosed(),
             isUnsecured: $isUnsecured = $loan->isUnsecured(),
             lenderDetailsData: LenderDetailsData::fromLoan($loan),
             fundingInsuranceData: FundingInsuranceData::fromLoan($loan),
             fundingRequirementsData: $isUnsecured
                 ? null
                 : FundingRequirementsData::fromLoan($loan),
+            payoutData: PayoutData::fromLoan($loan),
         );
     }
 }

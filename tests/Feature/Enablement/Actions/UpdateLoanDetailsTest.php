@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enablement\Actions\UpdateLoanDetails;
 use App\Enablement\Data\Responses\FundingInsuranceData;
+use App\Enablement\Data\Responses\PayoutData;
 use App\Enums\LoanTerm;
 
 use App\Models\Application\Loan;
@@ -36,11 +37,18 @@ beforeEach(function () {
         lenderRebate: Money::make('1000'),
         nafBeforeInsurance: null
     );
+
+    $this->payout = new PayoutData(
+        payoutQuote: Money::make('1000'),
+        actualPayoutAmount: Money::make('1000'),
+        payoutExpiry: Date::parse('2023-01-01'),
+    );
 });
 
 describe(UpdateLoanDetails::class, function () {
     it('updates loans resource successfully', function () {
         $loan = $this->action->__invoke(
+            requiredLoanAmount: Money::make('3000'),
             loan: Loan::factory()->create(),
             lender: '1',
             loanReference: 'A-01234567',
@@ -55,9 +63,7 @@ describe(UpdateLoanDetails::class, function () {
             monthlyAccountFees: Money::make('500'),
             saleType: SaleType::dealer(),
             fundingInsurance: $this->fundingInsurance,
-            payoutQuote: Money::make('1000'),
-            payoutQuoteExpiry: Date::parse('2023-01-01'),
-            actualPayoutAmount: Money::make('1000'),
+            payout: $this->payout,
             lenderNotes: 'This is a lender notes',
         );
 
@@ -91,7 +97,7 @@ describe(UpdateLoanDetails::class, function () {
             ->submission_comments->toBe('This is a lender notes');
     });
 
-    it('will not overwrite existing loan values if given parameter is null', function () {
+    it('will allows the user to update loan values if given parameter is null', function () {
         $loan = app(UpdateLoanDetails::class)->__invoke(
             loan: Loan::factory()->unsecured()->consumer()->create([
                 'actual_balloon' => 1.50,
@@ -100,6 +106,7 @@ describe(UpdateLoanDetails::class, function () {
                 'actual_lender_reference' => 'This is a loan reference',
                 'actual_term_months' => LoanTerm::TERM_24_MONTHS->value,
             ]),
+            requiredLoanAmount: Money::make('3000'),
             lender: '1',
             loanReference: null,
             loanTerm: null,
@@ -113,17 +120,15 @@ describe(UpdateLoanDetails::class, function () {
             monthlyAccountFees: Money::make('500'),
             saleType: null,
             fundingInsurance: $this->fundingInsurance,
-            payoutQuote: Money::make('1000'),
-            payoutQuoteExpiry: Date::parse('2023-01-01'),
-            actualPayoutAmount: Money::make('1000'),
+            payout: $this->payout,
             lenderNotes: null,
         );
 
         expect($loan)
-            ->actual_balloon->toBe(1.50)
-            ->actual_payment_terms->toBe(PaymentTerm::inAdvance()->value)
-            ->sale_type->toBe(SaleType::privateSale()->value)
-            ->actual_lender_reference->toBe('This is a loan reference')
-            ->actual_term_months->toBe(LoanTerm::TERM_24_MONTHS->value);
+            ->actual_balloon->toBeNull()
+            ->actual_payment_terms->toBeNull()
+            ->sale_type->toBeNull()
+            ->actual_lender_reference->toBeNull()
+            ->actual_term_months->toBeNull();
     });
 });

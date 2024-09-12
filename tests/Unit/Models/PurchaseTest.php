@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\LoanType;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -84,4 +85,46 @@ it('recalculates actual required loan amount if purchase required loan amount is
         ]);
 
     $this->assertSame(127000.0, $application->loan->refresh()->actual_required_loan_amount);
+});
+
+it('will not recalculate the actual required loan amount if the loan is unsecured', function () {
+    $application = Application::factory()->withLoan([
+        'loan_type' => LoanType::unsecured()->value,
+        'actual_required_loan_amount' => 10000,
+    ])->create();
+
+    $purchase = Purchase::factory()
+        ->motorVehicle()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 100000,
+            'cash_deposit' => 10000,
+            'trade_in_amount' => 15000,
+            'payout_amount' => 2000,
+            'required_loan_amount' => 100,
+        ]);
+
+    expect($purchase->required_loan_amount)
+        ->toBe(77000.00);
+
+    $purchase->update(['purchase_price' => 50000]);
+
+    expect($purchase->refresh()->required_loan_amount)
+        ->toBe(27000.00);
+
+    expect($application->loan->refresh()->actual_required_loan_amount)
+        ->toBe(10000.00);
+
+    Purchase::factory()
+        ->motorVehicle()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 100000,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ]);
+
+    expect($application->loan->refresh()->actual_required_loan_amount)
+        ->toBe(10000.00);
 });

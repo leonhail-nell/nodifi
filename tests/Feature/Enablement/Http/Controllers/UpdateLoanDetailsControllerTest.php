@@ -37,29 +37,33 @@ beforeEach(function () {
         'paymentTerms' => PaymentTerm::inArrears()->value,
         'monthlyRepayment' => 1768.50,
         'monthlyAccountFees' => 3000,
-        'saleType' => SaleType::dealer()->value,
-        'originationFee' => 2000,
-        'originationFeeFinanced' => true,
-        'lenderRebate' => 500,
-        'establishmentFee' => 1400,
-        'establishmentFeeFinanced' => true,
-        'riskFee' => 1800,
-        'riskFeeFinanced' => false,
-        'ppsrFee' => 1100,
-        'ppsrFeeFinanced' => true,
-        'otherBankFees' => 2500,
-        'otherBankFeesFinanced' => false,
-        'payoutQuote' => 1456,
-        'payoutQuoteExpiry' => '2024-02-01',
-        'actualPayoutAmount' => 800.50,
         'lenderNotes' => 'This is a lender notes',
+        'feeRequirements' => [
+            'saleType' => SaleType::dealer()->value,
+            'originationFee' => 2000,
+            'originationFeeFinanced' => true,
+            'lenderRebate' => 500,
+            'establishmentFee' => 1400,
+            'establishmentFeeFinanced' => true,
+            'riskFee' => 1800,
+            'riskFeeFinanced' => false,
+            'ppsrFee' => 1100,
+            'ppsrFeeFinanced' => true,
+            'otherBankFees' => 2500,
+            'otherBankFeesFinanced' => false,
+        ],
+        'payout' => [
+            'payoutQuote' => 1456,
+            'payoutQuoteExpiry' => '2024-02-01',
+            'actualPayoutAmount' => 800.50,
+        ],
     ];
 });
 
 describe(UpdateLoanDetailsController::class, function () {
     it('authenticates the endpoint', function () {
         patchJson(route(
-            name: 'api.v2.applications.enablement.loan-details',
+            name: 'api.v2.applications.enablement.loan-details.update',
             parameters: ['application' => Application::factory()->create()->guid]
         ))->assertUnauthorized();
     });
@@ -74,13 +78,13 @@ describe(UpdateLoanDetailsController::class, function () {
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($body = $response->json())
+            ->tap(fn (TestResponse $response) => expect($response->json())
                 ->id->toBe($application->loan->id)
                 ->isUnsecured->toBeFalse()
                 ->lenderDetailsData->loanReference->toBe('A-01234567')
@@ -113,7 +117,7 @@ describe(UpdateLoanDetailsController::class, function () {
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: $this->data,
@@ -136,7 +140,7 @@ describe(UpdateLoanDetailsController::class, function () {
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
@@ -176,7 +180,7 @@ describe(UpdateLoanDetailsController::class, function () {
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: $this->data,
@@ -195,31 +199,32 @@ describe(UpdateLoanDetailsController::class, function () {
             ->sale_type->toBeNull();
     });
 
-    it('will not overwrite existing loan values', function () {
+    it('will prevent the user from updating fields if not applicable to an unsecured loan', function () {
         $application = Application::factory()->create([
             'owner_user_id' => $this->resolveActor('user')->id,
         ]);
 
         $loan = $application->loan()->save(
             Loan::factory()->unsecured()->consumer()->create([
-                'actual_balloon' => 1.50,
-                'actual_payment_terms' => PaymentTerm::inAdvance()->value,
-                'sale_type' => SaleType::privateSale()->value,
+                'actual_balloon' => null,
+                'actual_payment_terms' => null,
+                'sale_type' => null,
             ])
         );
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
+                'balloon' => '23000',
                 'paymentTerms' => PaymentTerm::inArrears()->value,
                 'saleType' => SaleType::dealer()->value,
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($body = $response->json())
+            ->tap(fn (TestResponse $response) => expect($response->json())
                 ->id->toBe($application->loan->id)
                 ->lenderDetailsData->balloon->toBeNull()
                 ->lenderDetailsData->paymentTerms->toBeNull()
@@ -227,9 +232,9 @@ describe(UpdateLoanDetailsController::class, function () {
             );
 
         expect($loan->fresh())
-            ->actual_balloon->toBe(1.50)
-            ->actual_payment_terms->toBe(PaymentTerm::inAdvance()->value)
-            ->sale_type->toBe(SaleType::privateSale()->value);
+            ->actual_balloon->toBeNull()
+            ->actual_payment_terms->toBeNull()
+            ->sale_type->toBeNull();
     });
 
     it('validates boolean fields from the request', function () {
@@ -242,24 +247,26 @@ describe(UpdateLoanDetailsController::class, function () {
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
-                'originationFeeFinanced' => null,
-                'establishmentFeeFinanced' => null,
-                'riskFeeFinanced' => null,
-                'ppsrFeeFinanced' => null,
-                'otherBankFeesFinanced' => null,
+                'feeRequirements' => [
+                    'originationFeeFinanced' => null,
+                    'establishmentFeeFinanced' => null,
+                    'riskFeeFinanced' => null,
+                    'ppsrFeeFinanced' => null,
+                    'otherBankFeesFinanced' => null,
+                ],
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertBadRequest()
             ->assertValidationFields(
-                'establishmentFeeFinanced',
-                'originationFeeFinanced',
-                'otherBankFeesFinanced',
-                'ppsrFeeFinanced',
-                'riskFeeFinanced',
+                'feeRequirements.establishmentFeeFinanced',
+                'feeRequirements.originationFeeFinanced',
+                'feeRequirements.otherBankFeesFinanced',
+                'feeRequirements.ppsrFeeFinanced',
+                'feeRequirements.riskFeeFinanced',
             );
     });
 
@@ -270,7 +277,7 @@ describe(UpdateLoanDetailsController::class, function () {
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
@@ -279,31 +286,40 @@ describe(UpdateLoanDetailsController::class, function () {
                 'brokerage' => -123.50,
                 'monthlyRepayment' => false,
                 'monthlyAccountFees' => false,
-                'originationFee' => false,
-                'lenderRebate' => 'sample string',
-                'establishmentFee' => -123.50,
-                'riskFee' => -123.50,
-                'ppsrFee' => -123.50,
-                'otherBankFees' => -123.50,
-                'payoutQuote' => -123.50,
-                'actualPayoutAmount' => -123.50,
+                'feeRequirements' => [
+                    'originationFee' => false,
+                    'lenderRebate' => 'sample string',
+                    'establishmentFee' => -123.50,
+                    'riskFee' => -123.50,
+                    'ppsrFee' => -123.50,
+                    'otherBankFees' => -123.50,
+                    'originationFeeFinanced' => true,
+                    'establishmentFeeFinanced' => true,
+                    'riskFeeFinanced' => true,
+                    'ppsrFeeFinanced' => true,
+                    'otherBankFeesFinanced' => true,
+                ],
+                'payout' => [
+                    'payoutQuote' => -123.50,
+                    'actualPayoutAmount' => -123.50,
+                ],
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertBadRequest()
             ->assertValidationFields(
-                'actualPayoutAmount',
                 'balloon',
                 'brokerage',
-                'establishmentFee',
-                'lenderRebate',
                 'loanRate',
                 'monthlyAccountFees',
                 'monthlyRepayment',
-                'originationFee',
-                'otherBankFees',
-                'payoutQuote',
-                'ppsrFee',
-                'riskFee',
+                'feeRequirements.establishmentFee',
+                'feeRequirements.lenderRebate',
+                'feeRequirements.originationFee',
+                'feeRequirements.otherBankFees',
+                'feeRequirements.ppsrFee',
+                'feeRequirements.riskFee',
+                'payout.actualPayoutAmount',
+                'payout.payoutQuote',
             );
     });
 
@@ -317,39 +333,18 @@ describe(UpdateLoanDetailsController::class, function () {
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: [],
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertBadRequest()
             ->assertValidationFields(
-                'actualPayoutAmount',
-                'balloon',
-                'baseRate',
-                'brokerage',
-                'establishmentFee',
-                'establishmentFeeFinanced',
-                'lender',
-                'lenderNotes',
-                'lenderRebate',
-                'loanRate',
-                'loanReference',
-                'loanTerm',
-                'monthlyAccountFees',
-                'monthlyRepayment',
-                'originationFee',
-                'otherBankFees',
-                'otherBankFeesFinanced',
-                'paymentFrequency',
-                'paymentTerms',
-                'payoutQuote',
-                'payoutQuoteExpiry',
-                'ppsrFee',
-                'ppsrFeeFinanced',
-                'riskFee',
-                'riskFeeFinanced',
-                'saleType',
+                'feeRequirements.establishmentFeeFinanced',
+                'feeRequirements.originationFeeFinanced',
+                'feeRequirements.otherBankFeesFinanced',
+                'feeRequirements.ppsrFeeFinanced',
+                'feeRequirements.riskFeeFinanced',
             );
     });
 
@@ -363,36 +358,74 @@ describe(UpdateLoanDetailsController::class, function () {
 
         patchJson(
             uri: route(
-                name: 'api.v2.applications.enablement.loan-details',
+                name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
             data: [],
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertBadRequest()
             ->assertValidationFields(
-                'actualPayoutAmount',
-                'baseRate',
-                'brokerage',
-                'establishmentFee',
-                'establishmentFeeFinanced',
-                'lender',
-                'lenderNotes',
-                'lenderRebate',
-                'loanRate',
-                'loanReference',
-                'loanTerm',
-                'monthlyAccountFees',
-                'monthlyRepayment',
-                'originationFee',
-                'otherBankFees',
-                'otherBankFeesFinanced',
-                'paymentFrequency',
-                'payoutQuote',
-                'payoutQuoteExpiry',
-                'ppsrFee',
-                'ppsrFeeFinanced',
-                'riskFee',
-                'riskFeeFinanced',
+                'feeRequirements.establishmentFeeFinanced',
+                'feeRequirements.originationFeeFinanced',
+                'feeRequirements.otherBankFeesFinanced',
+                'feeRequirements.ppsrFeeFinanced',
+                'feeRequirements.riskFeeFinanced',
             );
+    });
+
+    it('will allows the user to update the actual loan amount if an unsecured loan', function () {
+        $application = Application::factory()->withLoan([
+            'finance_for_business_purposes' => YesNo::No->value,
+            'loan_type' => LoanType::unsecured()->value,
+            'actual_required_loan_amount' => 2000,
+        ])->create([
+            'owner_user_id' => $this->resolveActor('user')->id,
+        ]);
+
+        patchJson(
+            uri: route(
+                name: 'api.v2.applications.enablement.loan-details.update',
+                parameters: ['application' => $application->guid]
+            ),
+            data: array_merge($this->data, [
+                'requiredLoanAmount' => '3000',
+            ]),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json())
+                ->id->toBe($application->loan->id)
+                ->lenderDetailsData->requiredAmount->value->toBe('3000.00')
+            );
+
+        expect($application->loan->fresh())
+            ->actual_required_loan_amount->toBe(3000.0);
+    });
+
+    it('will prevent the user from updating the actual loan amount if a secured loan', function () {
+        $application = Application::factory()->withLoan([
+            'finance_for_business_purposes' => YesNo::No->value,
+            'loan_type' => LoanType::assetFinance()->value,
+            'actual_required_loan_amount' => 2000,
+        ])->create([
+            'owner_user_id' => $this->resolveActor('user')->id,
+        ]);
+
+        patchJson(
+            uri: route(
+                name: 'api.v2.applications.enablement.loan-details.update',
+                parameters: ['application' => $application->guid]
+            ),
+            data: array_merge($this->data, [
+                'requiredLoanAmount' => '3000',
+            ]),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json())
+                ->id->toBe($application->loan->id)
+                ->lenderDetailsData->requiredAmount->value->toBe('2000.00')
+            );
+
+        expect($application->loan->fresh())
+            ->actual_required_loan_amount->toBe(2000.0);
     });
 });

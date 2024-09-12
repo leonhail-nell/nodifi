@@ -23,7 +23,7 @@ it('returns lender details data correctly with the correct loan type', function 
     $loan = Loan::factory()
         ->for(Application::factory())
         ->create([
-            'requested_required_loan_amount' => 9000,
+            'actual_required_loan_amount' => 9000,
             'actual_total_amount_financed' => 11714.87,
             'actual_monthly_payments' => 9000,
             'actual_lender_reference' => 'A-01234567',
@@ -74,7 +74,7 @@ it('returns lender details data correctly when for a personal loan', function ()
     $loan = Loan::factory()
         ->for(Application::factory())
         ->create([
-            'requested_required_loan_amount' => 9000,
+            'actual_required_loan_amount' => 9000,
             'actual_total_amount_financed' => 11714.87,
             'actual_monthly_payments' => 9000,
             'actual_lender_reference' => 'A-01234567',

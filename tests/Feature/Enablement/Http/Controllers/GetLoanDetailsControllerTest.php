@@ -173,4 +173,42 @@ describe(GetLoanDetailsController::class, function () {
                     ->fundingRequirementsData->toBeNull();
             });
     });
+
+    it('will return the application when it is in a closed state', function () {
+        $lostApplication = Application::factory()->lost()->withLoan([
+            'loan_type' => LoanType::unsecured(),
+            'finance_for_business_purposes' => YesNo::No->value,
+        ])->create([
+            'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        ]);
+
+        $settledApplication = Application::factory()->settled()->withLoan([
+            'loan_type' => LoanType::unsecured(),
+            'finance_for_business_purposes' => YesNo::No->value,
+        ])->create([
+            'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        ]);
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.loan-details', [
+            'application' => $lostApplication->guid,
+        ]))->assertOk()
+            ->tap(function (TestResponse $response) use ($lostApplication) {
+                expect($response->json())
+                    ->id->toBe($lostApplication->loan->id)
+                    ->isApplicationClosed->toBeTrue()
+                    ->isUnsecured->toBeTrue();
+            });
+
+        getJson(route('api.v2.applications.enablement.loan-details', [
+            'application' => $settledApplication->guid,
+        ]))->assertOk()
+            ->tap(function (TestResponse $response) use ($settledApplication) {
+                expect($response->json())
+                    ->id->toBe($settledApplication->loan->id)
+                    ->isApplicationClosed->toBeTrue()
+                    ->isUnsecured->toBeTrue();
+            });
+    });
 });

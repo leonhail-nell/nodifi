@@ -9,12 +9,21 @@ import { Control, Controller, UseFormWatch, useFormState } from 'react-hook-form
 type FeesRequirementsProps = {
   control: Control<EditLoanSpecificDetailsSchemaType>;
   watch: UseFormWatch<EditLoanSpecificDetailsSchemaType>;
+  isSecured: boolean;
+  initialTotalFinancedFees: number;
+  initialTotalUpfrontFees: number;
 };
 
-export const FeesRequirements = ({ control, watch }: FeesRequirementsProps) => {
+export const FeesRequirements = ({
+  control,
+  watch,
+  isSecured,
+  initialTotalFinancedFees,
+  initialTotalUpfrontFees,
+}: FeesRequirementsProps) => {
   const { errors } = useFormState({ control });
-  const [totalFinancedFees, setTotalFinancedFees] = useState(0);
-  const [totalUpfrontFees, setTotalUpfrontFees] = useState(0);
+  const [totalFinancedFees, setTotalFinancedFees] = useState(initialTotalFinancedFees);
+  const [totalUpfrontFees, setTotalUpfrontFees] = useState(initialTotalUpfrontFees);
 
   useEffect(() => {
     const subscription = watch((value, { name, type }) => {
@@ -42,8 +51,8 @@ export const FeesRequirements = ({ control, watch }: FeesRequirementsProps) => {
           (otherBankFeesFinanced ? Number(otherBankFees) : 0) +
           (originationFeeFinanced ? Number(originationFee) : 0);
 
-        setTotalFinancedFees(totalCosts - financedCosts);
-        setTotalUpfrontFees(financedCosts);
+        setTotalFinancedFees(financedCosts);
+        setTotalUpfrontFees(totalCosts - financedCosts);
       }
     });
 
@@ -54,33 +63,34 @@ export const FeesRequirements = ({ control, watch }: FeesRequirementsProps) => {
     <Stack spacing={2}>
       <Typography variant={'h4'}>Fees and Requirements</Typography>
 
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
-        <FieldWrapper
-          fieldId={'saleType'}
-          label={'Sale Type'}
-          error={!!errors.feeRequirements?.saleType}
-          errorMessage={errors.feeRequirements?.saleType?.message}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'feeRequirements.saleType'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  onChange={(_, data) => {
-                    onChange(data?.value ?? null);
-                  }}
-                  disableClearable
-                  value={SaleTypeOptions?.find((option) => option.value === value)}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={SaleTypeOptions}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
-            />
-          )}
-        />
-      </LayoutGrid>
+      {isSecured && (
+        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
+          <FieldWrapper
+            fieldId={'saleType'}
+            label={'Sale Type'}
+            error={!!errors.feeRequirements?.saleType}
+            errorMessage={errors.feeRequirements?.saleType?.message}
+            renderField={(error, id) => (
+              <Controller
+                control={control}
+                name={'feeRequirements.saleType'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id={id}
+                    onChange={(_, data) => {
+                      onChange(data?.value ?? null);
+                    }}
+                    value={SaleTypeOptions?.find((option) => option.value === value) ?? null}
+                    isOptionEqualToValue={(option, value) => option.value === value?.value}
+                    options={SaleTypeOptions}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+        </LayoutGrid>
+      )}
 
       <Typography variant={'h6'}>Fees</Typography>
 

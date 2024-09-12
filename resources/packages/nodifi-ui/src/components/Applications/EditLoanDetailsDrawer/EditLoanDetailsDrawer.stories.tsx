@@ -1,9 +1,9 @@
 import { EditLoanDetailsDrawer } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { LoanDataFactory } from '@/utils/Factories';
 import { Button, Stack } from '@mui/material';
 import type { StoryObj } from '@storybook/react';
+import { CommercialAssetLoanDetails } from './EditLoanDetailsDrawer.fixtures';
 
 const meta = {
   component: EditLoanDetailsDrawer,
@@ -17,7 +17,7 @@ const meta = {
           <Button variant={'contained'} onClick={() => open()}>
             Open Loan Details Drawer
           </Button>
-          <EditLoanDetailsDrawer loan={LoanDataFactory.create()} />
+          <EditLoanDetailsDrawer loan={CommercialAssetLoanDetails} />
         </Stack>
       );
     },
@@ -38,6 +38,6 @@ export default meta;
 
 export const Default: Story = {
   args: {
-    loan: LoanDataFactory.create(),
+    loan: CommercialAssetLoanDetails,
   },
 };

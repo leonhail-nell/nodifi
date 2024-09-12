@@ -21,131 +21,141 @@ class UpdateLoanDetailsRequest extends FormRequest implements HasOpenApiSchema
 
     public function rules()
     {
-        $isSecured = $this->application->loan->isSecured();
+        $isUnsecured = $this->application->loan->isUnsecured();
 
         return [
+            'requiredLoanAmount' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                Rule::excludeIf(! $isUnsecured),
+            ],
             'lender' => [
-                'required',
+                'nullable',
                 Rule::exists(Lender::class, 'id'),
             ],
             'loanReference' => [
-                'required',
+                'nullable',
                 'string',
                 'max:255',
             ],
             'loanTerm' => [
-                'required',
+                'nullable',
                 Rule::enum(LoanTerm::class),
             ],
             'balloon' => [
-                Rule::requiredIf($isSecured),
+                Rule::excludeIf($isUnsecured),
+                'nullable',
                 'numeric',
                 'min:0',
             ],
             'loanRate' => [
-                'required',
+                'nullable',
                 'numeric',
                 'min:0',
             ],
             'baseRate' => [
-                'required',
+                'nullable',
                 'numeric',
                 'min:0',
             ],
             'brokerage' => [
-                'required',
+                'nullable',
                 'numeric',
                 'min:0',
             ],
             'paymentFrequency' => [
-                'required',
+                'nullable',
                 new AcceptedEnum(Frequency::class),
             ],
             'paymentTerms' => [
-                Rule::requiredIf($isSecured),
+                Rule::excludeIf($isUnsecured),
+                'nullable',
                 new AcceptedEnum(PaymentTerm::class),
             ],
             'monthlyRepayment' => [
-                'required',
+                'nullable',
                 'numeric',
                 'min:0',
             ],
             'monthlyAccountFees' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-            'saleType' => [
-                Rule::requiredIf($isSecured),
-                new AcceptedEnum(SaleType::class),
-            ],
-            'originationFee' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-            'originationFeeFinanced' => [
-                'boolean',
-            ],
-            'lenderRebate' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-            'establishmentFee' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-            'establishmentFeeFinanced' => [
-                'required',
-                'boolean',
-            ],
-            'riskFee' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-            'riskFeeFinanced' => [
-                'required',
-                'boolean',
-            ],
-            'ppsrFee' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-            'ppsrFeeFinanced' => [
-                'required',
-                'boolean',
-            ],
-            'otherBankFees' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-            'otherBankFeesFinanced' => [
-                'required',
-                'boolean',
-            ],
-            'payoutQuote' => [
-                'required',
-                'numeric',
-                'min:0',
-            ],
-            'payoutQuoteExpiry' => [
-                'required',
-                'date',
-            ],
-            'actualPayoutAmount' => [
-                'required',
+                'nullable',
                 'numeric',
                 'min:0',
             ],
             'lenderNotes' => [
-                'required',
+                'nullable',
                 'string',
                 'max:255',
+            ],
+            'feeRequirements.saleType' => [
+                Rule::excludeIf($isUnsecured),
+                'nullable',
+                new AcceptedEnum(SaleType::class),
+            ],
+            'feeRequirements.originationFee' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'feeRequirements.originationFeeFinanced' => [
+                'required',
+                'boolean',
+            ],
+            'feeRequirements.lenderRebate' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'feeRequirements.establishmentFee' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'feeRequirements.establishmentFeeFinanced' => [
+                'required',
+                'boolean',
+            ],
+            'feeRequirements.riskFee' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'feeRequirements.riskFeeFinanced' => [
+                'required',
+                'boolean',
+            ],
+            'feeRequirements.ppsrFee' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'feeRequirements.ppsrFeeFinanced' => [
+                'required',
+                'boolean',
+            ],
+            'feeRequirements.otherBankFees' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'feeRequirements.otherBankFeesFinanced' => [
+                'required',
+                'boolean',
+            ],
+            'payout.payoutQuote' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'payout.payoutQuoteExpiry' => [
+                'nullable',
+                'date',
+            ],
+            'payout.actualPayoutAmount' => [
+                'nullable',
+                'numeric',
+                'min:0',
             ],
         ];
     }

@@ -7,6 +7,7 @@ namespace App\Enablement\Http\Controllers;
 use App\Enablement\Actions\UpdateLoanDetails;
 use App\Enablement\Data\Responses\FundingInsuranceData;
 use App\Enablement\Data\Responses\LoanDetailsData;
+use App\Enablement\Data\Responses\PayoutData;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\ApiGroup;
 use App\Enums\LoanTerm;
@@ -16,7 +17,6 @@ use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
 use App\OpenApi\Attributes;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
 
 class UpdateLoanDetailsController
@@ -38,23 +38,26 @@ class UpdateLoanDetailsController
 
         return LoanDetailsData::fromLoan(
             $updateLoanDetails(
+                requiredLoanAmount: Money::make(
+                    $isSecured
+                        ? $application->loan->actual_required_loan_amount
+                        : $request->input('requiredLoanAmount')
+                ),
                 loan: $application->loan,
                 lender: $request->input('lender'),
                 loanReference: $request->input('loanReference'),
-                loanTerm: LoanTerm::tryFromNull($request->input('loanTerm')),
+                loanTerm: LoanTerm::tryFrom($request->integer('loanTerm')),
                 balloon: $isSecured ? Money::make($request->input('balloon')) : null,
-                loanRate: $request->input('loanRate'),
-                baseRate: $request->input('baseRate'),
+                loanRate: $request->float('loanRate'),
+                baseRate: $request->float('baseRate'),
                 brokerage: Money::make($request->input('brokerage')),
                 paymentFrequency: Frequency::tryFromNull($request->input('paymentFrequency')),
                 paymentTerms: $isSecured ? PaymentTerm::tryFrom($request->input('paymentTerms')) : null,
                 monthlyRepayment: Money::make($request->input('monthlyRepayment')),
                 monthlyAccountFees: Money::make($request->input('monthlyAccountFees')),
-                saleType: $isSecured ? SaleType::tryFrom($request->input('saleType')) : null,
+                saleType: $isSecured ? SaleType::tryFrom($request->input('feeRequirements.saleType')) : null,
                 fundingInsurance: FundingInsuranceData::fromUpdateLoanDetailsRequest($request),
-                payoutQuote: Money::make($request->input('payoutQuote')),
-                payoutQuoteExpiry: Date::parse($request->date('payoutQuoteExpiry')),
-                actualPayoutAmount: Money::make($request->input('actualPayoutAmount')),
+                payout: PayoutData::fromUpdateLoanDetailsRequest($request),
                 lenderNotes: $request->input('lenderNotes'),
             )
         );

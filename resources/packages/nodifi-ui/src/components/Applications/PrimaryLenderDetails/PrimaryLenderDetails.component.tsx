@@ -1,24 +1,22 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
+import { EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
 import { booleanToYesNoString } from '@/utils';
 import { Divider, Stack, Typography } from '@mui/material';
-import { useMemo } from 'react';
 
 export interface PrimaryLenderDetailsProps {
-  loan: App.Data.Applications.LoanData;
+  isSecured: boolean;
+  lenderDetails: App.Enablement.Data.Responses.LenderDetailsData;
 }
-export const PrimaryLenderDetails = ({ loan }: PrimaryLenderDetailsProps) => {
-  const isSecured = useMemo(() => loan.loanType !== 'Unsecured', [loan.loanType]);
-  const isPersonal = useMemo(() => !loan.financeForBusiness && !isSecured, [loan.financeForBusiness, isSecured]);
-
+export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLenderDetailsProps) => {
   return (
     <Stack spacing={2}>
       <Typography variant={'h5'}>Primary Lender</Typography>
 
       <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 4, md: 3, lg: 2 }}>
-        {loan.lender && (
+        {lenderDetails.lender && (
           <Logo
-            src={LenderLogosFromSlug[loan.lender.slug] ?? ''}
+            src={LenderLogosFromSlug[lenderDetails.lender.slug] ?? ''}
             alt={'Primary Lender Logo'}
             width={'100%'}
             maxWidth={100}
@@ -26,56 +24,64 @@ export const PrimaryLenderDetails = ({ loan }: PrimaryLenderDetailsProps) => {
           />
         )}
 
-        <KeyValue keyText={'Lender'} valueText={loan.lender?.name} />
+        <KeyValue keyText={'Lender'} valueText={lenderDetails.lender?.name} />
 
-        <KeyValue keyText={'Required Amount'} valueText={loan.requiredLoanAmount.currency} />
+        <KeyValue keyText={'Required Amount'} valueText={lenderDetails.requiredAmount.currency} />
 
-        <KeyValue keyText={'Total Amount Financed'} valueText={loan.actualTotalAmountFinanced.currency} />
+        <KeyValue keyText={'Total Amount Financed'} valueText={lenderDetails.totalAmountFinanced.currency} />
 
         <LayoutGridItem xs={12} sm={6} md={4}>
-          <KeyValue keyText={'Regular Monthly Payment (inc AKF)'} valueText={loan.actualMonthlyPayments.currency} />
+          <KeyValue keyText={'Regular Monthly Payment (inc AKF)'} valueText={lenderDetails.monthlyRepayment.currency} />
         </LayoutGridItem>
       </LayoutGrid>
 
       <Divider />
 
       <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 4, md: 3, lg: 2 }}>
-        <KeyValue keyText={'Lender Risk Tier'} valueText={loan.lender?.name} />
+        {/* POST MVP => <KeyValue keyText={'Lender Risk Tier'} valueText={lenderDetails.lender?.name} /> */}
 
-        <KeyValue keyText={'Loan Reference'} valueText={loan.lenderReference} />
+        <KeyValue keyText={'Loan Reference'} valueText={lenderDetails.loanReference} />
 
-        <KeyValue keyText={'Finance for Business Purposes'} valueText={booleanToYesNoString(loan.financeForBusiness)} />
+        <KeyValue
+          keyText={'Finance for Business Purposes'}
+          valueText={booleanToYesNoString(lenderDetails.financeForBusinessPurpose)}
+        />
 
-        <KeyValue keyText={'Loan Product'} valueText={loan.saleType} />
+        <KeyValue keyText={'Loan Product'} valueText={lenderDetails.loanProduct} />
 
-        <KeyValue keyText={'Loan Type'} valueText={loan.loanType} />
+        <KeyValue keyText={'Loan Type'} valueText={lenderDetails.loanType} />
 
-        {isPersonal && <KeyValue keyText={'Personal Loan Reason'} valueText={loan.personalLoanReason} />}
+        {lenderDetails.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan && (
+          <KeyValue keyText={'Personal Loan Reason'} valueText={lenderDetails.personalLoanReason} />
+        )}
 
-        <KeyValue keyText={'Loan Term'} valueText={loan.actualTermMonths} />
+        <KeyValue keyText={'Loan Term'} valueText={lenderDetails.loanTerm} />
 
-        {isSecured && <KeyValue keyText={'Balloon'} valueText={loan.actualBalloon.currency} />}
+        {isSecured && <KeyValue keyText={'Balloon'} valueText={lenderDetails.balloon?.currency} />}
 
-        <KeyValue keyText={'Loan Rate'} valueText={loan.actualLenderRebate.currency} />
+        <KeyValue keyText={'Loan Rate'} valueText={`${lenderDetails.loanRate} %`} />
 
-        <KeyValue keyText={'Base Rate'} valueText={loan.actualBaseRate} />
+        <KeyValue keyText={'Base Rate'} valueText={`${lenderDetails.baseRate} %`} />
 
-        <KeyValue keyText={'Brokerage Inc GST'} valueText={loan.actualBrokerCommission.currency} />
+        <KeyValue keyText={'Brokerage Inc GST'} valueText={lenderDetails.brokerageIncGst.currency} />
 
-        <KeyValue keyText={'Brokerage Financed'} valueText={loan.actualBrokerFee.currency} />
+        <KeyValue keyText={'Brokerage Financed'} valueText={lenderDetails.brokerageFinanced.currency} />
 
-        <KeyValue keyText={'Payment Frequency'} valueText={loan.actualPaymentFrequency} />
+        <KeyValue keyText={'Payment Frequency'} valueText={lenderDetails.paymentFrequency} />
 
-        {isSecured && <KeyValue keyText={'Payment Terms'} valueText={loan.actualPaymentTerms} />}
+        {isSecured && <KeyValue keyText={'Payment Terms'} valueText={lenderDetails.paymentTerms} />}
 
         <LayoutGridItem xs={12} sm={6} md={4}>
-          <KeyValue keyText={'Monthly Account Keeping Fees (AKF)'} valueText={loan.actualAccountFee.currency} />
+          <KeyValue
+            keyText={'Monthly Account Keeping Fees (AKF)'}
+            valueText={lenderDetails.monthlyAccountKeepingFee.currency}
+          />
         </LayoutGridItem>
       </LayoutGrid>
 
       <Divider />
 
-      <KeyValue keyText={'Total Commission'} valueText={loan.totalCommissions.currency} />
+      <KeyValue keyText={'Total Commission'} valueText={lenderDetails.totalCommission.currency} />
     </Stack>
   );
 };

@@ -3,6 +3,7 @@ import {
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesApplicationType,
+  NodifiEnumValuesPaymentTerm,
   NodifiEnumValuesSaleType,
   TypeOfEnablementEnumsIndividualDetailsStatus,
   TypeOfNodifiEnumValuesApplicationType,
@@ -160,5 +161,16 @@ export const SaleTypeOptions = [
   {
     label: NodifiEnumValuesSaleType.Variation,
     value: NodifiEnumValuesSaleType.Variation,
+  },
+] as const;
+
+export const PaymentTermOptions = [
+  {
+    label: NodifiEnumValuesPaymentTerm.InAdvance,
+    value: NodifiEnumValuesPaymentTerm.InAdvance,
+  },
+  {
+    label: NodifiEnumValuesPaymentTerm.InArrears,
+    value: NodifiEnumValuesPaymentTerm.InArrears,
   },
 ] as const;

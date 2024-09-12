@@ -1,5 +1,4 @@
-import { FundingPositionTables, PageContainer } from '@/components';
-import { LoanDataFactory } from '@/utils/Factories';
+import { CommercialAssetLoanDetails, FundingPositionTables, PageContainer } from '@/components';
 import type { StoryObj } from '@storybook/react';
 
 const meta = {
@@ -9,7 +8,7 @@ const meta = {
     () => {
       return (
         <PageContainer disableGutters={false}>
-          <FundingPositionTables loan={LoanDataFactory.create()} />
+          <FundingPositionTables loan={CommercialAssetLoanDetails} />
         </PageContainer>
       );
     },
@@ -30,6 +29,6 @@ export default meta;
 
 export const Default: Story = {
   args: {
-    loan: LoanDataFactory.create(),
+    loan: CommercialAssetLoanDetails,
   },
 };

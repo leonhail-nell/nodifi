@@ -15,6 +15,10 @@ class PurchaseObserver
 
     public function saved(Purchase $purchase): void
     {
+        if ($purchase->application?->loan?->isUnsecured()) {
+            return;
+        }
+
         $purchase->application?->loan?->update([
             'actual_required_loan_amount' => $purchase->application->purchases()->sum('required_loan_amount'),
         ]);

@@ -40,13 +40,14 @@ class LenderDetailsData extends Data
         public ?PaymentTerm $paymentTerms,
         public Money $monthlyAccountKeepingFee,
         public Money $totalCommission,
+        public ?string $lenderNotes,
     ) {}
 
     public static function fromLoan(Loan $loan): self
     {
         return new self(
             lender: LenderData::tryFrom($loan->actualLender),
-            requiredAmount: Money::make($loan->requested_required_loan_amount),
+            requiredAmount: Money::make($loan->actual_required_loan_amount),
             totalAmountFinanced: Money::make($loan->actual_total_amount_financed),
             monthlyRepayment: Money::make($loan->actual_monthly_payments),
             loanReference: $loan->actual_lender_reference,
@@ -70,6 +71,7 @@ class LenderDetailsData extends Data
                 : null,
             monthlyAccountKeepingFee: Money::make($loan->actual_account_fee),
             totalCommission: Money::make($loan->actual_broker_commission_inc_gst),
+            lenderNotes: $loan->submission_comments,
         );
     }
 }

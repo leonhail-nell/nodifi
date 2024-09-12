@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enablement\Data\Responses;
+
+use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
+use App\Models\Application\Loan;
+use App\Nodifi\Money\Money;
+use Carbon\CarbonInterface;
+use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+class PayoutData extends Data
+{
+    public function __construct(
+        public Money $payoutQuote,
+        public Money $actualPayoutAmount,
+        public ?CarbonInterface $payoutExpiry,
+    ) {}
+
+    public static function fromLoan(Loan $loan): self
+    {
+        return new self(
+            actualPayoutAmount: Money::make($loan->actual_payout_amount),
+            payoutQuote: Money::make($loan->payout_quote),
+            payoutExpiry: $loan->payout_expiry,
+        );
+    }
+
+    public static function fromUpdateLoanDetailsRequest(UpdateLoanDetailsRequest $request): self
+    {
+        return new self(
+            actualPayoutAmount: Money::make($request->input('payout.actualPayoutAmount')),
+            payoutQuote: Money::make($request->input('payout.payoutQuote')),
+            payoutExpiry: $request->date('payout.payoutQuoteExpiry'),
+        );
+    }
+}

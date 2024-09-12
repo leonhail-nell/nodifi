@@ -1,16 +1,17 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
-import { frequencyOptions, termOptions } from '@/constants';
+import { PaymentTermOptions, frequencyOptions, termOptions } from '@/constants';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
 import { Autocomplete, Stack, TextField } from '@mui/material';
 import { Control, Controller, UseFormRegister, useFormState } from 'react-hook-form';
 
 type LenderLoanDetailsProps = {
   control: Control<EditLoanSpecificDetailsSchemaType>;
+  isSecured: boolean;
   lenders?: App.Data.LenderData[];
   register: UseFormRegister<EditLoanSpecificDetailsSchemaType>;
 };
 
-export const LenderLoanDetails = ({ control, lenders, register }: LenderLoanDetailsProps) => {
+export const LenderLoanDetails = ({ control, lenders, register, isSecured }: LenderLoanDetailsProps) => {
   const { errors } = useFormState({ control });
 
   return (
@@ -29,11 +30,11 @@ export const LenderLoanDetails = ({ control, lenders, register }: LenderLoanDeta
                 <Autocomplete
                   id={id}
                   onChange={(_, data) => {
-                    onChange(data?.id ?? null);
+                    onChange(data?.id?.toString() ?? null);
                   }}
-                  disableClearable
-                  value={lenders?.find((lender) => `${lender.id}` === value)}
-                  isOptionEqualToValue={(option, value) => option.id === value.id}
+                  getOptionLabel={(option) => option.name}
+                  value={lenders?.find((lender) => String(lender.id) === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.id === value?.id}
                   options={lenders ?? []}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
@@ -65,9 +66,8 @@ export const LenderLoanDetails = ({ control, lenders, register }: LenderLoanDeta
                   onChange={(_, data) => {
                     onChange(data?.value ?? null);
                   }}
-                  disableClearable
-                  value={termOptions?.find((option) => option.value === value)}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  value={termOptions.find((o) => o.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value?.value}
                   options={termOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
@@ -76,22 +76,24 @@ export const LenderLoanDetails = ({ control, lenders, register }: LenderLoanDeta
           )}
         />
 
-        <FieldWrapper
-          fieldId={'balloon'}
-          label={'Balloon'}
-          error={!!errors.balloon}
-          errorMessage={errors.balloon?.message}
-          renderField={(error, id) => (
-            <CurrencyField
-              id={id}
-              control={control}
-              name={'balloon'}
-              error={error}
-              decimalScale={2}
-              placeholder={'0.00'}
-            />
-          )}
-        />
+        {isSecured && (
+          <FieldWrapper
+            fieldId={'balloon'}
+            label={'Balloon'}
+            error={!!errors.balloon}
+            errorMessage={errors.balloon?.message}
+            renderField={(error, id) => (
+              <CurrencyField
+                id={id}
+                control={control}
+                name={'balloon'}
+                error={error}
+                decimalScale={2}
+                placeholder={'0.00'}
+              />
+            )}
+          />
+        )}
 
         <FieldWrapper
           fieldId={'loanRate'}
@@ -139,11 +141,10 @@ export const LenderLoanDetails = ({ control, lenders, register }: LenderLoanDeta
                 <Autocomplete
                   id={id}
                   onChange={(_, data) => {
-                    onChange(data.value ?? null);
+                    onChange(data?.value ?? null);
                   }}
-                  disableClearable
-                  value={frequencyOptions.find((option) => option.value === value)}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  value={frequencyOptions.find((option) => option.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value?.value}
                   options={frequencyOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
@@ -152,31 +153,32 @@ export const LenderLoanDetails = ({ control, lenders, register }: LenderLoanDeta
           )}
         />
 
-        <FieldWrapper
-          fieldId={'paymentTerms'}
-          label={'Payment Terms'}
-          error={!!errors.paymentTerms}
-          errorMessage={errors.paymentTerms?.message}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'paymentTerms'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  onChange={(_, data) => {
-                    onChange(data?.value ?? null);
-                  }}
-                  disableClearable
-                  value={termOptions?.find((option) => option.value === value)}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={termOptions}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
-            />
-          )}
-        />
+        {isSecured && (
+          <FieldWrapper
+            fieldId={'paymentTerms'}
+            label={'Payment Terms'}
+            error={!!errors.paymentTerms}
+            errorMessage={errors.paymentTerms?.message}
+            renderField={(error, id) => (
+              <Controller
+                control={control}
+                name={'paymentTerms'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id={id}
+                    onChange={(_, data) => {
+                      onChange(data?.value ?? null);
+                    }}
+                    value={PaymentTermOptions?.find((option) => option.value === value) ?? null}
+                    isOptionEqualToValue={(option, value) => option.value === value?.value}
+                    options={PaymentTermOptions}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+        )}
 
         <FieldWrapper
           fieldId={'monthlyAccountFees'}

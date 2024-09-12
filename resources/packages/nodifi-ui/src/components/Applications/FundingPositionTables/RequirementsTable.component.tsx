@@ -2,10 +2,10 @@ import { StyledTableRow } from '@/components';
 import { Table, TableBody, TableCell, TableContainer, TableHead } from '@mui/material';
 
 interface RequirementsTableProps {
-  loan: App.Data.Applications.LoanData;
+  fundingRequirements: App.Enablement.Data.Responses.FundingRequirementsData;
 }
 
-export const RequirementsTable = ({ loan }: RequirementsTableProps) => {
+export const RequirementsTable = ({ fundingRequirements }: RequirementsTableProps) => {
   return (
     <TableContainer>
       <Table>
@@ -18,27 +18,27 @@ export const RequirementsTable = ({ loan }: RequirementsTableProps) => {
         <TableBody>
           <StyledTableRow noCursor noHover>
             <TableCell>Sale Type</TableCell>
-            <TableCell align={'right'}>{loan.saleType}</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.saleType}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell>Purchase Price</TableCell>
-            <TableCell align={'right'}>{loan.purchasePrice.currency}</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.purchasePrice.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell>Deposit</TableCell>
-            <TableCell align={'right'}>{loan.cashDeposit.currency}</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.deposit.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell>Trade in Amount</TableCell>
-            <TableCell align={'right'}>{loan.tradeInAmount.currency}</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.tradeInAmount.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell>Payout Amount</TableCell>
-            <TableCell align={'right'}>{loan.payoutAmount.currency}</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.payoutAmount.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell>Required Loan Amount</TableCell>
-            <TableCell align={'right'}>{loan.requiredLoanAmount.currency}</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.requiredLoanAmount.currency}</TableCell>
           </StyledTableRow>
         </TableBody>
       </Table>

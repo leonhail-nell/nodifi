@@ -5,17 +5,18 @@ declare(strict_types=1);
 namespace App\Enablement\Actions;
 
 use App\Enablement\Data\Responses\FundingInsuranceData;
+use App\Enablement\Data\Responses\PayoutData;
 use App\Enums\LoanTerm;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
-use Carbon\CarbonInterface;
 
 class UpdateLoanDetails
 {
     public function __invoke(
+        Money $requiredLoanAmount,
         Loan $loan,
         ?string $lender,
         ?string $loanReference,
@@ -30,12 +31,11 @@ class UpdateLoanDetails
         Money $monthlyAccountFees,
         ?SaleType $saleType,
         ?FundingInsuranceData $fundingInsurance,
-        Money $payoutQuote,
-        ?CarbonInterface $payoutQuoteExpiry,
-        Money $actualPayoutAmount,
+        ?PayoutData $payout,
         ?string $lenderNotes,
     ): Loan {
-        $requestData = [
+        $loan->forceFill([
+            'actual_required_loan_amount' => $requiredLoanAmount->toDecimal(),
             'actual_lender_id' => $lender,
             'actual_lender_reference' => $loanReference,
             'actual_term_months' => $loanTerm?->value,
@@ -59,13 +59,11 @@ class UpdateLoanDetails
             'ppsr_fee_financed' => $fundingInsurance->ppsrFeeFinanced,
             'actual_other_bank_fees' => $fundingInsurance->otherBankFees->toDecimal(),
             'other_bank_fees_financed' => $fundingInsurance->otherBankFeesFinanced,
-            'payout_quote' => $payoutQuote->toDecimal(),
-            'payout_expiry' => $payoutQuoteExpiry,
-            'actual_payout_amount' => $actualPayoutAmount->toDecimal(),
+            'payout_quote' => $payout?->payoutQuote->toDecimal(),
+            'payout_expiry' => $payout?->payoutExpiry,
+            'actual_payout_amount' => $payout?->actualPayoutAmount->toDecimal(),
             'submission_comments' => $lenderNotes,
-        ];
-
-        $loan->forceFill(collect($requestData)->reject(fn ($data) => is_null($data))->toArray())->save();
+        ])->save();
 
         return $loan->fresh();
     }
