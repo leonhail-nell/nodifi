@@ -9,6 +9,7 @@ use App\Nova\Resource;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Laravel\Nova\Panel;
 
 class UserSetting extends Resource
 {
@@ -46,6 +47,11 @@ class UserSetting extends Resource
     public function fields(NovaRequest $request): array
     {
         return [
+            Panel::make('Introducer', [
+                Boolean::make('Introducer'),
+                Boolean::make('Introducer Support'),
+            ])->help('Setting/not setting these fields will cause other fields to set/not set automatically on updating.'),
+
             Boolean::make('Enabled', 'b2b')->help('User has access to the platform'),
             Boolean::make('Bid', 'bid')->help('Is the user subject to best interest duty?'),
             Boolean::make('Assister', 'assister')->help('User is an assister'),
