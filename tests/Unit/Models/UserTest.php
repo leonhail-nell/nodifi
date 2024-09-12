@@ -153,6 +153,7 @@ it('correctly returns whether a user has Nodifi access', function (
     expect($user->isNodifiUser())->toBe($expected);
 })->with([
     'No Default Group' => [null, true],
+    'No Platform set' => [fn () => Group::factory()->create(['platform' => null]), true],
     'Group with Nodifi access' => [fn () => Group::factory()->create(['platform' => Platform::Nodifi]), true],
     'Group with Afx access' => [fn () => Group::factory()->create(['platform' => Platform::Afx]), false],
 ]);
@@ -170,6 +171,7 @@ it('correctly returns whether a user has Afx access', function (
     expect($user->isAfxUser())->toBe($expected);
 })->with([
     'No Default Group' => [null, true],
+    'No Platform set' => [fn () => Group::factory()->create(['platform' => null]), true],
     'Group with Nodifi access' => [fn () => Group::factory()->create(['platform' => Platform::Nodifi]), false],
     'Group with Afx access' => [fn () => Group::factory()->create(['platform' => Platform::Afx]), true],
 ]);

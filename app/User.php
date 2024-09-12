@@ -473,11 +473,11 @@ class User extends Authenticatable implements LodataReadonly
 
     public function isAfxUser(): bool
     {
-        return is_null($this->defaultGroup) || $this->defaultGroup->platform === Platform::Afx;
+        return is_null($this->defaultGroup?->platform) || $this->defaultGroup->platform === Platform::Afx;
     }
 
     public function isNodifiUser(): bool
     {
-        return is_null($this->defaultGroup) || $this->defaultGroup->platform === Platform::Nodifi;
+        return is_null($this->defaultGroup?->platform) || $this->defaultGroup->platform === Platform::Nodifi;
     }
 }
