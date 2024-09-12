@@ -1,8 +1,11 @@
-import { AgreementStatusChip, KeyValue, LayoutGrid, PageLoader } from '@/components';
-import { useGetReferralHubs } from '@/hooks';
+import { AgreementStatusChip, KeyValue, LayoutGrid, PageLoader, ReferralHubSearchFilter } from '@/components';
+import { ReferralHubDefaultFilter } from '@/constants';
+import { useDebounce, useGetReferralHubs } from '@/hooks';
+import { TypeofReferralHubFilter } from '@/types';
 import { TypeOfEnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
 import { Box, Card, CardProps, Stack, Typography, alpha, styled } from '@mui/material';
 import { marked } from 'marked';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 interface ReferralHubNavigationCardProps {
@@ -82,26 +85,38 @@ export const ReferralHubNavigationCard = ({
 };
 
 export const ReferralHubsMarketplaceList = () => {
-  const { items, isFetching, isSuccess } = useGetReferralHubs({ perPage: 6 });
+  const [filter, setFilter] = useState<TypeofReferralHubFilter>(ReferralHubDefaultFilter);
 
-  if (isFetching) {
-    return <PageLoader isLoading />;
-  }
+  const debouncedFilterState = useDebounce(filter, 500);
+
+  const { items, isFetching, isSuccess } = useGetReferralHubs({
+    ...debouncedFilterState,
+    perPage: 10,
+  });
 
   return (
-    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
-      {isSuccess &&
-        items.map((referralHub) => (
-          <Link key={`referralHub-${referralHub.id}`} to={`${referralHub.id}`}>
-            <ReferralHubNavigationCard
-              name={referralHub.name}
-              logo={referralHub.logoPath || ''}
-              description={referralHub.description}
-              agreementStatus={referralHub.agreementStatus}
-              fees={referralHub.fees}
-            />
-          </Link>
-        ))}
-    </LayoutGrid>
+    <Stack spacing={2}>
+      <PageLoader isLoading={isFetching} />
+
+      <ReferralHubSearchFilter filter={filter} onChange={(filter) => setFilter(filter)} />
+
+      <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
+        {isSuccess && items.length ? (
+          items.map((referralHub) => (
+            <Link key={`referralHub-${referralHub.id}`} to={`${referralHub.id}`}>
+              <ReferralHubNavigationCard
+                name={referralHub.name}
+                logo={referralHub.logoPath || ''}
+                description={referralHub.description}
+                agreementStatus={referralHub.agreementStatus}
+                fees={referralHub.fees}
+              />
+            </Link>
+          ))
+        ) : (
+          <Typography>No Records Found</Typography>
+        )}
+      </LayoutGrid>
+    </Stack>
   );
 };

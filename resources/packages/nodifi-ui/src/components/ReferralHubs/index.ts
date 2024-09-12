@@ -4,5 +4,7 @@ export * from './AgreementStatusChip.component';
 export * from './AgreementUpdateDialog.component';
 export * from './ReferralHubAvailabilitySelector.component';
 export * from './ReferralHubFees.component';
+export * from './ReferralHubSearchFilter.component';
 export * from './ReferralHubsMarketplaceList.component';
+export * from './ReferralTypesActionButton.component';
 export * from './SendForApprovalDialog.component';

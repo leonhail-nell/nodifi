@@ -16,6 +16,7 @@ export * from './KeyValue';
 export * from './LayoutGrid';
 export * from './Logo';
 export * from './MasterScaleRange';
+export * from './MenuToggleButton';
 export * from './Motion';
 export * from './NavigationBack';
 export * from './NavigationItem';

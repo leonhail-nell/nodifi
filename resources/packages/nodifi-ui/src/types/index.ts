@@ -15,6 +15,7 @@ export * from './logos';
 export * from './providers';
 export * from './quotes';
 export * from './references';
+export * from './referralHub';
 export * from './roleTree';
 export * from './securities';
 export * from './staff';
