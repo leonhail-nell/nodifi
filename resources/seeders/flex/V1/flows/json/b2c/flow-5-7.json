@@ -316,7 +316,7 @@
                 },
                 {
                   "component": {
-                    "name": "QuoteResult2"
+                    "name": "QuoteResult6"
                   },
                   "subscriptions": [
                     "Stepable"
