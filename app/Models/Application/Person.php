@@ -770,9 +770,10 @@ class Person extends Model implements FamResource, Nameable
     {
         return Attribute::make(
             get: fn () => match (true) {
+                $this->privacyDisclosure?->isExpiring() => IndividualDetailsStatus::Expired,
                 $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
-                default => IndividualDetailsStatus::NotSent
+                default => IndividualDetailsStatus::NotSigned
             }
         );
     }

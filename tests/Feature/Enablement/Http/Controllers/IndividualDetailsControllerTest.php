@@ -69,6 +69,28 @@ it('displays the correct status when the privacy disclosure and credit guide has
         });
 });
 
+it('displays the correct status when the privacy disclosure and credit guide has been expired', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->make([
+            'expires_at' => '2023-08-07',
+        ])
+    );
+
+    getJson(route('api.v2.applications.enablement.individual-details', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(function ($response) {
+            $jsonResponse = $response->json();
+            expect($jsonResponse[0])
+                ->privacyStatement->toBe('Expired');
+        });
+});
+
 it('shows cppd and hides bid if the application is non bid', function () {
     $actor = $this->resolveActor('user');
     $actor->userSetting->update([
@@ -170,7 +192,7 @@ it('shows credit guide if the application is consumer', function () {
         ->tap(function ($response) {
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
-                ->privacyStatement->toBe('Not Sent')
+                ->privacyStatement->toBe('Not Signed')
                 ->creditGuide->toBe('Not Sent');
         });
 });
@@ -186,7 +208,7 @@ it('hides credit guide if the application is commercial', function () {
         ->tap(function ($response) {
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
-                ->privacyStatement->toBe('Not Sent')
+                ->privacyStatement->toBe('Not Signed')
                 ->creditGuide->toBe(null);
         });
 });

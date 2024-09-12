@@ -86,7 +86,7 @@ class PrivacyDisclosure extends Model implements FamResource
     public function isExpiring(): bool
     {
         return $this->status === PrivacyDisclosureStatus::Current
-            && $this->expires_at->lt(Date::today());
+            && $this->expires_at?->lt(Date::today());
     }
 
     public function isSigned(): bool
