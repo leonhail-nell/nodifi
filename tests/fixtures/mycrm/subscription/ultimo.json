@@ -1,0 +1,56 @@
+{
+  "data": {
+    "type": "salesforce-account-provision",
+    "attributes": {
+      "input": {
+        "business": {
+          "partnerRt": "Nodifi Organisation",
+          "inboundPartnerId": "30994",
+          "parentInboundPartnerId": null,
+          "abn": "22222222222",
+          "partnerName": "Ultimo Finance Pty Ltd",
+          "legalBusinessName": "Ultimo Finance Pty Ltd",
+          "registeredName": "Ultimo Finance Pty Ltd",
+          "brandingColor": "#636365",
+          "logoUrl": null,
+          "creditAuthorityNumber": "DEMOCRN",
+          "creditAuthorityType": "Authorised Credit Representative",
+          "licensee": "LMG Broker Services Pty Ltd",
+          "tenancy": null,
+          "bidFlow": false,
+          "rateLock": false,
+          "discountLock": 0,
+          "loanMarket": false,
+          "enterpriseId": null
+        },
+        "user": {
+          "firstName": "John",
+          "middleName": null,
+          "lastName": "Ultimo",
+          "email": "john@ultimo.finance",
+          "phone": null,
+          "preferredName": null,
+          "jobTitle": null,
+          "partnerRefNumber": "8110061",
+          "contractorAbn": null,
+          "acrNumber": "DEMOCRN",
+          "credRepEmployee": "Authorised Credit Rep",
+          "brokerManager": "Chris Sims",
+          "birthDate": null,
+          "tenancy": null,
+          "introducer": true,
+          "support": true,
+          "groupManager": true
+        },
+        "address": {
+          "postCode": "3000",
+          "streetNumber": "35",
+          "streetName": null,
+          "streetType": null,
+          "suburb": "Melbourne",
+          "state": "Victoria"
+        }
+      }
+    }
+  }
+}

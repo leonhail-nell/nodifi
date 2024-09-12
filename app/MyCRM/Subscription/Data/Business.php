@@ -14,7 +14,7 @@ final readonly class Business
         public string $legalBusinessName,
         public string $registeredName,
         public string $brandingColor,
-        public string $logoUrl,
+        public ?string $logoUrl = null,
         public bool $bidFlow = false,
         public bool $rateLock = true,
         public int $discountLock = 0,
