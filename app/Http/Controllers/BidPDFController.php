@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Documents\Actions\BuildBestInterestDutyDocument;
+use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Salesforce\CreditAuthorityType;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\BidPDF;
+use Feature;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use PDF;
@@ -104,7 +106,7 @@ class BidPDFController extends Controller
 
     private static function getFromExternal(string $data, Application $application): array
     {
-        return config('features.document_data_via_mycrm.enabled')
+        return Feature::active(DocumentDataViaMyCRM::class)
             ? self::getFromNodifi($data, $application)
             : self::getFromSalesforce($data, $application);
     }

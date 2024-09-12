@@ -6,15 +6,17 @@ namespace App\Documents\Actions;
 
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\PrivacyDisclosure;
+use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Person;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
+use Feature;
 
 class PrivacyForApplicant
 {
     public function __invoke(Person $person): PrivacyDisclosure
     {
-        return config('features.document_data_via_mycrm.enabled')
+        return Feature::active(DocumentDataViaMyCRM::class)
             ? $this->createWithDataFromNodifi($person)
             : $this->createWithDataFromSalesforce($person);
     }

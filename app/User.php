@@ -448,7 +448,12 @@ class User extends Authenticatable implements LodataReadonly
 
     public function isInternal(): bool
     {
-        return Str::of($this->email)->contains(['@nodifi.com.au', '@positivelendingsolutions.com.au', '@lmg.broker']);
+        return Str::of($this->email)->contains(['@nodifi.com.au', '@positivelendingsolutions.com.au', '@lmg.broker', '@ultimo.finance']);
+    }
+
+    public function isTesting(): bool
+    {
+        return Str::of($this->email)->contains(['@ultimo.finance']);
     }
 
     public function scopeForGroup(Builder $query, int $groupId)

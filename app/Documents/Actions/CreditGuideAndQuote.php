@@ -6,10 +6,12 @@ namespace App\Documents\Actions;
 
 use App\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
+use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Person;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 use App\MyCRM\Connector\MyCRMConnector;
+use Feature;
 use RuntimeException;
 
 class CreditGuideAndQuote
@@ -21,7 +23,7 @@ class CreditGuideAndQuote
             new RuntimeException("Application {$person->application->guid} has loan writer.")
         );
 
-        return config('features.document_data_via_mycrm.enabled')
+        return Feature::active(DocumentDataViaMyCRM::class)
             ? $this->createWithDataFromMyCRM($person)
             : $this->createWithDataFromSalesforce($person);
     }

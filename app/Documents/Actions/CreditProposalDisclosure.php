@@ -8,17 +8,19 @@ use App\Documents\CreditProposalDisclosureDocument;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\MyCRMCreditProposalDisclosureDocument;
 use App\Documents\SalesforceCreditProposalDisclosureDocument;
+use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\CreditProposalDisclosure as CPD;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 use App\MyCRM\Connector\MyCRMConnector;
+use Feature;
 use RuntimeException;
 
 class CreditProposalDisclosure
 {
     public function __invoke(CPD $cpd): CreditProposalDisclosureDocument
     {
-        return config('features.document_data_via_mycrm.enabled')
+        return Feature::active(DocumentDataViaMyCRM::class)
             ? $this->createWithDataFromMyCRM($cpd)
             : $this->createWithDataFromSalesforce($cpd);
     }
