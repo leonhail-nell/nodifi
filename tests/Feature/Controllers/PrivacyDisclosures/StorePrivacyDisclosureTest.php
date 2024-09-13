@@ -364,6 +364,40 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
     }
 
+    /** @test */
+    public function it_can_create_a_privacy_disclosure_with_one_char_first_name()
+    {
+        Queue::fake();
+
+        $person = $this->createPersonWithParts();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson(route('applications.people.privacy-disclosures.store', [
+                $person->application,
+                $person,
+            ]), [
+                'first_name' => 'W',
+                'last_name' => 'atever',
+                'email' => 'w.atever@nodifi.test',
+                'phone' => '0498765432',
+            ])
+            ->assertCreated();
+
+        $this->assertDatabaseHas(PrivacyDisclosure::class, [
+            'application_id' => $person->application_id,
+            'person_id' => $person->id,
+            'status' => PrivacyDisclosureStatus::Current->name,
+            'signed_at' => null,
+        ]);
+
+        $this->assertDatabaseCount(PrivacyDisclosure::class, 1);
+
+        Queue::assertPushed(fn (CreatePrivacyAndCreditGuide $job) => $job->person->is($person));
+        Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
+    }
+
     private function createPersonWithParts(): Person
     {
         $person = Person::factory()->for(Application::factory()->owned())->create();

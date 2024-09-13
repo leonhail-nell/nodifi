@@ -34,7 +34,7 @@ class StorePrivacyDisclosureRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'first_name' => ['required', 'string', 'min:2'],
+            'first_name' => ['required', 'string'],
             'last_name' => ['required', 'string', 'min:2'],
             'email' => ['required', 'email'],
             'phone' => ['required', new AustralianPhone()],
