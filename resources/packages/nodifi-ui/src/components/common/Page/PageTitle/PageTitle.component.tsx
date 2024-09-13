@@ -9,6 +9,7 @@ import {
   IconButton,
   IconButtonProps,
   Stack,
+  Tooltip,
   Typography,
   TypographyProps,
 } from '@mui/material';
@@ -30,6 +31,7 @@ export interface PageTitleProps {
     href?: string;
     download?: string;
     loading?: LoadingButtonProps['loading'];
+    tooltip?: string | null;
   }[];
   subaction?: ReactNode;
   iconButton?: {
@@ -91,22 +93,25 @@ export const PageTitle = ({
             >
               {actions.map((action) => {
                 return (
-                  <LoadingButton
-                    key={action.label}
-                    href={action?.href}
-                    disabled={action.disabled}
-                    data-testid={`page-${action.label.toLocaleLowerCase()}-button`}
-                    component={action?.component ?? 'button'}
-                    variant={action?.variant ?? 'contained'}
-                    color="primary"
-                    download={action?.download}
-                    onClick={action.onClick}
-                    loading={action?.loading}
-                    startIcon={action.icon && <action.icon fontSize="small" />}
-                    endIcon={action.endIcon && <action.endIcon fontSize="small" />}
-                  >
-                    <Typography variant="button">{action.label}</Typography>
-                  </LoadingButton>
+                  <Tooltip title={action?.tooltip} key={action.label} arrow placement={'bottom'}>
+                    <Box>
+                      <LoadingButton
+                        href={action?.href}
+                        disabled={action.disabled}
+                        data-testid={`page-${action.label.toLocaleLowerCase()}-button`}
+                        component={action?.component ?? 'button'}
+                        variant={action?.variant ?? 'contained'}
+                        color="primary"
+                        download={action?.download}
+                        onClick={action.onClick}
+                        loading={action?.loading}
+                        startIcon={action.icon && <action.icon fontSize="small" />}
+                        endIcon={action.endIcon && <action.endIcon fontSize="small" />}
+                      >
+                        <Typography variant="button">{action.label}</Typography>
+                      </LoadingButton>
+                    </Box>
+                  </Tooltip>
                 );
               })}
             </Stack>

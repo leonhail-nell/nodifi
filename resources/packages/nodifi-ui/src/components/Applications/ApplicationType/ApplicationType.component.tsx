@@ -3,10 +3,14 @@ import { Stack, Typography } from '@mui/material';
 import { t } from 'i18next';
 
 export interface ApplicationTypeProps {
-  applicationType: TypeOfNodifiEnumValuesApplicationType;
+  applicationType?: TypeOfNodifiEnumValuesApplicationType | null;
 }
 
 export const ApplicationType = ({ applicationType }: ApplicationTypeProps) => {
+  if (!applicationType) {
+    return <></>;
+  }
+
   return (
     <Stack
       mt={{

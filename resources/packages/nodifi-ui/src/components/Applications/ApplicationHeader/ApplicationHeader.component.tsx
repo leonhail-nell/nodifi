@@ -108,6 +108,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         onClick: handleSubmitToLender,
         disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
         loading: isLenderFlowFetching || isSubmittingToLender,
+        tooltip: lenderFlow?.message,
       },
       {
         label: 'Edit Application',
@@ -141,9 +142,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       <Stack {...rest}>
         <PageTitle
           title={applicationData?.name}
-          subtitle={
-            applicationData?.applicationType && <ApplicationType applicationType={applicationData.applicationType} />
-          }
+          subtitle={<ApplicationType applicationType={applicationData?.applicationType} />}
           actions={applicationActionsMap}
           subaction={
             <ApplicationStatusStage

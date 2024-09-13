@@ -12,12 +12,14 @@ final class LenderFlowData extends Data
 {
     public function __construct(
         public string $flow = '',
+        public string $message = '',
     ) {}
 
-    public static function fromFlow(?string $flow): self
+    public static function fromLenderFlowServiceResponse(array $lenderFlowServiceResponse): self
     {
         return new self(
-            flow: $flow ?? '',
+            flow: $lenderFlowServiceResponse['flow'] ?? '',
+            message: $lenderFlowServiceResponse['message'] ?? '',
         );
     }
 }

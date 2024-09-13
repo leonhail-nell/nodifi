@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
+use App\Enablement\Data\Responses\LenderFlowData;
 use App\Models\Application\Application;
 use App\Nodifi\Services\LenderFlowService;
 use Illuminate\Http\Request;
 
 class GetLenderFlow
 {
-    public function __invoke(Request $request, Application $application): string
+    public function __invoke(Request $request, Application $application): LenderFlowData
     {
         LenderFlowService::$routeName = 'lender-flow';
         LenderFlowService::$request = $request;
@@ -20,6 +21,6 @@ class GetLenderFlow
 
         $lenderFlowService->run();
 
-        return $lenderFlowService->responseData['flow'] ?? '';
+        return LenderFlowData::fromLenderFlowServiceResponse($lenderFlowService->responseData);
     }
 }

@@ -27,9 +27,9 @@ class GetLenderFlowController
     ) {
         Gate::denyIf($application->isClosed());
 
-        return LenderFlowData::fromFlow($getLenderFlow(
+        return $getLenderFlow(
             request: $request,
             application: $application
-        ));
+        );
     }
 }
