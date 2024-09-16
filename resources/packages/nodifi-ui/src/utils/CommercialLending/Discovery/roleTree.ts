@@ -42,11 +42,14 @@ export const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[];
   return { nodes, edges };
 };
 
-export function getNodesAndEdgesFromStructure(structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData): {
+export function getNodesAndEdgesFromStructure(
+  structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData,
+  type: string
+): {
   nodes: Node<NodeData>[];
   edges: Edge[];
 } {
-  return getLayoutedElements({ nodes: getRoleTreeNodes(structure), edges: createNodeEdges(structure) });
+  return getLayoutedElements({ nodes: getRoleTreeNodes(structure, type), edges: createNodeEdges(structure) });
 }
 
 const getPartKindName = (structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) => {
@@ -70,12 +73,15 @@ const getPartKindName = (structure: App.ApplicationForms.RoleTree.Data.Responses
   return structure.kind.name;
 };
 
-export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData): Node<NodeData>[] {
+export function getRoleTreeNodes(
+  structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData,
+  type: string
+): Node<NodeData>[] {
   let nodes: Node<NodeData>[] = [
     {
       id: structure.id,
       position: { x: 0, y: 0 },
-      type: 'roleTreeNode',
+      type,
       data: {
         meta: structure.meta,
         nodeId: structure.id,
@@ -88,6 +94,8 @@ export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.R
         acn: 'acn' in structure.entity ? structure.entity.acn : undefined,
         mobileNumber: 'phone' in structure.entity ? structure.entity.phone : undefined,
         email: 'email' in structure.entity ? structure.entity.email : undefined,
+        privacyStatus: 'privacyStatus' in structure.entity ? structure.entity.privacyStatus : undefined,
+        factFindStatus: 'factFindStatus' in structure.entity ? structure.entity.factFindStatus : undefined,
       },
       draggable: false,
     },
@@ -95,7 +103,7 @@ export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.R
 
   if (structure.children) {
     structure.children.forEach((child) => {
-      nodes = [...nodes, ...getRoleTreeNodes(child)];
+      nodes = [...nodes, ...getRoleTreeNodes(child, type)];
     });
   }
 

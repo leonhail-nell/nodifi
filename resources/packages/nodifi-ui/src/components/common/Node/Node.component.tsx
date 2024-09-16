@@ -1,8 +1,12 @@
 import { NodeData } from '@/types';
-import { NodifiEnumKindsPerson } from '@/types/enums';
+import {
+  EnablementEnumsIndividualDetailsStatus,
+  NodifiEnumKindsPerson,
+  TypeOfEnablementEnumsIndividualDetailsStatus,
+} from '@/types/enums';
 import { NODE_HEIGHT, NODE_WIDTH, formatAbn, formatAcn } from '@/utils';
-import { ChevronLeft, DeleteOutline } from '@mui/icons-material';
-import { IconButton, Stack, Typography, styled } from '@mui/material';
+import { BallotOutlined, ChevronLeft, DeleteOutline, PrivacyTipOutlined } from '@mui/icons-material';
+import { IconButton, Stack, Tooltip, Typography, styled } from '@mui/material';
 import { ReactNode } from 'react';
 
 type Node = {
@@ -14,6 +18,7 @@ type Node = {
   roleTreeNode?: boolean;
   primary?: boolean;
   showBackButton?: boolean;
+  showPrivacyFactFindStatus?: boolean;
   hideDeleteAction?: boolean;
   renderTopHandle?: ReactNode;
   renderBottomHandle?: ReactNode;
@@ -87,14 +92,54 @@ export const NodeCardContent = ({ onClick, children }: { onClick: () => void; ch
   );
 };
 
-export const NodeCardDetails = ({ details }: { details?: string[] }) => {
+export const NodeCardDetails = ({
+  details,
+  privacyStatus,
+  factFindStatus,
+  showPrivacyFactFindStatus,
+}: {
+  details?: string[];
+  privacyStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
+  factFindStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
+  showPrivacyFactFindStatus: boolean;
+}) => {
+  const getIconColorByStatus = (status: TypeOfEnablementEnumsIndividualDetailsStatus) => {
+    switch (status) {
+      case EnablementEnumsIndividualDetailsStatus.Active:
+      case EnablementEnumsIndividualDetailsStatus.Signed:
+        return 'success';
+      case EnablementEnumsIndividualDetailsStatus.Sent:
+        return 'info';
+      case EnablementEnumsIndividualDetailsStatus.Disabled:
+        return 'error';
+      default:
+        return 'secondary';
+    }
+  };
+
   return (
-    <Stack>
-      {details?.map((detail, idx) => (
-        <Typography key={idx} fontSize={10.5} color={'#4C4C4C'}>
-          {detail}
-        </Typography>
-      ))}
+    <Stack spacing={0.5}>
+      <Stack>
+        {details?.map((detail, idx) => (
+          <Typography key={idx} fontSize={10.5} color={'#4C4C4C'}>
+            {detail}
+          </Typography>
+        ))}
+      </Stack>
+      {showPrivacyFactFindStatus && (
+        <Stack direction={'row'} alignItems={'center'} spacing={1}>
+          {privacyStatus && (
+            <Tooltip title={`Privacy - ${factFindStatus}`} placement={'top'}>
+              <PrivacyTipOutlined fontSize={'small'} color={getIconColorByStatus(privacyStatus)} />
+            </Tooltip>
+          )}
+          {factFindStatus && (
+            <Tooltip title={`Fact Find - ${factFindStatus}`} placement={'top'}>
+              <BallotOutlined fontSize={'small'} color={getIconColorByStatus(factFindStatus)} />
+            </Tooltip>
+          )}
+        </Stack>
+      )}
     </Stack>
   );
 };
@@ -125,12 +170,13 @@ export const Node = ({
   onClickDelete,
   fixedWidth = false,
   showBackButton = false,
+  showPrivacyFactFindStatus = false,
   primary = false,
   hideDeleteAction = false,
   roleTreeNode = false,
   data,
 }: Node) => {
-  const { entityName, kindId, kindName, partKindName } = data;
+  const { entityName, kindId, kindName, partKindName, privacyStatus, factFindStatus } = data;
 
   const getNodeDetails = (data: NodeData) => {
     const { kindId, email, mobileNumber, abn, acn } = data;
@@ -178,7 +224,12 @@ export const Node = ({
 
           {partKindName && (
             <Stack direction={'row'} justifyContent={'space-between'} flexGrow={1}>
-              <NodeCardDetails details={getNodeDetails(data)} />
+              <NodeCardDetails
+                details={getNodeDetails(data)}
+                factFindStatus={factFindStatus}
+                privacyStatus={privacyStatus}
+                showPrivacyFactFindStatus={showPrivacyFactFindStatus}
+              />
 
               {!hideDeleteAction && (
                 <IconButton

@@ -1,3 +1,5 @@
+import { TypeOfEnablementEnumsIndividualDetailsStatus } from './enums';
+
 export type NodeData = {
   nodeId: string;
   kindName: string;
@@ -9,6 +11,8 @@ export type NodeData = {
   acn?: string;
   mobileNumber?: string;
   email?: string;
+  privacyStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
+  factFindStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
   meta?: App.Data.PartMetaData;
 };
 

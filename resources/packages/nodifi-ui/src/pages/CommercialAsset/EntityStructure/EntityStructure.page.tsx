@@ -21,6 +21,7 @@ export const EntityStructure = () => {
     return <PageLoader isLoading />;
   }
 
+  // Note: ReactFlowProvider needs to be a parent of RoleTree as per: https://reactflow.dev/learn/troubleshooting#001
   return (
     <ReactFlowProvider>
       <RoleTree data={roleTree} />;

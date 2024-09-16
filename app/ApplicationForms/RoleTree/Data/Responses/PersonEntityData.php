@@ -6,6 +6,7 @@ namespace App\ApplicationForms\RoleTree\Data\Responses;
 
 use App\Data\Data;
 use App\Data\KindData;
+use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Models\Application\Person;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -19,6 +20,8 @@ class PersonEntityData extends Data
         public string $name,
         public string $phone,
         public string $email,
+        public IndividualDetailsStatus $privacyStatus,
+        public IndividualDetailsStatus $factFindStatus,
     ) {}
 
     public static function fromPerson(Person $person): self
@@ -29,7 +32,9 @@ class PersonEntityData extends Data
             parentKind: KindData::from($person->kind->parent),
             name: $person->display_name,
             phone: $person->mobile_phone ?: $person->other_phone ?: '',
-            email: $person->email ?: ''
+            email: $person->email ?: '',
+            privacyStatus: $person->privacy_disclosure_status,
+            factFindStatus: $person->fact_find_status,
         );
     }
 }

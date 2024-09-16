@@ -3,17 +3,22 @@ import { getNodesAndEdgesFromStructure } from '@/utils';
 import { useEffect } from 'react';
 import ReactFlow, { Controls, NodeTypes, useEdgesState, useNodesState, useReactFlow } from 'reactflow';
 import 'reactflow/dist/style.css';
+import { ReadOnlyNode } from './ReadOnlyNode.component';
 import { RoleTreeNode } from './RoleTreeNode.component';
+
+type RoleTreeNode = 'roleTreeNode' | 'readOnlyNode';
 
 interface RoleTreeProps {
   data?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
+  type?: RoleTreeNode;
 }
 
 const nodeTypes: NodeTypes = {
   roleTreeNode: RoleTreeNode,
+  readOnlyNode: ReadOnlyNode,
 };
 
-export const RoleTree = ({ data }: RoleTreeProps) => {
+export const RoleTree = ({ data, type = 'roleTreeNode' }: RoleTreeProps) => {
   const { fitView } = useReactFlow();
   const windowSize = useWindowSize();
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
@@ -25,7 +30,7 @@ export const RoleTree = ({ data }: RoleTreeProps) => {
 
   useEffect(() => {
     if (data) {
-      const { nodes, edges } = getNodesAndEdgesFromStructure(data);
+      const { nodes, edges } = getNodesAndEdgesFromStructure(data, type);
 
       setNodes(nodes);
       setEdges(edges);
@@ -34,7 +39,7 @@ export const RoleTree = ({ data }: RoleTreeProps) => {
 
       return () => clearTimeout(fitViewTimeout);
     }
-  }, [data, setEdges, setNodes, fitView]);
+  }, [data, setEdges, setNodes, fitView, type]);
 
   return (
     <ReactFlow

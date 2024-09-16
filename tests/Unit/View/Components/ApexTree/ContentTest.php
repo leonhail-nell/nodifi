@@ -9,6 +9,7 @@ use App\ApplicationForms\RoleTree\Data\Responses\MetaData;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\ApplicationForms\RoleTree\Data\Responses\PersonEntityData;
 use App\Data\KindData;
+use App\Enablement\Enums\IndividualDetailsStatus;
 use App\View\Components\ApexTree\Content;
 use Spatie\LaravelData\DataCollection;
 use Tests\TestCase;
@@ -50,7 +51,9 @@ describe('apextree content tests', function () {
                 parentKind: new KindData(id: '1-0', name: 'Applicant'),
                 name: 'John Smith',
                 phone: '0400000000',
-                email: 'email@example.com'
+                email: 'email@example.com',
+                privacyStatus: IndividualDetailsStatus::NotSent,
+                factFindStatus: IndividualDetailsStatus::NotSent
             ),
             children: new DataCollection(NodeData::class, []),
             meta: new MetaData(purpose: '', consolidatedGroupName: '', applicationType: null)

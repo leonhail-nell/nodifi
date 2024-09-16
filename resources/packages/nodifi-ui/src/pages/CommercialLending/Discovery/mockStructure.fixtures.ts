@@ -80,6 +80,8 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
                 name: 'Libbie Conroy Kihn',
                 phone: '03-2907-3014',
                 email: 'hirthe.gerson@example.net',
+                privacyStatus: 'Not Sent',
+                factFindStatus: 'Not Sent',
               },
               children: [],
               meta: {
@@ -139,6 +141,8 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
             name: 'Marco Emard Von',
             phone: '5486 9106',
             email: 'davis.arlene@example.org',
+            privacyStatus: 'Not Sent',
+            factFindStatus: 'Not Sent',
           },
           children: [],
           meta: {
@@ -165,6 +169,8 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
             name: 'Fletcher Labadie Lind',
             phone: '+61.2.5743.4873',
             email: 'mmedhurst@example.net',
+            privacyStatus: 'Not Sent',
+            factFindStatus: 'Not Sent',
           },
           children: [],
           meta: {
@@ -197,6 +203,8 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
         name: 'Cecil Cremin Cronin',
         phone: '03-2132-0306',
         email: 'gdickens@example.net',
+        privacyStatus: 'Not Sent',
+        factFindStatus: 'Not Sent',
       },
       children: [],
       meta: {
@@ -251,6 +259,8 @@ export const structure2: App.ApplicationForms.RoleTree.Data.Responses.NodeData =
         name: 'Marco Emard Von',
         phone: '5486 9106',
         email: 'davis.arlene@example.org',
+        privacyStatus: 'Not Sent',
+        factFindStatus: 'Not Sent',
       },
       children: [],
       meta: {
@@ -277,6 +287,8 @@ export const structure2: App.ApplicationForms.RoleTree.Data.Responses.NodeData =
         name: 'Fletcher Labadie Lind',
         phone: '+61.2.5743.4873',
         email: 'mmedhurst@example.net',
+        privacyStatus: 'Not Sent',
+        factFindStatus: 'Not Sent',
       },
       children: [],
       meta: {
@@ -378,6 +390,8 @@ export const roleTree: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData
                     name: 'Libbie Conroy Kihn',
                     phone: '03-2907-3014',
                     email: 'hirthe.gerson@example.net',
+                    privacyStatus: 'Not Sent',
+                    factFindStatus: 'Not Sent',
                   },
                   children: [],
                   meta: {
@@ -437,6 +451,8 @@ export const roleTree: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData
                 name: 'Marco Emard Von',
                 phone: '5486 9106',
                 email: 'davis.arlene@example.org',
+                privacyStatus: 'Not Sent',
+                factFindStatus: 'Not Sent',
               },
               children: [],
               meta: {
@@ -463,6 +479,8 @@ export const roleTree: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData
                 name: 'Fletcher Labadie Lind',
                 phone: '+61.2.5743.4873',
                 email: 'mmedhurst@example.net',
+                privacyStatus: 'Not Sent',
+                factFindStatus: 'Not Sent',
               },
               children: [],
               meta: {
@@ -495,6 +513,8 @@ export const roleTree: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData
             name: 'Cecil Cremin Cronin',
             phone: '03-2132-0306',
             email: 'gdickens@example.net',
+            privacyStatus: 'Not Sent',
+            factFindStatus: 'Not Sent',
           },
           children: [],
           meta: {
@@ -548,6 +568,8 @@ export const roleTree: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData
             name: 'Cecil Cremin Cronin',
             phone: '03-2132-0306',
             email: 'gdickens@example.net',
+            privacyStatus: 'Not Sent',
+            factFindStatus: 'Not Sent',
           },
           children: [],
           meta: {

@@ -28,6 +28,7 @@ export const RoleTree = () => {
     return <PageLoader isLoading={true} />;
   }
 
+  // Note: ReactFlowProvider needs to be a parent of RoleTree as per: https://reactflow.dev/learn/troubleshooting#001
   return (
     <ReactFlowProvider>
       <EditSpvNameDialog

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 describe('getRoleTreeNodes & createNodeEdges', () => {
   it('should create correct nodes', () => {
-    expect(getRoleTreeNodes(structure)).toEqual([
+    expect(getRoleTreeNodes(structure, 'roleTreeNode')).toEqual([
       {
         id: '161600741484507136',
         position: {
@@ -18,6 +18,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           acn: '002249998',
           email: undefined,
           entityName: 'Partner Industries',
+          factFindStatus: undefined,
           mobileNumber: undefined,
           meta: {
             consolidatedGroupName: '',
@@ -27,6 +28,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           kindId: '5-3',
           partKindName: 'Primary Entity',
           partKindId: '3-2',
+          privacyStatus: undefined,
         },
         draggable: false,
       },
@@ -43,6 +45,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           acn: '000500005',
           email: undefined,
           entityName: 'Cleta Glover',
+          factFindStatus: undefined,
           mobileNumber: undefined,
           meta: {
             consolidatedGroupName: '',
@@ -52,6 +55,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           kindId: '5-4',
           partKindName: 'Partner',
           partKindId: '3-7',
+          privacyStatus: undefined,
         },
         draggable: false,
       },
@@ -68,6 +72,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           acn: '001000004',
           email: undefined,
           entityName: 'Vandelay Industries',
+          factFindStatus: undefined,
           mobileNumber: undefined,
           meta: {
             consolidatedGroupName: '',
@@ -77,6 +82,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           kindId: '5-2',
           partKindName: 'Partner',
           partKindId: '3-7',
+          privacyStatus: undefined,
         },
         draggable: false,
       },
@@ -93,6 +99,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           acn: undefined,
           entityName: 'Libbie Conroy Kihn',
           email: 'hirthe.gerson@example.net',
+          factFindStatus: 'Not Sent',
           mobileNumber: '03-2907-3014',
           meta: {
             consolidatedGroupName: '',
@@ -102,6 +109,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           kindId: '4-2',
           partKindName: 'Director',
           partKindId: '3-4',
+          privacyStatus: 'Not Sent',
         },
         draggable: false,
       },
@@ -118,6 +126,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           acn: '001000004',
           entityName: 'Evans Pacocha',
           email: undefined,
+          factFindStatus: undefined,
           mobileNumber: undefined,
           meta: {
             consolidatedGroupName: '',
@@ -127,6 +136,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           kindId: '5-4',
           partKindName: 'Partner',
           partKindId: '3-7',
+          privacyStatus: undefined,
         },
         draggable: false,
       },
@@ -143,6 +153,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           acn: undefined,
           entityName: 'Marco Emard Von',
           email: 'davis.arlene@example.org',
+          factFindStatus: 'Not Sent',
           mobileNumber: '5486 9106',
           meta: {
             consolidatedGroupName: '',
@@ -152,6 +163,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           kindId: '4-2',
           partKindName: 'Director',
           partKindId: '3-4',
+          privacyStatus: 'Not Sent',
         },
         draggable: false,
       },
@@ -168,6 +180,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           acn: undefined,
           entityName: 'Fletcher Labadie Lind',
           email: 'mmedhurst@example.net',
+          factFindStatus: 'Not Sent',
           mobileNumber: '+61.2.5743.4873',
           meta: {
             consolidatedGroupName: '',
@@ -177,6 +190,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           kindId: '4-2',
           partKindName: 'Director',
           partKindId: '3-4',
+          privacyStatus: 'Not Sent',
         },
         draggable: false,
       },
@@ -193,6 +207,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           acn: undefined,
           entityName: 'Cecil Cremin Cronin',
           email: 'gdickens@example.net',
+          factFindStatus: 'Not Sent',
           mobileNumber: '03-2132-0306',
           meta: {
             consolidatedGroupName: '',
@@ -202,6 +217,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           kindId: '4-2',
           partKindName: 'Partner',
           partKindId: '3-7',
+          privacyStatus: 'Not Sent',
         },
         draggable: false,
       },
