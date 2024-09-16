@@ -35,10 +35,6 @@ return [
         'enabled' => env('FEATURE_ENFORCE_2FA_ENABLED', false),
     ],
 
-    'enablement_v2' => [
-        'enabled' => env('FEATURE_ENABLEMENT_V2_ENABLED', false),
-    ],
-
     'provision_users_via_nodifi' => [
         'enabled' => env('FEATURE_PROVISION_USERS_VIA_NODIFI', false),
     ],
