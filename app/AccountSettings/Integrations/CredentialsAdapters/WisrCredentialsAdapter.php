@@ -28,8 +28,7 @@ final readonly class WisrCredentialsAdapter implements AdaptsCredentials
                 type: FieldType::Email,
                 label: 'Email',
                 name: 'email',
-                value: '',
-                placeholder: filled($connector) ? '••••••••' : '',
+                isSecured: true,
             ),
         ];
     }

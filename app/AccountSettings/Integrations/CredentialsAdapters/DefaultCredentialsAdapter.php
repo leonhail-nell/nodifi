@@ -25,8 +25,7 @@ readonly class DefaultCredentialsAdapter implements AdaptsCredentials
                 type: FieldType::Password,
                 label: Str::of($field)->replace('-', ' ')->title()->toString(),
                 name: $field,
-                value: '',
-                placeholder: filled($connector) ? '••••••••' : '',
+                isSecured: true,
             ))
             ->all();
     }

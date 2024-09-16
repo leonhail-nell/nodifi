@@ -29,7 +29,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'broker-id',
                 'value' => '',
                 'options' => [],
-                'placeholder' => '',
+                'isSecured' => true,
             ],
             [
                 'type' => 'Password',
@@ -37,7 +37,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'aggregator',
                 'value' => '',
                 'options' => [],
-                'placeholder' => '',
+                'isSecured' => true,
             ],
         ],
     ],
@@ -50,7 +50,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'aggregator-id',
                 'value' => '',
                 'options' => [],
-                'placeholder' => '',
+                'isSecured' => true,
             ],
             [
                 'type' => 'Password',
@@ -58,7 +58,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'broker-id',
                 'value' => '',
                 'options' => [],
-                'placeholder' => '',
+                'isSecured' => true,
             ],
             [
                 'type' => 'Password',
@@ -66,7 +66,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'api-key',
                 'value' => '',
                 'options' => [],
-                'placeholder' => '',
+                'isSecured' => true,
             ],
         ],
     ],
@@ -83,10 +83,7 @@ it('doesnt populates the field values from a connector as they are confidential'
         '',
     ]);
 
-    expect(collect($fields)->pluck('placeholder')->toArray())->toEqualCanonicalizing([
-        '••••••••',
-        '••••••••',
-    ]);
+    expect(collect($fields)->reject->isSecured)->toBeEmpty();
 });
 
 it('handles mismatched connector/connector type gracefully', function () {

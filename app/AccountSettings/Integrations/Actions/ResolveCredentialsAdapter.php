@@ -6,6 +6,7 @@ namespace App\AccountSettings\Integrations\Actions;
 
 use App\AccountSettings\Integrations\Contracts\AdaptsCredentials;
 use App\AccountSettings\Integrations\CredentialsAdapters\DefaultCredentialsAdapter;
+use App\AccountSettings\Integrations\CredentialsAdapters\WestpacCredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\WisrCredentialsAdapter;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Lenders\Integrations\FinanceOne\Credentials\FinanceOne;
@@ -23,6 +24,7 @@ final readonly class ResolveCredentialsAdapter
 {
     public function __construct(
         private WisrCredentialsAdapter $wisrAdapter,
+        private WestpacCredentialsAdapter $westpacAdapter,
         private DefaultCredentialsAdapter $defaultAdapter,
     ) {}
 
@@ -42,7 +44,7 @@ final readonly class ResolveCredentialsAdapter
             MoneyPlace::class => $this->defaultAdapter,
             Money3::class => $this->defaultAdapter,
             FinanceOne::class => $this->defaultAdapter,
-            Westpac::class => $this->defaultAdapter,
+            Westpac::class => $this->westpacAdapter,
             default => throw CredentialsException::noAdapter($class),
         };
     }
