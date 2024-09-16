@@ -3,6 +3,7 @@ import { ReferralHubDefaultFilter } from '@/constants';
 import { useDebounce, useGetReferralHubs } from '@/hooks';
 import { TypeofReferralHubFilter } from '@/types';
 import { TypeOfEnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
+import { MailOutline, Phone } from '@mui/icons-material';
 import { Box, Card, CardProps, Stack, Typography, alpha, styled } from '@mui/material';
 import { marked } from 'marked';
 import { useState } from 'react';
@@ -11,6 +12,8 @@ import { Link } from 'react-router-dom';
 interface ReferralHubNavigationCardProps {
   logo: string;
   name: string;
+  phone: string | null;
+  email: string | null;
   description: string;
   fees: App.ReferralHubs.Data.ReferralFees.ReferralFeeData[];
   agreementStatus?: TypeOfEnumsReferralHubsReferralHubAgreementStatus;
@@ -36,6 +39,8 @@ const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
 export const ReferralHubNavigationCard = ({
   logo,
   name,
+  phone,
+  email,
   description,
   fees,
   agreementStatus,
@@ -72,6 +77,24 @@ export const ReferralHubNavigationCard = ({
               <KeyValue key={`fee-${index}`} keyText={fee.loanType} valueText={fee.description} />
             ))}
           </LayoutGrid>
+          <Stack spacing={1}>
+            {phone && (
+              <Stack direction={'row'} spacing={2} alignItems={'center'}>
+                <Phone fontSize={'small'} />
+                <Typography variant={'small'} color={'text.primary'}>
+                  {phone}
+                </Typography>
+              </Stack>
+            )}
+            {email && (
+              <Stack direction={'row'} spacing={2} alignItems={'center'}>
+                <MailOutline fontSize={'small'} />
+                <Typography variant={'small'} color={'text.primary'}>
+                  {email}
+                </Typography>
+              </Stack>
+            )}
+          </Stack>
           <Typography
             variant={'small'}
             color={(theme) => theme.palette.text.primary}
@@ -110,6 +133,8 @@ export const ReferralHubsMarketplaceList = () => {
                 description={referralHub.description}
                 agreementStatus={referralHub.agreementStatus}
                 fees={referralHub.fees}
+                phone={referralHub.phone}
+                email={referralHub.email}
               />
             </Link>
           ))
