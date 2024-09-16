@@ -6,6 +6,7 @@ use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Application;
 use App\Nodifi\Facades\SalesforceFacade;
 use App\Traits\EmailData;
+use App\User;
 use Exception;
 use Illuminate\Support\Facades\Log;
 
@@ -306,18 +307,41 @@ class SalesforceDataController extends Controller
         ];
     }
 
+    /**
+     * Attempts to locate the correct Relationship record in Levin.
+     *
+     * If the user has a username of the form "<TENANT>.<NUMBER>", then it's likely been provisioned by Levin
+     * and thus can be resolved by using the number at the end of the username.
+     *
+     * For any other type of user (MyCRM or Nodifi Direct Partner) we use the `Partner_Contact_Reference_Number1__c` field.
+     *
+     * This is set by Levin when it receives a subscription payload, the payload can come from either MyCRM directly or
+     * it can be a fake one created by Nodifi when the User is created via Nova.
+     *
+     * @return array|false|mixed
+     */
     public static function fetchBrokerContactById($username)
     {
-        // * strip username then get the Rel Id
-        $id = substr($username, strpos($username, '.') + 1);
-        $relationshipId = 'rel-'.$id;
+        if (config('features.provision_users_via_nodifi.enabled')) {
+            $user = User::firstWhere('username', $username);
+
+            $condition = 'Partner_Contact_Reference_Number1__c='.match (true) {
+                $user->isMyCrmUser() => "'{$user->mycrm_id}'",
+                default => "'{$user->id}'"
+            };
+        } else {
+            // * strip username then get the Rel Id
+            $id = substr($username, strpos($username, '.') + 1);
+            $relationshipId = 'rel-'.$id;
+
+            $condition = "Name='{$relationshipId}'";
+        }
 
         $query_input_data = [
             'object' => 'Relationship__c',
             'fields_list' => self::getBrokerContactFieldList(),
             'conditions' => [
-                //"NV2_Active__c = true",
-                "Name='{$relationshipId}'",
+                $condition,
             ],
         ];
 

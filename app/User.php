@@ -485,4 +485,9 @@ class User extends Authenticatable implements LodataReadonly
     {
         return is_null($this->defaultGroup?->platform) || $this->defaultGroup->platform === Platform::Nodifi;
     }
+
+    public function isMyCrmUser(): bool
+    {
+        return filled($this->mycrm_id);
+    }
 }
