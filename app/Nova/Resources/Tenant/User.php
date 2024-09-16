@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
 use Laravel\Nova\Fields\Avatar;
 use Laravel\Nova\Fields\BelongsToMany;
+use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\ID;
@@ -59,6 +60,10 @@ class User extends Resource
     {
         return [
             ID::make()->sortable(),
+
+            Boolean::make('Active')
+                ->filterable()
+                ->required(),
 
             Avatar::make('Photo')
                 ->store(function (Request $request, $model) {

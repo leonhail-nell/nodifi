@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Observers;
 
 use App\Jobs\Salesforce\SendSubscriptionToLevin;
+use App\Nodifi\Enum\RoleName;
 use App\Observers\UserObserver;
 use App\User;
 use Laravel\Nova\Http\Requests\NovaRequest;
@@ -73,5 +74,9 @@ describe(UserObserver::class, function () {
         $this->user->save();
 
         Queue::assertPushed(SendSubscriptionToLevin::class);
+    });
+
+    it('assigns the `registered` role when the user is created', function () {
+        expect($this->user->hasRole(RoleName::Registered))->toBeTrue();
     });
 });

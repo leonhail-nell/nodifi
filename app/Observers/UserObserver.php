@@ -6,12 +6,21 @@ namespace App\Observers;
 
 use App\Jobs\RevokePassportTokens;
 use App\Jobs\Salesforce\SendSubscriptionToLevin;
+use App\Nodifi\Enum\RoleName;
+use App\Role;
 use App\User;
 use Log;
 use Nova;
 
 class UserObserver
 {
+    public function created(User $user): void
+    {
+        if (! $user->hasRole(RoleName::Registered)) {
+            $user->roles()->attach(Role::where('name', RoleName::Registered->value)->first());
+        }
+    }
+
     public function updated(User $user)
     {
         RevokePassportTokens::dispatchIf(
