@@ -1,4 +1,6 @@
 import {
+  AbnLookupDrawer,
+  AbnLookupDrawerProps,
   CommercialEntityForm,
   PageActions,
   PageContainer,
@@ -7,7 +9,8 @@ import {
   PageLoader,
   PageTitle,
 } from '@/components';
-import { useBusiness, useNode, useUpdateBusiness } from '@/hooks';
+import { Modal } from '@/constants';
+import { useBusiness, useModal, useNode, useUpdateBusiness } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -51,7 +54,9 @@ export const RoleTreeEditBusinessDetails = () => {
     mode: 'onBlur',
     ...(business.isSuccess ? { values: business.data } : {}),
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, setValue } = methods;
+
+  const [open, close] = useModal(Modal.SearchAbnDrawer);
 
   const handleSave = useCallback(() => {
     handleSubmit((data) => {
@@ -74,6 +79,18 @@ export const RoleTreeEditBusinessDetails = () => {
     })();
   }, [application, updateBusiness, handleSubmit, navigate, node, notifications]);
 
+  const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
+    (selected) => {
+      setValue('abn', selected.abn ?? '');
+      setValue('abnRegistrationDate', selected.abnRegistered ? new Date(selected.abnRegistered) : null);
+      setValue('gstRegistrationDate', selected.gstRegistered ? new Date(selected.gstRegistered) : null);
+      setValue('legalEntityName', selected.legalEntityName ?? '');
+      setValue('acn', selected?.acn ?? '');
+      close();
+    },
+    [close, setValue]
+  );
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
@@ -84,9 +101,11 @@ export const RoleTreeEditBusinessDetails = () => {
         <PageLoader isLoading={!!business.isFetching} />
 
         <FormProvider {...methods}>
-          <CommercialEntityForm />
+          <CommercialEntityForm onClickSearch={open} />
         </FormProvider>
       </PageContent>
+
+      <AbnLookupDrawer onSelected={handleSelectAbn} />
 
       <PageActions
         primaryAction={{

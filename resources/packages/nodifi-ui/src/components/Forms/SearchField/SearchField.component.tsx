@@ -6,7 +6,7 @@ import { SearchFieldProps } from './SearchField.types';
 export const SearchField = ({ onSearch, endInputAdornment, ...rest }: SearchFieldProps): ReactElement => {
   const handleSearch = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
-      onSearch(event.target?.value);
+      onSearch?.(event.target?.value);
     },
     [onSearch]
   );

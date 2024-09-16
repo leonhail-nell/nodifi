@@ -13,6 +13,7 @@ import { isEmpty } from 'lodash';
 export * from './parseAbnNameSearchResults';
 
 export interface ParseNameSearchResultsInterface {
+  id: string;
   name: string;
   abn: string;
   type: string;

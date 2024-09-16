@@ -39,4 +39,5 @@ export const Modal = {
   ReferralHubAgreementUpdateDialog: 'referral-hub-agreement-update-dialog',
   TerminateAgreementDialog: 'terminate-agreement-dialog',
   AmortisationCalculatorRepaymentRounding: 'amortisation-calculator-repayment-rounding-dialog',
+  SearchAbnDrawer: 'search-abn-drawer',
 } as const;

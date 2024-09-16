@@ -2,12 +2,18 @@ import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField } f
 import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
 import { CommercialEntitySchemaType } from '@/schemas';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
-import { Autocomplete, TextField } from '@mui/material';
+import { SearchOutlined } from '@mui/icons-material';
+import { Autocomplete, Button, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean }) => {
+type CommercialEntityForm = {
+  onClickSearch?: () => void;
+  isTrust?: boolean;
+};
+
+export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntityForm) => {
   const {
     formState: { errors },
     control,
@@ -62,7 +68,27 @@ export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean })
           error={!!errors.abn}
           errorMessage={errors.abn?.message}
           renderField={(error) => (
-            <MaskedField id={'abn'} control={control} name={'abn'} error={error} format={'## ### ### ###'} />
+            <Stack direction={'row'} spacing={3}>
+              <MaskedField
+                id={'abn'}
+                control={control}
+                name={'abn'}
+                error={error}
+                format={'## ### ### ###'}
+                fullWidth
+              />
+
+              {onClickSearch && (
+                <Button
+                  variant={'light'}
+                  startIcon={<SearchOutlined />}
+                  sx={{ flexBasis: 140, flexShrink: 0 }}
+                  onClick={onClickSearch}
+                >
+                  Search ABN
+                </Button>
+              )}
+            </Stack>
           )}
         />
       </LayoutGridItem>

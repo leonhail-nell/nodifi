@@ -6,7 +6,6 @@ import {
 } from '@/types/enums';
 import {
   AccountBalanceOutlined,
-  AccountTreeOutlined,
   AnalyticsOutlined,
   AttachMoneyOutlined,
   BalanceOutlined,
@@ -128,11 +127,11 @@ export const CommercialAssetEntityNavigationItems = [
     title: 'Expenses',
     icon: ReceiptOutlined,
   },
-  {
-    route: 'relationships',
-    title: 'Relationships',
-    icon: AccountTreeOutlined,
-  },
+  // {
+  //   route: 'relationships',
+  //   title: 'Relationships',
+  //   icon: AccountTreeOutlined,
+  // },
 ];
 
 export const CommercialLendingNodeBusinessNavigationItems = [
@@ -190,7 +189,7 @@ export const NodeNavigationItems = (
     case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
     case NodifiEnumValuesApplicationType.CommercialPartnership:
       return entityParentKindId === NodifiEnumKindsBusiness.Business
-        ? CommercialAssetEntityNavigationItems.filter((item) => !['expenses', 'relationships'].includes(item.route))
+        ? CommercialAssetEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
         : CommercialAssetEntityNavigationItems;
     case NodifiEnumValuesApplicationType.CommercialLending:
       return entityParentKindId === NodifiEnumKindsBusiness.Business

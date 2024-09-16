@@ -73,7 +73,7 @@ describe('parseAbnNameSearchResults function', () => {
         ],
       },
     ];
-    expect(parseAbnNameSearchResults(data)).toEqual([
+    expect(parseAbnNameSearchResults(data)).toMatchObject([
       {
         name: 'Gusikowski - Berge',
         abn: '19 924 040 457 056',

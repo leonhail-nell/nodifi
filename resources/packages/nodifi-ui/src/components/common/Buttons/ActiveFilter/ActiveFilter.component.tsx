@@ -102,6 +102,7 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                   value={data.filterMethod.value}
                   id="ActiveFilterMethodSelect"
                   onChange={(_, value: FilterMethodTypes) => {
+                    if (value === null) return undefined;
                     handleChangeFilterMethod(value);
                   }}
                 >
@@ -170,6 +171,7 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                   exclusive
                   id="ActiveFilterStatusSelect"
                   onChange={(_, value: FilterEnumsAbrEntityStatus) => {
+                    if (value === null) return undefined;
                     onChange({
                       ...data,
                       status: {

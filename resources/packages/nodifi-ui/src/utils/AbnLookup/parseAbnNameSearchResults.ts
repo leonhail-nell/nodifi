@@ -1,7 +1,8 @@
 import { type TypeOfEnumsAbrEntityStatus, type TypeOfEnumsAuState } from '@/types/enums';
-import { formatAbnAcn } from '@/utils';
+import { createId, formatAbnAcn } from '@/utils';
 
 export interface ParseNameSearchResultsInterface {
+  id: string;
   name: string;
   abn: string;
   type: string;
@@ -16,6 +17,7 @@ export const parseAbnNameSearchResults = <T extends App.Nodifi.Abr.Data.SearchRe
   return results?.map((result: T): ParseNameSearchResultsInterface => {
     const { name, type } = getNameValue(result);
     return {
+      id: createId(),
       name: name,
       abn: formatAbnAcn(getKeyValue(result, 'ABN', 'identifierValue')),
       type: type,
