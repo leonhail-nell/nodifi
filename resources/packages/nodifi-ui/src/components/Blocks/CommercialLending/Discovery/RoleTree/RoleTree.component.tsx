@@ -6,11 +6,11 @@ import 'reactflow/dist/style.css';
 import { ReadOnlyNode } from './ReadOnlyNode.component';
 import { RoleTreeNode } from './RoleTreeNode.component';
 
-type RoleTreeNode = 'roleTreeNode' | 'readOnlyNode';
+type RoleTreeNodeType = 'roleTreeNode' | 'readOnlyNode';
 
 interface RoleTreeProps {
   data?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
-  type?: RoleTreeNode;
+  type?: RoleTreeNodeType;
 }
 
 const nodeTypes: NodeTypes = {

@@ -81,4 +81,4 @@ describe(GetRoleTreeController::class, function () {
             ->assertOk()
             ->assertJsonStructure(NodeData::structure());
     });
-})->only();
+});
