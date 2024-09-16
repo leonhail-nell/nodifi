@@ -1,25 +1,32 @@
-import { Typography } from '@mui/material';
+import { Link, List, ListItem, Typography } from '@mui/material';
 
 export const MoneyPlaceSettingsDescription = () => {
   return (
-    <ul>
-      <li>
-        <Typography>
-          Login into your <b>Moneyplace portal</b> with your current username and password
-        </Typography>
-      </li>
-      <li>
-        <Typography>Navigate to your user settings in the top right-hand corner</Typography>
-      </li>
-      <li>
-        <Typography>Select Resources, under My Dashboard</Typography>
-      </li>
-      <li>
-        <Typography>Navigate to your API access code</Typography>
-      </li>
-      <li>
-        <Typography>Copy and paste the code into the credential loader</Typography>
-      </li>
-    </ul>
+    <Typography>
+      <List
+        sx={{
+          listStyleType: 'disc',
+          listStylePosition: 'inside',
+        }}
+        disablePadding
+      >
+        <ListItem disablePadding sx={{ display: 'list-item' }}>
+          Login into your{' '}
+          <Link target="_blank" href="https://moneyplace.com.au/broker/resources">
+            Moneyplace portal
+          </Link>{' '}
+          with your current username and password
+        </ListItem>
+        <ListItem disablePadding sx={{ display: 'list-item' }}>
+          Navigate to your user settings in the top right-hand corner
+        </ListItem>
+        <ListItem disablePadding sx={{ display: 'list-item' }}>
+          Select Resources, under My Dashboard
+        </ListItem>
+        <ListItem disablePadding sx={{ display: 'list-item' }}>
+          Navigate to your API access code
+        </ListItem>
+      </List>
+    </Typography>
   );
 };

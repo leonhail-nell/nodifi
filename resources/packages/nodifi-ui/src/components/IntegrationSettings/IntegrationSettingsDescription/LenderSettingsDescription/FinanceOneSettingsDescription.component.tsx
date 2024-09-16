@@ -2,13 +2,11 @@ import { Box, Stack, Typography } from '@mui/material';
 
 export const FinanceOneSettingsDescription = () => {
   return (
-    <Stack spacing={1}>
-      <Box>
-        <Typography>Your BDM will be able to provide you with your broker ID.</Typography>
-      </Box>
-      <Stack paddingX={2} spacing={2} sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}>
+    <Stack spacing={2}>
+      <Typography>Your BDM will be able to provide you with your broker ID.</Typography>
+      <Stack paddingX={1} spacing={2} sx={(theme) => ({ borderLeft: 3, borderColor: theme.palette.grey[300] })}>
         <Box>
-          <Typography variant={'body2'}>Example Email:</Typography>
+          <Typography fontWeight="fontWeightBold">Example Email:</Typography>
           <Typography>Hi [BDM Name]</Typography>
         </Box>
         <Box>

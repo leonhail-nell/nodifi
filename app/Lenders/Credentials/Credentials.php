@@ -224,19 +224,15 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return json_encode($this->toArray(), $options);
     }
 
-    protected function resolveInteger(array $credentials, string $key): ?int
+    protected function resolveInteger(array $credentials, string $key): string|int|null
     {
         $value = Arr::get($credentials, $key);
 
-        if (! $value) {
-            return null;
-        }
-
-        if (is_numeric($value)) {
-            return (int) $value;
-        }
-
-        return 0;
+        return match (true) {
+            blank($value) => null,
+            is_numeric($value) => (int) $value,
+            default => $value,
+        };
     }
 
     /**

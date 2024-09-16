@@ -26,7 +26,7 @@ class MoneyPlace extends Credentials
     public static function attributes(): array
     {
         return [
-            'broker-code' => 'broker code',
+            'broker-code' => 'API Access Code',
         ];
     }
 

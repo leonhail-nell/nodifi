@@ -47,11 +47,11 @@ class Money3 extends Credentials
     public static function attributes(): array
     {
         return [
-            'broker-id' => 'broker ID',
-            'broker-firstname' => 'broker firstname',
-            'broker-lastname' => 'broker lastname',
-            'company-id' => 'company ID',
-            'company-name' => 'company name',
+            'broker-id' => 'Broker ID',
+            'broker-firstname' => 'Broker First Name',
+            'broker-lastname' => 'Broker Last Name',
+            'company-id' => 'Company ID',
+            'company-name' => 'Company Name',
         ];
     }
 

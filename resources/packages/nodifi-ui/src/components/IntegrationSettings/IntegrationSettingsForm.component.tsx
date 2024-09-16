@@ -59,6 +59,7 @@ export const IntegrationSettingsForm = ({
 
               {field.type === AccountSettingsIntegrationsEnumsFieldType.Select && (
                 <Autocomplete
+                  value={field.options.find((o) => o.value === field.value)}
                   getOptionLabel={(option) => option.label}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
                   onChange={(_, option) => {

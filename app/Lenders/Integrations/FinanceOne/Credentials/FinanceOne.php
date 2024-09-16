@@ -32,7 +32,7 @@ class FinanceOne extends Credentials
     public static function attributes(): array
     {
         return [
-            'broker-id' => 'broker ID',
+            'broker-id' => 'Broker ID',
         ];
     }
 

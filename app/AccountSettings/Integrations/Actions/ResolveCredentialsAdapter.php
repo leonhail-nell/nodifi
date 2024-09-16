@@ -6,6 +6,9 @@ namespace App\AccountSettings\Integrations\Actions;
 
 use App\AccountSettings\Integrations\Contracts\AdaptsCredentials;
 use App\AccountSettings\Integrations\CredentialsAdapters\DefaultCredentialsAdapter;
+use App\AccountSettings\Integrations\CredentialsAdapters\FinanceOneCredentialsAdapter;
+use App\AccountSettings\Integrations\CredentialsAdapters\Money3CredentialsAdapter;
+use App\AccountSettings\Integrations\CredentialsAdapters\MoneyPlaceCredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\WestpacCredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\WisrCredentialsAdapter;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
@@ -25,6 +28,9 @@ final readonly class ResolveCredentialsAdapter
     public function __construct(
         private WisrCredentialsAdapter $wisrAdapter,
         private WestpacCredentialsAdapter $westpacAdapter,
+        private FinanceOneCredentialsAdapter $financeOneAdapter,
+        private Money3CredentialsAdapter $money3Adapter,
+        private MoneyPlaceCredentialsAdapter $moneyPlaceAdapter,
         private DefaultCredentialsAdapter $defaultAdapter,
     ) {}
 
@@ -41,9 +47,9 @@ final readonly class ResolveCredentialsAdapter
             Plenti\Secured::class => $this->defaultAdapter,
             Plenti\Unsecured::class => $this->defaultAdapter,
             SocietyOne::class => $this->defaultAdapter,
-            MoneyPlace::class => $this->defaultAdapter,
-            Money3::class => $this->defaultAdapter,
-            FinanceOne::class => $this->defaultAdapter,
+            MoneyPlace::class => $this->moneyPlaceAdapter,
+            Money3::class => $this->money3Adapter,
+            FinanceOne::class => $this->financeOneAdapter,
             Westpac::class => $this->westpacAdapter,
             default => throw CredentialsException::noAdapter($class),
         };
