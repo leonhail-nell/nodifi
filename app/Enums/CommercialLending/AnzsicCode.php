@@ -1532,7 +1532,7 @@ enum AnzsicCode: string
             self::Code9601 => AnzsicDescription::PrivateHouseholdsEmployingStaff,
             self::Code9602 => AnzsicDescription::UndifferentiatedGoodsProducingActivitiesOfPrivateHouseholdsForOwnUse,
             self::Code9603 => AnzsicDescription::UndifferentiatedServiceProducingActivitiesOfPrivateHouseholdsForOwnUse,
-            default => new RuntimeException('Unable to map ANZSIC code to description.')
+            default => throw new RuntimeException('Unable to map ANZSIC code to description.')
         };
     }
 }

@@ -27,6 +27,7 @@ parameters:
 
     noModelMake: false
     checkNullables: true
+    checkUnionTypes: true
 
     ergebnis:
         declareStrictTypes:
