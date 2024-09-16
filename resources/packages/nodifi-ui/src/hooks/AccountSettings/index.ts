@@ -1,4 +1,4 @@
-export * from './useAddConnectors';
-export * from './useDeleteConnectors';
+export * from './useDeleteIntegration';
+export * from './useGetIntegration';
 export * from './useGetIntegrations';
-export * from './useUpdateConnectors';
+export * from './useSaveIntegration';

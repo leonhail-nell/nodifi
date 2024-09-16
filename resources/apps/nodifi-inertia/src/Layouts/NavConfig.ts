@@ -274,12 +274,6 @@ function userDropdownConfig(user: App.Data.UserData) {
   return [
     { id: '0', href: route('inertia.settings.user'), label: 'User Settings' },
     {
-      id: '1',
-      href: route('inertia.settings.integrations.index'),
-      label: 'Integration Settings',
-      visible: features.selectIntegrations(user),
-    },
-    {
       id: '2',
       href: route('inertia.settings.group.index'),
       label: 'Group Settings',

@@ -32,7 +32,7 @@ it('creates a new connector', function () {
     ]);
 
     patchJson(
-        uri: route('api.v2.account-settings.integrations.connector-types.update', [
+        uri: route('api.v2.account-settings.integrations.update', [
             'connectorType' => $connectorTypeId = ConnectorType::firstWhere('slug', ConnectorTypeSlug::SocietyOne->value)->id,
         ]),
         data: [
@@ -61,7 +61,7 @@ it('updates an existing connector', function () {
     ]);
 
     patchJson(
-        uri: route('api.v2.account-settings.integrations.connector-types.update', [
+        uri: route('api.v2.account-settings.integrations.update', [
             'connectorType' => $connectorTypeId = ConnectorType::firstWhere('slug', ConnectorTypeSlug::SocietyOne->value)->id,
         ]),
         data: [
@@ -93,7 +93,7 @@ it('handles the invalid case where a user has two connectors of a type', functio
         'owner_user_id' => $this->user->id,
     ]);
 
-    patchJson(route('api.v2.account-settings.integrations.connector-types.update', [
+    patchJson(route('api.v2.account-settings.integrations.update', [
         'connectorType' => ConnectorType::firstWhere('slug', ConnectorTypeSlug::SocietyOne->value)->id,
     ]));
 })->throws(
@@ -102,7 +102,7 @@ it('handles the invalid case where a user has two connectors of a type', functio
 );
 
 it('does not update an inactive connector', function () {
-    patchJson(route('api.v2.account-settings.integrations.connector-types.update', [
+    patchJson(route('api.v2.account-settings.integrations.update', [
         'connectorType' => ConnectorType::firstWhere('slug', ConnectorTypeSlug::SimpleKyc->value)->id,
     ]))
         ->assertNotFound();

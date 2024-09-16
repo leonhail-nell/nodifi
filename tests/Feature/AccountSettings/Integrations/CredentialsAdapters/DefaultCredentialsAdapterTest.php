@@ -29,6 +29,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'broker-id',
                 'value' => '',
                 'options' => [],
+                'placeholder' => '',
             ],
             [
                 'type' => 'Password',
@@ -36,6 +37,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'aggregator',
                 'value' => '',
                 'options' => [],
+                'placeholder' => '',
             ],
         ],
     ],
@@ -48,6 +50,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'aggregator-id',
                 'value' => '',
                 'options' => [],
+                'placeholder' => '',
             ],
             [
                 'type' => 'Password',
@@ -55,6 +58,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'broker-id',
                 'value' => '',
                 'options' => [],
+                'placeholder' => '',
             ],
             [
                 'type' => 'Password',
@@ -62,12 +66,13 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'api-key',
                 'value' => '',
                 'options' => [],
+                'placeholder' => '',
             ],
         ],
     ],
 ]);
 
-it('populates the field values from a connector when provided', function () {
+it('doesnt populates the field values from a connector as they are confidential', function () {
     $fields = $this->adapter->toFields(
         connectorType: ConnectorType::firstWhere('slug', ConnectorTypeSlug::FinanceOne),
         connector: Connector::factory()->financeOne()->create(),
@@ -75,7 +80,12 @@ it('populates the field values from a connector when provided', function () {
 
     expect(collect($fields)->pluck('value')->toArray())->toEqualCanonicalizing([
         '',
-        Config::get('services.finance-one.broker-id'),
+        '',
+    ]);
+
+    expect(collect($fields)->pluck('placeholder')->toArray())->toEqualCanonicalizing([
+        '••••••••',
+        '••••••••',
     ]);
 });
 

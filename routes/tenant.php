@@ -1,7 +1,6 @@
 <?php
 
 use App\Csp\NodifiPolicy;
-use App\Features\Integration;
 use App\Features\Scenario;
 use App\Features\TickNFlick;
 use App\Http\Controllers\Api\AccessibleGroupsController;
@@ -43,7 +42,6 @@ use App\Http\Controllers\Pages\FinancialScorecardController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IndexPageController;
-use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\MarketplaceController;
 use App\Http\Controllers\Pages\NewReferralController;
 use App\Http\Controllers\Pages\NodifiToolsController;
@@ -209,10 +207,6 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
 
             // Settings.
             Route::name('settings.')->group(function () {
-                Route::resource('settings/integrations', IntegrationsPageController::class)
-                    ->only(['index', 'destroy', 'update', 'store'])
-                    ->parameter('integrations', 'connector')
-                    ->middleware(EnsureFeaturesAreActive::using(Integration::class));
                 Route::get('settings/user', UserPageController::class)->name('user');
                 Route::put('settings/user/default-group', UserDefaultGroupController::class)->name('user.default-group.update');
                 Route::get('settings/group', [GroupPageController::class, 'index'])->name('group.index');

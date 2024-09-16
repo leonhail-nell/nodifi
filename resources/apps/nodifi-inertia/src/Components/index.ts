@@ -4,7 +4,6 @@ export * from '@/Components/Common';
 export * from '@/Components/Contacts';
 export * from '@/Components/GlassesGuide';
 export * from '@/Components/Home';
-export * from '@/Components/Integrations';
 export * from '@/Components/Layout';
 export * from '@/Components/MyApps';
 export * from '@/Components/React';

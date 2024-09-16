@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\AccountSettings\Integrations\Http\Controllers;
 
 use App\AccountSettings\Integrations\Data\Responses\IntegrationData;
+use App\AccountSettings\Integrations\Data\Responses\IntegrationIndexData;
 use App\Enums\ApiGroup;
 use App\Models\Application\ConnectorType;
 use App\OpenApi\Attributes\Operation;
@@ -22,9 +23,9 @@ class GetIntegrationsController
         return ConnectorType::active()
             ->orderBy('name')
             ->get()
-            ->map(fn (ConnectorType $connectorType) => IntegrationData::fromUserAndConnectorType(
-                $request->user(),
-                $connectorType,
+            ->map(fn (ConnectorType $connectorType) => IntegrationIndexData::fromConnectorType(
+                user: $request->user(),
+                connectorType: $connectorType
             ));
     }
 }

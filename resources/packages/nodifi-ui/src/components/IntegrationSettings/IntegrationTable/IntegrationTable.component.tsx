@@ -27,28 +27,27 @@ import { IntegrationSettingsDrawer } from '../IntegrationSettingsDrawer.componen
 export const IntegrationTable = () => {
   const [openModal] = useModal(Modal.IntegrationSettingsDrawer);
   const { data: integrations } = useGetIntegrations();
-  const [integration, setIntegration] = useState<App.AccountSettings.Integrations.Data.Responses.IntegrationData>();
+  const [integration, setIntegration] = useState<string>();
 
   const lenderIntegrations = useMemo(
-    () => integrations?.filter((integration) => integration.connectorType.isLenderIntegration),
+    () => integrations?.filter((integration) => integration.isLenderIntegration),
     [integrations]
   );
 
   const otherIntegrations = useMemo(
-    () => integrations?.filter((integration) => !integration.connectorType.isLenderIntegration),
+    () => integrations?.filter((integration) => !integration.isLenderIntegration),
     [integrations]
   );
 
   const isDuplicateLender = useCallback(
     (integration: App.AccountSettings.Integrations.Data.Responses.IntegrationData) =>
-      (integrations?.filter((i) => i.connectorType.lenderSlug === integration.connectorType.lenderSlug)?.length ?? 0) >
-      1,
+      (integrations?.filter((i) => i.lenderSlug === integration.lenderSlug)?.length ?? 0) > 1,
     [integrations]
   );
 
   const handleSelectIntegration = useCallback(
     (integration: App.AccountSettings.Integrations.Data.Responses.IntegrationData) => {
-      setIntegration(integration);
+      setIntegration(integration.id);
       openModal();
     },
     [openModal, setIntegration]
@@ -56,7 +55,7 @@ export const IntegrationTable = () => {
 
   return (
     <Stack spacing={4}>
-      <IntegrationSettingsDrawer integration={integration} />
+      <IntegrationSettingsDrawer connectorType={integration} />
 
       <Alert severity={'info'} icon={<Info fontSize={'small'} />} sx={{ width: '100%' }}>
         Integrations require an accreditation / agreement with the lender. Please speak to your Nodifi representative to
@@ -76,28 +75,28 @@ export const IntegrationTable = () => {
             </TableHead>
             <TableBody>
               {lenderIntegrations?.map((integration) => (
-                <TableRow key={integration.connectorType.id} onClick={() => handleSelectIntegration(integration)}>
+                <TableRow key={integration.id} onClick={() => handleSelectIntegration(integration)}>
                   <TableCell>
                     <Box
                       component={'img'}
                       maxWidth={100}
                       maxHeight={25}
                       sx={{ display: 'block' }}
-                      alt={integration.connectorType.name}
-                      src={LenderLogosFromSlug[integration.connectorType.lenderSlug as KeyOfLenderLogosFromSlug]}
+                      alt={integration.name}
+                      src={LenderLogosFromSlug[integration.lenderSlug as KeyOfLenderLogosFromSlug]}
                     ></Box>
                   </TableCell>
                   <TableCell>
                     {isDuplicateLender(integration) &&
-                      integration.connectorType.features.map((feature) => (
-                        <Chip key={`${feature}${integration.connectorType.id}`} size="small" label={feature} />
+                      integration.features.map((feature) => (
+                        <Chip key={`${feature}${integration.id}`} size="small" label={feature} />
                       ))}
                   </TableCell>
                   <TableCell>
                     <Chip
                       size="small"
-                      variant={integration.connector ? 'success' : 'error'}
-                      label={integration.connector ? 'Enabled' : 'Disabled'}
+                      variant={integration.isEnabled ? 'success' : 'error'}
+                      label={integration.isEnabled ? 'Enabled' : 'Disabled'}
                     />
                   </TableCell>
                 </TableRow>
@@ -121,26 +120,22 @@ export const IntegrationTable = () => {
               </TableHead>
               <TableBody>
                 {otherIntegrations?.map((integration) => (
-                  <TableRow key={integration.connectorType.id} onClick={() => {}}>
+                  <TableRow key={integration.id} onClick={() => {}}>
                     <TableCell>
                       <Box
                         component={'img'}
                         maxWidth={100}
                         maxHeight={25}
                         sx={{ display: 'block' }}
-                        src={
-                          OtherLenderConnectorsLogo[
-                            integration.connectorType.lenderSlug as KeyOfOtherLenderConnectorsLogo
-                          ]
-                        }
+                        src={OtherLenderConnectorsLogo[integration.lenderSlug as KeyOfOtherLenderConnectorsLogo]}
                       ></Box>
                     </TableCell>
                     <TableCell />
                     <TableCell>
                       <Chip
                         size="small"
-                        variant={integration.connector ? 'success' : 'error'}
-                        label={integration.connector ? 'Enabled' : 'Disabled'}
+                        variant={integration.isEnabled ? 'success' : 'error'}
+                        label={integration.isEnabled ? 'Enabled' : 'Disabled'}
                       />
                     </TableCell>
                   </TableRow>

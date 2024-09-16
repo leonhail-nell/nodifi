@@ -1,4 +1,3 @@
-export * from './accountSettings.routes';
 export * from './applicationRoutes.routes';
 export * from './assetFinanceExchange.routes';
 export * from './brokerHub.routes';

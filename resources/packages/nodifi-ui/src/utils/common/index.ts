@@ -19,6 +19,7 @@ export * from './getFileDetails';
 export * from './getFinancialYearEnd';
 export * from './getFinancialYearStart';
 export * from './getKindById';
+export * from './getServerError';
 export * from './getTradeValues';
 export * from './isFile';
 export * from './isKeywordPresent';

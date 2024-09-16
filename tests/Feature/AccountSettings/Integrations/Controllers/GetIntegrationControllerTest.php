@@ -29,40 +29,39 @@ it('returns integration data for a user and connector type', function () {
         'owner_user_id' => $this->user->id,
     ]);
 
-    getJson(route('api.v2.account-settings.integrations.connector-types.show', [
+    getJson(route('api.v2.account-settings.integrations.show', [
         'connectorType' => ConnectorType::firstWhere('slug', ConnectorTypeSlug::SocietyOne->value)->id,
     ]))
         ->assertOk()
         ->assertJson([
-            'connectorType' => [
-                'name' => 'Society One Submission',
-                'slug' => 'connector-submission-society-one',
-                'lenderSlug' => 'society-one',
-                'features' => [
-                    'Consumer Unsecured',
-                ],
-                'isLenderIntegration' => true,
+            'name' => 'Society One Submission',
+            'slug' => 'connector-submission-society-one',
+            'lenderSlug' => 'society-one',
+            'features' => [
+                'Consumer Unsecured',
             ],
+            'isEnabled' => true,
+            'isLenderIntegration' => true,
             'fields' => [
                 [
                     'type' => 'Password',
                     'label' => 'Aggregator Id',
                     'name' => 'aggregator-id',
-                    'value' => $societyOneConnector->settings->aggregatorId,
+                    'value' => '',
                     'options' => [],
                 ],
                 [
                     'type' => 'Password',
                     'label' => 'Broker Id',
                     'name' => 'broker-id',
-                    'value' => $societyOneConnector->settings->brokerId,
+                    'value' => '',
                     'options' => [],
                 ],
                 [
                     'type' => 'Password',
                     'label' => 'Api Key',
                     'name' => 'api-key',
-                    'value' => $societyOneConnector->settings->apiKey,
+                    'value' => '',
                     'options' => [],
                 ],
             ],
@@ -80,7 +79,7 @@ it('handles the invalid case where a user has two connectors of a type', functio
         'owner_user_id' => $this->user->id,
     ]);
 
-    getJson(route('api.v2.account-settings.integrations.connector-types.show', [
+    getJson(route('api.v2.account-settings.integrations.show', [
         'connectorType' => ConnectorType::firstWhere('slug', ConnectorTypeSlug::SocietyOne->value)->id,
     ]));
 })->throws(
@@ -89,7 +88,7 @@ it('handles the invalid case where a user has two connectors of a type', functio
 );
 
 it('does not return connectors for incative connector types', function () {
-    getJson(route('api.v2.account-settings.integrations.connector-types.show', [
+    getJson(route('api.v2.account-settings.integrations.show', [
         'connectorType' => ConnectorType::firstWhere('slug', ConnectorTypeSlug::SimpleKyc->value)->id,
     ]))
         ->assertNotFound();

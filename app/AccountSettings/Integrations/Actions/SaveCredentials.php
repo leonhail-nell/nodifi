@@ -29,14 +29,11 @@ final readonly class SaveCredentials
 
         $this->testCredentials($credentials);
 
-        Connector::updateOrInsert([
-            'owner_user_id' => $user->id,
-            'connector_type_id' => $connectorType->id,
-        ], [
+        ($user->ownedConnectors->first->isType($connectorType) ?: Connector::make())->forceFill([
             'owner_user_id' => $user->id,
             'connector_type_id' => $connectorType->id,
             'settings' => $credentials,
-        ]);
+        ])->save();
     }
 
     private function testCredentials(Credentials $credentials): void

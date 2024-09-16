@@ -1,8 +1,5 @@
 <?php
 
-use App\AccountSettings\Integrations\Controllers\AddUserConnectorController;
-use App\AccountSettings\Integrations\Controllers\DeleteUserConnectorController;
-use App\AccountSettings\Integrations\Controllers\UpdateUserConnectorController;
 use App\AccountSettings\Integrations\Http\Controllers as Integrations;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
@@ -514,15 +511,10 @@ Route::middleware([
 
         Route::prefix('account-settings')->name('account-settings.')->group(function () {
             Route::middleware(EnsureFeaturesAreActive::using(Integration::class))->prefix('integrations')->name('integrations.')->group(function () {
-                Route::get('/connector-types', Integrations\GetIntegrationsController::class)->name('connector-types.index');
-                Route::get('/connector-types/{connectorType:id}', Integrations\GetIntegrationController::class)->name('connector-types.show');
-                Route::patch('/connector-types/{connectorType:id}', Integrations\SaveIntegrationController::class)->name('connector-types.update');
-                Route::delete('/connector-types/{connectorType:id}', Integrations\DeleteIntegrationController::class)->name('connector-types.destroy');
-
                 Route::get('/', Integrations\GetIntegrationsController::class)->name('index');
-                Route::post('/add-connector', AddUserConnectorController::class)->name('store');
-                Route::delete('{connector:id}', DeleteUserConnectorController::class)->name('delete');
-                Route::put('{connector:id}', UpdateUserConnectorController::class)->name('update');
+                Route::get('{connectorType:id}', Integrations\GetIntegrationController::class)->name('show');
+                Route::patch('{connectorType:id}', Integrations\SaveIntegrationController::class)->name('update');
+                Route::delete('{connectorType:id}', Integrations\DeleteIntegrationController::class)->name('destroy');
             });
         });
 

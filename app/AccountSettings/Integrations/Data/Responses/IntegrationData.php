@@ -10,6 +10,7 @@ use App\Models\Application\ConnectorType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\User;
+use Illuminate\Support\Str;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -18,25 +19,17 @@ final class IntegrationData extends Data implements HasOpenApiSchema
     use ResolvesOpenApiSchema;
 
     public function __construct(
-        public ConnectorTypeData $connectorType,
-        public ?ConnectorData $connector,
+        public string $id,
+        public string $name,
+        public string $slug,
+        public string $lenderSlug,
+        public bool $isEnabled,
+        public bool $isLenderIntegration,
+        /** @var string[] */
+        public array $features,
         /** @var array<\App\AccountSettings\Integrations\Data\Responses\FieldData> */
         public array $fields,
     ) {}
-
-    public static function fromUserAndConnectorType(
-        User $user,
-        ConnectorType $connectorType,
-    ): static {
-        return new self(
-            connectorType: ConnectorTypeData::fromConnectorType($connectorType),
-            connector: ConnectorData::tryFrom($user
-                ->ownedConnectors
-                ->firstWhere('connector_type_id', $connectorType->id)
-            ),
-            fields: [],
-        );
-    }
 
     public static function fromUserAndConnectorTypeAndAdapter(
         User $user,
@@ -44,11 +37,16 @@ final class IntegrationData extends Data implements HasOpenApiSchema
         AdaptsCredentials $adapter,
     ): static {
         return new self(
-            connectorType: ConnectorTypeData::fromConnectorType($connectorType),
-            connector: ConnectorData::tryFrom($connector = $user
-                ->ownedConnectors
-                ->firstWhere('connector_type_id', $connectorType->id)
-            ),
+            id: $connectorType->id,
+            name: $connectorType->name,
+            slug: $connectorType->slug ?: '',
+            lenderSlug: $connectorType->lender?->slug ?: '',
+            isEnabled: filled($connector = $user->ownedConnectors->first->isType($connectorType)),
+            isLenderIntegration: filled($connectorType->lender_id),
+            features: $connectorType
+                ->lenderFeatures()
+                ->map(fn ($feature) => Str::of($feature->name)->snake()->replace('_', ' ')->title()->toString())
+                ->all(),
             fields: $adapter->toFields($connectorType, $connector),
         );
     }

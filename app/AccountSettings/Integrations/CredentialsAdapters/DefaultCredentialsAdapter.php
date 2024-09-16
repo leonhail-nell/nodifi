@@ -25,7 +25,8 @@ readonly class DefaultCredentialsAdapter implements AdaptsCredentials
                 type: FieldType::Password,
                 label: Str::of($field)->replace('-', ' ')->title()->toString(),
                 name: $field,
-                value: $this->getValue($credentials, $field),
+                value: '',
+                placeholder: filled($connector) ? '••••••••' : '',
             ))
             ->all();
     }
@@ -35,16 +36,5 @@ readonly class DefaultCredentialsAdapter implements AdaptsCredentials
         $class = Credentials::forConnectorType($connectorType);
 
         return $class::make($payload);
-    }
-
-    private function getValue(?Credentials $credentials, $field): string
-    {
-        // We attempt to get the value of the field out of the credentials
-        // object here. There are many ways this could go wrong, so we
-        // catch the errors and simply default to an empty string.
-        return rescue(
-            fn () => (string) $credentials?->{Str::of($field)->replace('-', '_')->camel()->toString()} ?: '',
-            ''
-        );
     }
 }

@@ -16,7 +16,7 @@ import {
   WisrSettingsDescription,
 } from './LenderSettingsDescription';
 
-export const IntegrationSettingsDescription = ({ connector }: { connector: string }) => {
+export const IntegrationSettingsDescription = ({ connectorTypeSlug }: { connectorTypeSlug: string }) => {
   const InformationForms = new Map<string, ReactElement>([
     [EnumsConnectorTypeSlug.SocietyOne, <SocietyOneSettingsDescription />],
     [EnumsConnectorTypeSlug.Morris, <MorrisSettingsDescription />],
@@ -34,5 +34,5 @@ export const IntegrationSettingsDescription = ({ connector }: { connector: strin
     [EnumsConnectorTypeSlug.Wisr, <WisrSettingsDescription />],
   ]);
 
-  return InformationForms.get(connector) || null;
+  return InformationForms.get(connectorTypeSlug) || null;
 };

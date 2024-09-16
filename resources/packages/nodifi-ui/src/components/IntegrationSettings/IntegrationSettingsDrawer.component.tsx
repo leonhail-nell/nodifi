@@ -1,8 +1,9 @@
-import { BaseDrawer, DeleteDialog, IntegrationSettings } from '@/components';
+import { BaseDrawer, DeleteDialog, IntegrationSettings, PageLoader } from '@/components';
 import { Modal } from '@/constants';
-import { useAddConnectors, useDeleteConnectors, useModal, useUpdateConnectors } from '@/hooks';
+import { useDeleteIntegration, useGetIntegration, useModal, useSaveIntegration } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { IntegrationSettingSchemaType, integrationSettingSchema } from '@/schemas';
+import { getServerError } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import CloudOffIcon from '@mui/icons-material/CloudOff';
 import { Stack, Typography } from '@mui/material';
@@ -11,17 +12,17 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 export interface IntegrationSettingsDrawerProps {
-  integration?: App.AccountSettings.Integrations.Data.Responses.IntegrationData;
+  connectorType?: string;
 }
 
-export const IntegrationSettingsDrawer = ({ integration }: IntegrationSettingsDrawerProps) => {
+export const IntegrationSettingsDrawer = ({ connectorType }: IntegrationSettingsDrawerProps) => {
   const [, close, isOpen] = useModal(Modal.IntegrationSettingsDrawer);
   const [openDeleteDialog, closeDeleteDialog, isDeleteDialogOpen] = useModal(Modal.IntegrationSettingsDeleteDialog);
 
   const { addNotification } = useNotifications();
-  const { mutate: deleteConnector, isLoading: isDeletingConnector } = useDeleteConnectors();
-  const { mutate: addConnector, isLoading: isAddingConnector } = useAddConnectors();
-  const { mutate: updateConnector, isLoading: isUpdatingConnector } = useUpdateConnectors();
+  const { data: integration, isLoading, isSuccess } = useGetIntegration(connectorType);
+  const { mutate: deleteIntegration, isLoading: isDeletingIntegration } = useDeleteIntegration();
+  const { mutate: saveIntegration, isLoading: isSavingIntegration } = useSaveIntegration();
 
   const methods = useForm<IntegrationSettingSchemaType>({
     resolver: zodResolver(integrationSettingSchema),
@@ -29,30 +30,41 @@ export const IntegrationSettingsDrawer = ({ integration }: IntegrationSettingsDr
     defaultValues: {
       credentials: {},
     },
+    ...(isSuccess && {
+      values: {
+        credentials: integration.fields.reduce(
+          (acc: object, field: App.AccountSettings.Integrations.Data.Responses.FieldData) => ({
+            ...acc,
+            [field.name]: field.value,
+          }),
+          {}
+        ),
+      },
+    }),
     mode: 'onChange',
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
 
-  const handleDeleteConnector = useCallback(() => {
-    deleteConnector(
-      { connector: integration?.connector?.id },
-      {
-        onSuccess: () => {
-          close();
-          addNotification({
-            description: 'Integration successfully deleted.',
-            severity: 'success',
-          });
-        },
-      }
-    );
-  }, [deleteConnector, addNotification, integration, close]);
+  const handleDeleteIntegration = useCallback(() => {
+    deleteIntegration(connectorType ?? '', {
+      onSuccess: () => {
+        close();
+        addNotification({
+          description: 'Integration successfully deleted.',
+          severity: 'success',
+        });
+      },
+      onError: (error: unknown) => {
+        setError('credentials.serverError', { type: 'custom', message: getServerError(error) });
+      },
+    });
+  }, [deleteIntegration, addNotification, close, connectorType, setError]);
 
-  const handleAddConnector = useCallback(
+  const handleSaveIntegration = useCallback(
     (data: IntegrationSettingSchemaType) => {
-      addConnector(
+      saveIntegration(
         {
-          connectorType: integration?.connectorType.slug ?? '',
+          connectorType: connectorType ?? '',
           settings: data.credentials,
         },
         {
@@ -63,55 +75,27 @@ export const IntegrationSettingsDrawer = ({ integration }: IntegrationSettingsDr
               severity: 'success',
             });
           },
-        }
-      );
-    },
-    [addConnector, integration, addNotification, close]
-  );
-
-  const handleUpdateConnector = useCallback(
-    (data: IntegrationSettingSchemaType) => {
-      updateConnector(
-        {
-          connector: integration?.connector?.id,
-          data: {
-            settings: data.credentials,
-          },
-        },
-        {
-          onSuccess: () => {
-            close();
-            addNotification({
-              description: 'Integration successfully updated.',
-              severity: 'success',
-            });
+          onError: (error: unknown) => {
+            setError('credentials.serverError', { type: 'custom', message: getServerError(error) });
           },
         }
       );
     },
-    [updateConnector, addNotification, integration, close]
+    [saveIntegration, connectorType, addNotification, close, setError]
   );
 
-  const handleAdd = useCallback(() => {
+  const handleSave = useCallback(() => {
     handleSubmit((data) => {
       if (!isEmpty(data.credentials)) {
-        handleAddConnector(data);
+        handleSaveIntegration(data);
       }
     })();
-  }, [handleSubmit, handleAddConnector]);
-
-  const handleUpdate = useCallback(() => {
-    handleSubmit((data) => {
-      if (!isEmpty(data.credentials)) {
-        handleUpdateConnector(data);
-      }
-    })();
-  }, [handleSubmit, handleUpdateConnector]);
+  }, [handleSubmit, handleSaveIntegration]);
 
   const handleDelete = useCallback(() => {
-    handleDeleteConnector();
+    handleDeleteIntegration();
     closeDeleteDialog();
-  }, [handleDeleteConnector, closeDeleteDialog]);
+  }, [handleDeleteIntegration, closeDeleteDialog]);
 
   return (
     <BaseDrawer
@@ -120,11 +104,12 @@ export const IntegrationSettingsDrawer = ({ integration }: IntegrationSettingsDr
       title={'Integration Settings'}
       onClose={close}
       primaryAction={{
-        text: integration?.connector ? 'Update' : 'Save',
-        onClick: integration?.connector ? handleUpdate : handleAdd,
+        text: integration?.isEnabled ? 'Update' : 'Save',
+        onClick: handleSave,
         buttonProps: {
           variant: 'contained',
-          loading: isAddingConnector || isUpdatingConnector,
+          loading: isSavingIntegration,
+          disabled: isDeletingIntegration,
         },
       }}
       secondaryAction={{
@@ -135,14 +120,14 @@ export const IntegrationSettingsDrawer = ({ integration }: IntegrationSettingsDr
         },
       }}
       tertiaryAction={
-        integration?.connector
+        integration?.isEnabled
           ? {
               text: 'Disable Integration',
               onClick: openDeleteDialog,
               buttonProps: {
                 variant: 'text',
                 color: 'error',
-                disabled: isDeletingConnector,
+                disabled: isDeletingIntegration || isSavingIntegration,
                 startIcon: <CloudOffIcon color={'error'} />,
               },
             }
@@ -150,11 +135,12 @@ export const IntegrationSettingsDrawer = ({ integration }: IntegrationSettingsDr
       }
       PaperProps={{ sx: { width: 630 } }}
     >
+      {isLoading && <PageLoader isLoading={true} />}
       <FormProvider {...methods}>{integration && <IntegrationSettings integration={integration} />}</FormProvider>
       <DeleteDialog
         open={isDeleteDialogOpen}
         title={'Disable Integration?'}
-        isLoading={isDeletingConnector}
+        isLoading={isDeletingIntegration}
         primaryActionText={'Delete'}
         onDelete={handleDelete}
         onClose={closeDeleteDialog}

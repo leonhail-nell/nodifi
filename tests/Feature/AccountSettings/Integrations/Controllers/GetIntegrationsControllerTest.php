@@ -30,7 +30,7 @@ it('return 403 on get when feature flag not enabled', function () {
     $actor = $this->resolveActor('user');
 
     getJson(
-        uri: route('api.v2.account-settings.integrations.connector-types.index'),
+        uri: route('api.v2.account-settings.integrations.index'),
         headers: $this->authenticateAs($actor)
     )->assertForbidden();
 });
@@ -70,36 +70,30 @@ it('returns connector types and user connectors for authorised users', function 
     ]));
 
     getJson(
-        uri: route('api.v2.account-settings.integrations.connector-types.index'),
+        uri: route('api.v2.account-settings.integrations.index'),
     )
         ->assertOk()
         ->assertJsonCount(2)
         ->assertJson([
             [
-                'connectorType' => [
-                    'id' => $lenderConnector->id,
-                    'name' => 'Connector A',
-                    'slug' => 'connector-a',
-                    'lenderSlug' => 'other',
-                    'features' => [
-                        'Consumer Unsecured',
-                    ],
-                    'isLenderIntegration' => true,
+                'id' => $lenderConnector->id,
+                'name' => 'Connector A',
+                'slug' => 'connector-a',
+                'lenderSlug' => 'other',
+                'features' => [
+                    'Consumer Unsecured',
                 ],
-                'connector' => [
-                    'id' => $connector->id,
-                ],
+                'isEnabled' => true,
+                'isLenderIntegration' => true,
             ],
             [
-                'connectorType' => [
-                    'id' => $otherConnector->id,
-                    'name' => 'Connector B',
-                    'slug' => 'connector-b',
-                    'lenderSlug' => '',
-                    'features' => [],
-                    'isLenderIntegration' => false,
-                ],
-                'connector' => null,
+                'id' => $otherConnector->id,
+                'name' => 'Connector B',
+                'slug' => 'connector-b',
+                'lenderSlug' => '',
+                'features' => [],
+                'isEnabled' => false,
+                'isLenderIntegration' => false,
             ],
         ]);
 });

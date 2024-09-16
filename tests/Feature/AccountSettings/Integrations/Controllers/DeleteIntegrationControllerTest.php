@@ -35,7 +35,7 @@ it('deletes a single connector', function () {
         'owner_user_id' => $this->user->id,
     ]);
 
-    deleteJson(route('api.v2.account-settings.integrations.connector-types.destroy', [
+    deleteJson(route('api.v2.account-settings.integrations.destroy', [
         'connectorType' => ConnectorType::firstWhere('slug', ConnectorTypeSlug::Wisr->value)->id,
     ]))
         ->assertNoContent();
@@ -59,7 +59,7 @@ it('deletes connectors when there are multiple of the same type', function () {
         'owner_user_id' => $this->user->id,
     ]);
 
-    deleteJson(route('api.v2.account-settings.integrations.connector-types.destroy', [
+    deleteJson(route('api.v2.account-settings.integrations.destroy', [
         'connectorType' => ConnectorType::firstWhere('slug', ConnectorTypeSlug::Wisr->value)->id,
     ]))
         ->assertNoContent();
@@ -74,7 +74,7 @@ it('does not delete anything if there are no connectors for type', function () {
         'owner_user_id' => $this->user->id,
     ]);
 
-    deleteJson(route('api.v2.account-settings.integrations.connector-types.destroy', [
+    deleteJson(route('api.v2.account-settings.integrations.destroy', [
         'connectorType' => ConnectorType::firstWhere('slug', ConnectorTypeSlug::Wisr->value)->id,
     ]))
         ->assertNoContent();
