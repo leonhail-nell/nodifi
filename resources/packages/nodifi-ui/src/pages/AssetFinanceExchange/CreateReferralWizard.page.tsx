@@ -13,6 +13,7 @@ import { useCreateReferral, useEmbed, useGetReferralHubs, useStepper } from '@/h
 import { useNotifications } from '@/providers';
 import { CreateReferralWizardSchemaType, createReferralWizardSchema } from '@/schemas';
 import {
+  EnumsReferralHubsReferralHubAgreementStatus,
   EnumsReferralHubsReferralHubLoanType,
   TypeOfEnumsReferralHubsReferralHubLoanType,
   TypeOfEnumsReferralType,
@@ -28,7 +29,7 @@ export const CreateReferralWizard = () => {
   const createReferral = useCreateReferral();
   const { addNotification } = useNotifications();
   const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
-  const { items: referralHubs } = useGetReferralHubs({ perPage: 6, hasAgreement: true, loanType });
+  const { items: referralHubs } = useGetReferralHubs({ perPage: 6, loanType });
   const navigate = useNavigate();
   const { isContext } = useEmbed();
 
@@ -79,6 +80,24 @@ export const CreateReferralWizard = () => {
   const selectedReferralHub = useMemo(
     () => referralHubs.find((referralHub) => referralHub.id === referralHubId),
     [referralHubId, referralHubs]
+  );
+
+  const availableReferralHubs = useMemo(
+    () =>
+      referralHubs.filter(
+        (referralHub) => referralHub?.agreementStatus === EnumsReferralHubsReferralHubAgreementStatus.AgreementActive
+      ),
+    [referralHubs]
+  );
+
+  const otherReferralHubs = useMemo(
+    () =>
+      referralHubs.filter(
+        (referralHub) =>
+          referralHub?.agreementStatus === undefined &&
+          referralHub?.agreementStatus !== EnumsReferralHubsReferralHubAgreementStatus.AgreementActive
+      ),
+    [referralHubs]
   );
 
   const isReferralTypeRequired = useCallback(
@@ -185,7 +204,8 @@ export const CreateReferralWizard = () => {
           {stepper.isCurrent(CreateReferralWizardSteps.createReferralSummaryForm) && (
             <CreateReferralSummaryForm
               selectedReferralHub={selectedReferralHub}
-              referralHubsList={referralHubs ?? []}
+              referralHubsList={availableReferralHubs ?? []}
+              otherReferralHubsList={otherReferralHubs ?? []}
             />
           )}
         </FormProvider>

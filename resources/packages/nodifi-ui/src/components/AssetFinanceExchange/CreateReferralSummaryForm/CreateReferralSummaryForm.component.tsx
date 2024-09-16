@@ -1,4 +1,4 @@
-import { FieldWrapper, KeyValue, LayoutGrid, ReferralPartnerCard } from '@/components';
+import { FieldWrapper, KeyValue, LayoutGrid, ReferralOtherPartnerCard, ReferralPartnerCard } from '@/components';
 import { ReferralTypeOptions } from '@/constants';
 import { CreateReferralWizardSchemaType } from '@/schemas';
 import { NodifiEnumValuesLoanType } from '@/types/enums';
@@ -7,15 +7,18 @@ import { FormControlLabel, FormHelperText, Radio, RadioGroup, Stack, Typography 
 import { t } from 'i18next';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export interface CreateReferralSummaryFormProps {
   selectedReferralHub?: App.ReferralHubs.Data.ReferralHubData;
   referralHubsList: App.ReferralHubs.Data.ReferralHubData[];
+  otherReferralHubsList?: App.ReferralHubs.Data.ReferralHubData[];
 }
 
 export const CreateReferralSummaryForm = ({
   selectedReferralHub,
   referralHubsList,
+  otherReferralHubsList,
 }: CreateReferralSummaryFormProps) => {
   const {
     control,
@@ -23,6 +26,8 @@ export const CreateReferralSummaryForm = ({
     formState: { errors },
     setValue,
   } = useFormContext<CreateReferralWizardSchemaType>();
+
+  const navigate = useNavigate();
 
   const { isForBusiness, firstName, lastName, mobileNumber, email, loanAmount, loanPurpose } =
     watch('createReferralForm');
@@ -103,6 +108,28 @@ export const CreateReferralSummaryForm = ({
             />
           )}
         />
+      )}
+
+      {!!otherReferralHubsList?.length && (
+        <Stack spacing={2} p={3} sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
+          <Typography variant={'h4'}>Other marketplace partners.</Typography>
+          <Typography>
+            Visit the marketplace and create an agreement with the partners below to enable these options when sending a
+            referral.
+          </Typography>
+          <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+            {otherReferralHubsList.map((referralHub) => (
+              <ReferralOtherPartnerCard
+                key={referralHub.id}
+                referralHub={referralHub}
+                onClick={() => navigate(`/marketplace/${referralHub.id}/agreement`)}
+              />
+            ))}
+          </LayoutGrid>
+          {errors?.createReferralFormSummary?.referralHubId && (
+            <FormHelperText error>{errors.createReferralFormSummary.referralHubId?.message}</FormHelperText>
+          )}
+        </Stack>
       )}
     </Stack>
   );
