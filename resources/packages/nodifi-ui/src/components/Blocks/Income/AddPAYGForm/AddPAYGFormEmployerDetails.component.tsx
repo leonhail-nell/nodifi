@@ -1,4 +1,4 @@
-import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedPhoneField } from '@/components';
 import { IndividualIncomeEmployerDetailsFormSchemaType } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Stack, TextField, Typography } from '@mui/material';
@@ -11,6 +11,7 @@ type AddPAYGFormEmployerDetailsProps = {
 export const AddPAYGFormEmployerDetails = ({ situation }: AddPAYGFormEmployerDetailsProps) => {
   const {
     formState: { errors },
+    control,
     register,
   } = useFormContext<IndividualIncomeEmployerDetailsFormSchemaType>();
 
@@ -64,8 +65,13 @@ export const AddPAYGFormEmployerDetails = ({ situation }: AddPAYGFormEmployerDet
               fieldId={'landline'}
               error={!!errors.individualIncomeEmployerDetails?.contactPerson?.landline}
               errorMessage={errors.individualIncomeEmployerDetails?.contactPerson?.landline?.message}
-              renderField={() => (
-                <TextField id={'landline'} {...register('individualIncomeEmployerDetails.contactPerson.landline')} />
+              renderField={(error, id) => (
+                <MaskedPhoneField
+                  id={id}
+                  name={'individualIncomeEmployerDetails.contactPerson.landline'}
+                  control={control}
+                  error={error}
+                />
               )}
             />
 
@@ -74,10 +80,12 @@ export const AddPAYGFormEmployerDetails = ({ situation }: AddPAYGFormEmployerDet
               fieldId={'directMobile'}
               error={!!errors.individualIncomeEmployerDetails?.contactPerson?.directMobile}
               errorMessage={errors.individualIncomeEmployerDetails?.contactPerson?.directMobile?.message}
-              renderField={() => (
-                <TextField
-                  id={'directMobile'}
-                  {...register('individualIncomeEmployerDetails.contactPerson.directMobile')}
+              renderField={(error, id) => (
+                <MaskedPhoneField
+                  id={id}
+                  name={'individualIncomeEmployerDetails.contactPerson.directMobile'}
+                  control={control}
+                  error={error}
                 />
               )}
             />

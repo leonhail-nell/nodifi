@@ -242,6 +242,7 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                         selectOnFocus
                         clearOnBlur
                         filterSelectedOptions
+                        openOnFocus={false}
                         filterOptions={lenderFilter}
                         value={value}
                         options={lenderOptions}
@@ -305,6 +306,7 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                     control={control}
                     fullWidth
                     filterSelectedOptions
+                    openOnFocus={false}
                     multiple
                     options={watchSecurities.map((security) => {
                       return { id: security.key, ...security };

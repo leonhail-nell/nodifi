@@ -27,9 +27,17 @@ export const IncomeTable = ({ onClick, situation, data = [] }: IncomeTableProps)
         </TableHead>
         <TableBody>
           {data.length ? (
-            data.map((row) => <IncomeTableRow key={row.id} row={row} situation={situation} onClick={onClick} />)
+            data.map((row, index) => (
+              <IncomeTableRow
+                key={row.id}
+                row={row}
+                situation={situation}
+                noBorderBottom={data.length - 1 === index}
+                onClick={onClick}
+              />
+            ))
           ) : (
-            <StyledTableRow noHover noCursor>
+            <StyledTableRow noHover noCursor noBorderBottom>
               <TableCell colSpan={7}>
                 <Typography>No results found</Typography>
               </TableCell>

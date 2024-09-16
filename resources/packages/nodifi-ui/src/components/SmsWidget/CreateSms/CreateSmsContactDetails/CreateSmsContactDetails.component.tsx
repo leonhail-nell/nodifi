@@ -122,6 +122,7 @@ export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsConta
               selectOnFocus
               clearOnBlur
               filterSelectedOptions
+              openOnFocus={false}
             />
           )}
         />

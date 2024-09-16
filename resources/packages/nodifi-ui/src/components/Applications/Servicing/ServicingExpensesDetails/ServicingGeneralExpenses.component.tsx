@@ -25,7 +25,7 @@ export const ServicingGeneralExpenses = ({ expenses }: ServicingGeneralExpensesP
             <TableCell>{t(`RentAndBoard`, { ns: 'servicingExpenseItems' })}</TableCell>
             <TableCell align={'right'}>{expenses.rentAndBoard.currency}</TableCell>
           </StyledTableRow>
-          <StyledTableRow noCursor noHover borderBottom>
+          <StyledTableRow noCursor noHover noBorderBottom>
             <TableCell>{t(`Living`, { ns: 'servicingExpenseItems' })}</TableCell>
             <TableCell align={'right'}>{expenses.totalLivingExpenses.currency}</TableCell>
           </StyledTableRow>

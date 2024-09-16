@@ -1,4 +1,4 @@
-import { FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
+import { FieldWrapper, LayoutGrid, LayoutGridItem, MaskedPhoneField, ToggleButtonField } from '@/components';
 import { DateFormat, GenderOptions, MartialStatusOptions } from '@/constants';
 import { PeopleDetailsSchemaType } from '@/schemas';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
@@ -86,7 +86,9 @@ export const PeopleDetails = () => {
           label={'Phone'}
           error={!!errors.personalDetails?.phone}
           errorMessage={errors.personalDetails?.phone?.message}
-          renderField={(error) => <TextField id={'phone'} error={error} {...register('personalDetails.phone')} />}
+          renderField={(error, id) => (
+            <MaskedPhoneField id={id} name={'personalDetails.phone'} control={control} error={error} />
+          )}
         />
 
         <FieldWrapper
@@ -94,8 +96,8 @@ export const PeopleDetails = () => {
           label={'Other Phone'}
           error={!!errors.personalDetails?.otherPhone}
           errorMessage={errors.personalDetails?.otherPhone?.message}
-          renderField={(error) => (
-            <TextField id={'otherPhone'} error={error} {...register('personalDetails.otherPhone')} />
+          renderField={(error, id) => (
+            <MaskedPhoneField id={id} name={'personalDetails.otherPhone'} control={control} error={error} />
           )}
         />
 

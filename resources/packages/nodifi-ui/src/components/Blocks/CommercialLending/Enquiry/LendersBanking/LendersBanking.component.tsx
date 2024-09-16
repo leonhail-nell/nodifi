@@ -92,6 +92,7 @@ export const LendersBanking = () => {
                     selectOnFocus
                     clearOnBlur
                     filterSelectedOptions
+                    openOnFocus={false}
                   />
                 )}
               />
@@ -148,6 +149,7 @@ export const LendersBanking = () => {
                     selectOnFocus
                     clearOnBlur
                     filterSelectedOptions
+                    openOnFocus={false}
                     limitTags={3}
                   />
                 )}

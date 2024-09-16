@@ -55,9 +55,11 @@ const MetaContent = memo(({ data }: { data: App.ApplicationForms.Incomes.Data.Re
 });
 
 export const IncomeTableRow = ({
+  noBorderBottom,
   onClick,
   row,
 }: {
+  noBorderBottom?: boolean;
   onClick?: (id: string) => void;
   showEndDate?: boolean;
   situation?: TypeOfNodifiEnumValuesIncomeSituation;
@@ -67,7 +69,7 @@ export const IncomeTableRow = ({
 
   return (
     <>
-      <StyledTableRow onClick={() => onClick?.(row.id)}>
+      <StyledTableRow onClick={() => onClick?.(row.id)} noBorderBottom={noBorderBottom}>
         <TableCell sx={{ maxWidth: 200 }}>
           <IncomeTypeContent data={row} />
         </TableCell>

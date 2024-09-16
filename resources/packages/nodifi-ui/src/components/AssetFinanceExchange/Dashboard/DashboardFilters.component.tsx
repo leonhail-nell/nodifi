@@ -163,6 +163,7 @@ export const DashboardFilters = ({
                 multiple
                 selectOnFocus
                 filterSelectedOptions
+                openOnFocus={false}
                 limitTags={3}
               />
             )}

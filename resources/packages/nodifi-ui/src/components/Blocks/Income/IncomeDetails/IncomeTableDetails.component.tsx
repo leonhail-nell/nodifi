@@ -27,7 +27,7 @@ type IncomeTableCardProps = {
 
 export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProps) => {
   return (
-    <Stack spacing={2} padding={3}>
+    <Stack spacing={2} paddingY={3}>
       {itemExists([NodifiEnumKindsIncome.BusinessIncome], kind) ? (
         <BusinessIncomeSituationRow
           incomeSituation={row.situation}

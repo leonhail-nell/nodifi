@@ -193,6 +193,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
                       onChange={(_, data) => field.onChange(data)}
                       isOptionEqualToValue={(option, value) => option.slug === value.slug}
                       disableClearable
+                      openOnFocus={false}
                       id="brokerageAndOriginationFeeInvoiceLender"
                       fullWidth
                       options={lenders}
