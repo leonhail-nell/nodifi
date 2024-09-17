@@ -26,7 +26,7 @@ type EditLoanDetailsDrawerProps = {
 export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
   const { application } = useParams();
   const { data: lenders } = useLenders({ includeOther: true });
-  const { mutate: updateLoanDetails, isLoading: updatingLoanDetails } = useUpdateLoanSpecificDetails(application);
+  const { mutate: updateLoanDetails, isLoading: updatingLoanDetails } = useUpdateLoanSpecificDetails();
   const { addNotification } = useNotifications();
 
   const {
