@@ -1,0 +1,51 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enablement\Data\Responses;
+
+use App\Data\Data;
+use App\Models\Application\Purchase;
+use Carbon\CarbonInterface;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+final class SecurityFormAdditionalData extends Data
+{
+    public function __construct(
+        public string $vin,
+        public string $serialNumber,
+        public string $hin,
+        public string $engineNumber,
+        public string $registrationNumber,
+        public string $registrationState,
+        public ?CarbonInterface $buildDate,
+        public ?CarbonInterface $complianceDate,
+        public string $colour,
+        public string $bodyType,
+        public string $transmission,
+        public int $odometer,
+        public int $hours,
+        public string $fuelType,
+    ) {}
+
+    public static function fromPurchase(Purchase $purchase): static
+    {
+        return new self(
+            vin: $purchase->vin ?: '',
+            serialNumber: $purchase->serial_number ?: '',
+            hin: $purchase->hin ?: '',
+            engineNumber: $purchase->engine_number ?: '',
+            registrationNumber: $purchase->registration_number ?: '',
+            registrationState: $purchase->registration_state ?: '',
+            buildDate: $purchase->build_date,
+            complianceDate: $purchase->compliance_date,
+            colour: $purchase->colour ?: '',
+            bodyType: $purchase->body_type ?: '',
+            transmission: $purchase->transmission ?: '',
+            odometer: $purchase->odometer ?: 0,
+            hours: $purchase->hours ?: 0,
+            fuelType: $purchase->fuel_type ?: '',
+        );
+    }
+}

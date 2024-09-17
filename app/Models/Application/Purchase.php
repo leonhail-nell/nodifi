@@ -85,6 +85,8 @@ class Purchase extends Model
         'compliance_date',
         'lender',
         'vendor_email',
+        'vendor_type',
+        'vendor_business',
     ];
 
     /**

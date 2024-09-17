@@ -3611,16 +3611,6 @@ parameters:
 			path: app/Data/Applications/PurchaseData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$vendor_business\\.$#"
-			count: 1
-			path: app/Data/Applications/PurchaseData.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$vendor_type\\.$#"
-			count: 1
-			path: app/Data/Applications/PurchaseData.php
-
-		-
 			message: "#^Cannot access property \\$parent_kind_id on App\\\\Models\\\\Application\\\\Kind\\|null\\.$#"
 			count: 1
 			path: app/Data/Applications/PurchaseData.php
@@ -4671,24 +4661,9 @@ parameters:
 			path: app/Enablement/Data/Responses/LoanDetailsData.php
 
 		-
-			message: "#^Parameter \\$kind of class App\\\\Enablement\\\\Data\\\\Responses\\\\SecurityIndexData constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Enablement/Data/Responses/SecurityIndexData.php
-
-		-
 			message: "#^Parameter \\$toType of callable App\\\\Enablement\\\\Actions\\\\ChangeApplicationType expects App\\\\Nodifi\\\\Enum\\\\ApplicantType, App\\\\Nodifi\\\\Enum\\\\ApplicantType\\|null given\\.$#"
 			count: 1
 			path: app/Enablement/Http/Controllers/ChangeApplicationTypeController.php
-
-		-
-			message: "#^Cannot access property \\$email on App\\\\User\\|null\\.$#"
-			count: 2
-			path: app/Enablement/Http/Controllers/EnablementPageController.php
-
-		-
-			message: "#^Cannot call method createToken\\(\\) on App\\\\User\\|null\\.$#"
-			count: 2
-			path: app/Enablement/Http/Controllers/EnablementPageController.php
 
 		-
 			message: "#^Parameter \\#1 \\$loan of static method App\\\\Enablement\\\\Data\\\\Responses\\\\LoanDetailsData\\:\\:fromLoan\\(\\) expects App\\\\Models\\\\Application\\\\Loan, App\\\\Models\\\\Application\\\\Loan\\|null given\\.$#"
@@ -15424,11 +15399,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Plenti/RunQuote.php
-
-		-
-			message: "#^Parameter \\#1 \\$credentials of method App\\\\Nodifi\\\\SimpleKyc\\\\Verify\\\\SimpleKycVerifyClient\\:\\:setCredentials\\(\\) expects App\\\\Lenders\\\\Integrations\\\\SimpleKyc\\\\Credentials\\\\SimpleKyc, App\\\\Lenders\\\\Credentials\\\\Credentials given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/SimpleKyc/Credentials/SimpleKycCredentialsTester.php
 
 		-
 			message: "#^Unsafe call to private method App\\\\Lenders\\\\Integrations\\\\SocietyOne\\\\DataTransferObjects\\\\AdditionalIncome\\:\\:incomeType\\(\\) through static\\:\\:\\.$#"

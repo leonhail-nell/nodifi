@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Enum;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Values;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -13,7 +14,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum Transmission: string
 {
-    use Values;
+    use TriesFromNull, Values;
 
     case Automatic = 'Automatic';
 

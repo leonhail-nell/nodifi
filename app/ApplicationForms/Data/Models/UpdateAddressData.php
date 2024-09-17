@@ -15,6 +15,7 @@ use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Data\Data;
+use App\Enablement\Http\Requests\SaveSecurityRequest;
 use Spatie\LaravelData\Optional;
 
 class UpdateAddressData extends Data
@@ -37,6 +38,7 @@ class UpdateAddressData extends Data
         |UpdateAddressRequest
         |AddSpvToRoleTreeRequest
         |SaveOwnerOccupiedPropertyRequest
+        |SaveSecurityRequest
         |SaveInvestmentPropertyRequest $request,
     ): self {
         return new static(

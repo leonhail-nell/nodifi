@@ -347,10 +347,17 @@ Route::middleware([
                 Route::patch('loan-details', Enablement\UpdateLoanDetailsController::class)->name('loan-details.update');
                 Route::get('servicing-details', Enablement\GetServicingDetailsController::class)->name('servicing-details');
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
-                Route::get('securities', Enablement\GetSecuritiesController::class)->name('securities');
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
                 Route::get('entities', Enablement\GetRoleTreeController::class)->name('entities');
+
+                Route::prefix('securities')->name('securities.')->group(function () {
+                    Route::get('securities', Enablement\GetSecuritiesController::class)->name('index');
+                    Route::get('{purchase:id}', Enablement\GetSecurityController::class)->name('show');
+                    Route::post('/', Enablement\CreateSecurityController::class)->name('store');
+                    Route::patch('{purchase:id}', Enablement\UpdateSecurityController::class)->name('update');
+                    Route::delete('{purchase:id}', Enablement\DeleteSecurityController::class)->name('destroy');
+                });
             });
         });
 

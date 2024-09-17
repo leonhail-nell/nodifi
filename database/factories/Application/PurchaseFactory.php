@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\Purchases\VendorType;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
@@ -54,6 +55,8 @@ class PurchaseFactory extends Factory
             'build_date' => $this->faker->date(),
             'compliance_date' => $this->faker->date(),
             'vendor_email' => $this->faker->email(),
+            'vendor_type' => $this->faker->randomElement(VendorType::cases())->value,
+            'vendor_business' => $this->faker->word(),
         ];
     }
 

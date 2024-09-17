@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Purchases\VendorType;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
@@ -132,6 +133,8 @@ it('can update purchase resource', function () {
                 'vendor_phone' => '+17162001788',
                 'build_date' => '2022-11-22',
                 'compliance_date' => '2022-11-22',
+                'vendor_type' => VendorType::Dealer->value,
+                'vendor_business' => 'Car Dealer',
             ],
             'relationships' => [
                 'kind' => [
