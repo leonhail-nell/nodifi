@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Events\Lead\Created;
 use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
@@ -21,6 +22,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -976,6 +978,95 @@ it('will throw a validation error if a non-expected referral type id is provided
             'referralTypeId' => 32,
         ])->assertUnprocessable();
 });
+
+it('will throw a validation error for invalid loans.loanType', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]);
+
+    $group = Group::factory()->create([
+        'can_own_applications' => true,
+    ]);
+
+    $this
+        ->postJson(route('run-service', 'lixi-transaction'), [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'loans' => [
+                'loanType' => 'This is invalid',
+            ],
+            'groups' => [
+                'id' => $group->id,
+            ],
+            'users' => [
+                'id' => $user->id,
+            ],
+        ])
+        ->assertJson(fn (AssertableJson $json) => $json->has(
+            'errors',
+            fn (AssertableJson $json) => $json->has('loans.loanType')->etc()
+        ))
+        ->assertUnprocessable();
+
+    assertDatabaseCount(Application::class, 0);
+});
+
+it('allows null loan type', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]);
+
+    $group = Group::factory()->create([
+        'can_own_applications' => true,
+    ]);
+
+    $this->postJson(route('run-service', 'lixi-transaction'), [
+        'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+        'loans' => [
+            'loanType' => null,
+        ],
+        'groups' => [
+            'id' => $group->id,
+        ],
+        'users' => [
+            'id' => $user->id,
+        ],
+    ])->assertCreated();
+});
+
+it('allows valid referral types', function (ReferralHubLoanType $type) {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]);
+
+    $group = Group::factory()->create([
+        'can_own_applications' => true,
+    ]);
+
+    $this->postJson(route('run-service', 'lixi-transaction'), [
+        'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+        'loans' => [
+            'loanType' => $type->name,
+        ],
+        'groups' => [
+            'id' => $group->id,
+        ],
+        'users' => [
+            'id' => $user->id,
+        ],
+    ])->assertCreated();
+})->with([
+    'Business Funding' => [ReferralHubLoanType::BusinessFunding],
+    'Commercial Asset' => [ReferralHubLoanType::CommercialAsset],
+    'Consumer Asset' => [ReferralHubLoanType::ConsumerAsset],
+    'Novated Lease' => [ReferralHubLoanType::NovatedLease],
+    'Personal Loan' => [ReferralHubLoanType::PersonalLoan],
+]);
 
 dataset('missingPersonApplicantLeadDetailsProvider', function () {
     yield 'No person applicant' => [

@@ -77,7 +77,11 @@ class LixiTransactionRequest extends FormRequest
             ],
             'loans.loanType' => [
                 'nullable',
-                Rule::enum(ReferralHubLoanType::class),
+                function ($attribute, $value, $fail) {
+                    if (is_null(ReferralHubLoanType::tryFromName($value))) {
+                        $fail('The specified loan type is invalid.');
+                    }
+                },
             ],
             'loans.product' => [
                 'nullable',
