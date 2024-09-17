@@ -28,7 +28,7 @@ final readonly class WisrCredentialsAdapter implements AdaptsCredentials
                 type: FieldType::Email,
                 label: 'Email',
                 name: 'email',
-                isMaskingInput: filled($connector),
+                value: $connector->settings->accreditedEmail ?? '',
             ),
         ];
     }
@@ -54,6 +54,7 @@ final readonly class WisrCredentialsAdapter implements AdaptsCredentials
         return Wisr::make([
             'partner-id' => $partner->partnerId,
             'partner-company-id' => $partner->partnerCompanyId,
+            'accredited-email' => $payload['email'] ?? '',
         ]);
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\AccountSettings\Integrations\CredentialsAdapters\WisrCredentialsAdapter;
 use App\Enums\ConnectorTypeSlug;
+use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Lenders\Integrations\Wisr\Requests\GetPartners;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -28,7 +29,30 @@ it('gets the fields from wisr credentials', function () {
             'name' => 'email',
             'value' => '',
             'options' => [],
-            'isMaskingInput' => true,
+            'isMaskedInput' => false,
+        ],
+    ]);
+});
+
+it('gets the fields from wisr credentials with a populated email', function () {
+    $credentials = Connector::factory()->wisr()->create();
+
+    $credentials->update([
+        'settings' => Wisr::make([
+            'partner-id' => 'one',
+            'partner-company-id' => 'two',
+            'accredited-email' => 'foo@bar.com',
+        ]),
+    ]);
+
+    expect(collect($this->adapter->toFields($credentials->type, $credentials))->toArray())->toEqualCanonicalizing([
+        [
+            'type' => 'Email',
+            'label' => 'Email',
+            'name' => 'email',
+            'value' => 'foo@bar.com',
+            'options' => [],
+            'isMaskedInput' => false,
         ],
     ]);
 });
@@ -43,7 +67,7 @@ it('gets the fields from the wisr connector type', function () {
             'name' => 'email',
             'value' => '',
             'options' => [],
-            'isMaksingInput' => true,
+            'isMaskedInput' => false,
         ],
     ]);
 });
@@ -62,7 +86,8 @@ it('creates credentials from a partner email', function () {
 
     expect($credentials)
         ->partnerId->toBe('35e0dcd2-a198-4a9f-b424-a6e6c8f0df8f')
-        ->partnerCompanyId->toBe('24902aab-ebf9-466c-8c4a-1d2b9f2f222d');
+        ->partnerCompanyId->toBe('24902aab-ebf9-466c-8c4a-1d2b9f2f222d')
+        ->accreditedEmail->toBe('foo@bar.com');
 });
 
 it('validates the partner email', function () {

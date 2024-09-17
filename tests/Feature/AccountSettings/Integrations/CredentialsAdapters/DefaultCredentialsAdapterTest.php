@@ -95,6 +95,7 @@ it('handles mismatched connector/connector type gracefully', function () {
     expect(collect($fields)->pluck('value')->toArray())->toEqualCanonicalizing([
         '',
         '',
+        '',
     ]);
 });
 
