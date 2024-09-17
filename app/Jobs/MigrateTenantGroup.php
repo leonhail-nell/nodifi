@@ -646,6 +646,8 @@ class MigrateTenantGroup implements ShouldQueue
 
     private function resolveUser(User $user): User
     {
+        unset($user->name);
+
         // We already identified this user and mapped them
         if (isset($this->users[$user->id])) {
             // Return the passed user model, mapping the new ID to the class
@@ -665,6 +667,8 @@ class MigrateTenantGroup implements ShouldQueue
             ]);
 
             $this->users[$user->id] = $existing->id;
+
+            unset($existing->name);
 
             return $existing;
         }
