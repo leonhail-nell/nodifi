@@ -111,7 +111,7 @@
 
                         <?php
 
-                            if(isset($pdfData['Key People'])) {
+                            if (isset($pdfData['Key People'])) {
                                 $key_people = array_chunk($pdfData['Key People'], 2);
                             }
 
@@ -211,117 +211,7 @@
                             </div>
                         @endif
 
-                        @if(isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) <= 3)
-                            <?php $purchase_index = 1; ?>
-                            <div class="sub-content" style="margin-top: 30px">
-                                <div class="title">
-                                    Purchases
-                                </div>
-                                <div class="data">
-                                    <div class="purchase">
-                                    @foreach($pdfData['Purchases'] as $purchase)
-                                        <div class="purchase-title">
-                                            <div class="purchase-left-title">
-                                                <div>
-                                                    {{$purchase_index}}. {{$purchase['Purchase Type']}}
-                                                </div>
-                                                <div class="sub-title">
-                                                    {{isset($purchase['Condition']) ? $purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}
-                                                </div>
-                                            </div>
-                                            <div class="purchase-right-title">
-                                                <div>
-                                                    <div class="right">
-                                                        Purchase Price: {{$purchase['Purchase Price']}}
-                                                    </div>
-                                                </div>
-                                                <div class="sub-title">
-                                                    <div class="right">
-                                                        Cash Deposit: {{$purchase['Cash Deposit']}}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="body">
-                                            <div class="data-table">
-                                                <table style="width: 100%;">
-                                                    <tr>
-                                                        <td style="width: 25%;">
-                                                            <div class="data-table-label">
-                                                                Trade Value:
-                                                            </div>
-                                                            <div class="data-table-field">
-                                                                {{$purchase['Trade Value'] ? $purchase['Trade Value'] : '-'}}
-                                                            </div>
-                                                        </td>
-                                                        <td style="width: 50%;">
-                                                            <table style="width: 100%;">
-                                                                <tr>
-                                                                    <td style="width: 50%;">
-                                                                        <div class="data-table-label">
-                                                                            Trade Description:
-                                                                        </div>
-                                                                        <div class="data-table-field">
-                                                                            {{$purchase['Trade Description'] ? $purchase['Trade Description'] : '-'}}
-                                                                        </div>
-                                                                    </td>
-                                                                    <td style="width: 50%;">
-                                                                        <div class="data-table-label">
-                                                                            Payout Value:
-                                                                        </div>
-                                                                        <div class="data-table-field">
-                                                                            {{$purchase['Payout Value'] ? $purchase['Payout Value'] : '-'}}
-                                                                        </div>
-                                                                    </td>
-                                                                </tr>
-                                                            </table>
-                                                        </td>
-                                                        <td style="width: 25%;">
-                                                            <div class="data-table-label">
-                                                                Payout To:
-                                                            </div>
-                                                            <div class="data-table-field">
-                                                                {{$purchase['Payout To'] ? $purchase['Payout To'] : '-'}}
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td style="width: 25%;">
-                                                            <div class="data-table-label">
-                                                                Vendor Details:
-                                                            </div>
-                                                            <div class="data-table-field">
-                                                                {{$purchase['Vendor Details'] ? $purchase['Vendor Details'] : '-'}}
-                                                            </div>
-                                                        </td>
-                                                        <td style="width: 50%;">
-                                                            <div class="data-table-label">
-                                                                Vendor Address:
-                                                            </div>
-                                                            <div class="data-table-field">
-                                                                {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : '-'}}
-                                                            </div>
-                                                        </td>
-                                                        <td style="width: 25%;">
-                                                            <div class="data-table-label">
-                                                                Vendor Phone:
-                                                            </div>
-                                                            <div class="data-table-field">
-                                                                {{$purchase['Vendor Phone'] ? $purchase['Vendor Phone'] : '-'}}
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </table>
-                                            </div>
-                                        </div>
-                                        <?php $purchase_index++ ?>
-                                    @endforeach
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-
-                        @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) <= 2 && sizeof($pdfData['Application References']) < 3 && isset($pdfData['Business Structure']))
+                        @if(isset($pdfData['Application References']) && sizeof($pdfData['Application References']) < 3 && isset($pdfData['Business Structure']))
                             <div class="sub-content" style="margin-top: 30px;">
                                 <div class="title">
                                     Application References
@@ -396,9 +286,7 @@
 
                 </div>
 
-
-
-                @if(isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) > 2)
+                @if(isset($pdfData['Application References']) && sizeof($pdfData['Application References']) > 2 && isset($pdfData['Business Structure']))
                     <div class="document">
                         <div class="header">
 
@@ -454,63 +342,7 @@
                     </div>
                 @endif
 
-                @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Application References']) > 2 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) > 1)
-                    <div class="document">
-                        <div class="header">
-
-                            <div class="img" style="height: 30px;">
-                            </div>
-                            <div class="title">
-                                <div>Finance Application</div>
-                            </div>
-                            <div class="sub-title">{{$pdfData['Finance Application']}}</div>
-
-                        </div>
-
-                        <div class="content">
-
-                            @if(isset($pdfData['Application References']))
-                                <div class="sub-content">
-                                    <div class="title">
-                                        Application References
-                                    </div>
-                                    <div class="data">
-                                        <table class="loan-pages">
-                                            @foreach($pdfData['Application References'] as $key => $reference)
-                                                <tr>
-                                                    <td style="width: 20%; position: relative;">
-                                                        <div style="position: absolute;left: 10px;top:8px;">
-                                                            {{$reference['Reference Type']}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 60%;">
-                                                        <div>
-                                                            {{$reference['Reference Name'] ? ' '.$reference['Reference Name'] : ''}}
-                                                        </div>
-                                                        <div>
-                                                            {{$reference['Address'] ? ' '.$reference['Address'] : ''}}
-                                                        </div>
-                                                    </td>
-                                                    <td style="width: 20%; position: relative;">
-                                                        <div style="position: absolute;right: 10px;top:8px;">
-                                                            {{$reference['Phone Number']}}
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </table>
-                                    </div>
-                                </div>
-                            @endif
-
-                        </div>
-
-                        <div class="footer">
-                        </div>
-                    </div>
-                @endif
-
-                @if(isset($pdfData['Application References']) && isset($pdfData['Purchases']) && sizeof($pdfData['Application References']) > 3 && isset($pdfData['Business Structure']) && sizeof($pdfData['Purchases']) >= 1)
+                @if(isset($pdfData['Application References']) && sizeof($pdfData['Application References']) > 3 && isset($pdfData['Business Structure']))
                     <div class="document">
                         <div class="header">
 
@@ -571,7 +403,137 @@
 
         @endif
 
-    @endforeach
+    @endforeach 
+    
+    @if(isset($pdfData['Purchases']) && sizeof($pdfData['Purchases']) > 0)
+        <?php
+            $purchases = array_chunk($pdfData['Purchases'], 6);
+        ?>
+        @foreach($purchases as $purchaseData)
+            <div class="document">
+                <div class="header">
+                    <div class="img" style="height: 30px;">
+                    </div>
+                    <div class="title">
+                        <div>Finance Application</div>
+                    </div>
+                    <div class="sub-title">{{$pdfData['Finance Application']}}</div>
+                </div>
+
+                <div class="content">
+                    <div class="sub-content" style="margin-top: 30px">
+                        <div class="title">
+                            Purchases
+                        </div>
+                        <div class="data">
+                            <div class="purchase">
+                                @foreach($purchaseData as $key => $purchase)
+                                    <div class="purchase-title">
+                                        <div class="purchase-left-title">
+                                            <div>
+                                                {{$purchase['Purchase Type']}}
+                                            </div>
+                                            <div class="sub-title">
+                                                {{isset($purchase['Condition']) ? $purchase['Condition'] : ''}}{{isset($purchase['Year']) ? ' - '.$purchase['Year'] : ''}} {{isset($purchase['Make']) ? ' - '.$purchase['Make'] : ''}} {{$purchase['Model']}} {{$purchase['Variant']}} NVIC: {{$purchase['Nvic']}}
+                                            </div>
+                                        </div>
+                                        <div class="purchase-right-title">
+                                            <div>
+                                                <div class="right">
+                                                    Purchase Price: {{$purchase['Purchase Price']}}
+                                                </div>
+                                            </div>
+                                            <div class="sub-title">
+                                                <div class="right">
+                                                    Cash Deposit: {{$purchase['Cash Deposit']}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <div class="body">
+                                    <div class="data-table">
+                                        <table style="width: 100%;">
+                                            <tr>
+                                                <td style="width: 25%;">
+                                                    <div class="data-table-label">
+                                                        Trade Value:
+                                                    </div>
+                                                    <div class="data-table-field">
+                                                        {{$purchase['Trade Value'] ? $purchase['Trade Value'] : '-'}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 50%;">
+                                                    <table style="width: 100%;">
+                                                        <tr>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">
+                                                                    Trade Description:
+                                                                </div>
+                                                                <div class="data-table-field">
+                                                                    {{$purchase['Trade Description'] ? $purchase['Trade Description'] : '-'}}
+                                                                </div>
+                                                            </td>
+                                                            <td style="width: 50%;">
+                                                                <div class="data-table-label">
+                                                                    Payout Value:
+                                                                </div>
+                                                                <div class="data-table-field">
+                                                                    {{$purchase['Payout Value'] ? $purchase['Payout Value'] : '-'}}
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                                <td style="width: 25%;">
+                                                    <div class="data-table-label">
+                                                        Payout To:
+                                                    </div>
+                                                    <div class="data-table-field">
+                                                        {{$purchase['Payout To'] ? $purchase['Payout To'] : '-'}}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="width: 25%;">
+                                                    <div class="data-table-label">
+                                                        Vendor Details:
+                                                    </div>
+                                                    <div class="data-table-field">
+                                                        {{$purchase['Vendor Details'] ? $purchase['Vendor Details'] : '-'}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 50%;">
+                                                    <div class="data-table-label">
+                                                        Vendor Address:
+                                                    </div>
+                                                    <div class="data-table-field">
+                                                        {{isset($purchase['Vendor Address']) ? $purchase['Vendor Address'] : '-'}}
+                                                    </div>
+                                                </td>
+                                                <td style="width: 25%;">
+                                                    <div class="data-table-label">
+                                                        Vendor Phone:
+                                                    </div>
+                                                    <div class="data-table-field">
+                                                        {{$purchase['Vendor Phone'] ? $purchase['Vendor Phone'] : '-'}}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer">
+                </div>
+            </div>
+        @endforeach
+            
+    @endif
 
     @if(isset($pdfData['Applicants']))
         @foreach($pdfData['Applicants'] as $applicant)
@@ -580,18 +542,18 @@
 
                 <?php
 
-                    $current_income = [];
-                    $applicant_incomes = [];
-                    $incomes = [];
-                
-                    if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']) && isset($applicant[$key]['Address History']) && sizeof($applicant[$key]['Address History']) < 2) {
-                        $current_income = array_splice($applicant[$key]['Incomes'], 0, 1);
-                        $incomes = $applicant[$key]['Incomes'];
-                    } else {
-                        $incomes = $applicant[$key]['Incomes'];
-                    }
+                                    $current_income = [];
+                        $applicant_incomes = [];
+                        $incomes = [];
 
-                ?>
+                        if (isset($applicant[$key]['Incomes']) && ! isset($applicant[$key]['Business Details']) && isset($applicant[$key]['Address History']) && count($applicant[$key]['Address History']) < 2) {
+                            $current_income = array_splice($applicant[$key]['Incomes'], 0, 1);
+                            $incomes = $applicant[$key]['Incomes'];
+                        } else {
+                            $incomes = $applicant[$key]['Incomes'];
+                        }
+
+                        ?>
 
                 @if(isset($applicant[$key]['Detailed Information']) || isset($applicant[$key]['Address History']))
                     <div class="document">
@@ -911,24 +873,25 @@
 
                                     <?php
 
-                                        $business_name = $applicant[$key]['Business Details']['Business Entity Name'];
+                                                $business_name = $applicant[$key]['Business Details']['Business Entity Name'];
 
-                                    ?>
+                        ?>
 
                                     <!-- FLX-8106 -->
 
                                     @if(isset($pdfData['Assets and Liabilities']['Business']))
 
                                         <?php
-                                            $arr = [];
-                                            foreach ($pdfData['Assets and Liabilities']['Business'] as $value) {
-                                                foreach($value['Owners'] as $owners) {
-                                                    array_push($arr, $owners);
-                                                }
-                                            }
+                                $arr = [];
 
-                                            $search = array_search($key,$arr,true);
-                                        ?>
+                        foreach ($pdfData['Assets and Liabilities']['Business'] as $value) {
+                            foreach ($value['Owners'] as $owners) {
+                                array_push($arr, $owners);
+                            }
+                        }
+
+                        $search = array_search($key, $arr, true);
+                        ?>
 
                                         @if($search !== false)
                                         <div class="sub-content" style="margin-top: 30px;">
@@ -1551,13 +1514,11 @@
 
                 <?php
 
-                    if(isset($incomes) && sizeof($incomes) > 0) {
-
+                    if (isset($incomes) && count($incomes) > 0) {
                         $applicant_incomes = array_chunk($incomes, 4);
-
                     }
 
-                ?>
+                        ?>
 
                 @if(isset($applicant[$key]['Incomes']) && !isset($applicant[$key]['Business Details']))
                     @foreach($applicant_incomes as $app_income)
@@ -2072,66 +2033,62 @@
 
     @if(isset($pdfData['Assets and Liabilities']['Person']) || isset($pdfData['General Household Expenses']))
         
-        <?php 
-        
+        <?php
+
             $all_obj = [];
 
-            if(isset($pdfData['Assets and Liabilities']['Person'])) {
-                $title['Title'] = "Assets and Liabilities";
-                array_push($all_obj, $title);
+                        if (isset($pdfData['Assets and Liabilities']['Person'])) {
+                            $title['Title'] = 'Assets and Liabilities';
+                            array_push($all_obj, $title);
 
-                foreach($pdfData['Assets and Liabilities']['Person'] as $asset) {
-                    $obj['Id'] = $asset['Id'];
-                    $obj['Type'] = $asset['Type'];
-                    $obj['Owners'] = $asset['Owners'];
-                    $obj['Asset Value'] = $asset['Asset Value'];
-                    $obj['Amount Owing'] = $asset['Amount Owing'];
-                    $obj['Address'] = $asset['Address'];
-                    $obj['Object-Type'] = "Assets and Liabilities";
+                            foreach ($pdfData['Assets and Liabilities']['Person'] as $asset) {
+                                $obj['Id'] = $asset['Id'];
+                                $obj['Type'] = $asset['Type'];
+                                $obj['Owners'] = $asset['Owners'];
+                                $obj['Asset Value'] = $asset['Asset Value'];
+                                $obj['Amount Owing'] = $asset['Amount Owing'];
+                                $obj['Address'] = $asset['Address'];
+                                $obj['Object-Type'] = 'Assets and Liabilities';
 
+                                $obj['Financial Institution'] = $asset['Financial Institution'];
+                                $obj['Monthly Payment'] = $asset['Monthly Payment'];
+                                $obj['Credit Limit'] = $asset['Credit Limit'];
+                                $obj['Year Make Model'] = $asset['Year Make Model'];
 
-                    $obj['Financial Institution'] = $asset['Financial Institution'];
-                    $obj['Monthly Payment'] = $asset['Monthly Payment'];
-                    $obj['Credit Limit'] = $asset['Credit Limit'];
-                    $obj['Year Make Model'] = $asset['Year Make Model'];
+                                array_push($all_obj, $obj);
+                            }
 
-                    array_push($all_obj, $obj); 
-                }
+                            $combine['Combined Asset Value'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Asset Values'];
+                            $combine['Combined Credit Limits'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Credit Limits'];
+                            $combine['Combined Amount Owing'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Amount Owing'];
+                            $combine['Combined Monthly Payment'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Monthly Payment'];
+                            $combine['identify'] = 'assets-and-liabilities';
 
-                    $combine['Combined Asset Value'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Asset Values'];
-                    $combine['Combined Credit Limits'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Credit Limits'];
-                    $combine['Combined Amount Owing'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Amount Owing'];
-                    $combine['Combined Monthly Payment'] = $pdfData['Assets and Liabilities']['Combined Values']['Person']['Combined Monthly Payment'];
-                    $combine['identify'] = "assets-and-liabilities";
+                            array_push($all_obj, $combine);
+                        }
 
-                    array_push($all_obj, $combine);
+                        if (isset($pdfData['General Household Expenses']['Data']) && count($pdfData['General Household Expenses']['Data']) > 0) {
+                            $title['Title'] = 'General Household Expenses';
+                            array_push($all_obj, $title);
 
-                    
-            }
+                            foreach ($pdfData['General Household Expenses']['Data'] as $expenses) {
+                                $obj['Type'] = $expenses['Type'];
+                                $obj['Owners'] = $expenses['Owners'];
+                                $obj['Object-Type'] = 'Expenses';
+                                $obj['Amount'] = $expenses['Amount'];
 
-            if(isset($pdfData['General Household Expenses']['Data']) && sizeof($pdfData['General Household Expenses']['Data']) > 0) {
-                $title['Title'] = "General Household Expenses";
-                array_push($all_obj, $title);
+                                array_push($all_obj, $obj);
+                            }
 
-                foreach($pdfData['General Household Expenses']['Data'] as $expenses) {
-                    $obj['Type'] = $expenses['Type'];
-                    $obj['Owners'] = $expenses['Owners'];
-                    $obj['Object-Type'] = "Expenses";
-                    $obj['Amount'] = $expenses['Amount'];
+                            $combine['Combined-Expenses'] = $pdfData['General Household Expenses']['Combined General Monthly Expenses'];
+                            $combine['identify'] = 'expense';
 
-                    array_push($all_obj, $obj);
-                }
+                            array_push($all_obj, $combine);
+                        }
 
-                $combine['Combined-Expenses'] = $pdfData['General Household Expenses']['Combined General Monthly Expenses'];
-                $combine['identify'] = "expense";
+                        $chunk_array = array_chunk($all_obj, 16);
 
-                array_push($all_obj, $combine);
-
-            }
-            
-            $chunk_array = array_chunk($all_obj, 16);
-
-        ?>
+                        ?>
 
         @foreach($chunk_array as $all)
         <div class="document">
