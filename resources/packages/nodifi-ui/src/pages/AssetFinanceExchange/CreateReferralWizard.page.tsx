@@ -94,7 +94,7 @@ export const CreateReferralWizard = () => {
     () =>
       referralHubs.filter(
         (referralHub) =>
-          referralHub?.agreementStatus === undefined &&
+          referralHub?.agreementStatus === undefined ||
           referralHub?.agreementStatus !== EnumsReferralHubsReferralHubAgreementStatus.AgreementActive
       ),
     [referralHubs]

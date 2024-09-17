@@ -3,6 +3,7 @@ import { ReferralHubDefaultFilter } from '@/constants';
 import { useDebounce, useGetReferralHubs } from '@/hooks';
 import { TypeofReferralHubFilter } from '@/types';
 import { TypeOfEnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
+import { formatPhoneWithPattern } from '@/utils';
 import { MailOutline, Phone } from '@mui/icons-material';
 import { Box, Card, CardProps, Stack, Typography, alpha, styled } from '@mui/material';
 import { marked } from 'marked';
@@ -82,7 +83,7 @@ export const ReferralHubNavigationCard = ({
               <Stack direction={'row'} spacing={2} alignItems={'center'}>
                 <Phone fontSize={'small'} />
                 <Typography variant={'small'} color={'text.primary'}>
-                  {phone}
+                  {formatPhoneWithPattern(phone)}
                 </Typography>
               </Stack>
             )}
