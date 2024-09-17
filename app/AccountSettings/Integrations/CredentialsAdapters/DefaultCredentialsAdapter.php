@@ -16,8 +16,6 @@ readonly class DefaultCredentialsAdapter implements AdaptsCredentials
 {
     public function toFields(ConnectorType $connectorType, ?Connector $connector = null): array
     {
-        $credentials = $connector?->settings;
-
         $fields = call_user_func_array([Credentials::forConnectorType($connectorType), 'fields'], []);
 
         $attributes = call_user_func_array([Credentials::forConnectorType($connectorType), 'attributes'], []);
@@ -27,7 +25,7 @@ readonly class DefaultCredentialsAdapter implements AdaptsCredentials
                 type: FieldType::Password,
                 label: $attributes[$field] ?? Str::of($field)->replace('-', ' ')->title()->toString(),
                 name: $field,
-                isSecured: true,
+                isMaskingInput: filled($connector),
             ))
             ->all();
     }

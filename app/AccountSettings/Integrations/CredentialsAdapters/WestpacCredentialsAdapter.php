@@ -27,7 +27,7 @@ final readonly class WestpacCredentialsAdapter implements AdaptsCredentials
                 type: FieldType::Password,
                 label: 'DriveOnline Password',
                 name: 'client-password',
-                isSecured: true,
+                isMaskingInput: filled($connector),
             ),
         ];
     }

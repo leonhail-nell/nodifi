@@ -28,7 +28,7 @@ it('gets the fields from wisr credentials', function () {
             'name' => 'email',
             'value' => '',
             'options' => [],
-            'isSecured' => true,
+            'isMaskingInput' => true,
         ],
     ]);
 });
@@ -43,7 +43,7 @@ it('gets the fields from the wisr connector type', function () {
             'name' => 'email',
             'value' => '',
             'options' => [],
-            'isSecured' => true,
+            'isMaksingInput' => true,
         ],
     ]);
 });

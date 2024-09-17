@@ -19,10 +19,10 @@ final class FieldData extends Data
         /** @var \App\AccountSettings\Integrations\Data\Responses\FieldOptionData[] */
         public readonly array $options = [],
         public readonly string $value = '',
-        public readonly bool $isSecured = false,
+        public readonly bool $isMaskingInput = false,
     ) {
-        if ($isSecured && filled($value)) {
-            throw new RuntimeException('A secured field must not return a value to the front-end!');
+        if ($isMaskingInput && filled($value)) {
+            throw new RuntimeException('A field that masks the input value must not return a value to the front-end!');
         }
     }
 }

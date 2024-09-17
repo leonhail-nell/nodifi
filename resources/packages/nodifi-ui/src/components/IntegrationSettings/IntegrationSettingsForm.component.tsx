@@ -33,7 +33,7 @@ export const IntegrationSettingsForm = ({
               {field.type === AccountSettingsIntegrationsEnumsFieldType.Password && (
                 <TextField
                   {...register(`credentials.${field.name}`)}
-                  placeholder={field.isSecured ? '••••••••' : ''}
+                  placeholder={field.isMaskingInput ? '••••••••' : ''}
                   error={error}
                   type="password"
                 />
@@ -44,7 +44,7 @@ export const IntegrationSettingsForm = ({
                   {...register(`credentials.${field.name}`)}
                   error={error}
                   type="email"
-                  placeholder={field.isSecured ? '••••••••' : ''}
+                  placeholder={field.isMaskingInput ? '••••••••' : ''}
                 />
               )}
 
@@ -53,7 +53,7 @@ export const IntegrationSettingsForm = ({
                   {...register(`credentials.${field.name}`)}
                   error={error}
                   type="tel"
-                  placeholder={field.isSecured ? '••••••••' : ''}
+                  placeholder={field.isMaskingInput ? '••••••••' : ''}
                 />
               )}
 

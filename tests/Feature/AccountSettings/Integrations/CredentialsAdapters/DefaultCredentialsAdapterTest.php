@@ -29,7 +29,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'broker-id',
                 'value' => '',
                 'options' => [],
-                'isSecured' => true,
+                'isMaskingInput' => false,
             ],
             [
                 'type' => 'Password',
@@ -37,7 +37,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'aggregator',
                 'value' => '',
                 'options' => [],
-                'isSecured' => true,
+                'isMaskingInput' => false,
             ],
         ],
     ],
@@ -50,7 +50,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'aggregator-id',
                 'value' => '',
                 'options' => [],
-                'isSecured' => true,
+                'isMaskingInput' => false,
             ],
             [
                 'type' => 'Password',
@@ -58,7 +58,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'broker-id',
                 'value' => '',
                 'options' => [],
-                'isSecured' => true,
+                'isMaskingInput' => false,
             ],
             [
                 'type' => 'Password',
@@ -66,7 +66,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
                 'name' => 'api-key',
                 'value' => '',
                 'options' => [],
-                'isSecured' => true,
+                'isMaskingInput' => false,
             ],
         ],
     ],
@@ -83,7 +83,7 @@ it('doesnt populates the field values from a connector as they are confidential'
         '',
     ]);
 
-    expect(collect($fields)->reject->isSecured)->toBeEmpty();
+    expect(collect($fields)->reject->isMaskingInput)->toBeEmpty();
 });
 
 it('handles mismatched connector/connector type gracefully', function () {

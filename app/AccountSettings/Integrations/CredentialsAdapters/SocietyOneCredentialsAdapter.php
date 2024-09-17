@@ -33,7 +33,7 @@ final readonly class SocietyOneCredentialsAdapter implements AdaptsCredentials
                 type: FieldType::Password,
                 label: 'API Key',
                 name: 'api-key',
-                isSecured: true,
+                isMaskingInput: filled($connector),
             ),
         ];
     }
