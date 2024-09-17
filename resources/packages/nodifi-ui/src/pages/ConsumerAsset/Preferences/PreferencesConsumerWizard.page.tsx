@@ -123,7 +123,10 @@ export const PreferencesConsumerWizard = () => {
   );
 
   const handleNext = useCallback(() => {
-    handlePreferencesNext(stepper.current.step, stepper.isLast ? () => navigate('../people') : stepper.goToNext);
+    handlePreferencesNext(
+      stepper.current.step,
+      stepper.isLast ? () => navigate('../people') : () => stepper.goToNext()
+    );
   }, [handlePreferencesNext, navigate, stepper]);
 
   const handleSaveOnNavigate = useCallback(async () => {
