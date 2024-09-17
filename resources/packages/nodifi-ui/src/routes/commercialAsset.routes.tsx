@@ -38,7 +38,18 @@ const IncomeLoader = () => {
   );
 };
 
-const CommercialAssetIncomeIndex = () => {
+type CommercialAssetIncomeIndexProps = {
+  backButtonProps: {
+    to: string;
+    label?: string;
+  };
+  nextButtonProps: {
+    to: string;
+    label?: string;
+  };
+};
+
+const CommercialAssetIncomeIndex = ({ nextButtonProps, backButtonProps }: CommercialAssetIncomeIndexProps) => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
@@ -46,7 +57,7 @@ const CommercialAssetIncomeIndex = () => {
       </PageHeader>
 
       <Stack height={'auto'} flexGrow={1} spacing={3}>
-        <IncomeIndex />
+        <IncomeIndex nextButtonProps={nextButtonProps} backButtonProps={backButtonProps} />
       </Stack>
     </PageContainer>
   );
@@ -118,7 +129,12 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                       children: [
                         {
                           index: true,
-                          element: <CommercialAssetIncomeIndex />,
+                          element: (
+                            <CommercialAssetIncomeIndex
+                              nextButtonProps={{ to: '../../assets-and-liabilities' }}
+                              backButtonProps={{ to: '../../details' }}
+                            />
+                          ),
                         },
                         {
                           path: 'create',

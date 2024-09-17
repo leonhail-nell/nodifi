@@ -67,7 +67,12 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
               children: [
                 {
                   index: true,
-                  element: <IncomeIndex />,
+                  element: (
+                    <IncomeIndex
+                      nextButtonProps={{ to: '../../assets-and-liabilities' }}
+                      backButtonProps={{ to: '../../people' }}
+                    />
+                  ),
                 },
               ],
             },

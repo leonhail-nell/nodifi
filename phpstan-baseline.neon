@@ -881,11 +881,6 @@ parameters:
 			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/IndexData.php
 
 		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Kind\\|null\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/IndexRowData.php
-
-		-
 			message: "#^Unsafe call to private method App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Data\\\\Responses\\\\IndexRowData\\:\\:description\\(\\) through static\\:\\:\\.$#"
 			count: 1
 			path: app/ApplicationForms/AssetsAndLiabilities/Data/Responses/IndexRowData.php

@@ -996,13 +996,101 @@ describe('checking constraints on financial objects', function () {
         exceptionCode: FinancialObjectException::DETACHED_ENTITY
     );
 
-    it('allows adding other asset liability to agricultural machinery asset', function () {
-        FinancialObject::from(Asset::factory()->create([
-            'kind_id' => Kinds\Asset::agriculturalMachinery()->value,
-        ]))->addLiability(Liability::factory()->create([
-            'kind_id' => Kinds\Liability::otherAssetLoan()->value,
-        ]));
-    })->throwsNoExceptions();
+    it('allows adding liability to asset', fn (callable $builder) => $builder())
+        ->throwsNoExceptions()
+        ->with([
+            'other asset liability => agricultural machinery asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::agriculturalMachinery()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => yellow goods asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::yellowGoods()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => industrial plant lathes asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::industrialPlantLathesEtc()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => material handling fork lifts asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::materialHandlingForkLiftsEtc()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => office equipment copiers asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::officeEquipmentCopiersEtc()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => computer hardware asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::computerHardware()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => POS systems asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::POSSystems()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => solar equipment asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::solarEquipment()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => other not listed asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::otherNotListed()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => prime mover asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::primeMover()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => rigid truck 45t asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::rigidTruck45t()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => trailer truck asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::rigidTruck45t()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+            'other asset liability => crane asset' => [
+                fn () => FinancialObject::from(Asset::factory()->create([
+                    'kind_id' => Kinds\Asset::rigidTruck45t()->value,
+                ]))->addLiability(Liability::factory()->create([
+                    'kind_id' => Kinds\Liability::otherAssetLoan()->value,
+                ])),
+            ],
+        ]);
 
     it('fails to add entities that do not conform to the financial object kind mappings', fn (callable $builder) => $builder())
         ->throws(

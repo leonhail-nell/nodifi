@@ -127,11 +127,6 @@ export const CommercialAssetEntityNavigationItems = [
     title: 'Expenses',
     icon: ReceiptOutlined,
   },
-  // {
-  //   route: 'relationships',
-  //   title: 'Relationships',
-  //   icon: AccountTreeOutlined,
-  // },
 ];
 
 export const CommercialLendingNodeBusinessNavigationItems = [

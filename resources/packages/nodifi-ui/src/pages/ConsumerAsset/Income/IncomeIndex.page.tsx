@@ -6,7 +6,18 @@ import { Button, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
-export const IncomeIndex = () => {
+type IncomeIndexProps = {
+  backButtonProps: {
+    to: string;
+    label?: string;
+  };
+  nextButtonProps: {
+    to: string;
+    label?: string;
+  };
+};
+
+export const IncomeIndex = ({ backButtonProps, nextButtonProps }: IncomeIndexProps) => {
   const navigate = useNavigate();
   const { application, person } = useParams();
   const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
@@ -69,12 +80,12 @@ export const IncomeIndex = () => {
 
       <PageActions
         primaryAction={{
-          text: 'Next',
-          onClick: () => navigate('../../assets-and-liabilities'),
+          text: nextButtonProps.label ?? 'Next',
+          onClick: () => navigate(nextButtonProps.to),
         }}
         tertiaryAction={{
-          text: 'Back',
-          onClick: () => navigate('../../people'),
+          text: backButtonProps.label ?? 'Back',
+          onClick: () => navigate(backButtonProps.to),
         }}
       />
     </>

@@ -42,7 +42,7 @@ it('maps an asset to an applicant', function () {
         ->household->vehicles->rows->toHaveCount(1)
         ->household->vehicles->rows->{0}->details1->toBe('Motor Vehicle')
         ->household->vehicles->rows->{0}->details2->toBe('2003 Ford Focus')
-        ->household->vehicles->rows->{0}->details3->toBe('')
+        ->household->vehicles->rows->{0}->details3->toBe('Westpac')
         ->household->vehicles->rows->{0}->owners->toHaveCount(1)
         ->household->vehicles->rows->{0}->owners->{0}->id->toBe($primary->id)
         ->household->vehicles->rows->{0}->owners->{0}->name->toBe($primary->display_name)
@@ -58,7 +58,7 @@ it('maps an asset to an applicant', function () {
         ->primary->vehicles->rows->toHaveCount(1)
         ->primary->vehicles->rows->{0}->details1->toBe('Motor Vehicle')
         ->primary->vehicles->rows->{0}->details2->toBe('2003 Ford Focus')
-        ->primary->vehicles->rows->{0}->details3->toBe('')
+        ->primary->vehicles->rows->{0}->details3->toBe('Westpac')
         ->primary->vehicles->rows->{0}->owners->toHaveCount(1)
         ->primary->vehicles->rows->{0}->owners->{0}->id->toBe($primary->id)
         ->primary->vehicles->rows->{0}->owners->{0}->name->toBe($primary->display_name)
@@ -155,6 +155,7 @@ it('maps an asset with a single liability to an applicant', function () {
             'make' => null,
             'model' => null,
             'year_of_manufacture' => null,
+            'financial_institution' => null,
         ]))
         ->addLiability(
             liability: Liability::factory()->create([
@@ -223,6 +224,7 @@ it('maps an asset with many liabilities to an applicant', function () {
             'kind_id' => (string) Kinds\Asset::investmentProperty(),
             'asset_value' => 444444.44,
             'asset_description' => 'This is a very cool purchase.',
+            'financial_institution' => null,
         ]))
         ->addLiability(
             liability: Liability::factory()->create([
@@ -352,11 +354,12 @@ it('maps an asset to multiple people', function () {
         ->as(Kinds\Part::applicant())
         ->save();
 
-    FinancialObject::empty()
+    $object = FinancialObject::empty()
         ->addAsset(Asset::factory()->create([
             'kind_id' => (string) Kinds\Asset::investmentProperty(),
             'asset_value' => 444444.44,
             'asset_description' => 'This is a very cool purchase.',
+            'financial_institution' => null,
         ]))
         ->addLiability(
             liability: Liability::factory()->create([

@@ -15,7 +15,6 @@ export const useDeleteReference = () => {
       client.delete(`applications/${application}/forms/references/${reference}`),
     onSuccess: () => {
       queryClient.resetQueries({ queryKey: ['useReferences'] });
-      queryClient.resetQueries({ queryKey: ['useReference'] });
     },
   });
 };

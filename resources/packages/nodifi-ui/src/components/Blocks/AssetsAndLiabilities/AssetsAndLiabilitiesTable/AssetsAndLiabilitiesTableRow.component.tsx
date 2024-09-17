@@ -35,7 +35,7 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
             <Typography variant={'small'} noWrap textTransform={'capitalize'}>
               {row.details2}
             </Typography>
-            <Typography variant={'body2'} noWrap textTransform={'capitalize'}>
+            <Typography variant={'small'} fontWeight={600} noWrap textTransform={'capitalize'}>
               {row.details3}
             </Typography>
           </Stack>
@@ -55,6 +55,7 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
               [
                 NodifiEnumKindsAsset.OwnerOccupied,
                 NodifiEnumKindsAsset.InvestmentProperty,
+                NodifiEnumKindsAsset.VehicleMotor,
                 NodifiEnumKindsAsset.MotorVehicle,
                 NodifiEnumKindsAsset.Boat,
                 NodifiEnumKindsAsset.CamperTrailer,
@@ -75,10 +76,31 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
                 NodifiEnumKindsAsset.GoodwillOfBusiness,
                 NodifiEnumKindsAsset.Superannuation,
                 NodifiEnumKindsAsset.Equipment,
+                NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+                NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+                NodifiEnumKindsAsset.MedicalEquipment,
+                NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+                NodifiEnumKindsAsset.ComputerHardware,
+                NodifiEnumKindsAsset.POSSystems,
+                NodifiEnumKindsAsset.SolarEquipment,
+                NodifiEnumKindsAsset.OtherNotListed,
                 NodifiEnumKindsAsset.Machinery,
                 NodifiEnumKindsAsset.Stock,
                 NodifiEnumKindsAsset.ToolsOfTrade,
                 NodifiEnumKindsAsset.HomeContents,
+                NodifiEnumKindsAsset.PrimeMover,
+                NodifiEnumKindsAsset.RigidTruck45t,
+                NodifiEnumKindsAsset.TrailerTruck,
+                NodifiEnumKindsAsset.Bus,
+                NodifiEnumKindsAsset.Crane,
+                NodifiEnumKindsAsset.AgriculturalMachinery,
+                NodifiEnumKindsAsset.YellowGoods,
+                NodifiEnumKindsAsset.CashInBank,
+                NodifiEnumKindsAsset.PersonalAccount,
+                NodifiEnumKindsAsset.TermDeposit,
+                NodifiEnumKindsAsset.HomeContents,
+                NodifiEnumKindsAsset.StockEquipment,
+                NodifiEnumKindsAsset.ToolsOfTrade,
               ],
               row.kind || ''
             ) && row.assetValue.currency}
@@ -90,6 +112,7 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
               [
                 NodifiEnumKindsAsset.OwnerOccupied,
                 NodifiEnumKindsAsset.InvestmentProperty,
+                NodifiEnumKindsAsset.VehicleMotor,
                 NodifiEnumKindsAsset.MotorVehicle,
                 NodifiEnumKindsAsset.Boat,
                 NodifiEnumKindsAsset.CamperTrailer,
@@ -102,7 +125,14 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
                 NodifiEnumKindsAsset.LightTrailer,
                 NodifiEnumKindsAsset.HorseFloat,
                 NodifiEnumKindsAsset.Equipment,
-                NodifiEnumKindsAsset.Machinery,
+                NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+                NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+                NodifiEnumKindsAsset.MedicalEquipment,
+                NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+                NodifiEnumKindsAsset.ComputerHardware,
+                NodifiEnumKindsAsset.POSSystems,
+                NodifiEnumKindsAsset.SolarEquipment,
+                NodifiEnumKindsAsset.OtherNotListed,
                 NodifiEnumKindsLiability.CreditCard,
                 NodifiEnumKindsLiability.FuelCard,
                 NodifiEnumKindsLiability.LineOfCreditUnsecured,
@@ -114,6 +144,13 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
                 NodifiEnumKindsLiability.PayDayLoan,
                 NodifiEnumKindsLiability.UnsecuredPersonalLoan,
                 NodifiEnumKindsLiability.OtherLiability,
+                NodifiEnumKindsAsset.PrimeMover,
+                NodifiEnumKindsAsset.RigidTruck45t,
+                NodifiEnumKindsAsset.TrailerTruck,
+                NodifiEnumKindsAsset.Bus,
+                NodifiEnumKindsAsset.Crane,
+                NodifiEnumKindsAsset.AgriculturalMachinery,
+                NodifiEnumKindsAsset.YellowGoods,
               ],
               row.kind || ''
             ) && row.borrowed.currency}
@@ -125,6 +162,7 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
               [
                 NodifiEnumKindsAsset.OwnerOccupied,
                 NodifiEnumKindsAsset.InvestmentProperty,
+                NodifiEnumKindsAsset.VehicleMotor,
                 NodifiEnumKindsAsset.MotorVehicle,
                 NodifiEnumKindsAsset.Boat,
                 NodifiEnumKindsAsset.CamperTrailer,
@@ -137,6 +175,14 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
                 NodifiEnumKindsAsset.LightTrailer,
                 NodifiEnumKindsAsset.HorseFloat,
                 NodifiEnumKindsAsset.Equipment,
+                NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+                NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+                NodifiEnumKindsAsset.MedicalEquipment,
+                NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+                NodifiEnumKindsAsset.ComputerHardware,
+                NodifiEnumKindsAsset.POSSystems,
+                NodifiEnumKindsAsset.SolarEquipment,
+                NodifiEnumKindsAsset.OtherNotListed,
                 NodifiEnumKindsAsset.Machinery,
                 NodifiEnumKindsLiability.CreditCard,
                 NodifiEnumKindsLiability.FuelCard,
@@ -151,6 +197,13 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
                 NodifiEnumKindsLiability.HECSHELP,
                 NodifiEnumKindsLiability.OtherLiability,
                 NodifiEnumKindsLiability.OutstandingTaxation,
+                NodifiEnumKindsAsset.PrimeMover,
+                NodifiEnumKindsAsset.RigidTruck45t,
+                NodifiEnumKindsAsset.TrailerTruck,
+                NodifiEnumKindsAsset.Bus,
+                NodifiEnumKindsAsset.Crane,
+                NodifiEnumKindsAsset.AgriculturalMachinery,
+                NodifiEnumKindsAsset.YellowGoods,
               ],
               row.kind || ''
             ) && row.owing.currency}
@@ -162,6 +215,7 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
               [
                 NodifiEnumKindsAsset.OwnerOccupied,
                 NodifiEnumKindsAsset.InvestmentProperty,
+                NodifiEnumKindsAsset.VehicleMotor,
                 NodifiEnumKindsAsset.MotorVehicle,
                 NodifiEnumKindsAsset.Boat,
                 NodifiEnumKindsAsset.CamperTrailer,
@@ -174,6 +228,14 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
                 NodifiEnumKindsAsset.LightTrailer,
                 NodifiEnumKindsAsset.HorseFloat,
                 NodifiEnumKindsAsset.Equipment,
+                NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+                NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+                NodifiEnumKindsAsset.MedicalEquipment,
+                NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+                NodifiEnumKindsAsset.ComputerHardware,
+                NodifiEnumKindsAsset.POSSystems,
+                NodifiEnumKindsAsset.SolarEquipment,
+                NodifiEnumKindsAsset.OtherNotListed,
                 NodifiEnumKindsAsset.Machinery,
                 NodifiEnumKindsLiability.CreditCard,
                 NodifiEnumKindsLiability.FuelCard,
@@ -188,6 +250,13 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
                 NodifiEnumKindsLiability.HECSHELP,
                 NodifiEnumKindsLiability.OtherLiability,
                 NodifiEnumKindsLiability.OutstandingTaxation,
+                NodifiEnumKindsAsset.PrimeMover,
+                NodifiEnumKindsAsset.RigidTruck45t,
+                NodifiEnumKindsAsset.TrailerTruck,
+                NodifiEnumKindsAsset.Bus,
+                NodifiEnumKindsAsset.Crane,
+                NodifiEnumKindsAsset.AgriculturalMachinery,
+                NodifiEnumKindsAsset.YellowGoods,
               ],
               row.kind || ''
             ) && row.monthlyExpense.currency}

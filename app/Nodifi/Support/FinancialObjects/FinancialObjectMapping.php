@@ -208,6 +208,18 @@ final readonly class FinancialObjectMapping
                 Kinds\Asset::motorHome()->value,
                 Kinds\Asset::otherVehicle()->value,
                 Kinds\Asset::agriculturalMachinery()->value,
+                Kinds\Asset::yellowGoods()->value,
+                Kinds\Asset::industrialPlantLathesEtc()->value,
+                Kinds\Asset::materialHandlingForkLiftsEtc()->value,
+                Kinds\Asset::officeEquipmentCopiersEtc()->value,
+                Kinds\Asset::computerHardware()->value,
+                Kinds\Asset::POSSystems()->value,
+                Kinds\Asset::solarEquipment()->value,
+                Kinds\Asset::otherNotListed()->value,
+                Kinds\Asset::primeMover()->value,
+                Kinds\Asset::rigidTruck45t()->value,
+                Kinds\Asset::trailerTruck()->value,
+                Kinds\Asset::crane()->value,
             ],
         ];
     }

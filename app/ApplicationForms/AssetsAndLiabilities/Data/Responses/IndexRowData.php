@@ -38,7 +38,7 @@ class IndexRowData extends Data
             kind: $financialObject->asset?->kind?->id ?? $financialObject->liabilities->first()?->kind?->id,
             details1: $financialObject->asset?->kind?->name ?: $financialObject->liabilities->first()?->kind?->name ?: '',
             details2: static::description($financialObject),
-            details3: $financialObject->liabilities->map->financial_institution_name->join(', '),
+            details3: $financialObject->asset->financial_institution ?? $financialObject->liabilities->map->financial_institution_name->join(', '),
             owners: $financialObject->people()
                 ->map(IndexOwnerData::fromPerson(...))
                 ->all(),
@@ -68,7 +68,6 @@ class IndexRowData extends Data
                 $asset->model ?: 'Unknown Model'
             ),
             $asset?->hasKind(...AssetKindsMap::property()) => $financialObject->address()?->fullAddress() ?: '',
-            $asset?->hasKind(...AssetKindsMap::otherInvestmentsStockAndEquipment()) => $asset->kind->name ?: '',
             $liability?->hasKind(...LiabilityKindsMap::otherLoans()) => $liability->description_other ?: '',
             $liability?->hasKind(...LiabilityKindsMap::otherLiabilities()) => $liability->description_other ?: '',
             default => $financialObject->asset?->asset_description ?: ''
