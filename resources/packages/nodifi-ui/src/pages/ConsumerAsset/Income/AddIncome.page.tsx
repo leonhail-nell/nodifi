@@ -1,8 +1,5 @@
 import {
-  AddIncomeForm,
-  AddPAYGForm,
-  AddRentalIncomeForm,
-  AddSelfEmployedForm,
+  IncomeFormMapper,
   IncomeTypeSelector,
   NavigationBack,
   PageActions,
@@ -14,7 +11,7 @@ import {
 import { useApplicant, useApplicants, useCreateIncome } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
-import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
 import { useCallback, useMemo } from 'react';
@@ -198,23 +195,4 @@ export const AddIncome = () => {
       </PageContainer>
     </>
   );
-};
-
-export const IncomeFormMapper = ({
-  kind,
-  applicants = [],
-}: {
-  kind: string;
-  applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-}) => {
-  switch (kind) {
-    case NodifiEnumKindsIncome.SelfEmployed:
-      return <AddSelfEmployedForm situation={NodifiEnumValuesIncomeSituation.Current} />;
-    case NodifiEnumKindsIncome.PAYGEmployment:
-      return <AddPAYGForm situation={NodifiEnumValuesIncomeSituation.Current} />;
-    case NodifiEnumKindsIncome.RentalIncome:
-      return <AddRentalIncomeForm applicants={applicants} />;
-    default:
-      return <AddIncomeForm kind={kind} applicants={applicants} />;
-  }
 };

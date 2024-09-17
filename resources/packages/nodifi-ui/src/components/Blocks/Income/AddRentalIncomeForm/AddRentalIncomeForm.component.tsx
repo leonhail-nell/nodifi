@@ -7,6 +7,7 @@ import {
   CurrencyField,
   DatePickerField,
   FieldWrapper,
+  IndividualIncomeDetails,
   LayoutGrid,
   ToggleButtonField,
 } from '@/components';
@@ -18,15 +19,16 @@ import {
 } from '@/schemas';
 import { NodifiEnumKindsLiability, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { Add } from '@mui/icons-material';
-import { Box, Button, Stack, ToggleButton, Typography } from '@mui/material';
+import { Button, Stack, ToggleButton, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
 type AddRentalIncomeFormProps = {
+  kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
 };
 
-export const AddRentalIncomeForm = ({ applicants }: AddRentalIncomeFormProps) => {
+export const AddRentalIncomeForm = ({ applicants, kind }: AddRentalIncomeFormProps) => {
   const {
     formState: { errors },
     control,
@@ -99,11 +101,13 @@ export const AddRentalIncomeForm = ({ applicants }: AddRentalIncomeFormProps) =>
         />
       </LayoutGrid>
 
-      <Box>
+      <Stack spacing={2}>
         <Typography variant={'h4'}>Property Address</Typography>
 
         <AddressField name={'propertyAddress'} fieldId={'address'} label={'Address'} />
-      </Box>
+      </Stack>
+
+      <IndividualIncomeDetails kind={kind} />
 
       {twoApplicants && (
         <AddRentalIncomeFormSplitIncome
@@ -113,7 +117,9 @@ export const AddRentalIncomeForm = ({ applicants }: AddRentalIncomeFormProps) =>
         />
       )}
 
-      <Stack flex={1} spacing={1} mb={3}>
+      <Stack flex={2} spacing={1} mb={3}>
+        <Typography variant={'h4'}>Asset Details</Typography>
+
         {twoApplicants && (
           <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6 }}>
             <FieldWrapper
@@ -173,33 +179,33 @@ export const AddRentalIncomeForm = ({ applicants }: AddRentalIncomeFormProps) =>
             )}
           />
         </LayoutGrid>
+      </Stack>
 
-        <Stack spacing={1}>
-          <Typography variant={'h3'}>Liability Details</Typography>
+      <Stack spacing={2}>
+        <Typography variant={'h4'}>Liability Details</Typography>
 
-          {liabilities.length > 0 ? (
-            liabilities.map((liability, index) => (
-              <AddRentalIncomeFormLiabilityDetails
-                index={index}
-                key={liability.id}
-                liability={liability.kind}
-                onRemoveLiability={() => removeLiability(index)}
-              />
-            ))
-          ) : (
-            <Typography color={'text.secondary'}>No linked liability.</Typography>
-          )}
+        {liabilities.length > 0 ? (
+          liabilities.map((liability, index) => (
+            <AddRentalIncomeFormLiabilityDetails
+              index={index}
+              key={liability.id}
+              liability={liability.kind}
+              onRemoveLiability={() => removeLiability(index)}
+            />
+          ))
+        ) : (
+          <Typography color={'text.secondary'}>No linked liability.</Typography>
+        )}
 
-          {liabilities.length <= MAX_LIABILITIES && (
-            <Stack direction={'row'} spacing={2}>
-              {addLiabilityButtons.map((l) => (
-                <Button key={l.value} variant="light" startIcon={<Add />} onClick={() => handleAddLiability(l.value)}>
-                  {l.label}
-                </Button>
-              ))}
-            </Stack>
-          )}
-        </Stack>
+        {liabilities.length <= MAX_LIABILITIES && (
+          <Stack direction={'row'} spacing={2}>
+            {addLiabilityButtons.map((l) => (
+              <Button key={l.value} variant="light" startIcon={<Add />} onClick={() => handleAddLiability(l.value)}>
+                {l.label}
+              </Button>
+            ))}
+          </Stack>
+        )}
       </Stack>
     </Stack>
   );

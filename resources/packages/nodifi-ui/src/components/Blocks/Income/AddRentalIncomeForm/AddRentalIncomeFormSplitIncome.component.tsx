@@ -7,9 +7,7 @@ import {
   ToggleButtonField,
 } from '@/components';
 import { IncomeSplitFormSchemaType, IndividualIncomeDetailsFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesFrequency } from '@/types/enums';
 import {
-  Autocomplete,
   Stack,
   Table,
   TableBody,
@@ -17,12 +15,11 @@ import {
   TableContainer,
   TableFooter,
   TableHead,
-  TextField,
   ToggleButton,
   Typography,
 } from '@mui/material';
-import { useCallback, useMemo } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { useCallback, useEffect, useMemo } from 'react';
+import { useFormContext } from 'react-hook-form';
 
 export type AddRentalIncomeFormSplitIncomeProps = {
   applicantOneName?: string;
@@ -35,13 +32,9 @@ export const AddRentalIncomeFormSplitIncome = ({
   applicantOneName,
   applicantTwoName,
 }: AddRentalIncomeFormSplitIncomeProps) => {
-  const {
-    formState: { errors },
-    control,
-    watch,
-    setValue,
-    getValues,
-  } = useFormContext<IndividualIncomeDetailsFormSchemaType & IncomeSplitFormSchemaType>();
+  const { control, watch, setValue, getValues } = useFormContext<
+    IndividualIncomeDetailsFormSchemaType & IncomeSplitFormSchemaType
+  >();
 
   const [splitRentalIncome, incomeAmount, primaryApplicantAmount] = watch([
     'incomeSplit.splitRentalIncome',
@@ -52,14 +45,6 @@ export const AddRentalIncomeFormSplitIncome = ({
   const incomeSplitError = useMemo(
     () => Number(primaryApplicantAmount) > Number(incomeAmount),
     [incomeAmount, primaryApplicantAmount]
-  );
-
-  const handleIncomeAmountChange = useCallback(
-    (value: string) => {
-      setValue('incomeSplit.primaryPerson.amount', value);
-      setValue('incomeSplit.primaryPerson.percentage', '100');
-    },
-    [setValue]
   );
 
   const secondaryApplicantAmount = useMemo(() => {
@@ -95,53 +80,15 @@ export const AddRentalIncomeFormSplitIncome = ({
     }
   }, [getValues, setValue, handlePrimaryApplicantPercentageChange]);
 
+  useEffect(() => {
+    if (incomeAmount) {
+      setValue('incomeSplit.primaryPerson.amount', incomeAmount);
+      setValue('incomeSplit.primaryPerson.percentage', '100');
+    }
+  }, [incomeAmount, setValue]);
+
   return (
     <Stack spacing={1}>
-      <Typography variant={'h4'}>Details</Typography>
-
-      <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
-        <FieldWrapper
-          fieldId={'incomeAmount'}
-          label={'Income Amount'}
-          error={!!errors.individualIncomeDetails?.incomeAmount}
-          errorMessage={errors.individualIncomeDetails?.incomeAmount?.message}
-          renderField={() => (
-            <CurrencyField
-              id={'incomeAmount'}
-              control={control}
-              name={'individualIncomeDetails.incomeAmount'}
-              onChange={handleIncomeAmountChange}
-            />
-          )}
-        />
-
-        <FieldWrapper
-          fieldId={'incomePeriod'}
-          label={'Income Period'}
-          error={!!errors.individualIncomeDetails?.incomePeriod}
-          errorMessage={errors.individualIncomeDetails?.incomePeriod?.message}
-          renderField={(error, id) => (
-            <Controller
-              shouldUnregister
-              control={control}
-              name={'individualIncomeDetails.incomePeriod'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  onChange={(_, data) => {
-                    onChange(data ?? null);
-                  }}
-                  value={value ?? null}
-                  isOptionEqualToValue={(option, value) => option === value}
-                  options={Object.values(NodifiEnumValuesFrequency)}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
-            />
-          )}
-        />
-      </LayoutGrid>
-
       {showSplitIncomeSection && (
         <Stack spacing={1}>
           <Typography variant="h3">Split Income</Typography>

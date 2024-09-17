@@ -14,7 +14,7 @@ export const IncomeFormMapper = ({
     case NodifiEnumKindsIncome.PAYGEmployment:
       return <AddPAYGForm situation={NodifiEnumValuesIncomeSituation.Current} />;
     case NodifiEnumKindsIncome.RentalIncome:
-      return <AddRentalIncomeForm applicants={applicants} />;
+      return <AddRentalIncomeForm kind={kind} applicants={applicants} />;
     default:
       return <AddIncomeForm kind={kind} applicants={applicants} />;
   }

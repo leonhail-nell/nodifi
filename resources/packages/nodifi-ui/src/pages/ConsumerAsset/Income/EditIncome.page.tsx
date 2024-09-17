@@ -1,5 +1,6 @@
 import {
   DeleteDialog,
+  IncomeFormMapper,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -18,7 +19,6 @@ import { t } from 'i18next';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { IncomeFormMapper } from './AddIncome.page';
 
 export const EditIncome = () => {
   const { application, person, income: incomeId } = useParams();
