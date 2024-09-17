@@ -10,58 +10,63 @@ use App\Enums\LoanTerm;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
 
 class UpdateLoanDetails
 {
     public function __invoke(
-        Money $requiredLoanAmount,
-        Loan $loan,
+        ?Money $requiredLoanAmount,
+        ?Loan $loan,
         ?string $lender,
         ?string $loanReference,
         ?LoanTerm $loanTerm,
         ?Money $balloon,
         ?float $loanRate,
         ?float $baseRate,
-        Money $brokerage,
+        ?Money $brokerage,
         ?Frequency $paymentFrequency,
         ?PaymentTerm $paymentTerms,
-        Money $monthlyRepayment,
-        Money $monthlyAccountFees,
+        ?Money $monthlyRepayment,
+        ?Money $monthlyAccountFees,
         ?SaleType $saleType,
         ?FundingInsuranceData $fundingInsurance,
         ?PayoutData $payout,
+        ?PersonalLoanReason $personalLoanReason,
         ?string $lenderNotes,
     ): Loan {
+        $loan = $loan ?? Loan::make();
+
         $loan->forceFill([
-            'actual_required_loan_amount' => $requiredLoanAmount->toDecimal(),
+            'actual_required_loan_amount' => $requiredLoanAmount?->toDecimal(),
             'actual_lender_id' => $lender,
             'actual_lender_reference' => $loanReference,
             'actual_term_months' => $loanTerm?->value,
             'actual_balloon' => $balloon?->toDecimal(),
             'actual_customer_rate' => $loanRate,
             'actual_base_rate' => $baseRate,
-            'actual_broker_commission_inc_gst' => $brokerage->toDecimal(),
+            'actual_broker_commission_inc_gst' => $brokerage?->toDecimal(),
             'actual_payment_frequency' => $paymentFrequency?->value,
             'actual_payment_terms' => $paymentTerms?->value,
-            'actual_monthly_payments' => $monthlyRepayment->toDecimal(),
-            'actual_account_fee' => $monthlyAccountFees->toDecimal(),
+            'actual_monthly_payments' => $monthlyRepayment?->toDecimal(),
+            'actual_account_fee' => $monthlyAccountFees?->toDecimal(),
             'sale_type' => $saleType?->value,
-            'actual_broker_fee' => $fundingInsurance->originationFee->toDecimal(),
-            'origination_fee_financed' => $fundingInsurance->originationFeeFinanced,
-            'actual_lender_rebate' => $fundingInsurance->lenderRebate->toDecimal(),
-            'actual_bank_fees' => $fundingInsurance->establishmentFee->toDecimal(),
-            'bank_fees_financed' => $fundingInsurance->establishmentFeeFinanced,
-            'actual_risk_fee' => $fundingInsurance->riskFee->toDecimal(),
-            'risk_fee_financed' => $fundingInsurance->riskFeeFinanced,
-            'actual_ppsr_fee' => $fundingInsurance->ppsrFee->toDecimal(),
-            'ppsr_fee_financed' => $fundingInsurance->ppsrFeeFinanced,
-            'actual_other_bank_fees' => $fundingInsurance->otherBankFees->toDecimal(),
-            'other_bank_fees_financed' => $fundingInsurance->otherBankFeesFinanced,
-            'payout_quote' => $payout?->payoutQuote->toDecimal(),
+            'actual_broker_fee' => $fundingInsurance?->originationFee->toDecimal(),
+            'origination_fee_financed' => $fundingInsurance?->originationFeeFinanced ?: false,
+            'actual_lender_rebate' => $fundingInsurance?->lenderRebate->toDecimal(),
+            'actual_bank_fees' => $fundingInsurance?->establishmentFee->toDecimal(),
+            'bank_fees_financed' => $fundingInsurance?->establishmentFeeFinanced ?: false,
+            'actual_risk_fee' => $fundingInsurance?->riskFee->toDecimal(),
+            'risk_fee_financed' => $fundingInsurance?->riskFeeFinanced ?: false,
+            'actual_ppsr_fee' => $fundingInsurance?->ppsrFee->toDecimal(),
+            'ppsr_fee_financed' => $fundingInsurance?->ppsrFeeFinanced ?: false,
+            'actual_other_bank_fees' => $fundingInsurance?->otherBankFees->toDecimal(),
+            'other_bank_fees_financed' => $fundingInsurance?->otherBankFeesFinanced ?: false,
+            'payout_quote' => $payout?->payoutQuote?->toDecimal(),
             'payout_expiry' => $payout?->payoutExpiry,
-            'actual_payout_amount' => $payout?->actualPayoutAmount->toDecimal(),
+            'actual_payout_amount' => $payout?->actualPayoutAmount?->toDecimal(),
+            'personal_loan_reason' => $personalLoanReason?->value,
             'submission_comments' => $lenderNotes,
         ])->save();
 

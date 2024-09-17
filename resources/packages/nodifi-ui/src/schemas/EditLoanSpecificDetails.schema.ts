@@ -1,9 +1,15 @@
-import { NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm, NodifiEnumValuesSaleType } from '@/types/enums';
+import {
+  NodifiEnumValuesFrequency,
+  NodifiEnumValuesPaymentTerm,
+  NodifiEnumValuesPersonalLoanReason,
+  NodifiEnumValuesSaleType,
+} from '@/types/enums';
 import { dateInUtc } from '@/utils';
 import { z } from 'zod';
 
 export const feeRequirementsSchema = z.object({
   saleType: z.nativeEnum(NodifiEnumValuesSaleType).nullable(),
+  personalLoanReason: z.nativeEnum(NodifiEnumValuesPersonalLoanReason).nullable(),
   originationFee: z.string(),
   originationFeeFinanced: z.boolean(),
   lenderRebate: z.string(),

@@ -26,7 +26,7 @@ export const Default: Story = {
       http.get('/documents/brokerage-and-origination-invoice/suggested-target', () => {
         return HttpResponse.json({ target: 'Customer' });
       }),
-      http.get('/documents/lenders', () => {
+      http.get('/lenders', () => {
         return HttpResponse.json(LenderDataFactory.createMany(5));
       }),
       http.get('/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {

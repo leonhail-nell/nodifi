@@ -24,7 +24,7 @@ class LenderDetailsData extends Data
         public ?LenderData $lender,
         public Money $requiredAmount,
         public Money $totalAmountFinanced,
-        public Money $monthlyRepayment,
+        public ?Money $monthlyRepayment,
         public ?string $loanReference,
         public bool $financeForBusinessPurpose,
         public ?LoanType $loanProduct,
@@ -34,12 +34,12 @@ class LenderDetailsData extends Data
         public ?Money $balloon,
         public ?float $loanRate,
         public ?float $baseRate,
-        public Money $brokerageIncGst,
-        public Money $brokerageFinanced,
+        public ?Money $brokerageIncGst,
+        public ?Money $brokerageFinanced,
         public ?Frequency $paymentFrequency,
         public ?PaymentTerm $paymentTerms,
-        public Money $monthlyAccountKeepingFee,
-        public Money $totalCommission,
+        public ?Money $monthlyAccountKeepingFee,
+        public ?Money $totalCommission,
         public ?string $lenderNotes,
     ) {}
 
@@ -49,7 +49,7 @@ class LenderDetailsData extends Data
             lender: LenderData::tryFrom($loan->actualLender),
             requiredAmount: Money::make($loan->actual_required_loan_amount),
             totalAmountFinanced: Money::make($loan->actual_total_amount_financed),
-            monthlyRepayment: Money::make($loan->actual_monthly_payments),
+            monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),
             loanReference: $loan->actual_lender_reference,
             financeForBusinessPurpose: $isCommercial = YesNo::tryFrom($loan->finance_for_business_purposes)?->toBoolean() ?: false,
             loanProduct: LoanType::tryFrom($loan->loan_type),
@@ -59,18 +59,18 @@ class LenderDetailsData extends Data
                 : null,
             loanTerm: LoanTerm::tryFromNull($loan->actual_term_months),
             balloon: $isCommercial
-                ? Money::make($loan->actual_balloon)
+                ? Money::makeWhen($loan->actual_balloon)
                 : null,
             loanRate: $loan->actual_customer_rate,
             baseRate: $loan->actual_base_rate,
-            brokerageIncGst: Money::make($loan->actual_broker_commission_inc_gst),
-            brokerageFinanced: Money::make($loan->actual_broker_fee),
+            brokerageIncGst: Money::makeWhen($loan->actual_broker_commission_inc_gst),
+            brokerageFinanced: Money::makeWhen($loan->actual_broker_fee),
             paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency),
             paymentTerms: $isCommercial
                 ? PaymentTerm::tryFrom($loan->actual_payment_terms)
                 : null,
-            monthlyAccountKeepingFee: Money::make($loan->actual_account_fee),
-            totalCommission: Money::make($loan->actual_broker_commission_inc_gst),
+            monthlyAccountKeepingFee: Money::makeWhen($loan->actual_account_fee),
+            totalCommission: Money::makeWhen($loan->actual_broker_commission_inc_gst),
             lenderNotes: $loan->submission_comments,
         );
     }

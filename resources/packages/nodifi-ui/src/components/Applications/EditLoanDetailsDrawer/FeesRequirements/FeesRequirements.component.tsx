@@ -1,5 +1,5 @@
 import { FeeFinancedRow, FieldWrapper, LayoutGrid } from '@/components';
-import { SaleTypeOptions } from '@/constants';
+import { SaleTypeOptions, loanReasonOptions } from '@/constants';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
@@ -10,6 +10,7 @@ type FeesRequirementsProps = {
   control: Control<EditLoanSpecificDetailsSchemaType>;
   watch: UseFormWatch<EditLoanSpecificDetailsSchemaType>;
   isSecured: boolean;
+  isPersonalLoan: boolean;
   initialTotalFinancedFees: number;
   initialTotalUpfrontFees: number;
 };
@@ -18,6 +19,7 @@ export const FeesRequirements = ({
   control,
   watch,
   isSecured,
+  isPersonalLoan,
   initialTotalFinancedFees,
   initialTotalUpfrontFees,
 }: FeesRequirementsProps) => {
@@ -92,6 +94,35 @@ export const FeesRequirements = ({
         </LayoutGrid>
       )}
 
+      {isPersonalLoan && (
+        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
+          <FieldWrapper
+            fieldId={'personalLoanReason'}
+            label={'Personal Loan Reason'}
+            error={!!errors.feeRequirements?.personalLoanReason}
+            errorMessage={errors.feeRequirements?.personalLoanReason?.message}
+            renderField={(error, id) => (
+              <Controller
+                control={control}
+                name={'feeRequirements.personalLoanReason'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id={id}
+                    onChange={(_, data) => {
+                      onChange(data?.value ?? null);
+                    }}
+                    value={loanReasonOptions?.find((option) => option.value === value) ?? null}
+                    isOptionEqualToValue={(option, value) => option.value === value?.value}
+                    options={loanReasonOptions}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+        </LayoutGrid>
+      )}
+
       <Typography variant={'h6'}>Fees</Typography>
 
       <Stack spacing={2} divider={<Divider />}>
@@ -147,7 +178,7 @@ export const FeesRequirements = ({
         />
 
         <LayoutGrid container columnSpacing={4} breakPoints={{ xs: 4 }} alignItems={'center'}>
-          <Typography variant={'body2'}>Total Finance Fees</Typography>
+          <Typography variant={'body2'}>Total Financed Fees</Typography>
 
           <Typography variant={'body2'} justifyContent={'flex-end'} display={'flex'}>
             {formatCurrency(totalFinancedFees)}

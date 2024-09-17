@@ -16,7 +16,7 @@ export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLender
       <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 4, md: 3, lg: 2 }}>
         {lenderDetails.lender && (
           <Logo
-            src={LenderLogosFromSlug[lenderDetails.lender.slug] ?? ''}
+            src={LenderLogosFromSlug[lenderDetails.lender.slug] ?? `${import.meta.env.VITE_S3_URL}/img/no-image.png`}
             alt={'Primary Lender Logo'}
             width={'100%'}
             maxWidth={100}
@@ -26,12 +26,15 @@ export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLender
 
         <KeyValue keyText={'Lender'} valueText={lenderDetails.lender?.name} />
 
-        <KeyValue keyText={'Required Amount'} valueText={lenderDetails.requiredAmount.currency} />
+        <KeyValue keyText={'Required Amount'} valueText={lenderDetails.requiredAmount?.currency} />
 
-        <KeyValue keyText={'Total Amount Financed'} valueText={lenderDetails.totalAmountFinanced.currency} />
+        <KeyValue keyText={'Total Amount Financed'} valueText={lenderDetails.totalAmountFinanced?.currency} />
 
         <LayoutGridItem xs={12} sm={6} md={4}>
-          <KeyValue keyText={'Regular Monthly Payment (inc AKF)'} valueText={lenderDetails.monthlyRepayment.currency} />
+          <KeyValue
+            keyText={'Regular Monthly Payment (inc AKF)'}
+            valueText={lenderDetails.monthlyRepayment?.currency}
+          />
         </LayoutGridItem>
       </LayoutGrid>
 
@@ -59,13 +62,13 @@ export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLender
 
         {isSecured && <KeyValue keyText={'Balloon'} valueText={lenderDetails.balloon?.currency} />}
 
-        <KeyValue keyText={'Loan Rate'} valueText={`${lenderDetails.loanRate} %`} />
+        <KeyValue keyText={'Loan Rate'} valueText={lenderDetails.loanRate ? `${lenderDetails.loanRate} %` : null} />
 
-        <KeyValue keyText={'Base Rate'} valueText={`${lenderDetails.baseRate} %`} />
+        <KeyValue keyText={'Base Rate'} valueText={lenderDetails.baseRate ? `${lenderDetails.baseRate} %` : null} />
 
-        <KeyValue keyText={'Brokerage Inc GST'} valueText={lenderDetails.brokerageIncGst.currency} />
+        <KeyValue keyText={'Brokerage Inc GST'} valueText={lenderDetails.brokerageIncGst?.currency} />
 
-        <KeyValue keyText={'Brokerage Financed'} valueText={lenderDetails.brokerageFinanced.currency} />
+        <KeyValue keyText={'Brokerage Financed'} valueText={lenderDetails.brokerageFinanced?.currency} />
 
         <KeyValue keyText={'Payment Frequency'} valueText={lenderDetails.paymentFrequency} />
 
@@ -74,14 +77,14 @@ export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLender
         <LayoutGridItem xs={12} sm={6} md={4}>
           <KeyValue
             keyText={'Monthly Account Keeping Fees (AKF)'}
-            valueText={lenderDetails.monthlyAccountKeepingFee.currency}
+            valueText={lenderDetails.monthlyAccountKeepingFee?.currency}
           />
         </LayoutGridItem>
       </LayoutGrid>
 
       <Divider />
 
-      <KeyValue keyText={'Total Commission'} valueText={lenderDetails.totalCommission.currency} />
+      <KeyValue keyText={'Total Commission'} valueText={lenderDetails.totalCommission?.currency} />
     </Stack>
   );
 };

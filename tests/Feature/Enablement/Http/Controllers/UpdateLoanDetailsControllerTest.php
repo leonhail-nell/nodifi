@@ -14,7 +14,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 
 use App\Nodifi\Enum\Values\PaymentTerm;
-
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
@@ -40,6 +40,7 @@ beforeEach(function () {
         'lenderNotes' => 'This is a lender notes',
         'feeRequirements' => [
             'saleType' => SaleType::dealer()->value,
+            'personalLoanReason' => PersonalLoanReason::education()->value,
             'originationFee' => 2000,
             'originationFeeFinanced' => true,
             'lenderRebate' => 500,
@@ -96,6 +97,7 @@ describe(UpdateLoanDetailsController::class, function () {
                 ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
                 ->lenderDetailsData->monthlyRepayment->value->toBe('1768.50')
                 ->lenderDetailsData->monthlyAccountKeepingFee->value->toBe('3000.00')
+                ->lenderDetailsData->personalLoanReason->toBe(null)
                 ->fundingRequirementsData->saleType->toBe(SaleType::dealer()->value)
                 ->fundingInsuranceData->originationFee->value->toBe('2000.00')
                 ->fundingInsuranceData->originationFeeFinanced->toBeTrue()
@@ -163,7 +165,7 @@ describe(UpdateLoanDetailsController::class, function () {
             ->sale_type->toBe(SaleType::dealer()->value);
     });
 
-    it('will not update loans record if application is personal loan', function () {
+    it('will update loans record only with suitable personal loan information', function () {
         $application = Application::factory()->create([
             'owner_user_id' => $this->resolveActor('user')->id,
         ]);
@@ -175,8 +177,6 @@ describe(UpdateLoanDetailsController::class, function () {
                 'sale_type' => null,
             ])
         );
-
-        unset($this->data['balloon'], $this->data['paymentTerms'], $this->data['saleType']);
 
         patchJson(
             uri: route(
@@ -190,13 +190,15 @@ describe(UpdateLoanDetailsController::class, function () {
                 ->id->toBe($application->loan->id)
                 ->lenderDetailsData->balloon->value->toBeNull()
                 ->lenderDetailsData->paymentTerms->toBeNull()
+                ->lenderDetailsData->personalLoanReason->toBe(PersonalLoanReason::education()->value)
                 ->fundingRequirementsData->saleTypes->toBeNull()
             );
 
         expect($loan->fresh())
             ->actual_balloon->toBeNull()
             ->actual_payment_terms->toBeNull()
-            ->sale_type->toBeNull();
+            ->sale_type->toBeNull()
+            ->personal_loan_reason->toBe(PersonalLoanReason::education()->value);
     });
 
     it('will prevent the user from updating fields if not applicable to an unsecured loan', function () {

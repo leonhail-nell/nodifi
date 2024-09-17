@@ -29,7 +29,7 @@ export const Default: Story = {
       http.get('/users/current-user', () => {
         return HttpResponse.json(UserDataFactory.create());
       }),
-      http.get('/documents/lenders', () => {
+      http.get('/lenders', () => {
         return HttpResponse.json(LenderDataFactory.createMany(5));
       }),
       http.get('/documents/tax-invoice-request/customer', () => {

@@ -15,16 +15,16 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class PayoutData extends Data
 {
     public function __construct(
-        public Money $payoutQuote,
-        public Money $actualPayoutAmount,
+        public ?Money $payoutQuote,
+        public ?Money $actualPayoutAmount,
         public ?CarbonInterface $payoutExpiry,
     ) {}
 
     public static function fromLoan(Loan $loan): self
     {
         return new self(
-            actualPayoutAmount: Money::make($loan->actual_payout_amount),
-            payoutQuote: Money::make($loan->payout_quote),
+            actualPayoutAmount: Money::makeWhen($loan->actual_payout_amount),
+            payoutQuote: Money::makeWhen($loan->payout_quote),
             payoutExpiry: $loan->payout_expiry,
         );
     }
@@ -32,8 +32,8 @@ class PayoutData extends Data
     public static function fromUpdateLoanDetailsRequest(UpdateLoanDetailsRequest $request): self
     {
         return new self(
-            actualPayoutAmount: Money::make($request->input('payout.actualPayoutAmount')),
-            payoutQuote: Money::make($request->input('payout.payoutQuote')),
+            actualPayoutAmount: Money::makeWhen($request->input('payout.actualPayoutAmount')),
+            payoutQuote: Money::makeWhen($request->input('payout.payoutQuote')),
             payoutExpiry: $request->date('payout.payoutQuoteExpiry'),
         );
     }

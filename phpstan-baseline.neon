@@ -4546,61 +4546,6 @@ parameters:
 			path: app/Enablement/Actions/ChangeApplicationType.php
 
 		-
-			message: "#^Cannot access property \\$establishmentFee on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$establishmentFeeFinanced on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$lenderRebate on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$originationFee on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$originationFeeFinanced on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$otherBankFees on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$otherBankFeesFinanced on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$ppsrFee on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$ppsrFeeFinanced on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$riskFee on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
-			message: "#^Cannot access property \\$riskFeeFinanced on App\\\\Enablement\\\\Data\\\\Responses\\\\FundingInsuranceData\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
-
-		-
 			message: "#^Method App\\\\Enablement\\\\Actions\\\\UpdateLoanDetails\\:\\:__invoke\\(\\) should return App\\\\Models\\\\Application\\\\Loan but returns App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Enablement/Actions/UpdateLoanDetails.php
@@ -4679,21 +4624,6 @@ parameters:
 			message: "#^Cannot access property \\$childParts on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Enablement/Http/Controllers/IndividualDetailsController.php
-
-		-
-			message: "#^Cannot access property \\$actual_required_loan_amount on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Http/Controllers/UpdateLoanDetailsController.php
-
-		-
-			message: "#^Cannot call method isSecured\\(\\) on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Http/Controllers/UpdateLoanDetailsController.php
-
-		-
-			message: "#^Parameter \\$loan of callable App\\\\Enablement\\\\Actions\\\\UpdateLoanDetails expects App\\\\Models\\\\Application\\\\Loan, App\\\\Models\\\\Application\\\\Loan\\|null given\\.$#"
-			count: 1
-			path: app/Enablement/Http/Controllers/UpdateLoanDetailsController.php
 
 		-
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"

@@ -11,6 +11,7 @@ import { Modal } from '@/constants';
 import { useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
+import { EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack } from '@mui/material';
 import { useCallback } from 'react';
@@ -24,7 +25,7 @@ type EditLoanDetailsDrawerProps = {
 
 export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
   const { application } = useParams();
-  const { data: lenders } = useLenders();
+  const { data: lenders } = useLenders({ includeOther: true });
   const { mutate: updateLoanDetails, isLoading: updatingLoanDetails } = useUpdateLoanSpecificDetails(application);
   const { addNotification } = useNotifications();
 
@@ -56,6 +57,7 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
       lenderNotes: loan.lenderDetailsData.lenderNotes ?? '',
       feeRequirements: {
         saleType: loan.fundingRequirementsData?.saleType ?? null,
+        personalLoanReason: loan.lenderDetailsData.personalLoanReason ?? null,
         originationFee: loan.fundingInsuranceData.originationFee?.value ?? '',
         originationFeeFinanced: loan.fundingInsuranceData.originationFeeFinanced,
         lenderRebate: loan.fundingInsuranceData.lenderRebate?.value ?? '',
@@ -152,9 +154,12 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
               )}
             />
           ) : (
-            <KeyValue keyText={'Required Amount'} valueText={loan.lenderDetailsData.requiredAmount.currency} />
+            <KeyValue keyText={'Required Amount'} valueText={loan.lenderDetailsData.requiredAmount?.currency} />
           )}
-          <KeyValue keyText={'Total Amount Financed'} valueText={loan.lenderDetailsData.totalAmountFinanced.currency} />
+          <KeyValue
+            keyText={'Total Amount Financed'}
+            valueText={loan.lenderDetailsData.totalAmountFinanced?.currency}
+          />
         </LayoutGrid>
 
         <Divider />
@@ -167,6 +172,7 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
           initialTotalUpfrontFees={Number(loan.fundingInsuranceData.totalUpfrontFees?.value)}
           initialTotalFinancedFees={Number(loan.fundingInsuranceData.totalFinancedFees?.value)}
           isSecured={!loan.isUnsecured}
+          isPersonalLoan={loan.lenderDetailsData.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan}
         />
 
         <PayoutDetails control={control} />

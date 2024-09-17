@@ -66,9 +66,9 @@ use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTargetController;
-use App\Http\Controllers\Api\Document\GetLendersController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
+use App\Http\Controllers\Api\GetLendersController;
 use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
 use App\Http\Controllers\Api\Google\AutocompleteController;
@@ -401,7 +401,6 @@ Route::middleware([
 
         Route::prefix('documents')->name('documents.')->group(function () {
             Route::get('/', ListDocumentsController::class)->name('index');
-            Route::get('lenders', GetLendersController::class)->name('lenders');
 
             Route::get('tax-invoice-request/customer', GetCustomerController::class)
                 ->name('tax-invoice-request.customer');
@@ -527,6 +526,7 @@ Route::middleware([
         });
 
         Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
+        Route::get('/lenders', GetLendersController::class)->name('lenders');
         Route::get('/commercial-lenders', GetCommercialLendersController::class)->name('commercial-lenders');
         Route::resource('connector-types', ConnectorTypesController::class)->only('index');
         Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);

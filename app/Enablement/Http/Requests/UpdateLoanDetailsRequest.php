@@ -8,6 +8,7 @@ use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
@@ -22,6 +23,7 @@ class UpdateLoanDetailsRequest extends FormRequest implements HasOpenApiSchema
     public function rules()
     {
         $isUnsecured = $this->application->loan->isUnsecured();
+        $isNotPersonalLoan = ! ($this->application->loan->isConsumer() && $isUnsecured);
 
         return [
             'requiredLoanAmount' => [
@@ -87,6 +89,11 @@ class UpdateLoanDetailsRequest extends FormRequest implements HasOpenApiSchema
                 'nullable',
                 'string',
                 'max:255',
+            ],
+            'feeRequirements.personalLoanReason' => [
+                Rule::excludeIf($isNotPersonalLoan),
+                'nullable',
+                new AcceptedEnum(PersonalLoanReason::class),
             ],
             'feeRequirements.saleType' => [
                 Rule::excludeIf($isUnsecured),

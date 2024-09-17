@@ -18,7 +18,7 @@ describe('TaxInvoiceRequest', () => {
       http.get('http://localhost/users/current-user', () => {
         return HttpResponse.json(UserDataFactory.testAdmin().create());
       }),
-      http.get('http://localhost/documents/lenders', () => {
+      http.get('http://localhost/lenders', () => {
         return HttpResponse.json([...LenderDataFactory.createMany(5), LenderDataFactory.exampleLender().create()]);
       }),
       http.get('http://localhost/documents/tax-invoice-request/customer', () => {

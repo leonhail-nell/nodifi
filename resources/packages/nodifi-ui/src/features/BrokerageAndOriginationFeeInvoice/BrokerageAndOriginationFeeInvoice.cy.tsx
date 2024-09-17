@@ -9,7 +9,7 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
       http.get('http://localhost/documents/brokerage-and-origination-invoice/suggested-target', () => {
         return HttpResponse.json({ target: 'Customer' });
       }),
-      http.get('http://localhost/documents/lenders', () => {
+      http.get('http://localhost/lenders', () => {
         return HttpResponse.json([...LenderDataFactory.createMany(5), LenderDataFactory.exampleLender().create()]);
       }),
       http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {

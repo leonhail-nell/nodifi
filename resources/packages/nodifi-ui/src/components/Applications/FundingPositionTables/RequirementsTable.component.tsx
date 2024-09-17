@@ -18,7 +18,7 @@ export const RequirementsTable = ({ fundingRequirements }: RequirementsTableProp
         <TableBody>
           <StyledTableRow noCursor noHover>
             <TableCell>Sale Type</TableCell>
-            <TableCell align={'right'}>{fundingRequirements.saleType}</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.saleType ?? '-'}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell>Purchase Price</TableCell>
