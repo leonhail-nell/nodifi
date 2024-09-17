@@ -1,4 +1,4 @@
-import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedPhoneField } from '@/components';
 import { RelationshipOptions } from '@/constants';
 import { ReferenceEditorSchemaType } from '@/schemas';
 import { NodifiEnumKindsReferenceType } from '@/types';
@@ -94,7 +94,7 @@ export const ReferenceEditor = ({ referenceBaseType }: ReferenceEditorProps) => 
           label="Phone Number"
           error={!!errors.phone}
           errorMessage={errors.phone?.message}
-          renderField={(error) => <TextField id={'contactNumber'} error={error} {...register('phone')} />}
+          renderField={(error, id) => <MaskedPhoneField id={id} name={'phone'} control={control} error={error} />}
         />
 
         <LayoutGridItem sm={12}>

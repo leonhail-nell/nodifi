@@ -90,7 +90,7 @@ export const ReferencesBrokerAdd = () => {
   }, [addNotification, addReference, application, handleSubmit, navigate]);
 
   return (
-    <PageContainer size="sm">
+    <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
         <NavigationBack label="References" to={'../'} />
 

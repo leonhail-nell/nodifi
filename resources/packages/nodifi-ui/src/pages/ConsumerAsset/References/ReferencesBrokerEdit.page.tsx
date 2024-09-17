@@ -112,7 +112,7 @@ export const ReferencesBrokerEdit = () => {
         onCancel={() => close()}
       />
 
-      <PageContainer size="sm">
+      <PageContainer size="sm" disableGutters={false}>
         <PageHeader>
           <NavigationBack label="References" to={'../'} />
           <PageTitle title={pageTitle} />
