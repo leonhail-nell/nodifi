@@ -8,9 +8,11 @@ import {
   PageTitle,
   StyledTableRow,
 } from '@/components';
-import { GroupedReferenceType, Modal } from '@/constants';
+import { Modal } from '@/constants';
 import { useDeleteReference, useModal, useReferences } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { NodifiEnumValuesRelationship } from '@/types/enums';
+import { formatPhoneWithPattern } from '@/utils';
 import { Add } from '@mui/icons-material';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { memo, useCallback, useMemo, useState } from 'react';
@@ -36,10 +38,24 @@ const ReferenceRow = memo(({ row, onClickEdit, onClickDelete }: ReferenceRowProp
     ];
   }, [onClickDelete, onClickEdit, row]);
 
+  const displayRelationship = useMemo(() => {
+    switch (row.relationship) {
+      case NodifiEnumValuesRelationship.LandlordPrivate:
+        return 'Private';
+      case NodifiEnumValuesRelationship.LandlordREAgent:
+        return 'Agent';
+      case NodifiEnumValuesRelationship.Accountant:
+        return '';
+      default:
+        return row.relationship;
+    }
+  }, [row.relationship]);
+
   return (
     <StyledTableRow id={`reference-${row.id}`} onClick={() => onClickEdit(row)}>
       <TableCell scope="row">
-        <Typography>{row.relationship ? GroupedReferenceType[row.relationship] : ''}</Typography>
+        <Typography>{row.kind?.name}</Typography>
+        <Typography color={'text.secondary'}>{displayRelationship}</Typography>
       </TableCell>
       <TableCell scope="row">
         <Stack>
@@ -55,7 +71,7 @@ const ReferenceRow = memo(({ row, onClickEdit, onClickDelete }: ReferenceRowProp
       </TableCell>
       <TableCell scope="row">
         <Stack>
-          <Typography>{row.phone}</Typography>
+          <Typography>{formatPhoneWithPattern(row.phone)}</Typography>
           <Typography>{row.email}</Typography>
         </Stack>
       </TableCell>

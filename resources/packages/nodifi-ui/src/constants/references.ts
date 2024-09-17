@@ -53,13 +53,3 @@ export const RelationshipOptions = {
     },
   ],
 };
-
-export const GroupedReferenceType = {
-  [NodifiEnumValuesRelationship.Accountant]: 'Accountant',
-  [NodifiEnumValuesRelationship.LandlordPrivate]: 'Landlord',
-  [NodifiEnumValuesRelationship.LandlordREAgent]: 'Landlord',
-  [NodifiEnumValuesRelationship.Trade]: 'Business',
-  [NodifiEnumValuesRelationship.WorkColleague]: 'Business',
-  [NodifiEnumValuesRelationship.Friend]: 'Personal',
-  [NodifiEnumValuesRelationship.FamilyMember]: 'Personal',
-} as const;
