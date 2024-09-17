@@ -7,6 +7,7 @@ namespace App\Nodifi\Lixi;
 use App\Nodifi\Lixi\Resources\Contracts\Nodifiable;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Spatie\DataTransferObject\DataTransferObjectError;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
 
@@ -21,9 +22,9 @@ abstract class LixiDataTransferObject extends FlexibleDataTransferObject impleme
         }
     }
 
-    public function identifier(): ?string
+    public function identifier(): string
     {
-        return null;
+        throw new RuntimeException(static::class.' must implement `identifier`.');
     }
 
     public function references(): array

@@ -74,4 +74,6 @@ return [
             'connection' => null,
         ],
     ],
+
+    'token_expires_in' => env('PASSPORT_TOKEN_EXPIRES_IN_MINUTES', 5),
 ];

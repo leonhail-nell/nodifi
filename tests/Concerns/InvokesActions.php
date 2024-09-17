@@ -9,8 +9,10 @@ trait InvokesActions
     /**
      * @param  class-string<\App\Contracts\Action>  $action
      */
-    public function invokeAction(string $action, $traveler = null): void
+    public function invokeAction(string $action, $traveler = null, array $request = []): void
     {
-        $this->app->make($action)->__invoke($traveler ?: $this->traveler, fn () => true);
+        $this->app->make($action, [
+            'request' => request()->merge($request),
+        ])->__invoke($traveler ?: $this->traveler, fn () => true);
     }
 }

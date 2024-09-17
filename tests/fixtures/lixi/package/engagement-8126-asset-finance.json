@@ -1,0 +1,321 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "Engagement-8126-AssetFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-8126-AssetFinance",
+        "Address": [
+          {
+            "@AustralianState": "QLD",
+            "@City": "Toolern Vale",
+            "@Suburb": "Toolern Vale",
+            "@Type": "Standard",
+            "@UniqueID": "Address_7492752",
+            "Standard": {
+              "@StreetName": "Diggers Rest",
+              "@StreetNumber": "568",
+              "@StreetType": "Road"
+            }
+          },
+          {
+            "@AustralianPostCode": "3181",
+            "@AustralianState": "VIC",
+            "@City": "Prahran",
+            "@Country": "AU",
+            "@Latitude": -37.8552783,
+            "@Longitude": 145.0079824,
+            "@Suburb": "Prahran",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605279",
+            "Standard": { "@StreetNumber": "14" }
+          },
+          {
+            "@AustralianPostCode": "3121",
+            "@AustralianState": "VIC",
+            "@City": "Cremorne",
+            "@Country": "AU",
+            "@Latitude": -37.82564,
+            "@Longitude": 144.991233,
+            "@Suburb": "Cremorne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605280",
+            "Standard": { "@StreetNumber": "9-11" }
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "CompanyApplicant": [
+          {
+            "@ACN": "610 521 536",
+            "@ApplicantType": "Borrower",
+            "@BusinessName": "BXXXXXXXXXXXXd",
+            "@BusinessStructure": "Company",
+            "@LicenceNumber": "",
+            "@NumberOfDirectors": 1,
+            "@NumberOfPartners": 0,
+            "@NumberOfShareholders": 1,
+            "@PrimaryApplicant": "No",
+            "@TypeOfIncorporation": "Pty Ltd",
+            "@UniqueID": "Family_176273",
+            "Business": {
+              "@MainBusinessActivity": "",
+              "ConcentrationRisk": {
+                "@CustomerOrSupplierConcentration": "No"
+              },
+              "Diversification": {},
+              "ImportExport": {},
+              "PropertyInvestment": {}
+            },
+            "Contact": {
+              "@Email": "cgat55555555555555555555",
+              "@PreferredContact": "Email",
+              "OfficePhone": { "@Number": "" }
+            },
+            "DeclaredIncome": { "@IncomeAmount": 213333.0 },
+            "Director": [{ "@x_Director": "Family_5150752" }],
+            "Shareholder": [
+              { "@PercentOwned": 30.0, "@x_Shareholder": "Family_194809" }
+            ]
+          }
+        ],
+        "Liability": [
+          {
+            "@AnnualInterestRate": 1.0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 1231.0,
+            "@CreditLimit": 323.0,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 1231.0,
+            "@Type": "Hire Purchase",
+            "@UniqueID": "FinancialLiability_64737526",
+            "AccountNumber": {},
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 100.0, "@x_Party": "Family_176273" }]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 23.0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@AmountRequested": 0.0,
+            "@LoanType": "Term Loan",
+            "@LVR": 0.0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [{ "@Frequency": "Monthly" }]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "NonRealEstateAsset": [
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Other",
+            "@UniqueID": "FinancialInfo_15978194",
+            "EstimatedValue": { "@Value": 123.0 },
+            "OtherAsset": { "@Description": "", "@Type": "Other" },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 100.0, "@x_Party": "Family_176273" }]
+            }
+          }
+        ],
+        "OtherIncome": [
+          {
+            "@Amount": 213333.0,
+            "@Description": "",
+            "@Frequency": "Monthly",
+            "@IsTaxable": "Yes",
+            "@Type": "Other Income",
+            "@UniqueID": "FinancialInfo_6362287",
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 100.0, "@x_Party": "Family_176273" }]
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "8126",
+          "@IsBridgingFinance": "No"
+        },
+        "RelatedCompany": [
+          {
+            "@BusinessName": "AXXXXXXXXXXXXXXXXXXXXXd",
+            "@CompanyName": "AXXXXXXXXXXXXXXXXXXXXXd",
+            "@UniqueID": "Family_160280",
+            "Contact": { "OfficePhone": { "@Number": "" } }
+          },
+          {
+            "@BusinessName": "AXXXXXXXXXXXXXXXT",
+            "@CompanyName": "AXXXXXXXXXXXXXXXT",
+            "@UniqueID": "Family_194809",
+            "Beneficiary": [
+              { "@Percentage": 20.0, "@x_Beneficiary": "Family_2726976" },
+              { "@Percentage": 2.0, "@x_Beneficiary": "Family_275279" }
+            ],
+            "Contact": {
+              "@Email": "matt55555555",
+              "OfficePhone": { "@Number": "" }
+            }
+          },
+          {
+            "@BusinessName": "AXXXXXXXXXXXXXXXXd",
+            "@CompanyName": "AXXXXXXXXXXXXXXXXd",
+            "@UniqueID": "Family_275279",
+            "Contact": {
+              "@Email": "pat.55555555555555555555555555",
+              "OfficePhone": { "@Number": "61455555555" }
+            }
+          }
+        ],
+        "RelatedPerson": [
+          {
+            "@UniqueID": "Family_2726976",
+            "Contact": {
+              "@Email": "aXXXXXXXXXa@lXXXXXXXXX.Xu",
+              "Mobile": {}
+            },
+            "PersonName": { "@FirstName": "Adele", "@Surname": "AXXXa" }
+          },
+          {
+            "@UniqueID": "Family_5150752",
+            "Contact": { "Mobile": {} },
+            "PersonName": { "@FirstName": "Abdul", "@Surname": "AXXXd" }
+          },
+          {
+            "@UniqueID": "Family_5154647",
+            "Contact": {
+              "@Email": "aXXXXXXXXXu@gXXXX.XXm",
+              "Mobile": { "@Number": "+61455555555" }
+            },
+            "PersonName": { "@FirstName": "Amit", "@Surname": "AXXXa" }
+          },
+          {
+            "@UniqueID": "Family_5173133",
+            "Contact": {
+              "@Email": "aXXXXXXXXXo@hXXXXXX.XXm",
+              "Mobile": { "@Number": "+61455555555" }
+            },
+            "PersonName": { "@FirstName": "Alex", "@Surname": "AXXXa" }
+          },
+          {
+            "@UniqueID": "Family_7369822",
+            "Contact": {
+              "@Email": "AXXXXXXn@hXXXXXX.XXm",
+              "Mobile": { "@Number": "+61455555555" }
+            },
+            "PersonName": { "@FirstName": "Aslaheen", "@Surname": "AXXXd" }
+          },
+          {
+            "@UniqueID": "Family_9446750",
+            "Contact": {
+              "@Email": "aXXXXr@aXXXX.Xu",
+              "Mobile": { "@Number": "+61455555555" }
+            },
+            "PersonName": { "@FirstName": "Arthur", "@Surname": "AXXXd" }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "517192",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "customerservice@loanmarket.com.au",
+              "@x_Address": "Address_807535",
+              "OfficePhone": { "@Number": "1800 763 486 (free call)" }
+            }
+          },
+          "Company": {
+            "@ABN": "63605295234",
+            "@CompanyName": "Entourage Finance Pty Ltd",
+            "@LicenceNumber": "475676"
+          },
+          "LoanWriter": {
+            "@FirstName": "Damien",
+            "@NameTitle": "Mr",
+            "@Surname": "RXXXXXXe",
+            "@UniqueID": "Family_2435409",
+            "Contact": {
+              "@Email": "damien@entourage.com.au",
+              "@x_Address": "Address_3605279",
+              "Fax": { "@Number": "" },
+              "Mobile": { "@Number": "0421555555" },
+              "OfficePhone": { "@Number": "0555555551" }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": { "Submit": { "@AssessmentType": "Full" } }
+    },
+    "Publisher": {},
+    "Recipient": [{}],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.73"
+    }
+  }
+}

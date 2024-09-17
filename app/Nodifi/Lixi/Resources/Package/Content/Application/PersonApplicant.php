@@ -12,6 +12,7 @@ use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
 use App\Nodifi\Lixi\Enum\ApplicantType;
 use App\Nodifi\Lixi\Enum\CountryCode;
 use App\Nodifi\Lixi\Enum\CreditStatus;
+use App\Nodifi\Lixi\Enum\EmploymentStatus;
 use App\Nodifi\Lixi\Enum\Gender;
 use App\Nodifi\Lixi\Enum\KinRelationship;
 use App\Nodifi\Lixi\Enum\MaritalStatus;
@@ -21,6 +22,11 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\DocumentationInstructions;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\ForeignEmployed;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\SelfEmployed;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ExistingCustomer;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\GovernmentGuaranteeScheme;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\MaritalStatusDetails;
@@ -316,6 +322,22 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
     public function isBusiness(): bool
     {
         return false;
+    }
+
+    public function isSelfEmployed(): bool
+    {
+        return $this->primaryEmployment() instanceof SelfEmployed;
+    }
+
+    public function primaryEmployment(): ForeignEmployed|NotEmployed|PAYG|SelfEmployed|null
+    {
+        return collect($this->employment)->map(fn (Employment $employment) => match (true) {
+            filled($employment->foreignEmployed) => $employment->foreignEmployed,
+            filled($employment->notEmployed) => $employment->notEmployed,
+            filled($employment->PAYG) => $employment->PAYG,
+            filled($employment->selfEmployed) => $employment->selfEmployed,
+            default => null,
+        })->filter()->firstWhere('status', EmploymentStatus::primary());
     }
 
     public function contactFirstName(): ?string

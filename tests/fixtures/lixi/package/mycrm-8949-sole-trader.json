@@ -4,200 +4,200 @@
         "@UniqueID": "Engagement-8949-AssetFinanceReferral",
         "Content": {
             "Application": {
-            "@UniqueID": "Engagement-8949-AssetFinanceReferral",
-            "Address": [
-                {
-                "@AustralianPostCode": "3181",
-                "@AustralianState": "VIC",
-                "@City": "Prahran",
-                "@Country": "AU",
-                "@Latitude": -37.8552783,
-                "@Longitude": 145.0079824,
-                "@Suburb": "Prahran",
-                "@Type": "Standard",
-                "@UniqueID": "Address_3605279",
-                "Standard": {
-                    "@StreetNumber": "14"
-                }
-                },
-                {
-                "@AustralianPostCode": "3121",
-                "@AustralianState": "VIC",
-                "@City": "Cremorne",
-                "@Country": "AU",
-                "@Latitude": -37.82564,
-                "@Longitude": 144.991233,
-                "@Suburb": "Cremorne",
-                "@Type": "Standard",
-                "@UniqueID": "Address_3605280",
-                "Standard": {
-                    "@StreetNumber": "9-11"
-                }
-                },
-                {
-                "@AustralianPostCode": "4000",
-                "@AustralianState": "QLD",
-                "@City": "BRISBANE CITY",
-                "@Country": "AU",
-                "@Latitude": -27.4676885,
-                "@Longitude": 153.0303725,
-                "@Suburb": "BRISBANE CITY",
-                "@Type": "Standard",
-                "@UniqueID": "Address_807535",
-                "Standard": {
-                    "@Level": "26",
-                    "@StreetName": "EAGLE",
-                    "@StreetNumber": "111",
-                    "@StreetType": "Street"
-                }
-                }
-            ],
-            "BusinessChannel": {},
-            "Household": [
-                {
-                "@NumberOfAdults": 1,
-                "@NumberOfDependants": 0,
-                "@UniqueID": "Family_8289575",
-                "ExpenseDetails": {}
-                }
-            ],
-            "LoanDetails": [
-                {
-                "@AmountRequested": 100000,
-                "@LoanType": "Term Loan",
-                "@LVR": 0,
-                "@Secured": "Yes",
-                "@TaxDeductible": "No",
-                "Borrowers": {},
-                "FeaturesSelected": {
-                    "@ChequeBook": "No",
-                    "@CreditCard": "No",
-                    "@RateLock": "No",
-                    "@Redraw": "No"
-                },
-                "ProposedRepayment": {
-                    "RegularRepayment": [
+                "@UniqueID": "Engagement-8949-AssetFinanceReferral",
+                "Address": [
                     {
-                        "@Frequency": "Monthly"
-                    }
-                    ]
-                },
-                "Term": {
-                    "@PaymentType": "Principal and Interest",
-                    "@TotalTermType": "Total Term",
-                    "@TotalTermUnits": "Years"
-                }
-                }
-            ],
-            "Overview": {
-                "@ApplicationType": "Loan",
-                "@BrokerApplicationReferenceNumber": "8949",
-                "@IsBridgingFinance": "No"
-            },
-            "PersonApplicant": [
-                {
-                "@ApplicantType": "Borrower",
-                "@DateOfBirth": "1992-03-05",
-                "@FirstHomeBuyer": "No",
-                "@Gender": "Male",
-                "@HasPreviousName": "No",
-                "@IsExistingCustomer": "No",
-                "@MaritalStatus": "Single",
-                "@PrimaryApplicant": "Yes",
-                "@ResidencyStatus": "Non Resident",
-                "@UnderstandApplication": "Yes",
-                "@UniqueID": "Family_10266333",
-                "@x_Household": "Family_8289575",
-                "Contact": {
-                    "@PreferredContact": "Mobile",
-                    "EmailAddress": [
+                        "@AustralianPostCode": "3181",
+                        "@AustralianState": "VIC",
+                        "@City": "Prahran",
+                        "@Country": "AU",
+                        "@Latitude": -37.8552783,
+                        "@Longitude": 145.0079824,
+                        "@Suburb": "Prahran",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_3605279",
+                        "Standard": {
+                            "@StreetNumber": "14"
+                        }
+                    },
                     {
-                        "@Email": "sole@trader.com",
-                        "@EmailType": "Home"
-                    }
-                    ],
-                    "Mobile": {
-                    "@AustralianDialingCode": "04",
-                    "@CountryCode": "61",
-                    "@Number": "0444444444"
-                    }
-                },
-                "PersonName": {
-                    "@FirstName": "Some",
-                    "@KnownAs": "Some",
-                    "@MiddleNames": "Sole",
-                    "@NameTitle": "Mr",
-                    "@Surname": "Guy"
-                },
-                "Privacy": {
-                    "@AllowCreditBureauIdentityCheck": "Yes",
-                    "@AllowCreditCheck": "No",
-                    "@AllowElectronicIdentityCheck": "Yes",
-                    "@PrivacyActConsentSigned": "Yes"
-                },
-                "ResponsibleLending": {
-                    "@AnticipatedChanges": "No"
-                }
-                }
-            ],
-            "SalesChannel": {
-                "@Type": "Mortgage Broker",
-                "Aggregator": {
-                "@ABN": "67632405504",
-                "@LicenceNumber": "517192",
-                "@LicenceType": "ACL",
-                "@UniqueID": "Aggregator_2",
-                "Contact": {
-                    "@Email": "customerservice@loanmarket.com.au",
-                    "@x_Address": "Address_807535",
-                    "OfficePhone": {
-                    "@Number": "1800 763 486 (free call)"
-                    }
-                }
-                },
-                "Company": {
-                "@ABN": "63605295234",
-                "@CompanyName": "Entourage Finance Pty Ltd",
-                "@LicenceNumber": "475676"
-                },
-                "LoanWriter": {
-                "@FirstName": "Damien",
-                "@NameTitle": "Mr",
-                "@Surname": "RXXXXXXe",
-                "@UniqueID": "Family_2435409",
-                "Contact": {
-                    "@Email": "damien@entourage.com.au",
-                    "@x_Address": "Address_3605279",
-                    "Fax": {
-                    "@Number": ""
+                        "@AustralianPostCode": "3121",
+                        "@AustralianState": "VIC",
+                        "@City": "Cremorne",
+                        "@Country": "AU",
+                        "@Latitude": -37.82564,
+                        "@Longitude": 144.991233,
+                        "@Suburb": "Cremorne",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_3605280",
+                        "Standard": {
+                            "@StreetNumber": "9-11"
+                        }
                     },
-                    "Mobile": {
-                    "@Number": "0421555555"
-                    },
-                    "OfficePhone": {
-                    "@Number": "0555555551"
+                    {
+                        "@AustralianPostCode": "4000",
+                        "@AustralianState": "QLD",
+                        "@City": "BRISBANE CITY",
+                        "@Country": "AU",
+                        "@Latitude": -27.4676885,
+                        "@Longitude": 153.0303725,
+                        "@Suburb": "BRISBANE CITY",
+                        "@Type": "Standard",
+                        "@UniqueID": "Address_807535",
+                        "Standard": {
+                            "@Level": "26",
+                            "@StreetName": "EAGLE",
+                            "@StreetNumber": "111",
+                            "@StreetType": "Street"
+                        }
                     }
-                }
-                }
-            },
-            "Summary": {
-                "Fee": [
-                {
-                    "@CapitaliseFee": "No",
-                    "@PayFeesFrom": "Account",
-                    "@Type": "LMI"
-                }
                 ],
-                "LoanToValuationRatio": {}
-            }
+                "BusinessChannel": {},
+                "Household": [
+                    {
+                        "@NumberOfAdults": 1,
+                        "@NumberOfDependants": 0,
+                        "@UniqueID": "Family_8289575",
+                        "ExpenseDetails": {}
+                    }
+                ],
+                "LoanDetails": [
+                    {
+                        "@AmountRequested": 100000,
+                        "@LoanType": "Term Loan",
+                        "@LVR": 0,
+                        "@Secured": "Yes",
+                        "@TaxDeductible": "No",
+                        "Borrowers": {},
+                        "FeaturesSelected": {
+                            "@ChequeBook": "No",
+                            "@CreditCard": "No",
+                            "@RateLock": "No",
+                            "@Redraw": "No"
+                        },
+                        "ProposedRepayment": {
+                            "RegularRepayment": [
+                                {
+                                    "@Frequency": "Monthly"
+                                }
+                            ]
+                        },
+                        "Term": {
+                            "@PaymentType": "Principal and Interest",
+                            "@TotalTermType": "Total Term",
+                            "@TotalTermUnits": "Years"
+                        }
+                    }
+                ],
+                "Overview": {
+                    "@ApplicationType": "Loan",
+                    "@BrokerApplicationReferenceNumber": "8949",
+                    "@IsBridgingFinance": "No"
+                },
+                "PersonApplicant": [
+                    {
+                        "@ApplicantType": "Borrower",
+                        "@DateOfBirth": "1992-03-05",
+                        "@FirstHomeBuyer": "No",
+                        "@Gender": "Male",
+                        "@HasPreviousName": "No",
+                        "@IsExistingCustomer": "No",
+                        "@MaritalStatus": "Single",
+                        "@PrimaryApplicant": "Yes",
+                        "@ResidencyStatus": "Non Resident",
+                        "@UnderstandApplication": "Yes",
+                        "@UniqueID": "Family_10266333",
+                        "@x_Household": "Family_8289575",
+                        "Contact": {
+                            "@PreferredContact": "Mobile",
+                            "EmailAddress": [
+                                {
+                                    "@Email": "sole@trader.com",
+                                    "@EmailType": "Home"
+                                }
+                            ],
+                            "Mobile": {
+                                "@AustralianDialingCode": "04",
+                                "@CountryCode": "61",
+                                "@Number": "0444444444"
+                            }
+                        },
+                        "PersonName": {
+                            "@FirstName": "Some",
+                            "@KnownAs": "Some",
+                            "@MiddleNames": "Sole",
+                            "@NameTitle": "Mr",
+                            "@Surname": "Guy"
+                        },
+                        "Privacy": {
+                            "@AllowCreditBureauIdentityCheck": "Yes",
+                            "@AllowCreditCheck": "No",
+                            "@AllowElectronicIdentityCheck": "Yes",
+                            "@PrivacyActConsentSigned": "Yes"
+                        },
+                        "ResponsibleLending": {
+                            "@AnticipatedChanges": "No"
+                        }
+                    }
+                ],
+                "SalesChannel": {
+                    "@Type": "Mortgage Broker",
+                    "Aggregator": {
+                        "@ABN": "67632405504",
+                        "@LicenceNumber": "517192",
+                        "@LicenceType": "ACL",
+                        "@UniqueID": "Aggregator_2",
+                        "Contact": {
+                            "@Email": "customerservice@loanmarket.com.au",
+                            "@x_Address": "Address_807535",
+                            "OfficePhone": {
+                                "@Number": "1800 763 486 (free call)"
+                            }
+                        }
+                    },
+                    "Company": {
+                        "@ABN": "63605295234",
+                        "@CompanyName": "Entourage Finance Pty Ltd",
+                        "@LicenceNumber": "475676"
+                    },
+                    "LoanWriter": {
+                        "@FirstName": "Damien",
+                        "@NameTitle": "Mr",
+                        "@Surname": "RXXXXXXe",
+                        "@UniqueID": "Family_2435409",
+                        "Contact": {
+                            "@Email": "damien@entourage.com.au",
+                            "@x_Address": "Address_3605279",
+                            "Fax": {
+                                "@Number": ""
+                            },
+                            "Mobile": {
+                                "@Number": "0421555555"
+                            },
+                            "OfficePhone": {
+                                "@Number": "0555555551"
+                            }
+                        }
+                    }
+                },
+                "Summary": {
+                    "Fee": [
+                        {
+                            "@CapitaliseFee": "No",
+                            "@PayFeesFrom": "Account",
+                            "@Type": "LMI"
+                        }
+                    ],
+                    "LoanToValuationRatio": {}
+                }
             },
             "NeedsAnalysis": {}
         },
         "Instructions": {
             "ApplicationInstructions": {
-            "Submit": {
-                "@AssessmentType": "Full"
-            }
+                "Submit": {
+                    "@AssessmentType": "Full"
+                }
             }
         },
         "Publisher": {},

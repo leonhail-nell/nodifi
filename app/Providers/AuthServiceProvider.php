@@ -11,6 +11,7 @@ use App\Tenant;
 use App\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Route;
 use Laravel\Passport\Passport;
 use Laravel\Passport\Token;
@@ -47,7 +48,7 @@ class AuthServiceProvider extends ServiceProvider
         Passport::loadKeysFrom(storage_path('/'));
 
         // expiry
-        Passport::tokensExpireIn(now()->addMinutes(5));
+        Passport::tokensExpireIn(Date::now()->addMinutes(config('passport.token_expires_in')));
 
         Passport::tokensCan([
             Scope::ReadTeamMembers->value => 'Read broker team members in a group.',

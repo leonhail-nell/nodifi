@@ -8,8 +8,8 @@ trait UniquelyIdentified
 {
     public ?string $uniqueID;
 
-    public function identifier(): ?string
+    public function identifier(): string
     {
-        return $this->uniqueID;
+        return (string) $this->uniqueID;
     }
 }

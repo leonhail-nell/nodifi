@@ -22,21 +22,23 @@ it('can identify income for a person applicant', function () {
             [
                 'incomeable_type' => 'people',
                 'incomeable_id' => 'Family_5163095',
-                'employer_id' => 'EmployerCompany_2948153',
-                'kind_id' => '12-28',
-                'employment_job_status' => 'Full-Time',
+                'employer_id' => 'EmployerCompany_2948154',
+                'kind_id' => '12-29',
+                'employment_job_status' => 'Self-Employed - Sole-Trader',
                 'start_date' => '2017-04-05',
             ],
             [
                 'incomeable_type' => 'people',
                 'incomeable_id' => 'Family_5163095',
-                'employer_id' => 'EmployerCompany_2948154',
-                'kind_id' => '12-29',
-                'employment_job_status' => 'Self-Employed - Sole-Trader',
+                'employer_id' => 'EmployerCompany_2948153',
+                'kind_id' => '12-28',
+                'employment_job_status' => 'Full-Time',
                 'start_date' => '2009-04-04',
             ],
         ], $income);
     });
+
+    expect($person->isSelfEmployed())->toBeTrue();
 });
 
 it('identifies self employed employment with no income', function () {
@@ -55,10 +57,17 @@ it('identifies self employed employment with no income', function () {
                 'start_date' => '2009-04-04',
                 'gross_annual_income' => 0,
                 'reporting_period' => null,
-                'income_situation' => 'Previous',
+                'income_situation' => 'Current',
             ],
         ], $income);
     });
+
+    expect($person->isSelfEmployed())->toBeTrue();
+});
+
+it('does not identify payg income as self employed', function () {
+    expect(new PersonApplicant($this->fixture('lixi/employment-payg')))
+        ->isSelfEmployed()->toBeFalse();
 });
 
 it('supports single previous name', function () {

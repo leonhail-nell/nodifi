@@ -97,7 +97,7 @@ it('correctly sets applicant parts', function () {
     ])->whereHas('parentParts', fn ($q) => $q->where([
         'kind_id' => null,
         'priority' => 3,
-    ]))->exists())->toBeTrue();
+    ]))->doesntExist())->toBeTrue();
 });
 
 it('correctly sorts applicants by primary when out of order', function () {
@@ -136,7 +136,7 @@ it('correctly sorts applicants by primary when out of order', function () {
     ])->whereHas('parentParts', fn ($q) => $q->where([
         'kind_id' => null,
         'priority' => 3,
-    ]))->exists())->toBeTrue();
+    ]))->doesntExist())->toBeTrue();
 });
 
 it('picks the first applicant when nobody is primary', function () {
@@ -178,5 +178,5 @@ it('picks the first applicant when nobody is primary', function () {
     ])->whereHas('parentParts', fn ($q) => $q->where([
         'kind_id' => null,
         'priority' => 3,
-    ]))->exists())->toBeTrue();
+    ]))->doesntExist())->toBeTrue();
 });

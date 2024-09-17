@@ -59,7 +59,11 @@ it('requires a valid transaction type', function () {
             'lixi' => [
                 'Package' => [
                     'Content' => [
-                        'Application' => [],
+                        'Application' => [
+                            'PersonApplicant' => [
+                                [],
+                            ],
+                        ],
                     ],
                     'SchemaVersion' => [
                         '@LIXITransactionType' => 'ACC',
@@ -84,7 +88,11 @@ it('requires a valid transaction version', function () {
             'lixi' => [
                 'Package' => [
                     'Content' => [
-                        'Application' => [],
+                        'Application' => [
+                            'PersonApplicant' => [
+                                [],
+                            ],
+                        ],
                     ],
                     'SchemaVersion' => [
                         '@LIXITransactionType' => 'CAL',
@@ -110,6 +118,9 @@ it('requires the loan writer to be present', function () {
                 'Package' => [
                     'Content' => [
                         'Application' => [
+                            'PersonApplicant' => [
+                                [],
+                            ],
                             'SalesChannel' => [
                                 'LoanWriter' => null,
                             ],
@@ -135,6 +146,9 @@ it('requires the loan writer must exist', function () {
                 'Package' => [
                     'Content' => [
                         'Application' => [
+                            'PersonApplicant' => [
+                                [],
+                            ],
                             'SalesChannel' => [
                                 'LoanWriter' => [
                                     'Contact' => [
@@ -168,6 +182,9 @@ it('requires the loan writer must be active', function () {
                 'Package' => [
                     'Content' => [
                         'Application' => [
+                            'PersonApplicant' => [
+                                [],
+                            ],
                             'SalesChannel' => [
                                 'LoanWriter' => [
                                     'Contact' => [
@@ -378,6 +395,9 @@ it('requires an active introducer', function () {
                 'Package' => [
                     'Content' => [
                         'Application' => [
+                            'PersonApplicant' => [
+                                [],
+                            ],
                             'SalesChannel' => [
                                 'Introducer' => [
                                     '@IntroducerID' => 'tnf.test@nodifi.test',
@@ -483,6 +503,29 @@ it('allows missing introducer if loanwriter is present', function () {
             ],
         ])
         ->assertCreated();
+});
+
+it('requires at lease some applicant', function () {
+    Storage::fake();
+
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $response = $this
+        ->postJson(route('run-service', 'lixi-transaction'), [
+            'lixi' => [
+                'Package' => [
+                    'Content' => [
+                        'Application' => [],
+                    ],
+                ],
+            ],
+        ])
+        ->assertJsonValidationErrors([
+            'lixi.Package.Content.Application.Applicant' => 'Unable to determine loan applicant from package content.',
+        ])
+        ->assertStatus(422);
+
+    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
 });
 
 dataset('invalidPackageProvider', function () {

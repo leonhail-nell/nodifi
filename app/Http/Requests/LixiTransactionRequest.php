@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanProduct;
@@ -73,6 +74,10 @@ class LixiTransactionRequest extends FormRequest
             'loans.type' => [
                 'nullable',
                 Rule::in(LoanType::toArray()),
+            ],
+            'loans.loanType' => [
+                'nullable',
+                Rule::enum(ReferralHubLoanType::class),
             ],
             'loans.product' => [
                 'nullable',

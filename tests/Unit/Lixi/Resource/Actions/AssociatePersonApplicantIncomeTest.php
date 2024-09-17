@@ -54,7 +54,6 @@ it('associates the self employed address', function () {
         'business_name' => 'Kick Butt Enterprises Pty Ltd',
         'abn' => '82608769409',
         'contact_person_direct_mobile' => '0400000000',
-        'nature_of_business' => 'Kick Butt Enterprises Pty Ltd',
     ])->exists())->toBeTrue();
 });
 

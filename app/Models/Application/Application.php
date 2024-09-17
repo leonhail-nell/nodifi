@@ -14,11 +14,7 @@ use App\Models\Flex\Step;
 use App\Models\Flex\StepStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\ApplicantType;
-use App\Nodifi\Enum\Kinds\Business as BusinessKind;
-use App\Nodifi\Enum\Kinds\Loan as LoanKind;
-use App\Nodifi\Enum\Kinds\Part as PartKind;
-use App\Nodifi\Enum\Kinds\Person as PersonKind;
-use App\Nodifi\Enum\Kinds\Purchase as PurchaseEnum;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -412,6 +408,11 @@ class Application extends Model
         return $this->hasMany(Business::class);
     }
 
+    public function trusts(): HasMany
+    {
+        return $this->hasMany(Trust::class);
+    }
+
     /**
      * Return occupancies attached.
      */
@@ -483,6 +484,26 @@ class Application extends Model
     public function parts(): HasMany
     {
         return $this->hasMany(Part::class);
+    }
+
+    public function applicants(): HasMany
+    {
+        return $this->parts()->where('kind_id', Kinds\Part::applicant());
+    }
+
+    public function beneficiaries(): HasMany
+    {
+        return $this->parts()->where('kind_id', Kinds\Part::beneficialOwner());
+    }
+
+    public function directors(): HasMany
+    {
+        return $this->parts()->where('kind_id', Kinds\Part::director());
+    }
+
+    public function trustees(): HasMany
+    {
+        return $this->parts()->where('kind_id', Kinds\Part::trustee());
     }
 
     public function eventLogs(): HasMany
@@ -784,11 +805,11 @@ class Application extends Model
         [$applicants, $nbs] = $this->people->load('parentParts')
             ->filter(function (Person $person) {
                 return $person->parentParts->pluck('kind_id')->contains(fn (?string $kindId) => in_array($kindId, [
-                    PartKind::applicant(),
-                    PartKind::nonBorrowingSpouse(),
+                    Kinds\Part::applicant(),
+                    Kinds\Part::nonBorrowingSpouse(),
                 ]));
             })
-            ->partition(fn (Person $person) => $person->parentParts->contains('kind_id', PartKind::applicant()));
+            ->partition(fn (Person $person) => $person->parentParts->contains('kind_id', Kinds\Part::applicant()));
 
         if ($applicants->count() === 1 && $nbs->count() === 1) {
             return (string) ApplicationType::consumerIndividualNonBorrowingSpouse();
@@ -807,14 +828,14 @@ class Application extends Model
 
     public function commercialAppType(): ?string
     {
-        return match (LoanKind::tryFrom($this->loan?->kind_id)) {
-            LoanKind::company() => (string) ApplicationType::commercialCompany(),
-            LoanKind::partnership() => (string) ApplicationType::commercialPartnership(),
-            LoanKind::individual() => (string) ApplicationType::commercialPAYGChattelMortgage(),
-            LoanKind::soleTrader() => (string) ApplicationType::commercialSoleTrader(),
-            LoanKind::trust() => match ($this->primaryBusiness()?->childParts->first()?->child?->kind_id) {
-                (string) PersonKind::individual() => (string) ApplicationType::commercialTrustIndividualTrustee(),
-                (string) BusinessKind::company() => (string) ApplicationType::commercialTrustCompanyTrustee(),
+        return match (Kinds\Loan::tryFrom($this->loan?->kind_id)) {
+            Kinds\Loan::company() => (string) ApplicationType::commercialCompany(),
+            Kinds\Loan::partnership() => (string) ApplicationType::commercialPartnership(),
+            Kinds\Loan::individual() => (string) ApplicationType::commercialPAYGChattelMortgage(),
+            Kinds\Loan::soleTrader() => (string) ApplicationType::commercialSoleTrader(),
+            Kinds\Loan::trust() => match ($this->primaryBusiness()?->childParts->first()?->child?->kind_id) {
+                (string) Kinds\Person::individual() => (string) ApplicationType::commercialTrustIndividualTrustee(),
+                (string) Kinds\Business::company() => (string) ApplicationType::commercialTrustCompanyTrustee(),
                 default => null,
             },
             default => null,
@@ -1282,8 +1303,8 @@ class Application extends Model
 
     public function securityType(): ?string
     {
-        if ($this->purchases->first()?->kind_id == PurchaseEnum::motorVehicle()->value) {
-            return PurchaseEnum::motorVehicle()->label;
+        if ($this->purchases->first()?->kind_id == Kinds\Purchase::motorVehicle()->value) {
+            return Kinds\Purchase::motorVehicle()->label;
         }
 
         return $this->purchases->first()?->kind->parent?->name;

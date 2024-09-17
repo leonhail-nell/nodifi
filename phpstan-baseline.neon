@@ -17897,12 +17897,7 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Business\\|App\\\\Models\\\\Application\\\\Loan\\|App\\\\Models\\\\Application\\\\Person\\|App\\\\Models\\\\Application\\\\Reference\\:\\:\\$parentParts\\.$#"
-			count: 1
-			path: app/Models/Application/Business.php
-
-		-
-			message: "#^Call to function is_null\\(\\) with Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Part\\> will always evaluate to false\\.$#"
-			count: 1
+			count: 2
 			path: app/Models/Application/Business.php
 
 		-
@@ -17927,11 +17922,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, string\\|null given\\.$#"
-			count: 2
-			path: app/Models/Application/Business.php
-
-		-
-			message: "#^Using nullsafe method call on non\\-nullable type Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Part\\>\\. Use \\-\\> instead\\.$#"
 			count: 2
 			path: app/Models/Application/Business.php
 
@@ -18402,12 +18392,7 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Business\\|App\\\\Models\\\\Application\\\\Loan\\|App\\\\Models\\\\Application\\\\Person\\|App\\\\Models\\\\Application\\\\Reference\\:\\:\\$parentParts\\.$#"
-			count: 1
-			path: app/Models/Application/Person.php
-
-		-
-			message: "#^Call to function is_null\\(\\) with Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Part\\> will always evaluate to false\\.$#"
-			count: 1
+			count: 2
 			path: app/Models/Application/Person.php
 
 		-
@@ -18463,11 +18448,6 @@ parameters:
 		-
 			message: "#^Ternary operator condition is always true\\.$#"
 			count: 1
-			path: app/Models/Application/Person.php
-
-		-
-			message: "#^Using nullsafe method call on non\\-nullable type Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Part\\>\\. Use \\-\\> instead\\.$#"
-			count: 6
 			path: app/Models/Application/Person.php
 
 		-
@@ -18644,6 +18624,11 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Application/Theme.php
+
+		-
+			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Business\\|App\\\\Models\\\\Application\\\\Loan\\|App\\\\Models\\\\Application\\\\Person\\|App\\\\Models\\\\Application\\\\Reference\\:\\:\\$parentParts\\.$#"
+			count: 2
+			path: app/Models/Application/Trust.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -20326,11 +20311,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateAddresses.php
 
 		-
-			message: "#^Parameter \\#1 \\$lixiId of method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\LixiAction\\:\\:setFamResource\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateAddresses.php
-
-		-
 			message: "#^Call to an undefined method Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:incomes\\(\\)\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
@@ -20349,46 +20329,6 @@ parameters:
 			message: "#^Parameter \\#2 \\$callback of function tap expects \\(callable\\(App\\\\Models\\\\Application\\\\Income\\|bool\\)\\: mixed\\)\\|null, Closure\\(App\\\\Models\\\\Application\\\\Income\\)\\: void given\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
-
-		-
-			message: "#^Cannot call method getKey\\(\\) on App\\\\Models\\\\Application\\\\Business\\|false\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
-
-		-
-			message: "#^Cannot call method parentParts\\(\\) on App\\\\Models\\\\Application\\\\Business\\|false\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
-
-		-
-			message: "#^Cannot call method toNodifi\\(\\) on App\\\\Nodifi\\\\Lixi\\\\LixiDataTransferObject\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<string,App\\\\Models\\\\Application\\\\Person\\|bool\\>\\:\\:each\\(\\) expects callable\\(App\\\\Models\\\\Application\\\\Person\\|bool, string\\)\\: mixed, Closure\\(App\\\\Models\\\\Application\\\\Person, string\\)\\: void given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
-
-		-
-			message: "#^Parameter \\#1 \\$items of method Illuminate\\\\Support\\\\Collection\\<int,string\\>\\:\\:merge\\(\\) expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<0, string\\>\\|iterable\\<0, string\\>, array\\<int, string\\|null\\> given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
-
-		-
-			message: "#^Parameter \\#1 \\$lixiId of method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\LixiAction\\:\\:setFamResource\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
-
-		-
-			message: "#^Parameter \\#1 \\$value of function collect expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<\\(int\\|string\\), mixed\\>\\|iterable\\<\\(int\\|string\\), mixed\\>\\|null, string\\|null given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
-
-		-
-			message: "#^Parameter \\#2 \\$business of method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\AssociateCompanyApplicants\\:\\:associateAddresses\\(\\) expects App\\\\Models\\\\Application\\\\Business, App\\\\Models\\\\Application\\\\Business\\|false given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicants.php
 
 		-
 			message: "#^Cannot access property \\$businessName on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
@@ -20516,11 +20456,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateLivingExpenses.php
 
 		-
-			message: "#^Parameter \\#1 \\$lixiId of method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\LixiAction\\:\\:setFamResource\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateNonRealEstateAssets.php
-
-		-
 			message: "#^Cannot call method expenseKind\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Enum\\\\OtherCommitmentCategory\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateOtherCommitments.php
@@ -20601,11 +20536,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicants.php
 
 		-
-			message: "#^Parameter \\#1 \\$lixiId of method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\LixiAction\\:\\:setFamResource\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicants.php
-
-		-
 			message: "#^Cannot call method expenseKind\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Enum\\\\PrimaryPurposeRealEstateAsset\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateRealEstateAssets.php
@@ -20617,11 +20547,6 @@ parameters:
 
 		-
 			message: "#^Cannot call method liabilityKind\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Enum\\\\PrimaryPurposeRealEstateAsset\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateRealEstateAssets.php
-
-		-
-			message: "#^Parameter \\#1 \\$lixiId of method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\LixiAction\\:\\:setFamResource\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateRealEstateAssets.php
 
@@ -20654,21 +20579,6 @@ parameters:
 			message: "#^Parameter \\#2 \\$callback of function tap expects \\(callable\\(App\\\\Models\\\\Application\\\\Income\\|bool\\)\\: mixed\\)\\|null, Closure\\(App\\\\Models\\\\Application\\\\Income\\)\\: void given\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateRealEstateIncome.php
-
-		-
-			message: "#^Cannot call method getKey\\(\\) on App\\\\Models\\\\Application\\\\Business\\|false\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateTrustApplicants.php
-
-		-
-			message: "#^Parameter \\#1 \\$lixiId of method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\LixiAction\\:\\:setFamResource\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateTrustApplicants.php
-
-		-
-			message: "#^Cannot access property \\$uniqueID on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociatesCalculation.php
 
 		-
 			message: "#^Cannot access property \\$attach_to_users_on_applications_created on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"

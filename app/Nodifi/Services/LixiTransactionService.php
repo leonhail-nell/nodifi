@@ -15,6 +15,7 @@ use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -38,11 +39,11 @@ class LixiTransactionService extends Service
     {
         $this->ensureValidPayload();
 
-        $application = TransformLixi::make(
+        $application = DB::transaction(fn () => TransformLixi::make(
             $this->package,
             $this->referralHub,
             $this->referralType ?? Form::myCrmTickFlick()
-        )->toNodifi();
+        )->toNodifi());
 
         $this->responseStatus = Response::HTTP_CREATED;
         $this->responseData = [

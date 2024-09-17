@@ -593,12 +593,12 @@ class Person extends Model implements FamResource, Nameable
 
     public function isDirector(): bool
     {
-        return $this->parentParts?->contains('kind_id', Kinds\Part::director()) ?: false;
+        return $this->parentParts->contains('kind_id', Kinds\Part::director()) ?: false;
     }
 
     public function isTrustee(): bool
     {
-        return $this->parentParts?->contains('kind_id', Kinds\Part::trustee()) ?: false;
+        return $this->parentParts->contains('kind_id', Kinds\Part::trustee()) ?: false;
     }
 
     public function isPartnership(): bool
@@ -613,12 +613,12 @@ class Person extends Model implements FamResource, Nameable
 
     public function isBeneficialOwner(): bool
     {
-        return $this->parentParts?->contains('kind_id', Kinds\Part::beneficialOwner()) ?: false;
+        return $this->parentParts->contains('kind_id', Kinds\Part::beneficialOwner()) ?: false;
     }
 
     public function isPartner(): bool
     {
-        return $this->parentParts?->contains('kind_id', Kinds\Part::partner()) ?: false;
+        return $this->parentParts->contains('kind_id', Kinds\Part::partner()) ?: false;
     }
 
     public function isSecondaryApplicant(): bool
@@ -631,12 +631,12 @@ class Person extends Model implements FamResource, Nameable
 
     public function isOrphan(): bool
     {
-        return $this->parentParts?->isEmpty() ?: false;
+        return $this->parentParts->isEmpty();
     }
 
     public function isGuarantor(): bool
     {
-        return $this->parentParts?->contains('kind_id', Kinds\Part::guarantor());
+        return $this->parentParts->contains('kind_id', Kinds\Part::guarantor());
     }
 
     public function hasAssetsOrLiabilities(): bool

@@ -10,8 +10,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\Kinds\Loan as LoanKind;
-use App\Nodifi\Enum\Kinds\Part as PartKind;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LeadPurpose;
 use App\Nodifi\Enum\Values\LoanType;
@@ -106,10 +105,24 @@ class LoanFactory extends Factory
         ]);
     }
 
+    public function trust()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) Kinds\Loan::trust(),
+        ]);
+    }
+
+    public function company()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) Kinds\Loan::company(),
+        ]);
+    }
+
     public function consumerIndividual()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) LoanKind::individual(),
+            'kind_id' => (string) Kinds\Loan::individual(),
             'requested_required_loan_amount' => 32000,
             'loan_type' => (string) LoanType::assetFinance(),
             'requested_payment_frequency' => (string) Frequency::monthly(),
@@ -153,7 +166,7 @@ class LoanFactory extends Factory
     public function consumerJoint()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) LoanKind::individual(),
+            'kind_id' => (string) Kinds\Loan::individual(),
             'requested_required_loan_amount' => 32000,
             'loan_type' => (string) LoanType::assetFinance(),
             'requested_payment_frequency' => (string) Frequency::monthly(),
@@ -196,7 +209,7 @@ class LoanFactory extends Factory
     public function consumerCompany()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) LoanKind::company(),
+            'kind_id' => (string) Kinds\Loan::company(),
             'requested_required_loan_amount' => 32000,
             'loan_type' => (string) LoanType::assetFinance(),
             'requested_payment_frequency' => (string) Frequency::monthly(),
@@ -239,7 +252,7 @@ class LoanFactory extends Factory
     public function commercialEntity()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) LoanKind::company(),
+            'kind_id' => (string) Kinds\Loan::company(),
             'requested_required_loan_amount' => 32000,
             'loan_type' => (string) LoanType::assetFinance(),
             'requested_payment_frequency' => (string) Frequency::monthly(),
@@ -283,7 +296,7 @@ class LoanFactory extends Factory
     public function commercialSoleTrader()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) LoanKind::soleTrader(),
+            'kind_id' => (string) Kinds\Loan::soleTrader(),
             'requested_required_loan_amount' => 32000,
             'loan_type' => (string) LoanType::assetFinance(),
             'requested_payment_frequency' => (string) Frequency::monthly(),
@@ -323,7 +336,7 @@ class LoanFactory extends Factory
     public function commercialPartnership()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) LoanKind::partnership(),
+            'kind_id' => (string) Kinds\Loan::partnership(),
             'requested_required_loan_amount' => 32000,
             'loan_type' => 'Asset Finance',
             'requested_payment_frequency' => 'Monthly',
@@ -357,7 +370,7 @@ class LoanFactory extends Factory
     public function commercialIndividualTrust()
     {
         return $this->state(fn () => [
-            'kind_id' => LoanKind::trust()->value,
+            'kind_id' => Kinds\Loan::trust()->value,
             'requested_required_loan_amount' => 32000,
             'loan_type' => 'Asset Finance',
             'requested_payment_frequency' => 'Monthly',
@@ -391,7 +404,7 @@ class LoanFactory extends Factory
                 Business::factory()->primaryCompanyBusiness()->create()
             );
 
-            $business->parentParts()->where('kind_id', PartKind::applicant())->update([
+            $business->parentParts()->where('kind_id', Kinds\Part::applicant())->update([
                 'application_id' => $loan->application->id,
                 'parent_partable_id' => $loan->id,
                 'parent_partable_type' => 'loans',
@@ -415,7 +428,7 @@ class LoanFactory extends Factory
     public function commercialTrust()
     {
         return $this->state(fn () => [
-            'kind_id' => (string) LoanKind::trust(),
+            'kind_id' => (string) Kinds\Loan::trust(),
             'requested_required_loan_amount' => 32000,
             'loan_type' => 'Asset Finance',
             'requested_payment_frequency' => 'Monthly',
@@ -449,7 +462,7 @@ class LoanFactory extends Factory
                 Business::factory()->primaryCompanyBusiness()->create()
             );
 
-            $business->parentParts()->where('kind_id', PartKind::applicant())->update([
+            $business->parentParts()->where('kind_id', Kinds\Part::applicant())->update([
                 'application_id' => $loan->application->id,
                 'parent_partable_id' => $loan->id,
                 'parent_partable_type' => 'loans',
@@ -473,7 +486,7 @@ class LoanFactory extends Factory
     public function commercialChattelMortgage()
     {
         return $this->state(fn () => [
-            'kind_id' => LoanKind::individual()->value,
+            'kind_id' => Kinds\Loan::individual()->value,
             'requested_required_loan_amount' => 32000,
             'loan_type' => LoanType::assetFinance()->value,
             'requested_payment_frequency' => Frequency::monthly()->value,

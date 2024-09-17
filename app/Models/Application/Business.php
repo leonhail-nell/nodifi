@@ -175,6 +175,11 @@ class Business extends Model implements FamResource
         return $this->belongsTo(Application::class);
     }
 
+    public function beneficiaries(): MorphMany
+    {
+        return $this->childParts()->where('kind_id', Kinds\Part::beneficialOwner());
+    }
+
     /**
      * Return kind this business belongs to.
      */
@@ -268,6 +273,11 @@ class Business extends Model implements FamResource
         ]);
     }
 
+    public function trustees(): MorphMany
+    {
+        return $this->childParts()->where('kind_id', Kinds\Part::trustee());
+    }
+
     public function calculators(): MorphToMany
     {
         return $this->morphToMany(Calculator::class, 'calculatable');
@@ -338,12 +348,12 @@ class Business extends Model implements FamResource
 
     public function isTrustee(): bool
     {
-        return $this->parentParts?->contains('kind_id', Kinds\Part::trustee());
+        return $this->parentParts->contains('kind_id', Kinds\Part::trustee());
     }
 
     public function isPartner(): bool
     {
-        return $this->parentParts?->contains('kind_id', Kinds\Part::partner());
+        return $this->parentParts->contains('kind_id', Kinds\Part::partner());
     }
 
     public function isInPartTree(): bool

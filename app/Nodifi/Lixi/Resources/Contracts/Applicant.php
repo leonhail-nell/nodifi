@@ -12,6 +12,8 @@ interface Applicant
 
     public function isBusiness(): bool;
 
+    public function isSelfEmployed(): bool;
+
     public function applicantType(): ApplicantType;
 
     public function contactFirstName(): ?string;

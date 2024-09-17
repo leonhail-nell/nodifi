@@ -2,8 +2,12 @@
 
 namespace App\Events\Application;
 
+use Illuminate\Foundation\Events\Dispatchable;
+
 class Created
 {
+    use Dispatchable;
+
     public $application;
 
     public $eventName;

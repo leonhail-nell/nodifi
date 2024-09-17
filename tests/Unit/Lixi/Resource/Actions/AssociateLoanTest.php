@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds;
@@ -36,18 +37,6 @@ it('handles individual applicant', function () {
     expect($traveler->getApplication()->loan)
         ->kind_id->toBe(Kinds\Loan::individual()->value)
         ->finance_for_business_purposes->toBe('No');
-});
-
-it('handles company applicant', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-company-applicant')));
-
-    $this->invokeAction(AssociateLoan::class, $traveler);
-
-    expect($traveler->getApplication()->loan)
-        ->kind_id->toBe(Kinds\Loan::company()->value)
-        ->finance_for_business_purposes->toBe('Yes');
 });
 
 it('handles tick flick application to Sole Trader', function () {
@@ -107,14 +96,13 @@ it('handles each of the loan types when submitting', function (?string $setLoanV
         ->setReferralHub($hub)
         ->setReferralType(Form::myCrmTickFlick());
 
-    $associateLoan = new AssociateLoan(Request::create('', 'POST', [
+    $this->invokeAction(AssociateLoan::class, $traveler, [
         'referralHubId' => $hub->id,
         'referralTypeId' => 1,
         'loans' => [
             'loanType' => $setLoanValue,
         ],
-    ]));
-    $associateLoan($traveler, fn () => null);
+    ]);
 
     expect($traveler->getApplication()->loan)
         ->kind_id->toBe(Kinds\Loan::individual()->value)
@@ -123,10 +111,128 @@ it('handles each of the loan types when submitting', function (?string $setLoanV
 
     $this->invokeAction(AssociateLoan::class, $traveler);
 })->with([
-    'Commercial Asset' => ['CommercialAsset', 'Yes', 'Asset Finance'],
-    'Consumer Asset' => ['ConsumerAsset', 'No', 'Asset Finance'],
-    'Business Funding' => ['BusinessFunding', 'Yes',  'Unsecured'],
-    'Personal Loan' => ['PersonalLoan', 'No', 'Unsecured'],
-    'Novated Lease' => ['NovatedLease', 'No', 'Novated Lease'],
+    'Commercial Asset' => ['Commercial Asset', 'Yes', 'Asset Finance'],
+    'Consumer Asset' => ['Consumer Asset', 'No', 'Asset Finance'],
+    'Business Funding' => ['Business Funding', 'Yes',  'Unsecured'],
+    'Personal Loan' => ['Personal Loan', 'No', 'Unsecured'],
+    'Novated Lease' => ['Novated Lease', 'No', 'Novated Lease'],
     'Handles Null' => [null, 'No', 'Asset Finance'],
+]);
+
+it('correctly sets loan kind based on applicants', function (
+    array $application,
+    ReferralHubLoanType $loanType,
+    string $loanKind,
+) {
+    $traveler = LixiTraveler::make()
+        ->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make([
+            'Package' => [
+                'Content' => [
+                    'Application' => $application,
+                ],
+            ],
+        ]));
+
+    $this->invokeAction(AssociateLoan::class, $traveler, [
+        'loans' => [
+            'loanType' => $loanType->value,
+        ],
+    ]);
+
+    expect($traveler->getApplication()->loan)->kind_id->toBe($loanKind);
+})->with([
+    'Trust Applicant' => [
+        [
+            'TrustApplicant' => [
+                [
+                    '@BusinessName' => 'Some kind of trust',
+                ],
+            ],
+        ],
+        ReferralHubLoanType::CommercialAsset,
+        fn () => Kinds\Loan::trust()->value,
+    ],
+    'Partnership' => [
+        [
+            'CompanyApplicant' => [
+                [
+                    '@BusinessName' => 'A Beautiful Partnership',
+                    '@BusinessStructure' => 'Partnership',
+                ],
+            ],
+        ],
+        ReferralHubLoanType::BusinessFunding,
+        fn () => Kinds\Loan::partnership()->value,
+    ],
+    'Sole Trader' => [
+        [
+            'CompanyApplicant' => [
+                [
+                    '@BusinessName' => 'I Work For Myself',
+                    '@BusinessStructure' => 'Sole Trader',
+                ],
+            ],
+        ],
+        ReferralHubLoanType::CommercialAsset,
+        fn () => Kinds\Loan::soleTrader()->value,
+    ],
+    'Company' => [
+        [
+            'CompanyApplicant' => [
+                [
+                    '@BusinessName' => 'Some Incorporated Company',
+                    '@BusinessStructure' => 'Company',
+                ],
+            ],
+        ],
+        ReferralHubLoanType::BusinessFunding,
+        fn () => Kinds\Loan::company()->value,
+    ],
+    'Unstructured Company' => [
+        [
+            'CompanyApplicant' => [
+                [
+                    '@BusinessName' => 'Some Unstructured Company',
+                ],
+            ],
+        ],
+        ReferralHubLoanType::CommercialAsset,
+        fn () => Kinds\Loan::company()->value,
+    ],
+    'Individual' => [
+        [
+            'PersonApplicant' => [
+                [
+                    'PersonName' => [
+                        '@FirstName' => 'Test',
+                        '@Surname' => 'Applicant',
+                    ],
+                ],
+            ],
+        ],
+        ReferralHubLoanType::ConsumerAsset,
+        fn () => Kinds\Loan::individual()->value,
+    ],
+    'Joint' => [
+        [
+            'PersonApplicant' => [
+                [
+                    'PersonName' => [
+                        '@FirstName' => 'First',
+                        '@Surname' => 'Applicant',
+                    ],
+                ],
+                [
+                    'PersonName' => [
+                        '@FirstName' => 'Second',
+                        '@Surname' => 'Applicant',
+                    ],
+                ],
+            ],
+        ],
+        ReferralHubLoanType::ConsumerAsset,
+        fn () => Kinds\Loan::individual()->value,
+    ],
 ]);

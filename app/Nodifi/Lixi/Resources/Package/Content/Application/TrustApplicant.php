@@ -176,6 +176,11 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
         return true;
     }
 
+    public function isSelfEmployed(): bool
+    {
+        return false;
+    }
+
     public function applicantType(): ApplicantType
     {
         return $this->applicantType;

@@ -7,6 +7,7 @@ use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
+use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
@@ -24,6 +25,8 @@ use Laravel\Passport\Passport;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\assertDatabaseCount;
 
 uses(
     TenantedTestCase::class,
@@ -259,7 +262,7 @@ it('creates an empty people record if no person applicant resources exist', func
         Arr::forget($fixture, 'Package.Content.Application.PersonApplicant');
     });
 
-    $response = $this
+    $this
         ->postJson(route('run-service', 'lixi-transaction'), [
             'lixi' => $fixture,
             'groups' => [
@@ -269,20 +272,13 @@ it('creates an empty people record if no person applicant resources exist', func
                 'id' => $actor->getKey(),
             ],
         ])
-        ->assertCreated();
+        ->assertJsonValidationErrors([
+            'lixi.Package.Content.Application.Applicant' => 'Unable to determine loan applicant from package content.',
+        ]);
 
-    $application = Application::query()
-        ->with('people', 'calculation')
-        ->firstWhere('guid', $response->json('application.guid'));
-
-    // Ensure the default people record is created
-    expect($application->people->count())->toBe(1);
-
-    tap($application->people->first(), function (Person $person) use ($application) {
-        EnumAssertions::assertSameEnum(ApplicationType::consumerIndividual(), $application->calculation->application_type);
-        expect($application->calculation->primary_applicant_id)->toBe($person->getKey());
-        expect($application->calculation->primary_applicant_type)->toBe('people');
-    });
+    assertDatabaseCount(Application::class, 0);
+    assertDatabaseCount(Lead::class, 0);
+    assertDatabaseCount(Loan::class, 0);
 });
 
 it('creates an application resource for a valid package', function () {
@@ -656,7 +652,7 @@ it('requires one of loan writer or introducer', function () {
     Event::assertNotDispatched(Created::class);
 });
 
-it('requires a valid person applicant is specified', function (callable $destructor) {
+it('requires a valid person applicant is specified', function (callable $destructor, string $errorKey) {
     Storage::fake();
     Event::fake(TriggeredService::class);
 
@@ -689,15 +685,13 @@ it('requires a valid person applicant is specified', function (callable $destruc
                 'id' => $actor->getKey(),
             ],
         ])
-        ->assertJsonValidationErrors([
-            'lixi.Package.Content.Application.PersonApplicant',
-        ]);
+        ->assertJsonValidationErrors($errorKey);
 
     $this->assertDatabaseCount('application_user', 0);
     $this->assertDatabaseCount(Application::class, 0);
 })->with('missingPersonApplicantLeadDetailsProvider');
 
-it('requires a valid company applicant is specified', function (callable $destructor) {
+it('requires a valid company applicant is specified', function (callable $destructor, string $errorKey) {
     Storage::fake();
     Event::fake(TriggeredService::class);
 
@@ -733,10 +727,7 @@ it('requires a valid company applicant is specified', function (callable $destru
                 'id' => $actor->getKey(),
             ],
         ])
-        ->tap(fn ($r) => ray($r->json()))
-        ->assertJsonValidationErrors([
-            'lixi.Package.Content.Application.CompanyApplicant',
-        ]);
+        ->assertJsonValidationErrors($errorKey);
 
     $this->assertDatabaseCount('application_user', 0);
     $this->assertDatabaseCount(Application::class, 0);
@@ -991,18 +982,21 @@ dataset('missingPersonApplicantLeadDetailsProvider', function () {
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.PersonApplicant', []);
         }),
+        'lixi.Package.Content.Application.Applicant',
     ];
 
     yield 'No person name' => [
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.PersonName', null);
         }),
+        'lixi.Package.Content.Application.PersonApplicant',
     ];
 
     yield 'No person contact' => [
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact', null);
         }),
+        'lixi.Package.Content.Application.PersonApplicant',
     ];
 
     yield 'No person contact details' => [
@@ -1011,6 +1005,7 @@ dataset('missingPersonApplicantLeadDetailsProvider', function () {
             Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.Mobile', null);
             Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.Contact.HomePhone', null);
         }),
+        'lixi.Package.Content.Application.PersonApplicant',
     ];
 
     yield 'Invalid person contact details' => [
@@ -1027,6 +1022,7 @@ dataset('missingPersonApplicantLeadDetailsProvider', function () {
                 '@Number' => '049876543',
             ]);
         }),
+        'lixi.Package.Content.Application.PersonApplicant',
     ];
 
     // 🌶️ but first and last name should each be at least two non-space characters
@@ -1035,6 +1031,7 @@ dataset('missingPersonApplicantLeadDetailsProvider', function () {
             Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.PersonName.@FirstName', ' A ');
             Arr::set($lixi, 'Package.Content.Application.PersonApplicant.0.PersonName.@Surname', ' B ');
         }),
+        'lixi.Package.Content.Application.PersonApplicant',
     ];
 });
 
@@ -1043,18 +1040,21 @@ dataset('missingCompanyApplicantLeadDetailsProvider', function () {
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant', []);
         }),
+        'lixi.Package.Content.Application.Applicant',
     ];
 
     yield 'No company contact' => [
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact', null);
         }),
+        'lixi.Package.Content.Application.CompanyApplicant',
     ];
 
     yield 'No company contact person' => [
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.ContactPerson', null);
         }),
+        'lixi.Package.Content.Application.CompanyApplicant',
     ];
 
     yield 'No contact details' => [
@@ -1063,6 +1063,7 @@ dataset('missingCompanyApplicantLeadDetailsProvider', function () {
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.OfficeMobile', null);
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.OfficePhone', null);
         }),
+        'lixi.Package.Content.Application.CompanyApplicant',
     ];
 
     yield 'Invalid person contact details' => [
@@ -1075,6 +1076,7 @@ dataset('missingCompanyApplicantLeadDetailsProvider', function () {
                 '@Number' => '049876543',
             ]);
         }),
+        'lixi.Package.Content.Application.CompanyApplicant',
     ];
 
     // 🌶️ but first and last name should each be at least two non-space characters
@@ -1083,6 +1085,7 @@ dataset('missingCompanyApplicantLeadDetailsProvider', function () {
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.ContactPerson.@FirstName', ' A ');
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.ContactPerson.@Surname', ' A ');
         }),
+        'lixi.Package.Content.Application.CompanyApplicant',
     ];
 });
 

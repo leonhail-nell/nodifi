@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lixi;
+declare(strict_types=1);
 
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\Resources\Package;
@@ -18,40 +18,18 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset\Encumbrance;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Aggregator;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\LoanWriter;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use App\Nodifi\Lixi\Resources\Types\Address;
+use Illuminate\Support\Arr;
 use Illuminate\Testing\Assert;
+use Illuminate\Validation\ValidationException;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group Lixi
- */
-class LixiPackageTest extends TestCase
-{
-    use HasPayloads;
+uses(TestCase::class, HasPayloads::class)->group('Lixi');
 
-    public static function lixiPackageProvider(): iterable
-    {
-        yield '2521439' => ['lixi/package/mycrm-2521439'];
-
-        yield '2521440' => ['lixi/package/mycrm-2521440'];
-
-        yield '2521447' => ['lixi/package/mycrm-2521447'];
-
-        yield '2521456' => ['lixi/package/mycrm-2521456'];
-
-        yield '2521457' => ['lixi/package/mycrm-2521457'];
-
-        yield 'null related person' => ['lixi/package/mycrm-undefined-offset'];
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider lixiPackageProvider
-     */
-    public function it_can_load_a_lixi_package_into_data_transfer_objects(string $package): void
-    {
+describe(LixiPackage::class, function () {
+    it('can load a lixi package into data transfer objects', function (string $package) {
         $payload = $this->fixture($package);
 
         $package = new LixiPackage($payload);
@@ -64,11 +42,9 @@ class LixiPackageTest extends TestCase
         if (! empty($package->attachments())) {
             $this->assertContainsOnlyInstancesOf(Attachment::class, $package->attachments());
         }
-    }
+    })->with('lixiPackageProvider');
 
-    /** @test */
-    public function it_identifies_all_reference_types(): void
-    {
+    it('identifies all reference types', function () {
         $payload = $this->fixture('lixi/package/mycrm-2521439');
 
         $package = new LixiPackage($payload);
@@ -112,11 +88,9 @@ class LixiPackageTest extends TestCase
             'Aggregator_2' => ['path' => 'application.salesChannel.aggregator'],
             'Family_4337445' => ['path' => 'application.salesChannel.loanWriter'],
         ], $package->references());
-    }
+    });
 
-    /** @test */
-    public function it_can_fetch_a_resource_by_unique_reference(): void
-    {
+    it('can fetch a resource by unique reference', function () {
         tap(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')), function (LixiPackage $package) {
             $this->assertInstanceOf(Address::class, $package->resource('Address_3421327'));
             $this->assertInstanceOf(CompanyApplicant::class, $package->resource('Family_238131'));
@@ -131,20 +105,16 @@ class LixiPackageTest extends TestCase
             $this->assertInstanceOf(Aggregator::class, $package->resource('Aggregator_2'));
             $this->assertInstanceOf(LoanWriter::class, $package->resource('Family_4337445'));
         });
-    }
+    });
 
-    /** @test */
-    public function it_handles_a_null_resource_reference(): void
-    {
+    it('handles a null resource reference', function () {
         tap(new LixiPackage($this->fixture('lixi/package/mycrm-2521439')), function (LixiPackage $package) {
             $this->assertNull($package->resource(null));
             $this->assertNull($package->resource('does not exist'));
         });
-    }
+    });
 
-    /** @test */
-    public function it_determines_if_a_package_key_exists(): void
-    {
+    it('determines if a package key exists', function () {
         $package = LixiPackage::make([
             'Package' => [
                 'Content' => [
@@ -168,5 +138,34 @@ class LixiPackageTest extends TestCase
 
         $this->assertTrue($package->has('content.application.uniqueID'));
         $this->assertTrue($package->has('content.application.personApplicant'));
-    }
-}
+    });
+
+    /**
+     * @param  class-string<\App\Nodifi\Lixi\Resources\Contracts\Applicant>  $applicantType
+     */
+    it('determines the correct applicant', function (string $fixture, string $applicantType, string $identifier) {
+        expect(new LixiPackage($this->fixture($fixture)))
+            ->applicant()->toBeInstanceOf($applicantType)
+            ->applicant()->uniqueID->toBe($identifier);
+    })->with([
+        '2521439 - Company' => ['lixi/package/engagement-8126-asset-finance', CompanyApplicant::class, 'Family_176273'],
+        '2521440 - Person' => ['lixi/package/mycrm-2521440', PersonApplicant::class, 'Family_5163095'],
+        '4996 - Trust' => ['lixi/package/engagement-4996-asset-finance', TrustApplicant::class, 'Family_372548'],
+    ]);
+
+    it('handles a package without a primary applicant', function () {
+        $fixture = $this->fixture('lixi/package/engagement-8126-asset-finance');
+        Arr::forget($fixture, 'Package.Content.Application.CompanyApplicant');
+
+        (new LixiPackage($fixture))->applicant();
+    })->throws(ValidationException::class, 'Unable to determine loan applicant from package content.');
+});
+
+dataset('lixiPackageProvider', [
+    '2521439' => ['lixi/package/mycrm-2521439'],
+    '2521440' => ['lixi/package/mycrm-2521440'],
+    '2521447' => ['lixi/package/mycrm-2521447'],
+    '2521456' => ['lixi/package/mycrm-2521456'],
+    '2521457' => ['lixi/package/mycrm-2521457'],
+    'null related person' => ['lixi/package/mycrm-undefined-offset'],
+]);

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Actions;
 
-use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 class AssociatePersonApplicants extends LixiAction
 {
@@ -28,9 +28,14 @@ class AssociatePersonApplicants extends LixiAction
                     ))->getKey()
                 );
 
-                $this->associatePersonParts($person, [
-                    'priority' => $key + 1,
-                ], $this->applicantKind($key));
+                if ($kind = $this->applicantKind($key)) {
+                    AddApplicationPart::make($this->getApplication())
+                        ->add($person)
+                        ->toLoan()
+                        ->as($kind)
+                        ->withPriority($key + 1)
+                        ->save();
+                }
             });
     }
 
@@ -62,24 +67,12 @@ class AssociatePersonApplicants extends LixiAction
         return $this->getApplication()->people()->create($attributes);
     }
 
-    private function associatePersonParts(Person $person, array $partAttributes, ?PartKind $kind): void
-    {
-        tap($person->parentParts()->make($partAttributes), function (Part $part) use ($kind) {
-            $part->application()->associate($this->getApplication());
-            $part->kind()->associate($kind?->value);
-            $part->parent()->associate($this->getApplication()->loan);
-            $part->save();
-        });
-    }
-
     private function applicantKind(int $key): ?PartKind
     {
-        switch (true) {
-            case $key === 0: return PartKind::applicant();
-
-            case $key === 1: return PartKind::nonBorrowingSpouse();
-
-            default: return null;
-        }
+        return match (true) {
+            $key === 0 => PartKind::applicant(),
+            $key === 1 => PartKind::nonBorrowingSpouse(),
+            default => null
+        };
     }
 }

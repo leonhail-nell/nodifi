@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Nodifi\Lixi;
 
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer;
+use Illuminate\Validation\ValidationException;
 use RecursiveArrayIterator;
 use RecursiveIteratorIterator;
 
@@ -33,6 +35,20 @@ class LixiPackage
     public function application(): Application
     {
         return $this->package->content->application;
+    }
+
+    /**
+     * @throws \InvalidArgumentException If we are unable to identify a primary applicant
+     */
+    public function applicant(): Applicant
+    {
+        return collect(array_merge(
+            $this->application()->personApplicant ?: [],
+            $this->application()->companyApplicant ?: [],
+            $this->application()->trustApplicant ?: [],
+        ))->first() ?: throw ValidationException::withMessages([
+            'lixi.Package.Content.Application.Applicant' => 'Unable to determine loan applicant from package content.',
+        ]);
     }
 
     /**

@@ -5,47 +5,102 @@ declare(strict_types=1);
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Enums\YesNo;
 use App\Models\Application\Loan as ApplicationLoan;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 
 class AssociateLoan extends LixiAction
 {
+    protected ?ReferralHubLoanType $loanType;
+
     public function execute(): void
     {
-        $isCompanyApplicant = isset($this->getPackage()->application()->companyApplicant);
-
-        $loanType = ReferralHubLoanType::tryFromName($this->request->input('loans.loanType') ?: '');
+        $this->loanType = $this->request->enum('loans.loanType', ReferralHubLoanType::class);
 
         $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
-            'kind_id' => $this->request->input('loans.kind') ?: ($isCompanyApplicant ? Loan::company() : Loan::individual())->value,
-            'loan_type' => $this->getLoanType($loanType)->value,
+            'kind_id' => $this->getLoanKind(),
+            'loan_type' => $this->getLoanType()->value,
             'lead_purpose' => $this->request->input('loans.product'),
-            'finance_for_business_purposes' => $this->isFinanceForBusinessPurposes($isCompanyApplicant, $loanType) ? 'Yes' : 'No',
+            'finance_for_business_purposes' => (YesNo::fromBooleanValue($this->isFinanceForBusinessPurposes()) ?: YesNo::No)->value,
         ]));
     }
 
-    protected function isFinanceForBusinessPurposes(bool $isCompanyApplicant, ?ReferralHubLoanType $loanType): bool
+    protected function isFinanceForBusinessPurposes(): bool
     {
-        if ($isCompanyApplicant) {
+        if ($this->getPackage()->applicant()->isBusiness()) {
             return true;
         }
 
-        if ($this->getReferralHub()?->trigger_assister_submission
-            && $this->request->filled('referralTypeId')
+        if ($this->getReferralHub()?->trigger_assister_submission &&
+            $this->request->filled('referralTypeId')
         ) {
             return true;
         }
 
-        return $loanType?->isFinanceForBusiness() ?: false;
+        return $this->loanType?->isFinanceForBusiness() ?: false;
     }
 
-    protected function getLoanType(?ReferralHubLoanType $loanType): LoanType
+    protected function getLoanType(): LoanType
     {
         return match (true) {
-            filled($loanType?->toLoanType()) => $loanType->toLoanType(),
+            filled($this->loanType) => $this->loanType->toLoanType(),
             $this->request->filled('loans.type') => LoanType::from($this->request->input('loans.type')),
             default => LoanType::assetFinance(),
         };
+    }
+
+    private function getLoanKind(): string
+    {
+        if ($this->request->has('loans.kind')) {
+            return $this->request->input('loans.kind');
+        }
+
+        if ($this->loanType?->isFinanceForBusiness() === true) {
+            $applicant = $this->getPackage()->applicant();
+
+            if ($applicant instanceof TrustApplicant) {
+                return (string) Loan::trust()->value;
+            }
+
+            if ($applicant instanceof CompanyApplicant) {
+                return (string) match (true) {
+                    $applicant->businessStructure?->isPartnership() => Loan::partnership()->value,
+                    $applicant->businessStructure?->isSoleTrader() => Loan::soleTrader()->value,
+                    default => Loan::company()->value,
+                };
+            }
+
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant $applicant */
+            if ($this->isSoleTrader($applicant)) {
+                return (string) Loan::soleTrader()->value;
+            }
+        }
+
+        return (string) Loan::individual()->value;
+    }
+
+    private function isSoleTrader(PersonApplicant $applicant): bool
+    {
+        if (! $applicant->isSelfEmployed()) {
+            return false;
+        }
+
+        if (is_null($employment = $applicant->primaryEmployment())) {
+            return false;
+        }
+
+        if ($employment instanceof NotEmployed) {
+            return false;
+        }
+
+        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany $employer */
+        $employer = $this->getRelatedEntity($employment->x_Employer);
+
+        return $employer->businessStructure?->isSoleTrader() ?: false;
     }
 }

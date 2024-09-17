@@ -116,7 +116,9 @@ class SelfEmployed extends LixiDataTransferObject
                 'kind_id' => IncomeKind::selfEmployed()->value,
                 'employment_job_status' => EmploymentJobStatus::selfEmployedSoleTrader()->value,
                 'income_period' => Frequency::annual()->value,
-                'nature_of_business' => $this->business->industry,
+                // MyCRM maps the self-employed entitiy name in the business industry field. This will change
+                // in the future when MyCRM sends a RelatedCompany record that corresponds with x_Employer.
+                'business_name' => $this->business->industry,
             ]))
             ->toArray();
     }

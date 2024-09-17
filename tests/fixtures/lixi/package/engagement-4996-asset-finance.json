@@ -1,0 +1,382 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "Engagement-4669-AssetFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-4669-AssetFinance",
+        "Address": [
+          {
+            "@AustralianPostCode": "3181",
+            "@AustralianState": "VIC",
+            "@City": "Prahran",
+            "@Country": "AU",
+            "@Latitude": -37.8552783,
+            "@Longitude": 145.0079824,
+            "@Suburb": "Prahran",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605279",
+            "Standard": {
+              "@StreetNumber": "14"
+            }
+          },
+          {
+            "@AustralianPostCode": "3121",
+            "@AustralianState": "VIC",
+            "@City": "Cremorne",
+            "@Country": "AU",
+            "@Latitude": -37.82564,
+            "@Longitude": 144.991233,
+            "@Suburb": "Cremorne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605280",
+            "Standard": {
+              "@StreetNumber": "9-11"
+            }
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "LoanDetails": [
+          {
+            "@AmountRequested": 444.0,
+            "@LoanType": "Term Loan",
+            "@LVR": 0.0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [
+                {
+                  "@Frequency": "Monthly"
+                }
+              ]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "4669",
+          "@IsBridgingFinance": "No"
+        },
+        "RelatedCompany": [
+          {
+            "@ABN": "91 102 482 146",
+            "@ACN": "102 482 146",
+            "@BusinessName": "CXXXXXXXXXXXXXXXXXd",
+            "@CompanyName": "CXXXXXXXXXXXXXXXXXd",
+            "@UniqueID": "Family_370228",
+            "Contact": {
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          },
+          {
+            "@ABN": "71 097 012 532",
+            "@ACN": "097 012 532",
+            "@BusinessName": "EXXXXXXXXXXXXXXXXXd",
+            "@CompanyName": "EXXXXXXXXXXXXXXXXXd",
+            "@UniqueID": "Family_370232",
+            "Contact": {
+              "OfficePhone": {
+                "@Number": ""
+              }
+            },
+            "Shareholder": [
+              {
+                "@PercentOwned": 22.0,
+                "@x_Shareholder": "Family_9501643"
+              },
+              {
+                "@PercentOwned": 14.0,
+                "@x_Shareholder": "Family_370228"
+              },
+              {
+                "@PercentOwned": 21.0,
+                "@x_Shareholder": "Family_371181"
+              }
+            ]
+          },
+          {
+            "@BusinessName": "TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXD",
+            "@CompanyName": "TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXD",
+            "@UniqueID": "Family_371181",
+            "Contact": {
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          },
+          {
+            "@BusinessName": "BXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX8",
+            "@CompanyName": "BXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX8",
+            "@UniqueID": "Family_372701",
+            "Beneficiary": [
+              {
+                "@Percentage": 0.0,
+                "@x_Beneficiary": "Family_9435275"
+              }
+            ],
+            "Contact": {
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          },
+          {
+            "@BusinessName": "CXXXXXXXXXXXXXXXXXXXXXXXXXXXXXD",
+            "@CompanyName": "CXXXXXXXXXXXXXXXXXXXXXXXXXXXXXD",
+            "@UniqueID": "Family_372874",
+            "Contact": {
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          }
+        ],
+        "RelatedPerson": [
+          {
+            "@UniqueID": "Family_2743296",
+            "Contact": {
+              "@Email": "aXXXXXXXXXXe@oXXXXXX.XXm",
+              "Mobile": {
+                "@Number": "+61455555555"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Amy",
+              "@Surname": "AXXXXn"
+            }
+          },
+          {
+            "@UniqueID": "Family_8311717",
+            "Contact": {
+              "@Email": "aXXXXXXXXXXXXXa@oXXXXXX.XXm",
+              "Mobile": {
+                "@Number": "+61455555555"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Abigail",
+              "@Surname": "AXXXi"
+            }
+          },
+          {
+            "@UniqueID": "Family_8583472",
+            "Contact": {
+              "@Email": "aXXXXXd@mXXXXXXXXXXX.XXm",
+              "Mobile": {
+                "@Number": "+61455555555"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Awais",
+              "@Surname": "AXXXd"
+            }
+          },
+          {
+            "@UniqueID": "Family_9413327",
+            "Contact": {
+              "@Email": "jXXXXXXp@lXXX.XXm",
+              "Mobile": {
+                "@Number": "+61455555555"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "James",
+              "@Surname": "JXXXXp"
+            }
+          },
+          {
+            "@UniqueID": "Family_9435275",
+            "Contact": {
+              "@Email": "bXXXXXXXXXXXX1@gXXXX.XXm",
+              "Mobile": {
+                "@Number": "+61455555555"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Bethany",
+              "@Surname": "BXXXXt"
+            }
+          },
+          {
+            "@UniqueID": "Family_9446750",
+            "Contact": {
+              "@Email": "aXXXXr@aXXXX.Xu",
+              "Mobile": {
+                "@Number": "+61455555555"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Arthur",
+              "@Surname": "AXXXd"
+            }
+          },
+          {
+            "@UniqueID": "Family_9467202",
+            "Contact": {
+              "@Email": "AXXXXXXX7@gXXXX.XXm",
+              "Mobile": {
+                "@Number": "+61455555555"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Audrey",
+              "@Surname": "AXXXXXXn"
+            }
+          },
+          {
+            "@UniqueID": "Family_9501643",
+            "Contact": {
+              "@Email": "sXXXXXXXXXXXn@gXXXX.XXm",
+              "Mobile": {
+                "@Number": "+61455555555"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Khin",
+              "@Surname": "KXXXXg"
+            }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "517192",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "customerservice@loanmarket.com.au",
+              "@x_Address": "Address_807535",
+              "OfficePhone": {
+                "@Number": "1800 763 486 (free call)"
+              }
+            }
+          },
+          "Company": {
+            "@ABN": "63605295234",
+            "@CompanyName": "Entourage Finance Pty Ltd",
+            "@LicenceNumber": "475676"
+          },
+          "LoanWriter": {
+            "@FirstName": "Damien",
+            "@NameTitle": "Mr",
+            "@Surname": "RXXXXXXe",
+            "@UniqueID": "Family_2435409",
+            "Contact": {
+              "@Email": "damien@entourage.com.au",
+              "@x_Address": "Address_3605279",
+              "Fax": {
+                "@Number": ""
+              },
+              "Mobile": {
+                "@Number": "0421555555"
+              },
+              "OfficePhone": {
+                "@Number": "0555555551"
+              }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        },
+        "TrustApplicant": [
+          {
+            "@ApplicantType": "Guarantor",
+            "@NumberOfBeneficiaries": 3,
+            "@NumberOfTrustees": 2,
+            "@TrustName": "AXXXXXXXXXXXXXXXXXXt",
+            "@UniqueID": "Family_372548",
+            "Beneficiary": [
+              {
+                "@Percentage": 10.0,
+                "@x_Beneficiary": "Family_9446750"
+              },
+              {
+                "@Percentage": 13.0,
+                "@x_Beneficiary": "Family_370232"
+              },
+              {
+                "@Percentage": 12.0,
+                "@x_Beneficiary": "Family_372701"
+              }
+            ],
+            "Contact": {
+              "OfficeMobile": {
+                "@Number": ""
+              },
+              "OfficePhone": {
+                "@Number": ""
+              }
+            },
+            "Settlor": [
+              {
+                "@x_Settlor": "Family_2743296"
+              }
+            ],
+            "Trustee": [
+              {
+                "@x_Trustee": "Family_8583472"
+              },
+              {
+                "@x_Trustee": "Family_372874"
+              }
+            ]
+          }
+        ]
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Publisher": {},
+    "Recipient": [{}],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.73"
+    }
+  }
+}

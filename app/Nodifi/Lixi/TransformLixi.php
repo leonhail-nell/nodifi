@@ -27,6 +27,7 @@ use App\Nodifi\Lixi\Actions\AssociatesCalculation;
 use App\Nodifi\Lixi\Actions\AssociateTrustApplicants;
 use App\Nodifi\Lixi\Actions\BroadcastsCreation;
 use App\Nodifi\Lixi\Actions\CreateApplication;
+use App\Nodifi\Lixi\Actions\HydrateRoleTree;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;
 
@@ -59,6 +60,7 @@ class TransformLixi
                 AssociatePersonApplicants::class,
                 AssociateCompanyApplicants::class,
                 AssociateDefaultPerson::class,
+                HydrateRoleTree::class,
                 AssociateTrustApplicants::class,
                 AssociateNonRealEstateAssets::class,
                 AssociateRealEstateAssets::class,
