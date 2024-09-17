@@ -7,8 +7,8 @@ use App\AccountSettings\Integrations\CredentialsAdapters\DefaultCredentialsAdapt
 use App\AccountSettings\Integrations\CredentialsAdapters\WisrCredentialsAdapter;
 use App\Lenders\Credentials\Credentials;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
+use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Lenders\Integrations\SimpleKyc\Credentials\SimpleKyc;
-use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Lenders\Integrations\Wisr\Credentials\Wisr;
 use App\Models\Application\ConnectorType;
 use Tests\TenantedTestCase;
@@ -30,7 +30,7 @@ it('resolves the wisr adapter', function () {
 });
 
 it('resolves the default adapter for a connector type', function () {
-    expect($this->action->__invoke(SocietyOne::class))->toBeInstanceOf(DefaultCredentialsAdapter::class);
+    expect($this->action->__invoke(NowFinance::class))->toBeInstanceOf(DefaultCredentialsAdapter::class);
 });
 
 it('fails when the adapter could not be resolved', function () {

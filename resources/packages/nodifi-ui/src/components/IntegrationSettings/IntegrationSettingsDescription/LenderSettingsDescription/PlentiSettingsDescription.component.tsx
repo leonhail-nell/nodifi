@@ -1,15 +1,22 @@
 import { Box, Stack, Typography } from '@mui/material';
 
-export const PlentiSettingsDescription = () => {
+export const PlentiSettingsDescription = ({ isSecured }: { isSecured?: boolean }) => {
   return (
-    <Stack spacing={1}>
+    <Stack spacing={2}>
       <Box>
-        <Typography variant={'body2'}>Email your Plenti Asset BDM's</Typography>
+        <Typography fontWeight="fontWeightBold">
+          Email your Plenti {isSecured ? 'Asset' : 'Personal Loan'} BDMs
+        </Typography>
         <Typography>Your BDMs will be able to provide you with your associated Partner ID.</Typography>
       </Box>
-      <Stack paddingX={2} spacing={2} sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}>
+      <Stack
+        marginX={1}
+        paddingX={2}
+        spacing={2}
+        sx={(theme) => ({ borderLeft: 3, borderColor: theme.palette.grey[300] })}
+      >
         <Box>
-          <Typography variant={'body2'}>Example Email:</Typography>
+          <Typography fontWeight="fontWeightBold">Example Email:</Typography>
           <Typography>Hi [BDM Name]</Typography>
         </Box>
         <Box>

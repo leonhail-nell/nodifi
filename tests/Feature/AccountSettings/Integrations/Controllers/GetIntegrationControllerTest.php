@@ -44,24 +44,21 @@ it('returns integration data for a user and connector type', function () {
             'isLenderIntegration' => true,
             'fields' => [
                 [
-                    'type' => 'Password',
-                    'label' => 'Aggregator Id',
-                    'name' => 'aggregator-id',
-                    'value' => '',
-                    'options' => [],
-                ],
-                [
-                    'type' => 'Password',
-                    'label' => 'Broker Id',
+                    'type' => 'Text',
+                    'label' => 'Broker ID',
                     'name' => 'broker-id',
-                    'value' => '',
+                    'options' => [],
+                ],
+                [
+                    'type' => 'Text',
+                    'label' => 'Aggregator ID',
+                    'name' => 'aggregator-id',
                     'options' => [],
                 ],
                 [
                     'type' => 'Password',
-                    'label' => 'Api Key',
+                    'label' => 'API Key',
                     'name' => 'api-key',
-                    'value' => '',
                     'options' => [],
                 ],
             ],

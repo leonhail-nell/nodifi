@@ -1,15 +1,22 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Link, Stack, Typography } from '@mui/material';
 
 export const SocietyOneSettingsDescription = () => {
   return (
-    <Stack spacing={1}>
+    <Stack spacing={2}>
       <Box>
-        <Typography variant={'body2'}>Send an email to Joanne Nguyen</Typography>
-        <Typography>joanne.nguyen@moneyme.com.au</Typography>
+        <Typography fontWeight="fontWeightBold">Send an email to Joanne Nguyen</Typography>
+        <Typography>
+          <Link href="mailto:joanne.nguyen@moneyme.com.au">joanne.nguyen@moneyme.com.au</Link>
+        </Typography>
       </Box>
-      <Stack paddingX={2} spacing={2} sx={(theme) => ({ borderLeft: 2, borderColor: theme.palette.grey[300] })}>
+      <Stack
+        marginX={1}
+        paddingX={2}
+        spacing={2}
+        sx={(theme) => ({ borderLeft: 3, borderColor: theme.palette.grey[300] })}
+      >
         <Box>
-          <Typography variant={'body2'}>Example Email:</Typography>
+          <Typography fontWeight="fontWeightBold">Example Email:</Typography>
           <Typography>Hi Joanne,</Typography>
         </Box>
         <Box>

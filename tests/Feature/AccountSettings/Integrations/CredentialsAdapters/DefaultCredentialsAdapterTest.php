@@ -18,14 +18,14 @@ beforeEach(function () {
 it("can resolve the fields of a connector type by looking at the credential's validation meta", function (ConnectorTypeSlug $connectorType, array $expected) {
     $fields = $this->adapter->toFields(ConnectorType::firstWhere('slug', $connectorType));
 
-    expect(collect($fields)->toArray())->toEqualCanonicalizing($expected);
+    expect(collect($fields)->toArray())->toEqual($expected);
 })->with([
     'Finance One' => [
         ConnectorTypeSlug::FinanceOne,
         [
             [
                 'type' => 'Password',
-                'label' => 'Broker Id',
+                'label' => 'Broker ID',
                 'name' => 'broker-id',
                 'value' => '',
                 'options' => [],
@@ -46,7 +46,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
         [
             [
                 'type' => 'Password',
-                'label' => 'Aggregator Id',
+                'label' => 'Aggregator ID',
                 'name' => 'aggregator-id',
                 'value' => '',
                 'options' => [],
@@ -54,7 +54,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
             ],
             [
                 'type' => 'Password',
-                'label' => 'Broker Id',
+                'label' => 'Broker ID',
                 'name' => 'broker-id',
                 'value' => '',
                 'options' => [],
@@ -62,7 +62,7 @@ it("can resolve the fields of a connector type by looking at the credential's va
             ],
             [
                 'type' => 'Password',
-                'label' => 'Api Key',
+                'label' => 'API Key',
                 'name' => 'api-key',
                 'value' => '',
                 'options' => [],

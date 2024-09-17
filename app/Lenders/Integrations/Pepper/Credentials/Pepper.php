@@ -29,8 +29,8 @@ class Pepper extends Credentials
     public static function attributes(): array
     {
         return [
-            'loan-writer' => 'loan writer',
-            'merchant' => 'merchant',
+            'loan-writer' => 'Loan Writer Email',
+            'merchant' => 'Merchant ID',
         ];
     }
 

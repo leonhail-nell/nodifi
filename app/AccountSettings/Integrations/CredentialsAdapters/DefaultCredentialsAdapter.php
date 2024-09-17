@@ -20,10 +20,12 @@ readonly class DefaultCredentialsAdapter implements AdaptsCredentials
 
         $fields = call_user_func_array([Credentials::forConnectorType($connectorType), 'fields'], []);
 
+        $attributes = call_user_func_array([Credentials::forConnectorType($connectorType), 'attributes'], []);
+
         return collect($fields)
             ->map(fn (string $field) => new FieldData(
                 type: FieldType::Password,
-                label: Str::of($field)->replace('-', ' ')->title()->toString(),
+                label: $attributes[$field] ?? Str::of($field)->replace('-', ' ')->title()->toString(),
                 name: $field,
                 isSecured: true,
             ))

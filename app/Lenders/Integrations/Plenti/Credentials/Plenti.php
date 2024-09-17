@@ -22,8 +22,8 @@ abstract class Plenti extends Credentials
     public static function attributes(): array
     {
         return [
-            'partner-id' => 'partner ID',
-            'broker-email' => 'broker email',
+            'partner-id' => 'Partner ID',
+            'broker-email' => 'Email',
         ];
     }
 

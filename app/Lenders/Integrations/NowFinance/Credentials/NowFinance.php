@@ -19,7 +19,7 @@ class NowFinance extends Credentials
     public static function attributes(): array
     {
         return [
-            'token-key' => 'token key',
+            'token-key' => 'Token',
         ];
     }
 

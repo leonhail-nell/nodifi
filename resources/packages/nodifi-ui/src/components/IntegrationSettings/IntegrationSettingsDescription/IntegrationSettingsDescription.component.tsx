@@ -27,7 +27,7 @@ export const IntegrationSettingsDescription = ({ connectorTypeSlug }: { connecto
     [EnumsConnectorTypeSlug.MoneyPlace, <MoneyPlaceSettingsDescription />],
     [EnumsConnectorTypeSlug.NowFinance, <NowFinanceSettingsDescription />],
     [EnumsConnectorTypeSlug.Pepper, <PepperSettingsDescription />],
-    [EnumsConnectorTypeSlug.PlentiSecured, <PlentiSettingsDescription />],
+    [EnumsConnectorTypeSlug.PlentiSecured, <PlentiSettingsDescription isSecured />],
     [EnumsConnectorTypeSlug.PlentiUnsecured, <PlentiSettingsDescription />],
     [EnumsConnectorTypeSlug.SimpleKyc, <SimpleKycSettingsDescription />],
     [EnumsConnectorTypeSlug.Westpac, <WestpacSettingsDescription />],

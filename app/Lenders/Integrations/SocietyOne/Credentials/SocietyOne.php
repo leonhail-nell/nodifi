@@ -26,9 +26,9 @@ class SocietyOne extends Credentials
     public static function attributes(): array
     {
         return [
-            'aggregator-id' => 'aggregator ID',
-            'broker-id' => 'broker ID',
-            'api-key' => 'API key',
+            'aggregator-id' => 'Aggregator ID',
+            'broker-id' => 'Broker ID',
+            'api-key' => 'API Key',
         ];
     }
 

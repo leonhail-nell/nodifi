@@ -3,6 +3,7 @@
 namespace App\Lenders\Integrations\Morris\Credentials;
 
 use App\Lenders\Credentials\Credentials;
+use App\Rules\AustralianPhone;
 
 /**
  * @property-read  string  $brokerName
@@ -22,9 +23,9 @@ class Morris extends Credentials
     public static function attributes(): array
     {
         return [
-            'broker-phone' => 'broker phone',
-            'broker-name' => 'broker name',
-            'broker-email' => 'broker email',
+            'broker-phone' => 'Mobile',
+            'broker-name' => 'Full Name',
+            'broker-email' => 'Email',
         ];
     }
 
@@ -37,8 +38,8 @@ class Morris extends Credentials
     {
         return [
             'broker-name' => ['required'],
-            'broker-email' => ['required'],
-            'broker-phone' => ['required'],
+            'broker-email' => ['required', 'email'],
+            'broker-phone' => ['required', new AustralianPhone()],
         ];
     }
 

@@ -9,6 +9,10 @@ use App\AccountSettings\Integrations\CredentialsAdapters\DefaultCredentialsAdapt
 use App\AccountSettings\Integrations\CredentialsAdapters\FinanceOneCredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\Money3CredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\MoneyPlaceCredentialsAdapter;
+use App\AccountSettings\Integrations\CredentialsAdapters\MorrisCredentialsAdapter;
+use App\AccountSettings\Integrations\CredentialsAdapters\PepperCredentialsAdapter;
+use App\AccountSettings\Integrations\CredentialsAdapters\PlentiCredentialsAdapter;
+use App\AccountSettings\Integrations\CredentialsAdapters\SocietyOneCredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\WestpacCredentialsAdapter;
 use App\AccountSettings\Integrations\CredentialsAdapters\WisrCredentialsAdapter;
 use App\Lenders\Credentials\Exceptions\CredentialsException;
@@ -31,6 +35,10 @@ final readonly class ResolveCredentialsAdapter
         private FinanceOneCredentialsAdapter $financeOneAdapter,
         private Money3CredentialsAdapter $money3Adapter,
         private MoneyPlaceCredentialsAdapter $moneyPlaceAdapter,
+        private MorrisCredentialsAdapter $morrisAdapter,
+        private PepperCredentialsAdapter $pepperAdapter,
+        private SocietyOneCredentialsAdapter $societyOneAdapter,
+        private PlentiCredentialsAdapter $plentiAdapter,
         private DefaultCredentialsAdapter $defaultAdapter,
     ) {}
 
@@ -41,12 +49,12 @@ final readonly class ResolveCredentialsAdapter
     {
         return match ($class) {
             Wisr::class => $this->wisrAdapter,
-            Morris::class => $this->defaultAdapter,
+            Morris::class => $this->morrisAdapter,
             NowFinance::class => $this->defaultAdapter,
-            Pepper::class => $this->defaultAdapter,
-            Plenti\Secured::class => $this->defaultAdapter,
-            Plenti\Unsecured::class => $this->defaultAdapter,
-            SocietyOne::class => $this->defaultAdapter,
+            Pepper::class => $this->pepperAdapter,
+            Plenti\Secured::class => $this->plentiAdapter,
+            Plenti\Unsecured::class => $this->plentiAdapter,
+            SocietyOne::class => $this->societyOneAdapter,
             MoneyPlace::class => $this->moneyPlaceAdapter,
             Money3::class => $this->money3Adapter,
             FinanceOne::class => $this->financeOneAdapter,

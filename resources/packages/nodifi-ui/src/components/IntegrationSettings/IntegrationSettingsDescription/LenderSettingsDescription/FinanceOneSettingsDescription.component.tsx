@@ -4,7 +4,12 @@ export const FinanceOneSettingsDescription = () => {
   return (
     <Stack spacing={2}>
       <Typography>Your BDM will be able to provide you with your broker ID.</Typography>
-      <Stack paddingX={1} spacing={2} sx={(theme) => ({ borderLeft: 3, borderColor: theme.palette.grey[300] })}>
+      <Stack
+        marginX={1}
+        paddingX={2}
+        spacing={2}
+        sx={(theme) => ({ borderLeft: 3, borderColor: theme.palette.grey[300] })}
+      >
         <Box>
           <Typography fontWeight="fontWeightBold">Example Email:</Typography>
           <Typography>Hi [BDM Name]</Typography>
