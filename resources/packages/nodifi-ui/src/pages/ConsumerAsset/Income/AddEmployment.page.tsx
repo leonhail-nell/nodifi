@@ -188,7 +188,7 @@ export const AddEmployment = () => {
         {!!kind && (
           <PageActions
             primaryAction={{ text: 'Save', onClick: handleSave }}
-            secondaryAction={{ text: 'Back', onClick: () => navigate('../..') }}
+            secondaryAction={{ text: 'Cancel', onClick: () => navigate('../..') }}
           />
         )}
       </PageContainer>
