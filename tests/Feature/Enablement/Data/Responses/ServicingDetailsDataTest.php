@@ -18,6 +18,8 @@ beforeEach(function () {
 it('returns servicing details data correctly', function () {
     expect($dto = ServicingDetailsData::fromApplication($this->application))
         ->toBeInstanceOf(ServicingDetailsData::class)
+        ->surplus->toDecimal()->toBe('137781.00')
+        ->commitment->toDecimal()->toBe('29000.00')
         ->incomes->toHaveCount(2)
         ->totalMonthlyIncome->toDecimal()->toBe('186641.00')
         ->and($dto->incomes->first())
@@ -33,7 +35,6 @@ it('returns servicing details data correctly', function () {
         ->totalIncomesData->totalSecondaryIncome->value->toBe('54587.50')
         ->totalIncomesData->totalIncome->value->toBe('66932.50')
         ->and($dto)
-        ->expenses->toHaveCount(4)
         ->totalExpenses->toBeInstanceOf(TotalExpensesData::class);
 });
 
@@ -50,8 +51,7 @@ it('returns an empty data if people has no orphan', function () {
     expect($dto = ServicingDetailsData::fromApplication($this->application))
         ->toBeInstanceOf(ServicingDetailsData::class)
         ->incomes->toHaveCount(0)
-        ->totalMonthlyIncome->toDecimal()->toBe('0.00')
-        ->expenses->toBeEmpty();
+        ->totalMonthlyIncome->toDecimal()->toBe('0.00');
 });
 
 it('returns the living expenses correctly', function () {
@@ -93,8 +93,12 @@ it('returns an empty data if applicants have no income and expenses', function (
     expect($primaryApplicant->incomes)->toBeEmpty();
     expect($secondaryApplicant->incomes)->toBeEmpty();
 
+    $this->application->loan->actual_monthly_payments = null;
+
     expect($dto = ServicingDetailsData::fromApplication($this->application))
         ->toBeInstanceOf(ServicingDetailsData::class)
+        ->surplus->toDecimal()->toBe('0.00')
+        ->commitment->toBeNull()
         ->incomes->toHaveCount(2)
         ->incomes->first()->name->not->toBeNull()
         ->and($dto->incomes->first()->totalIncomesData)
@@ -107,6 +111,5 @@ it('returns an empty data if applicants have no income and expenses', function (
         ->totalPrimaryIncome->value->toBe('0.00')
         ->totalSecondaryIncome->value->toBe('0.00')
         ->totalIncome->value->toBe('0.00')
-        ->totalMonthlyIncome->toBeNull()
-        ->expenses->toBeEmpty();
+        ->totalMonthlyIncome->toBeNull();
 });

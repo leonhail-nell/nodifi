@@ -48,6 +48,8 @@ describe(GetServicingDetailsController::class, function () {
         ]))->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response->json())
+                    ->surplus->value->toBe('137781.00')
+                    ->commitment->value->toBe('29000.00')
                     ->incomes->toHaveCount(2)
                     ->incomes->{0}->name->not->toBeEmpty()
                     ->incomes->{0}->totalIncomesData->totalPrimaryIncome->value->toBe('119442.00')
@@ -58,7 +60,6 @@ describe(GetServicingDetailsController::class, function () {
                     ->incomes->{1}->totalIncomesData->totalSecondaryIncome->value->toBe('54587.50')
                     ->incomes->{1}->totalIncomesData->totalIncome->value->toBe('66932.50')
                     ->totalMonthlyIncome->value->toBe('186641.00')
-                    ->expenses->toHaveCount(4)
                     ->totalExpenses->not->toBeEmpty();
             });
     });
@@ -75,9 +76,10 @@ describe(GetServicingDetailsController::class, function () {
         ]))->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response->json())
+                    ->surplus->value->toBe('-29000.00')
+                    ->commitment->value->toBe('29000.00')
                     ->incomes->toHaveCount(3)
                     ->totalMonthlyIncome->value->toBe('0.00')
-                    ->expenses->toHaveCount(1)
                     ->totalExpenses->not->toBeEmpty();
             });
     });
