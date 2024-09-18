@@ -88,6 +88,8 @@ Route::middleware([
     'throttle:tenant',
 ])->group(function () {
     Route::webhooks('webhooks/box-sign', 'box-sign');
+    Route::webhooks('webhooks/leads/unbounce', 'leads.unbounce');
+    Route::webhooks('webhooks/leads/gravity-forms-broker-websites', 'leads.gravity-forms-broker-websites');
 
     require __DIR__.'/api-v2.php';
 

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Data\Leads;
+namespace App\Leads\Data;
 
 use App\Data\Data;
 use App\Models\Application\Lead;
 use App\Nodifi\Money\Money;
 
-class LeadPurchase extends Data
+class PurchaseData extends Data
 {
     public function __construct(
         public Money $amount,
@@ -19,9 +19,9 @@ class LeadPurchase extends Data
         public ?string $variant = null,
     ) {}
 
-    public static function fromLead(Lead $lead): static
+    public static function fromLead(Lead $lead): self
     {
-        return new static(
+        return new self(
             amount: Money::make($lead->purchase_1_purchase_price),
             nvic: $lead->purchase_1_nvic,
             yearOfManufacture: $lead->purchase_1_year_of_manufacture,

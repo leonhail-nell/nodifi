@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Embr\Enum;
+namespace App\Leads\Enum\Embr;
 
 enum EmploymentStatus: string
 {

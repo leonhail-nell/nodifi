@@ -3751,21 +3751,6 @@ parameters:
 			path: app/Data/KindData.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Data/LeadData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Data/Leads/LeadPerson.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Data/Leads/LeadPurchase.php
-
-		-
 			message: "#^Parameter \\#3 \\$slug of class App\\\\Data\\\\LenderData constructor expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Data/LenderData.php
@@ -4519,16 +4504,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$value of static method Illuminate\\\\Support\\\\Str\\:\\:title\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$value on App\\\\Enums\\\\YesNo\\|null\\.$#"
-			count: 1
-			path: app/Embr/Data/LeadData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Embr/Data/LeadData.php
 
 		-
 			message: "#^Cannot access property \\$value on App\\\\Enums\\\\YesNo\\|null\\.$#"
@@ -9544,26 +9519,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/JsonApi/V1/Visas/Validators.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Group\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Group\\>\\|null\\.$#"
-			count: 1
-			path: app/Leads/Http/Controllers/UnbounceLeadController.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Leads/Http/Controllers/UnbounceLeadController.php
-
-		-
-			message: "#^Cannot access property \\$users on App\\\\Models\\\\Application\\\\Group\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Group\\>\\|null\\.$#"
-			count: 1
-			path: app/Leads/Http/Controllers/UnbounceLeadController.php
-
-		-
-			message: "#^Parameter \\#1 \\$path of method Illuminate\\\\Routing\\\\Redirector\\:\\:away\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Leads/Http/Controllers/UnbounceLeadController.php
 
 		-
 			message: "#^Cannot access property \\$actualLender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"

@@ -24,6 +24,9 @@ use App\Enums\LeadSource;
  * @method static self myCrmTickFlick()
  * @method static self myCrmCoPilot()
  * @method static self unbounce()
+ * @method static self brokerWebsite()
+ * @method static self zapier()
+ * @method static self lead()
  * @method static bool isAfxTickFlick(int|string $value = null)
  * @method static bool isAfxCoPilot(int|string $value = null)
  * @method static bool isMyCrmTickFlick(int|string $value = null)
@@ -42,6 +45,9 @@ use App\Enums\LeadSource;
  * @method static bool isPreApproval(int|string $value = null)
  * @method static bool isCreditCheck(int|string $value = null)
  * @method static bool isUnbounce(int|string $value = null)
+ * @method static bool isBrokerWebsite(int|string $value = null)
+ * @method static bool isZapier(int|string $value = null)
+ * @method static bool isLead(int|string $value = null)
  */
 class Form extends Value
 {
@@ -66,6 +72,7 @@ class Form extends Value
             self::afxTickFlick() => LeadSource::AssetFinanceExchange,
             self::myCrmTickFlick() => LeadSource::AssetFinanceExchange,
             self::myCrmCoPilot() => LeadSource::AssetFinanceExchange,
+            self::brokerWebsite() => LeadSource::WebformContact,
             default => LeadSource::Other,
         };
     }

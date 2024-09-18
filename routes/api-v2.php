@@ -40,7 +40,6 @@ use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentsControll
 use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
-use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Enablement\Http\Controllers as Enablement;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
@@ -81,7 +80,7 @@ use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
-use App\Leads\Http\Controllers\UnbounceLeadController;
+use App\Leads\Http\Controllers\Api\CreateEmbrLeadController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
@@ -112,11 +111,6 @@ use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 Route::middleware([
     'request.identify',
 ])->prefix('api/v2')->name('api.v2.')->group(function () {
-    // Unauthenticated routes
-    Route::prefix('unbounce')->name('unbounce.')->group(function () {
-        Route::match(['GET', 'POST'], '/lead', UnbounceLeadController::class)->name('lead');
-    });
-
     // Client credentials routes.
     Route::middleware('client')->prefix('client')->name('client.')->group(function () {
         Route::prefix('groups')->name('groups.')->group(function () {

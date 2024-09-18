@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Embr\Http\Controllers\Api;
+namespace App\Leads\Http\Controllers\Api;
 
-use App\Data\LeadData;
-use App\Embr\Actions\CreateEmbrLead;
-use App\Embr\Http\Requests\Api\CreateLeadRequest;
 use App\Enums\ClientApi\Scope;
 use App\Http\Controllers\Controller;
+use App\Leads\Actions\CreateLead;
+use App\Leads\Data\Embr\LeadResponse;
+use App\Leads\Http\Requests\Api\Embr\CreateLeadRequest;
 use App\OpenApi\Attributes\Authentication;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
@@ -18,14 +18,14 @@ use Illuminate\Http as Http;
 
 class CreateEmbrLeadController extends Controller
 {
-    #[Operation('Create EMBR Lead Record')]
+    #[Operation('Create EMBR LeadData Record')]
     #[Tag('Leads')]
     #[Authentication(scopes: [Scope::SubmitLeads->value])]
     #[Request(CreateLeadRequest::class)]
-    #[Response(schema: LeadData::class, status: Http\Response::HTTP_CREATED)]
-    public function __invoke(CreateLeadRequest $leadRequest, CreateEmbrLead $action)
+    #[Response(schema: LeadResponse::class, status: Http\Response::HTTP_CREATED)]
+    public function __invoke(CreateLeadRequest $leadRequest, CreateLead $action)
     {
-        return LeadData::from(
+        return LeadResponse::from(
             $action($leadRequest->dto()),
         );
     }
