@@ -42,6 +42,7 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
     defaultValues: {
       requiredLoanAmount: loan.lenderDetailsData.requiredAmount?.value,
       lender: loan.lenderDetailsData.lender?.id.toString() ?? '',
+      otherLenderName: loan.lenderDetailsData.otherLenderName ?? '',
       loanReference: loan.lenderDetailsData.loanReference ?? '',
       loanTerm: loan.lenderDetailsData?.loanTerm
         ? String(loan.lenderDetailsData.loanTerm)
@@ -164,7 +165,13 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
 
         <Divider />
 
-        <LenderLoanDetails control={control} lenders={lenders} register={register} isSecured={!loan.isUnsecured} />
+        <LenderLoanDetails
+          control={control}
+          lenders={lenders}
+          register={register}
+          isSecured={!loan.isUnsecured}
+          watch={watch}
+        />
 
         <FeesRequirements
           control={control}

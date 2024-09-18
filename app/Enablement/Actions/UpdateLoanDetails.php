@@ -7,6 +7,7 @@ namespace App\Enablement\Actions;
 use App\Enablement\Data\Responses\FundingInsuranceData;
 use App\Enablement\Data\Responses\PayoutData;
 use App\Enums\LoanTerm;
+use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -19,7 +20,8 @@ class UpdateLoanDetails
     public function __invoke(
         ?Money $requiredLoanAmount,
         ?Loan $loan,
-        ?string $lender,
+        ?Lender $lender,
+        ?string $otherLenderName,
         ?string $loanReference,
         ?LoanTerm $loanTerm,
         ?Money $balloon,
@@ -38,20 +40,34 @@ class UpdateLoanDetails
     ): Loan {
         $loan = $loan ?? Loan::make();
 
+        $isSecured = $loan->isSecured();
+        $isPersonalLoan = $loan->isConsumer() && $loan->isUnsecured();
+
         $loan->forceFill([
-            'actual_required_loan_amount' => $requiredLoanAmount?->toDecimal(),
-            'actual_lender_id' => $lender,
+            'actual_required_loan_amount' => $isSecured
+                ? $loan->actual_required_loan_amount
+                : $requiredLoanAmount?->toDecimal(),
+            'actual_lender_id' => $lender?->id,
+            'other_lender_name' => ($lender?->isOtherLender() ?: false)
+                ? $otherLenderName
+                : null,
             'actual_lender_reference' => $loanReference,
             'actual_term_months' => $loanTerm?->value,
-            'actual_balloon' => $balloon?->toDecimal(),
+            'actual_balloon' => $isSecured
+                ? $balloon?->toDecimal()
+                : null,
             'actual_customer_rate' => $loanRate,
             'actual_base_rate' => $baseRate,
             'actual_broker_commission_inc_gst' => $brokerage?->toDecimal(),
             'actual_payment_frequency' => $paymentFrequency?->value,
-            'actual_payment_terms' => $paymentTerms?->value,
+            'actual_payment_terms' => $isSecured
+                ? $paymentTerms?->value
+                : null,
             'actual_monthly_payments' => $monthlyRepayment?->toDecimal(),
             'actual_account_fee' => $monthlyAccountFees?->toDecimal(),
-            'sale_type' => $saleType?->value,
+            'sale_type' => $isSecured
+                ? $saleType?->value
+                : null,
             'actual_broker_fee' => $fundingInsurance?->originationFee->toDecimal(),
             'origination_fee_financed' => $fundingInsurance?->originationFeeFinanced ?: false,
             'actual_lender_rebate' => $fundingInsurance?->lenderRebate->toDecimal(),
@@ -66,7 +82,9 @@ class UpdateLoanDetails
             'payout_quote' => $payout?->payoutQuote?->toDecimal(),
             'payout_expiry' => $payout?->payoutExpiry,
             'actual_payout_amount' => $payout?->actualPayoutAmount?->toDecimal(),
-            'personal_loan_reason' => $personalLoanReason?->value,
+            'personal_loan_reason' => $isPersonalLoan
+                ? $personalLoanReason?->value
+                : null,
             'submission_comments' => $lenderNotes,
         ])->save();
 

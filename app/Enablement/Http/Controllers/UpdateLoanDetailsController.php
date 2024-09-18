@@ -12,6 +12,7 @@ use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\ApiGroup;
 use App\Enums\LoanTerm;
 use App\Models\Application\Application;
+use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -35,34 +36,26 @@ class UpdateLoanDetailsController
     ): LoanDetailsData {
         Gate::denyIf($application->isClosed());
 
-        $isSecured = $application->loan?->isSecured();
-        $isPersonalLoan = $application->loan?->isConsumer() && $application->loan->isUnsecured();
-
         return LoanDetailsData::fromLoan(
             $updateLoanDetails(
-                requiredLoanAmount: Money::make(
-                    $isSecured && filled($application->loan)
-                        ? $application->loan->actual_required_loan_amount
-                        : $request->input('requiredLoanAmount')
-                ),
+                requiredLoanAmount: Money::makeWhen($request->input('requiredLoanAmount')),
                 loan: $application->loan,
-                lender: $request->input('lender'),
+                lender: Lender::find($request->integer('lender')),
+                otherLenderName: $request->input('otherLenderName'),
                 loanReference: $request->input('loanReference'),
                 loanTerm: LoanTerm::tryFrom($request->integer('loanTerm')),
-                balloon: $isSecured ? Money::makeWhen($request->input('balloon')) : null,
+                balloon: Money::makeWhen($request->input('balloon')),
                 loanRate: $request->float('loanRate'),
                 baseRate: $request->float('baseRate'),
                 brokerage: Money::makeWhen($request->input('brokerage')),
                 paymentFrequency: Frequency::tryFromNull($request->input('paymentFrequency')),
-                paymentTerms: $isSecured ? PaymentTerm::tryFrom($request->input('paymentTerms')) : null,
+                paymentTerms: PaymentTerm::tryFrom($request->input('paymentTerms')),
                 monthlyRepayment: Money::makeWhen($request->input('monthlyRepayment')),
                 monthlyAccountFees: Money::makeWhen($request->input('monthlyAccountFees')),
-                saleType: $isSecured ? SaleType::tryFrom($request->input('feeRequirements.saleType')) : null,
+                saleType: SaleType::tryFrom($request->input('feeRequirements.saleType')),
                 fundingInsurance: FundingInsuranceData::fromUpdateLoanDetailsRequest($request),
                 payout: PayoutData::fromUpdateLoanDetailsRequest($request),
-                personalLoanReason: $isPersonalLoan
-                    ? PersonalLoanReason::tryFromNull($request->input('feeRequirements.personalLoanReason'))
-                    : null,
+                personalLoanReason: PersonalLoanReason::tryFromNull($request->input('feeRequirements.personalLoanReason')),
                 lenderNotes: $request->input('lenderNotes'),
             )
         );

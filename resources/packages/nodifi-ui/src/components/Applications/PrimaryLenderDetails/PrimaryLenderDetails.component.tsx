@@ -1,14 +1,20 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
-import { EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { EnumsLenderSlug, EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
 import { booleanToYesNoString } from '@/utils';
 import { Divider, Stack, Typography } from '@mui/material';
+import { useMemo } from 'react';
 
 export interface PrimaryLenderDetailsProps {
   isSecured: boolean;
   lenderDetails: App.Enablement.Data.Responses.LenderDetailsData;
 }
 export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLenderDetailsProps) => {
+  const showOtherLenderName = useMemo(
+    () => lenderDetails.lender?.slug === EnumsLenderSlug.Other && lenderDetails.otherLenderName,
+    [lenderDetails.lender?.slug, lenderDetails.otherLenderName]
+  );
+
   return (
     <Stack spacing={2}>
       <Typography variant={'h5'}>Primary Lender</Typography>
@@ -24,7 +30,11 @@ export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLender
           />
         )}
 
-        <KeyValue keyText={'Lender'} valueText={lenderDetails.lender?.name} />
+        {showOtherLenderName ? (
+          <KeyValue keyText={'Lender'} valueText={lenderDetails.otherLenderName} />
+        ) : (
+          <KeyValue keyText={'Lender'} valueText={lenderDetails.lender?.name} />
+        )}
 
         <KeyValue keyText={'Required Amount'} valueText={lenderDetails.requiredAmount?.currency} />
 

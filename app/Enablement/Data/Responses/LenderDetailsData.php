@@ -22,6 +22,7 @@ class LenderDetailsData extends Data
 {
     public function __construct(
         public ?LenderData $lender,
+        public ?string $otherLenderName,
         public Money $requiredAmount,
         public Money $totalAmountFinanced,
         public ?Money $monthlyRepayment,
@@ -47,6 +48,7 @@ class LenderDetailsData extends Data
     {
         return new self(
             lender: LenderData::tryFrom($loan->actualLender),
+            otherLenderName: $loan->other_lender_name,
             requiredAmount: Money::make($loan->actual_required_loan_amount),
             totalAmountFinanced: Money::make($loan->actual_total_amount_financed),
             monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),

@@ -5,8 +5,9 @@ declare(strict_types=1);
 use App\Enablement\Actions\UpdateLoanDetails;
 use App\Enablement\Data\Responses\FundingInsuranceData;
 use App\Enablement\Data\Responses\PayoutData;
+use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
-
+use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -51,7 +52,8 @@ describe(UpdateLoanDetails::class, function () {
         $loan = $this->action->__invoke(
             requiredLoanAmount: Money::make('3000'),
             loan: Loan::factory()->create(),
-            lender: '1',
+            lender: $lender = Lender::factory()->create(),
+            otherLenderName: null,
             loanReference: 'A-01234567',
             loanTerm: LoanTerm::TERM_48_MONTHS,
             balloon: Money::make('1000'),
@@ -70,7 +72,8 @@ describe(UpdateLoanDetails::class, function () {
         );
 
         expect($loan)
-            ->actual_lender_id->toBe(1)
+            ->actual_lender_id->toBe($lender->id)
+            ->other_lender_name->toBeNull()
             ->actual_lender_reference->toBe('A-01234567')
             ->actual_term_months->toBe(LoanTerm::TERM_48_MONTHS->value)
             ->actual_balloon->toBe(1000.0)
@@ -82,7 +85,7 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_monthly_payments->toBe(200.0)
             ->actual_account_fee->toBe(500.0)
             ->sale_type->toBe(SaleType::dealer()->value)
-            ->personal_loan_reason->toBe(PersonalLoanReason::education()->value)
+            ->personal_loan_reason->toBeNull()
             ->actual_broker_fee->toBe(1000.0)
             ->origination_fee_financed->toBeFalse()
             ->actual_lender_rebate->toBe(1000.0)
@@ -105,6 +108,7 @@ describe(UpdateLoanDetails::class, function () {
             loan: Loan::factory()->unsecured()->consumer()->create(),
             requiredLoanAmount: null,
             lender: null,
+            otherLenderName: null,
             loanReference: null,
             loanTerm: null,
             balloon: null,
@@ -124,6 +128,7 @@ describe(UpdateLoanDetails::class, function () {
 
         expect($loan)
             ->actual_lender_id->toBeNull()
+            ->other_lender_name->toBeNull()
             ->actual_lender_reference->toBeNull()
             ->actual_term_months->toBeNull()
             ->actual_balloon->toBeNull()
@@ -147,4 +152,35 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_payout_amount->toBeNull()
             ->submission_comments->toBeNull();
     });
+
+    it('updates can set the other lender name when option selected', function (Lender $lender, ?string $expectedLenderName) {
+        $loan = $this->action->__invoke(
+            requiredLoanAmount: Money::make('3000'),
+            loan: Loan::factory()->create(),
+            lender: $lender,
+            otherLenderName: 'Other Lender',
+            loanReference: 'A-01234567',
+            loanTerm: LoanTerm::TERM_48_MONTHS,
+            balloon: Money::make('1000'),
+            baseRate: 2.50,
+            loanRate: 1.50,
+            brokerage: Money::make('500'),
+            paymentFrequency: Frequency::monthly(),
+            paymentTerms: PaymentTerm::inArrears(),
+            monthlyRepayment: Money::make('200'),
+            monthlyAccountFees: Money::make('500'),
+            saleType: SaleType::dealer(),
+            personalLoanReason: PersonalLoanReason::education(),
+            fundingInsurance: $this->fundingInsurance,
+            payout: $this->payout,
+            lenderNotes: 'This is a lender notes',
+        );
+
+        expect($loan)
+            ->actual_lender_id->toBe($lender->id)
+            ->other_lender_name->toBe($expectedLenderName);
+    })->with([
+        'Other Lender set with name' => [fn () => Lender::where('slug', LenderSlug::Other)->first(), 'Other Lender'],
+        'Other Lender not set with name' => [fn () => Lender::factory()->create(), null],
+    ]);
 });

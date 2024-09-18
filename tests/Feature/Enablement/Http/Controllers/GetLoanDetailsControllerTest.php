@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Enablement\Http\Controllers\GetLoanDetailsController;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
-
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -50,6 +49,7 @@ describe(GetLoanDetailsController::class, function () {
     it('displays only the specific unsecured loan details for an application/loan', function () {
         $application = Application::factory()->withLoan([
             'loan_type' => LoanType::unsecured(),
+            'other_lender_name' => 'Other Lender',
             'finance_for_business_purposes' => YesNo::No->value,
             'actual_balloon' => 1000,
             'actual_payment_terms' => PaymentTerm::inArrears()->value,
@@ -68,6 +68,7 @@ describe(GetLoanDetailsController::class, function () {
                     ->id->toBe($application->loan->id)
                     ->isUnsecured->toBeTrue()
                     ->lenderDetailsData->not->toBeEmpty()
+                    ->lenderDetailsData->otherLenderName->toBe('Other Lender')
                     ->lenderDetailsData->balloon->toBeNull()
                     ->lenderDetailsData->paymentTerms->toBeNull()
                     ->lenderDetailsData->personalLoanReason->toBe(PersonalLoanReason::homeImprovements()->value)

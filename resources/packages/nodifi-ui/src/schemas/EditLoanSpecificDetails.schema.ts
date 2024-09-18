@@ -32,6 +32,7 @@ export const payoutFeesSchema = z.object({
 export const editLoanSpecificDetailsSchema = z.object({
   requiredLoanAmount: z.string(),
   lender: z.string().nullable(),
+  otherLenderName: z.string(),
   loanReference: z.string(),
   loanTerm: z.string().nullable(),
   balloon: z.string(),

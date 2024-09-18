@@ -36,6 +36,11 @@ class UpdateLoanDetailsRequest extends FormRequest implements HasOpenApiSchema
                 'nullable',
                 Rule::exists(Lender::class, 'id'),
             ],
+            'otherLenderName' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
             'loanReference' => [
                 'nullable',
                 'string',
@@ -88,7 +93,6 @@ class UpdateLoanDetailsRequest extends FormRequest implements HasOpenApiSchema
             'lenderNotes' => [
                 'nullable',
                 'string',
-                'max:255',
             ],
             'feeRequirements.personalLoanReason' => [
                 Rule::excludeIf($isNotPersonalLoan),

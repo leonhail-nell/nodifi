@@ -31,6 +31,7 @@ export const CommercialAssetLoanDetails = {
       value: '2323.00',
       currency: '$2,323.00',
     },
+    otherLenderName: 'New Lender',
     loanReference: 'New One',
     financeForBusinessPurpose: true,
     loanProduct: 'Unknown',

@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Enums\LenderFeature;
+use App\Enums\LenderSlug;
 use App\Lodata\LodataReadonly;
 use App\Models\Application\Concerns\SupportsFeatures;
 use App\Models\Model;
@@ -117,6 +118,11 @@ class Lender extends Model implements LodataReadonly
             ->whereNot('website_url', '')
             ->where('active', true)
             ->orderBy('name');
+    }
+
+    public function isOtherLender(): bool
+    {
+        return $this->slug === LenderSlug::Other->value;
     }
 
     protected function features(): Attribute

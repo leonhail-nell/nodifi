@@ -1,18 +1,27 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
 import { PaymentTermOptions, frequencyOptions, termOptions } from '@/constants';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
+import { EnumsLenderSlug } from '@/types/enums';
 import { Autocomplete, Stack, TextField } from '@mui/material';
-import { Control, Controller, UseFormRegister, useFormState } from 'react-hook-form';
+import { useMemo } from 'react';
+import { Control, Controller, UseFormRegister, UseFormWatch, useFormState } from 'react-hook-form';
 
 type LenderLoanDetailsProps = {
   control: Control<EditLoanSpecificDetailsSchemaType>;
   isSecured: boolean;
   lenders?: App.Data.LenderData[];
   register: UseFormRegister<EditLoanSpecificDetailsSchemaType>;
+  watch: UseFormWatch<EditLoanSpecificDetailsSchemaType>;
 };
 
-export const LenderLoanDetails = ({ control, lenders, register, isSecured }: LenderLoanDetailsProps) => {
+export const LenderLoanDetails = ({ control, lenders, register, isSecured, watch }: LenderLoanDetailsProps) => {
   const { errors } = useFormState({ control });
+
+  const selectedLender = watch('lender');
+  const isOtherLender = useMemo(
+    () => lenders?.find((lender) => String(lender.id) === selectedLender)?.slug === EnumsLenderSlug.Other,
+    [lenders, selectedLender]
+  );
 
   return (
     <Stack spacing={2}>
@@ -43,6 +52,16 @@ export const LenderLoanDetails = ({ control, lenders, register, isSecured }: Len
             />
           )}
         />
+
+        {isOtherLender && (
+          <FieldWrapper
+            fieldId={'otherLenderName'}
+            label={'Other Lender Name'}
+            error={!!errors.otherLenderName}
+            errorMessage={errors.otherLenderName?.message}
+            renderField={(error) => <TextField id={'otherLenderName'} error={error} {...register('otherLenderName')} />}
+          />
+        )}
 
         <FieldWrapper
           fieldId={'loanReference'}
