@@ -1,0 +1,20 @@
+import { KeyValue } from '@/components';
+import { useGetServicingDetails } from '@/hooks';
+import { Stack } from '@mui/material';
+import { useParams } from 'react-router-dom';
+
+export const ServicingOverview = () => {
+  const { application } = useParams();
+  const { data: servicingDetails } = useGetServicingDetails(application);
+
+  return (
+    <Stack direction={'row'} spacing={2}>
+      <KeyValue keyText={'Total Monthly Income'} valueText={servicingDetails?.totalMonthlyIncome.currency} />
+      <KeyValue
+        keyText={'Total Monthly Expenses'}
+        valueText={servicingDetails?.totalExpenses.totalMonthlyExpense.currency}
+      />
+      <KeyValue keyText={'Surplus'} valueText={servicingDetails?.surplus.currency} />
+    </Stack>
+  );
+};

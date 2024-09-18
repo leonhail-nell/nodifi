@@ -5,6 +5,7 @@ import {
   StyledTableRow,
   TableRowCollapse,
 } from '@/components';
+import { useGetServicingDetails } from '@/hooks';
 import { ExpandMoreOutlined } from '@mui/icons-material';
 import {
   Box,
@@ -18,18 +19,13 @@ import {
   Typography,
 } from '@mui/material';
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 
-export type ServicingMonthlyExpensesProps = {
-  application: App.Data.Applications.ApplicationData & {
-    expenses: App.Data.Applications.ExpenseData[];
-    totalExpenses: App.Data.Applications.TotalExpensesData;
-    loan: App.Data.Applications.LoanData;
-  };
-};
-
-export const ServicingMonthlyExpenses = ({ application }: ServicingMonthlyExpensesProps) => {
+export const ServicingMonthlyExpenses = () => {
   const [openGeneralExpenses, setOpenGeneralExpenses] = useState(false);
   const [openFinancialExpenses, setOpenFinancialExpenses] = useState(false);
+  const { application } = useParams();
+  const { data: servicingDetails } = useGetServicingDetails(application);
 
   return (
     <TableContainer>
@@ -46,19 +42,10 @@ export const ServicingMonthlyExpenses = ({ application }: ServicingMonthlyExpens
         <TableBody>
           <StyledTableRow noCursor noHover>
             <TableCell>
-              <Typography variant="body2">This Commitment</Typography>
-            </TableCell>
-            <TableCell align={'right'}>
-              <Typography variant="body2">{application.loan.actualMonthlyPayments.currency}</Typography>
-            </TableCell>
-            <TableCell></TableCell>
-          </StyledTableRow>
-          <StyledTableRow noCursor noHover>
-            <TableCell>
               <Typography variant="body2">General Expenses</Typography>
             </TableCell>
             <TableCell align={'right'}>
-              <Typography variant="body2">{application.totalExpenses.totalHouseholdExpenses.currency}</Typography>
+              <Typography variant="body2">{servicingDetails?.totalExpenses.totalHouseholdExpenses.currency}</Typography>
             </TableCell>
             <TableCell align={'right'}>
               <IconButton
@@ -87,7 +74,7 @@ export const ServicingMonthlyExpenses = ({ application }: ServicingMonthlyExpens
             tableCellProps={{ colSpan: 3, padding: 'none' }}
           >
             <Stack direction={'row'}>
-              <ServicingGeneralExpenses expenses={application.totalExpenses} />
+              <ServicingGeneralExpenses expenses={servicingDetails?.totalExpenses} />
               <Box width={250} sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })} />
             </Stack>
           </TableRowCollapse>
@@ -96,7 +83,7 @@ export const ServicingMonthlyExpenses = ({ application }: ServicingMonthlyExpens
               <Typography variant="body2">Financial Expenses</Typography>
             </TableCell>
             <TableCell align={'right'}>
-              <Typography variant="body2">{application.totalExpenses.totalFinancialExpenses.currency}</Typography>
+              <Typography variant="body2">{servicingDetails?.totalExpenses.totalFinancialExpenses.currency}</Typography>
             </TableCell>
             <TableCell align={'right'}>
               <IconButton
@@ -125,7 +112,7 @@ export const ServicingMonthlyExpenses = ({ application }: ServicingMonthlyExpens
             tableCellProps={{ colSpan: 3, padding: 'none' }}
           >
             <Stack direction={'row'}>
-              <ServicingFinancialExpenses expenses={application.totalExpenses} />
+              <ServicingFinancialExpenses expenses={servicingDetails?.totalExpenses} />
               <Box width={250} sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })} />
             </Stack>
           </TableRowCollapse>
@@ -133,9 +120,8 @@ export const ServicingMonthlyExpenses = ({ application }: ServicingMonthlyExpens
         <TableHead>
           <StyledTableRow noCursor>
             <TableCell>Total Monthly Expenses</TableCell>
-            <TableCell align={'right'} colSpan={2}>
-              {application.totalMonthlyExpenses.currency}
-            </TableCell>
+            <TableCell align={'right'}>{servicingDetails?.totalExpenses.totalMonthlyExpense.currency}</TableCell>
+            <TableCell />
           </StyledTableRow>
         </TableHead>
       </Table>

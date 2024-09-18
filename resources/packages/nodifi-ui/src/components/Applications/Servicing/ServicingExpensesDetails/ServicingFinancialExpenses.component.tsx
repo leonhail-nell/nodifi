@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead } from '@mui/mat
 import { t } from 'i18next';
 
 export type ServicingFinancialExpensesProps = {
-  expenses: App.Data.Applications.TotalExpensesData;
+  expenses?: App.Data.Applications.TotalExpensesData;
 };
 
 export const ServicingFinancialExpenses = ({ expenses }: ServicingFinancialExpensesProps) => {
@@ -23,23 +23,23 @@ export const ServicingFinancialExpenses = ({ expenses }: ServicingFinancialExpen
         <TableBody>
           <StyledTableRow noCursor noHover>
             <TableCell> {t(`PropertyLoans`, { ns: 'servicingExpenseItems' })}</TableCell>
-            <TableCell align={'right'}>{expenses.propertyLoans.currency}</TableCell>
+            <TableCell align={'right'}>{expenses?.propertyLoans.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell> {t(`AssetLoans`, { ns: 'servicingExpenseItems' })}</TableCell>
-            <TableCell align={'right'}>{expenses.assetLoans.currency}</TableCell>
+            <TableCell align={'right'}>{expenses?.assetLoans.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell> {t(`UnsecuredLoans`, { ns: 'servicingExpenseItems' })}</TableCell>
-            <TableCell align={'right'}>{expenses.unsecuredLoans.currency}</TableCell>
+            <TableCell align={'right'}>{expenses?.unsecuredLoans.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell> {t(`CardsAndCredit`, { ns: 'servicingExpenseItems' })}</TableCell>
-            <TableCell align={'right'}>{expenses.cardsAndCredit.currency}</TableCell>
+            <TableCell align={'right'}>{expenses?.cardsAndCredit.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell> {t(`OtherExpenses`, { ns: 'servicingExpenseItems' })}</TableCell>
-            <TableCell align={'right'}>{expenses.otherLoans.currency}</TableCell>
+            <TableCell align={'right'}>{expenses?.otherLoans.currency}</TableCell>
           </StyledTableRow>
         </TableBody>
       </Table>

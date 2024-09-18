@@ -1,5 +1,29 @@
-import { Box } from '@mui/material';
+import {
+  PageContent,
+  PageLoader,
+  ServicingMonthlyExpenses,
+  ServicingMonthlyIncome,
+  ServicingOverview,
+} from '@/components';
+import { useGetServicingDetails } from '@/hooks';
+import { Typography } from '@mui/material';
+import { useParams } from 'react-router-dom';
 
 export const Servicing = () => {
-  return <Box>Servicing page coming soon!</Box>;
+  const { application } = useParams();
+  const { isFetching } = useGetServicingDetails(application, { useErrorBoundary: true });
+
+  if (isFetching) {
+    return <PageLoader isLoading />;
+  }
+
+  return (
+    <PageContent spacing={2} marginBlock={2}>
+      <ServicingOverview />
+      <Typography variant={'h3'}>Monthly Income</Typography>
+      <ServicingMonthlyIncome />
+      <Typography variant={'h3'}>Monthly Expenses</Typography>
+      <ServicingMonthlyExpenses />
+    </PageContent>
+  );
 };

@@ -1,7 +1,6 @@
 import { PageContainer } from '@/components';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ServicingMonthlyExpenses, ServicingMonthlyExpensesProps } from './ServicingMonthlyExpenses.component';
-import { ServicingApplicationExpensesData } from './ServicingMonthlyExpenses.fixture';
+import { ServicingMonthlyExpenses } from './ServicingMonthlyExpenses.component';
 
 const meta = {
   component: ServicingMonthlyExpenses,
@@ -30,5 +29,5 @@ type Story = StoryObj<typeof ServicingMonthlyExpenses>;
 export default meta;
 
 export const Default: Story = {
-  args: ServicingApplicationExpensesData as ServicingMonthlyExpensesProps,
+  args: {},
 };

@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead } from '@mui/mat
 import { t } from 'i18next';
 
 export type ServicingGeneralExpensesProps = {
-  expenses: App.Data.Applications.TotalExpensesData;
+  expenses?: App.Data.Applications.TotalExpensesData;
 };
 
 export const ServicingGeneralExpenses = ({ expenses }: ServicingGeneralExpensesProps) => {
@@ -23,11 +23,11 @@ export const ServicingGeneralExpenses = ({ expenses }: ServicingGeneralExpensesP
         <TableBody>
           <StyledTableRow noCursor noHover>
             <TableCell>{t(`RentAndBoard`, { ns: 'servicingExpenseItems' })}</TableCell>
-            <TableCell align={'right'}>{expenses.rentAndBoard.currency}</TableCell>
+            <TableCell align={'right'}>{expenses?.rentAndBoard.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover noBorderBottom>
             <TableCell>{t(`Living`, { ns: 'servicingExpenseItems' })}</TableCell>
-            <TableCell align={'right'}>{expenses.totalLivingExpenses.currency}</TableCell>
+            <TableCell align={'right'}>{expenses?.totalLivingExpenses.currency}</TableCell>
           </StyledTableRow>
         </TableBody>
       </Table>

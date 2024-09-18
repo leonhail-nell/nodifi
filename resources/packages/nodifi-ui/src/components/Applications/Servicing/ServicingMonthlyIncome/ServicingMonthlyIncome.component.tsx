@@ -1,16 +1,12 @@
 import { StyledTableRow } from '@/components';
+import { useGetServicingDetails } from '@/hooks';
 import { Table, TableBody, TableCell, TableContainer, TableFooter, TableHead } from '@mui/material';
+import { useParams } from 'react-router-dom';
 
-export type ServicingMonthlyIncomeProps = {
-  application: App.Data.Applications.ApplicationData;
-  people: Array<
-    App.Data.Applications.PersonData & {
-      totalIncomes: App.Data.Applications.TotalIncomesData;
-    }
-  >;
-};
+export const ServicingMonthlyIncome = () => {
+  const { application } = useParams();
+  const { data: servicingDetails } = useGetServicingDetails(application);
 
-export const ServicingMonthlyIncome = ({ application, people }: ServicingMonthlyIncomeProps) => {
   return (
     <TableContainer>
       <Table>
@@ -29,19 +25,19 @@ export const ServicingMonthlyIncome = ({ application, people }: ServicingMonthly
           </StyledTableRow>
         </TableHead>
         <TableBody>
-          {people.map((person) => (
+          {servicingDetails?.incomes.map((income) => (
             <StyledTableRow noCursor noHover>
-              <TableCell>{person.fullname}</TableCell>
-              <TableCell align={'right'}>{person.totalIncomes.totalPrimaryIncome?.currency}</TableCell>
-              <TableCell align={'right'}>{person.totalIncomes.totalSecondaryIncome?.currency}</TableCell>
-              <TableCell align={'right'}>{person.totalIncomes.totalIncome?.currency}</TableCell>
+              <TableCell>{income.name}</TableCell>
+              <TableCell align={'right'}>{income.totalIncomesData.totalPrimaryIncome?.currency}</TableCell>
+              <TableCell align={'right'}>{income.totalIncomesData.totalSecondaryIncome?.currency}</TableCell>
+              <TableCell align={'right'}>{income.totalIncomesData.totalIncome?.currency}</TableCell>
             </StyledTableRow>
           ))}
         </TableBody>
         <TableFooter>
           <StyledTableRow noCursor>
             <TableCell colSpan={3}>Total Monthly Income</TableCell>
-            <TableCell align={'right'}>{application.totalMonthlyIncome.currency}</TableCell>
+            <TableCell align={'right'}>{servicingDetails?.totalMonthlyIncome.currency}</TableCell>
           </StyledTableRow>
         </TableFooter>
       </Table>
