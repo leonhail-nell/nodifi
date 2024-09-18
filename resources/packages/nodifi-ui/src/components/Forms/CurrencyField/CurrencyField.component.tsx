@@ -18,7 +18,7 @@ export const CurrencyField = <
   onChange,
   onBlur,
   decimalScale = 0,
-  placeholder = '0.00',
+  placeholder = '0',
   thousandSeparator = ',',
   allowNegative = false,
   ...rest
