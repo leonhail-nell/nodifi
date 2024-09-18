@@ -49,7 +49,7 @@ it('it processes an unbounce webhook', function () {
 it('processes a gravity form webhoook', function () {
     config()->set('webhook-client.configs.1.signing_secret', 'thisisasecret');
 
-    User::factory()->groupAppManager()->withDefaultGroup(['id' => 12345])->create();
+    $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 12345])->create();
 
     $data = [
         'first_name' => 'Test',
@@ -59,7 +59,8 @@ it('processes a gravity form webhoook', function () {
         'amount' => '50000',
         'postcode' => '5000',
         'group_id' => '12345',
-        'business_purposes' => true,
+        'user_id' => (string) $user->id,
+        'business_purposes' => '1',
         'notes' => 'These are some notes.',
     ];
 
@@ -75,5 +76,12 @@ it('processes a gravity form webhoook', function () {
         'purchase_1_purchase_price' => '50000.00',
         'finance_for_business_purposes' => 'Yes',
         'notes' => 'These are some notes.',
+    ]);
+
+    assertDatabaseHas('applications', [
+        'owner_user_id' => $user->id,
+        'group_id' => '12345',
+        'status' => 'Draft',
+        'stage' => 'New',
     ]);
 });

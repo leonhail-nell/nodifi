@@ -14,8 +14,10 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Money\Money;
 use App\Rules\MobilePhone;
 use App\User;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Spatie\WebhookClient\Jobs\ProcessWebhookJob;
 
 class BrokerWebsiteGravityFormWebhook extends ProcessWebhookJob
@@ -35,7 +37,15 @@ class BrokerWebsiteGravityFormWebhook extends ProcessWebhookJob
             'notes' => ['string'],
         ]);
 
-        throw_if($validator->fails());
+        try {
+            $validator->validate();
+        } catch (ValidationException $e) {
+            Log::error('Unable to process Broker Website Gravity Form: '.$e->getMessage(), [
+                'data' => $validator->messages()->toArray(),
+            ]);
+
+            return;
+        }
 
         $leadData = new LeadData(
             person: new PersonData(
@@ -52,9 +62,9 @@ class BrokerWebsiteGravityFormWebhook extends ProcessWebhookJob
             ),
             form: Form::brokerWebsite(),
             groupId: (int) $data['group_id'],
-            forBusinessUse: $data['business_purposes'] ?? false,
+            forBusinessUse: (bool) $data['business_purposes'],
             notes: $data['notes'] ?? '',
-            ownerId: $data['user_id'] ?? null
+            ownerId: ((int) $data['user_id']) ?: null,
         );
 
         $createLead($leadData);
