@@ -44,6 +44,9 @@ describe(SyncTRODataToNodifiCrm::class, function () {
             'approval_date' => Date::create('2024-04-19'),
         ]);
 
+        $application->purchases->first()->description = 'Some purchase';
+        $application->purchases->first()->save();
+
         $application->loan->forceFill([
             'actual_broker_commission_inc_gst' => 5673.23,
             'actual_broker_fee' => 1000,
@@ -75,6 +78,9 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                 'id' => '1234',
             ]),
         ]);
+
+        $application->purchases->first()->description = 'Some purchase';
+        $application->purchases->first()->save();
 
         $application->loan->forceFill([
             'actual_broker_commission_inc_gst' => 5673.23,
@@ -135,16 +141,16 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Lender__c' => 'ANZ',
                     'TRO_Lender_Rebate_inc_GST__c' => null,
                     'Lender_Reference__c' => 'Sample Reference',
-                    'Loan_Description__c' => '',
+                    'Loan_Description__c' => 'Some purchase',
                     'Loan_Type__c' => 'Asset Finance',
                     'Monthly_Account_Fee__c' => null,
-                    'Monthly_Repayment__c' => '',
+                    'Monthly_Repayment__c' => 29000,
                     'Nodifi_Group_ID__c' => $application->group->id,
                     'Nodifi_GUID__c' => '2F2F8F09-8564-4A76-852C-420036EA8627',
                     'Nodifi_Record_ID__c' => '25',
                     'Nodifi_User_ID__c' => '1234',
                     'Notes__c' => null,
-                    'Origination_Fee__c' => '',
+                    'Origination_Fee__c' => 1000,
                     'Origination_Fee_Financed__c' => true,
                     'Other_Bank_Fees__c' => null,
                     'Other_Bank_Fees_Financed__c' => true,
@@ -161,8 +167,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Status__c' => 'Draft',
                     'Submitted_Date__c' => null,
                     'Term__c' => 72,
-                    'Total_Amount_Financed_ex_Brokerage__c' => '',
-                    'Name' => '',
+                    'Total_Amount_Financed_ex_Brokerage__c' => 66419,
                     'Updated_at__c' => '2024-08-21',
                 ],
             ])->once();
@@ -185,6 +190,9 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                 'id' => 1234,
             ]),
         ]);
+
+        $application->purchases->first()->description = 'Some purchase';
+        $application->purchases->first()->save();
 
         $application->loan->forceFill([
             'actual_broker_commission_inc_gst' => 5673.23,
@@ -235,16 +243,16 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Lender__c' => 'ANZ',
                     'TRO_Lender_Rebate_inc_GST__c' => null,
                     'Lender_Reference__c' => 'Sample Reference',
-                    'Loan_Description__c' => '',
+                    'Loan_Description__c' => 'Some purchase',
                     'Loan_Type__c' => 'Asset Finance',
                     'Monthly_Account_Fee__c' => null,
-                    'Monthly_Repayment__c' => '',
+                    'Monthly_Repayment__c' => 29000,
                     'Nodifi_Group_ID__c' => $application->group->id,
                     'Nodifi_GUID__c' => '2F2F8F09-8564-4A76-852C-420036EA8627',
                     'Nodifi_Record_ID__c' => '25',
                     'Nodifi_User_ID__c' => '1234',
                     'Notes__c' => null,
-                    'Origination_Fee__c' => '',
+                    'Origination_Fee__c' => 1000,
                     'Origination_Fee_Financed__c' => true,
                     'Other_Bank_Fees__c' => null,
                     'Other_Bank_Fees_Financed__c' => true,
@@ -261,8 +269,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Status__c' => 'Draft',
                     'Submitted_Date__c' => null,
                     'Term__c' => 72,
-                    'Total_Amount_Financed_ex_Brokerage__c' => '',
-                    'Name' => '',
+                    'Total_Amount_Financed_ex_Brokerage__c' => 66419,
                     'Updated_at__c' => '2024-08-21',
                 ],
             ])->once();
@@ -285,6 +292,9 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                 'id' => 1234,
             ]),
         ]);
+
+        $application->purchases->first()->description = 'Some purchase';
+        $application->purchases->first()->save();
 
         $application->loan->forceFill([
             'actual_broker_commission_inc_gst' => 5673.23,
@@ -402,16 +412,16 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Lender__c' => 'ANZ',
                     'TRO_Lender_Rebate_inc_GST__c' => null,
                     'Lender_Reference__c' => 'Sample Reference',
-                    'Loan_Description__c' => '',
+                    'Loan_Description__c' => 'Some purchase',
                     'Loan_Type__c' => 'Asset Finance',
                     'Monthly_Account_Fee__c' => null,
-                    'Monthly_Repayment__c' => '',
+                    'Monthly_Repayment__c' => 29000,
                     'Nodifi_Group_ID__c' => $application->group->id,
                     'Nodifi_GUID__c' => '2F2F8F09-8564-4A76-852C-420036EA8627',
                     'Nodifi_Record_ID__c' => '25',
                     'Nodifi_User_ID__c' => '1234',
                     'Notes__c' => null,
-                    'Origination_Fee__c' => '',
+                    'Origination_Fee__c' => 1000,
                     'Origination_Fee_Financed__c' => true,
                     'Other_Bank_Fees__c' => null,
                     'Other_Bank_Fees_Financed__c' => true,
@@ -428,8 +438,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Status__c' => 'Draft',
                     'Submitted_Date__c' => null,
                     'Term__c' => 72,
-                    'Total_Amount_Financed_ex_Brokerage__c' => '',
-                    'Name' => '',
+                    'Total_Amount_Financed_ex_Brokerage__c' => 66419,
                     'Updated_at__c' => '2024-08-21',
                 ],
             ])->once();
