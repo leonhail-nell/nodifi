@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { ReactWrapper } from '@/Components';
+import { EmbedLayout, ReactWrapper } from '@/Components';
 import { Head } from '@inertiajs/vue3';
 import { SystemManagementTools } from 'nodifi-ui';
+
+defineOptions({ layout: EmbedLayout });
 
 defineProps<{
   nodifiCloudAccessToken: string;
