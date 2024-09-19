@@ -122,7 +122,7 @@
     "financialDetails": {
         "interestRate": 65,
         "loanTermInMonths": "36",
-        "originationFee": 1100,
+        "originationFee": 452,
         "paymentFrequency": "Monthly",
         "paymentMode": "Arrears"
     },

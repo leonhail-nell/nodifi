@@ -37,7 +37,7 @@ final class FinancialDetails extends DataTransferObject
         return new self([
             'interestRate' => $loan->customer_discount_rate,
             'loanTermInMonths' => (string) $loan->lender_submission_fields->termMonths,
-            'originationFee' => $loan->requested_broker_fee,
+            'originationFee' => $loan->lender_submission_fields->brokerFee,
             'paymentFrequency' => Frequency::monthly(),
         ]);
     }
