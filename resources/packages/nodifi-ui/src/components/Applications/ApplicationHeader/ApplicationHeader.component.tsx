@@ -176,7 +176,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             </ListItemIcon>
             <ListItemText>Print Application</ListItemText>
           </MenuItem>
-          <MenuItem onClick={handleChangeApplicationType}>
+          <MenuItem disabled={isApplicationClosed} onClick={handleChangeApplicationType}>
             <ListItemIcon>
               <SwapHoriz />
             </ListItemIcon>
