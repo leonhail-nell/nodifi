@@ -17,6 +17,7 @@ export const useChangeApplicationType = () => {
     onSuccess: (_, { application }) => {
       queryClient.resetQueries(['getApplication', application]);
       queryClient.resetQueries(['useGetApplicationType', application]);
+      queryClient.resetQueries(['useGetLenderFlow', application]);
     },
   });
 };
