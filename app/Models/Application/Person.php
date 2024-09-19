@@ -48,6 +48,7 @@ use Illuminate\Support\Str;
 /**
  * @property-read string $name
  * @property-read \Carbon\CarbonInterval $total_employment_history
+ * @property-read \Carbon\CarbonInterval $total_occupancy_duration
  * @property-read \App\Nodifi\Money\Money $total_monthly_income
  * @property-read string $display_name
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
@@ -742,6 +743,27 @@ class Person extends Model implements FamResource, Nameable
                 $end = ($this->employments->filter->isCurrent()->isNotEmpty())
                     ? Date::now()
                     : $this->employments->sortByDesc('end_date')->first()?->end_date;
+
+                return filled($start) && filled($end)
+                    ? CarbonInterval::make($start->diff($end))
+                    : CarbonInterval::years(0);
+            }
+        );
+    }
+
+    protected function totalOccupancyDuration(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $start = $this->occupancies
+                    ->sortBy->start_date
+                    ->first()?->start_date;
+
+                $end = ($this->occupancies->filter->isCurrent()->isNotEmpty())
+                    ? Date::now()
+                    : $this->occupancies
+                        ->sortByDesc->end_date
+                        ->first()?->end_date;
 
                 return filled($start) && filled($end)
                     ? CarbonInterval::make($start->diff($end))

@@ -92,3 +92,31 @@ it('rounds up duration in months', function () {
 
     $this->assertEquals(33, $income->duration_in_months);
 });
+
+it('returns the Occupancy duration', function (Occupancy $occupancy, string $days) {
+    Date::setTestNow('2021-01-01');
+
+    expect($occupancy->duration->forHumans())->toBe($days);
+})->with([
+    'Start and end date' => fn () => [
+        Occupancy::factory()->current()->create([
+            'start_date' => '2020-01-01',
+            'end_date' => '2024-02-10',
+        ]),
+        '4 years 1 month 1 week 2 days',
+    ],
+    'Current with start date' => fn () => [
+        Occupancy::factory()->current()->create([
+            'start_date' => '2020-01-01',
+            'end_date' => null,
+        ]),
+        '1 year',
+    ],
+    'Missing data' => fn () => [
+        Occupancy::factory()->current()->create([
+            'start_date' => null,
+            'end_date' => null,
+        ]),
+        '1 second',
+    ],
+]);

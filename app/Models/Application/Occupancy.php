@@ -9,6 +9,7 @@ use App\Models\Model;
 use App\Nodifi\Enum\Values\ResidentialCategory;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
+use Carbon\CarbonInterval;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Date;
 
+/**
+ * @property-read \Carbon\CarbonInterval $duration
+ */
 class Occupancy extends Model
 {
     use CalculatesAge;
@@ -197,6 +201,21 @@ class Occupancy extends Model
             set: fn (LenderOccupancy|array|null $value) => [
                 'lender' => $value ? json_encode((array) $value) : $value,
             ]
+        );
+    }
+
+    protected function duration(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                filled($this->start_date) && filled($this->end_date) => CarbonInterval::make(
+                    $this->start_date->diff($this->end_date)
+                ),
+                filled($this->start_date) && $this->isCurrent() => CarbonInterval::make(
+                    $this->start_date->diff(Date::now())
+                ),
+                default => CarbonInterval::years(0),
+            },
         );
     }
 }

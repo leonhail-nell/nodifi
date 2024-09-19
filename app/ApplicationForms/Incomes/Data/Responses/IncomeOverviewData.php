@@ -4,15 +4,17 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Incomes\Data\Responses;
 
+use App\Concerns\FormatsIntervals;
 use App\Data\Data;
 use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
-use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
 final class IncomeOverviewData extends Data
 {
+    use FormatsIntervals;
+
     private const REQUIRED_EMPLOYMENT_YEARS = 3;
 
     public function __construct(
@@ -32,12 +34,7 @@ final class IncomeOverviewData extends Data
         return new self(
             id: $person->id,
             name: $person->display_name,
-            totalEmploymentHistory: $person->total_employment_history->forHumans([
-                'parts' => 2,
-                'join' => ', ',
-                'minimumUnit' => 'month',
-                'options' => CarbonInterface::ROUND,
-            ]),
+            totalEmploymentHistory: self::toYearsMonths($person->total_employment_history),
             hasSufficientEmploymentHistory: $person->total_employment_history->y >= self::REQUIRED_EMPLOYMENT_YEARS,
             totalMonthlyIncome: $person->total_monthly_income,
             currentIncomes: $person->incomes->filter->isCurrent()->values()->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))->all(),

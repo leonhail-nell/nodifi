@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Incomes\Data\Responses;
 
 use App\ApplicationForms\Data\Responses\AddressData;
+use App\Concerns\FormatsIntervals;
 use App\Data\Data;
 use App\Data\KindData;
 use App\Enums\Applications\NoIncomeReason;
@@ -18,13 +19,14 @@ use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\ReportingPeriod;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FinancialObjects\IncomeSplit;
-use Carbon\CarbonInterface;
 use DateTimeInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
 class IncomeData extends Data
 {
+    use FormatsIntervals;
+
     public function __construct(
         public string $id,
         public ?KindData $kind,
@@ -71,12 +73,7 @@ class IncomeData extends Data
             situation: IncomeSituation::tryFromNull($income->income_situation),
             startDate: $income->start_date,
             endDate: $income->end_date,
-            duration: $income->duration->forHumans([
-                'parts' => 2,
-                'join' => ', ',
-                'minimumUnit' => 'month',
-                'options' => CarbonInterface::ROUND,
-            ]),
+            duration: self::toYearsMonths($income->duration),
             isOnProbation: YesNo::tryFromNull($income->employment_on_probation)?->toBoolean(),
             employmentStatus: EmploymentJobStatus::whenFilled($income->employment_job_status),
             jobTitle: $income->job_title ?: '',

@@ -343,7 +343,11 @@ Route::middleware([
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
-                Route::get('entities', Enablement\GetRoleTreeController::class)->name('entities');
+
+                Route::prefix('business-entities')->name('business-entities.')->group(function () {
+                    Route::get('/', Enablement\BusinessEntities\GetRoleTreeController::class)->name('index');
+                    Route::get('/person/{person:id}', Enablement\BusinessEntities\GetIndividualPersonController::class)->name('person');
+                });
 
                 Route::prefix('securities')->name('securities.')->group(function () {
                     Route::get('securities', Enablement\GetSecuritiesController::class)->name('index');

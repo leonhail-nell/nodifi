@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Enablement\Http\Controllers;
+namespace App\Enablement\Http\Controllers\BusinessEntities;
 
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\Enums\ApiGroup;
@@ -20,7 +20,7 @@ class GetRoleTreeController extends Controller
     public function __invoke(Application $application)
     {
         abort_unless(
-            $application->loan->isCommercial(),
+            $application->loan?->isCommercial() ?: false,
             Response::HTTP_FORBIDDEN
         );
 

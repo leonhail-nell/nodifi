@@ -2,10 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\CommercialAsset\Controllers;
-
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
-use App\Enablement\Http\Controllers\GetRoleTreeController;
+use App\Enablement\Http\Controllers\BusinessEntities\GetRoleTreeController;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -35,7 +33,7 @@ describe(GetRoleTreeController::class, function () {
             ->save();
 
         getJson(
-            route('api.v2.applications.enablement.entities', [
+            route('api.v2.applications.enablement.business-entities.index', [
                 'application' => $this->application->guid,
             ])
         )
@@ -50,7 +48,7 @@ describe(GetRoleTreeController::class, function () {
         ]);
 
         getJson(
-            route('api.v2.applications.enablement.entities', [
+            route('api.v2.applications.enablement.business-entities.index', [
                 'application' => $application->guid,
             ])
         )
@@ -59,7 +57,7 @@ describe(GetRoleTreeController::class, function () {
 
     it('returns 404 when no primary structure', function () {
         getJson(
-            route('api.v2.applications.enablement.entities', [
+            route('api.v2.applications.enablement.business-entities.index', [
                 'application' => $this->application->guid,
             ])
         )
@@ -74,7 +72,7 @@ describe(GetRoleTreeController::class, function () {
             ->save();
 
         getJson(
-            route('api.v2.applications.enablement.entities', [
+            route('api.v2.applications.enablement.business-entities.index', [
                 'application' => $this->application->guid,
             ])
         )

@@ -627,6 +627,117 @@ it('computes total employment history', function (callable $employments, CarbonI
     ],
 ]);
 
+it('computes total occupancy duration', function (callable $occupancies, CarbonInterval $expected) {
+    Date::setTestNow('2024-06-25');
+
+    /** @var \App\Models\Application\Person $person */
+    $person = Person::factory()->create();
+
+    $person->occupancies()->saveMany($occupancies());
+
+    ray($person->total_occupancy_duration);
+    expect($person->total_occupancy_duration->equalTo($expected))->toBeTrue();
+})->with([
+    'Current' => [
+        'occupancies' => fn () => [
+            Occupancy::factory()->current()->create([
+                'start_date' => '2020-06-25',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(4),
+    ],
+    'Current and previous' => [
+        'occupancies' => fn () => [
+            Occupancy::factory()->current()->create([
+                'start_date' => '2020-06-25',
+            ]),
+            Occupancy::factory()->previous()->create([
+                'start_date' => '2014-06-25',
+                'end_date' => '2020-06-24',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(10),
+    ],
+    'Current and multiple previous' => [
+        'occupancies' => fn () => [
+            Occupancy::factory()->current()->create([
+                'start_date' => '2020-06-25',
+            ]),
+            Occupancy::factory()->previous()->create([
+                'start_date' => '2014-06-25',
+                'end_date' => '2020-06-24',
+            ]),
+            Occupancy::factory()->previous()->create([
+                'start_date' => '2009-06-25',
+                'end_date' => '2014-06-24',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(15),
+    ],
+    'Multiple current' => [
+        'occupancies' => fn () => [
+            Occupancy::factory()->current()->create([
+                'start_date' => '2020-06-25',
+            ]),
+            Occupancy::factory()->current()->create([
+                'start_date' => '2014-06-25',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(10),
+    ],
+    'Multiple previous' => [
+        'occupancies' => fn () => [
+            Occupancy::factory()->previous()->create([
+                'start_date' => '2020-06-25',
+                'end_date' => '2023-06-25',
+            ]),
+            Occupancy::factory()->previous()->create([
+                'start_date' => '2014-06-25',
+                'end_date' => '2020-06-24',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(9),
+    ],
+    'Null start dates' => [
+        'occupancies' => fn () => [
+            Occupancy::factory()->current()->create([
+                'start_date' => null,
+            ]),
+            Occupancy::factory()->previous()->create([
+                'start_date' => null,
+                'end_date' => '2020-06-24',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(0),
+    ],
+    'Null end dates' => [
+        'occupancies' => fn () => [
+            Occupancy::factory()->previous()->create([
+                'start_date' => '2020-06-25',
+                'end_date' => null,
+            ]),
+            Occupancy::factory()->previous()->create([
+                'start_date' => '2014-06-25',
+                'end_date' => null,
+            ]),
+        ],
+        'expected' => CarbonInterval::years(0),
+    ],
+    'Null dates' => [
+        'occupancies' => fn () => [
+            Occupancy::factory()->previous()->create([
+                'start_date' => null,
+                'end_date' => null,
+            ]),
+        ],
+        'expected' => CarbonInterval::years(0),
+    ],
+    'No Occupancies' => [
+        'occupancies' => fn () => [],
+        'expected' => CarbonInterval::years(0),
+    ],
+]);
+
 it('computes total monthly income', function () {
     /** @var \App\Models\Application\Person $person */
     $person = Person::factory()->create();
