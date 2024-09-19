@@ -58,8 +58,8 @@ export const IntegrationTable = () => {
       <IntegrationSettingsDrawer connectorType={integration} />
 
       <Alert severity={'info'} icon={<Info fontSize={'small'} />} sx={{ width: '100%' }}>
-        Integrations require an accreditation / agreement with the lender. Please speak to your Nodifi representative to
-        discuss how to obtain accreditation.
+        Integrations require an accreditation / agreement with the lender. Please speak to your LMG Asset Finance
+        representative to discuss how to obtain accreditation.
       </Alert>
 
       <Stack spacing={1}>
