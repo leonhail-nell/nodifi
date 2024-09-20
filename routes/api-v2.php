@@ -347,6 +347,7 @@ Route::middleware([
                 Route::prefix('business-entities')->name('business-entities.')->group(function () {
                     Route::get('/', Enablement\BusinessEntities\GetRoleTreeController::class)->name('index');
                     Route::get('/person/{person:id}', Enablement\BusinessEntities\GetIndividualPersonController::class)->name('person');
+                    Route::get('/business/{business:id}', Enablement\BusinessEntities\GetIndividualBusinessController::class)->name('business');
                 });
 
                 Route::prefix('securities')->name('securities.')->group(function () {

@@ -15676,19 +15676,9 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/CompanyApplicantType.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$child\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/ContactDetailsType.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(string, int\\)\\: mixed\\)\\|null, Closure\\(int, int\\)\\: array\\{age\\: int\\} given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/DependentListType.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int,Illuminate\\\\Database\\\\Eloquent\\\\Model\\>\\:\\:map\\(\\) expects callable\\(Illuminate\\\\Database\\\\Eloquent\\\\Model, int\\)\\: App\\\\Lenders\\\\Integrations\\\\Westpac\\\\DataTransferObjects\\\\DirectorType, Closure\\(App\\\\Models\\\\Application\\\\Part\\)\\: App\\\\Lenders\\\\Integrations\\\\Westpac\\\\DataTransferObjects\\\\DirectorType given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/DirectorsType.php
 
 		-
 			message: "#^Call to function method_exists\\(\\) with 'App\\\\\\\\Lenders\\\\\\\\Integrations\\\\\\\\Westpac\\\\\\\\DataTransferObjects\\\\\\\\EarthMovingFinancedGoodsType' and 'purchaseKey' will always evaluate to false\\.$#"

@@ -40,6 +40,10 @@ use Illuminate\Support\Str;
  * @property-read string $display_name
  * @property \App\DataTransferObjects\Lender\Business $lender
  * @property-read \App\Models\Application\Address|null $current_address
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $beneficiaries
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $directors
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $partners
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $trustees
  */
 #[
     LodataIdentifier('Business'),
@@ -271,6 +275,11 @@ class Business extends Model implements FamResource
         return $this->childParts()->where([
             'kind_id' => Kinds\Part::director(),
         ]);
+    }
+
+    public function partners(): MorphMany
+    {
+        return $this->childParts()->where('kind_id', Kinds\Part::partner());
     }
 
     public function trustees(): MorphMany

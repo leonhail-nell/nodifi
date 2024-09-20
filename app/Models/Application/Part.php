@@ -139,4 +139,9 @@ class Part extends Model
     {
         return $this->kind_type === PartKind::keyContact();
     }
+
+    public function isDirector(): bool
+    {
+        return $this->kind_type === PartKind::director();
+    }
 }
