@@ -3,52 +3,106 @@
 declare(strict_types=1);
 
 use App\Data\Applications\TotalExpensesData;
-use App\Data\Applications\TotalIncomesData;
 use App\Enablement\Data\Responses\ServicingDetailsData;
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
+use App\Models\Application\Income;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Enablement');
 
 beforeEach(function () {
-    $this->application = Application::factory()->consumerJoint()->create();
+    $this->application = Application::factory()->withPrimaryIndividualApplicant()->create();
+    $this->person = $this->application->primaryApplicant();
+
+    $currentIncome = $this->application->incomes()->save(
+        Income::factory()->currentPaygEmployment()->create([
+            'net_monthly_amount' => 540,
+            'benefit_amount' => null,
+            'net_income' => null,
+            'overtime_pay_monthly_net' => null,
+            'bonus_monthly_net' => null,
+            'commission_monthly_net' => null,
+            'work_allowance_net_monthly' => null,
+            'investment_income' => null,
+            'revenue' => null,
+            'net_standard_pay' => null,
+            'gross_annual_income' => null,
+            'depreciation' => null,
+            'profit_before_tax_annual' => null,
+        ])
+    );
+    $currentIncome->people()->attach($this->person);
+    $currentIncome->save();
+
+    $secondaryIncome = $this->application->incomes()->save(
+        Income::factory()->make([
+            'kind_id' => IncomeKind::agePension()->value,
+            'income_situation' => IncomeSituation::secondary()->value,
+            'employment_job_status' => 'Other Income',
+            'net_monthly_amount' => 43.33,
+            'income_period' => 'Monthly',
+            'benefit_amount' => 43.33,
+            'net_monthly_amount' => null,
+            'net_income' => null,
+            'overtime_pay_monthly_net' => null,
+            'bonus_monthly_net' => null,
+            'commission_monthly_net' => null,
+            'work_allowance_net_monthly' => null,
+            'investment_income' => null,
+            'revenue' => null,
+            'net_standard_pay' => null,
+            'gross_annual_income' => null,
+            'depreciation' => null,
+            'profit_before_tax_annual' => null,
+        ])
+    );
+    $secondaryIncome->people()->attach($this->person);
+    $secondaryIncome->save();
+
+    $expense = $this->application->expenses()->save(
+        Expense::factory()->livingExpenses()->create()
+    );
+
+    $expense->people()->attach($this->person);
+    $expense->save();
+});
+
+it('ensures income values are calculated correctly', function () {
+    expect($dto = ServicingDetailsData::fromApplication($this->application))
+        ->toBeInstanceOf(ServicingDetailsData::class)
+        ->incomes->toHaveCount(1)
+        ->and($dto->incomes->first())
+        ->name->not->toBeNull()
+        ->totalPrimaryIncome->toDecimal()->toBe('540.00')
+        ->totalSecondaryIncome->toDecimal()->toBe('43.33')
+        ->totalIncome->toDecimal()->toBe('583.33');
 });
 
 it('returns servicing details data correctly', function () {
     expect($dto = ServicingDetailsData::fromApplication($this->application))
         ->toBeInstanceOf(ServicingDetailsData::class)
-        ->surplus->toDecimal()->toBe('137781.00')
+        ->surplus->toDecimal()->toBe('-416.67')
         ->commitment->toDecimal()->toBe('29000.00')
-        ->incomes->toHaveCount(2)
-        ->totalMonthlyIncome->toDecimal()->toBe('186641.00')
+        ->incomes->toHaveCount(1)
+        ->totalMonthlyIncome->toDecimal()->toBe('583.33')
         ->and($dto->incomes->first())
         ->name->not->toBeNull()
-        ->totalIncomesData->toBeInstanceOf(TotalIncomesData::class)
-        ->totalIncomesData->totalPrimaryIncome->value->toBe('119442.00')
-        ->totalIncomesData->totalSecondaryIncome->value->toBe('266.50')
-        ->totalIncomesData->totalIncome->value->toBe('119708.50')
-        ->and($dto->incomes->last())
-        ->name->not->toBeNull()
-        ->totalIncomesData->toBeInstanceOf(TotalIncomesData::class)
-        ->totalIncomesData->totalPrimaryIncome->value->toBe('12345.00')
-        ->totalIncomesData->totalSecondaryIncome->value->toBe('54587.50')
-        ->totalIncomesData->totalIncome->value->toBe('66932.50')
+        ->totalPrimaryIncome->toDecimal()->toBe('540.00')
+        ->totalSecondaryIncome->toDecimal()->toBe('43.33')
+        ->totalIncome->toDecimal()->toBe('583.33')
         ->and($dto)
         ->totalExpenses->toBeInstanceOf(TotalExpensesData::class);
 });
 
 it('returns an empty data if people has no orphan', function () {
-    $primaryApplicant = $this->application->people->first();
-    $primaryApplicant->parentParts()->delete();
+    $this->person->parentParts()->delete();
+    expect($this->person->fresh()->isOrphan())->toBeTrue();
 
-    $secondaryApplicant = $this->application->people->last();
-    $secondaryApplicant->parentParts()->delete();
-
-    expect($primaryApplicant->isOrphan())->toBeTrue();
-    expect($secondaryApplicant->isOrphan())->toBeTrue();
-
-    expect($dto = ServicingDetailsData::fromApplication($this->application))
+    expect($dto = ServicingDetailsData::fromApplication($this->application->fresh()))
         ->toBeInstanceOf(ServicingDetailsData::class)
         ->incomes->toHaveCount(0)
         ->totalMonthlyIncome->toDecimal()->toBe('0.00');
@@ -70,46 +124,35 @@ it('returns the living expenses correctly', function () {
         ->education->value->toBe('100.00')
         ->otherLivingExpenses->value->toBe('100.00')
         ->rentAndBoard->value->toBe('0.00')
-        ->propertyLoans->value->toBe('8666.67')
+        ->propertyLoans->value->toBe('0.00')
         ->assetLoans->value->toBe('0.00')
         ->unsecuredLoans->value->toBe('0.00')
-        ->cardsAndCredit->value->toBe('10193.33')
+        ->cardsAndCredit->value->toBe('0.00')
         ->otherLoans->value->toBe('0.00')
         ->totalLivingExpenses->value->toBe('1000.00')
         ->totalHouseholdExpenses->value->toBe('1000.00')
-        ->totalFinancialExpenses->value->toBe('18860.00')
-        ->totalMonthlyExpense->value->toBe('19860.00');
+        ->totalFinancialExpenses->value->toBe('0.00')
+        ->totalMonthlyExpense->value->toBe('1000.00');
 });
 
 it('returns an empty data if applicants have no income and expenses', function () {
-    $primaryApplicant = $this->application->people->first();
-    $primaryApplicant->incomes()->delete();
-    $primaryApplicant->expenses()->delete();
+    $this->person->incomes()->delete();
+    $this->application->expenses()->delete();
+    $this->application->loan->update([
+        'actual_monthly_payments' => null,
+    ]);
+    expect($this->person->fresh()->incomes)->toBeEmpty();
 
-    $secondaryApplicant = $this->application->people->last();
-    $secondaryApplicant->incomes()->delete();
-    $secondaryApplicant->expenses()->delete();
-
-    expect($primaryApplicant->incomes)->toBeEmpty();
-    expect($secondaryApplicant->incomes)->toBeEmpty();
-
-    $this->application->loan->actual_monthly_payments = null;
-
-    expect($dto = ServicingDetailsData::fromApplication($this->application))
+    expect($dto = ServicingDetailsData::fromApplication($this->application->fresh()))
         ->toBeInstanceOf(ServicingDetailsData::class)
         ->surplus->toDecimal()->toBe('0.00')
         ->commitment->toBeNull()
-        ->incomes->toHaveCount(2)
-        ->incomes->first()->name->not->toBeNull()
-        ->and($dto->incomes->first()->totalIncomesData)
-        ->toBeInstanceOf(TotalIncomesData::class)
-        ->totalPrimaryIncome->value->toBe('0.00')
-        ->totalSecondaryIncome->value->toBe('0.00')
-        ->totalIncome->value->toBe('0.00')
-        ->and($dto->incomes->last()->totalIncomesData)
-        ->toBeInstanceOf(TotalIncomesData::class)
-        ->totalPrimaryIncome->value->toBe('0.00')
-        ->totalSecondaryIncome->value->toBe('0.00')
-        ->totalIncome->value->toBe('0.00')
-        ->totalMonthlyIncome->toBeNull();
+        ->totalMonthlyIncome->toDecimal()->toBe('0.00')
+        ->incomes->toHaveCount(1)
+        ->and($dto->incomes->first())
+        ->name->not->toBeNull()
+        ->totalPrimaryIncome->toDecimal()->toBe('0.00')
+        ->totalSecondaryIncome->toDecimal()->toBe('0.00')
+        ->totalIncome->toDecimal()->toBe('0.00')
+        ->and($dto->totalExpenses->totalMonthlyExpense->value)->toBe('0.00');
 });

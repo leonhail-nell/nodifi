@@ -20,29 +20,31 @@ final class ServicingDetailsData extends Data
     #[Computed]
     public Money $surplus;
 
+    #[Computed]
+    public Money $totalMonthlyIncome;
+
     public function __construct(
         public ?Money $commitment,
+
         #[DataCollectionOf(MonthlyIncomeData::class)]
         public DataCollection $incomes,
-        public Money $totalMonthlyIncome,
+
         #[DataCollectionOf(ExpenseData::class)]
         public TotalExpensesData $totalExpenses,
     ) {
-        $this->surplus = $totalMonthlyIncome
-            ->minus($totalExpenses->totalFinancialExpenses->value)
-            ->minus($totalExpenses->totalHouseholdExpenses->value)
-            ->minus($commitment ?: 0);
+        $this->totalMonthlyIncome = Money::make(0)->add(...collect($incomes->all())->map->totalIncome);
+        $this->surplus = $this->totalMonthlyIncome
+            ->minus($totalExpenses->totalMonthlyExpense->value);
     }
 
     public static function fromApplication(Application $application): self
     {
         $people = $application->people->reject->isOrphan();
-        $expenses = $application->expenses()->whereNotOrphaned()->get();
+        $expenses = $application->expenses;
 
         return new self(
             commitment: Money::makeWhen($application->loan?->actual_monthly_payments),
-            incomes: $monthlyIncome = MonthlyIncomeData::collection($people),
-            totalMonthlyIncome: Money::make(($monthlyIncome->toCollection())->sum('totalIncomesData.totalIncome.value')),
+            incomes: MonthlyIncomeData::collection($people),
             totalExpenses: TotalExpensesData::from($expenses)
         );
     }
