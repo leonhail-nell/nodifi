@@ -60,7 +60,7 @@ it('pushes a lead into salesforce', function () {
                 'IndividualLastName__c' => 'Ruecker',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => null,
+                'PreferredLoanAmount__c' => 50000,
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Private Introducer',
             ],
@@ -137,7 +137,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
                 'IndividualLastName__c' => 'Ruecker',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => null,
+                'PreferredLoanAmount__c' => 50000.0,
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Private Introducer',
             ],
@@ -169,6 +169,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
         'person_1_last_name' => 'Ruecker',
         'person_1_mobile' => '0400000000',
         'application_id' => $application->id,
+        'purchase_1_purchase_price' => 50000,
     ]);
 })->with([
     'No users found' => [

@@ -122,7 +122,7 @@ NOTES;
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => null,
+                'PreferredLoanAmount__c' => 50000,
                 'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
                 'OwnerId' => '0059200000B4ZbxAAF',

@@ -24,7 +24,7 @@ class BrokerWebsiteGravityFormWebhook extends ProcessWebhookJob
 {
     public function handle(CreateLead $createLead): void
     {
-        $validator = Validator::make($data = $this->webhookCall->payload ?? [], [
+        $validator = Validator::make($data = array_filter($this->webhookCall->payload ?? []), [
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|email',
@@ -62,7 +62,7 @@ class BrokerWebsiteGravityFormWebhook extends ProcessWebhookJob
             ),
             form: Form::brokerWebsite(),
             groupId: (int) $data['group_id'],
-            forBusinessUse: (bool) $data['business_purposes'],
+            forBusinessUse: (bool) ($data['business_purposes'] ?? false),
             notes: $data['notes'] ?? '',
             ownerId: ((int) $data['user_id']) ?: null,
         );

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\NodifiCRM\Jobs;
 
-use App\Enums\LeadSource;
 use App\Enums\YesNo;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Kinds\Purchase;
@@ -41,10 +40,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         }
 
         $leadSource = $this->lead->form->toLeadSource();
-        $loanAmount = match ($leadSource) {
-            LeadSource::AssetFinanceExchange => $this->lead->application->loan?->amount ?? $this->lead->purchase_1_purchase_price,
-            default => $this->lead->application->loan?->amount,
-        };
+        $loanAmount = $this->lead->application->loan?->amount ?? $this->lead->purchase_1_purchase_price;
 
         $data = [
             'NodifiLead__c' => $this->lead->id,

@@ -60,7 +60,7 @@ it('processes a gravity form webhoook', function () {
         'postcode' => '5000',
         'group_id' => '12345',
         'user_id' => (string) $user->id,
-        'business_purposes' => '1',
+        'business_purposes' => null,
         'notes' => 'These are some notes.',
     ];
 
@@ -74,7 +74,7 @@ it('processes a gravity form webhoook', function () {
         'person_1_email' => 'test@test.com',
         'person_1_mobile' => '0422111333',
         'purchase_1_purchase_price' => '50000.00',
-        'finance_for_business_purposes' => 'Yes',
+        'finance_for_business_purposes' => 'No',
         'notes' => 'These are some notes.',
     ]);
 
