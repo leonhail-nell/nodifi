@@ -29,6 +29,11 @@ class GetReferralHubs
             UserException::hasNoDefaultGroup($user)
         );
 
+        // Scope the referral hubs to the user's state if not provided in the request
+        if (is_null($state)) {
+            $state = $user->state ?: $user->defaultGroup->state;
+        }
+
         return ReferralHub::orderBy('name')
             // By default, only show referral hubs that are open to receiving referrals (unless agreement already exists)
             ->acceptingReferrals($user->defaultGroup)

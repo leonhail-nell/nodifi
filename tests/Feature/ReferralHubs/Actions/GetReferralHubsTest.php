@@ -137,6 +137,54 @@ describe(GetReferralHubs::class, function () {
             ->toContain(AuState::VIC);
     });
 
+    it('can will scope by state on the user by default', function () {
+        $this->user->update([
+            'state' => AuState::VIC,
+        ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::SA]]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::VIC]]);
+
+        expect(app(GetReferralHubs::class)->__invoke(
+            user: $this->user,
+            state: null
+        ))->toHaveCount(1)
+            ->first()
+            ->states
+            ->toContain(AuState::VIC);
+    });
+
+    it('can will scope by state on the default group if users is not set', function () {
+        $this->user->update([
+            'state' => null,
+        ]);
+
+        $this->user->defaultGroup->update([
+            'state' => AuState::SA,
+        ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::SA]]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::VIC]]);
+
+        expect(app(GetReferralHubs::class)->__invoke(
+            user: $this->user,
+            state: null
+        ))->toHaveCount(1)
+            ->first()
+            ->states
+            ->toContain(AuState::SA);
+    });
+
     it('will return all hubs if state not passed', function () {
         ReferralHub::factory()
             ->open()
