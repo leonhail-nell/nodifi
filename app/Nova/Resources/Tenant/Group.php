@@ -18,6 +18,7 @@ use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
+use Laravel\Nova\Http\Requests\CreateResourceRequest;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Http\Requests\UpdateResourceRequest;
 use Laravel\Nova\Panel;
@@ -158,14 +159,14 @@ class Group extends Resource
 
     private function storeTopLenderByIndex(int $index): callable
     {
-        return function (UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) use ($index) {
+        return function (CreateResourceRequest|UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) use ($index) {
             $group->settings->lenders->topSix[$index] = $request->request->get($attribute);
         };
     }
 
     private function storeShouldCreateEngagement(): callable
     {
-        return function (UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
+        return function (CreateResourceRequest|UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
             $group->settings->shouldCreateEngagement = $request->boolean($attribute);
         };
     }

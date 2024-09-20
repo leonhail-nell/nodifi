@@ -20,7 +20,10 @@ class GroupPolicy
 
     public function create(User $user): bool
     {
-        return $user->hasRole(RoleName::TenantAppManager);
+        return $user->hasRole([
+            RoleName::Admin,
+            RoleName::TenantAppManager,
+        ]);
     }
 
     public function update(User $user, Group $group): bool

@@ -117,7 +117,7 @@ class User extends Resource
 
             BelongsToMany::make('Roles'),
 
-            BelongsToMany::make('Groups'),
+            BelongsToMany::make('Groups')->searchable(),
         ];
     }
 
