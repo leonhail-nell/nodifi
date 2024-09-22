@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Enums\ProductType;
 use App\Enums\Quote\BrokerageMethod;
+use App\Enums\QuoteType;
 use App\Models\Application\QuoteSetting;
 use Tests\TenantedTestCase;
 
@@ -37,3 +39,51 @@ it('calculates brokerage amount by method', function (
         0,
     ],
 ]);
+
+it('identifies application quotes', function () {
+    QuoteSetting::factory()->times(2)->sequence(
+        ['name' => 'Application Quote', 'quote_type' => QuoteType::Application],
+        ['name' => 'Standalone Quote', 'quote_type' => QuoteType::Standalone],
+    )->create();
+
+    expect(QuoteSetting::application()->get())
+        ->toHaveCount(1)
+        ->first()->name->toBe('Application Quote')
+        ->first()->quote_type->toBe(QuoteType::Application);
+});
+
+it('identifies standalone quotes', function () {
+    QuoteSetting::factory()->times(2)->sequence(
+        ['name' => 'Application Quote', 'quote_type' => QuoteType::Application],
+        ['name' => 'Standalone Quote', 'quote_type' => QuoteType::Standalone],
+    )->create();
+
+    expect(QuoteSetting::standalone()->get())
+        ->toHaveCount(1)
+        ->first()->name->toBe('Standalone Quote')
+        ->first()->quote_type->toBe(QuoteType::Standalone);
+});
+
+it('identifies secured quotes', function () {
+    QuoteSetting::factory()->times(2)->sequence(
+        ['name' => 'Secured Quote', 'product_type' => ProductType::Secured],
+        ['name' => 'Unsecured Quote', 'product_type' => ProductType::Unsecured],
+    )->create();
+
+    expect(QuoteSetting::secured()->get())
+        ->toHaveCount(1)
+        ->first()->name->toBe('Secured Quote')
+        ->first()->product_type->toBe(ProductType::Secured);
+});
+
+it('identifies unsecured quotes', function () {
+    QuoteSetting::factory()->times(2)->sequence(
+        ['name' => 'Secured Quote', 'product_type' => ProductType::Secured],
+        ['name' => 'Unsecured Quote', 'product_type' => ProductType::Unsecured],
+    )->create();
+
+    expect(QuoteSetting::unsecured()->get())
+        ->toHaveCount(1)
+        ->first()->name->toBe('Unsecured Quote')
+        ->first()->product_type->toBe(ProductType::Unsecured);
+});

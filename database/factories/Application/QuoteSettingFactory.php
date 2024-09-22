@@ -2,6 +2,8 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\ProductType;
+use App\Enums\QuoteType;
 use App\Enums\YesNo;
 use App\Models\Application\Quote;
 use App\Models\Application\QuoteSetting;
@@ -25,6 +27,13 @@ class QuoteSettingFactory extends Factory
             'user_id' => 1,
             'active' => 1,
         ];
+    }
+
+    public function application(): self
+    {
+        return $this->state([
+            'quote_type' => QuoteType::Application,
+        ]);
     }
 
     public function consumerAsset()
@@ -65,6 +74,27 @@ class QuoteSettingFactory extends Factory
             'credit_score_range' => 700,
             'customer_discount_rate' => 0,
             'date_of_birth' => Date::parse('1994-06-24'),
+        ]);
+    }
+
+    public function secured(): self
+    {
+        return $this->state([
+            'product_type' => ProductType::Secured,
+        ]);
+    }
+
+    public function standalone(): self
+    {
+        return $this->state([
+            'quote_type' => QuoteType::Standalone,
+        ]);
+    }
+
+    public function unsecured(): self
+    {
+        return $this->state([
+            'product_type' => ProductType::Unsecured,
         ]);
     }
 

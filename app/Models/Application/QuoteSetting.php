@@ -2,7 +2,9 @@
 
 namespace App\Models\Application;
 
+use App\Enums\ProductType;
 use App\Enums\Quote\BrokerageMethod;
+use App\Enums\QuoteType;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\User;
@@ -25,12 +27,17 @@ class QuoteSetting extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'quote_setting_id';
 
-    public static $excludeFromSchemaAttributes = [];
+    public static $excludeFromSchemaAttributes = [
+        'product_type',
+        'quote_type',
+    ];
 
     protected $fillable = [
         'active',
         'name',
         'loan_product',
+        'product_type',
+        'quote_type',
         'amount_required',
         'term_requested',
         'balloon_requested',
@@ -99,6 +106,8 @@ class QuoteSetting extends Model
         'active' => 'integer',
         'name' => 'string',
         'loan_product' => 'string',
+        'product_type' => ProductType::class,
+        'quote_type' => QuoteType::class,
         'amount_required' => 'double',
         'term_requested' => 'string',
         'balloon_requested' => 'double',
@@ -226,6 +235,26 @@ class QuoteSetting extends Model
             'owner',
             fn ($query) => $query->active()->accessible($user)
         );
+    }
+
+    public function scopeApplication(Builder $query): void
+    {
+        $query->where('quote_type', QuoteType::Application);
+    }
+
+    public function scopeSecured(Builder $query): void
+    {
+        $query->where('product_type', ProductType::Secured);
+    }
+
+    public function scopeStandalone(Builder $query): void
+    {
+        $query->where('quote_type', QuoteType::Standalone);
+    }
+
+    public function scopeUnsecured(Builder $query): void
+    {
+        $query->where('product_type', ProductType::Unsecured);
     }
 
     public function resolveBrokerageAmount(): float

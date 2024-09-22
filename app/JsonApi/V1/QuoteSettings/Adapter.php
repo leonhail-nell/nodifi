@@ -5,6 +5,7 @@ namespace App\JsonApi\V1\QuoteSettings;
 use App\JsonApi\V1\BaseAdapter;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Document\ResourceObject;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 class Adapter extends BaseAdapter
@@ -14,6 +15,14 @@ class Adapter extends BaseAdapter
     protected function creating($quoteSetting, ResourceObject $resource)
     {
         $this->attachOwner($quoteSetting);
+    }
+
+    protected function filter($query, Collection $filters): void
+    {
+        parent::filter($query, $filters);
+
+        /** @var \Illuminate\Database\Eloquent\Builder|\App\Models\Application\QuoteSetting $query */
+        $query->standalone();
     }
 
     // RELATIONSHIPS

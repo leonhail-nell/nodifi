@@ -296,8 +296,12 @@ class CalculatorFactory extends Factory
         ]);
     }
 
-    public function amortisation(?CarbonInterface $estimatedSettlementDate = null): static
-    {
+    public function amortisation(
+        ?CarbonInterface $estimatedSettlementDate = null,
+        string $purchaseAmount = '65000.00',
+        string $term = '60',
+        ?FixedPayment $balloon = null,
+    ): static {
         return $this->state([
             'type' => CalculatorType::AmortisationCalculator,
             'input' => new AmortisationFormData(
@@ -306,7 +310,7 @@ class CalculatorFactory extends Factory
                 estimatedSettlementDate: $estimatedSettlementDate ?: Date::today(),
                 purchaseAmountExGst: '59090.91',
                 isGstExempt: false,
-                purchaseAmount: '65000.00',
+                purchaseAmount: $purchaseAmount,
                 cashDeposit: '0.00',
                 tradeInAmount: '0.00',
                 payoutAmount: '0.00',
@@ -316,10 +320,10 @@ class CalculatorFactory extends Factory
                 gstFreeAmount: '0.00',
                 paymentTerms: PaymentTerm::inArrears(),
                 loanReason: 'Testing',
-                term: '60',
+                term: $term,
                 paymentFrequency: PaymentFrequency::Monthly,
                 wholesaleRate: '8.54',
-                balloon: new FixedPayment(method: FinancialMethod::Dollar, amount: '10000.00', percentage: '0'),
+                balloon: $balloon ?: new FixedPayment(method: FinancialMethod::Dollar, amount: '10000.00', percentage: '0'),
                 upfrontFees: '0.00',
                 financedFees: '0.00',
                 monthlyFee: '0.00',
