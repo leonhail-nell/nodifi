@@ -5,7 +5,7 @@ const props = defineProps<{
   logo: LogoType;
 }>();
 
-const imageUrl = new URL(`../../../../../../public/assets/img/${props.logo}.png`, import.meta.url).href;
+const imageUrl = new URL(`../../../../../../public/assets/img/${props.logo}.svg`, import.meta.url).href;
 </script>
 
 <template>

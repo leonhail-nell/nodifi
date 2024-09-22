@@ -1,7 +1,7 @@
 @extends('emails.templates.asset-finance-exchange.shared.layout')
 
 @section('content')
-<img style="width:200px;" src="https://nodifi.cloud/assets/img/asset-finance-exchange-dark.png">
+<img style="width:200px;" src="https://nodifi.cloud/assets/img/asset-finance-exchange-dark.svg">
 
 <div style="margin-top: 12px; margin-bottom: 12px;">
     <h3 style="

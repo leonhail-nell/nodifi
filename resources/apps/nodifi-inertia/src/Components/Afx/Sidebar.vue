@@ -46,7 +46,7 @@ defineEmits<{
                   </template>
                 </Button>
               </div>
-              <div class="w-42 p-4">
+              <div class="w-52 p-4">
                 <Logo logo="asset-finance-exchange-light" />
               </div>
             </div>
