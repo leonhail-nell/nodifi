@@ -2,16 +2,16 @@ import {
   Motion,
   PageContainer,
   PageContent,
-  PageHeader,
   PageLoader,
-  PageTitle,
   SecurityTableRowCollapse,
   TableRowCollapse,
 } from '@/components';
-import { useSecurities } from '@/hooks';
+import { useGetSecurities } from '@/hooks';
 import { Add, KeyboardArrowDown } from '@mui/icons-material';
 import {
+  Button,
   IconButton,
+  Stack,
   Table,
   TableBody,
   TableCell,
@@ -19,12 +19,24 @@ import {
   TableHead,
   TableRow,
   Typography,
+  styled,
 } from '@mui/material';
-import { MouseEvent, useMemo, useState } from 'react';
+import { MouseEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-const SecuritiesRow = (props: { row: App.Data.Applications.PurchaseData }) => {
-  const { application } = useParams();
+const StyledButton = styled(Button)(({ theme }) => ({
+  justifyContent: 'center',
+  alignItems: 'center',
+  color: theme.palette.text.primary,
+  backgroundColor: theme.palette.primary.lighter,
+  width: '480px',
+  ':hover': {
+    backgroundColor: theme.palette.primary.light,
+  },
+  '& .MuiButton-startIcon': { flexShrink: 0, marginX: 0 },
+}));
+
+const SecuritiesRow = (props: { row: App.Enablement.Data.Responses.SecurityIndexData }) => {
   const navigate = useNavigate();
   const { row } = props;
   const [open, setOpen] = useState(false);
@@ -36,14 +48,12 @@ const SecuritiesRow = (props: { row: App.Data.Applications.PurchaseData }) => {
 
   return (
     <>
-      <TableRow id={`security-${row.id}`} onClick={() => navigate(`/securities/${application}/${row.id}`)}>
+      <TableRow id={`security-${row.id}`} onClick={() => navigate(`${row.id}`)}>
         <TableCell scope="row">
-          <Typography variant="body1">
-            {`${row.condition} ${row.buildDate} ${row.make} ${row.model} ${row.variant}`}
-          </Typography>
+          <Typography variant="body1">{row.displayName}</Typography>
         </TableCell>
         <TableCell align="right">{row.purchasePrice?.currency}</TableCell>
-        <TableCell align="right">{row.requiredLoanAmount?.currency}</TableCell>
+        <TableCell align="right">{row.loanAmount?.currency}</TableCell>
         <TableCell align="right" size={'small'} width={10} onClick={(e: MouseEvent) => handleClickOpen(e)}>
           <IconButton aria-label="expand row" size="small" disableTouchRipple>
             <Motion key={row.id} type="rotate" animate={open}>
@@ -63,33 +73,19 @@ const SecuritiesRow = (props: { row: App.Data.Applications.PurchaseData }) => {
   );
 };
 
-export const SecuritiesBrokerIndex = () => {
+export const SecuritiesIndex = () => {
   const { application } = useParams();
   const {
     data: securities,
     isLoading: isSecuritiesLoading,
     isSuccess: isSecuritiesSuccess,
     isError: isSecuritiesError,
-  } = useSecurities(application || '');
+  } = useGetSecurities(application);
 
   const navigate = useNavigate();
 
-  const pageActions = useMemo(() => {
-    return [
-      {
-        label: 'Security',
-        icon: Add,
-        onClick: () => navigate(`/securities/${application}/create`),
-      },
-    ];
-  }, [navigate, application]);
-
   return (
-    <PageContainer size="lg">
-      <PageHeader>
-        <PageTitle title="Securities" actions={pageActions} />
-      </PageHeader>
-
+    <PageContainer sx={{ my: 2 }}>
       <PageContent>
         <TableContainer>
           <Table aria-label="collapsible table" id="securities-table">
@@ -125,11 +121,30 @@ export const SecuritiesBrokerIndex = () => {
               )}
 
               {isSecuritiesSuccess &&
-                securities?.length &&
+                securities?.length > 0 &&
                 securities?.map((security) => <SecuritiesRow key={security.id} row={security} />)}
             </TableBody>
           </Table>
         </TableContainer>
+
+        <Stack
+          sx={(theme) => ({
+            justifyContent: 'center',
+            alignItems: 'center',
+            p: 1,
+            mt: 2,
+            border: '1px dashed',
+            borderColor: theme.palette.grey[200],
+          })}
+        >
+          <StyledButton
+            onClick={() => navigate(`create`)}
+            variant="light"
+            startIcon={<Add sx={{ paddingRight: 0.5 }} />}
+          >
+            Security
+          </StyledButton>
+        </Stack>
       </PageContent>
     </PageContainer>
   );

@@ -2,7 +2,7 @@ import { Stack } from '@mui/material';
 import { ComponentProps, ReactNode } from 'react';
 
 export interface PageHeaderProps extends ComponentProps<typeof Stack> {
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 export const PageHeader = ({ children, ...rest }: PageHeaderProps) => {

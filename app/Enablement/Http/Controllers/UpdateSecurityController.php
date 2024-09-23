@@ -25,12 +25,13 @@ class UpdateSecurityController
         Purchase $purchase,
         SaveSecurity $saveSecurity,
     ): ?SecurityFormData {
-        $newPurchase = $saveSecurity(
+        $updatedPurchase = $saveSecurity(
+            application: $application,
             securityData: SaveSecurityData::fromSaveSecurityRequest($request),
             addressData: UpdateAddressData::fromUpdateAddressRequest($request->merge($request->input('vendorDetails') ?? [])),
             purchase: $purchase,
         );
 
-        return $newPurchase ? SecurityFormData::fromPurchase($newPurchase) : null;
+        return SecurityFormData::fromPurchase($updatedPurchase);
     }
 }

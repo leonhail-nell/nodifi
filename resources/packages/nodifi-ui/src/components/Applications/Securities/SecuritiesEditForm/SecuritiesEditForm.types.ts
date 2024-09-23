@@ -1,4 +1,4 @@
 export interface SecuritiesEditFormProps {
-  kindId: string;
-  parentKindId: string;
+  kindId?: string;
+  parentKindId?: string;
 }

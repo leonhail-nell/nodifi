@@ -1,7 +1,9 @@
 import { KeyValue, LayoutGrid } from '@/components';
+import { NodifiEnumKindsPurchase } from '@/types/enums';
+import { itemDoesNotExist } from '@/utils';
 import { memo } from 'react';
 
-export const AgriculturalMachineryInformation = memo((props: { security: App.Data.Applications.PurchaseData }) => {
+export const HeavyVehicleInformation = memo((props: { security: App.Enablement.Data.Responses.SecurityIndexData }) => {
   const { security } = props;
 
   return (
@@ -13,7 +15,13 @@ export const AgriculturalMachineryInformation = memo((props: { security: App.Dat
       <KeyValue keyText="Build Date" valueText={security.buildDate} />
       <KeyValue keyText="Compliance Date" valueText={security.complianceDate} />
       <KeyValue keyText="Colour" valueText={security.colour} />
+
+      {itemDoesNotExist([NodifiEnumKindsPurchase.TrailerTruck], security.kind?.id) && (
+        <KeyValue keyText="Transmission" valueText={security.transmission} />
+      )}
+
       <KeyValue keyText="Odometer" valueText={security.odometer} />
+      <KeyValue keyText="Fuel Type" valueText={security.fuelType} />
     </LayoutGrid>
   );
 });

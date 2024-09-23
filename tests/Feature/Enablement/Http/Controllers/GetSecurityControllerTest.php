@@ -60,7 +60,7 @@ it('returns the correct data in the correct format', function () {
             'condition' => Condition::used()->value,
             'nvic' => '567',
             'hours' => 4,
-            'year_of_manufacture' => 2022,
+            'year_of_manufacture' => '2022',
             'vin' => 'LRWYHCEK4MCR00103',
             'make' => 'Toyota',
             'model' => 'Yaris',
@@ -137,10 +137,11 @@ it('returns the correct data in the correct format', function () {
                 'colour' => 'Yellow',
                 'bodyType' => BodyType::Hatch->value,
                 'transmission' => Transmission::Automatic->value,
-                'odometer' => 12123,
-                'hours' => 4,
+                'odometer' => '12123',
+                'hours' => '4',
                 'fuelType' => 'Diesel',
-            ]]);
+            ],
+        ]);
 });
 
 it('returns the correct data for null values', function () {
@@ -181,7 +182,7 @@ it('returns the correct data for null values', function () {
             'securityDetails' => [
                 'condition' => null,
                 'nvic' => '',
-                'yearOfManufacture' => null,
+                'yearOfManufacture' => '',
                 'make' => '',
                 'model' => '',
                 'variant' => '',
@@ -206,8 +207,8 @@ it('returns the correct data for null values', function () {
                 'colour' => '',
                 'bodyType' => '',
                 'transmission' => '',
-                'odometer' => 0,
-                'hours' => 0,
+                'odometer' => '',
+                'hours' => '',
                 'fuelType' => '',
             ],
         ]);

@@ -1,5 +1,5 @@
 import { PasswordRequiremetTypes } from '@/types';
-import { NodifiEnumValuesState } from '@/types/enums';
+import { EnumsAuState, NodifiEnumValuesState } from '@/types/enums';
 
 export const LoadingStatus = {
   Idle: 'idle',
@@ -31,35 +31,35 @@ export type TypeOfSortOrder = (typeof SortOrder)[KeyOfSortOrder];
 
 export const stateOptions = [
   {
-    value: NodifiEnumValuesState.AustralianCapitalTerritory,
+    value: EnumsAuState.ACT,
     label: NodifiEnumValuesState.AustralianCapitalTerritory,
   },
   {
-    value: NodifiEnumValuesState.NewSouthWales,
+    value: EnumsAuState.NSW,
     label: NodifiEnumValuesState.NewSouthWales,
   },
   {
-    value: NodifiEnumValuesState.NorthernTerritory,
+    value: EnumsAuState.NT,
     label: NodifiEnumValuesState.NorthernTerritory,
   },
   {
-    value: NodifiEnumValuesState.Queensland,
+    value: EnumsAuState.QLD,
     label: NodifiEnumValuesState.Queensland,
   },
   {
-    value: NodifiEnumValuesState.SouthAustralia,
+    value: EnumsAuState.SA,
     label: NodifiEnumValuesState.SouthAustralia,
   },
   {
-    value: NodifiEnumValuesState.Tasmania,
+    value: EnumsAuState.TAS,
     label: NodifiEnumValuesState.Tasmania,
   },
   {
-    value: NodifiEnumValuesState.Victoria,
+    value: EnumsAuState.VIC,
     label: NodifiEnumValuesState.Victoria,
   },
   {
-    value: NodifiEnumValuesState.WesternAustralia,
+    value: EnumsAuState.WA,
     label: NodifiEnumValuesState.WesternAustralia,
   },
 ];

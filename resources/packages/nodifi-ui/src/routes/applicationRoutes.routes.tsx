@@ -1,13 +1,15 @@
 import { ErrorBoundary } from '@/components';
 import {
+  AddSecurity,
   AmortisationCalculator,
   ApplicationDetails,
   ApplicationLayout,
   Documents,
+  EditSecurity,
   Entities,
   LoanDetails,
   Quotes,
-  Securities,
+  SecuritiesIndex,
   Servicing,
 } from '@/pages';
 import { NavigationProvider } from '@/providers/NavigationProvider';
@@ -49,11 +51,25 @@ export const applicationRoutes = (): RouteObject[] => [
         children: [
           {
             path: 'loan-details',
-            element: <LoanDetails />,
+            children: [
+              {
+                index: true,
+                element: <LoanDetails />,
+              },
+              {
+                path: 'loan-calculator',
+                element: <AmortisationCalculator pageHeaderProps={{ mt: 2 }} disableGutters={true} />,
+              },
+            ],
           },
           {
             path: 'securities',
-            element: <Securities />,
+            children: [
+              {
+                index: true,
+                element: <SecuritiesIndex />,
+              },
+            ],
           },
           {
             path: 'servicing',
@@ -72,12 +88,21 @@ export const applicationRoutes = (): RouteObject[] => [
             element: <Quotes />,
           },
           {
-            path: 'loan-calculator',
-            element: <AmortisationCalculator />,
-          },
-          {
             path: 'entities',
             element: <Entities />,
+          },
+        ],
+      },
+      {
+        path: 'securities',
+        children: [
+          {
+            path: 'create',
+            element: <AddSecurity />,
+          },
+          {
+            path: ':security',
+            element: <EditSecurity />,
           },
         ],
       },

@@ -351,9 +351,9 @@ Route::middleware([
                 });
 
                 Route::prefix('securities')->name('securities.')->group(function () {
-                    Route::get('securities', Enablement\GetSecuritiesController::class)->name('index');
-                    Route::get('{purchase:id}', Enablement\GetSecurityController::class)->name('show');
+                    Route::get('/', Enablement\GetSecuritiesController::class)->name('index');
                     Route::post('/', Enablement\CreateSecurityController::class)->name('store');
+                    Route::get('{purchase:id}', Enablement\GetSecurityController::class)->name('show');
                     Route::patch('{purchase:id}', Enablement\UpdateSecurityController::class)->name('update');
                     Route::delete('{purchase:id}', Enablement\DeleteSecurityController::class)->name('destroy');
                 });

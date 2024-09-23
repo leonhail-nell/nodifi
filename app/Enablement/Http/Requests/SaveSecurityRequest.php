@@ -26,7 +26,7 @@ class SaveSecurityRequest extends FormRequest implements HasOpenApiSchema
     public function rules()
     {
         return [
-            'kind' => [
+            'kindId' => [
                 'required',
                 Rule::exists(Kind::class, 'id')->where('resource', 'purchases'),
             ],
@@ -82,7 +82,7 @@ class SaveSecurityRequest extends FormRequest implements HasOpenApiSchema
             ],
             'securityDetails.yearOfManufacture' => [
                 'nullable',
-                'int',
+                'string',
             ],
             'securityDetails.make' => [
                 'nullable',
@@ -186,11 +186,11 @@ class SaveSecurityRequest extends FormRequest implements HasOpenApiSchema
             ],
             'additionalDetails.odometer' => [
                 'nullable',
-                'int',
+                'numeric',
             ],
             'additionalDetails.hours' => [
                 'nullable',
-                'int',
+                'numeric',
             ],
             'additionalDetails.fuelType' => [
                 'nullable',

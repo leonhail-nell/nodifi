@@ -15,6 +15,7 @@ use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Str;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -68,7 +69,7 @@ final class SecurityIndexData extends Data
             id: $purchase->id,
             kind: KindData::tryFrom($purchase->kind),
             parentKindId: $purchase->kind?->parent_kind_id ?: '',
-            displayName: $purchase->formatted_description,
+            displayName: SecurityIndexData::displayName($purchase),
             condition: Condition::tryFrom($purchase->condition),
             purchasePrice: Money::makeWhen($purchase->purchase_price),
             loanAmount: Money::makeWhen($purchase->required_loan_amount),
@@ -105,5 +106,12 @@ final class SecurityIndexData extends Data
             variant: $purchase->variant ?: '',
             serialNumber: $purchase->serial_number ?: '',
         );
+    }
+
+    private static function displayName(Purchase $purchase): string
+    {
+        return $purchase->make || $purchase->model
+            ? Str::of(collect([$purchase->year_of_manufacture, $purchase->make, $purchase->model, $purchase->variant])->implode(' '))->trim()->toString()
+            : Str::of(collect([$purchase->year_of_manufacture, $purchase->kind?->name])->implode(' '))->trim()->toString();
     }
 }

@@ -1,10 +1,9 @@
-import { FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { VendorDetailsSchemaType } from '@/schemas';
-import { EnumsPurchasesVendorType } from '@/types/enums';
-import { Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { isNull } from 'lodash';
-import { useEffect } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { EnumsPurchasesVendorType, TypeOfEnumsPurchasesVendorType } from '@/types/enums';
+import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { useCallback } from 'react';
+import { useFormContext } from 'react-hook-form';
 
 export type VendorDetails = {
   vendorDetails: VendorDetailsSchemaType;
@@ -15,32 +14,48 @@ export const VendorDetails = () => {
     formState: { errors },
     register,
     control,
-    reset,
     watch,
-    getValues,
     setValue,
+    getValues,
   } = useFormContext<{ vendorDetails: VendorDetailsSchemaType }>();
 
   const vendorFound = watch('vendorDetails.vendorFound');
   const vendorType = watch('vendorDetails.vendorType');
 
-  useEffect(() => {
-    if (!vendorFound) {
-      reset({
-        vendorDetails: {
-          ...getValues('vendorDetails'),
+  const handleVendorFoundChange = useCallback(
+    (_: unknown, value: boolean) => {
+      if (!value) {
+        setValue('vendorDetails', {
+          vendorFound: value,
+          vendorType: getValues('vendorDetails.vendorType'),
           vendorBusiness: '',
           name: '',
           email: '',
           phone: '',
-          vendorAddress: '',
-        },
-      });
-    }
-    if (vendorType === EnumsPurchasesVendorType.Private) {
-      setValue('vendorDetails.vendorBusiness', '');
-    }
-  }, [vendorFound, vendorType, getValues, reset, setValue]);
+          vendorAddress: {
+            placeId: '',
+            streetNumber: '',
+            streetName: '',
+            streetType: '',
+            suburb: '',
+            state: '',
+            postcode: '',
+            fullAddress: '',
+          },
+        });
+      }
+    },
+    [getValues, setValue]
+  );
+
+  const handleVendorTypeChange = useCallback(
+    (_: unknown, value: TypeOfEnumsPurchasesVendorType) => {
+      if (value == EnumsPurchasesVendorType.Private) {
+        setValue('vendorDetails.vendorBusiness', '');
+      }
+    },
+    [setValue]
+  );
 
   return (
     <Stack spacing={2}>
@@ -54,26 +69,14 @@ export const VendorDetails = () => {
           error={!!errors.vendorDetails?.vendorFound}
           errorMessage={errors.vendorDetails?.vendorFound?.message}
           renderField={() => (
-            <Controller
-              control={control}
-              name="vendorDetails.vendorFound"
-              render={({ field: { onChange, value, ...field } }) => (
-                <ToggleButtonGroup
-                  {...field}
-                  value={value}
-                  onChange={(_e, d) => (isNull(d) ? undefined : onChange(d))}
-                  exclusive
-                  fullWidth
-                >
-                  <ToggleButton sx={{ flexGrow: 1 }} value={true} data-testid="security-vendor-found-yes">
-                    Yes
-                  </ToggleButton>
-                  <ToggleButton sx={{ flexGrow: 1 }} value={false} data-testid="security-vendor-found-no">
-                    No
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              )}
-            />
+            <ToggleButtonField control={control} name="vendorDetails.vendorFound" onChange={handleVendorFoundChange}>
+              <ToggleButton sx={{ flexGrow: 1 }} value={true} data-testid="security-vendor-found-yes">
+                Yes
+              </ToggleButton>
+              <ToggleButton sx={{ flexGrow: 1 }} value={false} data-testid="security-vendor-found-no">
+                No
+              </ToggleButton>
+            </ToggleButtonField>
           )}
         />
         <FieldWrapper
@@ -83,34 +86,22 @@ export const VendorDetails = () => {
           error={!!errors.vendorDetails?.vendorType}
           errorMessage={errors.vendorDetails?.vendorType?.message}
           renderField={() => (
-            <Controller
-              control={control}
-              name="vendorDetails.vendorType"
-              render={({ field: { onChange, value, ...field } }) => (
-                <ToggleButtonGroup
-                  {...field}
-                  value={value}
-                  onChange={(_e, d) => (isNull(d) ? undefined : onChange(d))}
-                  exclusive
-                  fullWidth
-                >
-                  <ToggleButton
-                    sx={{ flexGrow: 1 }}
-                    value={EnumsPurchasesVendorType.Dealer}
-                    data-testid={`security-vendor-type-${EnumsPurchasesVendorType.Dealer}`}
-                  >
-                    {EnumsPurchasesVendorType.Dealer}
-                  </ToggleButton>
-                  <ToggleButton
-                    sx={{ flexGrow: 1 }}
-                    value={EnumsPurchasesVendorType.Private}
-                    data-testid={`security-vendor-type-${EnumsPurchasesVendorType.Private}`}
-                  >
-                    {EnumsPurchasesVendorType.Private}
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              )}
-            />
+            <ToggleButtonField control={control} name="vendorDetails.vendorType" onChange={handleVendorTypeChange}>
+              <ToggleButton
+                sx={{ flexGrow: 1 }}
+                value={EnumsPurchasesVendorType.Dealer}
+                data-testid={`security-vendor-type-${EnumsPurchasesVendorType.Dealer}`}
+              >
+                {EnumsPurchasesVendorType.Dealer}
+              </ToggleButton>
+              <ToggleButton
+                sx={{ flexGrow: 1 }}
+                value={EnumsPurchasesVendorType.Private}
+                data-testid={`security-vendor-type-${EnumsPurchasesVendorType.Private}`}
+              >
+                {EnumsPurchasesVendorType.Private}
+              </ToggleButton>
+            </ToggleButtonField>
           )}
         />
         {vendorType === EnumsPurchasesVendorType.Dealer && vendorFound && (
@@ -128,6 +119,7 @@ export const VendorDetails = () => {
           </LayoutGridItem>
         )}
       </LayoutGrid>
+
       {vendorFound && (
         <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 3 }}>
           <FieldWrapper
@@ -157,16 +149,7 @@ export const VendorDetails = () => {
             />
           </LayoutGridItem>
           <LayoutGridItem xs={12}>
-            <FieldWrapper
-              fieldId={'vendorAddress'}
-              label={'Address'}
-              data-testid="security-address"
-              error={!!errors.vendorDetails?.vendorAddress}
-              errorMessage={errors.vendorDetails?.vendorAddress?.message}
-              renderField={(error) => (
-                <TextField id={'vendorAddress'} error={error} {...register('vendorDetails.vendorAddress')} />
-              )}
-            />
+            <AddressField fieldId={'vendorDetails.vendorAddress'} name={'vendorDetails.vendorAddress'} />
           </LayoutGridItem>
         </LayoutGrid>
       )}

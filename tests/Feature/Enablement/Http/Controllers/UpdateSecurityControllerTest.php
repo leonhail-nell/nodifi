@@ -34,7 +34,7 @@ beforeEach(function () {
     );
 
     $this->data = [
-        'kind' => '9-2',
+        'kindId' => '9-2',
         'vendorDetails' => [
             'isVendorFound' => true,
             'type' => VendorType::Dealer->value,
@@ -47,7 +47,7 @@ beforeEach(function () {
         'securityDetails' => [
             'condition' => Condition::new()->value,
             'nvic' => 'NBHYU123',
-            'yearOfManufacture' => 2016,
+            'yearOfManufacture' => '2016',
             'make' => 'Nissan',
             'model' => 'Terra',
             'variant' => '2.5L 4x2 VE AT',
@@ -71,8 +71,8 @@ beforeEach(function () {
             'colour' => 'red',
             'bodyType' => BodyType::Sedan->value,
             'transmission' => Transmission::Automatic->value,
-            'odometer' => 50,
-            'hours' => 8,
+            'odometer' => '50',
+            'hours' => '8',
             'fuelType' => FuelType::Diesel->value,
         ],
     ];
@@ -101,13 +101,14 @@ describe(UpdateSecurityController::class, function () {
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->toBe($this->purchase->id)
-                ->kind->toBe('9-2')
-                ->vendorDetails->not->toBeEmpty()
-                ->securityDetails->not->toBeEmpty()
-                ->priceDetails->not->toBeEmpty()
-                ->additionalDetails->not->toBeEmpty()
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->toBe($this->purchase->id)
+                    ->kind->toBe('9-2')
+                    ->vendorDetails->not->toBeEmpty()
+                    ->securityDetails->not->toBeEmpty()
+                    ->priceDetails->not->toBeEmpty()
+                    ->additionalDetails->not->toBeEmpty()
             );
     });
 
@@ -133,9 +134,10 @@ describe(UpdateSecurityController::class, function () {
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->toBe($this->purchase->id)
-                ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, Australia, 2011')
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->toBe($this->purchase->id)
+                    ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, Australia, 2011')
             );
     });
 
@@ -163,9 +165,10 @@ describe(UpdateSecurityController::class, function () {
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->toBe($this->purchase->id)
-                ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011')
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->toBe($this->purchase->id)
+                    ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011')
             );
     });
 
@@ -208,7 +211,7 @@ describe(UpdateSecurityController::class, function () {
                 ]
             ),
             data: [
-                'kind' => '9-2',
+                'kindId' => '9-2',
                 'vendorDetails' => [
                     'isVendorFound' => false,
                     'type' => null,
@@ -249,7 +252,8 @@ describe(UpdateSecurityController::class, function () {
                     'odometer' => null,
                     'hours' => null,
                     'fuelType' => null,
-                ]],
+                ],
+            ],
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
             ->tap(function (TestResponse $response) {
@@ -295,9 +299,10 @@ describe(UpdateSecurityController::class, function () {
                             'colour' => '',
                             'bodyType' => '',
                             'transmission' => '',
-                            'odometer' => 0,
-                            'hours' => 0,
+                            'odometer' => '',
+                            'hours' => '',
                             'fuelType' => '',
+                            'nvic' => '',
                         ],
                     ]);
             });

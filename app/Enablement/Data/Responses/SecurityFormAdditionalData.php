@@ -14,6 +14,7 @@ final class SecurityFormAdditionalData extends Data
 {
     public function __construct(
         public string $vin,
+        public string $nvic,
         public string $serialNumber,
         public string $hin,
         public string $engineNumber,
@@ -24,8 +25,8 @@ final class SecurityFormAdditionalData extends Data
         public string $colour,
         public string $bodyType,
         public string $transmission,
-        public int $odometer,
-        public int $hours,
+        public string $odometer,
+        public string $hours,
         public string $fuelType,
     ) {}
 
@@ -33,6 +34,7 @@ final class SecurityFormAdditionalData extends Data
     {
         return new self(
             vin: $purchase->vin ?: '',
+            nvic: $purchase->nvic ?: '',
             serialNumber: $purchase->serial_number ?: '',
             hin: $purchase->hin ?: '',
             engineNumber: $purchase->engine_number ?: '',
@@ -43,8 +45,8 @@ final class SecurityFormAdditionalData extends Data
             colour: $purchase->colour ?: '',
             bodyType: $purchase->body_type ?: '',
             transmission: $purchase->transmission ?: '',
-            odometer: $purchase->odometer ?: 0,
-            hours: $purchase->hours ?: 0,
+            odometer: (string) $purchase->odometer ?: '',
+            hours: (string) $purchase->hours ?: '',
             fuelType: $purchase->fuel_type ?: '',
         );
     }

@@ -158,7 +158,7 @@ it('returns the correct data for null values', function () {
                     'name' => 'Motor Vehicle',
                 ],
                 'parentKindId' => '9-1',
-                'displayName' => '',
+                'displayName' => 'Motor Vehicle',
                 'condition' => null,
                 'purchasePrice' => null,
                 'loanAmount' => [

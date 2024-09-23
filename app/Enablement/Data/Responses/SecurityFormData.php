@@ -14,6 +14,7 @@ final class SecurityFormData extends Data
     public function __construct(
         public string $id,
         public ?string $kind,
+        public ?string $parentKindId,
         public SecurityFormVendorData $vendorDetails,
         public SecurityFormPurchaseData $securityDetails,
         public SecurityFormPriceData $priceDetails,
@@ -25,6 +26,7 @@ final class SecurityFormData extends Data
         return new self(
             id: $purchase->id,
             kind: $purchase->kind_id,
+            parentKindId: $purchase->kind?->parent_kind_id ?: '',
             vendorDetails: SecurityFormVendorData::fromPurchase($purchase),
             securityDetails: SecurityFormPurchaseData::fromPurchase($purchase),
             priceDetails: SecurityFormPriceData::fromPurchase($purchase),

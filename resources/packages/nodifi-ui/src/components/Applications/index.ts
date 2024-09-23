@@ -7,6 +7,7 @@ export * from './EditLoanDetailsDrawer';
 export * from './FundingPositionTables';
 export * from './IndividualDetails';
 export * from './PrimaryLenderDetails';
+export * from './Securities';
 export * from './SendDocumentsDialog';
 export * from './SendDocumentsIndividualDetails';
 export * from './Servicing';

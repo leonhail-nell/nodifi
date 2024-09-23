@@ -8,7 +8,7 @@ import {
   LenderLoanDetails,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
+import { useGetLoanSpecificDetails, useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
 import { EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
@@ -19,13 +19,10 @@ import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { PayoutDetails } from './PayoutDetails';
 
-type EditLoanDetailsDrawerProps = {
-  loan: App.Enablement.Data.Responses.LoanDetailsData;
-};
-
-export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
+export const EditLoanDetailsDrawer = () => {
   const { application } = useParams();
   const { data: lenders } = useLenders({ includeOther: true });
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
   const { mutate: updateLoanDetails, isLoading: updatingLoanDetails } = useUpdateLoanSpecificDetails();
   const { addNotification } = useNotifications();
 
@@ -40,41 +37,41 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
     resolver: zodResolver(editLoanSpecificDetailsSchema),
     mode: 'onBlur',
     defaultValues: {
-      requiredLoanAmount: loan.lenderDetailsData.requiredAmount?.value,
-      lender: loan.lenderDetailsData.lender?.id.toString() ?? '',
-      otherLenderName: loan.lenderDetailsData.otherLenderName ?? '',
-      loanReference: loan.lenderDetailsData.loanReference ?? '',
-      loanTerm: loan.lenderDetailsData?.loanTerm
-        ? String(loan.lenderDetailsData.loanTerm)
-        : loan.lenderDetailsData.loanTerm,
-      balloon: loan.lenderDetailsData.balloon?.value ?? '',
-      loanRate: loan.lenderDetailsData.loanRate?.toString() ?? '',
-      baseRate: loan.lenderDetailsData.baseRate?.toString() ?? '',
-      brokerage: loan.lenderDetailsData.brokerageIncGst?.value ?? '',
-      paymentFrequency: loan.lenderDetailsData.paymentFrequency,
-      paymentTerms: loan.lenderDetailsData.paymentTerms,
-      monthlyAccountFees: loan.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
-      monthlyRepayment: loan.lenderDetailsData.monthlyRepayment?.value ?? '',
-      lenderNotes: loan.lenderDetailsData.lenderNotes ?? '',
+      requiredLoanAmount: loanDetails?.lenderDetailsData.requiredAmount?.value,
+      lender: loanDetails?.lenderDetailsData.lender?.id.toString() ?? '',
+      otherLenderName: loanDetails?.lenderDetailsData.otherLenderName ?? '',
+      loanReference: loanDetails?.lenderDetailsData.loanReference ?? '',
+      loanTerm: loanDetails?.lenderDetailsData?.loanTerm
+        ? String(loanDetails?.lenderDetailsData.loanTerm)
+        : loanDetails?.lenderDetailsData.loanTerm,
+      balloon: loanDetails?.lenderDetailsData.balloon?.value ?? '',
+      loanRate: loanDetails?.lenderDetailsData.loanRate?.toString() ?? '',
+      baseRate: loanDetails?.lenderDetailsData.baseRate?.toString() ?? '',
+      brokerage: loanDetails?.lenderDetailsData.brokerageIncGst?.value ?? '',
+      paymentFrequency: loanDetails?.lenderDetailsData.paymentFrequency,
+      paymentTerms: loanDetails?.lenderDetailsData.paymentTerms,
+      monthlyAccountFees: loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
+      monthlyRepayment: loanDetails?.lenderDetailsData.monthlyRepayment?.value ?? '',
+      lenderNotes: loanDetails?.lenderDetailsData.lenderNotes ?? '',
       feeRequirements: {
-        saleType: loan.fundingRequirementsData?.saleType ?? null,
-        personalLoanReason: loan.lenderDetailsData.personalLoanReason ?? null,
-        originationFee: loan.fundingInsuranceData.originationFee?.value ?? '',
-        originationFeeFinanced: loan.fundingInsuranceData.originationFeeFinanced,
-        lenderRebate: loan.fundingInsuranceData.lenderRebate?.value ?? '',
-        establishmentFee: loan.fundingInsuranceData.establishmentFee?.value ?? '',
-        establishmentFeeFinanced: loan.fundingInsuranceData.establishmentFeeFinanced,
-        riskFee: loan.fundingInsuranceData.riskFee?.value ?? '',
-        riskFeeFinanced: loan.fundingInsuranceData.riskFeeFinanced,
-        ppsrFee: loan.fundingInsuranceData.ppsrFee?.value ?? '',
-        ppsrFeeFinanced: loan.fundingInsuranceData.ppsrFeeFinanced,
-        otherBankFees: loan.fundingInsuranceData.otherBankFees?.value ?? '',
-        otherBankFeesFinanced: loan.fundingInsuranceData.otherBankFeesFinanced,
+        saleType: loanDetails?.fundingRequirementsData?.saleType ?? null,
+        personalLoanReason: loanDetails?.lenderDetailsData.personalLoanReason ?? null,
+        originationFee: loanDetails?.fundingInsuranceData.originationFee?.value ?? '',
+        originationFeeFinanced: loanDetails?.fundingInsuranceData.originationFeeFinanced,
+        lenderRebate: loanDetails?.fundingInsuranceData.lenderRebate?.value ?? '',
+        establishmentFee: loanDetails?.fundingInsuranceData.establishmentFee?.value ?? '',
+        establishmentFeeFinanced: loanDetails?.fundingInsuranceData.establishmentFeeFinanced,
+        riskFee: loanDetails?.fundingInsuranceData.riskFee?.value ?? '',
+        riskFeeFinanced: loanDetails?.fundingInsuranceData.riskFeeFinanced,
+        ppsrFee: loanDetails?.fundingInsuranceData.ppsrFee?.value ?? '',
+        ppsrFeeFinanced: loanDetails?.fundingInsuranceData.ppsrFeeFinanced,
+        otherBankFees: loanDetails?.fundingInsuranceData.otherBankFees?.value ?? '',
+        otherBankFeesFinanced: loanDetails?.fundingInsuranceData.otherBankFeesFinanced,
       },
       payout: {
-        payoutQuote: loan.payoutData.payoutQuote?.value ?? '',
-        payoutQuoteExpiry: loan.payoutData.payoutExpiry ? new Date(loan.payoutData.payoutExpiry) : null,
-        actualPayoutAmount: loan.payoutData.actualPayoutAmount?.value ?? '',
+        payoutQuote: loanDetails?.payoutData.payoutQuote?.value ?? '',
+        payoutQuoteExpiry: loanDetails?.payoutData.payoutExpiry ? new Date(loanDetails?.payoutData.payoutExpiry) : null,
+        actualPayoutAmount: loanDetails?.payoutData.actualPayoutAmount?.value ?? '',
       },
     },
   });
@@ -137,7 +134,7 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
     >
       <Stack spacing={2}>
         <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }} alignItems={'center'}>
-          {loan.isUnsecured ? (
+          {loanDetails?.isUnsecured ? (
             <FieldWrapper
               fieldId={'requiredLoanAmount'}
               label={'Amount Required'}
@@ -155,11 +152,11 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
               )}
             />
           ) : (
-            <KeyValue keyText={'Required Amount'} valueText={loan.lenderDetailsData.requiredAmount?.currency} />
+            <KeyValue keyText={'Required Amount'} valueText={loanDetails?.lenderDetailsData.requiredAmount?.currency} />
           )}
           <KeyValue
             keyText={'Total Amount Financed'}
-            valueText={loan.lenderDetailsData.totalAmountFinanced?.currency}
+            valueText={loanDetails?.lenderDetailsData.totalAmountFinanced?.currency}
           />
         </LayoutGrid>
 
@@ -169,17 +166,17 @@ export const EditLoanDetailsDrawer = ({ loan }: EditLoanDetailsDrawerProps) => {
           control={control}
           lenders={lenders}
           register={register}
-          isSecured={!loan.isUnsecured}
+          isSecured={!loanDetails?.isUnsecured}
           watch={watch}
         />
 
         <FeesRequirements
           control={control}
           watch={watch}
-          initialTotalUpfrontFees={Number(loan.fundingInsuranceData.totalUpfrontFees?.value)}
-          initialTotalFinancedFees={Number(loan.fundingInsuranceData.totalFinancedFees?.value)}
-          isSecured={!loan.isUnsecured}
-          isPersonalLoan={loan.lenderDetailsData.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan}
+          initialTotalUpfrontFees={Number(loanDetails?.fundingInsuranceData.totalUpfrontFees?.value)}
+          initialTotalFinancedFees={Number(loanDetails?.fundingInsuranceData.totalFinancedFees?.value)}
+          isSecured={!loanDetails?.isUnsecured}
+          isPersonalLoan={loanDetails?.lenderDetailsData.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan}
         />
 
         <PayoutDetails control={control} />

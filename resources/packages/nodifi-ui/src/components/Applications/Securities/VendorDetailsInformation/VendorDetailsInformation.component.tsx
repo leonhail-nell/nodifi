@@ -2,7 +2,7 @@ import { KeyValue, LayoutGrid } from '@/components';
 import { Stack, Typography } from '@mui/material';
 import { memo } from 'react';
 
-export const VendorDetailsInformation = memo((props: { security: App.Data.Applications.PurchaseData }) => {
+export const VendorDetailsInformation = memo((props: { security: App.Enablement.Data.Responses.SecurityIndexData }) => {
   const { security } = props;
 
   return (

@@ -27,7 +27,7 @@ beforeEach(function () {
     ]);
 
     $this->data = [
-        'kind' => Kinds\Purchase::motorVehicle()->value,
+        'kindId' => Kinds\Purchase::motorVehicle()->value,
         'vendorDetails' => [
             'isVendorFound' => true,
             'type' => VendorType::Dealer->value,
@@ -40,7 +40,7 @@ beforeEach(function () {
         'securityDetails' => [
             'condition' => Condition::new()->value,
             'nvic' => 'NBHYU123',
-            'yearOfManufacture' => 2016,
+            'yearOfManufacture' => '2016',
             'make' => 'Nissan',
             'model' => 'Terra',
             'variant' => '2.5L 4x2 VE AT',
@@ -64,8 +64,8 @@ beforeEach(function () {
             'colour' => 'red',
             'bodyType' => BodyType::Sedan->value,
             'transmission' => Transmission::Automatic->value,
-            'odometer' => 50,
-            'hours' => 8,
+            'odometer' => '50',
+            'hours' => '8',
             'fuelType' => FuelType::Diesel->value,
         ],
     ];
@@ -92,13 +92,14 @@ describe(CreateSecurityController::class, function () {
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->not->toBeNull()
-                ->kind->toBe('9-2')
-                ->vendorDetails->not->toBeEmpty()
-                ->securityDetails->not->toBeEmpty()
-                ->priceDetails->not->toBeEmpty()
-                ->additionalDetails->not->toBeEmpty()
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->not->toBeNull()
+                    ->kind->toBe('9-2')
+                    ->vendorDetails->not->toBeEmpty()
+                    ->securityDetails->not->toBeEmpty()
+                    ->priceDetails->not->toBeEmpty()
+                    ->additionalDetails->not->toBeEmpty()
             );
     });
 
@@ -122,9 +123,10 @@ describe(CreateSecurityController::class, function () {
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->not->toBeNull()
-                ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011')
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->not->toBeNull()
+                    ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011')
             );
     });
 
@@ -150,9 +152,10 @@ describe(CreateSecurityController::class, function () {
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->not->toBeNull()
-                ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011')
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->not->toBeNull()
+                    ->vendorDetails->address->fullAddress->toBe('4 Hunstman CTR, Pyrmont, New South Wales, 2011')
             );
     });
 
@@ -190,7 +193,7 @@ describe(CreateSecurityController::class, function () {
                 ]
             ),
             data: [
-                'kind' => Kinds\Purchase::motorVehicle()->value,
+                'kindId' => Kinds\Purchase::motorVehicle()->value,
                 'vendorDetails' => null,
                 'securityDetails' => null,
                 'priceDetails' => null,
@@ -241,9 +244,10 @@ describe(CreateSecurityController::class, function () {
                             'colour' => '',
                             'bodyType' => '',
                             'transmission' => '',
-                            'odometer' => 0,
-                            'hours' => 0,
+                            'odometer' => '',
+                            'hours' => '',
                             'fuelType' => '',
+                            'nvic' => '',
                         ],
                     ]);
             });

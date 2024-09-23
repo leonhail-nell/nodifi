@@ -1,18 +1,21 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
+import { useGetLoanSpecificDetails } from '@/hooks';
 import { EnumsLenderSlug, EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
 import { booleanToYesNoString } from '@/utils';
 import { Divider, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
+import { useParams } from 'react-router-dom';
 
-export interface PrimaryLenderDetailsProps {
-  isSecured: boolean;
-  lenderDetails: App.Enablement.Data.Responses.LenderDetailsData;
-}
-export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLenderDetailsProps) => {
+export const PrimaryLenderDetails = () => {
+  const { application } = useParams();
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+
   const showOtherLenderName = useMemo(
-    () => lenderDetails.lender?.slug === EnumsLenderSlug.Other && lenderDetails.otherLenderName,
-    [lenderDetails.lender?.slug, lenderDetails.otherLenderName]
+    () =>
+      loanDetails?.lenderDetailsData.lender?.slug === EnumsLenderSlug.Other &&
+      loanDetails?.lenderDetailsData.otherLenderName,
+    [loanDetails?.lenderDetailsData.lender?.slug, loanDetails?.lenderDetailsData.otherLenderName]
   );
 
   return (
@@ -20,9 +23,12 @@ export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLender
       <Typography variant={'h5'}>Primary Lender</Typography>
 
       <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 4, md: 3, lg: 2 }}>
-        {lenderDetails.lender && (
+        {loanDetails?.lenderDetailsData?.lender && (
           <Logo
-            src={LenderLogosFromSlug[lenderDetails.lender.slug] ?? `${import.meta.env.VITE_S3_URL}/img/no-image.png`}
+            src={
+              LenderLogosFromSlug[loanDetails?.lenderDetailsData.lender.slug] ??
+              `${import.meta.env.VITE_S3_URL}/img/no-image.png`
+            }
             alt={'Primary Lender Logo'}
             width={'100%'}
             maxWidth={100}
@@ -31,19 +37,21 @@ export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLender
         )}
 
         {showOtherLenderName ? (
-          <KeyValue keyText={'Lender'} valueText={lenderDetails.otherLenderName} />
+          <KeyValue keyText={'Lender'} valueText={loanDetails?.lenderDetailsData.otherLenderName} />
         ) : (
-          <KeyValue keyText={'Lender'} valueText={lenderDetails.lender?.name} />
+          <KeyValue keyText={'Lender'} valueText={loanDetails?.lenderDetailsData.lender?.name} />
         )}
 
-        <KeyValue keyText={'Required Amount'} valueText={lenderDetails.requiredAmount?.currency} />
-
-        <KeyValue keyText={'Total Amount Financed'} valueText={lenderDetails.totalAmountFinanced?.currency} />
+        <KeyValue keyText={'Required Amount'} valueText={loanDetails?.lenderDetailsData.requiredAmount?.currency} />
+        <KeyValue
+          keyText={'Total Amount Financed'}
+          valueText={loanDetails?.lenderDetailsData.totalAmountFinanced?.currency}
+        />
 
         <LayoutGridItem xs={12} sm={6} md={4}>
           <KeyValue
             keyText={'Regular Monthly Payment (inc AKF)'}
-            valueText={lenderDetails.monthlyRepayment?.currency}
+            valueText={loanDetails?.lenderDetailsData.monthlyRepayment?.currency}
           />
         </LayoutGridItem>
       </LayoutGrid>
@@ -51,50 +59,54 @@ export const PrimaryLenderDetails = ({ isSecured, lenderDetails }: PrimaryLender
       <Divider />
 
       <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 4, md: 3, lg: 2 }}>
-        {/* POST MVP => <KeyValue keyText={'Lender Risk Tier'} valueText={lenderDetails.lender?.name} /> */}
-
-        <KeyValue keyText={'Loan Reference'} valueText={lenderDetails.loanReference} />
-
+        <KeyValue keyText={'Loan Reference'} valueText={loanDetails?.lenderDetailsData.loanReference} />
         <KeyValue
           keyText={'Finance for Business Purposes'}
-          valueText={booleanToYesNoString(lenderDetails.financeForBusinessPurpose)}
+          valueText={booleanToYesNoString(loanDetails?.lenderDetailsData.financeForBusinessPurpose)}
         />
+        <KeyValue keyText={'Loan Product'} valueText={loanDetails?.lenderDetailsData.loanProduct} />
+        <KeyValue keyText={'Loan Type'} valueText={loanDetails?.lenderDetailsData.loanType} />
 
-        <KeyValue keyText={'Loan Product'} valueText={lenderDetails.loanProduct} />
-
-        <KeyValue keyText={'Loan Type'} valueText={lenderDetails.loanType} />
-
-        {lenderDetails.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan && (
-          <KeyValue keyText={'Personal Loan Reason'} valueText={lenderDetails.personalLoanReason} />
+        {loanDetails?.lenderDetailsData.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan && (
+          <KeyValue keyText={'Personal Loan Reason'} valueText={loanDetails?.lenderDetailsData.personalLoanReason} />
         )}
 
-        <KeyValue keyText={'Loan Term'} valueText={lenderDetails.loanTerm} />
+        <KeyValue keyText={'Loan Term'} valueText={loanDetails?.lenderDetailsData.loanTerm} />
 
-        {isSecured && <KeyValue keyText={'Balloon'} valueText={lenderDetails.balloon?.currency} />}
+        {!loanDetails?.isUnsecured && (
+          <KeyValue keyText={'Balloon'} valueText={loanDetails?.lenderDetailsData.balloon?.currency} />
+        )}
 
-        <KeyValue keyText={'Loan Rate'} valueText={lenderDetails.loanRate ? `${lenderDetails.loanRate} %` : null} />
+        <KeyValue
+          keyText={'Loan Rate'}
+          valueText={loanDetails?.lenderDetailsData.loanRate ? `${loanDetails?.lenderDetailsData.loanRate} %` : null}
+        />
+        <KeyValue
+          keyText={'Base Rate'}
+          valueText={loanDetails?.lenderDetailsData.baseRate ? `${loanDetails?.lenderDetailsData.baseRate} %` : null}
+        />
+        <KeyValue keyText={'Brokerage Inc GST'} valueText={loanDetails?.lenderDetailsData.brokerageIncGst?.currency} />
+        <KeyValue
+          keyText={'Brokerage Financed'}
+          valueText={loanDetails?.lenderDetailsData.brokerageFinanced?.currency}
+        />
+        <KeyValue keyText={'Payment Frequency'} valueText={loanDetails?.lenderDetailsData.paymentFrequency} />
 
-        <KeyValue keyText={'Base Rate'} valueText={lenderDetails.baseRate ? `${lenderDetails.baseRate} %` : null} />
-
-        <KeyValue keyText={'Brokerage Inc GST'} valueText={lenderDetails.brokerageIncGst?.currency} />
-
-        <KeyValue keyText={'Brokerage Financed'} valueText={lenderDetails.brokerageFinanced?.currency} />
-
-        <KeyValue keyText={'Payment Frequency'} valueText={lenderDetails.paymentFrequency} />
-
-        {isSecured && <KeyValue keyText={'Payment Terms'} valueText={lenderDetails.paymentTerms} />}
+        {!loanDetails?.isUnsecured && (
+          <KeyValue keyText={'Payment Terms'} valueText={loanDetails?.lenderDetailsData.paymentTerms} />
+        )}
 
         <LayoutGridItem xs={12} sm={6} md={4}>
           <KeyValue
             keyText={'Monthly Account Keeping Fees (AKF)'}
-            valueText={lenderDetails.monthlyAccountKeepingFee?.currency}
+            valueText={loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.currency}
           />
         </LayoutGridItem>
       </LayoutGrid>
 
       <Divider />
 
-      <KeyValue keyText={'Total Commission'} valueText={lenderDetails.totalCommission?.currency} />
+      <KeyValue keyText={'Total Commission'} valueText={loanDetails?.lenderDetailsData.totalCommission?.currency} />
     </Stack>
   );
 };

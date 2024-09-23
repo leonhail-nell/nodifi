@@ -24,10 +24,11 @@ class CreateSecurityController
         SaveSecurity $saveSecurity,
     ): ?SecurityFormData {
         $purchase = $saveSecurity(
+            application: $application,
             securityData: SaveSecurityData::fromSaveSecurityRequest($request),
             addressData: UpdateAddressData::fromUpdateAddressRequest($request->merge($request->input('vendorDetails') ?? [])),
         );
 
-        return $purchase ? SecurityFormData::fromPurchase($purchase) : null;
+        return SecurityFormData::fromPurchase($purchase);
     }
 }

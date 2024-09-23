@@ -34,8 +34,6 @@ export * from './usePaginated';
 export * from './usePaginatedInfiniteScroll';
 export * from './useRouteMatch';
 export * from './useRouter';
-export * from './useSecurities';
-export * from './useSecurity';
 export * from './useServiceabilityCalculator';
 export * from './useStepper';
 export * from './useUserConnectors';

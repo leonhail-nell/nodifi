@@ -15,7 +15,7 @@ final class SecurityFormPurchaseData extends Data
     public function __construct(
         public ?Condition $condition,
         public string $nvic,
-        public ?int $yearOfManufacture,
+        public ?string $yearOfManufacture,
         public string $make,
         public string $model,
         public string $variant,
@@ -26,7 +26,7 @@ final class SecurityFormPurchaseData extends Data
         return new self(
             condition: Condition::tryFromNull($purchase->condition),
             nvic: $purchase->nvic ?: '',
-            yearOfManufacture: $purchase->year_of_manufacture,
+            yearOfManufacture: (string) $purchase->year_of_manufacture,
             make: $purchase->make ?: '',
             model: $purchase->model ?: '',
             variant: $purchase->variant ?: '',

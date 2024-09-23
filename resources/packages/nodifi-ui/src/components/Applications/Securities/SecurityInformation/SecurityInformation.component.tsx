@@ -2,7 +2,7 @@ import { LayoutGrid } from '@/components';
 import { Stack, Typography } from '@mui/material';
 import { memo } from 'react';
 
-export const SecurityInformation = memo((props: { security: App.Data.Applications.PurchaseData }) => {
+export const SecurityInformation = memo((props: { security: App.Enablement.Data.Responses.SecurityIndexData }) => {
   const { security } = props;
 
   return (
@@ -36,7 +36,7 @@ export const SecurityInformation = memo((props: { security: App.Data.Application
           Amount Required
         </Typography>
         <Typography textAlign={'right'} variant="body2">
-          {security.requiredLoanAmount?.currency}
+          {security.loanAmount?.currency}
         </Typography>
       </LayoutGrid>
     </Stack>

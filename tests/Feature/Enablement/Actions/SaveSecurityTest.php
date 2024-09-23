@@ -66,7 +66,7 @@ beforeEach(function () {
         'securityDetails' => [
             'condition' => Condition::new()->value,
             'nvic' => 'NBHYU123',
-            'yearOfManufacture' => 2016,
+            'yearOfManufacture' => '2016',
             'make' => 'Nissan',
             'model' => 'Terra',
             'variant' => '2.5L 4x2 VE AT',
@@ -91,8 +91,8 @@ beforeEach(function () {
             'colour' => 'red',
             'bodyType' => BodyType::Sedan->value,
             'transmission' => Transmission::Automatic->value,
-            'odometer' => 20,
-            'hours' => 24,
+            'odometer' => '20',
+            'hours' => '24',
             'fuelType' => FuelType::Diesel->value,
         ],
     ]);
@@ -115,6 +115,7 @@ beforeEach(function () {
 describe(SaveSecurity::class, function () {
     it('updates security successfully', function () {
         $security = $this->action->__invoke(
+            application: $this->application,
             securityData: $this->securityData,
             addressData: $this->addressData,
             purchase: $this->purchase,
@@ -134,6 +135,7 @@ describe(SaveSecurity::class, function () {
         expect($this->purchase->fresh()->address)->toBeNull();
 
         $security = $this->action->__invoke(
+            application: $this->application,
             securityData: $this->securityData,
             addressData: $this->addressData,
             purchase: $this->purchase->fresh(),
@@ -148,6 +150,7 @@ describe(SaveSecurity::class, function () {
         expect($this->purchase->address)->not->toBeNull();
 
         $security = $this->action->__invoke(
+            application: $this->application,
             securityData: $this->securityData,
             addressData: $this->addressData,
             purchase: $this->purchase,
@@ -160,6 +163,7 @@ describe(SaveSecurity::class, function () {
 
     it('updates vendor details of security record', function () {
         $security = $this->action->__invoke(
+            application: $this->application,
             securityData: $this->securityData,
             addressData: $this->addressData,
             purchase: $this->purchase,
@@ -179,6 +183,7 @@ describe(SaveSecurity::class, function () {
 
     it('updates security details of security record', function () {
         $security = $this->action->__invoke(
+            application: $this->application,
             securityData: $this->securityData,
             addressData: $this->addressData,
             purchase: $this->purchase,
@@ -188,7 +193,7 @@ describe(SaveSecurity::class, function () {
             ->toBeInstanceOf(SecurityFormPurchaseData::class)
             ->condition->toBe(Condition::new())
             ->nvic->toBe('NBHYU123')
-            ->yearOfManufacture->toBe(2016)
+            ->yearOfManufacture->toBe('2016')
             ->make->toBe('Nissan')
             ->model->toBe('Terra')
             ->variant->toBe('2.5L 4x2 VE AT');
@@ -196,6 +201,7 @@ describe(SaveSecurity::class, function () {
 
     it('updates price details of security record', function () {
         $security = $this->action->__invoke(
+            application: $this->application,
             securityData: $this->securityData,
             addressData: $this->addressData,
             purchase: $this->purchase,
@@ -213,6 +219,7 @@ describe(SaveSecurity::class, function () {
 
     it('updates additional details of security record', function () {
         $security = $this->action->__invoke(
+            application: $this->application,
             securityData: $this->securityData,
             addressData: $this->addressData,
             purchase: $this->purchase,
@@ -231,8 +238,8 @@ describe(SaveSecurity::class, function () {
             ->colour->toBe('red')
             ->bodyType->toBe('Sedan')
             ->transmission->toBe('Automatic')
-            ->odometer->toBe(20)
-            ->hours->toBe(24)
+            ->odometer->toBe('20')
+            ->hours->toBe('24')
             ->fuelType->toBe('Diesel');
     });
 });

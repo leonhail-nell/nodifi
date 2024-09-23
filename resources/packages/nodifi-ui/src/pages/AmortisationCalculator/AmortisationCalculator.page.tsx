@@ -13,8 +13,10 @@ import {
   NavigationBack,
   PageActions,
   PageContainer,
+  PageContainerProps,
   PageContent,
   PageHeader,
+  PageHeaderProps,
   PageTitle,
   PageTitleProps,
   StyledTableRow,
@@ -70,7 +72,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
-export const AmortisationCalculator = () => {
+interface AmortisationCalculatorProps extends PageContainerProps {
+  pageHeaderProps?: PageHeaderProps;
+}
+
+export const AmortisationCalculator = ({ pageHeaderProps, ...rest }: AmortisationCalculatorProps) => {
   const { application } = useParams();
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
@@ -464,10 +470,10 @@ export const AmortisationCalculator = () => {
   }, [setValue, watch]);
 
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
-      <PageHeader>
+    <PageContainer size={'xl'} disableGutters={false} {...rest}>
+      <PageHeader {...pageHeaderProps}>
         <NavigationBack
-          onClick={() => (window.location.href = `/applications/${application}/loan-details`)}
+          onClick={() => (window.location.href = `/v2/applications/${application}/loan-details`)}
           label={'Deal Enablement'}
         />
 

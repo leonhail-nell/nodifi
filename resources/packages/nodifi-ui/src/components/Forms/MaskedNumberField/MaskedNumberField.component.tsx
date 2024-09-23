@@ -1,4 +1,4 @@
-import { isNumber } from '@/utils';
+import { isNumber, removeNonNumeric } from '@/utils';
 import { InputAdornment, TextField } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, FieldPath, FieldValues } from 'react-hook-form';
@@ -48,7 +48,7 @@ export const MaskedNumberField = <
     <Controller
       control={control}
       name={name}
-      render={({ field: { ref, ...field } }) => (
+      render={({ field: { ref, onChange, ...field } }) => (
         <NumericFormat
           customInput={TextField}
           decimalScale={decimalScale}
@@ -61,6 +61,9 @@ export const MaskedNumberField = <
           InputProps={{
             ...(suffix && { endAdornment: <InputAdornment position={'end'}>{suffix}</InputAdornment> }),
             inputRef: ref,
+          }}
+          onChange={(e) => {
+            onChange(removeNonNumeric(e.target.value));
           }}
           {...rest}
         />

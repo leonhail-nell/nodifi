@@ -283,7 +283,8 @@ class Purchase extends Model
                     $this->kind?->parent?->name,
                     $this->purchase_kind?->label,
                 ]))->squish()->toString(),
-            });
+            }
+        );
     }
 
     public function securityType(): ?string

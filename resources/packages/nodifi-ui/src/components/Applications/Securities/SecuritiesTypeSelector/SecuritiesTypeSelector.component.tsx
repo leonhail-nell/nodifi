@@ -1,15 +1,15 @@
+import { AccordionSelector, AccordionSelectorItem } from '@/components';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
-import { AccordionSelector, AccordionSelectorItem } from '../../common';
 import { SecuritiesTypeSelectorProps, TypeSelectorValue } from './SecuritiesTypeSelector.types';
 
 export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorProps) => {
   const securityTypes = [
     {
-      id: NodifiEnumKindsPurchase.MotorVehicle,
+      id: NodifiEnumKindsPurchase.Purchase,
       label: 'Motor Vehicle',
       value: {
         kind: NodifiEnumKindsPurchase.MotorVehicle,
-        parentKind: NodifiEnumKindsPurchase.MotorVehicle,
+        parentKind: NodifiEnumKindsPurchase.Purchase,
       },
     },
     {
@@ -99,11 +99,11 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
       ],
     },
     {
-      id: NodifiEnumKindsPurchase.AgriculturalMachinery,
+      id: '9-21',
       label: 'Agricultural Machinery',
       value: {
         kind: NodifiEnumKindsPurchase.AgriculturalMachinery,
-        parentKind: NodifiEnumKindsPurchase.AgriculturalMachinery,
+        parentKind: '9-21',
       },
     },
     {
@@ -153,11 +153,11 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
       ],
     },
     {
-      id: NodifiEnumKindsPurchase.YellowGoods,
+      id: '9-23',
       label: 'Yellow Goods',
       value: {
         kind: NodifiEnumKindsPurchase.YellowGoods,
-        parentKind: NodifiEnumKindsPurchase.YellowGoods,
+        parentKind: '9-23',
       },
     },
     {

@@ -3,7 +3,7 @@ import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { memo } from 'react';
 
-export const LeisureGoodsInformation = memo((props: { security: App.Data.Applications.PurchaseData }) => {
+export const LeisureGoodsInformation = memo((props: { security: App.Enablement.Data.Responses.SecurityIndexData }) => {
   const { security } = props;
 
   return (

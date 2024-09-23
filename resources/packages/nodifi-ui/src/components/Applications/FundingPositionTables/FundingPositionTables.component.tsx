@@ -1,23 +1,25 @@
 import { FeesAndInsuranceTable, LayoutGrid, LayoutGridItem, RequirementsTable } from '@/components';
+import { useGetLoanSpecificDetails } from '@/hooks';
 import { Stack, Typography } from '@mui/material';
+import { useParams } from 'react-router-dom';
 
-export interface FundingPositionTablesProps {
-  loan: App.Enablement.Data.Responses.LoanDetailsData;
-}
-export const FundingPositionTables = ({ loan }: FundingPositionTablesProps) => {
+export const FundingPositionTables = () => {
+  const { application } = useParams();
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+
   return (
     <Stack spacing={2}>
       <Typography variant={'h3'}>Funding Position</Typography>
 
       <LayoutGrid spacing={2}>
-        {loan.fundingRequirementsData && (
+        {loanDetails?.fundingRequirementsData && (
           <LayoutGridItem xs={12} lg={4}>
-            <RequirementsTable fundingRequirements={loan.fundingRequirementsData} />
+            <RequirementsTable fundingRequirements={loanDetails?.fundingRequirementsData} />
           </LayoutGridItem>
         )}
 
-        <LayoutGridItem xs={12} lg={!loan.isUnsecured ? 8 : 12}>
-          <FeesAndInsuranceTable fundingInsurance={loan.fundingInsuranceData} />
+        <LayoutGridItem xs={12} lg={!loanDetails?.isUnsecured ? 8 : 12}>
+          <FeesAndInsuranceTable fundingInsurance={loanDetails?.fundingInsuranceData} />
         </LayoutGridItem>
       </LayoutGrid>
     </Stack>

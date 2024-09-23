@@ -29,7 +29,7 @@ class SaveSecurityData extends Data
         public ?string $vendor_email,
         public ?string $condition,
         public ?string $nvic,
-        public ?int $year_of_manufacture,
+        public ?string $year_of_manufacture,
         public ?string $make,
         public ?string $model,
         public ?string $variant,
@@ -50,15 +50,15 @@ class SaveSecurityData extends Data
         public ?string $colour,
         public ?string $body_type,
         public ?string $transmission,
-        public int $odometer,
-        public int $hours,
+        public ?string $odometer,
+        public ?string $hours,
         public ?string $fuel_type,
     ) {}
 
     public static function fromSaveSecurityRequest(SaveSecurityRequest $request): self
     {
         return new self(
-            kind_id: $request->kind,
+            kind_id: $request->kindId,
             vendor_known: $request->boolean('vendorDetails.isVendorFound'),
             vendor_name: $request->input('vendorDetails.name'),
             vendor_type: VendorType::tryFromNull($request->input('vendorDetails.type'))?->value,
@@ -68,7 +68,7 @@ class SaveSecurityData extends Data
             vendor_email: $request->input('vendorDetails.email'),
             condition: $request->input('securityDetails.condition'),
             nvic: $request->input('securityDetails.nvic'),
-            year_of_manufacture: $request->integer('securityDetails.yearOfManufacture'),
+            year_of_manufacture: $request->input('securityDetails.yearOfManufacture'),
             make: $request->input('securityDetails.make'),
             model: $request->input('securityDetails.model'),
             variant: $request->input('securityDetails.variant'),
@@ -89,8 +89,8 @@ class SaveSecurityData extends Data
             colour: $request->input('additionalDetails.colour'),
             body_type: $request->input('additionalDetails.bodyType'),
             transmission: Transmission::tryFromNull($request->input('additionalDetails.transmission'))?->value,
-            odometer: $request->input('additionalDetails.odometer') ?: 0,
-            hours: $request->input('additionalDetails.hours') ?: 0,
+            odometer: $request->input('additionalDetails.odometer'),
+            hours: $request->input('additionalDetails.hours'),
             fuel_type: FuelType::tryFromNull($request->input('additionalDetails.fuelType'))?->value,
         );
     }
