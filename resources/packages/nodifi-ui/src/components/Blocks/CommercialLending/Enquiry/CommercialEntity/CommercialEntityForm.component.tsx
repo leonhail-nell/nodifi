@@ -136,7 +136,7 @@ export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntit
               <Autocomplete
                 id={'industry'}
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={industryOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}

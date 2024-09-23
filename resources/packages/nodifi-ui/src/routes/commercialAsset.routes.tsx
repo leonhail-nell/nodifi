@@ -85,14 +85,6 @@ export const commercialAssetRoutes = (): RouteObject[] => {
               element: <EntityStructure />,
             },
             {
-              path: 'business/create',
-              element: <>add business</>,
-            },
-            {
-              path: 'person/create',
-              element: <>add business</>,
-            },
-            {
               path: ':node',
               children: [
                 {
@@ -213,12 +205,7 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      element: (
-                        <ExpensesIndex
-                          nextButtonProps={{ to: '../relationships' }}
-                          backButtonProps={{ to: '../assets-and-liabilities' }}
-                        />
-                      ),
+                      element: <ExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />,
                     },
                     {
                       path: 'edit',

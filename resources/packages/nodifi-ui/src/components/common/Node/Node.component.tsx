@@ -4,7 +4,7 @@ import {
   NodifiEnumKindsPerson,
   TypeOfEnablementEnumsIndividualDetailsStatus,
 } from '@/types/enums';
-import { NODE_HEIGHT, NODE_WIDTH, formatAbn, formatAcn } from '@/utils';
+import { NODE_HEIGHT, NODE_WIDTH, formatAbn, formatAcn, formatPhoneWithPattern } from '@/utils';
 import { BallotOutlined, ChevronLeft, DeleteOutline, PrivacyTipOutlined } from '@mui/icons-material';
 import { IconButton, Stack, Tooltip, Typography, styled } from '@mui/material';
 import { ReactNode } from 'react';
@@ -184,7 +184,7 @@ export const Node = ({
 
     if (kindId === NodifiEnumKindsPerson.Individual) {
       if (email) details.push(email);
-      if (mobileNumber) details.push(mobileNumber);
+      if (mobileNumber) details.push(formatPhoneWithPattern(mobileNumber));
     } else {
       if (abn) details.push(`ABN: ${formatAbn(abn)}`);
       if (acn) details.push(`ACN: ${formatAcn(acn)}`);

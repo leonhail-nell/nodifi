@@ -106,27 +106,30 @@ export const RoleTreeEditPersonDetailsPage = () => {
   }, [getValues, idOptions]);
 
   const handleUpdate = () => {
-    handleSubmit((data) => {
-      updatePerson.mutate(
-        {
-          application,
-          person: node.data?.entity.id,
-          data: {
-            ...data,
-            idInformation: getIdInformation(),
+    handleSubmit(
+      (data) => {
+        updatePerson.mutate(
+          {
+            application,
+            person: node.data?.entity.id,
+            data: {
+              ...data,
+              idInformation: getIdInformation(),
+            },
           },
-        },
-        {
-          onSuccess: () => navigate('../..'),
-          onError: () => {
-            notifications.addNotification({
-              title: 'Person details failed to update',
-              severity: 'error',
-            });
-          },
-        }
-      );
-    })();
+          {
+            onSuccess: () => navigate('../..'),
+            onError: () => {
+              notifications.addNotification({
+                title: 'Person details failed to update',
+                severity: 'error',
+              });
+            },
+          }
+        );
+      },
+      (errors) => console.error('form errors:', errors)
+    )();
   };
 
   useEffect(() => {

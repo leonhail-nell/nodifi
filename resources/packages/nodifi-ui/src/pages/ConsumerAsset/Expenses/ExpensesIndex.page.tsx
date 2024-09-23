@@ -33,7 +33,7 @@ type ButtonProps = {
 
 type ExpensesIndexProps = {
   backButtonProps: ButtonProps;
-  nextButtonProps: ButtonProps;
+  nextButtonProps?: ButtonProps;
 };
 
 export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesIndexProps) => {
@@ -174,10 +174,12 @@ export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesInde
       </PageContent>
 
       <PageActions
-        primaryAction={{
-          text: nextButtonProps.label ?? 'Next',
-          onClick: () => navigate(nextButtonProps.to),
-        }}
+        primaryAction={
+          nextButtonProps && {
+            text: nextButtonProps.label ?? 'Next',
+            onClick: () => navigate(nextButtonProps.to),
+          }
+        }
         tertiaryAction={{
           text: backButtonProps.label ?? 'Back',
           onClick: () => navigate(backButtonProps.to),

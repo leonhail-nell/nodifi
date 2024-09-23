@@ -71,10 +71,7 @@ export const AssetsAndLiabilitiesOverview = () => {
       </PageContent>
 
       <PageActions
-        primaryAction={{
-          text: 'Next',
-          onClick: () => navigate('../expenses'),
-        }}
+        primaryAction={isPerson ? { text: 'Next', onClick: () => navigate('../expenses') } : undefined}
         tertiaryAction={{
           text: 'Back',
           onClick: () => navigate('../income'),

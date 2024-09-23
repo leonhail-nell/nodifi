@@ -1,4 +1,4 @@
-import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedPhoneField } from '@/components';
 import { PersonalDetailsSchemaType } from '@/schemas';
 import { Stack, TextField } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
@@ -11,6 +11,7 @@ export const PersonalDetails = () => {
   const {
     formState: { errors },
     register,
+    control,
   } = useFormContext<{ personalDetails: PersonalDetailsSchemaType }>();
 
   return (
@@ -49,7 +50,9 @@ export const PersonalDetails = () => {
           label={'Phone Number'}
           error={!!errors.personalDetails?.phone}
           errorMessage={errors.personalDetails?.phone?.message}
-          renderField={(error) => <TextField id={'phone'} {...register('personalDetails.phone')} error={error} />}
+          renderField={(error) => (
+            <MaskedPhoneField id={'phone'} control={control} name={'personalDetails.phone'} error={error} />
+          )}
         />
 
         <LayoutGridItem breakPoints={{ xs: 12, md: 8 }}>
