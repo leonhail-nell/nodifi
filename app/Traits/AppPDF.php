@@ -266,19 +266,23 @@ trait AppPDF
     public static function getPayment($amount, $frequency)
     {
         switch ($frequency) {
-            case 'Weekly': return (int) ($amount * 52 / 12);
+            case 'Weekly':
+                return (int) ($amount * 52 / 12);
 
                 break;
 
-            case 'Fortnightly': return (int) ($amount * 26 / 12);
+            case 'Fortnightly':
+                return (int) ($amount * 26 / 12);
 
                 break;
 
-            case 'Annual': return (int) ($amount / 12);
+            case 'Annual':
+                return (int) ($amount / 12);
 
                 break;
 
-            default: return $amount;
+            default:
+                return $amount;
 
                 break;
         }
@@ -364,11 +368,11 @@ trait AppPDF
     public static function getRoleName($resource, $id): string
     {
         if ($resource == 'businesses') {
-            return Business::where('id', $id)->firstOrFail()->business_legal_name;
+            return Business::where('id', $id)->firstOrFail()->display_name;
         }
 
         return with(Person::where('id', $id)->firstOrFail(), function (Person $person) {
-            return "{$person->first_name} {$person->last_name}";
+            return $person->display_name;
         });
     }
 
@@ -452,7 +456,8 @@ trait AppPDF
                             'Row' => [
                                 'Id' => $part->child->id,
                                 'Part' => $partKind.' - '.$childName,
-                                'Resource' => $childKind, ],
+                                'Resource' => $childKind,
+                            ],
                         ];
                     }
                 }
@@ -541,7 +546,7 @@ trait AppPDF
 
                     switch ($key) {
                         case 'reference_type':
-                            $val = Helpers::getKindName('Reference', $reference->kind->id);
+                            $val = Helpers::getKindName('Reference', $reference->kind?->id);
 
                             break;
 
@@ -692,12 +697,12 @@ trait AppPDF
                 $address = $occupancy->address()->first();
 
                 $addressArr[] =
-                [
-                    'Full Address' => self::getAddress($address),
-                    'Residential Type' => $occupancy->residential_situation,
-                    'Start' => self::formatDate($occupancy->start_date),
-                    'End' => $occupancy->occupancy_situation === 'Current' ? 'Current' : self::formatDate($occupancy->end_date),
-                ];
+                    [
+                        'Full Address' => self::getAddress($address),
+                        'Residential Type' => $occupancy->residential_situation,
+                        'Start' => self::formatDate($occupancy->start_date),
+                        'End' => $occupancy->occupancy_situation === 'Current' ? 'Current' : self::formatDate($occupancy->end_date),
+                    ];
             }
         } else { // * is business
             $addresses = $role->addresses()
@@ -705,12 +710,12 @@ trait AppPDF
 
             foreach ($addresses as $address) {
                 $addressArr[] =
-                [
-                    'Full Address' => self::getAddress($address),
-                    'Residential Type' => null,
-                    'Start' => null,
-                    'End' => null,
-                ];
+                    [
+                        'Full Address' => self::getAddress($address),
+                        'Residential Type' => null,
+                        'Start' => null,
+                        'End' => null,
+                    ];
             }
         }
 

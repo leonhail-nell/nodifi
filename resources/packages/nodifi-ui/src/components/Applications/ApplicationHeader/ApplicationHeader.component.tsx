@@ -10,7 +10,7 @@ import { useApplication, useGetLenderFlow, useModal, usePrintApplication, useSub
 import { useNotifications } from '@/providers';
 import { NodifiEnumValuesApplicationStatus } from '@/types/enums';
 import { ArrowDropDown, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
-import { ListItemIcon, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
+import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -21,7 +21,7 @@ export interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
 export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderProps): ReactElement => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const { data: applicationData } = useApplication(application);
-  const { mutateAsync: printApplication } = usePrintApplication(application);
+  const { mutateAsync: printApplication, isLoading: isGeneratingPdf } = usePrintApplication(application);
   const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
   const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(application);
   const { addNotification } = useNotifications();
@@ -172,7 +172,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
           </MenuItem>
           <MenuItem onClick={handlePrintApplication} divider>
             <ListItemIcon>
-              <PrintOutlined />
+              {isGeneratingPdf ? <CircularProgress size={20} sx={{ ml: 0.2 }} /> : <PrintOutlined />}
             </ListItemIcon>
             <ListItemText>Print Application</ListItemText>
           </MenuItem>

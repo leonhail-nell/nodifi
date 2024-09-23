@@ -36591,11 +36591,6 @@ parameters:
 			path: app/Nodifi/MakeFile/pdf/ApplicationPdf.php
 
 		-
-			message: "#^Method App\\\\Nodifi\\\\MakeFile\\\\pdf\\\\ApplicationPdf\\:\\:getRoleName\\(\\) should return string but returns string\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/MakeFile/pdf/ApplicationPdf.php
-
-		-
 			message: "#^Parameter \\#1 \\$class of function class_basename expects object\\|string, class\\-string\\|false given\\.$#"
 			count: 2
 			path: app/Nodifi/MakeFile/pdf/ApplicationPdf.php
@@ -36657,11 +36652,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\MakeFile\\\\pdf\\\\QuotePdf\\:\\:getRoleName\\(\\) should return string but returns string\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
 
