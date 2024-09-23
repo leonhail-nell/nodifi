@@ -23,6 +23,8 @@ class SalesforceServiceProvider extends ServiceProvider
         $this->app->singleton('salesforce', fn () => new Salesforce());
 
         $this->app->bind('forrest.levin', function (Application $app) {
+            config()->set('forrest.storage.path', 'forrest_levin_');
+
             /** @var \Omniphx\Forrest\Client */
             $forrest = $app->make('forrest');
             $forrest->setCredentials($app['config']->get('forrest.credentials'));
@@ -32,6 +34,8 @@ class SalesforceServiceProvider extends ServiceProvider
         });
 
         $this->app->bind('forrest.nodificrm', function (Application $app) {
+            config()->set('forrest.storage.path', 'forrest_nodificrm_');
+
             /** @var \Omniphx\Forrest\Client */
             $forrest = $app->make('forrest');
             $forrest->setCredentials($app['config']->get('forrest.nodificrm_credentials'));
