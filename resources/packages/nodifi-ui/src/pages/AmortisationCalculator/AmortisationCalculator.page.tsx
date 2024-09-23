@@ -349,14 +349,9 @@ export const AmortisationCalculator = ({ pageHeaderProps, ...rest }: Amortisatio
 
   const results = calculatedResults || storedCalculator?.results;
 
-  const handleSetAdjustment = useCallback(
-    (adjustment: number) => {
-      setValue(
-        'regularRepaymentAdjustment',
-        String(
-          Number(calculatedResults?.regularPayment.value || storedCalculator?.results.regularPayment.value) + adjustment
-        )
-      );
+  const handleSetRegularRepayment = useCallback(
+    (regularRepayment: string) => {
+      setValue('regularRepaymentAdjustment', regularRepayment);
 
       handleSubmit(
         (data) => {
@@ -369,23 +364,12 @@ export const AmortisationCalculator = ({ pageHeaderProps, ...rest }: Amortisatio
 
       close();
     },
-    [
-      calculatedResults?.regularPayment.value,
-      close,
-      handleSave,
-      handleSubmit,
-      reset,
-      setValue,
-      storedCalculator?.results.regularPayment.value,
-    ]
+    [close, handleSave, handleSubmit, reset, setValue]
   );
 
   const showRegularRepaymentAdjustment = useMemo(() => {
-    const existingRegularRepaymentAdjustment =
-      Number(getValues('regularRepaymentAdjustment')) < 0 || Number(getValues('regularRepaymentAdjustment')) > 0;
-
-    return !!results?.regularPayment && !existingRegularRepaymentAdjustment;
-  }, [getValues, results?.regularPayment]);
+    return !!results?.regularPayment.value;
+  }, [results?.regularPayment.value]);
 
   useEffect(() => {
     const formWatch = watch(
@@ -861,14 +845,13 @@ export const AmortisationCalculator = ({ pageHeaderProps, ...rest }: Amortisatio
       </PageContent>
 
       <AmortisationCalculatorRepaymentRoundingDialog
-        repayment={Number(
-          (type === AmortisationCalculatorType.LeaseNovatedLease
+        regularRepayment={
+          type === AmortisationCalculatorType.LeaseNovatedLease
             ? results?.repaymentExGst.value
-            : results?.regularPayment.value) ?? 0
-        )}
-        regularRepaymentAdjustment={storedCalculator?.regularRepaymentAdjustment || '0'}
+            : results?.regularPayment.value
+        }
         onClose={close}
-        onSave={handleSetAdjustment}
+        onSave={handleSetRegularRepayment}
         open={isOpen}
       />
 

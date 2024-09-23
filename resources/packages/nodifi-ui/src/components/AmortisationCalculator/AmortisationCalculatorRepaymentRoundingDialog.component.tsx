@@ -1,54 +1,42 @@
-import { BaseDialog, BaseDialogProps } from '@/components';
-import { Add, Remove } from '@mui/icons-material';
-import { Divider, IconButton, Stack, Typography } from '@mui/material';
-import currency from 'currency.js';
-import { useCallback } from 'react';
+import { BaseDialog, BaseDialogProps, CurrencyField, FieldWrapper } from '@/components';
+import { Stack, Typography } from '@mui/material';
 import { useForm } from 'react-hook-form';
 
 export interface AmortisationCalculatorRepaymentRoundingDialogProps extends BaseDialogProps {
-  repayment: number;
-  regularRepaymentAdjustment: string;
+  regularRepayment?: string;
   onClose: () => void;
-  onSave: (adjustment: number) => void;
+  onSave: (regularRepayment: string) => void;
 }
 
 export const AmortisationCalculatorRepaymentRoundingDialog = ({
-  repayment,
-  regularRepaymentAdjustment,
+  regularRepayment = '',
   actions,
   onSave,
   onClose,
   ...rest
 }: AmortisationCalculatorRepaymentRoundingDialogProps) => {
-  const { watch, setValue, handleSubmit } = useForm<{ adjustment: number }>({
+  const { control, handleSubmit } = useForm<{ regularRepayment: string }>({
     defaultValues: {
-      adjustment: Number(regularRepaymentAdjustment),
+      regularRepayment: '',
+    },
+    values: {
+      regularRepayment,
     },
   });
 
   const handleSave = () => {
     handleSubmit(
       (data) => {
-        onSave(data.adjustment);
+        onSave(data.regularRepayment);
       },
       (errors) => console.error('Form errors:', errors)
     )();
   };
 
-  const adjustment = watch('adjustment');
-
-  const handleIncrement = useCallback(() => {
-    setValue('adjustment', adjustment - 0.01);
-  }, [adjustment, setValue]);
-
-  const handleDecrement = useCallback(() => {
-    setValue('adjustment', adjustment + 0.01);
-  }, [adjustment, setValue]);
-
   return (
     <BaseDialog
       onClose={onClose}
-      title={'Regular Repayment Rounding'}
+      title={'Edit Regular Repayment'}
       actions={actions}
       primaryAction={{
         text: 'Save',
@@ -68,39 +56,28 @@ export const AmortisationCalculatorRepaymentRoundingDialog = ({
       {...rest}
     >
       <Stack spacing={2}>
-        <Typography>Adjust the regular repayment by -/+ 5 cents to match lender systems.</Typography>
+        <Typography>Set a custom regular repayment amount to be used in the calculator.</Typography>
 
-        <Stack spacing={1}>
-          <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-            <Typography>Regular Repayment</Typography>
+        <FieldWrapper
+          fieldId={'regularRepayment'}
+          label={'Regular Repayment'}
+          disableHelperText
+          renderField={(error, id) => (
+            <CurrencyField
+              id={id}
+              name={'regularRepayment'}
+              control={control}
+              error={error}
+              decimalScale={2}
+              placeholder="0.00"
+            />
+          )}
+        />
 
-            <Typography>{currency(repayment).format()}</Typography>
-          </Stack>
-
-          <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-            <Typography>Rounding Adjustment</Typography>
-
-            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} spacing={1}>
-              <IconButton size={'small'} disabled={adjustment <= -0.05} onClick={handleIncrement}>
-                <Remove />
-              </IconButton>
-
-              <Typography sx={{ userSelect: 'none' }}>{currency(adjustment).format()}</Typography>
-
-              <IconButton size={'small'} disabled={adjustment >= 0.05} onClick={handleDecrement}>
-                <Add />
-              </IconButton>
-            </Stack>
-          </Stack>
-
-          <Divider />
-
-          <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-            <Typography>Adjusted Repayment</Typography>
-
-            <Typography>{currency(repayment + adjustment).format()}</Typography>
-          </Stack>
-        </Stack>
+        <Typography color={(theme) => theme.palette.warning.main}>
+          <b>Warning:</b> Manual adjustments will impact the interest payable per payment, but not the principal. Please
+          refer to the financier amortisation schedule for the official schedule.
+        </Typography>
       </Stack>
     </BaseDialog>
   );
