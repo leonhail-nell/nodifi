@@ -12,7 +12,10 @@ export const idInformationSchema = z.object({
     cardNumber: z.string(),
   }),
   medicare: z.object({
-    number: z.string().min(10, { message: t('maskedNumber.medicare', { ns: 'fields' }) }),
+    number: z
+      .string()
+      .min(10, { message: t('maskedNumber.medicare', { ns: 'fields' }) })
+      .or(z.literal('')),
     expiryDate: z.date().or(z.null()).transform(dateInUtc),
     cardPosition: z.string(),
     cardType: z
