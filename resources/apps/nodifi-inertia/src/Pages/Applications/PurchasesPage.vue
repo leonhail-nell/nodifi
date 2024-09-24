@@ -38,15 +38,7 @@ const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
 };
 
 function securityDescription(data: App.Data.Applications.PurchaseData) {
-  if (data.yearOfManufacture || data.make || data.model || data.variant) {
-    return `${data.yearOfManufacture} ${data.make} ${data.model} ${data.variant}`;
-  }
-
-  if (data.description) {
-    return data.description;
-  }
-
-  return '-';
+  return data.description;
 }
 </script>
 

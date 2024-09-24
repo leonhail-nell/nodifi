@@ -106,9 +106,10 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'Establishment_Fee_Financed__c' => $this->application->loan?->bank_fees_financed ?: false,
             'Finance_for_Business_Purposes__c' => YesNo::tryFromNull($this->application->loan?->finance_for_business_purposes)?->toBoolean(),
             'Lender__c' => $this->application->loan?->actualLender?->name,
+            'Lender_Business_Name__c' => $this->application->loan?->actualLender?->business_name,
             'TRO_Lender_Rebate_inc_GST__c' => $this->application->loan?->actual_lender_rebate,
             'Lender_Reference__c' => $this->application->loan?->actual_lender_reference,
-            'Loan_Description__c' => $this->application->purchases->pluck('description')->filter(fn ($description) => filled($description))->implode(', ') ?: '',
+            'Loan_Description__c' => $this->application->purchases->pluck('formatted_description')->filter(fn ($description) => filled($description))->implode(', ') ?: '',
             'Loan_Type__c' => $this->application->loan?->loan_type,
             'Monthly_Account_Fee__c' => $this->application->loan?->actual_account_fee,
             'Monthly_Repayment__c' => $this->application->loan?->actual_monthly_payments,
@@ -143,6 +144,7 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'Purchase_Price_Sum__c' => (float) $this->application->purchases->sum->purchase_price,
             'Trade_In_Sum__c' => (float) $this->application->purchases->sum->trade_in_amount,
             'Trade_Payout_Sum__c' => (float) $this->application->purchases->sum->payout_amount,
+            'Payment_Terms__c' => $this->application->loan?->actual_payment_terms,
         ];
     }
 }

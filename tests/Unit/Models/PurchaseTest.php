@@ -24,7 +24,7 @@ it('uses kind name for not motor vehicle', function () {
         ->withApplication()
         ->create();
 
-    expect($p->formatted_description)->toBe('Purchase Leisure Goods Boat (Trailered)');
+    expect($p->formatted_description)->toBe('2019 BOAT MAKER REALLY GOOD BOAT X3000');
 });
 
 it('sets required loan amount correctly when purchase cash deposit is updated', function () {

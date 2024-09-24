@@ -44,9 +44,6 @@ describe(SyncTRODataToNodifiCrm::class, function () {
             'approval_date' => Date::create('2024-04-19'),
         ]);
 
-        $application->purchases->first()->description = 'Some purchase';
-        $application->purchases->first()->save();
-
         $application->loan->forceFill([
             'actual_broker_commission_inc_gst' => 5673.23,
             'actual_broker_fee' => 1000,
@@ -78,9 +75,6 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                 'id' => '1234',
             ]),
         ]);
-
-        $application->purchases->first()->description = 'Some purchase';
-        $application->purchases->first()->save();
 
         $application->loan->forceFill([
             'actual_broker_commission_inc_gst' => 5673.23,
@@ -139,9 +133,10 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Establishment_Fee_Financed__c' => true,
                     'Finance_for_Business_Purposes__c' => false,
                     'Lender__c' => 'ANZ',
+                    'Lender_Business_Name__c' => 'ANZ Bank Limited',
                     'TRO_Lender_Rebate_inc_GST__c' => null,
                     'Lender_Reference__c' => 'Sample Reference',
-                    'Loan_Description__c' => 'Some purchase',
+                    'Loan_Description__c' => '2019 TESLA MODEL S TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
                     'Loan_Type__c' => 'Asset Finance',
                     'Monthly_Account_Fee__c' => null,
                     'Monthly_Repayment__c' => 29000,
@@ -174,6 +169,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Purchase_Price_Sum__c' => 88296,
                     'Trade_In_Sum__c' => 15000,
                     'Trade_Payout_Sum__c' => 2000,
+                    'Payment_Terms__c' => 'In Arrears',
                 ],
             ])->once();
         });
@@ -195,9 +191,6 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                 'id' => 1234,
             ]),
         ]);
-
-        $application->purchases->first()->description = 'Some purchase';
-        $application->purchases->first()->save();
 
         $application->loan->forceFill([
             'actual_broker_commission_inc_gst' => 5673.23,
@@ -246,9 +239,10 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Establishment_Fee_Financed__c' => true,
                     'Finance_for_Business_Purposes__c' => false,
                     'Lender__c' => 'ANZ',
+                    'Lender_Business_Name__c' => 'ANZ Bank Limited',
                     'TRO_Lender_Rebate_inc_GST__c' => null,
                     'Lender_Reference__c' => 'Sample Reference',
-                    'Loan_Description__c' => 'Some purchase',
+                    'Loan_Description__c' => '2019 TESLA MODEL S TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
                     'Loan_Type__c' => 'Asset Finance',
                     'Monthly_Account_Fee__c' => null,
                     'Monthly_Repayment__c' => 29000,
@@ -281,6 +275,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Purchase_Price_Sum__c' => 88296,
                     'Trade_In_Sum__c' => 15000,
                     'Trade_Payout_Sum__c' => 2000,
+                    'Payment_Terms__c' => 'In Arrears',
                 ],
             ])->once();
         });
@@ -302,9 +297,6 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                 'id' => 1234,
             ]),
         ]);
-
-        $application->purchases->first()->description = 'Some purchase';
-        $application->purchases->first()->save();
 
         $application->loan->forceFill([
             'actual_broker_commission_inc_gst' => 5673.23,
@@ -420,9 +412,10 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Establishment_Fee_Financed__c' => true,
                     'Finance_for_Business_Purposes__c' => false,
                     'Lender__c' => 'ANZ',
+                    'Lender_Business_Name__c' => 'ANZ Bank Limited',
                     'TRO_Lender_Rebate_inc_GST__c' => null,
                     'Lender_Reference__c' => 'Sample Reference',
-                    'Loan_Description__c' => 'Some purchase',
+                    'Loan_Description__c' => '2019 TESLA MODEL S TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
                     'Loan_Type__c' => 'Asset Finance',
                     'Monthly_Account_Fee__c' => null,
                     'Monthly_Repayment__c' => 29000,
@@ -455,6 +448,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Purchase_Price_Sum__c' => 88296,
                     'Trade_In_Sum__c' => 15000,
                     'Trade_Payout_Sum__c' => 2000,
+                    'Payment_Terms__c' => 'In Arrears',
                 ],
             ])->once();
         });

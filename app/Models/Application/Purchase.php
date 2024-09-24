@@ -274,16 +274,26 @@ class Purchase extends Model
         return PurchaseKind::tryFrom($this->kind?->parent?->name)?->equals(PurchaseKind::otherEquipment()) ?: false;
     }
 
+    /**
+     * Generate a loan description based on various fields that describe the purchase
+     *
+     * If all the fields are `null` then just use the Kind description.
+     * e.g. Motor Vehicle
+     */
     public function formattedDescription(): Attribute
     {
         return Attribute::make(
-            get: fn () => match (true) {
-                $this->isMotorVehicle() => Str::of(collect([$this->year_of_manufacture, $this->make, $this->model, $this->variant])->implode(' '))->trim()->toString(),
-                default => Str::of(vsprintf('Purchase %s %s', [
-                    $this->kind?->parent?->name,
-                    $this->purchase_kind?->label,
-                ]))->squish()->toString(),
-            }
+            get: fn () => filled($formattedDescription = Str::of(collect([
+                $this->year_of_manufacture,
+                $this->make,
+                $this->model,
+                $this->variant,
+            ])->implode(' '))
+                ->trim()
+                ->squish()
+                ->toString())
+                ? $formattedDescription
+                : (PurchaseKind::tryFromNull($this->kind_id)?->label ?: '')
         );
     }
 

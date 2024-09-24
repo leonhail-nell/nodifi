@@ -67,7 +67,7 @@ class PurchaseData extends Data
             $purchase->id,
             KindData::tryFrom($purchase->kind),
             $purchase->kind->parent_kind_id ?: '',
-            $purchase->description ?: '',
+            $purchase->formatted_description ?: '',
             Condition::tryFrom($purchase->condition),
             $purchase->vendor_known ?: '',
             $purchase->vendor_name ?: '',
