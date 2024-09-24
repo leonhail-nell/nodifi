@@ -1,10 +1,4 @@
-import {
-  EditLoanDetailsDrawer,
-  FundingPositionTables,
-  LayoutGrid,
-  PageLoader,
-  PrimaryLenderDetails,
-} from '@/components';
+import { EditLoanDetailsDrawer, FundingPositionTables, PageLoader, PrimaryLenderDetails } from '@/components';
 import { Modal } from '@/constants';
 import { useGetLoanSpecificDetails, useModal } from '@/hooks';
 import { Calculate, Edit } from '@mui/icons-material';
@@ -24,7 +18,7 @@ export const LoanDetails = () => {
 
   return (
     <Stack paddingY={2} spacing={2}>
-      <LayoutGrid spacing={2} xs={4}>
+      <Stack spacing={2} direction={'row'}>
         <Button variant={'light'} color={'info'} startIcon={<Edit />} onClick={open}>
           Loan Details
         </Button>
@@ -32,7 +26,7 @@ export const LoanDetails = () => {
         <Button variant={'light'} color={'info'} startIcon={<Calculate />} onClick={() => navigate('loan-calculator')}>
           Loan Calculator
         </Button>
-      </LayoutGrid>
+      </Stack>
 
       <PrimaryLenderDetails />
       <FundingPositionTables />

@@ -6,9 +6,5 @@ export interface LogoProps extends BoxProps {
 }
 
 export const Logo = ({ src, alt, ...rest }: LogoProps) => {
-  return (
-    <Box {...rest}>
-      <Box component={'img'} src={src} alt={alt} loading={'lazy'} sx={{ width: '100%', height: 'auto' }} />
-    </Box>
-  );
+  return <Box component={'img'} src={src} alt={alt} loading={'lazy'} {...rest} />;
 };
