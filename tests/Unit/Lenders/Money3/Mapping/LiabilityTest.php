@@ -25,7 +25,7 @@ it('links to owners', function () {
     expect(count($liability['owners']))->toEqual(1);
 });
 
-it('correctly sets other loan liabilty type', function (callable $liabilityKind, string $expected) {
+it('correctly sets liabilty type', function (callable $liabilityKind, string $expected) {
     $nodifiLiability = $this->application->primaryApplicant()->liabilities->first();
     $nodifiLiability->update([
         'kind_id' => (string) $liabilityKind(),
@@ -43,5 +43,8 @@ it('correctly sets other loan liabilty type', function (callable $liabilityKind,
     ],
     'Unsecured Personal Loan' => [
         fn () => NodifiLiability::unsecuredPersonalLoan(), 'Personal Loan',
+    ],
+    'Buy Now Pay Later' => [
+        fn () => NodifiLiability::buyNowPayLater(), 'Other',
     ],
 ]);

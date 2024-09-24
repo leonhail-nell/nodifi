@@ -70,6 +70,7 @@ class LiabilityType extends Enum implements Nodifiable
             NodifiLiability::storeCard()->value => static::storeCard()->value,
             NodifiLiability::carLoan()->value => static::motorVehicleLoan()->value,
             NodifiLiability::otherLoan()->value => static::other()->value,
+            NodifiLiability::buyNowPayLater()->value => static::other()->value,
         ];
     }
 
