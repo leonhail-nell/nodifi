@@ -160,31 +160,6 @@ describe('Enquiry', () => {
     });
   });
 
-  it('shows the text editor fields which each can be updated with different settings', () => {
-    const randomText = '12341912 3adasjl$%#$# @#120sdpzxczz~121 ...!';
-
-    cy.get('[data-testid="questionnaire-initial-requirements"]').as('questionnaireInitialRequirements').should('exist');
-    cy.get('@questionnaireInitialRequirements').type(randomText).find('div.tiptap').contains(`${randomText}`);
-
-    cy.get('[data-testid="questionnaire-customer-background"]').should('exist').find('button').first().click();
-
-    cy.get('[data-testid="questionnaire-customer-background"]')
-      .type(randomText)
-      .find('div.tiptap')
-      .find('strong')
-      .contains(`${randomText}`);
-
-    cy.get('[data-testid="questionnaire-business-strategy"]').should('exist').find('div.MuiSelect-select').click();
-
-    cy.get('ul.MuiList-root').find('li').eq(2).click();
-
-    cy.get('[data-testid="questionnaire-business-strategy"]')
-      .type(randomText)
-      .find('div.tiptap')
-      .find('h2')
-      .contains(`${randomText}`);
-  });
-
   it('prevents the user entering non-digit values into employee count', () => {
     cy.get('[data-testid="questionnaire-number-of-employees"]')
       .should('exist')

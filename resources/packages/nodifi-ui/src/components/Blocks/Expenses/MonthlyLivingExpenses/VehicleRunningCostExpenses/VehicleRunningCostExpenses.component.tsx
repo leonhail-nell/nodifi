@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
-  const { getValues, watch } = useFormContext<ExpensesSchemaType>();
+  const { getValues, control, watch } = useFormContext<ExpensesSchemaType>();
 
   const expenseValues = watch([
     'vehicleRunningCosts.motorVehicleRegistration',
@@ -24,6 +24,7 @@ export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }
       {headerTotal && <ExpenseHeading title={'Vehicle Running Costs'} value={total} />}
 
       <ExpenseItem
+        control={control}
         title={'Motor Vehicle Registration'}
         name={'vehicleRunningCosts.motorVehicleRegistration'}
         value={getValues('vehicleRunningCosts.motorVehicleRegistration')}
@@ -31,6 +32,7 @@ export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Motor Vehicle Maintenance'}
         name={'vehicleRunningCosts.motorVehicleMaintenance'}
         value={getValues('vehicleRunningCosts.motorVehicleMaintenance')}
@@ -38,6 +40,7 @@ export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Motor Vehicle Fuel'}
         name={'vehicleRunningCosts.motorVehicleFuel'}
         value={getValues('vehicleRunningCosts.motorVehicleFuel')}
@@ -45,6 +48,7 @@ export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Other Vehicle Registration'}
         name={'vehicleRunningCosts.otherVehicleRegistration'}
         value={getValues('vehicleRunningCosts.otherVehicleRegistration')}
@@ -52,6 +56,7 @@ export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Other Vehicle Maintenance'}
         name={'vehicleRunningCosts.otherVehicleMaintenance'}
         value={getValues('vehicleRunningCosts.otherVehicleMaintenance')}
@@ -59,6 +64,7 @@ export const VehicleRunningCostExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Other Vehicle Fuel'}
         name={'vehicleRunningCosts.otherVehicleFuel'}
         value={getValues('vehicleRunningCosts.otherVehicleFuel')}

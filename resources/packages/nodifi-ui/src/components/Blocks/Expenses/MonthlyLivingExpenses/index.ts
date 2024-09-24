@@ -4,6 +4,7 @@ export * from './ExpenseItem';
 export * from './InsuranceExpenses';
 export * from './MonthlyLivingExpenses.component';
 export * from './MonthlyLivingExpenses.types';
+export * from './MonthlyLivingExpensesOld.component';
 export * from './OtherGeneralLivingExpenses';
 export * from './PropertyExpenses';
 export * from './UtilitiesAndCommunicationExpenses';

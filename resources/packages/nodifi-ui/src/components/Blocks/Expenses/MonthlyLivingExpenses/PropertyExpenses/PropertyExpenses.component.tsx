@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
-  const { getValues, watch } = useFormContext<ExpensesSchemaType>();
+  const { getValues, watch, control } = useFormContext<ExpensesSchemaType>();
 
   const expenseValues = watch([
     'propertyExpenses.ownerOccupiedPropertyMaintenance',
@@ -23,6 +23,7 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
       {headerTotal && <ExpenseHeading title={'Property Expenses'} value={total} />}
 
       <ExpenseItem
+        control={control}
         title={'Owner Occupied Property Maintenance'}
         name={'propertyExpenses.ownerOccupiedPropertyMaintenance'}
         value={getValues('propertyExpenses.ownerOccupiedPropertyMaintenance')}
@@ -30,6 +31,7 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
       />
 
       <ExpenseItem
+        control={control}
         title={'Owner Occupied Council Rates'}
         name={'propertyExpenses.ownerOccupiedCouncilRates'}
         value={getValues('propertyExpenses.ownerOccupiedCouncilRates')}
@@ -37,6 +39,7 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
       />
 
       <ExpenseItem
+        control={control}
         title={'Investment Property Maintenance'}
         name={'propertyExpenses.investmentPropertyMaintenance'}
         value={getValues('propertyExpenses.investmentPropertyMaintenance')}
@@ -44,6 +47,7 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
       />
 
       <ExpenseItem
+        control={control}
         title={'Investment Property Council Rates'}
         name={'propertyExpenses.investmentPropertyCouncilRates'}
         value={getValues('propertyExpenses.investmentPropertyCouncilRates')}
@@ -51,6 +55,7 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
       />
 
       <ExpenseItem
+        control={control}
         title={'Corporate Strata and Land Tax'}
         name={'propertyExpenses.bodyCorporateStrataLandTax'}
         value={getValues('propertyExpenses.bodyCorporateStrataLandTax')}

@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
-  const { getValues, watch } = useFormContext<ExpensesSchemaType>();
+  const { control, getValues, watch } = useFormContext<ExpensesSchemaType>();
   const expenseValues = watch([
     'insurances.homeAndContentsInsurance',
     'insurances.motorVehicleInsurance',
@@ -23,6 +23,7 @@ export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       {headerTotal && <ExpenseHeading title={'Insurances'} value={total} />}
 
       <ExpenseItem
+        control={control}
         title={'Home and Contents Insurance'}
         name={'insurances.homeAndContentsInsurance'}
         value={getValues('insurances.homeAndContentsInsurance')}
@@ -30,6 +31,7 @@ export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       />
 
       <ExpenseItem
+        control={control}
         title={'Motor Vehicle Insurance'}
         name={'insurances.motorVehicleInsurance'}
         value={getValues('insurances.motorVehicleInsurance')}
@@ -37,6 +39,7 @@ export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       />
 
       <ExpenseItem
+        control={control}
         title={'Other Vehicle Insurance'}
         name={'insurances.otherVehicleInsurance'}
         value={getValues('insurances.otherVehicleInsurance')}
@@ -44,6 +47,7 @@ export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       />
 
       <ExpenseItem
+        control={control}
         title={'Health Insurance'}
         name={'insurances.healthInsurance'}
         value={getValues('insurances.healthInsurance')}
@@ -51,6 +55,7 @@ export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       />
 
       <ExpenseItem
+        control={control}
         title={'Sickness Accident Income Life Insurance'}
         name={'insurances.sicknessAccidentIncomeLifeInsurance'}
         value={getValues('insurances.sicknessAccidentIncomeLifeInsurance')}
@@ -58,6 +63,7 @@ export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       />
 
       <ExpenseItem
+        control={control}
         title={'Other Insurance'}
         name={'insurances.otherInsurance'}
         value={getValues('insurances.otherInsurance')}

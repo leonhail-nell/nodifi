@@ -72,6 +72,7 @@ export * from './LoanRequirementsForm.schema';
 export * from './LoginForm.schema';
 export * from './MarketplaceEditProfile.schema';
 export * from './MarketplaceSettings.schema';
+export * from './MonthlyLivingExpensesOldForm.schema';
 export * from './Party.schema';
 export * from './PasswordResetForm.schema';
 export * from './PeopleDetails.schema';

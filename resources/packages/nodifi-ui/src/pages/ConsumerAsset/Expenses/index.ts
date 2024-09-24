@@ -1,3 +1,3 @@
-export * from './ExpensesConsumerIndex.page';
 export * from './ExpensesIndex.page';
+export * from './ExpensesIndexOld.page';
 export * from './ExpensesWizard.page';

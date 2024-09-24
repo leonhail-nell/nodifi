@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const UtilitiesAndCommunicationExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
-  const { getValues, watch } = useFormContext<ExpensesSchemaType>();
+  const { control, getValues, watch } = useFormContext<ExpensesSchemaType>();
 
   const expenseValues = watch([
     'utilitiesAndCommunications.electricity',
@@ -23,6 +23,7 @@ export const UtilitiesAndCommunicationExpenses = ({ headerTotal, footerTotal, ..
       {headerTotal && <ExpenseHeading title={'Utilities & Communications'} value={total} />}
 
       <ExpenseItem
+        control={control}
         title={'Electricity'}
         name={'utilitiesAndCommunications.electricity'}
         value={getValues('utilitiesAndCommunications.electricity')}
@@ -30,6 +31,7 @@ export const UtilitiesAndCommunicationExpenses = ({ headerTotal, footerTotal, ..
       />
 
       <ExpenseItem
+        control={control}
         title={'Gas'}
         name={'utilitiesAndCommunications.gas'}
         value={getValues('utilitiesAndCommunications.gas')}
@@ -37,6 +39,7 @@ export const UtilitiesAndCommunicationExpenses = ({ headerTotal, footerTotal, ..
       />
 
       <ExpenseItem
+        control={control}
         title={'Water'}
         name={'utilitiesAndCommunications.water'}
         value={getValues('utilitiesAndCommunications.water')}
@@ -44,6 +47,7 @@ export const UtilitiesAndCommunicationExpenses = ({ headerTotal, footerTotal, ..
       />
 
       <ExpenseItem
+        control={control}
         title={'Phone and Internet'}
         name={'utilitiesAndCommunications.phoneAndInternet'}
         value={getValues('utilitiesAndCommunications.phoneAndInternet')}
@@ -51,6 +55,7 @@ export const UtilitiesAndCommunicationExpenses = ({ headerTotal, footerTotal, ..
       />
 
       <ExpenseItem
+        control={control}
         title={'Pay TV and Streaming Services'}
         name={'utilitiesAndCommunications.payTvAndStreamingServices'}
         value={getValues('utilitiesAndCommunications.payTvAndStreamingServices')}

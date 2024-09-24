@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const EducationExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
-  const { getValues, watch } = useFormContext<ExpensesSchemaType>();
+  const { control, getValues, watch } = useFormContext<ExpensesSchemaType>();
 
   const expenseValues = watch([
     'education.earlyChildhoodEducation',
@@ -22,6 +22,7 @@ export const EducationExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       {headerTotal && <ExpenseHeading title={'Education'} value={total} />}
 
       <ExpenseItem
+        control={control}
         title={'Early Childhood Education'}
         name={'education.earlyChildhoodEducation'}
         value={getValues('education.earlyChildhoodEducation')}
@@ -29,6 +30,7 @@ export const EducationExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       />
 
       <ExpenseItem
+        control={control}
         title={'Public Schooling'}
         name={'education.publicSchooling'}
         value={getValues('education.publicSchooling')}
@@ -36,6 +38,7 @@ export const EducationExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       />
 
       <ExpenseItem
+        control={control}
         title={'Private Schooling'}
         name={'education.privateSchooling'}
         value={getValues('education.privateSchooling')}
@@ -43,6 +46,7 @@ export const EducationExpenses = ({ headerTotal, footerTotal, ...rest }: Expense
       />
 
       <ExpenseItem
+        control={control}
         title={'Higher Education and Courses'}
         name={'education.higherEducationAndCourses'}
         value={getValues('education.higherEducationAndCourses')}

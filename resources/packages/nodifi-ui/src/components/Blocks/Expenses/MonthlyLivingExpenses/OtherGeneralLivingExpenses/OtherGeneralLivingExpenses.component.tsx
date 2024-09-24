@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
-  const { getValues, watch } = useFormContext<ExpensesSchemaType>();
+  const { getValues, control, watch } = useFormContext<ExpensesSchemaType>();
 
   const expenseValues = watch([
     'otherGeneralLiving.groceriesFoodAndAlcohol',
@@ -28,6 +28,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       {headerTotal && <ExpenseHeading title={'Other General Living'} value={total} />}
 
       <ExpenseItem
+        control={control}
         title={'Groceries, Food, and Alcohol'}
         name={'otherGeneralLiving.groceriesFoodAndAlcohol'}
         value={getValues('otherGeneralLiving.groceriesFoodAndAlcohol')}
@@ -35,6 +36,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Clothing and Personal Care'}
         name={'otherGeneralLiving.clothingAndPersonalCare'}
         value={getValues('otherGeneralLiving.clothingAndPersonalCare')}
@@ -42,6 +44,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Medical and Health'}
         name={'otherGeneralLiving.medicalAndHealth'}
         value={getValues('otherGeneralLiving.medicalAndHealth')}
@@ -49,6 +52,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Recreation and Entertainment'}
         name={'otherGeneralLiving.recreationAndEntertainment'}
         value={getValues('otherGeneralLiving.recreationAndEntertainment')}
@@ -56,6 +60,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Holiday and Travel'}
         name={'otherGeneralLiving.holidaysAndTravel'}
         value={getValues('otherGeneralLiving.holidaysAndTravel')}
@@ -63,6 +68,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Gambling'}
         name={'otherGeneralLiving.gambling'}
         value={getValues('otherGeneralLiving.gambling')}
@@ -70,6 +76,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Public Transport and Parking'}
         name={'otherGeneralLiving.publicTransportAndParking'}
         value={getValues('otherGeneralLiving.publicTransportAndParking')}
@@ -77,6 +84,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Pet Care'}
         name={'otherGeneralLiving.petCare'}
         value={getValues('otherGeneralLiving.petCare')}
@@ -84,6 +92,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Family Maintenance'}
         name={'otherGeneralLiving.familyMaintenance'}
         value={getValues('otherGeneralLiving.familyMaintenance')}
@@ -91,6 +100,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
       />
 
       <ExpenseItem
+        control={control}
         title={'Other General Living'}
         name={'otherGeneralLiving.otherGeneralLiving'}
         value={getValues('otherGeneralLiving.otherGeneralLiving')}

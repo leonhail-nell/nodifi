@@ -1,12 +1,25 @@
-import { CurrencyField, ExpenseItemProps } from '@/components';
-import { ExpensesSchemaType } from '@/schemas';
+import { CurrencyField } from '@/components';
 import { formatCurrency } from '@/utils';
 import { Stack, Typography } from '@mui/material';
-import { useFormContext } from 'react-hook-form';
+import { Control, FieldPath, FieldValues } from 'react-hook-form';
 
-export const ExpenseItem = ({ title, name, value, indent = false, readonly = false }: ExpenseItemProps) => {
-  const { control } = useFormContext<ExpensesSchemaType>();
+export interface ExpenseItemProps<T extends FieldValues> {
+  title: string;
+  control: Control<T>;
+  name: FieldPath<T>;
+  value?: string;
+  readonly?: boolean;
+  indent?: boolean;
+}
 
+export const ExpenseItem = <T extends FieldValues>({
+  title,
+  name,
+  control,
+  value,
+  indent = false,
+  readonly = false,
+}: ExpenseItemProps<T>) => {
   return (
     <Stack
       direction={{ xs: 'column', sm: 'row' }}
