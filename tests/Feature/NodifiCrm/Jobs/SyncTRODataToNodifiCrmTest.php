@@ -169,6 +169,11 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Term__c' => 72,
                     'Total_Amount_Financed_ex_Brokerage__c' => 66419,
                     'Updated_at__c' => '2024-08-21',
+                    'Frequency__c' => 'Monthly',
+                    'Deposit_Sum__c' => 10000,
+                    'Purchase_Price_Sum__c' => 88296,
+                    'Trade_In_Sum__c' => 15000,
+                    'Trade_Payout_Sum__c' => 2000,
                 ],
             ])->once();
         });
@@ -271,6 +276,11 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Term__c' => 72,
                     'Total_Amount_Financed_ex_Brokerage__c' => 66419,
                     'Updated_at__c' => '2024-08-21',
+                    'Frequency__c' => 'Monthly',
+                    'Deposit_Sum__c' => 10000,
+                    'Purchase_Price_Sum__c' => 88296,
+                    'Trade_In_Sum__c' => 15000,
+                    'Trade_Payout_Sum__c' => 2000,
                 ],
             ])->once();
         });
@@ -440,6 +450,11 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Term__c' => 72,
                     'Total_Amount_Financed_ex_Brokerage__c' => 66419,
                     'Updated_at__c' => '2024-08-21',
+                    'Frequency__c' => 'Monthly',
+                    'Deposit_Sum__c' => 10000,
+                    'Purchase_Price_Sum__c' => 88296,
+                    'Trade_In_Sum__c' => 15000,
+                    'Trade_Payout_Sum__c' => 2000,
                 ],
             ])->once();
         });

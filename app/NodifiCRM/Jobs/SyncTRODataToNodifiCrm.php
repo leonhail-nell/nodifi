@@ -138,6 +138,11 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'Term__c' => $this->application->loan?->actual_term_months,
             'Total_Amount_Financed_ex_Brokerage__c' => $this->application->loan?->actual_total_amount_financed,
             'Updated_at__c' => $this->application->updated_at->format('Y-m-d'),
+            'Frequency__c' => $this->application->loan?->actual_payment_frequency,
+            'Deposit_Sum__c' => (float) $this->application->purchases->sum->cash_deposit,
+            'Purchase_Price_Sum__c' => (float) $this->application->purchases->sum->purchase_price,
+            'Trade_In_Sum__c' => (float) $this->application->purchases->sum->trade_in_amount,
+            'Trade_Payout_Sum__c' => (float) $this->application->purchases->sum->payout_amount,
         ];
     }
 }
