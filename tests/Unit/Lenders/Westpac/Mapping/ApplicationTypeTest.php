@@ -7,7 +7,9 @@ use App\Lenders\Integrations\Westpac\DataTransferObjects\ApplicationType;
 use App\Lenders\Integrations\Westpac\Enum\Application\LenderName;
 use App\Lenders\Integrations\Westpac\Enum\DealType;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Loan;
+use App\Models\Application\Person;
 use Database\Seeders\Scenarios;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\MatchesSnapshots;
@@ -79,6 +81,19 @@ it('resolves the lender from application lender', function (LenderName $name, Le
 
     expect($at->lenderName)->toBe($name);
 })->with('validLenderNameProvider');
+
+it('ignores orphaned people and businesss', function (string $seeder) {
+    $application = $this->seedScenario($seeder);
+
+    $application->people()->saveMany(Person::factory()->count(5)->make(['first_name' => 'Orphan']));
+    $application->businesses()->saveMany(Business::factory()->count(5)->make(['business_legal_name' => 'Orphan', 'kind_id' => '5-2']));
+    $application->refresh();
+
+    $dto = ApplicationType::fromApplication($application);
+
+    expect(collect($dto->personApplicants->personApplicant)->pluck('personName.firstName'))->not->toContain('Orphan');
+    expect(collect($dto->companyApplicants->companyApplicant)->pluck('companyName.businessName'))->not->toContain('Orphan');
+})->with('applicationProvider');
 
 dataset('applicationProvider', function () {
     return [

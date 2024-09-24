@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Westpac\DataTransferObjects;
 
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Nodifi\Support\PartTree\PartTree;
 
 final class PersonApplicantsType extends DataTransferObject
 {
@@ -15,7 +16,7 @@ final class PersonApplicantsType extends DataTransferObject
     public static function fromApplication(Application $application): self
     {
         return new self([
-            'personApplicant' => $application->people->map(
+            'personApplicant' => PartTree::make($application)->people()->map(
                 fn (Person $person) => PersonApplicantType::fromPerson($person)
             )->values()->all(),
         ]);

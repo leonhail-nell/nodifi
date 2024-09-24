@@ -76,7 +76,7 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
                 Models\Part::factory([
                     'kind_id' => Kinds\Part::applicant(),
                     'priority' => 1,
-                ])->for($this->loan, 'child')->for($this->application),
+                ])->for($this->loan, 'parent')->for($this->application),
                 'parentParts'
             )
             ->has(
