@@ -2,8 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Data\ApplicationPDF\FundingPosition\FeesAndInsuranceData;
+use App\Data\ApplicationPDF\FundingPosition\RequirementData;
+use App\Data\ApplicationPDF\LoanSpecificDetailsData;
+use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\Lender;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
@@ -189,4 +194,122 @@ it('correctly pull out loan actual fields data', function () {
             'Budget Payment Amount' => '$12,345',
             'Balloon' => '$10,000',
         ]);
+});
+
+it('correctly display loan specific details', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->consumerIndividual()->create();
+    $application->loan->update([
+        'kind_id' => (string) LoanKind::individual(),
+        'loan_type' => (string) LoanType::assetFinance(),
+        'other_lender_name' => 'Other Lender',
+        'actual_lender_reference' => '#12345',
+        'finance_for_business_purposes' => '45000',
+        'actual_term_months' => '60',
+        'actual_balloon' => '10000',
+        'actual_customer_rate' => '12.50',
+        'actual_base_rate' => '3.50',
+        'actual_broker_commission_inc_gst' => '45000',
+        'actual_payment_frequency' => 'Monthly',
+        'actual_payment_terms' => 'In Arrears',
+        'actual_account_fee' => '45000',
+        'actual_monthly_payments' => '12345',
+        'submission_comments' => 'This is a lorem ipsum generated text for sample application submission.',
+    ]);
+
+    $application->loan->actualLender()->associate(Lender::firstWhere('slug', LenderSlug::NowFinance->value))->save();
+
+    $result = LoanSpecificDetailsData::fromLoan($application->loan)->toArray();
+
+    expect($result)
+        ->lender->toBe('Now Finance')
+        ->otherLenderName->toBe('Other Lender')
+        ->loanReference->toBe('#12345')
+        ->financeForBusinessPurpose->toBe('No')
+        ->loanType->value->toBe('Consumer Asset')
+        ->loanTerm->toBe(60)
+        ->balloon->toBe('$10,000.00')
+        ->loanRate->toBe(12.5)
+        ->baseRate->toBe(3.5)
+        ->brokerageIncGst->toBe('$45,000.00')
+        ->paymentFrequency->value->toBe('Monthly')
+        ->paymentTerms->value->toBe('In Arrears')
+        ->monthlyAccountKeepingFee->toBe('$45,000.00')
+        ->monthlyRepayment->toBe('$12,345.00')
+        ->lenderNotes->toBe('This is a lorem ipsum generated text for sample application submission.');
+});
+
+it('correctly display funding requirements', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $application->loan->update([
+        'sale_type' => (string) SaleType::dealer(),
+        'sum_purchase_price' => 23000,
+        'actual_required_loan_amount' => 52000,
+    ]);
+
+    $application->purchases->first()->update([
+        'cash_deposit' => 10000,
+        'trade_in_amount' => 15000,
+        'payout_amount' => 10000,
+        'purchase_price' => 35000,
+    ]);
+
+    $result = RequirementData::fromLoan($application->loan)->toArray();
+
+    expect($result)
+        ->saleType->value->toBe('Dealer')
+        ->purchasePrice->toBe('$23,000.00')
+        ->deposit->toBe('$10,000.00')
+        ->tradeInAmount->toBe('$15,000.00')
+        ->payoutAmount->toBe('$10,000.00')
+        ->requiredLoanAmount->toBe('$52,000.00');
+});
+
+it('correctly display funding fees and insurance', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $application->loan->update([
+        'actual_bank_fees' => 1234,
+        'bank_fees_financed' => 1,
+        'actual_risk_fee' => 150,
+        'risk_fee_financed' => 0,
+        'actual_ppsr_fee' => 750,
+        'ppsr_fee_financed' => 1,
+        'actual_other_bank_fees' => 1254,
+        'other_bank_fees_financed' => 1,
+        'actual_broker_fee' => 990,
+        'origination_fee_financed' => 0,
+        'total_bank_fees' => 1150,
+        'total_financed_fees' => 0,
+        'actual_lender_rebate' => 1200,
+        'actual_monthly_payments' => 1500,
+    ]);
+
+    $application->purchases->first()->update([
+        'cash_deposit' => 10000,
+        'trade_in_amount' => 15000,
+        'payout_amount' => 10000,
+        'purchase_price' => 35000,
+    ]);
+
+    $result = FeesAndInsuranceData::fromLoan($application->loan)->toArray();
+
+    expect($result)
+        ->establishmentFee->toBe('$1,234.00')
+        ->establishmentFeeFinanced->toBe('Yes')
+        ->ppsrFee->toBe('$750.00')
+        ->ppsrFeeFinanced->toBe('Yes')
+        ->riskFee->toBe('$150.00')
+        ->originationFee->toBe('$990.00')
+        ->originationFeeFinanced->toBe('No')
+        ->otherBankFees->toBe('$1,254.00')
+        ->otherBankFeesFinanced->toBe('Yes')
+        ->lenderRebate->toBe('$1,200.00')
+        ->totalBankFees->toBe('$3,388.00')
+        ->totalFinancedFees->toBe('$3,238.00')
+        ->totalUpfrontFees->toBe('$1,140.00')
+        ->nafBeforeInsurance->toBe('$20,000.00');
 });

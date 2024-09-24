@@ -2,6 +2,9 @@
 
 namespace App\Nodifi\MakeFile\pdf;
 
+use App\Data\ApplicationPDF\FundingPosition\FeesAndInsuranceData;
+use App\Data\ApplicationPDF\FundingPosition\RequirementData;
+use App\Data\ApplicationPDF\LoanSpecificDetailsData;
 use App\Http\Controllers\GeneratePDFController;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Application;
@@ -33,6 +36,12 @@ class ApplicationPdf
         $primaryApplicant = self::getPrimaryApplicant($application);
 
         $pdfData['Finance Application'] = 'Application ID: '.sprintf('%08d', $application->id).' - '.$primaryApplicant;
+
+        $pdfData['Loan Specific Details'] = LoanSpecificDetailsData::fromLoan($loan)->toArray();
+
+        $pdfData['Funding Requirements'] = RequirementData::fromLoan($loan)->toArray();
+
+        $pdfData['Funding Fees and Insurance'] = FeesAndInsuranceData::fromLoan($loan)->toArray();
 
         $pdfData['Loan Requirements'] = self::getLoanData($application);
 
