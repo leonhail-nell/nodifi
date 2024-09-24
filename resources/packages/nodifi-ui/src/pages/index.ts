@@ -1,4 +1,5 @@
 export * from './AmortisationCalculator';
+export * from './ApplicationQuotes';
 export * from './Applications';
 export * from './AssetFinanceExchange';
 export * from './BrokerHub';

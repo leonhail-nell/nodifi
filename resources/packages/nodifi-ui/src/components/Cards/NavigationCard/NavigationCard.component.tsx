@@ -12,6 +12,7 @@ import {
   alpha,
   styled,
 } from '@mui/material';
+import { isValidElement } from 'react';
 
 const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
   transitionProperty: 'all',
@@ -111,7 +112,8 @@ export const NavigationCard = ({
             <Typography variant="h6" noWrap={noWrapText} color={disabled ? 'text.secondary' : 'text.primary'}>
               {title}
             </Typography>
-            {description && (
+            {isValidElement(description) && description}
+            {typeof description === 'string' && (
               <Typography variant="body1" noWrap={noWrapText} color={disabled ? 'text.secondary' : 'text.primary'}>
                 {description}
               </Typography>

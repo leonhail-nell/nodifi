@@ -20,19 +20,21 @@ export interface PageTitleProps {
   logo?: Pick<BoxProps<ElementType<HTMLImageElement>>, 'sx' | 'src' | 'alt'>;
   subtitle?: string | ReactNode;
   subtitleProps?: Pick<TypographyProps, 'textTransform'>;
-  actions?: {
-    label: string;
-    icon?: SvgIconComponent;
-    endIcon?: SvgIconComponent;
-    variant?: ButtonProps['variant'];
-    onClick?: (e: MouseEvent<HTMLElement>) => void;
-    component?: ButtonProps['component'];
-    disabled?: ButtonProps['disabled'];
-    href?: string;
-    download?: string;
-    loading?: LoadingButtonProps['loading'];
-    tooltip?: string | null;
-  }[];
+  actions?:
+    | ReactElement
+    | {
+        label: string;
+        icon?: SvgIconComponent;
+        endIcon?: SvgIconComponent;
+        variant?: ButtonProps['variant'];
+        onClick?: (e: MouseEvent<HTMLElement>) => void;
+        component?: ButtonProps['component'];
+        disabled?: ButtonProps['disabled'];
+        href?: string;
+        download?: string;
+        loading?: LoadingButtonProps['loading'];
+        tooltip?: string | null;
+      }[];
   subaction?: ReactNode;
   iconButton?: {
     icon: SvgIconComponent;
@@ -91,8 +93,9 @@ export const PageTitle = ({
               }}
               gap={1}
             >
-              {actions.map((action) => {
-                return (
+              {isValidElement(actions) && actions}
+              {Array.isArray(actions) &&
+                actions.map((action) => (
                   <Tooltip title={action?.tooltip} key={action.label} arrow placement={'bottom'}>
                     <Box>
                       <LoadingButton
@@ -112,8 +115,7 @@ export const PageTitle = ({
                       </LoadingButton>
                     </Box>
                   </Tooltip>
-                );
-              })}
+                ))}
             </Stack>
           )}
         </Stack>

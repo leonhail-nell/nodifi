@@ -5,9 +5,11 @@ import {
   ApplicationDetails,
   ApplicationLayout,
   Documents,
+  EditApplicationQuote,
   EditSecurity,
   Entities,
   LoanDetails,
+  NewApplicationQuote,
   Quotes,
   SecuritiesIndex,
   Servicing,
@@ -103,6 +105,19 @@ export const applicationRoutes = (): RouteObject[] => [
           {
             path: ':security',
             element: <EditSecurity />,
+          },
+        ],
+      },
+      {
+        path: 'quotes',
+        children: [
+          {
+            path: 'new',
+            element: <NewApplicationQuote />,
+          },
+          {
+            path: ':quote',
+            element: <EditApplicationQuote />,
           },
         ],
       },

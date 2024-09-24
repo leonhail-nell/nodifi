@@ -1,12 +1,12 @@
 import { ActionsProps } from '@/components/common';
 import { SvgIconComponent } from '@mui/icons-material';
 import { BoxProps, Card, ChipProps } from '@mui/material';
-import { ComponentPropsWithoutRef, ElementType } from 'react';
+import { ComponentPropsWithoutRef, ElementType, ReactElement } from 'react';
 
 export interface NavigationCardProps extends ComponentPropsWithoutRef<typeof Card> {
   title: string;
   noWrapText?: boolean;
-  description?: string;
+  description?: string | ReactElement;
   icon?: SvgIconComponent;
   type?: 'horizontal' | 'vertical';
   direction?: 'forward' | 'reverse';
