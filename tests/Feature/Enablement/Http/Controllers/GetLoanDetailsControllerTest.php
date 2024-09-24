@@ -109,6 +109,38 @@ describe(GetLoanDetailsController::class, function () {
             });
     });
 
+    it('displays the loan details for an consumer asset finance loan', function () {
+        $application = Application::factory()->withLoan([
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::No->value,
+            'actual_balloon' => 1000,
+            'actual_payment_terms' => PaymentTerm::inArrears()->value,
+            'actual_required_loan_amount' => 10000,
+            'sum_purchase_price' => 5000,
+            'sale_type' => 'sale',
+        ])->create([
+            'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        ]);
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.loan-details', [
+            'application' => $application->guid,
+        ]))->assertOk()
+            ->tap(function (TestResponse $response) use ($application) {
+                expect($response->json())
+                    ->id->toBe($application->loan->id)
+                    ->isUnsecured->toBeFalse()
+                    ->lenderDetailsData->not->toBeEmpty()
+                    ->lenderDetailsData->balloon->value->toBe('1000.00')
+                    ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
+                    ->fundingInsuranceData->not->toBeEmpty()
+                    ->fundingRequirementsData->not->toBeEmpty()
+                    ->fundingRequirementsData->purchasePrice->value->toBe('5000.00')
+                    ->fundingRequirementsData->requiredLoanAmount->value->toBe('10000.00');
+            });
+    });
+
     it('will not show the personal loan reason for an unsecured commercial loan', function () {
         $application = Application::factory()->withLoan([
             'loan_type' => LoanType::unsecured(),
@@ -130,8 +162,8 @@ describe(GetLoanDetailsController::class, function () {
                     ->id->toBe($application->loan->id)
                     ->isUnsecured->toBeTrue()
                     ->lenderDetailsData->not->toBeEmpty()
-                    ->lenderDetailsData->balloon->value->toBe('1000.00')
-                    ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
+                    ->lenderDetailsData->balloon->value->toBeNull()
+                    ->lenderDetailsData->paymentTerms->toBeNull()
                     ->lenderDetailsData->personalLoanReason->toBeNull()
                     ->fundingInsuranceData->not->toBeEmpty()
                     ->fundingRequirementsData->toBeNull();
