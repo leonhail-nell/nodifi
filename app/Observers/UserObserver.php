@@ -44,7 +44,7 @@ class UserObserver
             }
 
             if (is_null($user->defaultGroup->crm)) {
-                SendSubscriptionToLevin::dispatch($user);
+                SendSubscriptionToLevin::dispatchForUser($user);
             }
         });
     }

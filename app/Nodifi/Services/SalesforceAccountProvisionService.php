@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
+use App\Jobs\Salesforce\SendSubscriptionToLevin;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateGroupFromSubscription;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
 use App\MyCRM\Subscription\Data\Subscription;
@@ -55,9 +56,10 @@ class SalesforceAccountProvisionService extends Service
 
         $this->setClassVars();
 
-        $response = $this->callSfAPI($payload);
-
+        // Send to Salesforce synchronously using legacy code.
         if (! config('features.provision_users_via_nodifi.enabled')) {
+            $response = $this->callSfAPI($payload);
+
             DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
 
             $this->responseData[]['data'] = DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
@@ -70,6 +72,8 @@ class SalesforceAccountProvisionService extends Service
 
         try {
             $subscription = Subscription::fromArray($payload);
+
+            SendSubscriptionToLevin::dispatchForSubscription($subscription);
 
             DB::transaction(function () use ($subscription) {
                 app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);

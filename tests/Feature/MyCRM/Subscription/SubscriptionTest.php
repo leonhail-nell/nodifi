@@ -6,6 +6,7 @@ namespace Tests\Feature\MyCRM\Subscription;
 
 use App\Enums\AuState;
 use App\Enums\Crm;
+use App\Jobs\Salesforce\SendSubscriptionToLevin;
 use App\Models\Application\Group;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateGroupFromSubscription;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
@@ -14,6 +15,7 @@ use App\Nodifi\Enum\RoleName;
 use App\User;
 use Config;
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\Concerns\HasPayloads;
 use Tests\Concerns\MocksGuzzle;
@@ -21,7 +23,11 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class, HasPayloads::class, MocksGuzzle::class);
 
-beforeEach(fn () => Config::set('features.provision_users_via_nodifi.enabled', true));
+beforeEach(function () {
+    Config::set('features.provision_users_via_nodifi.enabled', true);
+
+    Queue::fake();
+});
 
 describe('it can process subscriptions from mycrm', function () {
     it('creates a group from a subscription', function () {
@@ -114,8 +120,8 @@ describe('it can process subscriptions from mycrm', function () {
             ->can_select_app_owner_others->toBe(1);
     });
 
-    it('processes subscriptions in nodifi from the services endpoint', function () {
-        Config::set('features.provision_users_via_nodifi.enabled', true);
+    it('processes subscriptions in levin from the services endpoint', function () {
+        Config::set('features.provision_users_via_nodifi.enabled', false);
         $data = test()->fixture('mycrm/subscription/package');
 
         $this->mockGuzzle([
@@ -140,11 +146,23 @@ describe('it can process subscriptions from mycrm', function () {
         $this
             ->postJson('/api/v1/run/salesforce-account-provision', $data)
             ->assertOk();
+    });
+
+    it('processes subscriptions in nodifi from the services endpoint', function () {
+        $data = test()->fixture('mycrm/subscription/package');
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson('/api/v1/run/salesforce-account-provision', $data)
+            ->assertOk();
 
         expect(User::firstWhere('mycrm_id', '7018590'))
             ->not()->toBeNull();
 
         expect(Group::firstWhere('mycrm_id', '27523'))
             ->not()->toBeNull();
+
+        Queue::assertPushed(SendSubscriptionToLevin::class);
     });
 });

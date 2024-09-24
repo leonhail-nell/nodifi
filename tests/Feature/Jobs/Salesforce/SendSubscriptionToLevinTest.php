@@ -50,7 +50,7 @@ beforeEach(function () {
 });
 
 describe(SendSubscriptionToLevin::class, function () {
-    it('sends a payload to levin', function () {
+    it('sends a payload to levin for a user', function () {
         $this->mockLevin(function (MockInterface $mock) {
             $mock->shouldReceive('custom')->with(
                 '/LoanMarket/',
@@ -62,6 +62,24 @@ describe(SendSubscriptionToLevin::class, function () {
             )->once();
         });
 
-        SendSubscriptionToLevin::dispatch($this->user);
+        SendSubscriptionToLevin::dispatchForUser($this->user);
+    });
+
+    it('sends a payload to levin for a subscription', function () {
+        $this->mockLevin(function (MockInterface $mock) {
+            $mock->shouldReceive('custom')->with(
+                '/LoanMarket/',
+                Mockery::on(function (array $argument) {
+                    return $argument['method'] === 'POST'
+                        && isset($argument['json'])
+                        && $argument['json'] instanceof Subscription;
+                })
+            )->once();
+        });
+
+        $data = test()->fixture('mycrm/subscription/package');
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        SendSubscriptionToLevin::dispatchForSubscription($subscription);
     });
 });
