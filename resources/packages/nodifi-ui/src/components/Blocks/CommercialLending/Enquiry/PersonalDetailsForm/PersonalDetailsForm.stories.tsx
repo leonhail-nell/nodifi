@@ -1,5 +1,5 @@
-import { PersonalDetails } from '@/components';
-import { PersonalDetailsSchemaType, personalDetailsSchema } from '@/schemas';
+import { PersonalDetailsForm } from '@/components';
+import { PersonalDetailsFormSchemaType, personalDetailsFormSchema } from '@/schemas';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
@@ -7,12 +7,12 @@ import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
 
 const meta = {
-  title: 'Components/Blocks/Commercial Lending/Enquiry/Personal Details',
-  component: PersonalDetails,
+  title: 'Components/Blocks/Commercial Lending/Enquiry/Personal Details Form',
+  component: PersonalDetailsForm,
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<PersonalDetailsSchemaType, PersonalDetailsSchemaType>({
-        resolver: zodResolver(personalDetailsSchema),
+      const methods = useForm<PersonalDetailsFormSchemaType, PersonalDetailsFormSchemaType>({
+        resolver: zodResolver(personalDetailsFormSchema),
         mode: 'onBlur',
       });
       return (
@@ -29,7 +29,7 @@ const meta = {
       url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=2826-156786&mode=design&t=E3Med52traEumke3-4',
     },
   },
-} satisfies Meta<typeof PersonalDetails>;
+} satisfies Meta<typeof PersonalDetailsForm>;
 
 export default meta;
 

@@ -1,13 +1,13 @@
 import { t } from 'i18next';
 import z from 'zod';
-import { personalDetailsSchema } from './PersonalDetails.schema';
+import { personalDetailsFormSchema } from './PersonalDetailsForm.schema';
 
 export const addPersonSchema = z
   .object({
     selectExisting: z.boolean(),
     personId: z.string(),
     role: z.string(),
-    personalDetails: personalDetailsSchema,
+    personalDetails: personalDetailsFormSchema,
   })
   .superRefine(({ selectExisting, personId }, ctx) => {
     if (selectExisting && personId === '') {

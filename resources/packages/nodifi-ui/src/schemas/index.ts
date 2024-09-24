@@ -75,7 +75,7 @@ export * from './MarketplaceSettings.schema';
 export * from './Party.schema';
 export * from './PasswordResetForm.schema';
 export * from './PeopleDetails.schema';
-export * from './PersonalDetails.schema';
+export * from './PersonalDetailsForm.schema';
 export * from './PropertyDevelopmentFundingWorksheet.schema';
 export * from './PurchasePrice.schema';
 export * from './QuestionnaireBlock.schema';

@@ -1,4 +1,4 @@
-import { FieldWrapper, LayoutGrid, LayoutGridItem, PersonalDetails, ToggleButtonField } from '@/components';
+import { FieldWrapper, LayoutGrid, LayoutGridItem, PersonalDetailsForm, ToggleButtonField } from '@/components';
 import { AddPersonSchemaType } from '@/schemas';
 import { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from '@/utils';
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
@@ -85,7 +85,7 @@ export const AddPerson = ({ showRoleField = false, existingPeople = [] }: Person
       ) : (
         <Stack spacing={2}>
           <Typography variant={'h4'}>Personal Details</Typography>
-          <PersonalDetails />
+          <PersonalDetailsForm />
 
           {showRoleField && (
             <FieldWrapper

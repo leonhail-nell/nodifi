@@ -3,7 +3,7 @@ import { t } from 'i18next';
 import z from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 
-export const personalDetailsSchema = z
+export const personalDetailsFormSchema = z
   .object({
     firstName: z.string(),
     middleName: z.string(),
@@ -22,4 +22,4 @@ export const personalDetailsSchema = z
     }
   });
 
-export type PersonalDetailsSchemaType = z.infer<typeof personalDetailsSchema>;
+export type PersonalDetailsFormSchemaType = z.infer<typeof personalDetailsFormSchema>;

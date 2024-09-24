@@ -8,8 +8,10 @@ export const AustraliaPhonePatterns = {
   noFormatting: '###############', // +614XXXXXXXX
 };
 
-export const formatPhoneWithPattern = (value: string) => {
-  const strippedValue = value.replaceAll(' ', '').replaceAll('+', '');
+export const formatPhoneWithPattern = (value?: string | null) => {
+  const strippedValue = value?.replaceAll(' ', '').replaceAll('+', '');
+
+  if (!strippedValue) return '';
 
   if (strippedValue.startsWith('04')) {
     return patternFormatter(strippedValue, { format: AustraliaPhonePatterns.mobileDefault }).trim();

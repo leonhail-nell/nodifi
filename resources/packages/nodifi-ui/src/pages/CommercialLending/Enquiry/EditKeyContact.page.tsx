@@ -8,7 +8,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  PersonalDetails,
+  PersonalDetailsForm,
 } from '@/components';
 import { Modal } from '@/constants';
 import { useDeleteKeyContact, useEditKeyContact, useKeyContact, useModal } from '@/hooks';
@@ -105,7 +105,7 @@ export const EditKeyContact = () => {
         <FormProvider {...methods}>
           <Stack spacing={2}>
             <Typography variant={'h4'}>Personal Details</Typography>
-            <PersonalDetails />
+            <PersonalDetailsForm />
             <FieldWrapper
               fieldId={'role'}
               label={'Role'}

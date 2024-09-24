@@ -3,7 +3,7 @@ export * from './CommercialEntity';
 export * from './EntitySearchDrawer';
 export * from './KeyContactTable';
 export * from './LendersBanking';
-export * from './PersonalDetails';
+export * from './PersonalDetailsForm';
 export * from './PrimaryEntitySummary';
 export * from './QuestionnaireBlock';
 export * from './RelatedEntitiesTable';

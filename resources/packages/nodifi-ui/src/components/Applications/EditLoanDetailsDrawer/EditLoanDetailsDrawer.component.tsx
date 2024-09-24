@@ -6,6 +6,7 @@ import {
   KeyValue,
   LayoutGrid,
   LenderLoanDetails,
+  PayoutDetails,
 } from '@/components';
 import { Modal } from '@/constants';
 import { useGetLoanSpecificDetails, useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
@@ -17,7 +18,6 @@ import { Divider, Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { PayoutDetails } from './PayoutDetails';
 
 export const EditLoanDetailsDrawer = () => {
   const { application } = useParams();
