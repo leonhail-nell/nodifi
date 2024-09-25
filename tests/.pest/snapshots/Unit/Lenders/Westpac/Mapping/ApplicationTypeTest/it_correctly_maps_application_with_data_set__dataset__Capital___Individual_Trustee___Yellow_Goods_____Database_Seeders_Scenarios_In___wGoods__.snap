@@ -339,6 +339,7 @@
           <Length>60</Length>
         </TotalLoanTerm>
         <InterestRate>
+          <LenderRate>8.94</LenderRate>
           <BrokerageInputPattern>Yes</BrokerageInputPattern>
           <BrokerageFeeAmount>2484.00</BrokerageFeeAmount>
           <BrokerageFeeNetGST>248.40</BrokerageFeeNetGST>
@@ -355,7 +356,7 @@
           <RepaymentIn>Arrears</RepaymentIn>
         </PaymentPeriod>
         <Summary>
-          <TotalAmountFinanced>0.00</TotalAmountFinanced>
+          <TotalAmountFinanced>16727.00</TotalAmountFinanced>
           <TotalGST>1520.64</TotalGST>
           <PaymentsSummary>
             <PeriodPayment>441.28</PeriodPayment>
@@ -374,7 +375,7 @@
           <TotalNetTradeIn>0.00</TotalNetTradeIn>
           <TotalDeposit>0.00</TotalDeposit>
           <TotalCostOfGoods>16727.00</TotalCostOfGoods>
-          <TotalAmountPayable>0.00</TotalAmountPayable>
+          <TotalAmountPayable>16727.00</TotalAmountPayable>
         </Summary>
       </Loan>
     </Loans>

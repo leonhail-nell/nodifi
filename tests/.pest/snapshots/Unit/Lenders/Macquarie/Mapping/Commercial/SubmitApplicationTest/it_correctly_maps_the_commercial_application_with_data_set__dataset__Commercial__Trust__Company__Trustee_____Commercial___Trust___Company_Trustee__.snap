@@ -174,7 +174,7 @@
         "asset_cost_gst": "2272.72",
         "asset_subtype": "MOTOV_CARS_-_HIRE_&_TRAVELLERS_AU",
         "basis": "ARREARS",
-        "origination_fee": "452.20",
+        "origination_fee": "990.00",
         "cash_deposit": "200.00",
         "direct_debit": "NO",
         "application_fee": "250.00",
@@ -194,7 +194,7 @@
         "property_ownership": "YES",
         "lvr_band": "BAND_A",
         "payout_amount": "1000.00",
-        "residual_value": "200.00",
+        "residual_value": "3000.00",
         "customer_rate_discount": "2.00",
         "bureau_score": 800,
         "assets": [

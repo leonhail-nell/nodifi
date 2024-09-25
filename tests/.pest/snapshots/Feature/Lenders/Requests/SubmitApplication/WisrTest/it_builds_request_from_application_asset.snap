@@ -111,7 +111,7 @@
             "totalIncomeBeforeTax": 691033
         }
     ],
-    "brokerFee": 452,
+    "brokerFee": 990,
     "declarations": {
         "accessSeekerCreditReportConsent": true,
         "electronicCommunicationConsent": true,
@@ -119,7 +119,7 @@
         "privacyConsent": true
     },
     "googleClickId": null,
-    "loanAmount": 30000,
+    "loanAmount": 65296,
     "loanPurpose": "car",
     "otherDetail": "Motor or Leisure Vehicle",
     "rateDiscount": 2,

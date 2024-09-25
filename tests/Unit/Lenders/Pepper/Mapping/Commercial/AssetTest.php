@@ -76,12 +76,12 @@ dataset('applicationTargetProvider', function () {
 
     yield 'Application Target - Lender' => [
         'targetLender',
-        1500.0,
+        2500.0,
     ];
 
     yield 'No Application Target' => [
         'targetNone',
-        1500.0,
+        2500.0,
     ];
 });
 

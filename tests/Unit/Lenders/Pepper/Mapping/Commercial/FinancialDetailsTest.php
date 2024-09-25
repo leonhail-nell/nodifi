@@ -53,9 +53,9 @@ it('handles lender direct submission', function () {
     );
 
     expect($details->brokerage)->toEqual(Money::make(0));
-    expect($details->establishmentFee)->toEqual(Money::make(200.00));
-    expect($details->originationFee)->toEqual(Money::make(500.50));
-    expect($details->loanTermInMonths)->toBe(84);
+    expect($details->establishmentFee)->toEqual(Money::make(123.00));
+    expect($details->originationFee)->toEqual(Money::make(990.00));
+    expect($details->loanTermInMonths)->toBe(60);
     expect($details->interestRate)->toBe(6.99);
 
     EnumAssertions::assertSameEnum(Frequency::monthly(), $details->paymentFrequency);

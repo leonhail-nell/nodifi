@@ -80,15 +80,15 @@ it('correctly identifies quote fields for direct submission', function (): void 
     $application = Application::factory()->targetLender()->consumerIndividual()->create();
 
     tap($application->loan->lender_submission_fields, function (LenderSubmissionFields $fields) {
-        $this->assertEquals(Money::make(100), $fields->balloon);
-        $this->assertEquals(Money::make(500), $fields->brokerCommissionIncGst);
-        $this->assertEquals(Money::make(452.20), $fields->brokerFee);
-        $this->assertEquals(Money::make(191800.41), $fields->monthlyPayments);
-        $this->assertEquals(Money::make(32000), $fields->requiredLoanAmount);
+        $this->assertEquals(Money::make(2000), $fields->balloon);
+        $this->assertEquals(Money::make(1654), $fields->brokerCommissionIncGst);
+        $this->assertEquals(Money::make(990), $fields->brokerFee);
+        $this->assertEquals(Money::make(29000), $fields->monthlyPayments);
+        $this->assertEquals(Money::make(65296), $fields->requiredLoanAmount);
         $this->assertEquals(Money::make(66409), $fields->totalAmountFinanced);
 
-        $this->assertSame(36, $fields->termMonths);
-        $this->assertSame(3, $fields->termYears());
+        $this->assertSame(60, $fields->termMonths);
+        $this->assertSame(5, $fields->termYears());
 
         EnumAssertions::assertSameEnum(PaymentTerm::inArrears(), $fields->paymentTerms);
         EnumAssertions::assertSameEnum(LenderSubmissionType::quoted(), $fields->type);
@@ -115,7 +115,7 @@ it('handles fallback of total amount financed', function (?int $actualTotalAmoun
     /** @var \App\Models\Application\Loan */
     $loan = Loan::factory()->withApplication()->create([
         'actual_total_amount_financed' => $actualTotalAmountFinanced,
-        'requested_required_loan_amount' => 1000,
+        'actual_required_loan_amount' => 1000,
     ]);
 
     $this->assertEquals(Money::make($expected), $loan->lender_submission_fields->totalAmountFinanced);

@@ -60,22 +60,18 @@ class LenderSubmissionFields extends DataTransferObject
     public static function fromModel(Loan $loan): self
     {
         return new static([
-            'balloon' => data_get($loan, "{$loan->target_prefix}_balloon"),
-            'brokerCommissionIncGst' => data_get($loan, "{$loan->target_prefix}_broker_commission_inc_gst"),
-            'brokerFee' => data_get($loan, "{$loan->target_prefix}_broker_fee"),
-            'establishmentFee' => data_get($loan, "{$loan->target_prefix}_bank_fees"),
-            'interestRate' => data_get($loan, 'actual_writing_rate'),
-            'monthlyPayments' => data_get($loan, "{$loan->target_prefix}_monthly_payments"),
-            'paymentTerms' => data_get($loan, "{$loan->target_prefix}_payment_tergs", PaymentTerm::inArrears()),
-            'termMonths' => data_get($loan, "{$loan->target_prefix}_term_months"),
-            'totalAmountFinanced' => Money::make($loan->actual_total_amount_financed ?: $loan->requested_required_loan_amount),
+            'balloon' => $loan->actual_balloon,
+            'brokerCommissionIncGst' => $loan->actual_broker_commission_inc_gst,
+            'brokerFee' => $loan->actual_broker_fee,
+            'establishmentFee' => $loan->actual_bank_fees,
+            'interestRate' => $loan->actual_writing_rate,
+            'monthlyPayments' => $loan->actual_monthly_payments,
+            'paymentTerms' => $loan->actual_payment_terms ?: PaymentTerm::inArrears(),
+            'termMonths' => $loan->actual_term_months,
+            'totalAmountFinanced' => Money::make($loan->actual_total_amount_financed ?: $loan->actual_required_loan_amount),
             'type' => $loan->target_prefix,
-            'paymentFrequency' => ($loan->application->target?->isAssister() ?: false)
-                ? $loan->actual_payment_frequency
-                : $loan->requested_payment_frequency,
-            'requiredLoanAmount' => ($loan->application->target?->isAssister() ?: false)
-                ? $loan->actual_required_loan_amount
-                : $loan->requested_required_loan_amount,
+            'paymentFrequency' => $loan->actual_payment_frequency,
+            'requiredLoanAmount' => $loan->actual_required_loan_amount,
             'secured' => $loan->isSecured(),
         ]);
     }

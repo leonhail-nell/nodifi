@@ -29,15 +29,17 @@ class IndividualPartnershipWithPrivateToolsOfTradeSale extends SubmissionScenari
                 'loan_type' => (string) Values\LoanType::assetFinance(),
                 'sale_type' => (string) Values\SaleType::privateSale(),
                 'finance_for_business_purposes' => 'Yes',
-                'quoted_term_months' => 60,
+                'actual_term_months' => 60,
                 'customer_discount_rate' => 0,
                 'actual_writing_rate' => 0,
-                'quoted_broker_fee' => 0,
+                'actual_broker_fee' => 0,
                 'requested_payment_frequency' => (string) Values\Frequency::monthly(),
                 'requested_required_loan_amount' => 80_000,
                 'actual_bank_fees' => 450,
-                'quoted_monthly_payments' => 1_333.33,
+                'actual_monthly_payments' => 1_333.33,
                 'actual_broker_commission_inc_gst' => 1_200.00,
+                'actual_payment_frequency' => (string) Values\Frequency::monthly(),
+                'actual_term_months' => 60,
             ])
         );
     }

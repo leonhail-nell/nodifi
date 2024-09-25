@@ -19431,11 +19431,6 @@ parameters:
 			path: app/Nodifi/Contracts/MonthlyFrequency.php
 
 		-
-			message: "#^Cannot access property \\$target on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/DataTransferObjects/LenderSubmissionFields.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Nodifi/DataTransferObjects/LenderSubmissionFields.php

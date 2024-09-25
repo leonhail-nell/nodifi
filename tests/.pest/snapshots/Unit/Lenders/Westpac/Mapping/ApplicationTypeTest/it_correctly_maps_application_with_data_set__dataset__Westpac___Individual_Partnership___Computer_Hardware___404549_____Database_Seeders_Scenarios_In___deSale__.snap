@@ -266,7 +266,7 @@
           <RepaymentIn>Arrears</RepaymentIn>
         </PaymentPeriod>
         <Summary>
-          <TotalAmountFinanced>80000.00</TotalAmountFinanced>
+          <TotalAmountFinanced>15008.00</TotalAmountFinanced>
           <TotalGST>1818.91</TotalGST>
           <PaymentsSummary>
             <PeriodPayment>1333.33</PeriodPayment>
@@ -285,7 +285,7 @@
           <TotalNetTradeIn>0.00</TotalNetTradeIn>
           <TotalDeposit>5000.00</TotalDeposit>
           <TotalCostOfGoods>20008.00</TotalCostOfGoods>
-          <TotalAmountPayable>80000.00</TotalAmountPayable>
+          <TotalAmountPayable>15008.00</TotalAmountPayable>
         </Summary>
       </Loan>
     </Loans>

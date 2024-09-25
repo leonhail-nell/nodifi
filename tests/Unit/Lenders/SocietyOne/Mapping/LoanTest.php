@@ -13,7 +13,7 @@ uses(ApplicationSubmission::class)
 
 it('correct sets loan repayment frequency', function (string $frequency) {
     $this->application->loan->update([
-        'requested_payment_frequency' => (string) Frequency::$frequency(),
+        'actual_payment_frequency' => (string) Frequency::$frequency(),
     ]);
 
     $loan = Loan::fromModel($this->application->loan);

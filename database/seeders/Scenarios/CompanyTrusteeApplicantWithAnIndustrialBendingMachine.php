@@ -24,15 +24,17 @@ class CompanyTrusteeApplicantWithAnIndustrialBendingMachine extends SubmissionSc
                 'loan_type' => (string) Values\LoanType::assetFinance(),
                 'sale_type' => (string) Values\SaleType::purchase(),
                 'finance_for_business_purposes' => 'Yes',
-                'quoted_term_months' => 60,
+                'actual_term_months' => 60,
                 'customer_discount_rate' => 18,
                 'actual_writing_rate' => 18,
-                'quoted_broker_fee' => 0,
-                'requested_payment_frequency' => (string) Values\Frequency::monthly(),
-                'requested_required_loan_amount' => 80_000,
+                'actual_broker_fee' => 0,
+                'actual_payment_frequency' => (string) Values\Frequency::monthly(),
+                'actual_required_loan_amount' => 80_000,
                 'actual_bank_fees' => 450,
-                'quoted_monthly_payments' => 1_333.33,
+                'actual_monthly_payments' => 1_333.33,
                 'actual_broker_commission_inc_gst' => 1_103.45,
+                'actual_payment_frequency' => (string) Values\Frequency::monthly(),
+                'actual_term_months' => 60,
             ])
         );
     }

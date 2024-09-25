@@ -43,6 +43,6 @@ it('set the amount correctly', function (?string $target, int $amount) {
     expect(Quote::fromModel($this->application->loan, 'test-quote-id')->amount)->toEqual(Money::make($amount));
 })->with([
     'Assister' => ['Assister', 21000],
-    'Lender' => ['Lender', 5000],
-    'Null' => [null, 5000],
+    'Lender' => ['Lender', 21000],
+    'Null' => [null, 21000],
 ]);

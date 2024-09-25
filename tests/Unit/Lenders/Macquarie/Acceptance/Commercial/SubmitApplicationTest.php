@@ -58,7 +58,7 @@ it('can submit motor vehicle as solve trader without abn', function () {
     expect($purchase->condition)->toBe((string) Condition::new());
     expect($loan->sale_type)->toBe((string) SaleType::privateSale());
 
-    expect($loan->lender_submission_fields->balloon)->toEqual(Money::make(200));
+    expect($loan->lender_submission_fields->balloon)->toEqual(Money::make(3000));
     expect($purchase->payout_amount)->toEqual(1000.0);
     expect($purchase->trade_in_amount)->toEqual(550.0);
     expect($purchase->cash_deposit)->toEqual(200.0);

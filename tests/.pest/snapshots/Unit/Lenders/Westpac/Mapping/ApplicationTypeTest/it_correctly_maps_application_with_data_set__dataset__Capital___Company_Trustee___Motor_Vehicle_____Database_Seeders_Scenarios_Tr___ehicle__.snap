@@ -661,14 +661,15 @@
           <Length>60</Length>
         </TotalLoanTerm>
         <InterestRate>
+          <LenderRate>7.49</LenderRate>
           <BrokerageInputPattern>Yes</BrokerageInputPattern>
-          <BrokerageFeeAmount>0.00</BrokerageFeeAmount>
-          <BrokerageFeeNetGST>0.00</BrokerageFeeNetGST>
+          <BrokerageFeeAmount>2113.68</BrokerageFeeAmount>
+          <BrokerageFeeNetGST>211.37</BrokerageFeeNetGST>
         </InterestRate>
         <FeesList>
           <Fees>
             <FeesType>EstablishmentFee</FeesType>
-            <Amount>0.00</Amount>
+            <Amount>225.00</Amount>
           </Fees>
         </FeesList>
         <PaymentPeriod>

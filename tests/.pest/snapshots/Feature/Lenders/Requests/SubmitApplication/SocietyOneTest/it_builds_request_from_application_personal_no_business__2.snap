@@ -30,7 +30,7 @@
     },
     "loan": {
         "amount": 20000,
-        "brokerServiceFee": 452,
+        "brokerServiceFee": 990,
         "purpose": "Holiday",
         "repaymentFrequency": "Monthly",
         "term": 3

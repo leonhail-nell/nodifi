@@ -16,6 +16,7 @@ use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
 use Database\Seeders\Tests\Applications\Consumer\PlentiSeeder;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\HasPayloads;
@@ -275,7 +276,7 @@ it('correctly sets balloon payment percentage', function (
 ): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
     $application->loan->update([
-        'quoted_term_months' => $termMonths,
+        'actual_term_months' => $termMonths,
         'actual_balloon' => $actualBalloon,
         'actual_required_loan_amount' => $loanAmount,
     ]);
@@ -284,6 +285,19 @@ it('correctly sets balloon payment percentage', function (
 
     $this->assertSame($expected, data_get($request->body()->all(), 'Application.balloonPayment.balloonPaymentPercentage'));
 })->with('balloonDataProvider');
+
+it('excludes balloon payment when balloon is equal to 0 and application is secured', function (): void {
+    $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
+    $application->loan->update([
+        'actual_term_months' => 60,
+        'actual_balloon' => 0,
+        'actual_required_loan_amount' => 50000,
+    ]);
+
+    $request = new SubmitApplicationRequest($application->lenderSubmission);
+
+    expect(Arr::exists($request->body()->all()['Application'], 'balloonPayment'))->toBeFalse();
+});
 
 it('builds request from application self employed', function (): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_UNSECURED_PLENTI);
@@ -478,10 +492,6 @@ dataset('balloonDataProvider', function () {
     yield 'Loan term 36 mos and balloon < 50' => [36, 5000, 10000, 50];
 
     yield 'Loan term != 36 mos' => [48, 5000, 10000, 35];
-
-    yield 'Defaults to 35% if Balloon equal to 0' => [48, 0, 10000, 35];
-
-    yield 'Defaults to 35% if Balloon is null' => [48, null, 10000, 35];
 
     yield 'Defaults to 35% if Balloon > 50' => [60, 10000, 20000, 35];
 });

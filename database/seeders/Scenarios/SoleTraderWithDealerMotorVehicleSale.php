@@ -25,14 +25,16 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
                 'loan_type' => (string) Values\LoanType::assetFinance(),
                 'sale_type' => (string) Values\SaleType::dealer(),
                 'finance_for_business_purposes' => 'Yes',
-                'quoted_term_months' => 60,
+                'actual_term_months' => 60,
                 'customer_discount_rate' => 11.70751209,
                 'actual_writing_rate' => 10,
                 'actual_broker_commission_inc_gst' => 4020,
-                'requested_payment_frequency' => Frequency::monthly(),
-                'requested_required_loan_amount' => 100_500,
+                'actual_payment_frequency' => Frequency::monthly(),
+                'actual_required_loan_amount' => 100_500,
                 'actual_bank_fees' => 450,
-                'quoted_monthly_payments' => 2220.74,
+                'actual_monthly_payments' => 2220.74,
+                'actual_payment_frequency' => Frequency::monthly(),
+                'actual_term_months' => 60,
             ])
         );
     }
