@@ -26,12 +26,15 @@ class MonthlyIncomeData extends Data
 
     public static function fromPerson(Person $person): self
     {
-        $currentIncomes = $person->incomes->filter->isCurrent()->values()->map(fn ($income) => ServicingIncomeData::fromIncomeAndPerson($income, $person));
-        $secondaryIncomes = $person->incomes->filter->isSecondary()->values()->map(fn ($income) => ServicingIncomeData::fromIncomeAndPerson($income, $person));
+        $currentIncome = ! is_null($current = $person->incomes->shift())
+        ? ServicingIncomeData::fromIncomeAndPerson($current, $person)
+        : null;
+
+        $secondaryIncomes = $person->incomes->filter->isCurrent()->values()->map(fn ($income) => ServicingIncomeData::fromIncomeAndPerson($income, $person));
 
         return new self(
             name: $person->display_name,
-            totalPrimaryIncome: Money::make(0)->add(...$currentIncomes->map->monthlyAmount),
+            totalPrimaryIncome: Money::make(0)->add($currentIncome?->monthlyAmount ?: Money::make(0)),
             totalSecondaryIncome: Money::make(0)->add(...$secondaryIncomes->map->monthlyAmount),
         );
     }

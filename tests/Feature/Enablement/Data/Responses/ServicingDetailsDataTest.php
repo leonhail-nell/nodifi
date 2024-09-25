@@ -41,7 +41,7 @@ beforeEach(function () {
     $secondaryIncome = $this->application->incomes()->save(
         Income::factory()->make([
             'kind_id' => IncomeKind::agePension()->value,
-            'income_situation' => IncomeSituation::secondary()->value,
+            'income_situation' => IncomeSituation::current()->value,
             'employment_job_status' => 'Other Income',
             'net_monthly_amount' => 43.33,
             'income_period' => 'Monthly',
