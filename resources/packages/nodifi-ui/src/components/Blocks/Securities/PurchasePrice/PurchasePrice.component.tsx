@@ -78,7 +78,7 @@ export const PurchasePrice = () => {
             />
           </Stack>
 
-          {!tradeInAmount && (
+          {!!tradeInAmount && (
             <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
               <TextField
                 id="tradeInDescription"
@@ -105,7 +105,7 @@ export const PurchasePrice = () => {
             />
           </Stack>
 
-          {!payoutAmount && (
+          {!!payoutAmount && (
             <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
               <TextField
                 id="payoutTo"

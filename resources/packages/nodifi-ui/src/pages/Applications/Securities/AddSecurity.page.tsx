@@ -17,6 +17,7 @@ import { PurchaseParentKind } from '@/types';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { getKindById } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from 'i18next';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -131,7 +132,7 @@ export const AddSecurity = () => {
       <PageHeader>
         <NavigationBack label="Securities" to={'../'} />
 
-        <PageTitle title="Security Details" subtitle={kind?.name}></PageTitle>
+        <PageTitle title="Security Details" subtitle={t(`kinds:${kind?.id}`)}></PageTitle>
       </PageHeader>
 
       <PageContent>

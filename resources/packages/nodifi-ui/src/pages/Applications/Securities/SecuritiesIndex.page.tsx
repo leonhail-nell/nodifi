@@ -9,9 +9,9 @@ import {
 import { useGetSecurities } from '@/hooks';
 import { Add, KeyboardArrowDown } from '@mui/icons-material';
 import {
+  Box,
   Button,
   IconButton,
-  Stack,
   Table,
   TableBody,
   TableCell,
@@ -19,22 +19,9 @@ import {
   TableHead,
   TableRow,
   Typography,
-  styled,
 } from '@mui/material';
 import { MouseEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-
-const StyledButton = styled(Button)(({ theme }) => ({
-  justifyContent: 'center',
-  alignItems: 'center',
-  color: theme.palette.text.primary,
-  backgroundColor: theme.palette.primary.lighter,
-  width: '480px',
-  ':hover': {
-    backgroundColor: theme.palette.primary.light,
-  },
-  '& .MuiButton-startIcon': { flexShrink: 0, marginX: 0 },
-}));
 
 const SecuritiesRow = (props: { row: App.Enablement.Data.Responses.SecurityIndexData }) => {
   const navigate = useNavigate();
@@ -87,6 +74,11 @@ export const SecuritiesIndex = () => {
   return (
     <PageContainer sx={{ my: 2 }}>
       <PageContent>
+        <Box display="flex" justifyContent="end" bgcolor={(theme) => theme.palette.grey[50]} padding={2} mb={2}>
+          <Button variant="contained" color="primary" startIcon={<Add />} onClick={() => navigate('create')}>
+            Security
+          </Button>
+        </Box>
         <TableContainer>
           <Table aria-label="collapsible table" id="securities-table">
             <TableHead>
@@ -126,25 +118,6 @@ export const SecuritiesIndex = () => {
             </TableBody>
           </Table>
         </TableContainer>
-
-        <Stack
-          sx={(theme) => ({
-            justifyContent: 'center',
-            alignItems: 'center',
-            p: 1,
-            mt: 2,
-            border: '1px dashed',
-            borderColor: theme.palette.grey[200],
-          })}
-        >
-          <StyledButton
-            onClick={() => navigate(`create`)}
-            variant="light"
-            startIcon={<Add sx={{ paddingRight: 0.5 }} />}
-          >
-            Security
-          </StyledButton>
-        </Stack>
       </PageContent>
     </PageContainer>
   );

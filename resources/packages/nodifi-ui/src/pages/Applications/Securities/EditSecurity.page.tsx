@@ -13,10 +13,9 @@ import { Modal } from '@/constants';
 import { useDeleteSecurity, useGetSecurity, useModal, useUpdateSecurity } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '@/schemas';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
-import { getKindById } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete } from '@mui/icons-material';
+import { t } from 'i18next';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -134,10 +133,8 @@ export const EditSecurity = () => {
     <PageContainer size={'xl'}>
       <PageHeader>
         <NavigationBack label="Securities" to={'../'} />
-        <PageTitle
-          title="Security Details"
-          subtitle={getKindById(NodifiEnumKindsPurchase, securityData?.kindId).name}
-        ></PageTitle>
+
+        <PageTitle title="Security Details" subtitle={t(`kinds:${securityData?.kindId}`)}></PageTitle>
       </PageHeader>
 
       <PageContent>

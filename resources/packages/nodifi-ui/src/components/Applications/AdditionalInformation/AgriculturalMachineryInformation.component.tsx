@@ -1,4 +1,6 @@
 import { KeyValue, LayoutGrid } from '@/components';
+import { formatNumber } from '@/utils';
+import { format } from 'date-fns';
 import { memo } from 'react';
 
 export const AgriculturalMachineryInformation = memo(
@@ -11,10 +13,13 @@ export const AgriculturalMachineryInformation = memo(
         <KeyValue keyText="Engine Number" valueText={security.engineNumber} />
         <KeyValue keyText="Registration Number" valueText={security.registrationNumber} />
         <KeyValue keyText="Registration State" valueText={security.registrationState} />
-        <KeyValue keyText="Build Date" valueText={security.buildDate} />
-        <KeyValue keyText="Compliance Date" valueText={security.complianceDate} />
+        <KeyValue keyText="Build Date" valueText={security.buildDate && format(security.buildDate, 'dd/MM/yyyy')} />
+        <KeyValue
+          keyText="Compliance Date"
+          valueText={security.complianceDate && format(security.complianceDate, 'dd/MM/yyyy')}
+        />
         <KeyValue keyText="Colour" valueText={security.colour} />
-        <KeyValue keyText="Odometer" valueText={security.odometer} />
+        <KeyValue keyText="Odometer" valueText={formatNumber(security.odometer, 'kilometer')} />
       </LayoutGrid>
     );
   }

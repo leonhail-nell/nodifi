@@ -150,7 +150,7 @@ export default {
     [NodifiEnumKindsPurchase.PrimeMover]: 'Prime Mover',
     [NodifiEnumKindsPurchase.TrailerTruck]: 'Trailer (Truck)',
     [NodifiEnumKindsPurchase.Crane]: 'Crane',
-    [NodifiEnumKindsPurchase.RigidTruck45t]: 'Road Truck',
+    [NodifiEnumKindsPurchase.RigidTruck45t]: 'Rigid Truck (>4.5t)',
     [NodifiEnumKindsPurchase.YellowGoods]: 'Yellow Goods',
     [NodifiEnumKindsPurchase.OtherEquipment]: 'Other Equipment',
     [NodifiEnumKindsPurchase.ComputerHardware]: 'Computer Hardware',

@@ -164,12 +164,10 @@ class SaveSecurityRequest extends FormRequest implements HasOpenApiSchema
             'additionalDetails.buildDate' => [
                 'nullable',
                 'string',
-                'date',
             ],
             'additionalDetails.complianceDate' => [
                 'nullable',
                 'string',
-                'date',
             ],
             'additionalDetails.colour' => [
                 'nullable',

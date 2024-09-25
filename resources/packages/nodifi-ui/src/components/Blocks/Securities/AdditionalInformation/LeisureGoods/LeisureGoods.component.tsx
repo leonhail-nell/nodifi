@@ -161,7 +161,15 @@ export const LeisureGoods = (props: { kind?: string }) => {
         )}
       />
 
-      {itemExists([NodifiEnumKindsPurchase.MarineEngine], kind) && (
+      {itemExists(
+        [
+          NodifiEnumKindsPurchase.BoatMoared,
+          NodifiEnumKindsPurchase.CamperTrailer,
+          NodifiEnumKindsPurchase.Caravan,
+          NodifiEnumKindsPurchase.HorseFloat,
+        ],
+        kind
+      ) && (
         <FieldWrapper
           fieldId={'colour'}
           label={'Colour'}

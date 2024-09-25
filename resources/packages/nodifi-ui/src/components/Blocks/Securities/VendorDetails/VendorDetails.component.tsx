@@ -1,4 +1,11 @@
-import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
+import {
+  AddressField,
+  FieldWrapper,
+  LayoutGrid,
+  LayoutGridItem,
+  MaskedPhoneField,
+  ToggleButtonField,
+} from '@/components';
 import { VendorDetailsSchemaType } from '@/schemas';
 import { EnumsPurchasesVendorType, TypeOfEnumsPurchasesVendorType } from '@/types/enums';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
@@ -136,7 +143,9 @@ export const VendorDetails = () => {
             data-testid="security-phone"
             error={!!errors.vendorDetails?.phone}
             errorMessage={errors.vendorDetails?.phone?.message}
-            renderField={(error) => <TextField id={'phone'} error={error} {...register('vendorDetails.phone')} />}
+            renderField={(error) => (
+              <MaskedPhoneField id={'phone'} control={control} error={error} name={'vendorDetails.phone'} />
+            )}
           />
           <LayoutGridItem xs={12} sm={6}>
             <FieldWrapper

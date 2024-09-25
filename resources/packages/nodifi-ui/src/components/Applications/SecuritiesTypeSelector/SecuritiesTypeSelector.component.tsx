@@ -144,7 +144,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.RigidTruck45t,
-          label: 'Road Truck (4.5t)',
+          label: 'Road Truck (>4.5t)',
           value: {
             kind: NodifiEnumKindsPurchase.RigidTruck45t,
             parentKind: NodifiEnumKindsPurchase.HeavyVehicles,

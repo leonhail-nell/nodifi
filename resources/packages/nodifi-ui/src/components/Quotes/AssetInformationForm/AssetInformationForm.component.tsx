@@ -35,7 +35,8 @@ export const AssetInformationForm = () => {
     setValue,
   } = useFormContext<QuoteFormSchemaType>();
   const [glassGuideOpen, setGlassGuideOpen] = useState(false);
-  const [glassGuideAutoDetails, setGlassGuideAutoDetails] = useState<App.Data.GlassGuide.AutoDetailsData>();
+  const [glassGuideAutoDetails, setGlassGuideAutoDetails] =
+    useState<App.Data.GlassGuide.AutoDetailsSpecificationData | null>();
   const vehicleKnown = watch('assetInformation.vehicleKnown');
   const assetType = watch('assetInformation.assetType');
   const isMotorVehicleAsset = assetType === EnumsQuoteAssetType.MotorVehicle;
@@ -50,7 +51,7 @@ export const AssetInformationForm = () => {
   }, [setGlassGuideOpen, glassGuideOpen]);
 
   const handleSelectNvic = useCallback(
-    (selectedVehicle: App.Data.GlassGuide.AutoDetailsData) => {
+    (selectedVehicle: App.Data.GlassGuide.AutoDetailsSpecificationData) => {
       setValue('assetInformation.assetNvic', selectedVehicle.nvic);
       setValue('assetInformation.assetRetailValue', selectedVehicle.rrp.value);
       setValue('assetInformation.assetDealerValue', selectedVehicle.retail.value);

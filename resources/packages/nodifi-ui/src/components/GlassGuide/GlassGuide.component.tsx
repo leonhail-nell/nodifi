@@ -61,13 +61,13 @@ export const GlassGuide = ({ onSelected, onChangeKilometers }: GlassGuideProps) 
   const handleSelectVehicle = useCallback(
     (item: App.Data.GlassGuide.AutoDetailsData) => {
       if (onSelected) {
-        onSelected(item);
+        onSelected(vehicleSpecification.data);
       }
 
       setSelectedVehicle(item);
       setActualKilometers(String(item.calculatedKilometers));
     },
-    [onSelected]
+    [onSelected, vehicleSpecification]
   );
 
   useEffect(() => {

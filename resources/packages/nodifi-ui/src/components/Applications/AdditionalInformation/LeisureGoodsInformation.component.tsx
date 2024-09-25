@@ -1,6 +1,7 @@
 import { KeyValue, LayoutGrid } from '@/components';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
-import { itemDoesNotExist, itemExists } from '@/utils';
+import { formatNumber, itemDoesNotExist, itemExists } from '@/utils';
+import { format } from 'date-fns';
 import { memo } from 'react';
 
 export const LeisureGoodsInformation = memo((props: { security: App.Enablement.Data.Responses.SecurityIndexData }) => {
@@ -48,8 +49,11 @@ export const LeisureGoodsInformation = memo((props: { security: App.Enablement.D
         </>
       )}
 
-      <KeyValue keyText="Build Date" valueText={security.buildDate} />
-      <KeyValue keyText="Compliance Date" valueText={security.complianceDate} />
+      <KeyValue keyText="Build Date" valueText={security.buildDate && format(security.buildDate, 'dd/MM/yyyy')} />
+      <KeyValue
+        keyText="Compliance Date"
+        valueText={security.complianceDate && format(security.complianceDate, 'dd/MM/yyyy')}
+      />
 
       {itemExists([NodifiEnumKindsPurchase.MarineEngine], security.kind?.id) && (
         <KeyValue keyText="Colour" valueText={security.colour} />
@@ -65,7 +69,7 @@ export const LeisureGoodsInformation = memo((props: { security: App.Enablement.D
       ) && (
         <>
           <KeyValue keyText="Transmission" valueText={security.transmission} />
-          <KeyValue keyText="Odometer" valueText={security.odometer} />
+          <KeyValue keyText="Odometer" valueText={formatNumber(security.odometer, 'kilometer')} />
         </>
       )}
 

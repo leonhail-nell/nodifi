@@ -14,8 +14,7 @@ export type SecurityDetails = {
 };
 
 export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
-  const [vehicle, setVehicle] = useState<App.Data.GlassGuide.AutoDetailsData>();
-  const [kilometers, setKilometers] = useState<number>();
+  const [vehicle, setVehicle] = useState<App.Data.GlassGuide.AutoDetailsSpecificationData | null>();
   const [open, close, isOpen] = useModal(Modal.GlassGuideDrawer);
   const {
     formState: { errors },
@@ -25,20 +24,13 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
   } = useFormContext<SecurityDetails>();
 
   const handleSelectVehicle = useCallback(
-    (vehicle: App.Data.GlassGuide.AutoDetailsData) => {
-      setValue('securityDetails.nvic', vehicle.nvic);
-      setValue('securityDetails.vehicle', {
-        ...vehicle,
-        retail: vehicle.retail.value,
-        trade: vehicle.trade.value,
-        tradeLow: vehicle.tradeLow.value,
-        rrp: vehicle.rrp.value,
-        adjustedKilometers: kilometers,
-      });
-      setVehicle(undefined);
-      setKilometers(undefined);
+    (vehicle: App.Data.GlassGuide.AutoDetailsSpecificationData) => {
+      setValue('securityDetails.yearOfManufacture', vehicle.year);
+      setValue('securityDetails.make', vehicle.manufacturerName);
+      setValue('securityDetails.model', vehicle.familyName);
+      setValue('securityDetails.variant', vehicle.variantName);
     },
-    [kilometers, setValue]
+    [setValue]
   );
 
   return (
@@ -65,7 +57,7 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
           },
         }}
       >
-        <GlassGuide onSelected={setVehicle} onChangeKilometers={setKilometers} />
+        <GlassGuide onSelected={setVehicle} />
       </BaseDrawer>
       <Stack spacing={1.5} useFlexGap>
         <Typography variant={'h3'} color="text.primary">
