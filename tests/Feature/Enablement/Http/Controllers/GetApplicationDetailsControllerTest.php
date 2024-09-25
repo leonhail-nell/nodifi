@@ -121,4 +121,4 @@ describe(GetApplicationDetailsController::class, function () {
                 ->personDetails->addressHistory->not->toBeEmpty()
             );
     });
-})->only();
+});
