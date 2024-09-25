@@ -57,7 +57,7 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->where('effectiveRate', 9.71)
                 ->where('effectiveInterestRate', 9.71)
                 ->where('totalRepayments.value', '84502.60')
-                ->where('totalInterestPayable.value', '17502.60')
+                ->where('totalInterestPayable.value', '19502.60')
                 ->where('amountFinancedExBrokerage.value', '65000.00')
                 ->where('amountFinancedIncBrokerage.value', '67000.00')
                 ->where('totalAmountFinanced.value', '67000.00')

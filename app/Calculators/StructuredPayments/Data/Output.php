@@ -49,7 +49,7 @@ final class Output extends CalculatorOutput
             initial: Money::make(0)
         );
 
-        $this->totalInterestPayable = $this->totalRepayments->minus($this->amountFinancedIncBrokerage);
+        $this->totalInterestPayable = $this->totalRepayments->minus($this->amountFinancedExBrokerage);
         $this->shouldDisplayRemainingPrincipal = $this->schedule->sum(fn (ScheduledPayment $payment) => $payment->remainingPrincipal->toFloat()) > 0;
     }
 
