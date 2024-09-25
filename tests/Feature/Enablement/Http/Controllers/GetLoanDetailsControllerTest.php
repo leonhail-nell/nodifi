@@ -78,13 +78,14 @@ describe(GetLoanDetailsController::class, function () {
     });
 
     it('displays the loan details for an commercial application/loan', function () {
-        $application = Application::factory()->withLoan([
+        $application = Application::factory()->withPurchases([
+            'purchase_price' => 5000,
+        ])->withLoan([
             'loan_type' => LoanType::assetFinance(),
             'finance_for_business_purposes' => YesNo::Yes->value,
             'actual_balloon' => 1000,
             'actual_payment_terms' => PaymentTerm::inArrears()->value,
             'actual_required_loan_amount' => 10000,
-            'sum_purchase_price' => 5000,
             'sale_type' => 'sale',
         ])->create([
             'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
@@ -110,7 +111,9 @@ describe(GetLoanDetailsController::class, function () {
     });
 
     it('displays the loan details for an consumer asset finance loan', function () {
-        $application = Application::factory()->withLoan([
+        $application = Application::factory()->withPurchases([
+            'purchase_price' => 5000,
+        ])->withLoan([
             'loan_type' => LoanType::assetFinance(),
             'finance_for_business_purposes' => YesNo::No->value,
             'actual_balloon' => 1000,

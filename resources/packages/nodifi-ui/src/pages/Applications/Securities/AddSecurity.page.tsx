@@ -132,7 +132,7 @@ export const AddSecurity = () => {
       <PageHeader>
         <NavigationBack label="Securities" to={'../'} />
 
-        <PageTitle title="Security Details" subtitle={t(`kinds:${kind?.id}`)}></PageTitle>
+        <PageTitle title="Security Details" subtitle={kind?.id ? t(`kinds:${kind.id}`) : ''}></PageTitle>
       </PageHeader>
 
       <PageContent>

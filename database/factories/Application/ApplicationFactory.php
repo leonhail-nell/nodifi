@@ -359,11 +359,11 @@ class ApplicationFactory extends Factory
         });
     }
 
-    public function withPurchases()
+    public function withPurchases(array $attributes = [])
     {
-        return $this->afterCreating(function (Application $application) {
+        return $this->afterCreating(function (Application $application) use ($attributes) {
             $application->purchases()->save(
-                Purchase::factory()->make()
+                Purchase::factory()->make($attributes)
             );
         });
     }
@@ -1267,7 +1267,8 @@ class ApplicationFactory extends Factory
             $loan = $application->loan()->save(
                 Loan::factory()->consumerIndividual()->make([
                     'kind_id' => null,
-                ]));
+                ])
+            );
 
             /** @var \App\Models\Application\Person $person */
             $person = $application->people()->save(

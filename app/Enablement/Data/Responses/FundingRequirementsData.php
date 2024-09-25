@@ -30,7 +30,7 @@ class FundingRequirementsData extends Data
 
         return new self(
             saleType: SaleType::tryFrom($loan->sale_type),
-            purchasePrice: Money::make($loan->sum_purchase_price),
+            purchasePrice: Money::make($purchases->sum->purchase_price),
             deposit: Money::make($purchases->sum->cash_deposit),
             tradeInAmount: Money::make($purchases->sum->trade_in_amount),
             payoutAmount: Money::make($purchases->sum->payout_amount),
