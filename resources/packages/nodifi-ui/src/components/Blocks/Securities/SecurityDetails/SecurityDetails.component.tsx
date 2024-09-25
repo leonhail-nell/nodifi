@@ -1,17 +1,13 @@
 import { BaseDrawer, FieldWrapper, GlassGuide, LayoutGrid, YearField } from '@/components';
 import { Modal, conditionOptions } from '@/constants';
 import { useModal } from '@/hooks';
-import { SecurityDetailsSchemaType } from '@/schemas';
+import { SecuritiesEditFormSchemaType } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Search } from '@mui/icons-material';
 import { Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { memo, useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-
-export type SecurityDetails = {
-  securityDetails: SecurityDetailsSchemaType;
-};
 
 export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
   const [vehicle, setVehicle] = useState<App.Data.GlassGuide.AutoDetailsSpecificationData | null>();
@@ -21,7 +17,7 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
     control,
     register,
     setValue,
-  } = useFormContext<SecurityDetails>();
+  } = useFormContext<SecuritiesEditFormSchemaType>();
 
   const handleSelectVehicle = useCallback(
     (vehicle: App.Data.GlassGuide.AutoDetailsSpecificationData) => {
@@ -29,6 +25,7 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
       setValue('securityDetails.make', vehicle.manufacturerName);
       setValue('securityDetails.model', vehicle.familyName);
       setValue('securityDetails.variant', vehicle.variantName);
+      setValue('additionalInformation.nvic', vehicle.nvic);
     },
     [setValue]
   );

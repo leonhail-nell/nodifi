@@ -4,7 +4,6 @@ import z from 'zod';
 export const securityDetailsSchema = z
   .object({
     condition: z.nativeEnum(NodifiEnumValuesCondition),
-    nvic: z.string(),
     yearOfManufacture: z.string(),
     make: z.string(),
     model: z.string(),

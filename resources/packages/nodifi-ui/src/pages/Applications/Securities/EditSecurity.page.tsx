@@ -58,7 +58,6 @@ export const EditSecurity = () => {
       },
       securityDetails: {
         condition: undefined,
-        nvic: '',
         yearOfManufacture: '',
         make: '',
         model: '',

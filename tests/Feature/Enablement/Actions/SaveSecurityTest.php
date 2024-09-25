@@ -65,7 +65,6 @@ beforeEach(function () {
         ],
         'securityDetails' => [
             'condition' => Condition::new()->value,
-            'nvic' => 'NBHYU123',
             'yearOfManufacture' => '2016',
             'make' => 'Nissan',
             'model' => 'Terra',
@@ -81,6 +80,7 @@ beforeEach(function () {
         ],
         'additionalDetails' => [
             'vin' => 'test vin',
+            'nvic' => 'NBHYU123',
             'serialNumber' => '3453244',
             'hin' => '12345',
             'engineNumber' => 'B123',
@@ -192,7 +192,6 @@ describe(SaveSecurity::class, function () {
         expect(SecurityFormData::fromPurchase($security)->securityDetails)
             ->toBeInstanceOf(SecurityFormPurchaseData::class)
             ->condition->toBe(Condition::new())
-            ->nvic->toBe('NBHYU123')
             ->yearOfManufacture->toBe('2016')
             ->make->toBe('Nissan')
             ->model->toBe('Terra')
@@ -228,6 +227,7 @@ describe(SaveSecurity::class, function () {
         expect(SecurityFormData::fromPurchase($security)->additionalDetails)
             ->toBeInstanceOf(SecurityFormAdditionalData::class)
             ->vin->toBe('test vin')
+            ->nvic->toBe('NBHYU123')
             ->serialNumber->toBe('3453244')
             ->hin->toBe('12345')
             ->engineNumber->toBe('B123')

@@ -24,7 +24,6 @@ const transformRequest = (data: SecuritiesEditFormSchemaType) => {
     },
     securityDetails: {
       condition: data.securityDetails.condition,
-      nvic: data.securityDetails.nvic,
       yearOfManufacture: data.securityDetails.yearOfManufacture,
       make: data.securityDetails.make,
       model: data.securityDetails.model,

@@ -1,6 +1,6 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, MonthYearField } from '@/components';
 import { fuelTypeOptions, stateOptions, transmissionOptions } from '@/constants';
-import { AdditionalInformationSchemaType } from '@/schemas';
+import { SecuritiesEditFormSchemaType } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { itemDoesNotExist } from '@/utils';
 import { Autocomplete, TextField } from '@mui/material';
@@ -13,7 +13,7 @@ export const HeavyVehicles = (props: { kind?: string }) => {
     formState: { errors },
     register,
     control,
-  } = useFormContext<{ additionalInformation: AdditionalInformationSchemaType }>();
+  } = useFormContext<SecuritiesEditFormSchemaType>();
 
   return (
     <LayoutGrid columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 3 }}>

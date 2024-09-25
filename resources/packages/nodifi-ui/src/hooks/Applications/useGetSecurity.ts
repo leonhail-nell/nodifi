@@ -25,7 +25,6 @@ const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData)
     },
     securityDetails: {
       condition: securityDetails.condition ?? undefined,
-      nvic: securityDetails.nvic,
       yearOfManufacture: securityDetails.yearOfManufacture ?? undefined,
       make: securityDetails.make,
       model: securityDetails.model,

@@ -67,7 +67,7 @@ class SaveSecurityData extends Data
             vendor_phone: $request->input('vendorDetails.phone'),
             vendor_email: $request->input('vendorDetails.email'),
             condition: $request->input('securityDetails.condition'),
-            nvic: $request->input('securityDetails.nvic'),
+            nvic: $request->input('additionalDetails.nvic'),
             year_of_manufacture: $request->input('securityDetails.yearOfManufacture'),
             make: $request->input('securityDetails.make'),
             model: $request->input('securityDetails.model'),

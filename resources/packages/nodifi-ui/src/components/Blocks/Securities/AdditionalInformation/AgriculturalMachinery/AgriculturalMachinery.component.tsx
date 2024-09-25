@@ -1,6 +1,6 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, MonthYearField } from '@/components';
 import { stateOptions } from '@/constants';
-import { AdditionalInformationSchemaType } from '@/schemas';
+import { SecuritiesEditFormSchemaType } from '@/schemas';
 import { Autocomplete, TextField } from '@mui/material';
 import { add } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -10,7 +10,7 @@ export const AgriculturalMachinery = () => {
     formState: { errors },
     register,
     control,
-  } = useFormContext<{ additionalInformation: AdditionalInformationSchemaType }>();
+  } = useFormContext<SecuritiesEditFormSchemaType>();
 
   return (
     <LayoutGrid columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 3 }}>

@@ -8,7 +8,7 @@ import {
   GlassGuideVehicleSpecificationFixture,
   GlassGuideYears,
 } from '@/features';
-import { securityDetailsSchema } from '@/schemas';
+import { SecuritiesEditFormSchemaType, securityDetailsSchema } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
@@ -24,12 +24,11 @@ const meta = {
   component: SecurityDetails,
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<SecurityDetails, SecurityDetails>({
+      const methods = useForm<SecuritiesEditFormSchemaType>({
         resolver: zodResolver(securityDetailsStorySchema),
         defaultValues: {
           securityDetails: {
             condition: undefined,
-            nvic: '',
             yearOfManufacture: '',
             make: '',
             model: '',

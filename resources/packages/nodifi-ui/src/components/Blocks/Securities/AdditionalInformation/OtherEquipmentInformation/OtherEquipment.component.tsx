@@ -1,5 +1,5 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, MonthYearField } from '@/components';
-import { AdditionalInformationSchemaType } from '@/schemas';
+import { SecuritiesEditFormSchemaType } from '@/schemas';
 import { TextField } from '@mui/material';
 import { add } from 'date-fns';
 import { useFormContext } from 'react-hook-form';
@@ -9,7 +9,7 @@ export const OtherEquipment = () => {
     formState: { errors },
     register,
     control,
-  } = useFormContext<{ additionalInformation: AdditionalInformationSchemaType }>();
+  } = useFormContext<SecuritiesEditFormSchemaType>();
 
   return (
     <LayoutGrid columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 3 }}>

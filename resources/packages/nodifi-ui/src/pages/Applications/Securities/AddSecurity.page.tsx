@@ -30,7 +30,7 @@ export const AddSecurity = () => {
   const [parentKindId, setParentKindId] = useState<PurchaseParentKind>();
   const navigate = useNavigate();
 
-  const methods = useForm<SecuritiesEditFormSchemaType, SecuritiesEditFormSchemaType>({
+  const methods = useForm<SecuritiesEditFormSchemaType>({
     resolver: zodResolver(securitiesEditFormSchema),
     defaultValues: {
       kindId: '',
@@ -55,7 +55,6 @@ export const AddSecurity = () => {
       },
       securityDetails: {
         condition: undefined,
-        nvic: '',
         yearOfManufacture: '',
         make: '',
         model: '',

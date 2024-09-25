@@ -6,7 +6,7 @@ import {
   MaskedPhoneField,
   ToggleButtonField,
 } from '@/components';
-import { VendorDetailsSchemaType } from '@/schemas';
+import { SecuritiesEditFormSchemaType, VendorDetailsSchemaType } from '@/schemas';
 import { EnumsPurchasesVendorType, TypeOfEnumsPurchasesVendorType } from '@/types/enums';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -24,7 +24,7 @@ export const VendorDetails = () => {
     watch,
     setValue,
     getValues,
-  } = useFormContext<{ vendorDetails: VendorDetailsSchemaType }>();
+  } = useFormContext<SecuritiesEditFormSchemaType>();
 
   const vendorFound = watch('vendorDetails.vendorFound');
   const vendorType = watch('vendorDetails.vendorType');

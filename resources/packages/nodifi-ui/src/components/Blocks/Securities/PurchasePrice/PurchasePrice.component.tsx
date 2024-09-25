@@ -1,5 +1,5 @@
 import { CurrencyField } from '@/components';
-import { PurchasePriceSchemaType } from '@/schemas';
+import { PurchasePriceSchemaType, SecuritiesEditFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Divider, FormHelperText, FormLabel, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import currency from 'currency.js';
@@ -11,7 +11,7 @@ export type PurchasePrice = {
 };
 
 export const PurchasePrice = () => {
-  const { control, register, watch, setValue } = useFormContext<{ purchasePrice: PurchasePriceSchemaType }>();
+  const { control, register, watch, setValue } = useFormContext<SecuritiesEditFormSchemaType>();
 
   const purchasePrice = watch('purchasePrice.purchasePrice');
   const cashDeposit = watch('purchasePrice.cashDeposit');
