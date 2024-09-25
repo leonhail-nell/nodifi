@@ -9,14 +9,24 @@ export const MaskedField = <
 >({
   control,
   name,
+  onChange,
   ...rest
 }: MaskedFieldProps<TFieldValues, TName>) => {
   return (
     <Controller
       control={control}
       name={name}
-      render={({ field: { ref, ...field } }) => (
-        <PatternFormat customInput={TextField} inputRef={ref} {...field} {...rest} />
+      render={({ field: { ref, onChange: setFormState, ...field } }) => (
+        <PatternFormat
+          customInput={TextField}
+          inputRef={ref}
+          onChange={(e) => {
+            setFormState(e.target.value.trim());
+            onChange?.(e);
+          }}
+          {...field}
+          {...rest}
+        />
       )}
     />
   );

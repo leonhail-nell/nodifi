@@ -1,0 +1,33 @@
+{
+    "data": [],
+    "links": [
+        {
+            "url": "\/?page=1",
+            "label": "&laquo; Previous",
+            "active": false
+        },
+        {
+            "url": "\/?page=1",
+            "label": "1",
+            "active": false
+        },
+        {
+            "url": null,
+            "label": "Next &raquo;",
+            "active": false
+        }
+    ],
+    "meta": {
+        "current_page": 2,
+        "first_page_url": "\/?page=1",
+        "from": null,
+        "last_page": 1,
+        "last_page_url": "\/?page=1",
+        "next_page_url": null,
+        "path": "\/",
+        "per_page": 15,
+        "prev_page_url": "\/?page=1",
+        "to": null,
+        "total": 3
+    }
+}

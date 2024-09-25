@@ -18,6 +18,7 @@ export const AbnLookupFeature = (): ReactElement => {
         />
         <PageTitle title="ABN Lookup" />
       </PageHeader>
+
       <AbnLookup />
     </PageContainer>
   );

@@ -53,7 +53,9 @@ use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
 use App\Features\Integration;
 use App\Features\InternalUser;
-use App\Http\Controllers\Api\AbrSearchController;
+use App\Http\Controllers\Api\Abr\SearchAbnController;
+use App\Http\Controllers\Api\Abr\SearchAcnController;
+use App\Http\Controllers\Api\Abr\SearchByNameController;
 use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\ArchiveApplicationController;
@@ -524,7 +526,12 @@ Route::middleware([
             });
         });
 
-        Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
+        Route::prefix('abr/search')->name('abr.search.')->group(function () {
+            Route::get('name', SearchByNameController::class)->name('name');
+            Route::get('abn', SearchAbnController::class)->name('abn');
+            Route::get('acn', SearchAcnController::class)->name('acn');
+        });
+
         Route::get('/lenders', GetLendersController::class)->name('lenders');
         Route::get('/commercial-lenders', GetCommercialLendersController::class)->name('commercial-lenders');
         Route::resource('connector-types', ConnectorTypesController::class)->only('index');

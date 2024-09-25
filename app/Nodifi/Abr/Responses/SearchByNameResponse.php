@@ -8,9 +8,13 @@ use App\Nodifi\Abr\Data\SearchResult;
 use Saloon\Contracts\Response;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
-class NameSearchResponse extends SearchApiResponse
+#[TypeScript]
+class SearchByNameResponse extends SearchApiResponse
 {
+    public int $numberOfRecords;
+
     #[DataCollectionOf(SearchResult::class)]
     public DataCollection $results;
 
@@ -19,6 +23,7 @@ class NameSearchResponse extends SearchApiResponse
         $results = static::extractResults($response, static::entity());
 
         return static::from([
+            'numberOfRecords' => (int) ($results['numberOfRecords']),
             'results' => collect($results['searchResultsRecord'] ?? [])
                 ->map(fn (array $record) => SearchResult::from(static::prepare($record)))
                 ->values()

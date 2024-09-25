@@ -19,53 +19,48 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { chunk } from 'lodash';
-import { ChangeEvent, Fragment, ReactElement, useCallback, useMemo, useState } from 'react';
+import { Fragment, ReactElement, useState } from 'react';
 
 export interface SearchABNTableProps {
   nameResults: ParseNameSearchResultsInterface[];
   isLoading?: boolean;
-  onSelect: (value: string) => void;
   selected?: string;
+  onSelect: (value: string) => void;
+  page: number;
+  rowsPerPage: number;
+  total: number;
+  onPageChange: (value: number) => void;
+  onRowsPerPageChange: (value: number) => void;
 }
 
 export const AbnLookupDrawerTable = ({
   nameResults,
   isLoading,
+  onPageChange,
+  onRowsPerPageChange,
+  rowsPerPage,
+  page,
+  total,
   selected,
   onSelect,
 }: SearchABNTableProps): ReactElement => {
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(25);
   const [expandedRow, setExpandedRow] = useState<ParseNameSearchResultsInterface>();
   const { data: abnSearchDetails, isFetching } = useAbnSearch(expandedRow?.abn);
-
-  const handleChangeRowsPerPage = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setRowsPerPage(parseInt(event.target.value));
-      setPage(0);
-    },
-    [setPage, setRowsPerPage]
-  );
-
-  const chunkedResults = useMemo(() => chunk(nameResults, rowsPerPage), [nameResults, rowsPerPage]);
-
-  const visibleRows = useMemo(() => chunkedResults[page] || [], [chunkedResults, page]);
 
   return (
     <Box sx={{ width: '100%' }}>
       <TableContainer>
         <Table data-testid={'abn-search-table'} stickyHeader aria-label="sticky table">
           <TableHead>
-            <StyledTableRow noHover noCursor>
+            <TableRow>
               <TableCell width={40} align={'center'}></TableCell>
               <TableCell sx={{ paddingLeft: 0 }}>ABN</TableCell>
               <TableCell />
-              <TableCell>Name</TableCell>
+              <TableCell width={500}>Name</TableCell>
               <TableCell width={200}>Type</TableCell>
               <TableCell width={200}>Location</TableCell>
               <TableCell width={60}></TableCell>
-            </StyledTableRow>
+            </TableRow>
           </TableHead>
           <TableBody>
             {isLoading && (
@@ -78,8 +73,8 @@ export const AbnLookupDrawerTable = ({
               </StyledTableRow>
             )}
             {!isLoading &&
-              (visibleRows.length > 0 ? (
-                visibleRows.map((result, index) => (
+              (nameResults.length > 0 ? (
+                nameResults.map((result, index) => (
                   <Fragment key={index}>
                     <TableRow
                       hover
@@ -192,15 +187,15 @@ export const AbnLookupDrawerTable = ({
           </TableBody>
         </Table>
       </TableContainer>
-      {visibleRows.length > 0 && (
+      {!isLoading && (
         <TablePagination
           rowsPerPageOptions={AbnPageOptions}
           component="div"
-          count={nameResults.length}
+          count={total}
           rowsPerPage={rowsPerPage}
           page={page}
-          onPageChange={(_, newPage) => setPage(newPage)}
-          onRowsPerPageChange={handleChangeRowsPerPage}
+          onPageChange={(_, newPage) => onPageChange(newPage)}
+          onRowsPerPageChange={(e) => onRowsPerPageChange(Number(e.target.value))}
         />
       )}
     </Box>

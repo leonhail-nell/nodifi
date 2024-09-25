@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Abr;
 
+use App\Enums\AuState;
 use App\Nodifi\Abr\Connectors\AbrConnector;
 use App\Nodifi\Abr\Exceptions\AbrClientException;
 use App\Nodifi\Abr\Requests\SearchByAbn;
 use App\Nodifi\Abr\Requests\SearchByAcn;
 use App\Nodifi\Abr\Requests\SearchByName;
-use App\Nodifi\Abr\Requests\SearchRequest;
 use App\Nodifi\Abr\Responses\AbnSearchResponse;
+use App\Nodifi\Abr\Responses\AcnSearchResponse;
+use App\Nodifi\Abr\Responses\SearchByNameResponse;
 use Saloon\Contracts\Response as SaloonResponse;
+use Saloon\Http\Request;
 
 class AbrClient
 {
@@ -19,28 +22,37 @@ class AbrClient
         private readonly AbrConnector $connector,
     ) {}
 
-    public function searchByName(string $searchTerm): mixed
+    public function searchByName(string $searchTerm, bool $activeAbn, ?AuState $state, string $postcode): SearchByNameResponse
     {
         return $this->request(
-            SearchByName::make($searchTerm)
+            new SearchByName(
+                searchTerm: $searchTerm,
+                activeAbn: $activeAbn,
+                state: $state,
+                postcode: $postcode
+            )
         )->dto();
     }
 
     public function searchByAbn(string $searchTerm): AbnSearchResponse
     {
         return $this->request(
-            SearchByAbn::make($searchTerm)
+            new SearchByAbn(
+                searchTerm: $searchTerm
+            )
         )->dto();
     }
 
-    public function searchByAcn(string $searchTerm): mixed
+    public function searchByAcn(string $searchTerm): AcnSearchResponse
     {
         return $this->request(
-            SearchByAcn::make($searchTerm)
+            new SearchByAcn(
+                searchTerm: $searchTerm
+            )
         )->dto();
     }
 
-    private function request(SearchRequest $request): SaloonResponse
+    private function request(Request $request): SaloonResponse
     {
         $response = $this->connector->send($request);
 

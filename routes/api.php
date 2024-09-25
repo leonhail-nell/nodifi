@@ -12,7 +12,6 @@
 */
 
 use App\Csp\AutomaticPolicy;
-use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
@@ -160,8 +159,6 @@ Route::middleware([
             Route::get('dashboard', DashboardController::class)->name('dashboard');
 
             Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
-
-            Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
 
             // Simple KYC Tool.
             Route::prefix('kyc')->name('kyc.')->group(function () {

@@ -1,4 +1,17 @@
 import { AbnBusinessDetails, Option } from '@/types';
+import { EnumsAbrEntityStatus, EnumsAuState } from '@/types/enums';
+
+export const LocationFilter = {
+  State: 'State',
+  Postcode: 'Postcode',
+} as const;
+
+export const DefaultAbnLookupFilter = {
+  location: LocationFilter.State,
+  postcode: '',
+  state: 'All',
+  status: 'All',
+} as const;
 
 export const AbnTabItem = {
   current: 'Current',
@@ -42,3 +55,24 @@ export const AbnBusinessDetailsCurrent: AbnBusinessDetails[] = [
 export const AbnPageOptions = [25, 50, 75, 100, 125, 150, 175, 200];
 
 export const AbnDefaultRowPage = 25;
+
+export const LocationFilterOptions = [LocationFilter.State, LocationFilter.Postcode] as const;
+
+export type LocationFilterOptionsType = (typeof LocationFilterOptions)[number];
+
+export const StateFilterOptions = [
+  EnumsAuState.NSW,
+  EnumsAuState.VIC,
+  EnumsAuState.QLD,
+  EnumsAuState.WA,
+  EnumsAuState.SA,
+  EnumsAuState.TAS,
+  EnumsAuState.ACT,
+  'All',
+] as const;
+
+export type StateFilterOptionsType = (typeof StateFilterOptions)[number];
+
+export const StatusFilterOptions = ['All', EnumsAbrEntityStatus.Active] as const;
+
+export type StatusFilterOptionsType = (typeof StatusFilterOptions)[number];

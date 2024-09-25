@@ -1,7 +1,10 @@
-import { AbnDefaultRowPage, AbnPageOptions } from '@/constants';
+import { AbnPageOptions } from '@/constants';
+import { ParseNameSearchResultsInterface } from '@/utils';
 import {
   Box,
   Chip,
+  CircularProgress,
+  Stack,
   Table,
   TableBody,
   TableCell,
@@ -11,48 +14,63 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { chunk } from 'lodash';
-import { ChangeEvent, ReactElement, useCallback, useMemo, useState } from 'react';
-import { AbnLookupTableProps } from './AbnLookupTable.types';
+import { ReactElement } from 'react';
+import { StyledTableRow } from '../Tables';
 
-export const AbnLookupTable = ({ nameResults, selected, onSelect }: AbnLookupTableProps): ReactElement => {
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(AbnDefaultRowPage);
+export interface AbnLookupTableProps {
+  page: number;
+  rowsPerPage: number;
+  total: number;
+  nameResults: ParseNameSearchResultsInterface[];
+  onSelect: (value: string) => void;
+  onPageChange: (value: number) => void;
+  onRowsPerPageChange: (value: number) => void;
+  isLoading?: boolean;
+  selected?: string;
+}
 
-  const handleChangeRowsPerPage = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setRowsPerPage(parseInt(event.target.value));
-      setPage(0);
-    },
-    [setPage, setRowsPerPage]
-  );
-
-  const chunkedResults = useMemo(() => chunk(nameResults, rowsPerPage), [nameResults, rowsPerPage]);
-
-  const visibleRows = useMemo(() => chunkedResults[page] || [], [chunkedResults, page]);
-
+export const AbnLookupTable = ({
+  page,
+  total,
+  rowsPerPage,
+  onPageChange,
+  onRowsPerPageChange,
+  nameResults,
+  selected,
+  onSelect,
+  isLoading,
+}: AbnLookupTableProps): ReactElement => {
   return (
     <Box sx={{ width: '100%' }}>
       <TableContainer>
-        {visibleRows.length > 0 ? (
-          <Table data-testid={'abn-search-table'} stickyHeader aria-label="sticky table">
-            <TableHead>
-              <TableRow>
-                <TableCell>ABN</TableCell>
-                <TableCell />
-                <TableCell>Name</TableCell>
-                <TableCell width={240}>Type</TableCell>
-                <TableCell width={200}>Location</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {visibleRows.map((result, index) => {
-                return (
+        <Table data-testid={'abn-search-table'}>
+          <TableHead>
+            <TableRow>
+              <TableCell>ABN</TableCell>
+              <TableCell />
+              <TableCell width={500}>Name</TableCell>
+              <TableCell width={240}>Type</TableCell>
+              <TableCell width={200}>Location</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {isLoading && (
+              <StyledTableRow noCursor noHover noBorderBottom>
+                <TableCell colSpan={5}>
+                  <Stack flexDirection={'row'} justifyContent={'center'}>
+                    <CircularProgress />
+                  </Stack>
+                </TableCell>
+              </StyledTableRow>
+            )}
+            {!isLoading &&
+              (nameResults.length > 0 ? (
+                nameResults.map((result, index) => (
                   <TableRow
                     hover
                     tabIndex={-1}
                     key={index}
-                    selected={selected === result.abn}
+                    selected={selected === result.id}
                     sx={{ cursor: 'pointer' }}
                     onClick={() => onSelect(result.abn)}
                   >
@@ -76,23 +94,28 @@ export const AbnLookupTable = ({ nameResults, selected, onSelect }: AbnLookupTab
                       {result.state} {result.postcode}
                     </TableCell>
                   </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        ) : (
-          <Box sx={{ width: '100%', textAlign: 'center', p: '20px' }}>No Results Found</Box>
-        )}
+                ))
+              ) : (
+                <StyledTableRow noHover noCursor>
+                  <TableCell colSpan={5} sx={{ textAlign: 'center', p: '20px' }}>
+                    No Results Found
+                  </TableCell>
+                </StyledTableRow>
+              ))}
+          </TableBody>
+        </Table>
       </TableContainer>
-      <TablePagination
-        rowsPerPageOptions={AbnPageOptions}
-        component="div"
-        count={nameResults.length}
-        rowsPerPage={rowsPerPage}
-        page={page}
-        onPageChange={(_, newPage) => setPage(newPage)}
-        onRowsPerPageChange={handleChangeRowsPerPage}
-      />
+      {!isLoading && (
+        <TablePagination
+          rowsPerPageOptions={AbnPageOptions}
+          component="div"
+          count={total}
+          rowsPerPage={rowsPerPage}
+          page={page}
+          onPageChange={(_, newPage) => onPageChange(newPage)}
+          onRowsPerPageChange={(e) => onRowsPerPageChange(Number(e.target.value))}
+        />
+      )}
     </Box>
   );
 };

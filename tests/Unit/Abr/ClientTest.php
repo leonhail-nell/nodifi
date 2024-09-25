@@ -29,7 +29,12 @@ class ClientTest extends AbrTestCase
             SearchByName::class => MockResponse::fixture('abr/name-search-nodifi'),
         ]);
 
-        $response = $this->client->searchByName('nodifi');
+        $response = $this->client->searchByName(
+            searchTerm: 'nodifi',
+            activeAbn: false,
+            state: null,
+            postcode: ''
+        );
 
         $this->assertMatchesSnapshot($response);
     }

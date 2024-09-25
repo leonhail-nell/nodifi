@@ -1,11 +1,9 @@
-import { ActiveFilter, BaseDrawer, SearchField } from '@/components';
-import { DefaultFilter, FilterEnumsAuStateFilter, Modal, filterEnumsAbrEntityStatusFilter } from '@/constants';
+import { AbnLookupFilters, BaseDrawer, FilterType, SearchField } from '@/components';
+import { AbnDefaultRowPage, DefaultAbnLookupFilter, Modal } from '@/constants';
 import { useAbnNameSearch, useAbnSearch, useModal } from '@/hooks';
-import { Filter } from '@/types';
 import { ParseNameSearchResultsInterface, abnEntityDetails, parseAbnNameSearchResults } from '@/utils';
 import { LoadingButton } from '@mui/lab';
 import { Stack, Typography } from '@mui/material';
-import { isEmpty } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import { AbnLookupDrawerTable } from './AbnLookupDrawerTable.component';
 
@@ -17,62 +15,25 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
   const [, close, isOpen] = useModal(Modal.SearchAbnDrawer);
   const [search, setSearch] = useState('');
   const [querySearchTerm, setQuerySearchTerm] = useState('');
-  const [filter, setFilter] = useState<Filter>(DefaultFilter);
   const [ABNNumber, setAbnNumber] = useState<string>();
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(AbnDefaultRowPage);
+  const [filters, setFilters] = useState<FilterType>(DefaultAbnLookupFilter);
   const { data: abnSearchDetails, isFetching: abnSearchDetailsIsFetching } = useAbnSearch(ABNNumber);
-  const { data: abnNameSearchDetails, isFetching: abnNameSearchDetailsIsFetching } = useAbnNameSearch(querySearchTerm);
+  const { data: paginatedResponse, isFetching: abnNameSearchDetailsIsFetching } = useAbnNameSearch(
+    page,
+    rowsPerPage,
+    querySearchTerm,
+    filters
+  );
 
   const handleClose = useCallback(() => {
     close();
   }, [close]);
 
-  const handleClear = useCallback(() => {
-    setAbnNumber(undefined);
-    setFilter((prevFilter) => ({
-      ...prevFilter,
-      ...DefaultFilter,
-    }));
-  }, [setFilter]);
-
-  const handleChangeFilter = useCallback(
-    (data: Filter) => {
-      setAbnNumber(undefined);
-      setFilter((prevFilter) => ({
-        ...prevFilter,
-        ...data,
-      }));
-    },
-    [setFilter]
-  );
-
-  const filterByStatus = useCallback(
-    (item: ParseNameSearchResultsInterface): boolean => {
-      if (filter.status.value === filterEnumsAbrEntityStatusFilter.Active) {
-        return item.status.includes(filter.status.value) && !item.type.includes('Business Name (Historical)');
-      }
-      return true;
-    },
-    [filter]
-  );
-
-  const filterByState = useCallback(
-    (item: ParseNameSearchResultsInterface): boolean =>
-      filter.state.value === FilterEnumsAuStateFilter.All ? true : item.state.includes(filter.state.value),
-    [filter]
-  );
-
-  const filterByPostcode = useCallback(
-    (item: ParseNameSearchResultsInterface): boolean =>
-      isEmpty(filter.postcode.value) ? true : item.postcode.includes(filter.postcode.value.toString()),
-    [filter]
-  );
-
   const filteredNameResult = useMemo(
-    (): ParseNameSearchResultsInterface[] | undefined =>
-      parseAbnNameSearchResults(abnNameSearchDetails)?.filter(
-        (item: ParseNameSearchResultsInterface) => filterByStatus(item) && filterByState(item) && filterByPostcode(item)
-      ),
-    [abnNameSearchDetails, filterByStatus, filterByState, filterByPostcode]
+    (): ParseNameSearchResultsInterface[] | undefined => parseAbnNameSearchResults(paginatedResponse?.data),
+    [paginatedResponse?.data]
   );
 
   return (
@@ -109,9 +70,14 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
               {filteredNameResult && (
                 <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
                   <Typography variant="small" noWrap>
-                    {filteredNameResult.length} {filteredNameResult.length === 1 ? 'Result' : 'Results'}
+                    {paginatedResponse?.meta?.total ?? 0} {paginatedResponse?.meta?.total === 1 ? 'Result' : 'Results'}
                   </Typography>
-                  <ActiveFilter data={filter} onChange={handleChangeFilter} onClear={handleClear} />
+                  <AbnLookupFilters
+                    filters={filters}
+                    onChange={(data) => {
+                      setFilters(data);
+                    }}
+                  />
                 </Stack>
               )}
               <LoadingButton
@@ -129,6 +95,11 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
           nameResults={filteredNameResult ?? []}
           onSelect={(value) => setAbnNumber(value)}
           selected={ABNNumber}
+          page={page}
+          total={paginatedResponse?.meta?.total ?? 0}
+          rowsPerPage={rowsPerPage}
+          onPageChange={(page) => setPage(page)}
+          onRowsPerPageChange={(rowsPerPage) => setRowsPerPage(rowsPerPage)}
         />
       </Stack>
     </BaseDrawer>

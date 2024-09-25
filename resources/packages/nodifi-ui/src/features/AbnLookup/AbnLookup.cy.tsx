@@ -16,7 +16,7 @@ describe('AbnLookupFeature', () => {
   before(() => {
     cy.mockEndpoint([
       http.get('http://localhost/abr/search/name', () => {
-        return HttpResponse.json(SearchResultsDataFactory.createMany(20));
+        return HttpResponse.json(SearchResultsDataFactory.createManyPaginated(20, 0, 25, new URL('http://localhost/')));
       }),
       http.get('http://localhost/abr/search/abn', () => {
         return HttpResponse.json(BusinessEntityDataFactory.createMany(1));

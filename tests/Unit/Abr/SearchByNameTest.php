@@ -24,7 +24,12 @@ class SearchByNameTest extends AbrTestCase
             SearchByName::class => MockResponse::fixture('abr/name-search-nodifi'),
         ]);
 
-        $response = $this->client->searchByName('nodifi');
+        $response = $this->client->searchByName(
+            searchTerm: 'nodifi',
+            activeAbn: false,
+            state: null,
+            postcode: ''
+        );
 
         tap($response->results[0], function (SearchResult $entity) {
             $this->assertCount(1, $entity->ABN);
@@ -58,7 +63,12 @@ class SearchByNameTest extends AbrTestCase
             SearchByName::class => MockResponse::fixture('abr/abn-search-dyrynda'),
         ]);
 
-        $response = $this->client->searchByName('Michael Dyrynda');
+        $response = $this->client->searchByName(
+            searchTerm: 'Michael Dyrynda',
+            activeAbn: false,
+            state: null,
+            postcode: ''
+        );
 
         tap($response->results[0], function (SearchResult $entity) {
             $this->assertCount(1, $entity->ABN);
