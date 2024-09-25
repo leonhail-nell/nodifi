@@ -12,23 +12,23 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class BusinessChildrenData extends Data
 {
     public function __construct(
-        /** @var \App\Enablement\Data\Responses\PartnerTrusteeData[] $partners */
+        /** @var \App\Enablement\Data\Responses\BusinessPartData[] $partners */
         public array $partners,
-        /** @var \App\Enablement\Data\Responses\PartnerTrusteeData[] $trustees */
+        /** @var \App\Enablement\Data\Responses\BusinessPartData[] $trustees */
         public array $trustees,
-        /** @var \App\Enablement\Data\Responses\DirectorBeneficialOwnerData[] $beneficialOwners */
+        /** @var \App\Enablement\Data\Responses\BusinessPartData[] $beneficialOwners */
         public array $beneficialOwners,
-        /** @var \App\Enablement\Data\Responses\DirectorBeneficialOwnerData[] $directors */
+        /** @var \App\Enablement\Data\Responses\BusinessPartData[] $directors */
         public array $directors,
     ) {}
 
     public static function fromBusiness(Business $business): self
     {
         return new self(
-            partners: $business->partners->map(PartnerTrusteeData::fromPart(...))->all(),
-            trustees: $business->trustees->map(PartnerTrusteeData::fromPart(...))->all(),
-            beneficialOwners: $business->beneficiaries->map(DirectorBeneficialOwnerData::fromPart(...))->all(),
-            directors: $business->directors->map(DirectorBeneficialOwnerData::fromPart(...))->all(),
+            partners: $business->partners->map(BusinessPartData::fromPart(...))->all(),
+            trustees: $business->trustees->map(BusinessPartData::fromPart(...))->all(),
+            beneficialOwners: $business->beneficiaries->map(BusinessPartData::fromPart(...))->all(),
+            directors: $business->directors->map(BusinessPartData::fromPart(...))->all(),
         );
     }
 }

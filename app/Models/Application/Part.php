@@ -144,4 +144,9 @@ class Part extends Model
     {
         return $this->kind_type === PartKind::director();
     }
+
+    public function isBeneficiary(): bool
+    {
+        return $this->kind_type === PartKind::beneficialOwner();
+    }
 }

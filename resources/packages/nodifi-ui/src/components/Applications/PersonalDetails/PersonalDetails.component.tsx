@@ -17,7 +17,10 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
         <KeyValue keyText={'Mobile Number'} valueText={formatPhoneWithPattern(personalDetails.mobileNumber)} />
         <KeyValue keyText={'Other Phone'} valueText={formatPhoneWithPattern(personalDetails.otherPhone)} />
         <KeyValue keyText={'Email'} valueText={personalDetails.email} />
-        <KeyValue keyText={'Date of Birth'} valueText={format(personalDetails.dateOfBirth ?? '', 'dd/MM/yyyy')} />
+        <KeyValue
+          keyText={'Date of Birth'}
+          valueText={personalDetails.dateOfBirth && format(personalDetails.dateOfBirth, 'dd/MM/yyyy')}
+        />
         <KeyValue keyText={'Gender'} valueText={personalDetails.gender} />
         <KeyValue keyText={'Marital Status'} valueText={personalDetails.maritalStatus} />
         <KeyValue keyText={'Dependants'} valueText={personalDetails.dependants?.numberOfDependants} />
@@ -31,7 +34,9 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
         <KeyValue keyText={'Visa Number'} valueText={citizenshipInformation.visaType} />
         <KeyValue
           keyText={'Visa Expiry'}
-          valueText={format(citizenshipInformation.visaExpiryDate ?? '', 'dd/MM/yyyy')}
+          valueText={
+            citizenshipInformation.visaExpiryDate && format(citizenshipInformation.visaExpiryDate, 'dd/MM/yyyy')
+          }
         />
       </LayoutGrid>
 
@@ -42,7 +47,9 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
           <KeyValue keyText={'Licence Number'} valueText={idInformation.driversLicence.licenceNumber} />
           <KeyValue
             keyText={'Expiry'}
-            valueText={format(idInformation.driversLicence.expiryDate ?? '', 'dd/MM/yyyy')}
+            valueText={
+              idInformation.driversLicence.expiryDate && format(idInformation.driversLicence.expiryDate, 'dd/MM/yyyy')
+            }
           />
           <KeyValue keyText={'Issuing State'} valueText={idInformation.driversLicence.state} />
           <KeyValue keyText={'Card Number'} valueText={idInformation.driversLicence.cardNumber} />
@@ -54,7 +61,10 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
         <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
           <KeyValue keyText={'Medicare Number'} valueText={idInformation.medicare.number} />
           <KeyValue keyText={'Position on Card'} valueText={idInformation.medicare.cardPosition} />
-          <KeyValue keyText={'Expiry'} valueText={format(idInformation.medicare.expiryDate ?? '', 'dd/MM/yyyy')} />
+          <KeyValue
+            keyText={'Expiry'}
+            valueText={idInformation.medicare.expiryDate && format(idInformation.medicare.expiryDate, 'dd/MM/yyyy')}
+          />
           <KeyValue keyText={'Card Colour'} valueText={idInformation.medicare.cardType} />
         </LayoutGrid>
       </Stack>
@@ -64,8 +74,14 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
         <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
           <KeyValue keyText={'Passport Number'} valueText={idInformation.passport.number} />
           <KeyValue keyText={'Country of Issue'} valueText={idInformation.passport.countryOfIssue} />
-          <KeyValue keyText={'Issue Date'} valueText={format(idInformation.passport.issueDate ?? '', 'dd/MM/yyyy')} />
-          <KeyValue keyText={'Expiry Date'} valueText={format(idInformation.passport.expiryDate ?? '', 'dd/MM/yyyy')} />
+          <KeyValue
+            keyText={'Issue Date'}
+            valueText={idInformation.passport.issueDate && format(idInformation.passport.issueDate, 'dd/MM/yyyy')}
+          />
+          <KeyValue
+            keyText={'Expiry Date'}
+            valueText={idInformation.passport.expiryDate && format(idInformation.passport.expiryDate, 'dd/MM/yyyy')}
+          />
         </LayoutGrid>
       </Stack>
 
@@ -86,13 +102,13 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
         {creditInformation.bankruptcyDeclaredDate && (
           <KeyValue
             keyText={'Date Declared'}
-            valueText={format(creditInformation.bankruptcyDeclaredDate ?? '', 'dd/MM/yyyy')}
+            valueText={format(creditInformation.bankruptcyDeclaredDate, 'dd/MM/yyyy')}
           />
         )}
         {creditInformation.bankruptcyDischargedDate && (
           <KeyValue
             keyText={'Date Discharged'}
-            valueText={format(creditInformation.bankruptcyDischargedDate ?? '', 'dd/MM/yyyy')}
+            valueText={format(creditInformation.bankruptcyDischargedDate, 'dd/MM/yyyy')}
           />
         )}
       </LayoutGrid>

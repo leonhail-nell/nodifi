@@ -2,6 +2,8 @@ export * from './useAddSecurity';
 export * from './useChangeApplicationStatus';
 export * from './useChangeApplicationType';
 export * from './useDeleteSecurity';
+export * from './useGetIndividualBusinessDetails';
+export * from './useGetIndividualPersonDetails';
 export * from './useGetLenderFlow';
 export * from './useGetLoanSpecificDetails';
 export * from './useGetSecurities';

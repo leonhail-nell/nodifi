@@ -1,4 +1,4 @@
-import { AssetsAndLiabilitiesTableCategory, StyledTableRow } from '@/components';
+import { AssetsAndLiabilitiesTableCategory, KeyValue, StyledTableRow } from '@/components';
 import { AssetsAndLiabilitiesTableColumnConfig, AssetsAndLiabilitiesTableSections } from '@/constants';
 import { UnfoldMore } from '@mui/icons-material';
 import {
@@ -16,10 +16,15 @@ import { useCallback, useMemo, useState } from 'react';
 
 type AssetsAndLiabilitiesTableProps = {
   data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData;
-  onClickRow: (id: string, kindId: string) => void;
+  onClickRow?: (id: string, kindId: string) => void;
+  showHeaderTotals?: boolean;
 };
 
-export const AssetsAndLiabilitiesTable = ({ data, onClickRow }: AssetsAndLiabilitiesTableProps) => {
+export const AssetsAndLiabilitiesTable = ({
+  data,
+  onClickRow = () => {},
+  showHeaderTotals = false,
+}: AssetsAndLiabilitiesTableProps) => {
   const sections = useMemo(
     () => [
       { name: AssetsAndLiabilitiesTableSections.Property, data: data.property },
@@ -62,7 +67,15 @@ export const AssetsAndLiabilitiesTable = ({ data, onClickRow }: AssetsAndLiabili
 
   return (
     <Stack spacing={1} flex={1} marginTop={1}>
-      <Stack spacing={1} direction={'row'} justifyContent={'flex-end'}>
+      <Stack spacing={1} direction={'row'} justifyContent={showHeaderTotals ? 'space-between' : 'flex-end'}>
+        {showHeaderTotals && (
+          <Stack direction={'row'} spacing={6}>
+            <KeyValue keyText={'Assets'} valueText={data.totals.assetValue.currency} />
+            <KeyValue keyText={'Borrowed'} valueText={data.totals.borrowed.currency} />
+            <KeyValue keyText={'Owning'} valueText={data.totals.owing.currency} />
+            <KeyValue keyText={'Monthly Expenses'} valueText={data.totals.monthlyExpense.currency} />
+          </Stack>
+        )}
         <Button variant={'text'} startIcon={<UnfoldMore />} onClick={handleExpandCollapse}>
           {allExpanded ? 'Collapse All' : 'Expand All'}
         </Button>

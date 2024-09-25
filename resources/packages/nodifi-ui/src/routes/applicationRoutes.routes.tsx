@@ -8,6 +8,7 @@ import {
   EditApplicationQuote,
   EditSecurity,
   Entities,
+  IndividualNode,
   LoanDetails,
   NewApplicationQuote,
   Quotes,
@@ -91,7 +92,21 @@ export const applicationRoutes = (): RouteObject[] => [
           },
           {
             path: 'entities',
-            element: <Entities />,
+            children: [
+              {
+                index: true,
+                element: <Entities />,
+              },
+              {
+                path: ':node',
+                children: [
+                  {
+                    path: 'details',
+                    element: <IndividualNode />,
+                  },
+                ],
+              },
+            ],
           },
         ],
       },
