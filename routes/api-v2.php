@@ -335,6 +335,7 @@ Route::middleware([
             });
 
             Route::prefix('{application:guid}/enablement')->name('enablement.')->group(function () {
+                Route::get('application-details', Enablement\GetApplicationDetailsController::class)->name('application-details');
                 Route::get('application-type', Enablement\GetApplicationTypeController::class)->name('application-type');
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
                 Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');

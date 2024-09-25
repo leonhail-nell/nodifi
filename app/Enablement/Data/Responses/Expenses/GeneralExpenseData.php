@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Data\Responses\Expenses;
 
 use App\Data\Data;
+use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
@@ -39,6 +40,27 @@ class GeneralExpenseData extends Data
          * @var Collection<string, \App\Nodifi\Money\Money> $livingExpenses
          */
         $livingExpenses = $person->expenses->first()?->livingExpenses
+            ->keyBy('type.value')
+            ->map->monthly_amount;
+
+        return new self(
+            propertyExpenses: PropertyExpenseData::fromLivingExpenses($livingExpenses),
+            utilityExpenses: UtilityExpenseData::fromLivingExpenses($livingExpenses),
+            insuranceExpenses: InsuranceExpenseData::fromLivingExpenses($livingExpenses),
+            educationExpenses: EducationExpenseData::fromLivingExpenses($livingExpenses),
+            vehicleExpenses: VehicleExpenseData::fromLivingExpenses($livingExpenses),
+            otherLivingExpenses: OtherLivingExpenseData::fromLivingExpenses($livingExpenses),
+        );
+    }
+
+    public static function fromApplication(Application $application): self
+    {
+        $expense = $application->expenses->first->isLivingExpense();
+
+        /**
+         * @var Collection<string, \App\Nodifi\Money\Money> $livingExpenses
+         */
+        $livingExpenses = $expense?->livingExpenses
             ->keyBy('type.value')
             ->map->monthly_amount;
 
