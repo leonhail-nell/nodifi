@@ -90,6 +90,7 @@ class BidPDFController extends Controller
             ->setOption('margin-bottom', 0)
             ->setOption('dpi', 96)
             ->setOption('disable-smart-shrinking', true)
+            ->setOption('enable-local-file-access', true)
             ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
 
         Storage::put($filepath, $pdf->output());
