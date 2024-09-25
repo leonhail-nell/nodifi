@@ -12,7 +12,6 @@ use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use Omniphx\Forrest\Client;
-use Omniphx\Forrest\Exceptions\MissingTokenException;
 
 class SalesforceServiceProvider extends ServiceProvider
 {
@@ -24,33 +23,19 @@ class SalesforceServiceProvider extends ServiceProvider
         $this->app->singleton('salesforce', fn () => new Salesforce());
 
         $this->app->bind('forrest.levin', function (Application $app) {
-            config()->set('forrest.storage.path', 'forrest_levin_');
-
             /** @var \Omniphx\Forrest\Client $forrest */
             $forrest = $app->make('forrest');
             $forrest->setCredentials($app['config']->get('forrest.credentials'));
-
-            try {
-                $forrest->getToken();
-            } catch (MissingTokenException) {
-                $forrest->authenticate(null);
-            }
+            $forrest->authenticate(null);
 
             return $forrest;
         });
 
         $this->app->bind('forrest.nodificrm', function (Application $app) {
-            config()->set('forrest.storage.path', 'forrest_nodificrm_');
-
             /** @var \Omniphx\Forrest\Client $forrest */
             $forrest = $app->make('forrest');
             $forrest->setCredentials($app['config']->get('forrest.nodificrm_credentials'));
-
-            try {
-                $forrest->getToken();
-            } catch (MissingTokenException) {
-                $forrest->authenticate(null);
-            }
+            $forrest->authenticate(null);
 
             return $forrest;
         });
