@@ -4,6 +4,7 @@ import {
   ChangeApplicationStatusDialog,
   ChangeApplicationTypeDialog,
   PageTitle,
+  SendPrivacyPolicyAndCreditGuideDialog,
 } from '@/components';
 import { Modal } from '@/constants';
 import { useApplication, useGetLenderFlow, useModal, usePrintApplication, useSubmitToLender } from '@/hooks';
@@ -29,6 +30,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
+  const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
 
   const handleOpenMenu = useCallback((e: MouseEvent<HTMLElement>) => {
     e.stopPropagation();
@@ -101,6 +103,14 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     [openChangeApplicationType, handleClose]
   );
 
+  const handleSendPrivacyAndCreditGuide = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openPrivacyPolicyAndCreditGuide();
+      handleClose(e);
+    },
+    [openPrivacyPolicyAndCreditGuide, handleClose]
+  );
+
   const applicationActionsMap = useMemo(
     () => [
       {
@@ -170,6 +180,12 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             </ListItemIcon>
             <ListItemText>Send Documents</ListItemText>
           </MenuItem>
+          <MenuItem onClick={handleSendPrivacyAndCreditGuide}>
+            <ListItemIcon>
+              <DescriptionOutlined />
+            </ListItemIcon>
+            <ListItemText>{applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q'}</ListItemText>
+          </MenuItem>
           <MenuItem onClick={handlePrintApplication} divider>
             <ListItemIcon>
               {isGeneratingPdf ? <CircularProgress size={20} sx={{ ml: 0.2 }} /> : <PrintOutlined />}
@@ -186,6 +202,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       </Stack>
       <ChangeApplicationTypeDialog open={isChangeApplicationTypeOpen} />
       <ChangeApplicationStatusDialog />
+      <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />
     </Stack>
   );
 };

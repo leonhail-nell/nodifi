@@ -12,6 +12,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class PrivacyPolicyRecipientData extends Data
 {
     public function __construct(
+        public string $id,
         public string $name,
         public ?string $firstName,
         public ?string $lastName,
@@ -22,7 +23,8 @@ class PrivacyPolicyRecipientData extends Data
     public static function fromPerson(Person $person): self
     {
         return new self(
-            name: $person->name,
+            id: $person->id,
+            name: $person->display_name,
             firstName: $person->first_name,
             lastName: $person->last_name,
             email: $person->email,
