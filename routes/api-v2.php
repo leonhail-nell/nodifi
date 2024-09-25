@@ -337,6 +337,7 @@ Route::middleware([
             Route::prefix('{application:guid}/enablement')->name('enablement.')->group(function () {
                 Route::get('application-details', Enablement\GetApplicationDetailsController::class)->name('application-details');
                 Route::get('application-type', Enablement\GetApplicationTypeController::class)->name('application-type');
+                Route::get('privacy-recipients', Enablement\GetPrivacyPolicyRecipientsController::class)->name('privacy-recipients');
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
                 Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');
                 Route::get('individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
@@ -346,6 +347,7 @@ Route::middleware([
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
+                Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
 
                 Route::prefix('business-entities')->name('business-entities.')->group(function () {
                     Route::get('/', Enablement\BusinessEntities\GetRoleTreeController::class)->name('index');

@@ -504,6 +504,56 @@ it('resolves a display name', function (array $attributes, string $displayName) 
     ],
 ]);
 
+it('returns ', function (array $attributes, bool $expected) {
+    expect(Person::factory()->make($attributes)->hasPersonalDetails())->toBe($expected);
+})->with([
+    'no first name' => [
+        'attributes' => [
+            'first_name' => null,
+            'last_name' => 'Smith',
+            'mobile_phone' => '0411111111',
+            'email' => 'test@smith.com',
+        ],
+        'expected' => false,
+    ],
+    'no last name' => [
+        'attributes' => [
+            'first_name' => 'John',
+            'last_name' => null,
+            'mobile_phone' => '0411111111',
+            'email' => 'test@smith.com',
+        ],
+        'expected' => false,
+    ],
+    'no mobile number' => [
+        'attributes' => [
+            'first_name' => 'John',
+            'last_name' => 'Smith',
+            'mobile_phone' => null,
+            'email' => 'test@smith.com',
+        ],
+        'expected' => false,
+    ],
+    'no email' => [
+        'attributes' => [
+            'first_name' => 'John',
+            'last_name' => 'Smith',
+            'mobile_phone' => '0411111111',
+            'email' => null,
+        ],
+        'expected' => false,
+    ],
+    'all details' => [
+        'attributes' => [
+            'first_name' => 'John',
+            'last_name' => 'Smith',
+            'mobile_phone' => '0411111111',
+            'email' => 'test@smith.com',
+        ],
+        'expected' => true,
+    ],
+]);
+
 it('computes total employment history', function (callable $employments, CarbonInterval $expected) {
     Date::setTestNow('2020-01-01');
 

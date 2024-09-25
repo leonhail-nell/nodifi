@@ -564,6 +564,14 @@ class Person extends Model implements FamResource, Nameable
         return $this->liabilities->filter->isUnsecuredPersonalLoan()->isNotEmpty();
     }
 
+    public function hasPersonalDetails(): bool
+    {
+        return filled($this->first_name)
+            && filled($this->last_name)
+            && filled($this->mobile_phone)
+            && filled($this->email);
+    }
+
     public function isSpouse(): bool
     {
         return $this->isNonPrimaryApplicant() && in_array($this->marital_status, [
