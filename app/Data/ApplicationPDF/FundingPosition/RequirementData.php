@@ -26,7 +26,7 @@ class RequirementData extends Data
 
         return new self(
             saleType: SaleType::tryFrom($loan?->sale_type),
-            purchasePrice: Money::makeWhen($loan?->sum_purchase_price)?->toDollars(),
+            purchasePrice: Money::makeWhen($purchases?->sum->purchase_price)?->toDollars(),
             deposit: Money::makeWhen($purchases?->sum->cash_deposit)?->toDollars(),
             tradeInAmount: Money::makeWhen($purchases?->sum->trade_in_amount)?->toDollars(),
             payoutAmount: Money::makeWhen($purchases?->sum->payout_amount)?->toDollars(),

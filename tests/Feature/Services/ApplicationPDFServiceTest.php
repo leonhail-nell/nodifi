@@ -260,7 +260,7 @@ it('correctly display funding requirements', function () {
 
     expect($result)
         ->saleType->value->toBe('Dealer')
-        ->purchasePrice->toBe('$23,000.00')
+        ->purchasePrice->toBe('$35,000.00')
         ->deposit->toBe('$10,000.00')
         ->tradeInAmount->toBe('$15,000.00')
         ->payoutAmount->toBe('$10,000.00')
