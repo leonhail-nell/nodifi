@@ -59,10 +59,6 @@ export const applicationRoutes = (): RouteObject[] => [
                 index: true,
                 element: <LoanDetails />,
               },
-              {
-                path: 'loan-calculator',
-                element: <AmortisationCalculator pageHeaderProps={{ mt: 2 }} disableGutters={true} />,
-              },
             ],
           },
           {
@@ -109,6 +105,10 @@ export const applicationRoutes = (): RouteObject[] => [
             ],
           },
         ],
+      },
+      {
+        path: 'loan-calculator',
+        element: <AmortisationCalculator />,
       },
       {
         path: 'securities',

@@ -23,7 +23,12 @@ export const LoanDetails = () => {
           Loan Details
         </Button>
 
-        <Button variant={'light'} color={'info'} startIcon={<Calculate />} onClick={() => navigate('loan-calculator')}>
+        <Button
+          variant={'light'}
+          color={'info'}
+          startIcon={<Calculate />}
+          onClick={() => navigate('../loan-calculator')}
+        >
           Loan Calculator
         </Button>
       </Stack>
