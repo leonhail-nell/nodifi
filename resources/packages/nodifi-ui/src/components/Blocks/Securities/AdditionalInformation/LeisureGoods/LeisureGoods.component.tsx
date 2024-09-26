@@ -167,6 +167,11 @@ export const LeisureGoods = (props: { kind?: string }) => {
           NodifiEnumKindsPurchase.CamperTrailer,
           NodifiEnumKindsPurchase.Caravan,
           NodifiEnumKindsPurchase.HorseFloat,
+          NodifiEnumKindsPurchase.Jetski,
+          NodifiEnumKindsPurchase.LightTrailer,
+          NodifiEnumKindsPurchase.MotorbikeRoadRegistered,
+          NodifiEnumKindsPurchase.Motorhome,
+          NodifiEnumKindsPurchase.TrailBikeUnregistered,
         ],
         kind
       ) && (

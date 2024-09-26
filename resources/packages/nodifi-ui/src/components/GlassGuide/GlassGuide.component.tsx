@@ -58,23 +58,20 @@ export const GlassGuide = ({ onSelected, onChangeKilometers }: GlassGuideProps) 
     setVariant(null);
   }, []);
 
-  const handleSelectVehicle = useCallback(
-    (item: App.Data.GlassGuide.AutoDetailsData) => {
-      if (onSelected) {
-        onSelected(vehicleSpecification.data);
-      }
-
-      setSelectedVehicle(item);
-      setActualKilometers(String(item.calculatedKilometers));
-    },
-    [onSelected, vehicleSpecification]
-  );
+  const handleSelectVehicle = useCallback((item: App.Data.GlassGuide.AutoDetailsData) => {
+    setSelectedVehicle(item);
+    setActualKilometers(String(item.calculatedKilometers));
+  }, []);
 
   useEffect(() => {
     if (onChangeKilometers) {
       onChangeKilometers(maskitoParseNumber(actualKilometers) ?? 0);
     }
   }, [actualKilometers, onChangeKilometers]);
+
+  useEffect(() => {
+    onSelected?.(vehicleSpecification.data);
+  }, [onSelected, vehicleSpecification.data]);
 
   return (
     <LayoutGrid spacing={4} breakPoints={{ xs: 12, md: 6 }}>

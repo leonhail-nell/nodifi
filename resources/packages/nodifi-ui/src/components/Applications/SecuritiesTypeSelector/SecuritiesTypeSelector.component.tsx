@@ -1,12 +1,13 @@
 import { AccordionSelector, AccordionSelectorItem } from '@/components';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
+import { t } from 'i18next';
 import { SecuritiesTypeSelectorProps, TypeSelectorValue } from './SecuritiesTypeSelector.types';
 
 export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorProps) => {
   const securityTypes = [
     {
       id: NodifiEnumKindsPurchase.Purchase,
-      label: 'Motor Vehicle',
+      label: t(`kinds:${NodifiEnumKindsPurchase.MotorVehicle}`),
       value: {
         kind: NodifiEnumKindsPurchase.MotorVehicle,
         parentKind: NodifiEnumKindsPurchase.Purchase,
@@ -14,11 +15,11 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
     },
     {
       id: NodifiEnumKindsPurchase.LeisureGoods,
-      label: 'Leisure Goods',
+      label: t(`kinds:${NodifiEnumKindsPurchase.LeisureGoods}`),
       children: [
         {
           id: NodifiEnumKindsPurchase.BoatMoared,
-          label: 'Boat Moored',
+          label: t(`kinds:${NodifiEnumKindsPurchase.BoatMoared}`),
           value: {
             kind: NodifiEnumKindsPurchase.BoatMoared,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -26,7 +27,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.Jetski,
-          label: 'Jetski',
+          label: t(`kinds:${NodifiEnumKindsPurchase.Jetski}`),
           value: {
             kind: NodifiEnumKindsPurchase.Jetski,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -34,7 +35,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.CamperTrailer,
-          label: 'Camper Trailer',
+          label: t(`kinds:${NodifiEnumKindsPurchase.CamperTrailer}`),
           value: {
             kind: NodifiEnumKindsPurchase.CamperTrailer,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -42,7 +43,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.HorseFloat,
-          label: 'Horse Float',
+          label: t(`kinds:${NodifiEnumKindsPurchase.HorseFloat}`),
           value: {
             kind: NodifiEnumKindsPurchase.HorseFloat,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -50,7 +51,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.LightTrailer,
-          label: 'Light Trailer',
+          label: t(`kinds:${NodifiEnumKindsPurchase.LightTrailer}`),
           value: {
             kind: NodifiEnumKindsPurchase.LightTrailer,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -58,7 +59,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.Caravan,
-          label: 'Caravan',
+          label: t(`kinds:${NodifiEnumKindsPurchase.Caravan}`),
           value: {
             kind: NodifiEnumKindsPurchase.Caravan,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -66,7 +67,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.MotorbikeRoadRegistered,
-          label: 'Motorbike (Road Registered)',
+          label: t(`kinds:${NodifiEnumKindsPurchase.MotorbikeRoadRegistered}`),
           value: {
             kind: NodifiEnumKindsPurchase.MotorbikeRoadRegistered,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -74,7 +75,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.Motorhome,
-          label: 'Motor Home',
+          label: t(`kinds:${NodifiEnumKindsPurchase.Motorhome}`),
           value: {
             kind: NodifiEnumKindsPurchase.Motorhome,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -82,7 +83,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.TrailBikeUnregistered,
-          label: 'Trail Bike (Unregistered)',
+          label: t(`kinds:${NodifiEnumKindsPurchase.TrailBikeUnregistered}`),
           value: {
             kind: NodifiEnumKindsPurchase.TrailBikeUnregistered,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -90,7 +91,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.MarineEngine,
-          label: 'Marine Engine',
+          label: t(`kinds:${NodifiEnumKindsPurchase.MarineEngine}`),
           value: {
             kind: NodifiEnumKindsPurchase.MarineEngine,
             parentKind: NodifiEnumKindsPurchase.LeisureGoods,
@@ -100,7 +101,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
     },
     {
       id: '9-21',
-      label: 'Agricultural Machinery',
+      label: t(`kinds:${NodifiEnumKindsPurchase.AgriculturalMachinery}`),
       value: {
         kind: NodifiEnumKindsPurchase.AgriculturalMachinery,
         parentKind: '9-21',
@@ -108,11 +109,11 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
     },
     {
       id: NodifiEnumKindsPurchase.HeavyVehicles,
-      label: 'Heavy Vehicles',
+      label: t(`kinds:${NodifiEnumKindsPurchase.HeavyVehicles}`),
       children: [
         {
           id: NodifiEnumKindsPurchase.Bus,
-          label: 'Bus',
+          label: t(`kinds:${NodifiEnumKindsPurchase.Bus}`),
           value: {
             kind: NodifiEnumKindsPurchase.Bus,
             parentKind: NodifiEnumKindsPurchase.HeavyVehicles,
@@ -120,7 +121,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.PrimeMover,
-          label: 'Prime Mover',
+          label: t(`kinds:${NodifiEnumKindsPurchase.PrimeMover}`),
           value: {
             kind: NodifiEnumKindsPurchase.PrimeMover,
             parentKind: NodifiEnumKindsPurchase.HeavyVehicles,
@@ -128,7 +129,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.TrailerTruck,
-          label: 'Trailer (Truck)',
+          label: t(`kinds:${NodifiEnumKindsPurchase.TrailerTruck}`),
           value: {
             kind: NodifiEnumKindsPurchase.TrailerTruck,
             parentKind: NodifiEnumKindsPurchase.HeavyVehicles,
@@ -136,7 +137,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.Crane,
-          label: 'Crane',
+          label: t(`kinds:${NodifiEnumKindsPurchase.Crane}`),
           value: {
             kind: NodifiEnumKindsPurchase.Crane,
             parentKind: NodifiEnumKindsPurchase.HeavyVehicles,
@@ -144,7 +145,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.RigidTruck45t,
-          label: 'Road Truck (>4.5t)',
+          label: t(`kinds:${NodifiEnumKindsPurchase.RigidTruck45t}`),
           value: {
             kind: NodifiEnumKindsPurchase.RigidTruck45t,
             parentKind: NodifiEnumKindsPurchase.HeavyVehicles,
@@ -154,7 +155,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
     },
     {
       id: '9-23',
-      label: 'Yellow Goods',
+      label: t(`kinds:${NodifiEnumKindsPurchase.YellowGoods}`),
       value: {
         kind: NodifiEnumKindsPurchase.YellowGoods,
         parentKind: '9-23',
@@ -162,11 +163,11 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
     },
     {
       id: NodifiEnumKindsPurchase.OtherEquipment,
-      label: 'Other Equipment',
+      label: t(`kinds:${NodifiEnumKindsPurchase.OtherEquipment}`),
       children: [
         {
           id: NodifiEnumKindsPurchase.ComputerHardware,
-          label: 'Computer Hardware',
+          label: t(`kinds:${NodifiEnumKindsPurchase.ComputerHardware}`),
           value: {
             kind: NodifiEnumKindsPurchase.ComputerHardware,
             parentKind: NodifiEnumKindsPurchase.OtherEquipment,
@@ -174,7 +175,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc,
-          label: 'Material Handling (Fork Lifts etc)',
+          label: t(`kinds:${NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc}`),
           value: {
             kind: NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc,
             parentKind: NodifiEnumKindsPurchase.OtherEquipment,
@@ -182,7 +183,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc,
-          label: 'Office Equipment (Copiers etc)',
+          label: t(`kinds:${NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc}`),
           value: {
             kind: NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc,
             parentKind: NodifiEnumKindsPurchase.OtherEquipment,
@@ -190,7 +191,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.POSSystems,
-          label: 'POS Systems',
+          label: t(`kinds:${NodifiEnumKindsPurchase.POSSystems}`),
           value: {
             kind: NodifiEnumKindsPurchase.POSSystems,
             parentKind: NodifiEnumKindsPurchase.OtherEquipment,
@@ -198,7 +199,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.IndustrialPlantLathesEtc,
-          label: 'Industrial Plant (Lathes etc)',
+          label: t(`kinds:${NodifiEnumKindsPurchase.IndustrialPlantLathesEtc}`),
           value: {
             kind: NodifiEnumKindsPurchase.IndustrialPlantLathesEtc,
             parentKind: NodifiEnumKindsPurchase.OtherEquipment,
@@ -206,7 +207,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.MedicalEquipment,
-          label: 'Medical Equipment',
+          label: t(`kinds:${NodifiEnumKindsPurchase.MedicalEquipment}`),
           value: {
             kind: NodifiEnumKindsPurchase.MedicalEquipment,
             parentKind: NodifiEnumKindsPurchase.OtherEquipment,
@@ -214,7 +215,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.SolarEquipment,
-          label: 'Solar Equipment',
+          label: t(`kinds:${NodifiEnumKindsPurchase.SolarEquipment}`),
           value: {
             kind: NodifiEnumKindsPurchase.SolarEquipment,
             parentKind: NodifiEnumKindsPurchase.OtherEquipment,
@@ -222,7 +223,7 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
         },
         {
           id: NodifiEnumKindsPurchase.OtherNotListed,
-          label: 'Other (Not Listed)',
+          label: t(`kinds:${NodifiEnumKindsPurchase.OtherNotListed}`),
           value: {
             kind: NodifiEnumKindsPurchase.OtherNotListed,
             parentKind: NodifiEnumKindsPurchase.OtherEquipment,
