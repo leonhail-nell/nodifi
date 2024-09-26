@@ -22,6 +22,7 @@ export * from './SecuritiesTypeSelector';
 export * from './SecurityInformation';
 export * from './SendDocumentsDialog';
 export * from './SendDocumentsIndividualDetails';
+export * from './SendFactFindDialog';
 export * from './SendPrivacyPolicyAndCreditGuideDialog';
 export * from './ServicingExpensesDetails';
 export * from './ServicingMonthlyExpenses';

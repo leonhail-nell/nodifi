@@ -89,6 +89,7 @@ export * from './ReferralHubAgreementUpdate.schema';
 export * from './ReferralHubAvailabilityForm.schema';
 export * from './SecuritiesEditForm.schema';
 export * from './SecurityDetails.schema';
+export * from './SendFactFind.schema';
 export * from './ServiceabilityCalculator.schema';
 export * from './StatementOfPosition.schema';
 export * from './StatementOfPositionForm.schema';

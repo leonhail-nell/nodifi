@@ -4,6 +4,7 @@ import {
   ChangeApplicationStatusDialog,
   ChangeApplicationTypeDialog,
   PageTitle,
+  SendFactFindDialog,
   SendPrivacyPolicyAndCreditGuideDialog,
 } from '@/components';
 import { Modal } from '@/constants';
@@ -30,6 +31,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
+  const [openFactFind] = useModal(Modal.SendFactFindDialog);
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
 
   const handleOpenMenu = useCallback((e: MouseEvent<HTMLElement>) => {
@@ -90,17 +92,20 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     [printApplication, handleClose]
   );
 
-  const handleSendDocuments = useCallback(() => {
-    console.log('Handle Send Documents');
-    return;
-  }, []);
-
   const handleChangeApplicationType = useCallback(
     (e: MouseEvent<HTMLElement>) => {
       openChangeApplicationType();
       handleClose(e);
     },
     [openChangeApplicationType, handleClose]
+  );
+
+  const handleSendFactFind = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openFactFind();
+      handleClose(e);
+    },
+    [openFactFind, handleClose]
   );
 
   const handleSendPrivacyAndCreditGuide = useCallback(
@@ -174,11 +179,11 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             },
           }}
         >
-          <MenuItem disabled={isApplicationClosed} onClick={handleSendDocuments}>
+          <MenuItem onClick={handleSendFactFind}>
             <ListItemIcon>
               <DescriptionOutlined />
             </ListItemIcon>
-            <ListItemText>Send Documents</ListItemText>
+            <ListItemText>Send Fact Find</ListItemText>
           </MenuItem>
           <MenuItem onClick={handleSendPrivacyAndCreditGuide}>
             <ListItemIcon>
@@ -202,6 +207,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       </Stack>
       <ChangeApplicationTypeDialog open={isChangeApplicationTypeOpen} />
       <ChangeApplicationStatusDialog />
+      <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />
     </Stack>
   );

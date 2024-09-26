@@ -41,4 +41,5 @@ export const Modal = {
   AmortisationCalculatorRepaymentRounding: 'amortisation-calculator-repayment-rounding-dialog',
   SearchAbnDrawer: 'search-abn-drawer',
   SendPrivacyPolicyAndCreditGuideDialog: 'send-privacy-policy-and-credit-guide-dialog',
+  SendFactFindDialog: 'send-fact-find-dialog',
 } as const;
