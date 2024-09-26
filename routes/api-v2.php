@@ -341,6 +341,7 @@ Route::middleware([
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
                 Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');
                 Route::get('individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
+                Route::post('invite-applicant', Enablement\InviteApplicantController::class)->name('invite-applicant');
                 Route::get('loan-details', Enablement\GetLoanDetailsController::class)->name('loan-details');
                 Route::patch('loan-details', Enablement\UpdateLoanDetailsController::class)->name('loan-details.update');
                 Route::get('servicing-details', Enablement\GetServicingDetailsController::class)->name('servicing-details');
