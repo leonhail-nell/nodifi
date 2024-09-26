@@ -198,7 +198,12 @@ export const NavigationSidebar = () => {
         </Stack>
       )}
 
-      <Link to={ExitApplicationTo(application?.applicationType)} reloadDocument>
+      <Link
+        to={ExitApplicationTo(application.guid, application?.applicationType)}
+        reloadDocument={
+          application.applicationType === NodifiEnumValuesApplicationType.CommercialLending ? true : false
+        }
+      >
         <Stack>
           <Button
             variant="contained"
@@ -212,7 +217,7 @@ export const NavigationSidebar = () => {
               },
             })}
           >
-            <Typography variant="body2">Exit</Typography>
+            <Typography variant="body2">Save & Exit</Typography>
           </Button>
         </Stack>
       </Link>

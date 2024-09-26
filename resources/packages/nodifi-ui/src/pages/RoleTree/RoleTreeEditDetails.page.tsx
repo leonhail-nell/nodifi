@@ -6,13 +6,15 @@ import { useParams } from 'react-router-dom';
 
 export const RoleTreeEditDetails = () => {
   const { application, node: nodeId } = useParams();
-  const node = useNode(application, nodeId, { useErrorBoundary: true });
+  const { data: node, isFetching } = useNode(application, nodeId, { useErrorBoundary: true });
 
-  if (node.isFetching) return <PageLoader isLoading />;
+  if (isFetching) {
+    return <PageLoader isLoading />;
+  }
 
-  return node.data?.entity.kind.id === NodifiEnumKindsPerson.Individual ? (
-    <RoleTreeEditPersonDetailsPage />
+  return node?.entity.kind.id === NodifiEnumKindsPerson.Individual ? (
+    <RoleTreeEditPersonDetailsPage nextButtonProps={{ to: '../..', label: 'Save' }} />
   ) : (
-    <RoleTreeEditBusinessDetails />
+    <RoleTreeEditBusinessDetails nextButtonProps={{ to: '../financial-data' }} />
   );
 };

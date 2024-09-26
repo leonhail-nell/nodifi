@@ -1,7 +1,15 @@
-import { MaskedFieldProps } from '@/components';
-import { TextField } from '@mui/material';
-import { Controller, FieldPath, FieldValues } from 'react-hook-form';
-import { PatternFormat } from 'react-number-format';
+import { TextField, TextFieldProps } from '@mui/material';
+import { Control, Controller, FieldPath, FieldValues } from 'react-hook-form';
+import { PatternFormat, PatternFormatProps } from 'react-number-format';
+
+export interface MaskedFieldProps<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+> extends Omit<PatternFormatProps<TextFieldProps>, 'onChange'> {
+  name: TName;
+  control: Control<TFieldValues>;
+  onChange?: (value: string) => void;
+}
 
 export const MaskedField = <
   TFieldValues extends FieldValues = FieldValues,
@@ -20,9 +28,9 @@ export const MaskedField = <
         <PatternFormat
           customInput={TextField}
           inputRef={ref}
-          onChange={(e) => {
-            setFormState(e.target.value.trim());
-            onChange?.(e);
+          onValueChange={(values) => {
+            setFormState(values.value);
+            onChange?.(values.value);
           }}
           {...field}
           {...rest}

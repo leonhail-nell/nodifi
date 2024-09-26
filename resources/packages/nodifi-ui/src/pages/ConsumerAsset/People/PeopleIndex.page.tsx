@@ -204,25 +204,9 @@ export const PeopleIndex = () => {
   );
 
   const handleUpdate = useCallback(() => {
-    handleSubmit((data) => {
-      updatePerson(
-        {
-          application,
-          person: personId,
-          data: {
-            ...data,
-            idInformation: getIdInformation(),
-          },
-        },
-        {
-          onSuccess: () => navigate('../../income'),
-        }
-      );
-    })();
-  }, [application, getIdInformation, handleSubmit, navigate, personId, updatePerson]);
-
-  const handleUpdateOnNavigation = useCallback(() => {
-    if (!isDirty) return;
+    if (!isDirty) {
+      return;
+    }
 
     handleSubmit((data) => {
       updatePerson({
@@ -294,7 +278,7 @@ export const PeopleIndex = () => {
   return (
     <>
       <PageContent isLoading={person.isFetching}>
-        <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleUpdateOnNavigation} />
+        <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleUpdate} />
 
         <FormProvider {...methods}>
           <Stack spacing={1}>
@@ -344,7 +328,7 @@ export const PeopleIndex = () => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: handleUpdate,
+          onClick: () => navigate('../../income'),
         }}
         tertiaryAction={{
           text: 'Back',

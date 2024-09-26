@@ -8,6 +8,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  UnsavedChangesDialog,
 } from '@/components';
 import { useBusiness, useCreateOrUpdateBusinessIncome, useEntityStructureBusinessIncome, useNode } from '@/hooks';
 import { useNotifications } from '@/providers';
@@ -34,7 +35,10 @@ export const EditBusinessIncome = () => {
   const { addNotification } = useNotifications();
   const { data: business, isLoading } = useBusiness(application, node.data?.entity.id);
   const { data: businessIncome, isSuccess } = useEntityStructureBusinessIncome(application, node.data?.entity.id);
-  const { mutate: createOrUpdateBusinessIncome } = useCreateOrUpdateBusinessIncome();
+  const { mutate: createOrUpdateBusinessIncome } = useCreateOrUpdateBusinessIncome({
+    onSuccess: () => addNotification({ severity: 'success', title: 'Saved business income' }),
+    onError: () => addNotification({ severity: 'error', title: 'Failed to save business income' }),
+  });
   const methods = useForm<EditBusinessIncomeFormSchemaType>({
     resolver: zodResolver(editBusinessIncomeFormSchema),
     defaultValues: {
@@ -47,39 +51,36 @@ export const EditBusinessIncome = () => {
     mode: 'onBlur',
     ...(isSuccess && { values: businessIncome }),
   });
-  const { handleSubmit, control } = methods;
+  const {
+    handleSubmit,
+    control,
+    formState: { isValid, isDirty },
+  } = methods;
 
   const handleSave = useCallback(() => {
-    if (!application) return;
+    if (!application || !isDirty) {
+      return;
+    }
 
     handleSubmit(
       (data) => {
-        createOrUpdateBusinessIncome(
-          {
-            application,
-            business: node.data?.entity.id,
-            data,
-          },
-          {
-            onSuccess: () => navigate('../..'),
-            onError: () => {
-              addNotification({
-                title: 'Failed to update business income',
-                severity: 'error',
-              });
-            },
-          }
-        );
+        createOrUpdateBusinessIncome({
+          application,
+          business: node.data?.entity.id,
+          data,
+        });
       },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [addNotification, application, createOrUpdateBusinessIncome, handleSubmit, navigate, node.data?.entity.id]);
+  }, [application, createOrUpdateBusinessIncome, handleSubmit, isDirty, node.data?.entity.id]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitle title="Add Business Income" subtitle={business?.legalEntityName} />
       </PageHeader>
+
+      <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
 
       <PageContent isLoading={isLoading}>
         <FormProvider {...methods}>
@@ -167,8 +168,12 @@ export const EditBusinessIncome = () => {
 
       <PageActions
         primaryAction={{
-          text: 'Save',
-          onClick: handleSave,
+          text: 'Next',
+          onClick: () => navigate('../assets-and-liabilities'),
+        }}
+        tertiaryAction={{
+          text: 'Back',
+          onClick: () => navigate('../details'),
         }}
       />
     </PageContainer>

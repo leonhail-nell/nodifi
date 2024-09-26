@@ -11,6 +11,7 @@ import {
   EditEmployment,
   EditIncome,
   EntityStructure,
+  EntityStructureEditDetails,
   ExpensesIndexOld,
   IncomeIndex,
   ReferencesBrokerAdd,
@@ -18,7 +19,6 @@ import {
   ReferencesBrokerIndex,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
-  RoleTreeEditDetails,
 } from '@/pages';
 import { NodifiEnumKindsPerson } from '@/types/enums';
 import { Stack } from '@mui/material';
@@ -106,7 +106,7 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                 },
                 {
                   path: 'details',
-                  element: <RoleTreeEditDetails />,
+                  element: <EntityStructureEditDetails nextButtonProps={{ to: '../income' }} />,
                 },
                 {
                   path: 'income',
@@ -204,7 +204,12 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      element: <ExpensesIndexOld backButtonProps={{ to: '../assets-and-liabilities' }} />,
+                      element: (
+                        <ExpensesIndexOld
+                          nextButtonProps={{ to: '../..', label: 'Save' }}
+                          backButtonProps={{ to: '../assets-and-liabilities' }}
+                        />
+                      ),
                     },
                   ],
                 },

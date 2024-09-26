@@ -79,3 +79,8 @@ export type PasswordRequiremetTypes = {
   text: string;
   valid: (inputPassword?: string, confirmPassword?: string) => boolean;
 };
+
+export type ApplicationFormNavigationButtonProps = {
+  label?: string;
+  to: string;
+};

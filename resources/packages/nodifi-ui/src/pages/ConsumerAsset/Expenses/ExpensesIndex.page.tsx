@@ -19,6 +19,7 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { ExpensesSchemaType, expensesSchema } from '@/schemas';
+import { ApplicationFormNavigationButtonProps } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Map } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
@@ -26,14 +27,9 @@ import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
-type ButtonProps = {
-  label?: string;
-  to: string;
-};
-
 type ExpensesIndexProps = {
-  backButtonProps: ButtonProps;
-  nextButtonProps?: ButtonProps;
+  backButtonProps: ApplicationFormNavigationButtonProps;
+  nextButtonProps?: ApplicationFormNavigationButtonProps;
 };
 
 export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesIndexProps) => {

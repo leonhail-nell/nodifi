@@ -200,7 +200,7 @@ export const NodeNavigationItems = (
   }
 };
 
-export const ExitApplicationTo = (type?: TypeOfNodifiEnumValuesApplicationType | null) => {
+export const ExitApplicationTo = (guid: string, type?: TypeOfNodifiEnumValuesApplicationType | null) => {
   switch (type) {
     case NodifiEnumValuesApplicationType.CommercialLending:
       return '/credit-paper';
@@ -214,6 +214,6 @@ export const ExitApplicationTo = (type?: TypeOfNodifiEnumValuesApplicationType |
     case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
     case NodifiEnumValuesApplicationType.CommercialSoleTrader:
     default:
-      return '/applications/drafts';
+      return `/v2/applications/${guid}/loan-details`;
   }
 };

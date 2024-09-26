@@ -6,20 +6,29 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  UnsavedChangesDialog,
 } from '@/components';
 import { IdInformationDefaultValues } from '@/constants';
 import { useDeleteAddress, useNode, usePerson, usePersonAddresses, useUpdatePerson } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema, idInformationSchema } from '@/schemas';
+import { ApplicationFormNavigationButtonProps } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const RoleTreeEditPersonDetailsPage = () => {
+type RoleTreeEditPersonDetailsPageProps = {
+  nextButtonProps: ApplicationFormNavigationButtonProps;
+};
+
+export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditPersonDetailsPageProps) => {
   const navigate = useNavigate();
-  const notifications = useNotifications();
-  const updatePerson = useUpdatePerson();
+  const { addNotification } = useNotifications();
+  const { mutate: updatePerson } = useUpdatePerson({
+    onSuccess: () => addNotification({ severity: 'success', title: 'Saved person details' }),
+    onError: () => addNotification({ severity: 'error', title: 'Failed to save person details' }),
+  });
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId);
   const addresses = usePersonAddresses(application, node.data?.entity.id);
@@ -71,10 +80,14 @@ export const RoleTreeEditPersonDetailsPage = () => {
       },
     },
     ...(person.isSuccess ? { values: person.data } : {}),
-    mode: 'onChange',
+    mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
   });
-  const { handleSubmit, getValues } = methods;
+  const {
+    handleSubmit,
+    getValues,
+    formState: { isValid, isDirty },
+  } = methods;
 
   const handleDeleteAddress = (occupancy?: string) => {
     deleteAddress.mutate(
@@ -85,7 +98,7 @@ export const RoleTreeEditPersonDetailsPage = () => {
       },
       {
         onError: () => {
-          notifications.addNotification({
+          addNotification({
             title: 'Address failed to delete',
             severity: 'error',
           });
@@ -106,27 +119,20 @@ export const RoleTreeEditPersonDetailsPage = () => {
   }, [getValues, idOptions]);
 
   const handleUpdate = () => {
+    if (!isDirty) {
+      return;
+    }
+
     handleSubmit(
       (data) => {
-        updatePerson.mutate(
-          {
-            application,
-            person: node.data?.entity.id,
-            data: {
-              ...data,
-              idInformation: getIdInformation(),
-            },
+        updatePerson({
+          application,
+          person: node.data?.entity.id,
+          data: {
+            ...data,
+            idInformation: getIdInformation(),
           },
-          {
-            onSuccess: () => navigate('../..'),
-            onError: () => {
-              notifications.addNotification({
-                title: 'Person details failed to update',
-                severity: 'error',
-              });
-            },
-          }
-        );
+        });
       },
       (errors) => console.error('form errors:', errors)
     )();
@@ -166,6 +172,8 @@ export const RoleTreeEditPersonDetailsPage = () => {
       <PageContent>
         <PageLoader isLoading={!!person.isFetching} />
 
+        <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleUpdate} />
+
         <FormProvider {...methods}>
           <EditPersonDetails
             idOptionsState={idOptions}
@@ -178,8 +186,8 @@ export const RoleTreeEditPersonDetailsPage = () => {
 
       <PageActions
         primaryAction={{
-          text: 'Save',
-          onClick: handleUpdate,
+          text: nextButtonProps.label ?? 'Next',
+          onClick: () => navigate(nextButtonProps.to),
         }}
       />
     </PageContainer>

@@ -2,7 +2,12 @@ import { useHttpClientContext } from '@/providers';
 import { CommercialEntitySchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const useUpdateBusiness = () => {
+type UseUpdateBusiness = {
+  onSuccess?: () => void;
+  onError?: () => void;
+};
+
+export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}) => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
@@ -24,6 +29,8 @@ export const useUpdateBusiness = () => {
       queryClient.invalidateQueries({ queryKey: ['getBusiness', data.id] });
       queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
       queryClient.resetQueries({ queryKey: ['useEntityStructureRoleTree'] });
+      onSuccess?.();
     },
+    onError: () => onError?.(),
   });
 };

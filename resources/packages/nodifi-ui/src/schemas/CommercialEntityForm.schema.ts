@@ -1,6 +1,6 @@
 import { addressFieldFormSchema } from '@/schemas';
 import { EnumsCommercialLendingAnzsicDescription, NodifiEnumKindsBusiness } from '@/types/enums';
-import { dateInUtc, removeNonNumeric } from '@/utils';
+import { dateInUtc } from '@/utils';
 import { isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -11,13 +11,11 @@ export const commercialEntityFormSchema = z.object({
   abn: z
     .string()
     .min(11, { message: t('maskedNumber.abn', { ns: 'fields' }) })
-    .or(z.literal(''))
-    .transform(removeNonNumeric),
+    .or(z.literal('')),
   acn: z
     .string()
     .min(9, { message: t('maskedNumber.acn', { ns: 'fields' }) })
-    .or(z.literal(''))
-    .transform(removeNonNumeric),
+    .or(z.literal('')),
   legalEntityName: z.string(),
   businessName: z.string(),
   industry: z.nativeEnum(EnumsCommercialLendingAnzsicDescription).or(z.null()),

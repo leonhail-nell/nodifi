@@ -8,22 +8,31 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  UnsavedChangesDialog,
 } from '@/components';
 import { Modal } from '@/constants';
 import { useBusiness, useModal, useNode, useUpdateBusiness } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
+import { ApplicationFormNavigationButtonProps } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const RoleTreeEditBusinessDetails = () => {
+type RoleTreeEditBusinessDetailsProps = {
+  nextButtonProps: ApplicationFormNavigationButtonProps;
+};
+
+export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBusinessDetailsProps) => {
   const navigate = useNavigate();
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId);
-  const notifications = useNotifications();
-  const updateBusiness = useUpdateBusiness();
+  const { addNotification } = useNotifications();
+  const { mutate: updateBusiness } = useUpdateBusiness({
+    onSuccess: () => addNotification({ severity: 'success', title: 'Saved business details' }),
+    onError: () => addNotification({ severity: 'error', title: 'Failed to save business details' }),
+  });
   const business = useBusiness(application, node.data?.entity.id);
   const methods = useForm<CommercialEntitySchemaType>({
     resolver: zodResolver(commercialEntityFormSchema),
@@ -54,30 +63,27 @@ export const RoleTreeEditBusinessDetails = () => {
     mode: 'onBlur',
     ...(business.isSuccess ? { values: business.data } : {}),
   });
-  const { handleSubmit, setValue } = methods;
+  const {
+    handleSubmit,
+    setValue,
+    formState: { isValid, isDirty },
+  } = methods;
 
   const [open, close] = useModal(Modal.SearchAbnDrawer);
 
   const handleSave = useCallback(() => {
+    if (!isDirty) {
+      return;
+    }
+
     handleSubmit((data) => {
-      updateBusiness.mutate(
-        {
-          application,
-          business: node.data?.entity.id,
-          data,
-        },
-        {
-          onSuccess: () => navigate('../..'),
-          onError: () => {
-            notifications.addNotification({
-              title: 'Business failed to update',
-              severity: 'error',
-            });
-          },
-        }
-      );
+      updateBusiness({
+        application,
+        business: node.data?.entity.id,
+        data,
+      });
     })();
-  }, [application, updateBusiness, handleSubmit, navigate, node, notifications]);
+  }, [isDirty, handleSubmit, updateBusiness, application, node.data?.entity.id]);
 
   const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
     (selected) => {
@@ -97,6 +103,8 @@ export const RoleTreeEditBusinessDetails = () => {
         <PageTitle title="Edit Business Details" />
       </PageHeader>
 
+      <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
+
       <PageContent>
         <PageLoader isLoading={!!business.isFetching} />
 
@@ -109,8 +117,8 @@ export const RoleTreeEditBusinessDetails = () => {
 
       <PageActions
         primaryAction={{
-          text: 'Save',
-          onClick: handleSave,
+          text: 'Next',
+          onClick: () => navigate(nextButtonProps.to),
         }}
       />
     </PageContainer>
