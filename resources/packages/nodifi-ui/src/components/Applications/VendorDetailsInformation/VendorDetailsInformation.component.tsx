@@ -1,4 +1,5 @@
 import { KeyValue, LayoutGrid } from '@/components';
+import { formatPhoneWithPattern } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 import { memo } from 'react';
 
@@ -11,7 +12,7 @@ export const VendorDetailsInformation = memo((props: { security: App.Enablement.
 
       <LayoutGrid spacing={3} breakPoints={{ xs: 12, sm: 2 }}>
         <KeyValue keyText="Name" valueText={security.vendorName} />
-        <KeyValue keyText="Number" valueText={security.vendorPhone} />
+        <KeyValue keyText="Number" valueText={formatPhoneWithPattern(security.vendorPhone)} />
         <KeyValue keyText="Email" valueText={security.vendorEmail} />
       </LayoutGrid>
     </Stack>
