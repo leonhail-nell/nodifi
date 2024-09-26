@@ -1,5 +1,5 @@
 import { StyledTableRow } from '@/components';
-import { Table, TableBody, TableCell, TableContainer, TableHead } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 
 interface RequirementsTableProps {
   fundingRequirements: App.Enablement.Data.Responses.FundingRequirementsData;
@@ -37,8 +37,12 @@ export const RequirementsTable = ({ fundingRequirements }: RequirementsTableProp
             <TableCell align={'right'}>{fundingRequirements.payoutAmount.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
-            <TableCell>Required Loan Amount</TableCell>
-            <TableCell align={'right'}>{fundingRequirements.requiredLoanAmount.currency}</TableCell>
+            <TableCell>
+              <Typography variant={'body2'}>Required Loan Amount</Typography>
+            </TableCell>
+            <TableCell align={'right'}>
+              <Typography variant={'body2'}>{fundingRequirements.requiredLoanAmount.currency}</Typography>
+            </TableCell>
           </StyledTableRow>
         </TableBody>
       </Table>

@@ -55,9 +55,20 @@ export const LeisureGoodsInformation = memo((props: { security: App.Enablement.D
         valueText={security.complianceDate && format(security.complianceDate, 'dd/MM/yyyy')}
       />
 
-      {itemExists([NodifiEnumKindsPurchase.MarineEngine], security.kind?.id) && (
-        <KeyValue keyText="Colour" valueText={security.colour} />
-      )}
+      {itemExists(
+        [
+          NodifiEnumKindsPurchase.BoatMoared,
+          NodifiEnumKindsPurchase.CamperTrailer,
+          NodifiEnumKindsPurchase.Caravan,
+          NodifiEnumKindsPurchase.HorseFloat,
+          NodifiEnumKindsPurchase.Jetski,
+          NodifiEnumKindsPurchase.LightTrailer,
+          NodifiEnumKindsPurchase.MotorbikeRoadRegistered,
+          NodifiEnumKindsPurchase.Motorhome,
+          NodifiEnumKindsPurchase.TrailBikeUnregistered,
+        ],
+        security.kind?.id
+      ) && <KeyValue keyText="Colour" valueText={security.colour} />}
 
       {itemExists(
         [

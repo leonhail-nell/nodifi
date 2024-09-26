@@ -53,35 +53,34 @@ export const FeesAndInsuranceTable = ({ fundingInsurance }: FeesAndInsuranceTabl
             <TableCell>PPSR Fee</TableCell>
             <TableCell align={'right'}>{fundingInsurance?.ppsrFee.currency}</TableCell>
             <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.ppsrFeeFinanced)}</TableCell>
-            <TableCell>
-              <Typography variant={'body2'}>Total Financed Fees</Typography>
-            </TableCell>
-            <TableCell align={'right'}>{fundingInsurance?.totalFinancedFees?.currency}</TableCell>
-            <TableCell />
+            <TableCell colSpan={3} />
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
             <TableCell>Other Bank Fees</TableCell>
             <TableCell align={'right'}>{fundingInsurance?.otherBankFees.currency}</TableCell>
             <TableCell align={'right'}>{booleanToYesNoString(fundingInsurance?.otherBankFeesFinanced)}</TableCell>
             <TableCell>
-              <Typography variant={'body2'}>Total Upfront Fees</Typography>
+              <Typography variant={'body2'}>Total Financed Fees</Typography>
             </TableCell>
-            <TableCell align={'right'}>{fundingInsurance?.totalUpfrontFees?.currency}</TableCell>
+            <TableCell align={'right'}>
+              <Typography variant={'body2'}>{fundingInsurance?.totalFinancedFees?.currency}</Typography>
+            </TableCell>
             <TableCell />
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
-            <TableCell>Total Bank Fees</TableCell>
-            <TableCell align={'right'}>{fundingInsurance?.totalBankFees?.currency}</TableCell>
+            <TableCell>
+              <Typography variant={'body2'}>Total Bank Fees</Typography>
+            </TableCell>
+            <TableCell align={'right'}>
+              <Typography variant={'body2'}>{fundingInsurance?.totalBankFees?.currency}</Typography>
+            </TableCell>
             <TableCell />
             <TableCell>
-              <Typography variant={'body2'}>Insurance</Typography>
+              <Typography variant={'body2'}>Total Upfront Fees</Typography>
             </TableCell>
-            <TableCell colSpan={2} />
-          </StyledTableRow>
-          <StyledTableRow noCursor noHover>
-            <TableCell colSpan={3} />
-            <TableCell>NAF Before Insurance</TableCell>
-            <TableCell align={'right'}>{fundingInsurance?.nafBeforeInsurance?.currency}</TableCell>
+            <TableCell align={'right'}>
+              <Typography variant={'body2'}>{fundingInsurance?.totalUpfrontFees?.currency}</Typography>
+            </TableCell>
             <TableCell />
           </StyledTableRow>
         </TableBody>
