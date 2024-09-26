@@ -533,6 +533,12 @@ class Person extends Model implements FamResource, Nameable
             && Str::of((string) $this->passport_country_of_issue)->isNotEmpty();
     }
 
+    public function hasProofOfAge(): bool
+    {
+        return filled($this->proof_of_age_card_number)
+            && filled($this->proof_of_age_card_state);
+    }
+
     public function currentIncome(?Kinds\Income $kind = null): ?Income
     {
         return $this

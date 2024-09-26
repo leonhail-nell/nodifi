@@ -15,7 +15,7 @@ export const useSendFactFind = () => {
     mutationFn: ({ application, applicantForm }: SendFactFindRequest) =>
       client.post(`applications/${application}/enablement/invite-applicant`, applicantForm),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['getApplication', application]);
+      queryClient.resetQueries(['useEnablementIndividualDetails', application]);
     },
   });
 };

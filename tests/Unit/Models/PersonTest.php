@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
+use App\Enums\AuState;
 use App\Enums\Person\Title;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
@@ -145,6 +146,18 @@ it('determines a person has a passport', function (): void {
     $this->assertFalse(
         Person::factory()->withoutPassport()->create()->hasPassport()
     );
+});
+
+it('determines a person has a proof of age card', function (): void {
+    expect(Person::factory()->create([
+        'proof_of_age_card_number' => '123456',
+        'proof_of_age_card_state' => AuState::SA,
+    ])->hasProofOfAge())->toBeTrue();
+
+    expect(Person::factory()->create([
+        'proof_of_age_card_number' => null,
+        'proof_of_age_card_state' => null,
+    ])->hasProofOfAge())->toBeFalse();
 });
 
 it('identifies if its primary applicant', function (): void {

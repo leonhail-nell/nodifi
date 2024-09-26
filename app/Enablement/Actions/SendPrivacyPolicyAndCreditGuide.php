@@ -33,7 +33,7 @@ class SendPrivacyPolicyAndCreditGuide
 
         try {
             if ($disclosure->wasRecentlyCreated) {
-                CreatePrivacyAndCreditGuide::dispatchSync($person);
+                CreatePrivacyAndCreditGuide::dispatchSync($person->refresh());
             }
 
             SendPrivacyAndCreditGuideNotification::dispatchSync($disclosure);

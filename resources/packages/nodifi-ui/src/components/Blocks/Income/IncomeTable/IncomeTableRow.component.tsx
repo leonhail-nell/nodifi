@@ -6,7 +6,7 @@ import {
 } from '@/types/enums';
 import { ExpandMoreOutlined } from '@mui/icons-material';
 import { IconButton, Stack, TableCell, Typography } from '@mui/material';
-import { memo, useState } from 'react';
+import { MouseEvent, memo, useCallback, useState } from 'react';
 
 const IncomeTypeContent = memo(({ data }: { data: App.ApplicationForms.Incomes.Data.Responses.IncomeData }) => {
   switch (data.kind?.id) {
@@ -66,10 +66,22 @@ export const IncomeTableRow = ({
   row: App.ApplicationForms.Incomes.Data.Responses.IncomeData;
 }) => {
   const [open, setOpen] = useState(false);
+  const handleRowClick = useCallback(
+    (e: MouseEvent<HTMLTableRowElement>) => {
+      if (!onClick) {
+        e.stopPropagation();
+        setOpen(!open);
+        return;
+      }
+
+      onClick?.(row.id);
+    },
+    [onClick, open, row.id]
+  );
 
   return (
     <>
-      <StyledTableRow onClick={() => onClick?.(row.id)} noBorderBottom={noBorderBottom}>
+      <StyledTableRow onClick={handleRowClick} noBorderBottom={noBorderBottom}>
         <TableCell sx={{ maxWidth: 200 }}>
           <IncomeTypeContent data={row} />
         </TableCell>

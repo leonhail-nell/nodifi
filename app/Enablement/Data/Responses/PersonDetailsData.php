@@ -6,7 +6,6 @@ namespace App\Enablement\Data\Responses;
 
 use App\ApplicationForms\People\Data\Responses\CitizenshipInformationData;
 use App\ApplicationForms\People\Data\Responses\CreditInformationData;
-use App\ApplicationForms\People\Data\Responses\IdInformationData;
 use App\Data\Data;
 use App\Models\Application\Person;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

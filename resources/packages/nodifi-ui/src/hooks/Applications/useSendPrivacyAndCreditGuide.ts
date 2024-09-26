@@ -14,7 +14,7 @@ export const useSendPrivacyAndCreditGuide = () => {
     mutationFn: ({ application, person }: SendPrivacyAndCreditGuideRequest) =>
       client.post(`applications/${application}/enablement/send-privacy-policy/${person}`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['getApplication', application]);
+      queryClient.resetQueries(['useEnablementIndividualDetails', application]);
     },
   });
 };

@@ -55,8 +55,9 @@ describe(SendPrivacyPolicyController::class, function () {
                 expect($response)->toHaveDataStructure(PrivacyAndCreditGuideData::class);
 
                 Queue::assertPushed(function (CreatePrivacyAndCreditGuide $job): bool {
-                    expect($job->person->id)
-                        ->toBe($this->person->id);
+                    expect($job->person)
+                        ->id->toBe($this->person->id)
+                        ->privacyDisclosure->not->toBeNull();
 
                     return true;
                 });
