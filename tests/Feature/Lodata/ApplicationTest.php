@@ -6,12 +6,19 @@ namespace Tests\Feature\Lodata;
 
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
+use App\Models\Application\Group;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
+use function Pest\Laravel\patchJson;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
@@ -179,4 +186,31 @@ it('returns floaty fields as floats', function () {
                 ->actual_payout_amount->toBe(11_235.10)
                 ->actual_other_bank_fees->toBe(45.67);
         });
+});
+
+it('syncs application when settled', function () {
+    Queue::fake();
+
+    $application = Application::factory()
+        ->for(Group::factory()->nodifiCrm())
+        ->withLoan()->create([
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ]);
+
+    $this->actingAs($actor);
+
+    patchJson("/odata/Applications({$application->id})", [
+        'status' => (string) ApplicationStatus::closedWon(),
+        'stage' => (string) ApplicationStage::closedWon(),
+        'settlement_date' => '2024-01-01',
+    ])
+        ->assertOk();
+
+    expect($application->refresh())
+        ->settlement_date->format('Y-m-d')->toBe('2024-01-01')
+        ->status->value->toBe((string) ApplicationStatus::closedWon())
+        ->stage->value->toBe((string) ApplicationStage::closedWon());
+
+    Queue::assertPushed(SyncTRODataToNodifiCrm::class);
+    Queue::assertPushed(SyncApplicationToNodifiCrm::class);
 });
