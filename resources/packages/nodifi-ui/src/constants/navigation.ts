@@ -203,7 +203,7 @@ export const NodeNavigationItems = (
 export const ExitApplicationTo = (guid: string, type?: TypeOfNodifiEnumValuesApplicationType | null) => {
   switch (type) {
     case NodifiEnumValuesApplicationType.CommercialLending:
-      return '/credit-paper';
+      return '/credit-papers';
     case NodifiEnumValuesApplicationType.CommercialCompany:
     case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
     case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:

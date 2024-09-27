@@ -4,6 +4,7 @@ import {
   AmortisationCalculator,
   ApplicationDetails,
   ApplicationLayout,
+  CommercialLendingIndex,
   Documents,
   EditApplicationQuote,
   EditSecurity,
@@ -137,5 +138,9 @@ export const applicationRoutes = (): RouteObject[] => [
         ],
       },
     ],
+  },
+  {
+    path: 'credit-paper',
+    element: <CommercialLendingIndex />,
   },
 ];

@@ -198,12 +198,7 @@ export const NavigationSidebar = () => {
         </Stack>
       )}
 
-      <Link
-        to={ExitApplicationTo(application.guid, application?.applicationType)}
-        reloadDocument={
-          application.applicationType === NodifiEnumValuesApplicationType.CommercialLending ? true : false
-        }
-      >
+      <Link to={ExitApplicationTo(application.guid, application?.applicationType)}>
         <Stack>
           <Button
             variant="contained"
