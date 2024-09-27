@@ -9,6 +9,7 @@ import {
   EditApplicationQuote,
   EditSecurity,
   Entities,
+  GenerateDocument,
   IndividualNode,
   LoanDetails,
   NewApplicationQuote,
@@ -110,6 +111,18 @@ export const applicationRoutes = (): RouteObject[] => [
       {
         path: 'loan-calculator',
         element: <AmortisationCalculator />,
+      },
+      {
+        path: 'generate-documents',
+        element: <GenerateDocument />,
+        children: [
+          {
+            path: 'tax-invoice-request',
+          },
+          {
+            path: 'brokerage-origination-fee-invoice',
+          },
+        ],
       },
       {
         path: 'securities',
