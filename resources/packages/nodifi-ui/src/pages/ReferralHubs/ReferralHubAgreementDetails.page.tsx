@@ -5,6 +5,7 @@ import {
   NavigationBack,
   PageContainer,
   PageContent,
+  PageContentActions,
   PageHeader,
   PageLoader,
   PageTitle,
@@ -88,19 +89,13 @@ export const ReferralHubAgreementDetails = () => {
           </Stack>
         </Stack>
 
-        {data?.agreement?.status === EnumsReferralHubsReferralHubAgreementStatus.AgreementActive ? (
-          <Stack
-            alignItems={'end'}
-            bgcolor={(theme) => theme.palette.grey['100']}
-            borderRadius={0.5}
-            padding={1.5}
-            spacing={0.5}
-          >
-            <Button variant={'contained'} onClick={() => navigate(`../${id}/agreement-update`)}>
+        {data?.agreement?.status === EnumsReferralHubsReferralHubAgreementStatus.AgreementActive && (
+          <PageContentActions>
+            <Button variant={'contained'} color={'primary'} onClick={() => navigate(`../${id}/agreement-update`)}>
               Change Agreement
             </Button>
-          </Stack>
-        ) : null}
+          </PageContentActions>
+        )}
 
         {data?.agreement?.fees && (
           <Stack spacing={1} my={2}>
