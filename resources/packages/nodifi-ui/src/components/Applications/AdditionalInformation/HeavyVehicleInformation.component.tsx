@@ -1,4 +1,5 @@
 import { KeyValue, LayoutGrid } from '@/components';
+import { DateFormat } from '@/constants';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { formatNumber, itemDoesNotExist } from '@/utils';
 import { format } from 'date-fns';
@@ -13,10 +14,13 @@ export const HeavyVehicleInformation = memo((props: { security: App.Enablement.D
       <KeyValue keyText="Engine Number" valueText={security.engineNumber} />
       <KeyValue keyText="Registration Number" valueText={security.registrationNumber} />
       <KeyValue keyText="Registration State" valueText={security.registrationState} />
-      <KeyValue keyText="Build Date" valueText={security.buildDate && format(security.buildDate, 'dd/MM/yyyy')} />
+      <KeyValue
+        keyText="Build Date"
+        valueText={security.buildDate && format(security.buildDate, DateFormat.MONTH_YEAR)}
+      />
       <KeyValue
         keyText="Compliance Date"
-        valueText={security.complianceDate && format(security.complianceDate, 'dd/MM/yyyy')}
+        valueText={security.complianceDate && format(security.complianceDate, DateFormat.MONTH_YEAR)}
       />
       <KeyValue keyText="Colour" valueText={security.colour} />
 

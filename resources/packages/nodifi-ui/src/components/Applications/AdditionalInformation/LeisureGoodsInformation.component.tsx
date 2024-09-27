@@ -1,4 +1,5 @@
 import { KeyValue, LayoutGrid } from '@/components';
+import { DateFormat } from '@/constants';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { formatNumber, itemDoesNotExist, itemExists } from '@/utils';
 import { format } from 'date-fns';
@@ -42,17 +43,20 @@ export const LeisureGoodsInformation = memo((props: { security: App.Enablement.D
       {itemDoesNotExist(
         [NodifiEnumKindsPurchase.MarineEngine, NodifiEnumKindsPurchase.TrailBikeUnregistered],
         security.kind?.id
-      ) && (
-        <>
-          <KeyValue keyText="Registration Number" valueText={security.registrationNumber} />
-          <KeyValue keyText="Registration State" valueText={security.registrationState} />
-        </>
-      )}
+      ) && <KeyValue keyText="Registration Number" valueText={security.registrationNumber} />}
 
-      <KeyValue keyText="Build Date" valueText={security.buildDate && format(security.buildDate, 'dd/MM/yyyy')} />
+      {itemDoesNotExist(
+        [NodifiEnumKindsPurchase.MarineEngine, NodifiEnumKindsPurchase.TrailBikeUnregistered],
+        security.kind?.id
+      ) && <KeyValue keyText="Registration State" valueText={security.registrationState} />}
+
+      <KeyValue
+        keyText="Build Date"
+        valueText={security.buildDate && format(security.buildDate, DateFormat.MONTH_YEAR)}
+      />
       <KeyValue
         keyText="Compliance Date"
-        valueText={security.complianceDate && format(security.complianceDate, 'dd/MM/yyyy')}
+        valueText={security.complianceDate && format(security.complianceDate, DateFormat.MONTH_YEAR)}
       />
 
       {itemExists(
@@ -77,12 +81,16 @@ export const LeisureGoodsInformation = memo((props: { security: App.Enablement.D
           NodifiEnumKindsPurchase.Motorhome,
         ],
         security.kind?.id
-      ) && (
-        <>
-          <KeyValue keyText="Transmission" valueText={security.transmission} />
-          <KeyValue keyText="Odometer" valueText={formatNumber(security.odometer, 'kilometer')} />
-        </>
-      )}
+      ) && <KeyValue keyText="Transmission" valueText={security.transmission} />}
+
+      {itemExists(
+        [
+          NodifiEnumKindsPurchase.MotorbikeRoadRegistered,
+          NodifiEnumKindsPurchase.TrailBikeUnregistered,
+          NodifiEnumKindsPurchase.Motorhome,
+        ],
+        security.kind?.id
+      ) && <KeyValue keyText="Odometer" valueText={formatNumber(security.odometer, 'kilometer')} />}
 
       {itemExists(
         [
@@ -92,7 +100,7 @@ export const LeisureGoodsInformation = memo((props: { security: App.Enablement.D
           NodifiEnumKindsPurchase.MarineEngine,
         ],
         security.kind?.id
-      ) && <KeyValue keyText="Hours" valueText={security.hours} />}
+      ) && <KeyValue keyText="Hours" valueText={formatNumber(security.hours)} />}
 
       {itemExists([NodifiEnumKindsPurchase.TrailBikeUnregistered], security.kind?.id) && (
         <KeyValue keyText="Fuel Type" valueText={security.fuelType} />

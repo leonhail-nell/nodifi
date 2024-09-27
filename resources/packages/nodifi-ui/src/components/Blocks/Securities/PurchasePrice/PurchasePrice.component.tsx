@@ -19,7 +19,7 @@ export const PurchasePrice = () => {
   const payoutAmount = watch('purchasePrice.payoutAmount');
 
   const amountRequired = useMemo(
-    () => currency(purchasePrice).subtract(cashDeposit).add(tradeInAmount).add(payoutAmount),
+    () => currency(purchasePrice).subtract(cashDeposit).subtract(tradeInAmount).add(payoutAmount),
     [purchasePrice, cashDeposit, tradeInAmount, payoutAmount]
   );
 

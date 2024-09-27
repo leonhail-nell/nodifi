@@ -43,13 +43,7 @@ export const OtherEquipment = () => {
         error={!!errors.additionalInformation?.hours}
         errorMessage={errors.additionalInformation?.hours?.message}
         renderField={(error) => (
-          <MaskedNumberField
-            id={'hours'}
-            name={'additionalInformation.hours'}
-            control={control}
-            error={error}
-            suffix="km"
-          />
+          <MaskedNumberField id={'hours'} name={'additionalInformation.hours'} control={control} error={error} />
         )}
       />
     </LayoutGrid>
