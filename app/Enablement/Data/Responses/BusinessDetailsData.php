@@ -20,6 +20,7 @@ class BusinessDetailsData extends Data
         public ?string $natureOfBusiness,
         public ?string $registeredBusinessName,
         public ?string $fullAddress,
+        public bool $showAcnNumber = false,
     ) {}
 
     public static function fromBusiness(Business $business): self
@@ -32,6 +33,7 @@ class BusinessDetailsData extends Data
             natureOfBusiness: $business->nature_of_business,
             registeredBusinessName: $business->registered_business_name,
             fullAddress: $business->current_address?->fullAddress(),
+            showAcnNumber: $business->isCompany(),
         );
     }
 }

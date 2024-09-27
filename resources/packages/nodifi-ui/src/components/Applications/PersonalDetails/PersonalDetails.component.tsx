@@ -1,4 +1,5 @@
 import { KeyValue, LayoutGrid } from '@/components';
+import { EnumsApplicationsBankruptcyClaimed } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
@@ -116,16 +117,22 @@ export const PersonalDetails = ({ person }: PersonalDetailsProps) => {
         <KeyValue keyText={'Equifax - 1.1 Score'} valueText={creditInformation.oneToOneScore} />
         <KeyValue keyText={'Credit Defaults'} valueText={creditInformation.creditDefaults} />
         <KeyValue keyText={'Previous Bankrupt?'} valueText={creditInformation.bankruptcyClaimed} />
-        {creditInformation.bankruptcyDeclaredDate && (
+        {(creditInformation.bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Current ||
+          creditInformation.bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Discharged) && (
           <KeyValue
             keyText={'Date Declared'}
-            valueText={format(creditInformation.bankruptcyDeclaredDate, 'dd/MM/yyyy')}
+            valueText={
+              creditInformation.bankruptcyDeclaredDate && format(creditInformation.bankruptcyDeclaredDate, 'dd/MM/yyyy')
+            }
           />
         )}
-        {creditInformation.bankruptcyDischargedDate && (
+        {creditInformation.bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Discharged && (
           <KeyValue
             keyText={'Date Discharged'}
-            valueText={format(creditInformation.bankruptcyDischargedDate, 'dd/MM/yyyy')}
+            valueText={
+              creditInformation.bankruptcyDischargedDate &&
+              format(creditInformation.bankruptcyDischargedDate, 'dd/MM/yyyy')
+            }
           />
         )}
       </LayoutGrid>

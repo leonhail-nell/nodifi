@@ -37,13 +37,15 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
               : 'Sent privacy policy and credit guide successfully!',
             severity: 'success',
           });
+          setSelectedPerson(null);
+          close();
         },
         onError: () => {
           setHasError(true);
         },
       }
     );
-  }, [addNotification, application, isCommercial, selectedPerson, sendPrivacyAndCreditGuide]);
+  }, [addNotification, application, close, isCommercial, selectedPerson, sendPrivacyAndCreditGuide]);
 
   /**
    * This function primarily handles when all required fields are not set for a recipient.
@@ -115,7 +117,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
               setSelectedPerson(e.target.value);
               setHasError(false);
             }}
-            value={selectedPerson}
+            value={selectedPerson || ''}
           >
             {recipients?.map((recipient) => (
               <MenuItem key={recipient.id} value={recipient.id} disabled={isDropdownOptionDisabled(recipient)}>

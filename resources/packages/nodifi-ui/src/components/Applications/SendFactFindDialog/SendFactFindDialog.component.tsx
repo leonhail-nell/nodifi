@@ -1,35 +1,53 @@
 import { BaseDialog, FieldWrapper } from '@/components';
 import { Modal } from '@/constants';
-import { useModal, useSendFactFind } from '@/hooks';
+import { useGetPrivacyAndCreditGuideRecipients, useModal, useSendFactFind } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { SendFactFindSchemaType, sendFactFindSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, AlertTitle, Stack, TextField } from '@mui/material';
+import {
+  Alert,
+  AlertTitle,
+  Autocomplete,
+  FilterOptionsState,
+  Stack,
+  TextField,
+  createFilterOptions,
+} from '@mui/material';
 import { useCallback, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 
 export const SendFactFindDialog = ({ application }: { application?: string }) => {
   const [, close, isOpen] = useModal(Modal.SendFactFindDialog);
-  const [hasError, setHasError] = useState<boolean>(false);
+  const [hasWarning, setHasWarning] = useState<boolean>(false);
   const { addNotification } = useNotifications();
+  const { data: recipients } = useGetPrivacyAndCreditGuideRecipients(application);
 
   const methods = useForm<SendFactFindSchemaType>({
     resolver: zodResolver(sendFactFindSchema),
     defaultValues: {
-      firstName: '',
-      lastName: '',
       email: '',
     },
-    mode: 'onBlur',
+    mode: 'onChange',
   });
 
   const {
-    register,
+    control,
     handleSubmit,
     formState: { errors, isValid },
+    reset,
   } = methods;
 
   const { mutate: sendFactFind, isLoading: isSendingFactFind } = useSendFactFind();
+
+  const handleFormReset = useCallback(() => {
+    if (hasWarning) {
+      setHasWarning(false);
+      recipients?.pop();
+    }
+
+    reset();
+    close();
+  }, [close, hasWarning, recipients, reset]);
 
   const handleSendFactFind = useCallback(async () => {
     handleSubmit((data) => {
@@ -44,18 +62,50 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
               title: 'Sent fact find successfully!',
               severity: 'success',
             });
-          },
-          onError: () => {
-            setHasError(true);
+            handleFormReset();
           },
         }
       );
     })();
-  }, [addNotification, application, handleSubmit, sendFactFind]);
+  }, [addNotification, application, handleFormReset, handleSubmit, sendFactFind]);
 
   const isSendButtonDisabled = useCallback(() => {
-    return hasError || !isValid || isSendingFactFind;
-  }, [hasError, isSendingFactFind, isValid]);
+    return !isValid || isSendingFactFind;
+  }, [isSendingFactFind, isValid]);
+
+  const filter = createFilterOptions<App.Enablement.Data.Responses.PrivacyPolicyRecipientData>();
+  const filterOptions = useCallback(
+    (
+      options: App.Enablement.Data.Responses.PrivacyPolicyRecipientData[],
+      params: FilterOptionsState<App.Enablement.Data.Responses.PrivacyPolicyRecipientData>
+    ) => {
+      const filtered = filter(options, params);
+
+      if (params.inputValue !== '') {
+        filtered.push({
+          id: 'other',
+          name: '',
+          firstName: '',
+          lastName: '',
+          mobile: '',
+          email: params.inputValue,
+        });
+      }
+      return filtered;
+    },
+    [filter]
+  );
+
+  const handleOptionLabel = useCallback(
+    (option: App.Enablement.Data.Responses.PrivacyPolicyRecipientData) => {
+      if (option.id === 'other') {
+        return hasWarning && option.email ? option.email : `Invite ${option.email}`;
+      }
+
+      return `${option.name} - ${option.email ?? 'No Email Set'}`;
+    },
+    [hasWarning]
+  );
 
   return (
     <BaseDialog
@@ -87,31 +137,48 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
     >
       <Stack spacing={1} paddingBlockEnd={2}>
         <FieldWrapper
-          fieldId={'firstName'}
-          label={'First Name'}
-          error={!!errors.firstName}
-          errorMessage={errors.firstName?.message}
-          renderField={(error) => <TextField id={'firstName'} error={error} {...register('firstName')} />}
-        />
-
-        <FieldWrapper
-          fieldId={'lastName'}
-          label={'Last Name'}
-          error={!!errors.lastName}
-          errorMessage={errors.lastName?.message}
-          renderField={(error) => <TextField id={'lastName'} error={error} {...register('lastName')} />}
-        />
-
-        <FieldWrapper
           fieldId={'email'}
           label={'Email'}
-          error={!!errors.email}
-          errorMessage={errors.email?.message}
-          onChange={() => setHasError(false)}
-          renderField={(error) => <TextField id={'email'} error={error} {...register('email')} />}
+          error={!!errors?.email}
+          errorMessage={errors?.email?.message}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'email'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={'email'}
+                  onChange={(_, data) => {
+                    onChange(data?.email ?? '');
+
+                    if (data?.id === 'other') {
+                      setHasWarning(true);
+                      recipients?.push(data);
+                      return;
+                    }
+
+                    if (recipients?.find((r) => r.id === 'other')) {
+                      recipients?.pop();
+                      setHasWarning(false);
+                    }
+                  }}
+                  value={recipients?.find((r) => r.email === value) || null}
+                  getOptionLabel={(option) => handleOptionLabel(option)}
+                  isOptionEqualToValue={(option, value) => option.id === value.id}
+                  options={recipients ?? []}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  filterOptions={(options, params) => filterOptions(options, params)}
+                  getOptionDisabled={(option) => !option.email}
+                  filterSelectedOptions
+                  openOnFocus={false}
+                  autoSelect={false}
+                />
+              )}
+            />
+          )}
         />
 
-        {hasError && (
+        {hasWarning && (
           <Alert severity={'warning'}>
             <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
               Email not found on application

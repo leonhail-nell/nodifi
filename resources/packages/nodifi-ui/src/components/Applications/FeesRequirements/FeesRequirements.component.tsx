@@ -123,7 +123,7 @@ export const FeesRequirements = ({
         </LayoutGrid>
       )}
 
-      <Typography variant={'h6'}>Fees</Typography>
+      <Typography variant={'h6'}>Fees (Inc GST)</Typography>
 
       <Stack spacing={2} divider={<Divider />}>
         <FeeFinancedRow
@@ -142,7 +142,7 @@ export const FeesRequirements = ({
         />
       </Stack>
 
-      <Typography variant={'h6'}>Bank Fees</Typography>
+      <Typography variant={'h6'}>Bank Fees (Inc GST)</Typography>
 
       <Stack spacing={2} divider={<Divider />}>
         <FeeFinancedRow
@@ -178,7 +178,7 @@ export const FeesRequirements = ({
         />
 
         <LayoutGrid container columnSpacing={4} breakPoints={{ xs: 4 }} alignItems={'center'}>
-          <Typography variant={'body2'}>Total Financed Fees</Typography>
+          <Typography variant={'body2'}>Total Financed Fees (Inc GST)</Typography>
 
           <Typography variant={'body2'} justifyContent={'flex-end'} display={'flex'}>
             {formatCurrency(totalFinancedFees)}
@@ -186,7 +186,7 @@ export const FeesRequirements = ({
         </LayoutGrid>
 
         <LayoutGrid container columnSpacing={4} breakPoints={{ xs: 4 }} alignItems={'center'} marginBottom={2}>
-          <Typography variant={'body2'}>Total Upfront Fees</Typography>
+          <Typography variant={'body2'}>Total Upfront Fees (Inc GST)</Typography>
 
           <Typography variant={'body2'} justifyContent={'flex-end'} display={'flex'}>
             {formatCurrency(totalUpfrontFees)}

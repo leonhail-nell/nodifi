@@ -15,7 +15,7 @@ export const BusinessDetails = ({ children, details }: BusinessDetailsProps) => 
       <LayoutGrid breakPoints={{ xs: 12, sm: 4, md: 3 }} spacing={2}>
         <KeyValue keyText={'ABN'} valueText={details.abn} />
 
-        <KeyValue keyText={'ACN'} valueText={details.acn} />
+        {details.showAcnNumber && <KeyValue keyText={'ACN'} valueText={details.acn} />}
 
         <KeyValue keyText={'ABN Registration Date'} valueText={details.abnRegistrationDate} />
 

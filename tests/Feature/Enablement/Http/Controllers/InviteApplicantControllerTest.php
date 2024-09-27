@@ -30,32 +30,16 @@ describe(InviteApplicantController::class, function () {
         ]), [])->assertUnauthorized();
     });
 
-    it('rejects the request if the email does not exist on the application', function () {
-        Passport::actingAs($this->actor);
-
-        postJson(route('api.v2.applications.enablement.invite-applicant', [
-            'application' => $this->application->guid,
-        ]), [
-            'firstName' => 'Joey Joe',
-            'lastName' => 'Joe',
-            'email' => 'not-a-valid-email@test.com',
-        ])
-            ->assertBadRequest()
-            ->assertValidationFields('email');
-    });
-
     it('validates the request input', function () {
         Passport::actingAs($this->actor);
 
         postJson(route('api.v2.applications.enablement.invite-applicant', [
             'application' => $this->application->guid,
         ]), [
-            'firstName' => '',
-            'lastName' => '',
             'email' => 'word',
         ])
             ->assertBadRequest()
-            ->assertValidationFields('firstName', 'lastName', 'email');
+            ->assertValidationFields('email');
     });
 
     it('successfully invites the applicant to the application.', function () {
@@ -64,8 +48,6 @@ describe(InviteApplicantController::class, function () {
         postJson(route('api.v2.applications.enablement.invite-applicant', [
             'application' => $this->application->guid,
         ]), [
-            'firstName' => 'Joey Joe',
-            'lastName' => 'Joe',
             'email' => 'my-fake@email.com',
         ])->assertNoContent();
 
