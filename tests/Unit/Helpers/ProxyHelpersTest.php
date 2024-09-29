@@ -9,150 +9,142 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
-class ProxyHelpersTest extends TenantedTestCase
-{
-    public static function britishAmericanProvider(): iterable
-    {
-        yield 'Australian Credit Licence' => ['Australian Credit License', 'Australian Credit Licence'];
+uses(TenantedTestCase::class);
 
-        yield 'Authorised Credit Representative' => ['Authorised Credit Representative', 'Authorised Credit Representative'];
-
-        yield 'Unlicenced' => ['Unlicensed', 'Unlicenced'];
-
-        yield 'Other Licence' => ['Other License', 'Other Licence'];
-    }
-
-    public static function clientAgeProvider(): array
-    {
-        return [
-            'Date instance' => [Date::parse('2005-02-24'), 18],
-            'String' => ['2005-02-24', 18],
-            'Null' => [null, 0],
-        ];
-    }
-
-    public static function datesProvider(): array
-    {
-        return [
-            'Over years' => ['2016-08-01', '2019-08-01', 36.5],
-            'Within a year' => ['2019-10-01', '2019-11-30', 2.0],
-        ];
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider britishAmericanProvider
-     */
-    public function it_corrects_british_credit_authority_type(string $british, string $american): void
-    {
-        $payload = [
-            'type' => 'salesforce-account-provision',
-            'attributes' => [
-                'input' => [
-                    'business' => [
-                        'credit_authority_type' => $british,
-                    ],
+it('corrects british credit authority type', function (
+    string $british,
+    string $american,
+) {
+    $payload = [
+        'type' => 'salesforce-account-provision',
+        'attributes' => [
+            'input' => [
+                'business' => [
+                    'credit_authority_type' => $british,
                 ],
             ],
-        ];
+        ],
+    ];
 
-        $inputs = ProxyHelpers::standardPayload($payload);
+    $inputs = ProxyHelpers::standardPayload($payload);
 
-        $this->assertSame($american, $inputs['business']['creditAuthorityType']);
-    }
+    expect($inputs)->business->creditAuthorityType->toBe($american);
+})->with('britishAmericanProvider');
 
-    /** @test */
-    public function it_restricts_length_of_legal_business_name(): void
-    {
-        $payload = [
-            'type' => 'salesforce-account-provision',
-            'attributes' => [
-                'input' => [
-                    'business' => [
-                        'legal_business_name' => 'Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Family Trust',
-                    ],
+it('restricts length of legal business name', function () {
+    $payload = [
+        'type' => 'salesforce-account-provision',
+        'attributes' => [
+            'input' => [
+                'business' => [
+                    'legal_business_name' => 'Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Family Trust',
                 ],
             ],
-        ];
+        ],
+    ];
 
-        $inputs = ProxyHelpers::standardPayload($payload);
+    $inputs = ProxyHelpers::standardPayload($payload);
 
-        $this->assertSame(
-            'Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Fami',
-            $inputs['business']['legalBusinessName']
-        );
-    }
+    expect($inputs)->business->legalBusinessName->toBe('Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Fami');
+});
 
-    /** @test */
-    public function it_restricts_length_of_partner_name(): void
-    {
-        $payload = [
-            'type' => 'salesforce-account-provision',
-            'attributes' => [
-                'input' => [
-                    'business' => [
-                        'partner_name' => 'Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Family Trust',
-                    ],
+it('restricts length of partner name', function () {
+    $payload = [
+        'type' => 'salesforce-account-provision',
+        'attributes' => [
+            'input' => [
+                'business' => [
+                    'partner_name' => 'Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Family Trust',
                 ],
             ],
-        ];
+        ],
+    ];
 
-        $inputs = ProxyHelpers::standardPayload($payload);
+    $inputs = ProxyHelpers::standardPayload($payload);
 
-        $this->assertSame(
-            'Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Fami',
-            $inputs['business']['partnerName']
-        );
-    }
+    expect($inputs)->business->partnerName->toBe('Victorian Property Finance Pty Ltd as trustee for The Doug and Claire Owens Fami');
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider clientAgeProvider
-     */
-    public function it_calculates_client_age($date, int $age): void
-    {
-        Carbon::setTestNow('2023-02-24');
+it('calculates client age', function (mixed $date, int $age) {
+    Carbon::setTestNow('2023-02-24');
+    $this->assertSame($age, ProxyHelpers::getClientAge($date));
+})->with('clientAgeProvider');
 
-        $this->assertSame($age, ProxyHelpers::getClientAge($date));
-    }
+it('correctly returns term previous employment', function (
+    string $startDate,
+    string $endDate,
+    float $expected,
+) {
+    $application = Application::factory()->create();
 
-    /**
-     * @test
-     *
-     * @dataProvider datesProvider
-     */
-    public function it_correctly_returns_term_previous_employment(
-        string $startDate,
-        string $endDate,
-        float $expected,
-    ): void {
-        $application = Application::factory()->create();
+    $application->incomes()->save(
+        Income::factory()->previousPaygEmployment()->create([
+            'start_date' => $startDate,
+            'end_date' => $endDate,
+        ])
+    );
 
-        $application->incomes()->save(
-            Income::factory()->previousPaygEmployment()->create([
-                'start_date' => $startDate,
-                'end_date' => $endDate,
-            ])
-        );
+    expect(ProxyHelpers::getTimeInPreviousEmploymentMonths($application->incomes))->toBe($expected);
+})->with('datesProvider');
 
-        $this->assertSame($expected, ProxyHelpers::getTimeInPreviousEmploymentMonths($application->incomes));
-    }
+it('returns zero when incomes has no previous employment', function () {
+    $application = Application::factory()->create();
 
-    /** @test */
-    public function it_returns_zero_when_incomes_has_no_previous_employment(): void
-    {
-        $application = Application::factory()->create();
+    $application->incomes()->save(
+        Income::factory()->currentPaygEmployment()->create()
+    );
 
-        $application->incomes()->save(
-            Income::factory()->currentPaygEmployment()->create()
-        );
+    $application->incomes()->save(
+        Income::factory()->secondaryAgePension()->create()
+    );
 
-        $application->incomes()->save(
-            Income::factory()->secondaryAgePension()->create()
-        );
+    expect(ProxyHelpers::getTimeInPreviousEmploymentMonths($application->incomes))->toBe(0);
+});
 
-        $this->assertSame(0, ProxyHelpers::getTimeInPreviousEmploymentMonths($application->incomes));
-    }
-}
+it('correctly sets locked discount as customer discount rate', function () {
+    $application = Application::factory()->owned()->withLoan([
+        'customer_discount_rate' => 30,
+    ])->create();
+
+    $application->owner->userSetting()->update([
+        'locked_discount' => 2,
+    ]);
+
+    expect(ProxyHelpers::setCustomerDiscountRate($application->loan))->toBe(2.0);
+});
+
+it('defaults to customer discount rate when locked discount is not set', function () {
+    $application = Application::factory()->owned()->withLoan([
+        'customer_discount_rate' => 30,
+    ])->create();
+
+    $application->owner->userSetting()->update([
+        'locked_discount' => null,
+    ]);
+
+    expect(ProxyHelpers::setCustomerDiscountRate($application->loan))->toBe(30.0);
+});
+
+dataset('britishAmericanProvider', function () {
+    yield 'Australian Credit Licence' => ['Australian Credit License', 'Australian Credit Licence'];
+
+    yield 'Authorised Credit Representative' => ['Authorised Credit Representative', 'Authorised Credit Representative'];
+
+    yield 'Unlicenced' => ['Unlicensed', 'Unlicenced'];
+
+    yield 'Other Licence' => ['Other License', 'Other Licence'];
+});
+
+dataset('clientAgeProvider', function () {
+    yield 'Date instance' => [Date::parse('2005-02-24'), 18];
+
+    yield 'String' => ['2005-02-24', 18];
+
+    yield 'Null' => [null, 0];
+});
+
+dataset('datesProvider', function () {
+    yield 'Over years' => ['2016-08-01', '2019-08-01', 36.5];
+
+    yield 'Within a year' => ['2019-10-01', '2019-11-30', 2.0];
+});

@@ -48,7 +48,7 @@ $quotes = [
     'customer_discount_rate' => [
         'resource' => 'loan',
         'field' => 'customer_discount_rate',
-        'function' => null,
+        'function' => 'setCustomerDiscountRate',
     ],
 
     // purchases
