@@ -43,13 +43,13 @@ describe(CreateSubscriptionFromUserAndGroup::class, function () {
         ]);
 
         $user->userSetting->create([
-            'bid' => true,
-            'introducer' => true,
-            'introducer_support' => true,
-            'can_execute_referral_hub_agreement' => true,
-            'locked_rate' => true,
+            'bid' => 1,
+            'introducer' => 1,
+            'introducer_support' => 1,
+            'can_execute_referral_hub_agreement' => 1,
+            'locked_rate' => 1,
             'locked_discount' => 2,
-            'asset_broker' => false,
+            'asset_broker' => 1,
         ]);
 
         /** @var Subscription $subscription */
