@@ -11,6 +11,7 @@ import {
   FilterOptionsState,
   Stack,
   TextField,
+  Typography,
   createFilterOptions,
 } from '@mui/material';
 import { useCallback, useState } from 'react';
@@ -114,7 +115,7 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
         variant: 'h6',
       }}
       primaryAction={{
-        text: 'Send',
+        text: 'Send Invite',
         onClick: handleSendFactFind,
         buttonProps: {
           variant: 'text',
@@ -135,7 +136,11 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
       onClose={close}
       maxWidth={'md'}
     >
-      <Stack spacing={1} paddingBlockEnd={2}>
+      <Stack spacing={2}>
+        <Typography color={'textSecondary'}>
+          Select an existing applicant or enter a custom email address to send the invite to edit.
+        </Typography>
+
         <FieldWrapper
           fieldId={'email'}
           label={'Email'}
