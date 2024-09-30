@@ -18,15 +18,14 @@ import {
   SaveAsQuoteDrawer,
   SaveQuoteDrawer,
 } from '@/components';
-import { BrokerageMethods, DateFormat, Modal } from '@/constants';
+import { DateFormat, Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { QuoteFormSchemaType } from '@/schemas';
 import { ContentCopyOutlined, Edit, InfoOutlined, SaveAsOutlined, SaveOutlined } from '@mui/icons-material';
 import { Box, Button, Stack, Typography, debounce } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { EventType, FormProvider, useForm } from 'react-hook-form';
+import { EventType, useFormContext } from 'react-hook-form';
 
 export const QuoteResults = ({
   quote,
@@ -38,66 +37,9 @@ export const QuoteResults = ({
   onChange,
   isSaved = false,
   isLoading = false,
+  isApplicationQuote = false,
 }: QuoteResultsProps) => {
-  const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
-    resolver: zodResolver(quoteFormSchema),
-    defaultValues: {
-      type: undefined,
-      assetInformation: {
-        assetType: undefined,
-        assetSubtype: undefined,
-        electricVehicle: undefined,
-        vendorType: undefined,
-        assetCondition: undefined,
-        vehicleKnown: undefined,
-        assetNvic: undefined,
-        yearOfManufacture: undefined,
-      },
-      loanRequirements: {
-        purchasePrice: '',
-        cashDeposit: '0',
-        tradeInValue: '0',
-        payoutAmount: '0',
-        requiredLoanAmount: '',
-        balloonMethod: '$',
-        balloon: '0',
-        preferredLoanTerm: undefined,
-        paymentTerms: undefined,
-      },
-      applicantSituation: {
-        dateOfBirth: undefined,
-        employmentType: undefined,
-        residentialStatus: undefined,
-        hasInvestmentProperty: undefined,
-        creditDefaults: undefined,
-        bankruptcyClaimed: undefined,
-        hasCreditScore: undefined,
-        creditScore: '',
-      },
-      applicantSituationCommercial: {
-        incomeVerificationMethod: undefined,
-        abnRegisteredDate: undefined,
-        gstRegistrationDate: undefined,
-        employmentType: undefined,
-        isGstRegistered: undefined,
-        residentialStatus: undefined,
-        hasInvestmentProperty: undefined,
-        creditDefaults: undefined,
-        bankruptcyClaimed: undefined,
-        hasCreditScore: undefined,
-        creditScore: '',
-      },
-      quoteCustomisation: {
-        originationFee: '',
-        customerRateReduction: '',
-        preferredRate: '0',
-        brokerageMethod: BrokerageMethods.dollar,
-        brokerageAmount: '',
-      },
-    },
-    values: quote,
-    mode: 'onChange',
-  });
+  const methods = useFormContext<QuoteFormSchemaType>();
   const {
     formState: { isDirty },
     watch,
@@ -190,7 +132,7 @@ export const QuoteResults = ({
   }, [handleProceedToApplication, isSaved, quote?.template, openGenerateQuotePdf, openSaveQuote, openSaveAsQuote]);
 
   return (
-    <FormProvider {...methods}>
+    <>
       <EditAssetInformationDrawer onSave={onChange} />
       <EditLoanRequirementsDrawer onSave={onChange} />
       <EditApplicantSituationDrawer onSave={onChange} isForBusiness={isBusinessQuote} />
@@ -205,13 +147,15 @@ export const QuoteResults = ({
         {...generateQuotePdfDrawerProps}
       />
 
-      <PageHeader>
-        <PageTitle
-          title="Quote Estimate"
-          subtitle={quote?.id ? quote?.templateDetails.name || ' ' : ' '}
-          actions={pageActions}
-        />
-      </PageHeader>
+      {!isApplicationQuote && (
+        <PageHeader>
+          <PageTitle
+            title="Quote Estimate"
+            subtitle={quote?.id ? quote?.templateDetails.name || ' ' : ' '}
+            actions={pageActions}
+          />
+        </PageHeader>
+      )}
 
       <Stack
         direction={{
@@ -317,6 +261,6 @@ export const QuoteResults = ({
           />
         </Box>
       </Stack>
-    </FormProvider>
+    </>
   );
 };

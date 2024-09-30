@@ -12,7 +12,9 @@ export const QuoteResultsPage = () => {
   const { id } = useParams();
   const [saved, setSaved] = useState(true);
   const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>();
-  const quote = useGetQuote(id, saved);
+  const quote = useGetQuote(id, {
+    enabled: saved,
+  });
   const runQuote = useRunQuote(formState);
   const editQuote = useEditQuote();
   const createQuote = useCreateQuote();
@@ -74,6 +76,7 @@ export const QuoteResultsPage = () => {
         brokerageAmount: '',
       },
     },
+    values: quote.isSuccess ? quote.data : undefined,
     mode: 'onChange',
   });
 

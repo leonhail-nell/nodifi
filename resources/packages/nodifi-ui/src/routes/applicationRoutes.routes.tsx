@@ -6,7 +6,6 @@ import {
   ApplicationLayout,
   CommercialLendingIndex,
   Documents,
-  EditApplicationQuote,
   EditSecurity,
   Entities,
   GenerateDocument,
@@ -20,6 +19,7 @@ import {
 import { NavigationProvider } from '@/providers/NavigationProvider';
 import {
   ApplicationLoader,
+  ApplicationQuoteLoader,
   commercialAssetRoutes,
   consumerApplicationRoutes,
   creditPaperRoutes,
@@ -146,7 +146,7 @@ export const applicationRoutes = (): RouteObject[] => [
           },
           {
             path: ':quote',
-            element: <EditApplicationQuote />,
+            element: <ApplicationQuoteLoader />,
           },
         ],
       },

@@ -72,6 +72,7 @@ export interface QuoteResultsProps {
   isForBusiness?: boolean;
   isSaved?: boolean;
   isWizard?: boolean;
+  isApplicationQuote?: boolean;
   onChange: (quote: QuoteFormSchemaType) => void;
 }
 
