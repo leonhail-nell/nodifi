@@ -15,18 +15,16 @@ export const ApplicationLoader = () => {
 
   switch (application?.applicationType) {
     case NodifiEnumValuesApplicationType.CommercialCompany:
-    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
     case NodifiEnumValuesApplicationType.CommercialPartnership:
     case NodifiEnumValuesApplicationType.CommercialSoleTrader:
-    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
-    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
       return <Navigate to={'./commercial-asset'} />;
+    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
+    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
+    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
     case NodifiEnumValuesApplicationType.ConsumerJoint:
     case NodifiEnumValuesApplicationType.ConsumerIndividual:
     case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
       return <Navigate to={'./preferences-and-priorities'} />;
-    case NodifiEnumValuesApplicationType.CommercialLending:
-      return <Navigate to={'./enquiry'} />;
     default:
       throw new Error('Unsupported application type.');
   }

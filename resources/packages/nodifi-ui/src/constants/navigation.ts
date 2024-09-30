@@ -159,11 +159,11 @@ export const ApplicationNavigationItems = (type: TypeOfNodifiEnumValuesApplicati
   switch (type) {
     case NodifiEnumValuesApplicationType.CommercialCompany:
     case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
     case NodifiEnumValuesApplicationType.CommercialPartnership:
       return CommercialAssetNavigationItems;
     case NodifiEnumValuesApplicationType.CommercialLending:
       return CommercialLendingNavigationItems;
+    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
     case NodifiEnumValuesApplicationType.ConsumerIndividual:
     case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
     case NodifiEnumValuesApplicationType.ConsumerJoint:
@@ -181,7 +181,6 @@ export const NodeNavigationItems = (
   switch (type) {
     case NodifiEnumValuesApplicationType.CommercialCompany:
     case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
     case NodifiEnumValuesApplicationType.CommercialPartnership:
       return entityParentKindId === NodifiEnumKindsBusiness.Business
         ? CommercialAssetEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
@@ -190,6 +189,7 @@ export const NodeNavigationItems = (
       return entityParentKindId === NodifiEnumKindsBusiness.Business
         ? CommercialLendingNodeBusinessNavigationItems
         : CommercialLendingNodePeopleNavigationItems;
+    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
     case NodifiEnumValuesApplicationType.ConsumerIndividual:
     case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
     case NodifiEnumValuesApplicationType.ConsumerJoint:
