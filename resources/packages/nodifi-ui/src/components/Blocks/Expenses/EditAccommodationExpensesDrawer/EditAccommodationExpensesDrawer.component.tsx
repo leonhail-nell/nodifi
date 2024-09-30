@@ -5,14 +5,16 @@ import { useNotifications } from '@/providers';
 import { EditAccommodationExpensesFormSchemaType, editAccommodationExpensesFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
 export const EditAccommodationExpensesDrawer = ({
+  assignedTo = [],
   applicants = [],
   expense,
 }: {
+  assignedTo?: string[];
   applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   expense?: App.ApplicationForms.Expenses.Data.Responses.ExpenseData;
 }) => {
@@ -26,10 +28,11 @@ export const EditAccommodationExpensesDrawer = ({
   } = useForm<EditAccommodationExpensesFormSchemaType>({
     defaultValues: {
       kind: null,
-      people: [],
+      people: assignedTo,
       paymentAmount: '',
       paymentFrequency: null,
     },
+    mode: 'onBlur',
     resolver: zodResolver(editAccommodationExpensesFormSchema),
     values: {
       kind: expense?.kind.id ?? null,
@@ -39,6 +42,8 @@ export const EditAccommodationExpensesDrawer = ({
     },
   });
   const { mutate: editAccommodationExpenses } = useEditAccommodationExpenses();
+
+  const showAssignTo = useMemo(() => applicants && applicants.length > 1, [applicants]);
 
   const handleSave = useCallback(() => {
     if (!application || !expense?.id) return;
@@ -116,25 +121,27 @@ export const EditAccommodationExpensesDrawer = ({
           Expense Details
         </Typography>
 
-        <FieldWrapper
-          label="Assigned to"
-          fieldId="assignedTo"
-          error={!!errors.people}
-          errorMessage={errors.people?.message}
-          renderField={() => (
-            <CheckButtonField control={control} name={'people'}>
-              {applicants.map((applicant) => (
-                <CheckButton
-                  fullWidth
-                  key={applicant.entity.id}
-                  title={applicant.entity.name}
-                  subtitle={applicant.kind.name}
-                  value={applicant.entity.id}
-                />
-              ))}
-            </CheckButtonField>
-          )}
-        />
+        {showAssignTo && (
+          <FieldWrapper
+            label="Assigned to"
+            fieldId="assignedTo"
+            error={!!errors.people}
+            errorMessage={errors.people?.message}
+            renderField={() => (
+              <CheckButtonField control={control} name={'people'}>
+                {applicants.map((applicant) => (
+                  <CheckButton
+                    fullWidth
+                    key={applicant.entity.id}
+                    title={applicant.entity.name}
+                    subtitle={applicant.kind.name}
+                    value={applicant.entity.id}
+                  />
+                ))}
+              </CheckButtonField>
+            )}
+          />
+        )}
 
         <FieldWrapper
           label="Payment Amount"

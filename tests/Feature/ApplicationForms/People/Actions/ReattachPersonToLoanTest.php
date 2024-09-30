@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 use App\ApplicationForms\People\Actions\ReattachPersonToLoan;
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use App\Nodifi\Support\PartTree\PartTree;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)->group('ApplicationForms');
@@ -67,4 +70,35 @@ it('changes the persons role on a loan', function () {
     expect($person->refresh()->parentParts)
         ->toHaveCount(1)
         ->first()->kind_type->toBe(Part::nonBorrowingSpouse());
+});
+
+it('removes a person from the loan and detaches living expense', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $person = $application->primaryApplicant();
+
+    FinancialObject::from(Expense::factory()->livingExpenses()->create())
+        ->attachParties(PartTree::make($application)->people());
+
+    expect($person->expenses->first->isLivingExpense()?->exists)
+        ->toBeTrue();
+
+    (new ReattachPersonToLoan())->__invoke($person);
+
+    expect($person->refresh()->expenses->first->isLivingExpense()?->exists)
+        ->toBeFalsy();
+});
+
+it('changes the persons role on a loan and keeps living expense attached', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $person = $application->primaryApplicant();
+
+    FinancialObject::from(Expense::factory()->livingExpenses()->create())
+        ->attachParties(PartTree::make($application)->people());
+
+    (new ReattachPersonToLoan())->__invoke($person, Part::nonBorrowingSpouse());
+
+    expect($person->refresh()->expenses->first->isLivingExpense()?->exists)
+        ->toBeTrue();
 });

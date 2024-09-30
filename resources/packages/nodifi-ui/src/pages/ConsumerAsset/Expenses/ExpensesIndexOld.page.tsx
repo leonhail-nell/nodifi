@@ -98,7 +98,7 @@ export const ExpensesIndexOld = ({ backButtonProps, nextButtonProps }: ExpensesI
 
       <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
 
-      <EditAccommodationExpensesDrawer applicants={applicants} expense={accommodationExpense} />
+      <EditAccommodationExpensesDrawer applicants={applicants} assignedTo={[]} expense={accommodationExpense} />
 
       <PageContent isLoading={isMonthlyLivingExpensesLoading || isAccommodationExpensesLoading || isApplicantsLoading}>
         <FormProvider {...methods}>

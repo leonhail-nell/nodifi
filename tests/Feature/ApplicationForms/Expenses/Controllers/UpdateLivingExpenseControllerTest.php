@@ -7,7 +7,10 @@ use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\LivingExpense;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -268,10 +271,22 @@ it('allows updates with null and empty strings', function () {
         });
 });
 
-it('creates and updates expense if one does not exist', function () {
-    $application = Application::factory()->create([
+it('creates and updates expense if one does not exist and attaches to people on application', function () {
+    $application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor = $this->resolveActor('user'),
     ]);
+
+    AddApplicationPart::make($application)
+        ->add($person = Person::factory()->create())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    AddApplicationPart::make($application)
+        ->add($nonBorrowingSpouse = Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::nonBorrowingSpouse())
+        ->save();
 
     patchJson(
         uri: route('api.v2.applications.forms.expenses.living.update', [
@@ -289,4 +304,6 @@ it('creates and updates expense if one does not exist', function () {
         });
 
     expect($application->expenses->first->isLivingExpense()->livingExpenses)->toHaveCount(1);
+    expect($person->expenses->first->isLivingExpense()->livingExpenses)->toHaveCount(1);
+    expect($nonBorrowingSpouse->expenses->first->isLivingExpense()->livingExpenses)->toHaveCount(1);
 });

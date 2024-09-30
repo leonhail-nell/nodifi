@@ -300,6 +300,9 @@ Route::middleware([
                     Route::post('{person:id}/addresses', People\CreateAddressController::class)->name('addresses.store');
                     Route::patch('{person:id}/addresses/{occupancy:id}', People\UpdateAddressController::class)->name('addresses.update');
                     Route::delete('{person:id}/addresses/{occupancy:id}', People\DeleteAddressController::class)->name('addresses.destroy');
+                    Route::get('{person:id}/expenses/accommodation', Expenses\GetAccommodationExpensesForPersonController::class)->name('expenses.accommodation');
+                    Route::get('{person:id}/expenses/living', Expenses\GetLivingExpensesForPersonController::class)->name('expenses.living');
+                    Route::patch('{person:id}/expenses/living', Expenses\UpdateLivingExpenseForPersonController::class)->name('expenses.living.update');
                 });
 
                 Route::prefix('preferences-and-priorities')->name('preferences-and-priorities.')->group(function () {

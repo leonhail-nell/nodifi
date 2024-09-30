@@ -11,6 +11,7 @@ use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -27,9 +28,15 @@ class UpdateLivingExpenseController
         Application $application,
         UpdateLivingExpenses $updateLivingExpenses,
     ) {
-        $expense = $application->expenses->first->isLivingExpense() ?: $application->expenses()->save(Expense::make([
-            'kind_id' => (string) Kinds\Expense::livingExpenses(),
-        ]));
+        $expense = $application->expenses->first->isLivingExpense();
+
+        if (! $expense) {
+            $application->expenses()->save($expense = Expense::make([
+                'kind_id' => (string) Kinds\Expense::livingExpenses(),
+            ]));
+
+            $expense->people()->sync(PartTree::make($application)->people()->pluck('id'));
+        }
 
         return LivingExpenseData::fromExpense(
             $updateLivingExpenses(

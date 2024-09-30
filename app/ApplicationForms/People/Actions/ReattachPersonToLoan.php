@@ -44,6 +44,10 @@ class ReattachPersonToLoan
             ->where('child_partable_id', $person->id)
             ->delete();
 
+        if (is_null($newRole)) {
+            $person->expenses()->detach();
+        }
+
         if (filled($newRole)) {
             AddApplicationPart::make($person->application)
                 ->add($person)

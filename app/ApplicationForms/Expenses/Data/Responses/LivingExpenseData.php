@@ -8,11 +8,13 @@ use App\Data\Data;
 use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class LivingExpenseData extends Data
+final class LivingExpenseData extends Data
 {
     public function __construct(
         public Money $total,
@@ -56,7 +58,62 @@ class LivingExpenseData extends Data
 
     public static function fromApplication(Application $application): self
     {
-        return static::fromExpense($application->expenses->first->isLivingExpense());
+        return self::fromExpense($application->expenses->first->isLivingExpense());
+    }
+
+    public static function fromPerson(Person $person): self
+    {
+        $expense = $person->expenses->first->isLivingExpenses();
+
+        /**
+         * @var Collection<string, \App\Nodifi\Money\Money>|null $livingExpenses
+         */
+        $livingExpenses = $expense?->livingExpenses
+            ->keyBy('type.value')
+            ->map
+            ->monthly_amount;
+
+        $getAmount = fn (LivingExpenseType $type) => $livingExpenses?->get($type->value) ?: Money::make(0);
+
+        return new self(
+            total: $expense?->monthly_amount ?: Money::make(0),
+            ownerOccupiedPropertyMaintenance: $getAmount(LivingExpenseType::OwnerOccupiedPropertyMaintenance),
+            ownerOccupiedCouncilRates: $getAmount(LivingExpenseType::OwnerOccupiedCouncilRates),
+            investmentPropertyMaintenance: $getAmount(LivingExpenseType::InvestmentPropertyMaintenance),
+            investmentPropertyCouncilRates: $getAmount(LivingExpenseType::InvestmentPropertyCouncilRates),
+            bodyCorporateStrataLandTax: $getAmount(LivingExpenseType::BodyCorporateStrataLandTax),
+            electricity: $getAmount(LivingExpenseType::Electricity),
+            gas: $getAmount(LivingExpenseType::Gas),
+            water: $getAmount(LivingExpenseType::Water),
+            phoneAndInternet: $getAmount(LivingExpenseType::PhoneAndInternet),
+            payTvAndStreamingServices: $getAmount(LivingExpenseType::PayTvAndStreamingServices),
+            homeAndContentsInsurance: $getAmount(LivingExpenseType::HomeAndContentsInsurance),
+            motorVehicleInsurance: $getAmount(LivingExpenseType::MotorVehicleInsurance),
+            otherVehicleInsurance: $getAmount(LivingExpenseType::OtherVehicleInsurance),
+            healthInsurance: $getAmount(LivingExpenseType::HealthInsurance),
+            sicknessAccidentIncomeLifeInsurance: $getAmount(LivingExpenseType::SicknessAccidentIncomeLifeInsurance),
+            otherInsurance: $getAmount(LivingExpenseType::OtherInsurance),
+            earlyChildhoodEducation: $getAmount(LivingExpenseType::EarlyChildhoodEducation),
+            publicSchooling: $getAmount(LivingExpenseType::PublicSchooling),
+            privateSchooling: $getAmount(LivingExpenseType::PrivateSchooling),
+            higherEducationAndCourses: $getAmount(LivingExpenseType::HigherEducationAndCourses),
+            motorVehicleRegistration: $getAmount(LivingExpenseType::MotorVehicleRegistration),
+            motorVehicleMaintenance: $getAmount(LivingExpenseType::MotorVehicleMaintenance),
+            motorVehicleFuel: $getAmount(LivingExpenseType::MotorVehicleFuel),
+            otherVehicleRegistration: $getAmount(LivingExpenseType::OtherVehicleRegistration),
+            otherVehicleMaintenance: $getAmount(LivingExpenseType::OtherVehicleMaintenance),
+            otherVehicleFuel: $getAmount(LivingExpenseType::OtherVehicleFuel),
+            groceriesFoodAndAlcohol: $getAmount(LivingExpenseType::GroceriesFoodAndAlcohol),
+            clothingAndPersonalCare: $getAmount(LivingExpenseType::ClothingAndPersonalCare),
+            medicalAndHealth: $getAmount(LivingExpenseType::MedicalAndHealth),
+            recreationAndEntertainment: $getAmount(LivingExpenseType::RecreationAndEntertainment),
+            holidaysAndTravel: $getAmount(LivingExpenseType::HolidaysAndTravel),
+            gambling: $getAmount(LivingExpenseType::Gambling),
+            publicTransportAndParking: $getAmount(LivingExpenseType::PublicTransportAndParking),
+            petCare: $getAmount(LivingExpenseType::PetCare),
+            familyMaintenance: $getAmount(LivingExpenseType::FamilyMaintenance),
+            otherGeneralLiving: $getAmount(LivingExpenseType::OtherGeneralLiving),
+        );
     }
 
     public static function fromExpense(?Expense $expense): self
@@ -67,7 +124,7 @@ class LivingExpenseData extends Data
 
         $getAmount = fn (LivingExpenseType $type) => $livingExpenses?->get($type->value) ?: Money::make(0);
 
-        return new static(
+        return new self(
             total: $expense?->monthly_amount ?: Money::make(0),
             ownerOccupiedPropertyMaintenance: $getAmount(LivingExpenseType::OwnerOccupiedPropertyMaintenance),
             ownerOccupiedCouncilRates: $getAmount(LivingExpenseType::OwnerOccupiedCouncilRates),

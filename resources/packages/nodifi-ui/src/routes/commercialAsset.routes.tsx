@@ -6,13 +6,13 @@ import {
   AddIncome,
   AddPrimaryBorrower,
   AssetsAndLiabilitiesOverview,
+  CommercialAssetExpensesIndex,
   EditAssetsAndLiabilities,
   EditBusinessIncome,
   EditEmployment,
   EditIncome,
   EntityStructure,
   EntityStructureEditDetails,
-  ExpensesIndexOld,
   IncomeIndex,
   ReferencesBrokerAdd,
   ReferencesBrokerEdit,
@@ -204,12 +204,7 @@ export const commercialAssetRoutes = (): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      element: (
-                        <ExpensesIndexOld
-                          nextButtonProps={{ to: '../..', label: 'Save' }}
-                          backButtonProps={{ to: '../assets-and-liabilities' }}
-                        />
-                      ),
+                      element: <CommercialAssetExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />,
                     },
                   ],
                 },

@@ -1361,11 +1361,6 @@ parameters:
 			path: app/ApplicationForms/Expenses/Actions/UpdateLivingExpenses.php
 
 		-
-			message: "#^Parameter \\#1 \\$expense of callable App\\\\ApplicationForms\\\\Expenses\\\\Actions\\\\UpdateLivingExpenses expects App\\\\Models\\\\Application\\\\Expense, App\\\\Models\\\\Application\\\\Expense\\|false given\\.$#"
-			count: 1
-			path: app/ApplicationForms/Expenses/Controllers/UpdateLivingExpenseController.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Expenses/Data/LivingExpense.php
@@ -1382,11 +1377,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$key of method Illuminate\\\\Support\\\\Collection\\<int,App\\\\Nodifi\\\\Money\\\\Money\\>\\:\\:get\\(\\) expects int, string given\\.$#"
-			count: 1
-			path: app/ApplicationForms/Expenses/Data/Responses/LivingExpenseData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Expenses/Data/Responses/LivingExpenseData.php
 

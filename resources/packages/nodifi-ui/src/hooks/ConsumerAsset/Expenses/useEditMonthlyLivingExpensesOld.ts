@@ -36,9 +36,9 @@ export const useEditMonthlyLivingExpensesOld = ({ onSuccess, onError }: UseEditM
 
       return client.patch(`applications/${application}/forms/expenses/living`, payload);
     },
-    onSuccess: () => {
+    onSuccess: (_, { application }) => {
       onSuccess?.();
-      queryClient.resetQueries({ queryKey: ['useMonthlyLivingExpenses'] });
+      queryClient.resetQueries({ queryKey: ['useMonthlyLivingExpenses', application] });
     },
     onError: () => onError?.(),
   });

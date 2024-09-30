@@ -3,9 +3,12 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use App\Nodifi\Support\PartTree\PartTree;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -141,4 +144,27 @@ it('only removes people from empty application', function () {
 
     expect($application->refresh()->people)->toHaveCount(1);
     expect($person->refresh()->parentParts)->toBeEmpty();
+});
+
+it('removes a person and detaches living expense relationship', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $person = $application->primaryApplicant();
+
+    FinancialObject::from(Expense::factory()->livingExpenses()->create())
+        ->attachParties(PartTree::make($application)->people());
+
+    expect($person->expenses->first->isLivingExpense()?->exists)
+        ->toBeTrue();
+
+    patchJson(route('api.v2.applications.forms.people.remove', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertNoContent();
+
+    expect($person->refresh()->expenses->first->isLivingExpense()?->exists)
+        ->toBeFalsy();
 });
