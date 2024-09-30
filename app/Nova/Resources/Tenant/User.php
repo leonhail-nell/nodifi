@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Enums\AuState;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Resource;
 use App\User as UserModel;
@@ -92,6 +93,10 @@ class User extends Resource
                 ->updateRules('unique:users,email,{{resourceId}}'),
 
             Text::make('Address', 'address')->onlyOnForms(),
+
+            Select::make('State')
+                ->filterable()
+                ->options(array_flip(AuState::options())),
 
             Password::make('Password')
                 ->onlyOnForms()
