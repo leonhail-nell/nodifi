@@ -30,14 +30,19 @@ export const IndividualDetails = ({ application, applicationType }: IndividualDe
             <Typography noWrap color={'text.secondary'}>
               {person.role}
             </Typography>
-            <Stack direction="row" spacing={1} alignItems="center">
-              <Phone sx={{ fontSize: 14 }} />
-              <Typography variant={'label'}>{person.mobileNumber}</Typography>
-            </Stack>
-            <Stack direction="row" spacing={1} alignItems="center">
-              <MailOutline sx={{ fontSize: 14 }} />
-              <Typography variant={'label'}>{person.email}</Typography>
-            </Stack>
+            {person.mobileNumber && (
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Phone sx={{ fontSize: 14 }} />
+                <Typography variant={'label'}>{person.mobileNumber}</Typography>
+              </Stack>
+            )}
+
+            {person.email && (
+              <Stack direction="row" spacing={1} alignItems="center">
+                <MailOutline sx={{ fontSize: 14 }} />
+                <Typography variant={'label'}>{person.email}</Typography>
+              </Stack>
+            )}
           </Stack>
 
           <Stack direction={'row'} alignItems={'center'} justifyContent={{ md: 'start', lg: 'end' }} spacing={1}>

@@ -1,10 +1,10 @@
-import { BaseDialog, FieldWrapper } from '@/components';
+import { BaseDialog, FieldWrapper, SetPeopleDialog } from '@/components';
 import { Modal } from '@/constants';
 import { useChangeApplicationType, useModal } from '@/hooks';
 import { useGetApplicationType } from '@/hooks/Applications/useGetApplicationType';
 import { useNotifications } from '@/providers';
-import { ChangeApplicationTypeSchemaType, changeApplicationTypeSchema } from '@/schemas';
-import { NodifiEnumApplicantType } from '@/types/enums';
+import { ChangeApplicationTypeSchemaType, SetPeopleSchemaType, changeApplicationTypeSchema } from '@/schemas';
+import { NodifiEnumApplicantType, NodifiEnumValuesAppLoanType, NodifiEnumValuesLoanType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, MenuItem, Select, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { t } from 'i18next';
@@ -22,6 +22,7 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
     resolver: zodResolver(changeApplicationTypeSchema),
     defaultValues: {
       type: NodifiEnumApplicantType.Business,
+      loanType: NodifiEnumValuesLoanType.AssetFinance,
       isForBusinessUse: false,
     },
     mode: 'onChange',
@@ -29,6 +30,7 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
       ? {
           values: {
             type: data.type,
+            loanType: data.loanType,
             isForBusinessUse: data.isForBusinessUse,
           },
         }
@@ -38,14 +40,16 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
   const {
     handleSubmit,
     watch,
-    formState: { errors },
+    formState: { errors, isDirty },
     control,
     setValue,
   } = methods;
 
   const [, close, isOpen] = useModal(Modal.ChangeApplicationTypeDialog);
+  const [openSetPeopleDialog] = useModal(Modal.SetPeopleDialog);
 
   const typeValue = watch('type');
+  const isForBusinessUseValue = watch('isForBusinessUse');
 
   const handleApplicationTypeChange = useCallback(
     (value: string | null) => {
@@ -58,43 +62,55 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
     [setValue]
   );
 
-  const handleSubmitApplicationType = useCallback(() => {
-    handleSubmit((data) => {
-      changeApplicationType.mutate(
-        { application, data: { type: data.type, isForBusinessUse: data.isForBusinessUse } },
-        {
-          onSuccess: () => {
-            close();
-            addNotification({
-              title: `Changes have been saved.`,
-              severity: 'success',
-            });
+  const handleSubmitApplicationType = useCallback(
+    (people?: SetPeopleSchemaType) => {
+      handleSubmit((data) => {
+        changeApplicationType.mutate(
+          {
+            application,
+            data: {
+              type: data.type,
+              loanType: data.loanType,
+              isForBusinessUse: data.isForBusinessUse,
+              ...(people ? people : {}),
+            },
           },
-          onError: () => {
-            addNotification({
-              title: 'Error changing application type',
-              severity: 'error',
-            });
-          },
-        }
-      );
-    })();
-  }, [application, changeApplicationType, addNotification, handleSubmit, close]);
+          {
+            onSuccess: () => {
+              addNotification({
+                title: `Changes have been saved.`,
+                severity: 'success',
+              });
+            },
+            onError: () => {
+              addNotification({
+                title: 'Error changing application type',
+                severity: 'error',
+              });
+            },
+          }
+        );
+      })();
+      close();
+    },
+    [application, changeApplicationType, addNotification, handleSubmit, close]
+  );
+
+  const handleUpdateApplicationType = useCallback(() => {
+    typeValue === NodifiEnumApplicantType.Business ? handleSubmitApplicationType() : openSetPeopleDialog();
+  }, [typeValue, handleSubmitApplicationType, openSetPeopleDialog]);
 
   return (
     <BaseDialog
       title={'Change Application Type'}
-      titleProps={{
-        variant: 'h2',
-      }}
       primaryAction={{
-        text: 'Submit',
-        onClick: handleSubmitApplicationType,
+        text: 'Update',
+        onClick: handleUpdateApplicationType,
         buttonProps: {
           variant: 'contained',
           color: 'primary',
           loading: changeApplicationType.isLoading,
-          disabled: changeApplicationType.isLoading,
+          disabled: !isDirty,
         },
       }}
       secondaryAction={{
@@ -150,7 +166,7 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
               control={control}
               name="isForBusinessUse"
               render={({ field: { onChange, value, ...field } }) => (
-                <ToggleButtonGroup {...field} value={value} onChange={(_e, d) => onChange(d)} exclusive fullWidth>
+                <ToggleButtonGroup {...field} value={value} onChange={(_, d) => onChange(d)} exclusive fullWidth>
                   <ToggleButton value={false} data-testid="business-no">
                     No
                   </ToggleButton>
@@ -164,12 +180,40 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
         />
       )}
 
+      <FieldWrapper
+        fieldId="loanType"
+        label="Loan Type"
+        error={!!errors.loanType}
+        errorMessage={errors.loanType?.message}
+        renderField={() => (
+          <Controller
+            control={control}
+            name="loanType"
+            render={({ field: { onChange, value, ...field } }) => (
+              <ToggleButtonGroup {...field} value={value} onChange={(_, d) => onChange(d)} exclusive fullWidth>
+                <ToggleButton value={NodifiEnumValuesLoanType.AssetFinance}>
+                  {isForBusinessUseValue
+                    ? t(NodifiEnumValuesAppLoanType.CommercialAsset, { ns: 'appLoanType' })
+                    : t(NodifiEnumValuesAppLoanType.ConsumerAsset, { ns: 'appLoanType' })}
+                </ToggleButton>
+                <ToggleButton value={NodifiEnumValuesLoanType.Unsecured}>
+                  {isForBusinessUseValue
+                    ? t(NodifiEnumValuesAppLoanType.BusinessFunding, { ns: 'appLoanType' })
+                    : t(NodifiEnumValuesAppLoanType.PersonalLoan, { ns: 'appLoanType' })}
+                </ToggleButton>
+              </ToggleButtonGroup>
+            )}
+          />
+        )}
+      />
+
       <Alert severity="warning">
         <Typography variant="body2">
           Warning. Changing to {typeValue} will remove the roles from the individuals on the application. These can be
           re-added by selecting an existing person.
         </Typography>
       </Alert>
+      <SetPeopleDialog onSubmit={handleSubmitApplicationType} />
     </BaseDialog>
   );
 };

@@ -18,6 +18,8 @@ export const useChangeApplicationType = () => {
       queryClient.resetQueries(['getApplication', application]);
       queryClient.resetQueries(['useGetApplicationType', application]);
       queryClient.resetQueries(['useGetLenderFlow', application]);
+      queryClient.resetQueries(['useEnablementIndividualDetails', application]);
+      queryClient.resetQueries(['useGetLoanSpecificDetails', application]);
     },
   });
 };

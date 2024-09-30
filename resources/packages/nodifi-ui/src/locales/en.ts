@@ -7,6 +7,7 @@ import {
   NodifiEnumKindsPart,
   NodifiEnumKindsPurchase,
   NodifiEnumKindsReference,
+  NodifiEnumValuesAppLoanType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesEmploymentJobStatus,
 } from '@/types/enums';
@@ -202,6 +203,12 @@ export default {
   applicantType: {
     [NodifiEnumApplicantType.Person]: 'Individual',
     [NodifiEnumApplicantType.Business]: 'Business',
+  },
+  appLoanType: {
+    [NodifiEnumValuesAppLoanType.ConsumerAsset]: 'Asset Finance',
+    [NodifiEnumValuesAppLoanType.PersonalLoan]: 'Personal Loan',
+    [NodifiEnumValuesAppLoanType.CommercialAsset]: 'Equipment Finance',
+    [NodifiEnumValuesAppLoanType.BusinessFunding]: 'Business Funding',
   },
   enablementApplicationType: {
     [NodifiEnumValuesApplicationType.ConsumerIndividual]: {

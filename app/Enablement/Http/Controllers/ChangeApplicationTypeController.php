@@ -9,7 +9,10 @@ use App\Enablement\Http\Requests\ChangeApplicationTypeRequest;
 use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Values\LoanType;
 use App\OpenApi\Attributes;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
@@ -27,10 +30,17 @@ class ChangeApplicationTypeController extends Controller
     ) {
         Gate::denyIf($application->isClosed());
 
+        $primaryPerson = $application->people->find($request->input('primaryPerson'));
+        $secondaryPerson = $application->people->find($request->input('secondaryPerson'));
+
         $changeApplicationType(
             application: $application,
             toType: ApplicantType::tryFrom($request->input('type')),
             isForBusinessUse: $request->boolean('isForBusinessUse'),
+            loanType: LoanType::from($request->input('loanType')),
+            primaryPerson: $primaryPerson instanceof Person ? $primaryPerson : null,
+            secondaryPerson: $secondaryPerson instanceof Person ? $secondaryPerson : null,
+            secondaryPersonRole: Part::tryFrom($request->input('secondaryPersonRole')),
         );
 
         return response()->noContent();

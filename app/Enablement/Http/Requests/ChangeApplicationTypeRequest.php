@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Requests;
 
+use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Values\LoanType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ChangeApplicationTypeRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -21,10 +25,29 @@ class ChangeApplicationTypeRequest extends FormRequest implements HasOpenApiSche
                 'required',
                 new AcceptedEnum(ApplicantType::class),
             ],
+            'loanType' => [
+                'required',
+                new AcceptedEnum(LoanType::class),
+            ],
             'isForBusinessUse' => [
                 'required_if:type,'.ApplicantType::person()->value,
                 'nullable',
                 'boolean',
+            ],
+            'primaryPerson' => [
+                'nullable',
+                Rule::exists(Person::class, 'id'),
+            ],
+            'secondaryPerson' => [
+                'nullable',
+                Rule::exists(Person::class, 'id'),
+            ],
+            'secondaryPersonRole' => [
+                'required_with:secondaryPerson',
+                Rule::in([
+                    Part::applicant()->value,
+                    Part::nonBorrowingSpouse()->value,
+                ]),
             ],
         ];
     }

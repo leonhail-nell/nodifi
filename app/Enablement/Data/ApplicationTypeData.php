@@ -7,6 +7,7 @@ namespace App\Enablement\Data;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Values\LoanType;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -14,6 +15,7 @@ final class ApplicationTypeData extends Data
 {
     public function __construct(
         public readonly ?ApplicantType $type,
+        public readonly ?LoanType $loanType,
         public readonly bool $isForBusinessUse,
     ) {}
 
@@ -21,6 +23,7 @@ final class ApplicationTypeData extends Data
     {
         return new self(
             type: $application->applicant_type,
+            loanType: LoanType::tryFrom($application->loan?->loan_type),
             isForBusinessUse: $application->isCommercial(),
         );
     }

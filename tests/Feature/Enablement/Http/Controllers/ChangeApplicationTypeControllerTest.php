@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\LoanType;
 use Laravel\Passport\Passport;
+
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
 use function PHPUnit\Framework\assertEquals;
+use function PHPUnit\Framework\assertTrue;
 
 uses(TenantedTestCase::class);
 
@@ -28,13 +32,14 @@ it('changes the application type', function () {
         data: [
             'type' => (string) ApplicantType::person(),
             'isForBusinessUse' => true,
+            'loanType' => LoanType::unsecured(),
         ],
     )->assertNoContent();
 
     assertEquals(ApplicationType::commercialPAYGChattelMortgage(), $application->refresh()->type);
 });
 
-it('only requires the business use parameter when needed', function () {
+it('only requires the business use and loan type parameter when needed', function () {
     $application = Application::factory()->consumerIndividual()->create([
         'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
     ]);
@@ -47,6 +52,7 @@ it('only requires the business use parameter when needed', function () {
         ]),
         data: [
             'type' => (string) ApplicantType::business(),
+            'loanType' => LoanType::unsecured(),
         ],
     )->assertNoContent();
 
@@ -66,6 +72,7 @@ it('requires a valid applicant type', function () {
         ]),
         data: [
             'type' => 'Beep Boop',
+            'loanType' => LoanType::unsecured(),
         ],
     )
         ->assertBadRequest()
@@ -85,6 +92,7 @@ it('requires for business use for individual applications', function () {
         ]),
         data: [
             'type' => (string) ApplicantType::person(),
+            'loanType' => LoanType::unsecured(),
         ],
     )
         ->assertBadRequest()
@@ -108,8 +116,187 @@ it('forbids changing application type when application is closed', function () {
         ]),
         data: [
             'type' => (string) ApplicantType::person(),
+            'loanType' => LoanType::unsecured(),
             'isForBusinessUse' => true,
         ],
     )
         ->assertForbidden();
+});
+
+it('can change secondary applicant into primary applicant', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    $primary = $application->primaryApplicant();
+    $secondary = $application->secondaryPerson();
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => (string) ApplicantType::person(),
+            'loanType' => LoanType::unsecured(),
+            'isForBusinessUse' => false,
+            'primaryPerson' => $secondary->id,
+            'secondaryPerson' => $primary->id,
+            'secondaryPersonRole' => Part::applicant()->value,
+        ],
+    )
+        ->assertNoContent();
+
+    assertEquals($secondary->id, $application->refresh()->primaryApplicant()->id);
+});
+
+it('can change secondary applicant into non-borrowing spouse', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    $primary = $application->primaryApplicant();
+    $secondary = $application->secondaryPerson();
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => (string) ApplicantType::person(),
+            'loanType' => LoanType::unsecured(),
+            'isForBusinessUse' => true,
+            'primaryPerson' => $primary->id,
+            'secondaryPerson' => $secondary->id,
+            'secondaryPersonRole' => Part::nonBorrowingSpouse()->value,
+        ],
+    )
+        ->assertNoContent();
+
+    assertTrue($secondary->refresh()->isNonBorrower());
+});
+
+it('requires loan type', function () {
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => (string) ApplicantType::person(),
+            'isForBusinessUse' => true,
+        ],
+    )
+        ->assertBadRequest()
+        ->assertValidationFields('loanType');
+});
+
+it('requires a valid loan type', function () {
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => (string) ApplicantType::person(),
+            'isForBusinessUse' => true,
+            'loanType' => null,
+        ],
+    )
+        ->assertBadRequest()
+        ->assertValidationFields('loanType');
+});
+
+it('requires a primary applicant', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    $secondary = $application->secondaryPerson();
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => (string) ApplicantType::person(),
+            'isForBusinessUse' => true,
+            'loanType' => LoanType::assetFinance(),
+            'primaryPerson' => null,
+            'secondaryPerson' => $secondary->id,
+            'secondaryPersonRole' => Part::applicant()->value,
+        ],
+    )
+        ->assertBadRequest()
+        ->assertValidationFields('primaryPerson');
+});
+
+it('requires secondary applicant role', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    $primary = $application->primaryApplicant();
+    $secondary = $application->secondaryPerson();
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => (string) ApplicantType::person(),
+            'isForBusinessUse' => true,
+            'loanType' => LoanType::assetFinance(),
+            'primaryPerson' => $primary->id,
+            'secondaryPerson' => $secondary->id,
+            'secondaryPersonRole' => null,
+        ],
+    )
+        ->assertBadRequest()
+        ->assertValidationFields('secondaryPersonRole');
+});
+
+it('removes primary and secondary applicants for business application', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    $primary = $application->primaryApplicant();
+    $secondary = $application->secondaryPerson();
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => (string) ApplicantType::business(),
+            'isForBusinessUse' => true,
+            'loanType' => LoanType::assetFinance(),
+            'primaryPerson' => $primary->id,
+            'secondaryPerson' => $secondary->id,
+            'secondaryPersonRole' => Part::applicant()->value,
+        ],
+    );
+
+    assertEquals($application->refresh()->primaryApplicant(), null);
+    assertEquals($application->refresh()->secondaryPerson(), null);
 });

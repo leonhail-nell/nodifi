@@ -34,6 +34,7 @@ export const Modal = {
   SmsTemplateDrawer: 'sms-template-drawer',
   EnablementSendDocumentsDialog: 'enablement-send-documents-dialog',
   ChangeApplicationTypeDialog: 'change-application-type-dialog',
+  SetPeopleDialog: 'set-people-dialog',
   ChangeApplicationStatusDialog: 'change-application-status-dialog',
   EditLoanDetailsDrawer: 'edit-loan-details-drawer',
   ReferralHubAgreementUpdateDialog: 'referral-hub-agreement-update-dialog',
