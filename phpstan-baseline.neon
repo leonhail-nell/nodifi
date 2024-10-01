@@ -2457,7 +2457,7 @@ parameters:
 
 		-
 			message: "#^Call to an undefined method Brick\\\\Money\\\\RationalMoney\\:\\:toMoney\\(\\)\\.$#"
-			count: 5
+			count: 8
 			path: app/Calculators/StructuredPayments/Amortisation/Standard/InAdvance.php
 
 		-
@@ -2472,12 +2472,12 @@ parameters:
 
 		-
 			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:\\$remainingPrincipal \\(App\\\\Nodifi\\\\Money\\\\RationalMoney\\) does not accept Brick\\\\Money\\\\RationalMoney\\.$#"
-			count: 2
+			count: 4
 			path: app/Calculators/StructuredPayments/Amortisation/Standard/InAdvance.php
 
 		-
 			message: "#^Call to an undefined method Brick\\\\Money\\\\RationalMoney\\:\\:toMoney\\(\\)\\.$#"
-			count: 3
+			count: 4
 			path: app/Calculators/StructuredPayments/Amortisation/Standard/InArrears.php
 
 		-
@@ -2507,7 +2507,7 @@ parameters:
 
 		-
 			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:\\$remainingPrincipal \\(App\\\\Nodifi\\\\Money\\\\RationalMoney\\) does not accept Brick\\\\Money\\\\RationalMoney\\.$#"
-			count: 2
+			count: 3
 			path: app/Calculators/StructuredPayments/Amortisation/Standard/InArrears.php
 
 		-
@@ -2626,22 +2626,7 @@ parameters:
 			path: app/Calculators/StructuredPayments/Amortise.php
 
 		-
-			message: "#^Parameter \\#1 \\$period of method App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:isLastAdvancePayment\\(\\) expects int, int\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Amortise.php
-
-		-
 			message: "#^Parameter \\#1 \\$period of method App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:isLastArrearsPayment\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Amortise.php
-
-		-
-			message: "#^Parameter \\$schedule of class App\\\\Calculators\\\\StructuredPayments\\\\Amortisation\\\\Balanced\\\\InAdvance constructor expects Illuminate\\\\Support\\\\Collection\\<int, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\>, Illuminate\\\\Support\\\\Collection\\<int, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\> given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Amortise.php
-
-		-
-			message: "#^Parameter \\$schedule of class App\\\\Calculators\\\\StructuredPayments\\\\Amortisation\\\\Balanced\\\\InArrears constructor expects Illuminate\\\\Support\\\\Collection\\<int, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\>, Illuminate\\\\Support\\\\Collection\\<int, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\> given\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/Amortise.php
 
@@ -2654,36 +2639,6 @@ parameters:
 			message: "#^Call to an undefined method App\\\\Nodifi\\\\Money\\\\RationalMoney\\|Brick\\\\Money\\\\RationalMoney\\:\\:toMoney\\(\\)\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/AmortiseWithAdditionalPayments.php
-
-		-
-			message: "#^Cannot access property \\$period on App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\|null\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortiseWithAdditionalPayments.php
-
-		-
-			message: "#^PHPDoc type Illuminate\\\\Support\\\\Collection\\<int, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\> of property App\\\\Calculators\\\\StructuredPayments\\\\AmortiseWithAdditionalPayments\\:\\:\\$schedule is not covariant with PHPDoc type Illuminate\\\\Support\\\\Collection\\<int, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\> of overridden property App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:\\$schedule\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortiseWithAdditionalPayments.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<int,App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\>\\:\\:map\\(\\) expects callable\\(App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment, int\\)\\: App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment, Closure\\(App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\)\\: App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortiseWithAdditionalPayments.php
-
-		-
-			message: "#^Parameter \\#2 \\$schedule of method App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:__construct\\(\\) expects Illuminate\\\\Support\\\\Collection\\<int, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\>, Illuminate\\\\Support\\\\Collection\\<int, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\> given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortiseWithAdditionalPayments.php
-
-		-
-			message: "#^Cannot access property \\$principal on App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\|null\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
-
-		-
-			message: "#^Cannot access property \\$remainingPrincipal on App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\|null\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
 
 		-
 			message: "#^Match expression does not handle remaining value\\: true$#"
@@ -2721,8 +2676,13 @@ parameters:
 			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
 
 		-
+			message: "#^Parameter \\$amount of class App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment constructor expects App\\\\Nodifi\\\\Money\\\\Money, Brick\\\\Money\\\\Money given\\.$#"
+			count: 1
+			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
+
+		-
 			message: "#^Parameter \\$principal of class App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment constructor expects App\\\\Nodifi\\\\Money\\\\Money, Brick\\\\Money\\\\Money given\\.$#"
-			count: 2
+			count: 1
 			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
 
 		-

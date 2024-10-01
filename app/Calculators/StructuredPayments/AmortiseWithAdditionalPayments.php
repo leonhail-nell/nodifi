@@ -13,7 +13,7 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
 {
     /**
      * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
-     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment>  $schedule
+     * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment>  $additionalPayments
      */
     public function __construct(
         protected AmortisationCalculator $calculator,
@@ -28,12 +28,12 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
      */
     public function calculate(): Collection
     {
-        return $this->schedule->map(function (ScheduledPayment $payment) {
+        return $this->schedule->map(function (ScheduledPayment $payment, int $period) {
             $this->currentPeriod = $payment->period;
 
             return match (true) {
                 $payment->period === 1 => $this->firstPayment($payment->date),
-                $payment->period === $this->schedule->last()->period => $this->lastPayment($payment->date),
+                $this->isLastArrearsPayment($period), $this->isLastAdvancePayment($period) => $this->lastPayment($payment->date),
                 default => $this->progressPayment($payment->date),
             };
         });

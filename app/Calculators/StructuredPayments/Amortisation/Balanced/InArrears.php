@@ -32,7 +32,7 @@ class InArrears extends AmortiseWithAdditionalPayments
             additionalPayment: $additional,
             remainingPrincipal: $this->remainingPrincipal->toMoney(),
             principal: $principal->toMoney(),
-            interest: $interest->tomoney(),
+            interest: $interest->toMoney(),
             runningBalance: $this->runningBalance->toMoney(),
             amount: $amount,
         );
@@ -49,9 +49,9 @@ class InArrears extends AmortiseWithAdditionalPayments
             RoundingMode::DOWN
         )->minus($amount);
 
-        $principal = $previousPrincipal->minus($this->remainingPrincipal);
+        $principal = $previousPrincipal->minus($this->calculator->input->goalSeekValue);
         $interest = $amount->toRational()->minus($principal);
-        $amount = $amount->plus($this->balloon->amount);
+        $amount = $amount->plus($this->calculator->input->goalSeekValue);
 
         return new ScheduledPayment(
             period: $this->currentPeriod,

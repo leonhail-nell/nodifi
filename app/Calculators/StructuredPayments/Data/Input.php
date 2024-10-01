@@ -33,6 +33,12 @@ final readonly class Input
 
     public Money $goalSeekValue;
 
+    /**
+     * The goal seek target is the key we look at when trying to balance payments
+     * when working with additional payments that are part of the amortisation.
+     */
+    public int $goalSeekTarget;
+
     public Money $financedAmountExBrokerage;
 
     public Money $totalFinancedAmount;
@@ -132,12 +138,7 @@ final readonly class Input
         $this->calculateFinancedBrokerage();
         $this->calculateTotalFinancedAmount();
         $this->calculateBalloon();
-
-        $this->goalSeekValue = $this->paymentTerm->isInAdvance()
-            ? $this->balloon->amount->toRational()->dividedBy(
-                $this->interestRatePerPeriod->plus(1)
-            )->toMoney()
-            : $this->balloon->amount;
+        [$this->goalSeekValue, $this->goalSeekTarget] = $this->calculateGoalSeek();
     }
 
     public static function fromCalculateStructuredPaymentsRequest(CalculateStructuredPaymentsRequest $request)
@@ -175,6 +176,11 @@ final readonly class Input
         );
     }
 
+    public function hasAdditionalPayments(): bool
+    {
+        return $this->additionalPayments->isNotEmpty();
+    }
+
     private function calculateTotalFinancedAmount(): void
     {
         $this->totalFinancedAmount = $this->financedAmountExBrokerage->add(
@@ -184,11 +190,9 @@ final readonly class Input
 
     private function calculateBalloon(): void
     {
-        $this->balloon = FixedPayment::forMethod(
-            method: $this->balloonMethod,
-            ofAmount: $this->financedAmountExBrokerage,
+        $this->balloon = FixedPayment::amount(
             amount: $this->balloonAmount,
-            percentage: $this->balloonPercentage,
+            ofAmount: $this->financedAmountExBrokerage,
         );
 
         $this->balloonExInterest = $this->balloon->amount->dividedBy(
@@ -208,11 +212,9 @@ final readonly class Input
 
     private function calculateBrokerage(): void
     {
-        $this->brokerage = FixedPayment::forMethod(
-            method: $this->brokerageMethod,
+        $this->brokerage = FixedPayment::amount(
             amount: $this->brokerageAmount,
             ofAmount: $this->financedAmountExBrokerage,
-            percentage: $this->brokeragePercentage,
         );
 
         $this->brokerageGst = $this->brokerage->amount->multipliedBy(self::GST_MULTIPLIER);
@@ -331,10 +333,11 @@ final readonly class Input
     private function calculateTerm(): void
     {
         $this->term = Term::fromPeriods(
-            $this->settlementDate,
-            $this->periods,
-            $this->paymentFrequency,
-            $this->paymentTerm
+            startDate: $this->settlementDate,
+            periods: $this->periods,
+            frequency: $this->paymentFrequency,
+            paymentTerm: $this->paymentTerm,
+            isInclusive: $this->paymentTerm->isInAdvance() && $this->balloonAmount->isPositive(),
         );
     }
 
@@ -351,5 +354,27 @@ final readonly class Input
             ->plus($this->luxuryCarTax)
             ->plus($this->financedFees)
             ->plus($this->gstAmount);
+    }
+
+    /**
+     * @return array{\App\Nodifi\Money\Money, int}
+     */
+    private function calculateGoalSeek(): array
+    {
+        return [
+            $this->paymentTerm->isInAdvance()
+                ? $this->balloon->amount->toRational()->dividedBy($this->interestRatePerPeriod->plus(1))->toMoney()
+                : $this->balloon->amount,
+
+            match (true) {
+                $this->hasAdditionalPayments() &&
+                $this->balloon->amount->isPositive() &&
+                $this->paymentTerm->isInAdvance() => $this->periods + 1,
+
+                $this->hasAdditionalPayments() => $this->periods,
+
+                default => $this->periods - 1,
+            },
+        ];
     }
 }

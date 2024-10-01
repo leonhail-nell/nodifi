@@ -185,16 +185,64 @@ describe(Input::class, function () {
             ->nonClaimableGst->toEqual(Money::make(0))
             ->totalBalancePayable->toEqual(Money::make(59_400));
     });
+
+    it('correctly sets the goal seek parameters', function (
+        PaymentTerm $paymentTerm,
+        Money $balloonAmount,
+        int $periods,
+        Money $goalSeekValue,
+        int $goalSeekTarget,
+    ) {
+        expect(inputStructuredInput(
+            paymentTerm: $paymentTerm,
+            balloonAmount: $balloonAmount,
+            periods: $periods,
+        ))
+            ->goalSeekValue->toEqual($goalSeekValue)
+            ->goalSeekTarget->toBe($goalSeekTarget);
+    })->with([
+        'In Arrears - With Balloon' => [
+            fn () => PaymentTerm::inArrears(),
+            Money::make(10_000),
+            48,
+            Money::make(10_000),
+            47,
+        ],
+        'In Arrears - Without Balloon' => [
+            fn () => PaymentTerm::inArrears(),
+            Money::make(0),
+            48,
+            Money::make(0),
+            47,
+        ],
+        'In Advance - With Balloon' => [
+            fn () => PaymentTerm::inAdvance(),
+            Money::make(10_000),
+            48,
+            Money::make(9_929.34),
+            47,
+        ],
+        'In Advance - Without Balloon' => [
+            fn () => PaymentTerm::inAdvance(),
+            Money::make(0),
+            48,
+            Money::make(0),
+            47,
+        ],
+    ]);
 });
 
 function inputStructuredInput(
     PaymentFrequency $frequency = PaymentFrequency::Monthly,
     PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
+    Money $balloonAmount = new Money(10_000),
+    int $periods = 60,
 ): Input {
     return new Input(
         type: AmortisationCalculatorType::ChattelMortgageSSA,
+        periods: $periods,
         fundingAmount: Money::make(65_000),
-        balloonAmount: Money::make(10_000),
+        balloonAmount: $balloonAmount,
         brokerageAmount: Money::make(2_000),
         itcApplicable: true,
         annualInterestRate: 8.54,

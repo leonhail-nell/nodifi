@@ -16,6 +16,7 @@ final readonly class Term
         public CarbonInterface $endDate,
         public PaymentFrequency $frequency,
         public PaymentTerm $paymentTerm,
+        public bool $isInclusive = false,
     ) {}
 
     public static function fromPeriods(
@@ -23,6 +24,7 @@ final readonly class Term
         int $periods,
         PaymentFrequency $frequency,
         PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
+        bool $isInclusive = false,
     ): static {
         if ($paymentTerm->isInArrears()) {
             $startDate = $startDate->add($frequency->interval());
@@ -33,13 +35,14 @@ final readonly class Term
             endDate: $startDate->add($frequency->unit($periods)),
             frequency: $frequency,
             paymentTerm: $paymentTerm,
+            isInclusive: $isInclusive,
         );
     }
 
     public function periods(): CarbonPeriod
     {
         return CarbonPeriod::start(date: $this->startDate, inclusive: true)
-            ->end(date: $this->endDate, inclusive: $this->paymentTerm->isInAdvance())
+            ->end(date: $this->endDate, inclusive: $this->isInclusive)
             ->interval($this->frequency->interval());
     }
 }

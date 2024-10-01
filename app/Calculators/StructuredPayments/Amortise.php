@@ -22,7 +22,7 @@ abstract class Amortise
 
     protected FixedPayment $balloon;
 
-    protected int $currentPeriod = 0;
+    protected int $currentPeriod = 1;
 
     protected BigDecimal $interestRatePerPeriod;
 
@@ -48,6 +48,7 @@ abstract class Amortise
     public function __construct(
         protected AmortisationCalculator $calculator,
         public Collection $schedule = new Collection(),
+        protected bool $balancing = false,
     ) {
         $this->interestRatePerPeriod = $this->calculator->input->interestRatePerPeriod;
         $this->balancedPayment = $this->calculator->balancedPayment->toRational();
@@ -65,12 +66,12 @@ abstract class Amortise
             return match (true) {
                 $calculator->input->paymentTerm->isInArrears() => new Balanced\InArrears(
                     calculator: $calculator,
-                    schedule: (new Standard\InArrears($calculator))->calculate(),
+                    schedule: (new Standard\InArrears($calculator, balancing: true))->calculate(),
                     additionalPayments: $calculator->additionalPayments,
                 ),
                 $calculator->input->paymentTerm->isInAdvance() => new Balanced\InAdvance(
                     calculator: $calculator,
-                    schedule: (new Standard\InAdvance($calculator))->calculate(),
+                    schedule: (new Standard\InAdvance($calculator, balancing: true))->calculate(),
                     additionalPayments: $calculator->additionalPayments,
                 ),
             };
@@ -93,10 +94,10 @@ abstract class Amortise
      */
     public function calculate(): Collection
     {
+        $date = null;
+
         foreach ($this->calculator->periods as $period => $date) {
             $this->calculateRunningBalance();
-
-            $this->currentPeriod++;
 
             $this->schedule->push(match (true) {
                 $period === 0 => $this->firstPayment($date),
@@ -105,13 +106,27 @@ abstract class Amortise
             });
 
             $this->remainingPrincipal = $this->calculateRemainingPrincipal();
+
+            $this->currentPeriod++;
         }
 
-        return $this->schedule;
+        return $this->schedule->when(
+            $this->balloonPayment($date),
+            fn (Collection $schedule, ScheduledPayment $payment) => $schedule->push($payment)
+        );
+    }
+
+    protected function balloonPayment(?CarbonInterface $paymentDate): ?ScheduledPayment
+    {
+        return null;
     }
 
     protected function calculateInterest(): BigDecimal
     {
+        if ($this->currentPeriod > $this->calculator->periodCount) {
+            return BigDecimal::zero();
+        }
+
         $interest = BigDecimal::of(Finance::ipmt(
             rate: $this->interestRatePerPeriod->toFloat(),
             period: $this->currentPeriod,
@@ -132,6 +147,10 @@ abstract class Amortise
 
     protected function calculatePrincipal(): BigDecimal
     {
+        if ($this->currentPeriod > $this->calculator->periodCount) {
+            return BigDecimal::of($this->balloon->amount->getAmount());
+        }
+
         return BigDecimal::of(Finance::ppmt(
             rate: $this->interestRatePerPeriod->toFloat(),
             period: $this->currentPeriod,
@@ -150,24 +169,30 @@ abstract class Amortise
         );
     }
 
-    private function calculateRunningBalance(): void
+    protected function isLastArrearsPayment(int $period): bool
     {
-        if ($this->isLastAdvancePayment($this->calculator->periods->key())) {
-            return;
+        if (! $this->paymentTerm->isInArrears()) {
+            return false;
         }
 
+        return $period === ($this->calculator->periodCount - 1);
+    }
+
+    protected function isLastAdvancePayment(int $period): bool
+    {
+        if (! $this->paymentTerm->isInAdvance()) {
+            return false;
+        }
+
+        if ($this->balloon->amount->isZero() && ! $this->calculator->input->hasAdditionalPayments()) {
+            return $period === ($this->calculator->periodCount - 1);
+        }
+
+        return $this->currentPeriod === ($this->calculator->periodCount + 1);
+    }
+
+    private function calculateRunningBalance(): void
+    {
         $this->runningBalance = $this->runningBalance->minus($this->balancedPayment);
-    }
-
-    private function isLastArrearsPayment(int $period): bool
-    {
-        return ($period === $this->calculator->periodCount - 1)
-            && $this->paymentTerm->isInArrears();
-    }
-
-    private function isLastAdvancePayment(int $period): bool
-    {
-        return ($period === $this->calculator->periodCount)
-            && $this->paymentTerm->isInAdvance();
     }
 }

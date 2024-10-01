@@ -14,8 +14,8 @@ class InArrears extends Amortise
 {
     /**
      * The total principal paid mustn't exceed the total financed amount. In order
-     * To account for rounding errors we calculate the difference between both,
-     * adding the delta to final principal and subtracting it from interest.
+     * To account for rounding errors we calculate the difference between each,
+     * subtracting the delta from final principal and adding it to interest.
      *
      * @return array{\Brick\Math\BigDecimal, \Brick\Math\BigDecimal}
      */
@@ -66,19 +66,19 @@ class InArrears extends Amortise
     {
         [$principal, $interest] = $this->balanceLastPayment();
 
-        $this->remainingPrincipal = $this->balloon->amount->toRational();
-        $this->runningBalance = $this->runningBalance->minus($this->balloon->amount->getAmount());
+        $this->remainingPrincipal = $this->remainingPrincipal->minus($this->balancedPayment);
+        $this->runningBalance = $this->runningBalance->minus($this->calculator->input->goalSeekValue);
 
         return new ScheduledPayment(
             period: $this->currentPeriod,
             date: $paymentDate,
-            remainingPrincipal: $this->remainingPrincipal->toMoney(),
+            remainingPrincipal: $this->balancing ? $this->remainingPrincipal->toMoney() : $this->calculator->input->goalSeekValue,
             principal: Money::make($principal),
             // Sometimes the balanced payment will result in an interest payment < 0, which we don't want to show
             interest: Money::max(Money::make(0), Money::make($interest)),
             runningBalance: $this->runningBalance->toMoney(),
             amount: Money::make(
-                $principal->plus($interest)->plus($this->balloon->amount->getAmount())
+                $principal->plus($interest)->plus($this->calculator->input->goalSeekValue->getAmount())
             ),
         );
     }

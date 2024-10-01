@@ -44,7 +44,7 @@ class InAdvance extends AmortiseWithAdditionalPayments
             period: $this->currentPeriod,
             date: $paymentDate,
             additionalPayment: $this->additionalPaymentFor(),
-            remainingPrincipal: Money::make(0),
+            remainingPrincipal: $this->remainingPrincipal->toMoney(),
             principal: $principal,
             interest: $interest,
             runningBalance: Money::make(0),
