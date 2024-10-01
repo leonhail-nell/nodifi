@@ -49,6 +49,7 @@ describe(CreatePrimaryBorrowerController::class, function () {
                 'application' => $this->application->guid,
             ]),
             [
+                'selectExisting' => false,
                 'entityType' => BusinessKind::company(),
                 'industry' => AnzsicDescription::KiwifruitGrowing->value,
                 'abn' => '49109875756',

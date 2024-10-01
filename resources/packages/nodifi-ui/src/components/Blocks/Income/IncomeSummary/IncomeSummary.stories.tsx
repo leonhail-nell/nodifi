@@ -19,7 +19,6 @@ type Story = StoryObj<typeof meta>;
 
 export const WithWarning = {
   args: {
-    showWarning: true,
     totalMonthlyIncome: '$9,999,999.00',
     totalEmployment: '1 Years, 2 Months',
   },
@@ -28,6 +27,5 @@ export const WithWarning = {
 export const WithoutWarning = {
   args: {
     ...WithWarning.args,
-    showWarning: false,
   },
 } satisfies Story;

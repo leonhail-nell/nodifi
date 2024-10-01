@@ -38,13 +38,6 @@ class CreateOrUpdatePrimaryBorrower
             ])
         );
 
-        throw_if(
-            filled($business) && ! $business->isPrimaryBusiness(),
-            ValidationException::withMessages([
-                'business' => 'Business is not a primary borrower',
-            ]),
-        );
-
         $business ??= Business::create();
 
         $business->update(UpdateBusinessData::from($request)->toArray());

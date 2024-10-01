@@ -1,17 +1,19 @@
 import { AddBusiness, PageActions, PageContainer, PageContent, PageHeader, PageLoader, PageTitle } from '@/components';
-import { useAddPrimaryBorrower, useGetPrimaryBorrower } from '@/hooks';
+import { useAddPrimaryBorrower, useExistingBusinesses, useGetPrimaryBorrower } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 export const AddPrimaryBorrower = () => {
   const { application } = useParams();
   const { mutate: addPrimaryBorrower } = useAddPrimaryBorrower();
   const { data: primaryBorrower, isLoading, isSuccess } = useGetPrimaryBorrower(application);
   const { addNotification } = useNotifications();
+  const navigate = useNavigate();
+  const existingBusinesses = useExistingBusinesses(application);
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: {
@@ -43,28 +45,66 @@ export const AddPrimaryBorrower = () => {
   });
   const { handleSubmit } = methods;
 
-  const handleSave = () => {
-    handleSubmit(
-      (data) => {
-        if (!data.entityType) return;
+  const addNewPrimaryBorrower = (data: CommercialEntitySchemaType) => {
+    if (!data.entityType) {
+      addNotification({ title: 'No entity type', severity: 'error' });
+      return;
+    }
 
-        addPrimaryBorrower(
-          {
-            application,
-            data: {
-              partKindId: NodifiEnumKindsPart.Applicant,
-              kindId: data.entityType,
-              ...data,
-            },
-          },
-          {
-            onSuccess: () => addNotification({ title: 'Primary Borrower saved successfully', severity: 'success' }),
-            onError: () => addNotification({ title: 'Primary Borrower failed to be saved', severity: 'error' }),
-          }
-        );
+    addPrimaryBorrower(
+      {
+        application,
+        data: {
+          partKindId: NodifiEnumKindsPart.Applicant,
+          kindId: data.entityType,
+          ...data,
+          selectExisting: false,
+        },
       },
-      (errors) => console.error('Form errors:', errors)
-    )();
+      {
+        onSuccess: () => {
+          addNotification({ title: 'Primary Borrower saved successfully', severity: 'success' });
+          navigate('../entity-structure');
+        },
+        onError: () => addNotification({ title: 'Primary Borrower failed to be saved', severity: 'error' }),
+      }
+    );
+  };
+
+  const addExistingBusiness = async (data: CommercialEntitySchemaType) => {
+    if (!data.entityType) {
+      addNotification({ title: 'No entity type', severity: 'error' });
+      return;
+    }
+
+    addPrimaryBorrower(
+      {
+        application,
+        data: {
+          partKindId: NodifiEnumKindsPart.Applicant,
+          kindId: data.entityType,
+          businessId: data.id,
+          selectExisting: true,
+        },
+      },
+      {
+        onSuccess: () => {
+          addNotification({ title: 'Primary Borrower saved successfully', severity: 'success' });
+          navigate('../entity-structure');
+        },
+        onError: () => addNotification({ title: 'Primary Borrower failed to be saved', severity: 'error' }),
+      }
+    );
+  };
+
+  const handleAdd = () => {
+    handleSubmit((data) => {
+      if (data.selectExisting) {
+        addExistingBusiness(data);
+      } else {
+        addNewPrimaryBorrower(data);
+      }
+    })();
   };
 
   if (isSuccess && primaryBorrower) {
@@ -83,14 +123,14 @@ export const AddPrimaryBorrower = () => {
 
       <PageContent>
         <FormProvider {...methods}>
-          <AddBusiness isTrust={false} hideSelectExisting />
+          <AddBusiness isTrust={false} existingBusinessOptions={existingBusinesses.data} />
         </FormProvider>
       </PageContent>
 
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: handleAdd,
         }}
       />
     </PageContainer>

@@ -10,6 +10,7 @@ use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
 use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\OpenApi\Attributes;
 use Illuminate\Http\Response as HttpResponse;
 
@@ -28,6 +29,9 @@ class CreatePrimaryBorrowerController extends Controller
             $createPrimaryBorrower(
                 $request,
                 $application,
+                $request->input('selectExisting')
+                    ? Business::first($request->input('businessId'))
+                    : null
             )
         );
     }

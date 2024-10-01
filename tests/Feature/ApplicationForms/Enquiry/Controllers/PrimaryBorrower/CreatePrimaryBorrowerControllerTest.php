@@ -72,6 +72,7 @@ describe('the update primary borrower controller endpoint', function () {
                 'application' => $this->application->guid,
             ]),
             [
+                'selectExisting' => false,
                 'entityType' => BusinessKind::company(),
                 'legalEntityName' => 'Gilly Industries',
             ],
@@ -96,6 +97,7 @@ describe('the update primary borrower controller endpoint', function () {
                 'application' => $this->application->guid,
             ]),
             [
+                'selectExisting' => false,
                 'entityType' => BusinessKind::company(),
                 'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
                 'abn' => '49109875756',

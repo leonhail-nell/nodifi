@@ -168,11 +168,11 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
         );
     })->throws(ValidationException::class);
 
-    it('does not allow you to update the business if it is not a primary borrower', function () {
+    it('adds primary applicant part if existing business is used', function () {
         $application = Application::factory()->withLoan()->create();
 
         $application->businesses()->save(
-            Business::factory()->primaryCompanyBusiness()->withAddress()->create(),
+            Business::factory()->withAddress()->create(),
         );
 
         $application->businesses()->save(
@@ -188,5 +188,7 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
             $application,
             $business,
         );
-    })->throws(ValidationException::class);
+
+        expect($business->refresh()->isPrimaryBusiness())->toBeTrue();
+    });
 });

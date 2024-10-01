@@ -42,7 +42,6 @@ export const IncomeIndex = ({ backButtonProps, nextButtonProps }: IncomeIndexPro
         <IncomeSummary
           totalEmployment={incomeData?.totalEmploymentHistory}
           totalMonthlyIncome={incomeData?.totalMonthlyIncome.currency}
-          showWarning={!incomeData?.hasSufficientEmploymentHistory}
         />
 
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>

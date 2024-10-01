@@ -6,13 +6,24 @@ type AddBusinessParams = {
   application?: string;
 };
 
-type AddBusinessRequest = AddBusinessParams & {
-  data: {
-    selectExisting: boolean;
-    partKindId?: string;
-    kindId: string;
-  } & CommercialEntitySchemaType;
-};
+type AddBusinessRequest = AddBusinessParams &
+  (
+    | {
+        data: {
+          selectExisting: true;
+          businessId: string;
+          partKindId?: string;
+          kindId: string;
+        };
+      }
+    | {
+        data: {
+          selectExisting: false;
+          partKindId?: string;
+          kindId: string;
+        } & CommercialEntitySchemaType;
+      }
+  );
 
 export const useAddPrimaryBorrower = () => {
   const { client } = useHttpClientContext();
