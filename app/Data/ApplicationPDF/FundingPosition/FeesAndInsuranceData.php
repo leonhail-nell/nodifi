@@ -7,50 +7,67 @@ namespace App\Data\ApplicationPDF\FundingPosition;
 use App\Enums\YesNo;
 use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
-use Spatie\LaravelData\Data;
 
-class FeesAndInsuranceData extends Data
+class FeesAndInsuranceData
 {
     public function __construct(
-        public ?string $establishmentFee,
-        public ?YesNo $establishmentFeeFinanced,
-        public ?string $ppsrFee,
-        public ?YesNo $ppsrFeeFinanced,
-        public ?string $riskFee,
-        public ?YesNo $riskFeeFinanced,
-        public ?string $originationFee,
-        public ?YesNo $originationFeeFinanced,
-        public ?string $otherBankFees,
-        public ?YesNo $otherBankFeesFinanced,
-        public ?string $lenderRebate,
-        public ?string $totalBankFees = null,
-        public ?string $totalFinancedFees = null,
-        public ?string $totalUpfrontFees = null,
-        public ?string $nafBeforeInsurance = null,
+        public ?Money $establishmentFee,
+        public bool $establishmentFeeFinanced,
+        public ?Money $ppsrFee,
+        public bool $ppsrFeeFinanced,
+        public ?Money $riskFee,
+        public bool $riskFeeFinanced,
+        public ?Money $originationFee,
+        public bool $originationFeeFinanced,
+        public ?Money $otherBankFees,
+        public bool $otherBankFeesFinanced,
+        public ?Money $lenderRebate,
+        public Money $totalBankFees,
+        public Money $totalFinancedFees,
+        public Money $totalUpfrontFees,
     ) {}
 
     public static function fromLoan(?Loan $loan): self
     {
+        abort_if(is_null($loan), 400, 'Application has no loan attached');
+
         return new self(
-            establishmentFee: Money::makeWhen($loan?->actual_bank_fees)?->toDollars(),
-            establishmentFeeFinanced: YesNo::fromBooleanValue($loan?->bank_fees_financed) ?: YesNo::No,
-            riskFee: Money::makeWhen($loan?->actual_risk_fee)?->toDollars(),
-            riskFeeFinanced: YesNo::fromBooleanValue($loan?->risk_fee_financed) ?: YesNo::No,
-            ppsrFee: Money::makeWhen($loan?->actual_ppsr_fee)?->toDollars(),
-            ppsrFeeFinanced: YesNo::fromBooleanValue($loan?->ppsr_fee_financed) ?: YesNo::No,
-            otherBankFees: Money::makeWhen($loan?->actual_other_bank_fees)?->toDollars(),
-            otherBankFeesFinanced: YesNo::fromBooleanValue($loan?->other_bank_fees_financed) ?: YesNo::No,
-            originationFee: ($originationFee = Money::make($loan?->actual_broker_fee ?: 0))->toDollars(),
-            originationFeeFinanced: YesNo::fromBooleanValue($loan?->origination_fee_financed) ?: YesNo::No,
-            totalBankFees: $loan?->total_bank_fees?->toDollars(),
-            totalFinancedFees: $loan?->total_financed_fees?->toDollars(),
-            totalUpfrontFees: $loan?->total_bank_fees
-                ?->add($originationFee)
-                ?->minus($loan?->total_financed_fees ?: 0)?->toDollars(),
-            lenderRebate: Money::makeWhen($loan?->actual_lender_rebate)?->toDollars(),
-            nafBeforeInsurance: $loan?->isUnsecured()
-                ? null
-                : $loan?->application?->purchase_payment_payout_amount?->minus($loan?->application?->purchase_deposit_trade_in_amount ?: 0)?->toDollars(),
+            establishmentFee: Money::makeWhen($loan->actual_bank_fees),
+            establishmentFeeFinanced: $loan->bank_fees_financed,
+            riskFee: Money::makeWhen($loan->actual_risk_fee),
+            riskFeeFinanced: $loan->risk_fee_financed,
+            ppsrFee: Money::makeWhen($loan->actual_ppsr_fee),
+            ppsrFeeFinanced: $loan->ppsr_fee_financed,
+            otherBankFees: Money::makeWhen($loan->actual_other_bank_fees),
+            otherBankFeesFinanced: $loan->other_bank_fees_financed,
+            originationFee: ($originationFee = Money::make($loan->actual_broker_fee ?: 0)),
+            originationFeeFinanced: $loan->origination_fee_financed,
+            totalBankFees: $loan->total_bank_fees,
+            totalFinancedFees: $loan->total_financed_fees,
+            totalUpfrontFees: $loan->total_bank_fees
+                ->add($originationFee)
+                ->minus($loan->total_financed_fees),
+            lenderRebate: Money::makeWhen($loan->actual_lender_rebate),
         );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'establishmentFee' => $this->establishmentFee?->toDollars(),
+            'establishmentFeeFinanced' => YesNo::fromBooleanValue($this->establishmentFeeFinanced)?->value ?: YesNo::No->value,
+            'riskFee' => $this->riskFee?->toDollars(),
+            'riskFeeFinanced' => YesNo::fromBooleanValue($this->riskFeeFinanced)?->value ?: YesNo::No->value,
+            'ppsrFee' => $this->ppsrFee?->toDollars(),
+            'ppsrFeeFinanced' => YesNo::fromBooleanValue($this->ppsrFeeFinanced)?->value ?: YesNo::No->value,
+            'otherBankFees' => $this->otherBankFees?->toDollars(),
+            'otherBankFeesFinanced' => YesNo::fromBooleanValue($this->otherBankFeesFinanced)?->value ?: YesNo::No->value,
+            'originationFee' => $this->originationFee?->toDollars(),
+            'originationFeeFinanced' => YesNo::fromBooleanValue($this->originationFeeFinanced)?->value ?: YesNo::No->value,
+            'totalBankFees' => $this->totalBankFees->toDollars(),
+            'totalFinancedFees' => $this->totalFinancedFees->toDollars(),
+            'totalUpfrontFees' => $this->totalUpfrontFees->toDollars(),
+            'lenderRebate' => $this->lenderRebate?->toDollars(),
+        ];
     }
 }

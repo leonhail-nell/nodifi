@@ -7,31 +7,44 @@ namespace App\Data\ApplicationPDF\FundingPosition;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
-use Spatie\LaravelData\Data;
 
-class RequirementData extends Data
+class RequirementData
 {
     public function __construct(
-        public ?SaleType $saleType,
-        public ?string $purchasePrice,
-        public ?string $deposit,
-        public ?string $tradeInAmount,
-        public ?string $payoutAmount,
-        public ?string $requiredLoanAmount,
+        public SaleType $saleType,
+        public Money $purchasePrice,
+        public Money $deposit,
+        public Money $tradeInAmount,
+        public Money $payoutAmount,
+        public ?Money $requiredLoanAmount,
     ) {}
 
     public static function fromLoan(?Loan $loan): self
     {
-        $purchases = $loan?->application?->purchases;
+        abort_if(is_null($loan), 400, 'Application has no loan attached');
+
+        $purchases = $loan->application?->purchases;
 
         return new self(
-            saleType: SaleType::tryFrom($loan?->sale_type),
-            purchasePrice: Money::makeWhen($purchases?->sum->purchase_price)?->toDollars(),
-            deposit: Money::makeWhen($purchases?->sum->cash_deposit)?->toDollars(),
-            tradeInAmount: Money::makeWhen($purchases?->sum->trade_in_amount)?->toDollars(),
-            payoutAmount: Money::makeWhen($purchases?->sum->payout_amount)?->toDollars(),
-            requiredLoanAmount: Money::makeWhen($loan?->actual_required_loan_amount)?->toDollars()
-                ?: $loan?->application?->purchase_payment_payout_amount?->minus($loan?->application?->purchase_deposit_trade_in_amount ?: 0)?->toDollars(),
+            saleType: SaleType::tryFrom($loan->sale_type) ?: SaleType::dealer(),
+            purchasePrice: Money::make($loan->sum_purchase_price ?: 0),
+            deposit: Money::make($purchases?->sum->cash_deposit ?: 0),
+            tradeInAmount: Money::make($purchases?->sum->trade_in_amount ?: 0),
+            payoutAmount: Money::make($purchases?->sum->payout_amount ?: 0),
+            requiredLoanAmount: Money::makeWhen($loan->actual_required_loan_amount)
+                ?: $loan->application?->purchase_payment_payout_amount->minus($loan->application?->purchase_deposit_trade_in_amount ?: 0),
         );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'saleType' => $this->saleType->value,
+            'purchasePrice' => $this->purchasePrice->toDollars(),
+            'deposit' => $this->deposit->toDollars(),
+            'tradeInAmount' => $this->tradeInAmount->toDollars(),
+            'payoutAmount' => $this->payoutAmount->toDollars(),
+            'requiredLoanAmount' => $this->requiredLoanAmount?->toDollars(),
+        ];
     }
 }

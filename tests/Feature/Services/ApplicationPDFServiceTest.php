@@ -204,7 +204,7 @@ it('correctly display loan specific details', function () {
         'loan_type' => (string) LoanType::assetFinance(),
         'other_lender_name' => 'Other Lender',
         'actual_lender_reference' => '#12345',
-        'finance_for_business_purposes' => '45000',
+        'finance_for_business_purposes' => 'No',
         'actual_term_months' => '60',
         'actual_balloon' => '10000',
         'actual_customer_rate' => '12.50',
@@ -226,14 +226,14 @@ it('correctly display loan specific details', function () {
         ->otherLenderName->toBe('Other Lender')
         ->loanReference->toBe('#12345')
         ->financeForBusinessPurpose->toBe('No')
-        ->loanType->value->toBe('Consumer Asset')
+        ->loanType->toBe('Consumer Asset')
         ->loanTerm->toBe(60)
         ->balloon->toBe('$10,000.00')
         ->loanRate->toBe(12.5)
         ->baseRate->toBe(3.5)
         ->brokerageIncGst->toBe('$45,000.00')
-        ->paymentFrequency->value->toBe('Monthly')
-        ->paymentTerms->value->toBe('In Arrears')
+        ->paymentFrequency->toBe('Monthly')
+        ->paymentTerms->toBe('In Arrears')
         ->monthlyAccountKeepingFee->toBe('$45,000.00')
         ->monthlyRepayment->toBe('$12,345.00')
         ->lenderNotes->toBe('This is a lorem ipsum generated text for sample application submission.');
@@ -259,8 +259,8 @@ it('correctly display funding requirements', function () {
     $result = RequirementData::fromLoan($application->loan)->toArray();
 
     expect($result)
-        ->saleType->value->toBe('Dealer')
-        ->purchasePrice->toBe('$35,000.00')
+        ->saleType->toBe('Dealer')
+        ->purchasePrice->toBe('$23,000.00')
         ->deposit->toBe('$10,000.00')
         ->tradeInAmount->toBe('$15,000.00')
         ->payoutAmount->toBe('$10,000.00')
@@ -310,6 +310,5 @@ it('correctly display funding fees and insurance', function () {
         ->lenderRebate->toBe('$1,200.00')
         ->totalBankFees->toBe('$3,388.00')
         ->totalFinancedFees->toBe('$3,238.00')
-        ->totalUpfrontFees->toBe('$1,140.00')
-        ->nafBeforeInsurance->toBe('$20,000.00');
+        ->totalUpfrontFees->toBe('$1,140.00');
 });

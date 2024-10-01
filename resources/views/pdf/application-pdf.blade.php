@@ -35,6 +35,15 @@
         .font-heavy {
             font-weight: 600 !important;
         }
+        
+        .funding-position td{
+            font-size: 10px;
+            padding-top: 5px !important;
+            padding-bottom: 5px !important;
+        }
+        .funding-position .title{
+            font-size: 10px !important;
+        }
     </style>
 
 </head>
@@ -43,6 +52,8 @@
     @if(isset($pdfData['Loan Specific Details']))
         <?php
             $loanSpecificDetails = $pdfData['Loan Specific Details'];
+            $fundingRequirements = $pdfData['Funding Requirements'];
+            $fundingFeesandInsurance = $pdfData['Funding Fees and Insurance'];
             $fundingPosition = array_merge($pdfData['Funding Requirements'], $pdfData['Funding Fees and Insurance']);
         ?>
         <div class="document">
@@ -95,11 +106,11 @@
                                             </td>
                                             <td style="width: 25%;">
                                                 <div class="data-table-label">Loan Rate</div>
-                                                <div class="data-table-field">{{$loanSpecificDetails['loanRate'] ? $loanSpecificDetails['loanRate'] : '-'}}</div>
+                                                <div class="data-table-field">{{$loanSpecificDetails['loanRate'] ? $loanSpecificDetails['loanRate'] : '-'}}%</div>
                                             </td>
                                             <td style="width: 25%;">
                                                 <div class="data-table-label">Base Rate</div>
-                                                <div class="data-table-field">{{$loanSpecificDetails['baseRate'] ? $loanSpecificDetails['baseRate'] : '-'}}</div>
+                                                <div class="data-table-field">{{$loanSpecificDetails['baseRate'] ? $loanSpecificDetails['baseRate'] : '-'}}%</div>
                                             </td>
                                         </tr>
                                         
@@ -134,215 +145,215 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="sub-content" style="margin-top: 30px;">
+                        <div class="sub-content funding-position" style="margin-top: 30px;">
                                 <div class="data-table-title" style="background-color: white;">
                                     Funding Position
                                 </div>
-                                <div class="data" style="width: 30%">
-                                    <div class="title" style="font-size: 10px;">
-                                        <b>Requirements</b>
+                                <div class="data" style="width: 30%; float:left">
+                                    <div class="title">
+                                        Requirements
                                     </div>
                                     <table class="loan-pages">
                                         <tr>
-                                            <td style="width: 25%; font-size: 10px;">
+                                            <td style="width: 25%;">
                                                 <div class="data-table-label">Sale Type</div>
                                             </td>
-                                            <td style="width: 25%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['saleType']}}</div>
+                                            <td style="width: 25%;" align="right">
+                                                <div class="data-table-field">{{$fundingRequirements['saleType']}}</div>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 25%; font-size: 10px;">
+                                            <td style="width: 25%;">
                                                 <div class="data-table-label">Purchase Price</div>
                                             </td>
-                                            <td style="width: 25%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['purchasePrice']}}</div>
+                                            <td style="width: 25%;" align="right">
+                                                <div class="data-table-field">{{$fundingRequirements['purchasePrice']}}</div>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 25%; font-size: 10px;">
+                                            <td style="width: 25%;">
                                                 <div class="data-table-label">Deposit</div>
                                             </td>
-                                            <td style="width: 25%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['deposit']}}</div>
+                                            <td style="width: 25%;" align="right">
+                                                <div class="data-table-field">{{$fundingRequirements['deposit']}}</div>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 25%; font-size: 10px;">
+                                            <td style="width: 25%;">
                                                 <div class="data-table-label">Trade in Amount</div>
                                             </td>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-field">{{$fundingPosition['tradeInAmount']}}</div>
+                                            <td style="width: 25%;" align="right">
+                                                <div class="data-table-field">{{$fundingRequirements['tradeInAmount']}}</div>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 25%; font-size: 10px;">
+                                            <td style="width: 25%;">
                                                 <div class="data-table-label">Payout Amount</div>
                                             </td>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-field">{{$fundingPosition['payoutAmount']}}</div>
+                                            <td style="width: 25%;" align="right">
+                                                <div class="data-table-field">{{$fundingRequirements['payoutAmount']}}</div>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 25%; font-size: 10px;">
-                                                <div class="data-table-label">Required Loan Amount</div>
+                                            <td style="width: 25%;">
+                                                <div class="data-table-label"><b>Required Loan Amount</b></div>
                                             </td>
-                                            <td style="width: 25%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['requiredLoanAmount']}}</div>
+                                            <td style="width: 25%;" align="right">
+                                                <div class="data-table-field"><b>{{$fundingRequirements['requiredLoanAmount']}}</b></div>
                                             </td>
                                         </tr>
                                     </table>
                                 </div>
-                                <div class="data" style="position: relative; top: -283px; left: 230px; width: 68%">
-                                    <div class="title" style="font-size: 10px;">
-                                        <b>Fees and Insurance</b>
+                                <div class="data" style=" width: 68%; float:right">
+                                    <div class="title">
+                                        Fees and Insurance
                                     </div>
                                     <table class="loan-pages">
                                         <tr>
-                                            <td style="width: 25%; font-size: 10px;">
+                                            <td style="width: 25%;">
                                                 <div class="data-table-label"><b>Bank Fees</b></div>
                                             </td>
-                                            <td style="width: 10%; font-size: 10px;">
+                                            <td style="width: 10%;">
                                                 <div class="data-table-field"></div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
+                                            <td style="width: 5%;">
                                                 <div class="data-table-field"><b>Financed</b></div>
                                             </td>
-                                            <td style="width: 25%; font-size: 10px;">
+                                            <td style="width: 25%;">
                                                 <div class="data-table-label"><b>Other Fees</b></div>
                                             </td>
-                                            <td style="width: 10%; font-size: 10px;">
+                                            <td style="width: 10%;">
                                                 <div class="data-table-field"></div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
+                                            <td style="width: 5%;">
                                                 <div class="data-table-field"><b>Financed</b></div>
                                             </td>
                                         </tr>
                                         
                                         <tr>
-                                            <td style="width: 20%; font-size: 10px;">
+                                            <td style="width: 20%;">
                                                 <div class="data-table-label">Establishment Fees</div>
                                             </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['establishmentFee']}}</div>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field">{{$fundingFeesandInsurance['establishmentFee']}}</div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['establishmentFeeFinanced']}}</div>
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field" align="right">{{$fundingFeesandInsurance['establishmentFeeFinanced']}}</div>
                                             </td>
-                                            <td style="width: 20%; font-size: 10px;">
+                                            <td style="width: 20%;">
                                                 <div class="data-table-label">Origination Fee</div>
                                             </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['originationFee']}}</div>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field">{{$fundingFeesandInsurance['originationFee']}}</div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['originationFeeFinanced']}}</div>
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field" align="right">{{$fundingFeesandInsurance['originationFeeFinanced']}}</div>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 20%; font-size: 10px;">
+                                            <td style="width: 20%;">
                                                 <div class="data-table-label">Risk Fees</div>
                                             </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['riskFee']}}</div>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field">{{$fundingFeesandInsurance['riskFee']}}</div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['riskFeeFinanced']}}</div>
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field" align="right">{{$fundingFeesandInsurance['riskFeeFinanced']}}</div>
                                             </td>
-                                            <td style="width: 20%; font-size: 10px;">
+                                            <td style="width: 20%;">
                                                 <div class="data-table-label">Lender Rebate</div>
                                             </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['lenderRebate']}}</div>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field">{{$fundingFeesandInsurance['lenderRebate']}}</div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
+                                            <td style="width: 5%;">
                                                 <div class="data-table-field"></div>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 20%; font-size: 10px;">
+                                            <td style="width: 20%;">
                                                 <div class="data-table-label">PPSR Fees</div>
                                             </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['ppsrFee']}}</div>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field">{{$fundingFeesandInsurance['ppsrFee']}}</div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['ppsrFeeFinanced']}}</div>
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field" align="right">{{$fundingFeesandInsurance['ppsrFeeFinanced']}}</div>
                                             </td>
-                                            <td style="width: 20%; font-size: 10px;">
-                                                <div class="data-table-label"><b>Total Financed Fees</b></div>
-                                            </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['totalFinancedFees']}}</div>
-                                            </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field"></div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="width: 20%; font-size: 10px;">
-                                                <div class="data-table-label">Other Bank Fees</div>
-                                            </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['otherBankFees']}}</div>
-                                            </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['otherBankFeesFinanced']}}</div>
-                                            </td>
-                                            <td style="width: 20%; font-size: 10px;">
-                                                <div class="data-table-label"><b>Total Upfront Fees</b></div>
-                                            </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['totalUpfrontFees']}}</div>
-                                            </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field"></div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="width: 20%; font-size: 10px;">
-                                                <div class="data-table-label">Total Bank Fees</div>
-                                            </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['totalBankFees']}}</div>
-                                            </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field"></div>
-                                            </td>
-                                            <td style="width: 20%; font-size: 10px;">
-                                                <div class="data-table-label"><b>Insurance</b></div>
-                                            </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field"></div>
-                                            </td>
-                                            <td style="width: 5%; font-size: 10px;">
-                                                <div class="data-table-field"></div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="width: 20%; font-size: 10px;">
+                                            <td style="width: 20%;">
                                                 <div class="data-table-label"></div>
                                             </td>
-                                            <td style="width: 15%; font-size: 10px;">
+                                            <td style="width: 15%;" align="right">
                                                 <div class="data-table-field"></div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
+                                            <td style="width: 5%;">
                                                 <div class="data-table-field"></div>
                                             </td>
-                                            <td style="width: 20%; font-size: 10px;">
-                                                <div class="data-table-label">NAF Before Insurance</div>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 20%;">
+                                                <div class="data-table-label">Other Bank Fees</div>
                                             </td>
-                                            <td style="width: 15%; font-size: 10px;">
-                                                <div class="data-table-field">{{$fundingPosition['nafBeforeInsurance']}}</div>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field">{{$fundingFeesandInsurance['otherBankFees']}}</div>
                                             </td>
-                                            <td style="width: 5%; font-size: 10px;">
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field" align="right">{{$fundingFeesandInsurance['otherBankFeesFinanced']}}</div>
+                                            </td>
+                                            <td style="width: 20%;">
+                                                <div class="data-table-label"><b>Total Financed Fees</b></div>
+                                            </td>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field"><b>{{$fundingFeesandInsurance['totalFinancedFees']}}</b></div>
+                                            </td>
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field"></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 20%;">
+                                                <div class="data-table-label"><b>Total Bank Fees</b></div>
+                                            </td>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field"><b>{{$fundingFeesandInsurance['totalBankFees']}}</b></div>
+                                            </td>
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field"></div>
+                                            </td>
+                                            <td style="width: 20%;">
+                                                <div class="data-table-label"><b>Total Upfront Fees</b></div>
+                                            </td>
+                                            <td style="width: 15%;">
+                                                <div class="data-table-field"><b>{{$fundingFeesandInsurance['totalUpfrontFees']}}</b></div>
+                                            </td>
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field"></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width: 20%;">
+                                                <div class="data-table-label"> </div>
+                                            </td>
+                                            <td style="width: 15%;" align="right">
+                                                <div class="data-table-field"> </div>
+                                            </td>
+                                            <td style="width: 5%;">
+                                                <div class="data-table-field"></div>
+                                            </td>
+                                            <td style="width: 20%;">
+                                                <div class="data-table-label"> </div>
+                                            </td>
+                                            <td style="width: 15%;">
+                                                <div class="data-table-field"> </div>
+                                            </td>
+                                            <td style="width: 5%;">
                                                 <div class="data-table-field"></div>
                                             </td>
                                         </tr>
                                     </table>
                                 </div>
                         </div>  
-                        <div class="sub-content" style="position: relative; top: -300px; margin-top: 30px;">
+                        <div class="sub-content" style="margin-top: 30px; clear: both;">
                                 <div class="data-table-title" style="background-color: white;">
                                     <b> Lender Notes </b>
                                 </div>
@@ -376,57 +387,6 @@
                     </div>
 
                     <div class="content">
-
-                        @if(isset($pdfData['Loan Requirements']))
-                        <div class="sub-content">
-                            <div class="title">
-                                Loan Requirements
-                            </div>
-                            <div class="data">
-                                <div class="data-table">
-                                    <table style="width: 100%;">
-                                        <tr>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-label">Loan Type</div>
-                                                <div class="data-table-field">{{$pdfData['Loan Requirements']['Loan Type'] ? $pdfData['Loan Requirements']['Loan Type'] : '-'}}</div>
-                                            </td>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-label">Required Loan Amount</div>
-                                                <div class="data-table-field">{{$pdfData['Loan Requirements']['Required Loan Amount'] ? $pdfData['Loan Requirements']['Required Loan Amount'] : '-'}}</div>
-                                            </td>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-label">Requested Loan Term</div>
-                                                <div class="data-table-field">{{$pdfData['Loan Requirements']['Requested Loan Term'] ? $pdfData['Loan Requirements']['Requested Loan Term'] : '-'}}</div>
-                                            </td>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-label">Vendor Type</div>
-                                                <div class="data-table-field">{{$pdfData['Loan Requirements']['Vendor Type'] ? $pdfData['Loan Requirements']['Vendor Type'] : '-'}}</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-label">Requested Payment Frequency</div>
-                                                <div class="data-table-field">{{$pdfData['Loan Requirements']['Requested Payment Frequency'] ? $pdfData['Loan Requirements']['Requested Payment Frequency'] : '-'}}</div>
-                                            </td>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-label">Payment Terms</div>
-                                                <div class="data-table-field">{{$pdfData['Loan Requirements']['Payment Terms'] ? $pdfData['Loan Requirements']['Payment Terms'] : '-'}}</div>
-                                            </td>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-label">Budgeted Payment Amount</div>
-                                                <div class="data-table-field">{{$pdfData['Loan Requirements']['Budget Payment Amount'] ? $pdfData['Loan Requirements']['Budget Payment Amount'] : '-'}}</div>
-                                            </td>
-                                            <td style="width: 25%;">
-                                                <div class="data-table-label">Balloon</div>
-                                                <div class="data-table-field">{{$pdfData['Loan Requirements']['Balloon'] ? $pdfData['Loan Requirements']['Balloon'] : '-'}}</div>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                        @endif
-
                         <?php
 
                             if (isset($pdfData['Key People'])) {
