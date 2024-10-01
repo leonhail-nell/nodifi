@@ -85,4 +85,28 @@ describe(GetBusinessesController::class, function () {
                 expect($response->json())->toHaveCount(0);
             });
     });
+
+    it('returns available businesses attached to a loan', function () {
+        $part = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->primaryCompanyBusiness()->create())
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        $this->application->businesses()->saveMany(
+            Business::factory()->trust()->createMany(2)
+        );
+
+        getJson(
+            uri: route('api.v2.applications.forms.role-tree.businesses', [
+                'parentPartId' => $part->id,
+                'application' => $this->application->guid,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())->toHaveCount(2);
+            });
+    });
 });

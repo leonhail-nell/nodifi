@@ -18,7 +18,7 @@ trait AttachesToPartTree
     public function detectCyclicDependency(Person|Business|Reference|Loan|null $parent): bool
     {
         return match (true) {
-            is_null($parent) || $parent->parentParts->isEmpty() => false,
+            is_null($parent?->parentParts) || $parent->parentParts->isEmpty() => false,
             $parent->id === $this->id => true,
             default => $parent->parentParts->reduce(
                 fn ($acc, $part) => $acc || (filled($part->parent) && $this->detectCyclicDependency($part->parent)),
