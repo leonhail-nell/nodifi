@@ -36,6 +36,7 @@ describe('Final payment without structured payments', function () {
         );
 
         expect($calculator)
+            ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0983855)
             ->standardPayment->toEqual(Money::make(1_375.90))
             ->balancedPayment->toEqual(Money::make(1_375.90));
@@ -68,6 +69,7 @@ describe('Final payment without structured payments', function () {
         );
 
         expect($calculator)
+            ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0988666)
             ->standardPayment->toEqual(Money::make(1_366.18))
             ->balancedPayment->toEqual(Money::make(1_366.18));
@@ -131,7 +133,10 @@ describe('Final payment without structured payments', function () {
             )
         );
 
+        expect($calculator->schedule)->toHaveCount(61);
+
         expect($calculator)
+            ->schedule->toHaveCount(61)
             ->effectiveRate->toFloat()->toBe(0.0974633)
             ->standardPayment->toEqual(Money::make(1_232.94))
             ->balancedPayment->toEqual(Money::make(1_232.94));
@@ -171,6 +176,7 @@ describe('Final payment with structured payments', function () {
         );
 
         expect($calculator)
+            ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0983855)
             ->standardPayment->toEqual(Money::make(1_375.90))
             ->balancedPayment->toEqual(Money::make(1_276.10));
@@ -187,7 +193,7 @@ describe('Final payment with structured payments', function () {
         test()->travelTo('2024-09-27 16:02:00');
 
         $calculator = AmortisationCalculator::fromInput(
-            $input = new Input(
+            new Input(
                 type: AmortisationCalculatorType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
@@ -207,11 +213,8 @@ describe('Final payment with structured payments', function () {
             )
         );
 
-        expect($input)
-            ->goalSeekTarget->toBe(60)
-            ->goalSeekValue->toEqual(Money::make(0));
-
         expect($calculator)
+            ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0988666)
             ->standardPayment->toEqual(Money::make(1_366.18))
             ->balancedPayment->toEqual(Money::make(1_266.37));
@@ -248,6 +251,7 @@ describe('Final payment with structured payments', function () {
         );
 
         expect($calculator)
+            ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0971109)
             ->standardPayment->toEqual(Money::make(1_241.71))
             ->balancedPayment->toEqual(Money::make(1_141.90));
@@ -283,6 +287,7 @@ describe('Final payment with structured payments', function () {
         );
 
         expect($calculator)
+            ->schedule->toHaveCount(61)
             ->effectiveRate->toFloat()->toBe(0.0974633)
             ->standardPayment->toEqual(Money::make(1_232.94))
             ->balancedPayment->toEqual(Money::make(1_133.12));

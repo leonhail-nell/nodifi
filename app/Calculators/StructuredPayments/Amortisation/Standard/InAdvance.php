@@ -41,6 +41,10 @@ class InAdvance extends Amortise
 
     protected function lastPayment(CarbonInterface $paymentDate): ScheduledPayment
     {
+        if ($this->balloon->amount->isPositive()) {
+            return $this->balloonPayment($paymentDate);
+        }
+
         $principalPaid = $this->schedule->reduce(
             fn (Money $carry, ScheduledPayment $payment) => $carry->plus($payment->principal),
             Money::make(0)
@@ -82,12 +86,8 @@ class InAdvance extends Amortise
         );
     }
 
-    protected function balloonPayment(?CarbonInterface $paymentDate): ?ScheduledPayment
+    protected function balloonPayment(CarbonInterface $paymentDate): ScheduledPayment
     {
-        if ($this->balloon->amount->isZero() || is_null($paymentDate)) {
-            return null;
-        }
-
         $this->remainingPrincipal = $this->remainingPrincipal->minus($this->balancedPayment);
 
         return new ScheduledPayment(

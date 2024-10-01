@@ -110,15 +110,7 @@ abstract class Amortise
             $this->currentPeriod++;
         }
 
-        return $this->schedule->when(
-            $this->balloonPayment($date),
-            fn (Collection $schedule, ScheduledPayment $payment) => $schedule->push($payment)
-        );
-    }
-
-    protected function balloonPayment(?CarbonInterface $paymentDate): ?ScheduledPayment
-    {
-        return null;
+        return $this->schedule;
     }
 
     protected function calculateInterest(): BigDecimal

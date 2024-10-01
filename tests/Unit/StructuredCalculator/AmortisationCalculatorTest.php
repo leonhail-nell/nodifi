@@ -209,7 +209,7 @@ describe('calculating amortisation schedules', function () {
 
         expect($calculator)
             ->totalAmountPayable->toEqual(Money::make(83_976.40))
-            ->schedule->toHaveCount(62)
+            ->schedule->toHaveCount(61)
             ->schedule->toContainOnlyInstancesOf(ScheduledPayment::class);
 
         expect($calculator->schedule->get(0))
@@ -244,7 +244,7 @@ describe('calculating amortisation schedules', function () {
 
         expect($calculator->schedule->last())
             ->toBeInstanceOf(ScheduledPayment::class)
-            ->period->toBe(62)
+            ->period->toBe(61)
             ->date->toDateString()->toBe('2029-07-24')
             ->remainingPrincipal->toEqual(Money::make(0))
             ->principal->toEqual(Money::make(9_929.34))

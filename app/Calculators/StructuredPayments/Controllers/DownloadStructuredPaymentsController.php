@@ -34,10 +34,10 @@ class DownloadStructuredPaymentsController
             fputcsv($fh, [
                 'Period',
                 'Date',
-                'Running Principal',
+                'Payment',
                 'Principal',
                 'Interest',
-                'Payment',
+                'Running Principal',
                 'Running Balance',
             ]);
 
@@ -45,10 +45,10 @@ class DownloadStructuredPaymentsController
                 fputcsv($fh, [
                     $payment->period,
                     $payment->date->format('d/m/Y'),
-                    $payment->remainingPrincipal->toDollars(),
+                    $payment->amount->toDollars(),
                     $payment->principal->toDollars(),
                     $payment->interest->toDollars(),
-                    $payment->amount->toDollars(),
+                    $payment->remainingPrincipal->toDollars(),
                     $payment->runningBalance->toDollars(),
                 ]);
             }
