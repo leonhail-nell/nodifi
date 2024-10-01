@@ -7,3 +7,4 @@ export * from './LoanDetails.page';
 export * from './Quotes.page';
 export * from './Securities';
 export * from './Servicing.page';
+export * from './TaxInvoiceRequest.page';

@@ -1,7 +1,7 @@
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
-export const useCustomer = (applicationGuid: string) => {
+export const useCustomer = (applicationGuid?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.Document.CustomerData>({

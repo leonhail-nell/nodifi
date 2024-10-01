@@ -15,6 +15,7 @@ import {
   Quotes,
   SecuritiesIndex,
   Servicing,
+  TaxInvoiceRequestIndex,
 } from '@/pages';
 import { NavigationProvider } from '@/providers/NavigationProvider';
 import {
@@ -114,10 +115,14 @@ export const applicationRoutes = (): RouteObject[] => [
       },
       {
         path: 'generate-documents',
-        element: <GenerateDocument />,
         children: [
           {
+            index: true,
+            element: <GenerateDocument />,
+          },
+          {
             path: 'tax-invoice-request',
+            element: <TaxInvoiceRequestIndex />,
           },
           {
             path: 'brokerage-origination-fee-invoice',
