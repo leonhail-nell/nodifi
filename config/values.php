@@ -672,6 +672,7 @@ return [
         'AFX Tick Flick',
         'AFX Co-Pilot',
         'MyCRM Tick Flick',
+        'MyCRM Hybrid',
         'MyCRM Co-Pilot',
         'Unbounce',
         'Broker Website',

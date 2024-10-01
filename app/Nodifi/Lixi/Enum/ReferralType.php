@@ -18,7 +18,7 @@ enum ReferralType: int
     {
         return match ($this) {
             self::MyCrmTickFlick => Form::myCrmTickFlick(),
-            self::MyCrmHybrid => Form::tickNFlick(), // Supports existing referral modal
+            self::MyCrmHybrid => Form::myCrmHybrid(),
             self::MyCrmCoPilot => Form::myCrmCoPilot(),
         };
     }

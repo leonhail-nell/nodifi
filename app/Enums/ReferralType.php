@@ -17,4 +17,13 @@ enum ReferralType: string
     case Hybrid = 'Hybrid';
 
     case TickFlick = 'Tick n Flick';
+
+    public function toSubmissionType(): string
+    {
+        return match ($this) {
+            self::CoPilot => 'Full Application',
+            self::Hybrid => 'Full Application',
+            self::TickFlick => 'Lead'
+        };
+    }
 }

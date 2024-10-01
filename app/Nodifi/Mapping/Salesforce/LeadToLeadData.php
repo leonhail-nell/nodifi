@@ -31,6 +31,8 @@ class LeadToLeadData extends ApplicationData
             abort(400, 'Tick n Flick data is empty.');
         }
 
+        $application = Application::find(self::$application['id'])?->first();
+
         $finalJSONList = [
             'Finance_For_Business_Purposes__c' => $attributes['finance-for-business-purposes'],
             'Loan_Type__c' => $attributes['loan-type'],
@@ -52,11 +54,8 @@ class LeadToLeadData extends ApplicationData
             'Status' => 'New',
             'Channel__c' => self::$channel,
             'Partition__c' => self::$partition,
-            'NODIFI_Submission_Type__c' => 'Lead',
+            'NODIFI_Submission_Type__c' => $application?->referral_type->toSubmissionType(),
         ];
-
-        //get introducer
-        $application = Application::find(self::$application['id']);
 
         $introducer = LeadRelatedDataHelpers::setIntroducerAndSupport($application, 'Lead', Lead::EVENTS['created']);
 

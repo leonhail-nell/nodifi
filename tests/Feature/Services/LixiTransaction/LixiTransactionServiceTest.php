@@ -879,7 +879,7 @@ it('will assign the correct referral type to the lead when coming from MyCRM', f
         ->form->value->toBe($form);
 })->with([
     'Tick Flick' => [1, 'MyCRM Tick Flick'],
-    'Hybrid' => [2, 'Tick n Flick'],
+    'Hybrid' => [2, 'MyCRM Hybrid'],
     'Co-Pilot' => [3, 'MyCRM Co-Pilot'],
     'Default' => [null, 'MyCRM Tick Flick'],
 ]);

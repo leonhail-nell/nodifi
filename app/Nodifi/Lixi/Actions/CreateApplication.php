@@ -8,7 +8,6 @@ use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -20,7 +19,7 @@ class CreateApplication extends LixiAction
             $application->source_external_reference = $this->sourceExternalReference();
             $application->target = $this->applicationTarget();
             $application->hybrid_tnf = $this->notHybridTnf();
-            $application->tnf = ($this->applicationTarget()?->isAssister() && $this->isReferral()) ? true : null;
+            $application->tnf = $this->isTickNFlick();
 
             if ($referralHub = $this->getReferralHub()) {
                 throw_if(
@@ -49,14 +48,23 @@ class CreateApplication extends LixiAction
         $this->setApplication($application);
     }
 
-    protected function notHybridTnf(): ?bool
+    protected function isTickNFlick(): ?int
     {
-        if ($this->applicationTarget()?->isLender()) {
-            return false;
+        if ($this->getReferralType()->isMyCrmCoPilot() || $this->getReferralType()->isMyCrmHybrid()) {
+            return null;
         }
 
-        if ($this->getReferralType()?->isMyCrmCoPilot()) {
-            return false;
+        return $this->applicationTarget()?->isAssister() ? 1 : 0;
+    }
+
+    protected function notHybridTnf(): ?int
+    {
+        if ($this->applicationTarget()?->isLender()) {
+            return 0;
+        }
+
+        if ($this->getReferralType()->isMyCrmCoPilot()) {
+            return 0;
         }
 
         return null;
@@ -71,11 +79,6 @@ class CreateApplication extends LixiAction
         }
 
         return $reference;
-    }
-
-    private function isReferral(): bool
-    {
-        return Str::of($this->sourceExternalReference())->contains('AssetFinanceReferral');
     }
 
     private function applicationTarget(): ?ApplicationTarget

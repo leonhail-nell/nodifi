@@ -20391,21 +20391,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/CreateApplication.php
 
 		-
-			message: "#^Property App\\\\Models\\\\Application\\\\Application\\:\\:\\$hybrid_tnf \\(int\\|null\\) does not accept bool\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/CreateApplication.php
-
-		-
-			message: "#^Property App\\\\Models\\\\Application\\\\Application\\:\\:\\$tnf \\(int\\|null\\) does not accept true\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/CreateApplication.php
-
-		-
-			message: "#^Using nullsafe method call on non\\-nullable type App\\\\Nodifi\\\\Enum\\\\Values\\\\Form\\. Use \\-\\> instead\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/CreateApplication.php
-
-		-
 			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Enum\\:\\:toNodifi\\(\\) should return string\\|null but returns int\\|string\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Enum.php
