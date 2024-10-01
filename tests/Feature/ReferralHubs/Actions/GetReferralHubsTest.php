@@ -43,6 +43,40 @@ describe(GetReferralHubs::class, function () {
             ->toHaveCount(3);
     });
 
+    it('will not show a hub with old terminated agreement', function () {
+        $myClosedHub = ReferralHub::factory()
+            ->closed()
+            ->create();
+
+        $group = $this->user->defaultGroup;
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->terminated($groupAppManager)
+            ->create([
+                'referral_hub_id' => $myClosedHub->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(3);
+    });
+
     it('will show only available hubs unless the closed one has an agreement already', function () {
         $closed = ReferralHub::factory()
             ->closed()

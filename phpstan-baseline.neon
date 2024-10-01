@@ -18326,11 +18326,6 @@ parameters:
 			path: app/Models/Application/Reference.php
 
 		-
-			message: "#^Call to an undefined method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\:\\:active\\(\\)\\.$#"
-			count: 1
-			path: app/Models/Application/ReferralHub.php
-
-		-
 			message: "#^Cannot call method logoPath\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 1
 			path: app/Models/Application/ReferralHub.php

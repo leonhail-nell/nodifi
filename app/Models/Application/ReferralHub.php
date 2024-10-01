@@ -82,10 +82,15 @@ class ReferralHub extends Model
     {
         $query->where('available', true)
             ->orWhereHas('agreements',
-                fn (Builder $query) => $query->where('group_id', $group->id)
-                    ->whereHas('terms', function (Builder $query) {
-                        $query->where('available', true);
-                    })
+                function (Builder $query) use ($group) {
+                    /**
+                     * @var \App\Models\Application\ReferralHubAgreement $query
+                     */
+                    $query->where('group_id', $group->id)
+                        ->whereHas('terms', function (Builder $query) {
+                            $query->where('available', true);
+                        })->active();
+                }
             );
     }
 
@@ -109,6 +114,9 @@ class ReferralHub extends Model
     public function scopeWithActiveAgreementForGroup(Builder $query, Group $group): void
     {
         $query->whereHas('agreements', function (Builder $query) use ($group) {
+            /**
+             * @var \App\Models\Application\ReferralHubAgreement $query
+             */
             $query->whereHas('group', function (Builder $query) use ($group) {
                 $query->where('id', $group->id);
             })->active();
