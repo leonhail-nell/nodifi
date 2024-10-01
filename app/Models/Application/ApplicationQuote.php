@@ -4,14 +4,31 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Enablement\Quotes\NullQuoteDetails;
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use RuntimeException;
 
 class ApplicationQuote extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
+
+    /** @var array<string, string> */
+    protected $casts = [
+        'id' => 'string',
+        'loan_calculator_id' => 'string',
+        'lender_comparison_id' => 'string',
+        'lender_id' => 'string',
+    ];
+
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class);
+    }
 
     public function lenderComparison(): BelongsTo
     {
@@ -33,36 +50,51 @@ class ApplicationQuote extends Model
         return ! is_null($this->loan_calculator_id);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<never, \App\Enablement\Quotes\Contracts\DetailsQuote>
+     *
+     * @throws \RuntimeException When this quote has neither a lender comparison nor loan calculator attached.
+     */
+    protected function details(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                $this->isLenderComparison() => $this->lenderComparison,
+                $this->isLoanCalculator() && ! is_null($this->loanCalculator?->input) => $this->loanCalculator->input,
+                // We have a loan calculator, but details have not yet been filled
+                $this->isLoanCalculator() && is_null($this->loanCalculator?->input) => new NullQuoteDetails(),
+                default => throw new RuntimeException('Invalid state. Unable to resolve quote details.'),
+            }
+        );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<never, float|null>
+     */
     protected function balloonAmount(): Attribute
     {
         return Attribute::make(
-            get: fn () => ($amount = match (true) {
-                $this->isLenderComparison() => $this->lenderComparison?->balloon_requested,
-                $this->isLoanCalculator() => $this->loanCalculator?->input?->balloon?->amount,
-                default => null,
-            }) ? (float) $amount : null,
+            get: fn () => $this->details->BalloonAmount(),
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<never, float|null>
+     */
     protected function loanAmount(): Attribute
     {
         return Attribute::make(
-            get: fn () => ($amount = match (true) {
-                $this->isLenderComparison() => $this->lenderComparison?->amount_required,
-                $this->isLoanCalculator() => $this->loanCalculator?->input?->purchaseAmount,
-                default => null,
-            }) ? (float) $amount : null,
+            get: fn () => $this->details->loanAmount(),
         );
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<never, int|null>
+     */
     protected function loanTerm(): Attribute
     {
         return Attribute::make(
-            get: fn () => ($term = match (true) {
-                $this->isLenderComparison() => $this->lenderComparison?->term_requested,
-                $this->isLoanCalculator() => $this->loanCalculator?->input?->term,
-                default => null,
-            }) ? (int) $term : null,
+            get: fn () => $this->details->loanTerm(),
         );
     }
 }

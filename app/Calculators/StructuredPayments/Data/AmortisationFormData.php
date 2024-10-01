@@ -9,6 +9,7 @@ use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
 use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enablement\Quotes\Contracts\DetailsQuote;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Date;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class AmortisationFormData extends CalculatorInput
+class AmortisationFormData extends CalculatorInput implements DetailsQuote
 {
     public function __construct(
         public string $name,
@@ -84,6 +85,31 @@ class AmortisationFormData extends CalculatorInput
             structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->toArray(),
             regularRepaymentAdjustment: $input['regularRepaymentAdjustment'] ?? '0.00',
         );
+    }
+
+    public function quoteName(): string
+    {
+        return $this->name;
+    }
+
+    public function productType(): string
+    {
+        return $this->type->toLabel();
+    }
+
+    public function balloonAmount(): ?float
+    {
+        return filled($amount = $this->balloon->amount) ? (float) $amount : null;
+    }
+
+    public function loanAmount(): ?float
+    {
+        return filled($amount = $this->purchaseAmount) ? (float) $amount : null;
+    }
+
+    public function loanTerm(): ?int
+    {
+        return filled($term = $this->term) ? (int) $this->term : null;
     }
 
     public function toInput(): Input

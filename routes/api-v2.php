@@ -41,6 +41,7 @@ use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\Enablement\Http\Controllers as Enablement;
+use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
@@ -365,6 +366,12 @@ Route::middleware([
                     Route::get('{purchase:id}', Enablement\GetSecurityController::class)->name('show');
                     Route::patch('{purchase:id}', Enablement\UpdateSecurityController::class)->name('update');
                     Route::delete('{purchase:id}', Enablement\DeleteSecurityController::class)->name('destroy');
+                });
+
+                Route::prefix('quotes')->name('quotes.')->group(function () {
+                    Route::get('/', EnablementQuotes\GetApplicationQuotesController::class)->name('index');
+                    Route::get('{applicationQuote:id}', EnablementQuotes\GetApplicationQuoteController::class)->name('show');
+                    Route::delete('{applicationQuote:id}', EnablementQuotes\DeleteApplicationQuoteController::class)->name('destroy');
                 });
             });
         });

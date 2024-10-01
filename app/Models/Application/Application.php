@@ -1405,6 +1405,11 @@ class Application extends Model
         return $this->hasMany(Calculator::class);
     }
 
+    public function applicationQuotes(): HasMany
+    {
+        return $this->hasMany(ApplicationQuote::class);
+    }
+
     public function referredTo(): BelongsTo
     {
         return $this->belongsTo(ReferralHub::class);

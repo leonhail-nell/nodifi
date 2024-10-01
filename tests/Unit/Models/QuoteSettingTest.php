@@ -87,3 +87,37 @@ it('identifies unsecured quotes', function () {
         ->first()->name->toBe('Unsecured Quote')
         ->first()->product_type->toBe(ProductType::Unsecured);
 });
+
+it('handles quote details', function () {
+    $quote = QuoteSetting::make([
+        'name' => 'Foo',
+        'product_type' => ProductType::Secured,
+        'balloon_requested' => 10_000.00,
+        'amount_required' => 55_000.00,
+        'term_requested' => '60',
+    ]);
+
+    expect($quote)
+        ->quoteName()->toBe('Foo')
+        ->productType()->toBe('Secured')
+        ->balloonAmount()->toBe(10_000.00)
+        ->loanAmount()->toBe(55_000.00)
+        ->loanTerm()->toBe(60);
+});
+
+it('handles empty quote details', function () {
+    $quote = QuoteSetting::make([
+        'name' => null,
+        'product_type' => null,
+        'balloon_requested' => null,
+        'amount_required' => null,
+        'term_requested' => null,
+    ]);
+
+    expect($quote)
+        ->quoteName()->toBe('')
+        ->productType()->toBe('')
+        ->balloonAmount()->toBeNull()
+        ->loanAmount()->toBeNull()
+        ->loanTerm()->toBeNull();
+});

@@ -23,4 +23,16 @@ enum AmortisationCalculatorType: string
     case RentalOperatingLease = 'rental-operating-lease';
 
     case InsurancePremiumFunding = 'insurance-premium-funding';
+
+    public function toLabel(): string
+    {
+        return match ($this) {
+            self::ChattelMortgageSSA => 'Chattel Mortgage / SSA',
+            self::ConsumerLoan => 'Consumer Loan',
+            self::PersonalLoan => 'Personal Loan',
+            self::LeaseNovatedLease => 'Lease / Novated Lease',
+            self::RentalOperatingLease => 'Rental Operating Lease',
+            self::InsurancePremiumFunding => 'Insurance Premuim Funding',
+        };
+    }
 }

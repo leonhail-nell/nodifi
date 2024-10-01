@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Enablement\Quotes\Contracts\DetailsQuote;
 use App\Enums\ProductType;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\QuoteType;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
-class QuoteSetting extends Model
+class QuoteSetting extends Model implements DetailsQuote
 {
     use HasFactory;
     use HasSnowflakes;
@@ -198,6 +199,31 @@ class QuoteSetting extends Model
         })->get());
 
         return $records;
+    }
+
+    public function quoteName(): string
+    {
+        return $this->name ?: '';
+    }
+
+    public function productType(): string
+    {
+        return $this->product_type->value ?? '';
+    }
+
+    public function balloonAmount(): ?float
+    {
+        return ($amount = $this->balloon_requested) ? (float) $amount : null;
+    }
+
+    public function loanAmount(): ?float
+    {
+        return ($amount = $this->amount_required) ? (float) $amount : null;
+    }
+
+    public function loanTerm(): ?int
+    {
+        return $this->term_requested ? (int) $this->term_requested : null;
     }
 
     /*

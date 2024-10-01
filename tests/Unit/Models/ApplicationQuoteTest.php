@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
 use App\Enums\FinancialMethod;
 use App\Enums\QuoteType;
@@ -28,7 +29,9 @@ describe(ApplicationQuote::class, function () {
             ->for(QuoteSetting::factory()->application(), 'lenderComparison')
             ->create();
 
-        expect($quote)->isLenderComparison()->toBeTrue();
+        expect($quote)
+            ->isLenderComparison()->toBeTrue()
+            ->details->toBeInstanceOf(QuoteSetting::class);
 
         expect($quote->lenderComparison)
             ->not->toBeNull()
@@ -48,7 +51,9 @@ describe(ApplicationQuote::class, function () {
             ->for(Calculator::factory()->amortisation(), 'loanCalculator')
             ->create();
 
-        expect($quote->isLoanCalculator())->toBeTrue();
+        expect($quote)
+            ->isLoanCalculator()->toBeTrue()
+            ->details->toBeInstanceOf(AmortisationFormData::class);
 
         expect($quote->loanCalculator)
             ->not->toBeNull()
