@@ -10,7 +10,7 @@ export const NewReferralPage = () => {
       </PageHeader>
       <PageContent spacing={4}>
         <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12 }}>
-          <Link to={'/create-referral'}>
+          <Link to={'../marketplace/owned/create-referral'}>
             <NavigationCard
               id={'internalReferral'}
               icon={PostAddOutlined}
