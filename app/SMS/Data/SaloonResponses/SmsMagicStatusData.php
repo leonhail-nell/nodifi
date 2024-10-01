@@ -71,6 +71,10 @@ class SmsMagicStatusData extends Data
             return SmsStatus::Delivered;
         }
 
+        if ($this->status === self::STATUS_UNDELIVERED) {
+            return SmsStatus::Sent;
+        }
+
         if ($this->failed()) {
             return SmsStatus::FailedToSend;
         }

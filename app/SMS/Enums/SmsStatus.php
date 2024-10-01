@@ -18,5 +18,7 @@ enum SmsStatus: string
 
     case Sending = 'Sending';
 
+    case Sent = 'Sent';
+
     case WrongNumber = 'Wrong Number';
 }

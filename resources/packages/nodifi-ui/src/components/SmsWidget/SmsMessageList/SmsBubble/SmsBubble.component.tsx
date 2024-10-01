@@ -9,7 +9,13 @@ export interface SmsBubbleProps {
 }
 
 export const SmsBubble = ({ sms }: SmsBubbleProps) => {
-  const showStatusLabel = useMemo(() => sms.status !== SMSEnumsSmsStatus.Delivered, [sms.status]);
+  const showStatusLabel = useMemo(
+    () =>
+      sms.status === SMSEnumsSmsStatus.FailedToSend ||
+      sms.status === SMSEnumsSmsStatus.Sending ||
+      sms.status === SMSEnumsSmsStatus.WrongNumber,
+    [sms.status]
+  );
 
   const showDeliveredAt = useMemo(() => {
     return format(new Date(sms.deliveredAt), "dd/MM/yyyy 'at' h:mmaaa");

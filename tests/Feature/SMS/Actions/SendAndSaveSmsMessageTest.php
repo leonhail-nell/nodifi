@@ -116,7 +116,7 @@ describe(SendAndSaveSmsMessage::class, function () {
             ->and($persistedSms)
             ->toBeInstanceOf(SmsMessage::class)
             ->message->toBe('This is a test of the computers navigational systems.')
-            ->status->toBe(SmsStatus::FailedToSend)
+            ->status->toBe(SmsStatus::Sent)
             ->external_id->toBe('021d4910-658a-4d5c-b253-f8ee5c78e252')
             ->mobile_number->toBe($person->mobile_phone)
             ->recipient->id->toBe($person->id);
