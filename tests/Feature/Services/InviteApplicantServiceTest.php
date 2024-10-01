@@ -805,7 +805,7 @@ it('disallows a poisoning of redirect url when sending an sms', function () {
                 'email' => 'joy.tapar@nodifi.test',
                 'sms-template' => 'tenant-default',
                 'mobile-phone' => '0484371494',
-                'redirect-url' => 'https://another-tenant.nodificloud.test/some/path',
+                'redirect-url' => 'https://another-tenant.dummy.test/some/path',
             ],
         ], $this->authenticateAsGuest())
         ->assertJson([
@@ -814,5 +814,33 @@ it('disallows a poisoning of redirect url when sending an sms', function () {
         ->assertStatus(400);
 
     SmsSender::assertNothingSent();
+    Mail::assertNotSent(SendMail::class);
+});
+
+it('can invite an applicant with the current sub domain as redirect-url', function () {
+    Mail::fake();
+    SmsSender::fake();
+
+    config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->guest()->create();
+
+    $this
+        ->postJson(route('run-service', 'invite'), [
+            'data' => [
+                'application' => $application->guid,
+                'email' => 'joy.tapar@nodifi.test',
+                'sms-template' => 'tenant-default',
+                'mobile-phone' => '0484371494',
+                'redirect-url' => 'https://nodifi.nodificloud.test/some/path',
+            ],
+        ], $this->authenticateAsGuest())
+        ->assertStatus(200);
+
+    SmsSender::assertSent(function ($sms) use ($application) {
+        return $sms['mobile_number'] == '0484371494'
+        && Str::contains($sms['sms_text'], "https://nodifi.nodificloud.test/some/path?app={$application->guid}&token=");
+    });
     Mail::assertNotSent(SendMail::class);
 });

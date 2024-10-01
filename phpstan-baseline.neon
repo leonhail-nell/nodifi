@@ -40316,11 +40316,6 @@ parameters:
 			path: app/Rules/NodifiCloudDomain.php
 
 		-
-			message: "#^Parameter \\#1 \\$pattern of static method Illuminate\\\\Support\\\\Str\\:\\:is\\(\\) expects iterable\\<string\\>\\|string, string\\|false\\|null given\\.$#"
-			count: 1
-			path: app/Rules/NodifiCloudDomain.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Rules/SingleConnectorOfType.php
