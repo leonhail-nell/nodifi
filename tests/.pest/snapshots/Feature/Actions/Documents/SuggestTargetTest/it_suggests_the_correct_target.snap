@@ -398,5 +398,181 @@
     {
         "Origination-wisr-consumer": "Customer",
         "Origination-wisr-commercial": "Customer"
+    },
+    {
+        "Brokerage-bigstone-capital-consumer": "Customer",
+        "Brokerage-bigstone-capital-commercial": "Customer"
+    },
+    {
+        "Origination-bigstone-capital-consumer": "Customer",
+        "Origination-bigstone-capital-commercial": "Customer"
+    },
+    {
+        "Brokerage-branded-financial-services-consumer": "Customer",
+        "Brokerage-branded-financial-services-commercial": "Customer"
+    },
+    {
+        "Origination-branded-financial-services-consumer": "Customer",
+        "Origination-branded-financial-services-commercial": "Customer"
+    },
+    {
+        "Brokerage-cnh-industrial-capital-consumer": "Customer",
+        "Brokerage-cnh-industrial-capital-commercial": "Customer"
+    },
+    {
+        "Origination-cnh-industrial-capital-consumer": "Customer",
+        "Origination-cnh-industrial-capital-commercial": "Customer"
+    },
+    {
+        "Brokerage-commercial-equity-group-consumer": "Customer",
+        "Brokerage-commercial-equity-group-commercial": "Customer"
+    },
+    {
+        "Origination-commercial-equity-group-consumer": "Customer",
+        "Origination-commercial-equity-group-commercial": "Customer"
+    },
+    {
+        "Brokerage-de-lage-landen-consumer": "Customer",
+        "Brokerage-de-lage-landen-commercial": "Customer"
+    },
+    {
+        "Origination-de-lage-landen-consumer": "Customer",
+        "Origination-de-lage-landen-commercial": "Customer"
+    },
+    {
+        "Brokerage-finplant-consumer": "Customer",
+        "Brokerage-finplant-commercial": "Customer"
+    },
+    {
+        "Origination-finplant-consumer": "Customer",
+        "Origination-finplant-commercial": "Customer"
+    },
+    {
+        "Brokerage-fleet-partners-consumer": "Customer",
+        "Brokerage-fleet-partners-commercial": "Customer"
+    },
+    {
+        "Origination-fleet-partners-consumer": "Customer",
+        "Origination-fleet-partners-commercial": "Customer"
+    },
+    {
+        "Brokerage-g-and-g-consumer": "Customer",
+        "Brokerage-g-and-g-commercial": "Customer"
+    },
+    {
+        "Origination-g-and-g-consumer": "Customer",
+        "Origination-g-and-g-commercial": "Customer"
+    },
+    {
+        "Brokerage-interleasing-consumer": "Customer",
+        "Brokerage-interleasing-commercial": "Customer"
+    },
+    {
+        "Origination-interleasing-consumer": "Customer",
+        "Origination-interleasing-commercial": "Customer"
+    },
+    {
+        "Brokerage-iron-capital-consumer": "Customer",
+        "Brokerage-iron-capital-commercial": "Customer"
+    },
+    {
+        "Origination-iron-capital-consumer": "Customer",
+        "Origination-iron-capital-commercial": "Customer"
+    },
+    {
+        "Brokerage-magnolia-lane-capital-consumer": "Customer",
+        "Brokerage-magnolia-lane-capital-commercial": "Customer"
+    },
+    {
+        "Origination-magnolia-lane-capital-consumer": "Customer",
+        "Origination-magnolia-lane-capital-commercial": "Customer"
+    },
+    {
+        "Brokerage-maia-financial-consumer": "Customer",
+        "Brokerage-maia-financial-commercial": "Customer"
+    },
+    {
+        "Origination-maia-financial-consumer": "Customer",
+        "Origination-maia-financial-commercial": "Customer"
+    },
+    {
+        "Brokerage-maple-commercial-finance-consumer": "Customer",
+        "Brokerage-maple-commercial-finance-commercial": "Customer"
+    },
+    {
+        "Origination-maple-commercial-finance-consumer": "Customer",
+        "Origination-maple-commercial-finance-commercial": "Customer"
+    },
+    {
+        "Brokerage-moneyme-consumer": "Customer",
+        "Brokerage-moneyme-commercial": "Customer"
+    },
+    {
+        "Origination-moneyme-consumer": "Customer",
+        "Origination-moneyme-commercial": "Customer"
+    },
+    {
+        "Brokerage-orix-consumer": "Customer",
+        "Brokerage-orix-commercial": "Customer"
+    },
+    {
+        "Origination-orix-consumer": "Customer",
+        "Origination-orix-commercial": "Customer"
+    },
+    {
+        "Brokerage-quest-finance-consumer": "Customer",
+        "Brokerage-quest-finance-commercial": "Customer"
+    },
+    {
+        "Origination-quest-finance-consumer": "Customer",
+        "Origination-quest-finance-commercial": "Customer"
+    },
+    {
+        "Brokerage-sonder-equipment-finance-consumer": "Customer",
+        "Brokerage-sonder-equipment-finance-commercial": "Customer"
+    },
+    {
+        "Origination-sonder-equipment-finance-consumer": "Customer",
+        "Origination-sonder-equipment-finance-commercial": "Customer"
+    },
+    {
+        "Brokerage-thorn-equipment-finance-consumer": "Customer",
+        "Brokerage-thorn-equipment-finance-commercial": "Customer"
+    },
+    {
+        "Origination-thorn-equipment-finance-consumer": "Customer",
+        "Origination-thorn-equipment-finance-commercial": "Customer"
+    },
+    {
+        "Brokerage-vestone-consumer": "Customer",
+        "Brokerage-vestone-commercial": "Customer"
+    },
+    {
+        "Origination-vestone-consumer": "Customer",
+        "Origination-vestone-commercial": "Customer"
+    },
+    {
+        "Brokerage-volkswagen-financial-services-consumer": "Customer",
+        "Brokerage-volkswagen-financial-services-commercial": "Customer"
+    },
+    {
+        "Origination-volkswagen-financial-services-consumer": "Customer",
+        "Origination-volkswagen-financial-services-commercial": "Customer"
+    },
+    {
+        "Brokerage-westlawn-finance-consumer": "Customer",
+        "Brokerage-westlawn-finance-commercial": "Customer"
+    },
+    {
+        "Origination-westlawn-finance-consumer": "Customer",
+        "Origination-westlawn-finance-commercial": "Customer"
+    },
+    {
+        "Brokerage-zip-business-consumer": "Customer",
+        "Brokerage-zip-business-commercial": "Customer"
+    },
+    {
+        "Origination-zip-business-consumer": "Customer",
+        "Origination-zip-business-commercial": "Customer"
     }
 ]

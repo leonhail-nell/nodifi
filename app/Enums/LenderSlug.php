@@ -115,6 +115,50 @@ enum LenderSlug: string
 
     case Wisr = 'wisr';
 
+    case BigstoneCapital = 'bigstone-capital';
+
+    case BrandedFinancialServices = 'branded-financial-services';
+
+    case CNHIndustrialCapital = 'cnh-industrial-capital';
+
+    case CommercialEquityGroup = 'commercial-equity-group';
+
+    case DeLageLanden = 'de-lage-landen';
+
+    case Finplant = 'finplant';
+
+    case FleetPartners = 'fleet-partners';
+
+    case GandG = 'g-and-g';
+
+    case Interleasing = 'interleasing';
+
+    case IronCapital = 'iron-capital';
+
+    case MagnoliaLaneCapital = 'magnolia-lane-capital';
+
+    case MaiaFinancial = 'maia-financial';
+
+    case MapleCommercialFinance = 'maple-commercial-finance';
+
+    case MoneyMe = 'moneyme';
+
+    case Orix = 'orix';
+
+    case QuestFinance = 'quest-finance';
+
+    case SonderEquipmentFinance = 'sonder-equipment-finance';
+
+    case ThornEquipmentFinance = 'thorn-equipment-finance';
+
+    case Vestone = 'vestone';
+
+    case VolkswagenFinancialServices = 'volkswagen-financial-services';
+
+    case WestlawnFinance = 'westlawn-finance';
+
+    case ZipBusiness = 'zip-business';
+
     public function toApplicationLender(): Lender
     {
         return Lender::whereSlug($this->value)->first() ?: throw new RuntimeException("No lender for slug {$this->value}");

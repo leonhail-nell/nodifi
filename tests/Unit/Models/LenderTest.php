@@ -38,7 +38,7 @@ it('returns supported features in human readable format', function () {
 });
 
 it('identifies active lender', function () {
-    expect(Lender::all()->count())->toBe(52);
+    expect(Lender::all()->count())->toBe(74);
     expect(Lender::forPrivacy()->get()->count())->toBe(42);
 
     // add new 4 lenders
@@ -73,6 +73,6 @@ it('identifies active lender', function () {
         ],
     ]);
 
-    expect(Lender::all()->count())->toBe(56);
+    expect(Lender::all()->count())->toBe(78);
     expect(Lender::forPrivacy()->get()->count())->toBe(44);
 });
