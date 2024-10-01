@@ -15,5 +15,8 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
         <ArrowTopRightOnSquareIcon class="h-4 w-4" aria-hidden="true" />
       </a>
     </div>
+    <div style="margin-left: auto" class="text-sm text-gray-400">
+      <a href="mailto:info@assetfinanceexchange.com.au" target="_blank">info@assetfinanceexchange.com.au</a>
+    </div>
   </div>
 </template>
