@@ -25,6 +25,8 @@ export const ApplicationLoader = () => {
     case NodifiEnumValuesApplicationType.ConsumerIndividual:
     case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
       return <Navigate to={'./preferences-and-priorities'} />;
+    case NodifiEnumValuesApplicationType.CommercialLending:
+      return <Navigate to={'./enquiry'} />;
     default:
       throw new Error('Unsupported application type.');
   }
