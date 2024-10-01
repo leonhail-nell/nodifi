@@ -20,7 +20,7 @@ class AssociateLoan extends LixiAction
 
     public function execute(): void
     {
-        $this->loanType = $this->request->enum('loans.loanType', ReferralHubLoanType::class);
+        $this->loanType = ReferralHubLoanType::tryFromName($this->request->input('loans.loanType') ?: '');
 
         $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
             'kind_id' => $this->getLoanKind(),

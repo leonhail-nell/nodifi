@@ -111,11 +111,11 @@ it('handles each of the loan types when submitting', function (?string $setLoanV
 
     $this->invokeAction(AssociateLoan::class, $traveler);
 })->with([
-    'Commercial Asset' => ['Commercial Asset', 'Yes', 'Asset Finance'],
-    'Consumer Asset' => ['Consumer Asset', 'No', 'Asset Finance'],
-    'Business Funding' => ['Business Funding', 'Yes',  'Unsecured'],
-    'Personal Loan' => ['Personal Loan', 'No', 'Unsecured'],
-    'Novated Lease' => ['Novated Lease', 'No', 'Novated Lease'],
+    'Commercial Asset' => ['CommercialAsset', 'Yes', 'Asset Finance'],
+    'Consumer Asset' => ['ConsumerAsset', 'No', 'Asset Finance'],
+    'Business Funding' => ['BusinessFunding', 'Yes',  'Unsecured'],
+    'Personal Loan' => ['PersonalLoan', 'No', 'Unsecured'],
+    'Novated Lease' => ['NovatedLease', 'No', 'Novated Lease'],
     'Handles Null' => [null, 'No', 'Asset Finance'],
 ]);
 
@@ -137,7 +137,7 @@ it('correctly sets loan kind based on applicants', function (
 
     $this->invokeAction(AssociateLoan::class, $traveler, [
         'loans' => [
-            'loanType' => $loanType->value,
+            'loanType' => $loanType->name,
         ],
     ]);
 
