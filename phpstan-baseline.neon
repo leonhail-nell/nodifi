@@ -18831,11 +18831,6 @@ parameters:
 			path: app/MyCRM/Data/CreditLicense.php
 
 		-
-			message: "#^Cannot access property \\$username on App\\\\User\\|null\\.$#"
-			count: 3
-			path: app/MyCRM/Jobs/CreateEngagementForApplication.php
-
-		-
 			message: "#^Cannot access property \\$kind_id on App\\\\Models\\\\Application\\\\Business\\|null\\.$#"
 			count: 1
 			path: app/MyCRM/Requests/CreateEntityAssetFinanceEngagement.php

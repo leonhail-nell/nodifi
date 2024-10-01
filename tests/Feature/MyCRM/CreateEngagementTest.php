@@ -5,7 +5,6 @@ use App\Models\Application\Group;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use App\User;
-use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Saloon;
@@ -19,103 +18,17 @@ uses(
 )->group('MyCRM', 'AssetFinance-Engagement');
 
 describe('Create engagement for application', function () {
-    it('handles no partner from salesforce', function (array $query) {
-        Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            CreateIndividualAssetFinanceEngagement::class => new MockResponse([
-                'engagementId' => '1234',
-            ]),
-        ]);
-
-        $this->mockForrest(function (MockInterface $mock) use ($query) {
-            $mock
-                ->shouldReceive('query')
-                ->with("SELECT Partner_Contact_Reference_Number1__c FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
-                ->andReturn($query);
-        }, 'forrest.levin');
-
-        $application = Models\Application::factory()->owned(
-            User::factory()->create(['username' => 'test.broker'])
-        )->withIndividualLead()->create();
-        $application->group()->associate(
-            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        )->save();
-
-        CreateEngagementForApplication::dispatch($application->lead);
-
-        Saloon::assertNothingSent(CreateIndividualAssetFinanceEngagement::class);
-
-        expect($application->fresh())->source_external_reference->toBeNull();
-    })->throws(RuntimeException::class)->with([
-        'Empty response' => [
-            [
-                'totalSize' => 1,
-                [
-                    'records' => [
-                        [
-                            'Partner_Contact_Reference_Number1__c' => 'a result',
-                        ],
-                    ],
-                ],
-            ],
-        ],
-        'Null partner reference' => [
-            [
-                'totalSize' => 1,
-                [
-                    'records' => [
-                        [
-                            'Partner_Contact_Reference_Number1__c' => 'a result',
-                        ],
-                    ],
-                ],
-            ],
-        ],
-        'No query response' => [
-            [],
-        ],
-        'No query results' => [
-            [
-                'totalSize' => 0,
-            ],
-        ],
-        'Too many query results' => [
-            [
-                'totalSize' => 2,
-            ],
-        ],
-    ]);
-
     it('handles failure creating asset finance engagement', function () {
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
             CreateIndividualAssetFinanceEngagement::class => new MockResponse(status: 400),
         ]);
 
-        $this->mockForrest(function (MockInterface $mock) {
-            $mock
-                ->shouldReceive('query')
-                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'testing.user'")
-                ->andReturn([
-                    [
-                        'totalSize' => 1,
-                        [
-                            'records' => [
-                                [
-                                    'Id' => 'partner-reference',
-                                ],
-                            ],
-                        ],
-                    ],
-                ]);
-
-            $mock->shouldReceive('sobjects')->once()->andReturn([
-                'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-            ]);
-        });
-
         $application = Models\Application::factory()->owned(
-            User::factory()->create(['username' => 'testing.user'])
+            User::factory()->create([
+                'username' => 'testing.user',
+                'mycrm_id' => 'partner-reference',
+            ])
         )->withPrimaryIndividualApplicant()->create();
 
         /** @var \App\Models\Application\Group */
@@ -138,30 +51,11 @@ describe('Create engagement for application', function () {
             ]),
         ]);
 
-        $this->mockForrest(function (MockInterface $mock) {
-            $mock
-                ->shouldReceive('query')
-                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'testing.user'")
-                ->andReturn([
-                    [
-                        'totalSize' => 1,
-                        [
-                            'records' => [
-                                [
-                                    'Id' => 'partner-reference',
-                                ],
-                            ],
-                        ],
-                    ],
-                ]);
-
-            $mock->shouldReceive('sobjects')->once()->andReturn([
-                'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-            ]);
-        });
-
         $application = Models\Application::factory()->owned(
-            User::factory()->create(['username' => 'testing.user'])
+            User::factory()->create([
+                'username' => 'testing.user',
+                'mycrm_id' => 'partner-reference',
+            ])
         )->withPrimaryIndividualApplicant()->create();
 
         /** @var \App\Models\Application\Group */

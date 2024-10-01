@@ -22,16 +22,12 @@ class CreateEngagementForApplication implements ShouldQueue
 
     private Application $application;
 
-    private Client $salesforce;
-
     public function __construct(
         public Lead $lead,
     ) {}
 
     public function handle(Client $salesforce)
     {
-        $this->salesforce = $salesforce;
-
         if (! $this->lead->application) {
             return;
         }
@@ -84,21 +80,6 @@ class CreateEngagementForApplication implements ShouldQueue
      */
     private function fetchContactReference(): string
     {
-        $relationship = $this->salesforce->query(sprintf(
-            "SELECT Partner_Contact_Reference_Number1__c FROM Relationship__c WHERE Nodifi_Username__c = '%s'",
-            $this->application->owner->username
-        ));
-
-        throw_if(
-            empty($relationship) || $relationship['totalSize'] !== 1,
-            new RuntimeException("Unable to identify partner contact reference for {$this->application->owner->username}.")
-        );
-
-        throw_if(
-            is_null($reference = $relationship['records'][0]['Partner_Contact_Reference_Number1__c'] ?? null),
-            new RuntimeException("Partner was located but no contact reference exists for {$this->application->owner->username}.")
-        );
-
-        return $reference;
+        return $this->application->owner?->mycrm_id ?: '';
     }
 }
