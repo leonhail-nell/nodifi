@@ -68,7 +68,7 @@ import currency from 'currency.js';
 import { t } from 'i18next';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFieldArray, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const AmortisationCalculator = () => {
   const { application } = useParams();
@@ -85,6 +85,7 @@ export const AmortisationCalculator = () => {
   } = useGetAmortisationCalculator(application);
   const { addNotification } = useNotifications();
   const [open, close, isOpen] = useModal(Modal.AmortisationCalculatorRepaymentRounding);
+  const navigate = useNavigate();
 
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule'>('configuration');
   const { control, watch, register, trigger, setValue, reset, handleSubmit, clearErrors, getValues } =
@@ -450,10 +451,7 @@ export const AmortisationCalculator = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          onClick={() => (window.location.href = `/v2/applications/${application}/loan-details`)}
-          label={'Deal Enablement'}
-        />
+        <NavigationBack onClick={() => navigate(-1)} label={'Deal Enablement'} />
 
         <PageTitle title="Loan Calculator" actions={pageActions} />
       </PageHeader>
