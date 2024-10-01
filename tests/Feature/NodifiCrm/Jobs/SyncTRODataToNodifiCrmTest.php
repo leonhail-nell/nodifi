@@ -401,7 +401,7 @@ describe(SyncTRODataToNodifiCrm::class, function () {
                     'Balloon__c' => 999.99,
                     'Base_Rate__c' => 6.53,
                     'Brokerage_inc_GST__c' => 5673.23,
-                    'CalculatorModel_Loan_Repayment__c' => '0.00',
+                    'CalculatorModel_Loan_Repayment__c' => 686.72,
                     'CalculatorModel_Next_12m_Payments__c' => '0.00',
                     'CalculatorModel_Remaining_Loan_Balance__c' => '0.00',
                     'CalculatorModel_Structured_Payments__c' => '',

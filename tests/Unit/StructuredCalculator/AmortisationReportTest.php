@@ -63,4 +63,13 @@ describe(AmortisationReport::class, function () {
             Date::parse('2026-08-18'),
         ))->remainingBalance->toEqual(Money::make(54_701.56));
     });
+
+    it('handles a calculator that is missing a schedule', function () {
+        test()->travelTo('2024-10-01');
+
+        expect(new AmortisationReport(
+            Calculator::factory()->amortisation()->create(),
+            Date::today()->addMonths(60),
+        ))->remainingBalance->toEqual(Money::make(0));
+    });
 });

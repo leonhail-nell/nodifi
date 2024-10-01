@@ -49,9 +49,9 @@ final readonly class AmortisationReport
 
         // Add the payment amount to the remaining balance here, as the remaining
         // balance for this entry is actually the amount after payment is made.
-        $this->remainingBalance = $this->schedule->first()->runningBalance->plus(
+        $this->remainingBalance = $this->schedule->first()?->runningBalance->plus(
             $this->schedule->first()->amount,
-        );
+        ) ?: Money::make(0);
     }
 
     private function filterSchedule(): void

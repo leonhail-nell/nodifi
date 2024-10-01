@@ -2561,11 +2561,6 @@ parameters:
 			path: app/Calculators/StructuredPayments/AmortisationReport.php
 
 		-
-			message: "#^Cannot access property \\$runningBalance on App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\|null\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortisationReport.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<int,App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\>\\:\\:reduce\\(\\) expects callable\\(App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment, int\\)\\: Brick\\\\Money\\\\Money, Closure\\(App\\\\Nodifi\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\)\\: Brick\\\\Money\\\\Money given\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/AmortisationReport.php
@@ -2576,7 +2571,7 @@ parameters:
 			path: app/Calculators/StructuredPayments/AmortisationReport.php
 
 		-
-			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\AmortisationReport\\:\\:\\$remainingBalance \\(App\\\\Nodifi\\\\Money\\\\Money\\) does not accept Brick\\\\Money\\\\Money\\.$#"
+			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\AmortisationReport\\:\\:\\$remainingBalance \\(App\\\\Nodifi\\\\Money\\\\Money\\) does not accept App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/AmortisationReport.php
 
