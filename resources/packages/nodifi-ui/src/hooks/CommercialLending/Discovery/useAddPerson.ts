@@ -38,6 +38,7 @@ export const useAddPerson = () => {
       queryClient.resetQueries({ queryKey: ['useEnquiryPeople'] });
       queryClient.resetQueries({ queryKey: ['getNode'] });
       queryClient.resetQueries({ queryKey: ['useEntityStructureRoleTree'] });
+      queryClient.resetQueries({ queryKey: ['useExistingPeople'] });
     },
   });
 };

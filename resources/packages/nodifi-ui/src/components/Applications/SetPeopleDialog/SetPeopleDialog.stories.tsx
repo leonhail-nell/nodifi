@@ -27,7 +27,7 @@ const meta = {
           <Button variant={'contained'} onClick={() => open()}>
             Set Applicant
           </Button>
-          <SetPeopleDialog onSubmit={handleSetPeople} />
+          <SetPeopleDialog onSubmit={handleSetPeople} isForBusinessUse={false} />
         </Stack>
       );
     },
@@ -73,5 +73,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: {},
+  args: {
+    onSubmit: () => {},
+    isForBusinessUse: false,
+  },
 };

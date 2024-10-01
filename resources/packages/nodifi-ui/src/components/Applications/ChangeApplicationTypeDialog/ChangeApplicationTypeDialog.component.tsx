@@ -1,4 +1,4 @@
-import { BaseDialog, FieldWrapper, SetPeopleDialog } from '@/components';
+import { BaseDialog, FieldWrapper, SetPeopleDialog, ToggleButtonField } from '@/components';
 import { Modal } from '@/constants';
 import { useChangeApplicationType, useModal } from '@/hooks';
 import { useGetApplicationType } from '@/hooks/Applications/useGetApplicationType';
@@ -6,7 +6,7 @@ import { useNotifications } from '@/providers';
 import { ChangeApplicationTypeSchemaType, SetPeopleSchemaType, changeApplicationTypeSchema } from '@/schemas';
 import { NodifiEnumApplicantType, NodifiEnumValuesAppLoanType, NodifiEnumValuesLoanType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, MenuItem, Select, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Alert, MenuItem, Select, ToggleButton, Typography } from '@mui/material';
 import { t } from 'i18next';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -154,7 +154,6 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
           />
         )}
       />
-
       {typeValue === NodifiEnumApplicantType.Person && (
         <FieldWrapper
           fieldId="forBusiness"
@@ -162,58 +161,40 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
           error={!!errors.isForBusinessUse}
           errorMessage={errors.isForBusinessUse?.message}
           renderField={() => (
-            <Controller
-              control={control}
-              name="isForBusinessUse"
-              render={({ field: { onChange, value, ...field } }) => (
-                <ToggleButtonGroup {...field} value={value} onChange={(_, d) => onChange(d)} exclusive fullWidth>
-                  <ToggleButton value={false} data-testid="business-no">
-                    No
-                  </ToggleButton>
-                  <ToggleButton value={true} data-testid="business-yes">
-                    Yes
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              )}
-            />
+            <ToggleButtonField id={'isForBusinessUse'} name={'isForBusinessUse'} control={control} exclusive>
+              <ToggleButton value={true}>Yes</ToggleButton>
+              <ToggleButton value={false}>No</ToggleButton>
+            </ToggleButtonField>
           )}
         />
       )}
-
       <FieldWrapper
         fieldId="loanType"
         label="Loan Type"
         error={!!errors.loanType}
         errorMessage={errors.loanType?.message}
         renderField={() => (
-          <Controller
-            control={control}
-            name="loanType"
-            render={({ field: { onChange, value, ...field } }) => (
-              <ToggleButtonGroup {...field} value={value} onChange={(_, d) => onChange(d)} exclusive fullWidth>
-                <ToggleButton value={NodifiEnumValuesLoanType.AssetFinance}>
-                  {isForBusinessUseValue
-                    ? t(NodifiEnumValuesAppLoanType.CommercialAsset, { ns: 'appLoanType' })
-                    : t(NodifiEnumValuesAppLoanType.ConsumerAsset, { ns: 'appLoanType' })}
-                </ToggleButton>
-                <ToggleButton value={NodifiEnumValuesLoanType.Unsecured}>
-                  {isForBusinessUseValue
-                    ? t(NodifiEnumValuesAppLoanType.BusinessFunding, { ns: 'appLoanType' })
-                    : t(NodifiEnumValuesAppLoanType.PersonalLoan, { ns: 'appLoanType' })}
-                </ToggleButton>
-              </ToggleButtonGroup>
-            )}
-          />
+          <ToggleButtonField id={'loanType'} name={'loanType'} control={control} exclusive>
+            <ToggleButton value={NodifiEnumValuesLoanType.AssetFinance}>
+              {isForBusinessUseValue
+                ? t(NodifiEnumValuesAppLoanType.CommercialAsset, { ns: 'appLoanType' })
+                : t(NodifiEnumValuesAppLoanType.ConsumerAsset, { ns: 'appLoanType' })}
+            </ToggleButton>
+            <ToggleButton value={NodifiEnumValuesLoanType.Unsecured}>
+              {isForBusinessUseValue
+                ? t(NodifiEnumValuesAppLoanType.BusinessFunding, { ns: 'appLoanType' })
+                : t(NodifiEnumValuesAppLoanType.PersonalLoan, { ns: 'appLoanType' })}
+            </ToggleButton>
+          </ToggleButtonField>
         )}
       />
-
       <Alert severity="warning">
         <Typography variant="body2">
           Warning. Changing to {typeValue} will remove the roles from the individuals on the application. These can be
           re-added by selecting an existing person.
         </Typography>
       </Alert>
-      <SetPeopleDialog onSubmit={handleSubmitApplicationType} />
+      <SetPeopleDialog onSubmit={handleSubmitApplicationType} isForBusinessUse={isForBusinessUseValue} />
     </BaseDialog>
   );
 };

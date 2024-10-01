@@ -12,9 +12,11 @@ import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
 export interface SetPeopleDialogProps {
+  isForBusinessUse: boolean;
   onSubmit: (data: SetPeopleSchemaType) => void;
 }
-export const SetPeopleDialog = ({ onSubmit }: SetPeopleDialogProps) => {
+
+export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogProps) => {
   const { application } = useParams();
   const [showSecondaryPerson, setShowSecondaryPerson] = useState(false);
   const { data: peopleData, isSuccess } = useExistingPeople(application);
@@ -63,9 +65,14 @@ export const SetPeopleDialog = ({ onSubmit }: SetPeopleDialogProps) => {
   }, [handleSubmit, onSubmit, close]);
 
   const showAddPersonButton = useMemo(
-    () => peopleData && peopleData?.length > 1 && !showSecondaryPerson,
-    [peopleData, showSecondaryPerson]
+    () => !isForBusinessUse && peopleData && peopleData?.length > 1 && !showSecondaryPerson,
+    [peopleData, showSecondaryPerson, isForBusinessUse]
   );
+
+  const handleCancel = useCallback(() => {
+    removeSecondaryPerson();
+    close();
+  }, [removeSecondaryPerson, close]);
 
   return (
     <BaseDialog
@@ -82,7 +89,7 @@ export const SetPeopleDialog = ({ onSubmit }: SetPeopleDialogProps) => {
       }}
       secondaryAction={{
         text: 'Cancel',
-        onClick: close,
+        onClick: handleCancel,
         buttonProps: {
           variant: 'text',
           color: 'inherit',

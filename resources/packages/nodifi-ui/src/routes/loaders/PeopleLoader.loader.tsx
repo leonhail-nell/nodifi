@@ -10,6 +10,10 @@ export const PeopleLoader = () => {
     return <PageLoader isLoading={true} />;
   }
 
+  if (isSuccess && applicants.length === 0) {
+    return <Navigate to={`./create`} />;
+  }
+
   if (isSuccess && applicants[0]?.entity.id) {
     return <Navigate to={`./${applicants[0]?.entity.id}`} />;
   }
