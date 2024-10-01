@@ -572,6 +572,40 @@ it('will void multiple current privacy disclosure', function () {
     });
 });
 
+it('will still void primary applicant current privacy disclosure when other people dont have one', function () {
+    $application = Application::factory()
+        ->consumerJoint()
+        ->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        $pdPrimaryPerson = PrivacyDisclosure::factory()->current()->create()
+    );
+
+    $application->privacyDisclosures()->save($pdPrimaryPerson);
+
+    $this
+        ->postJson(route('run-service', 'convert'), [
+            'data' => [
+                'application-id' => $application->id,
+                'applicant-1-id' => $application->people->first()->id,
+                'applicant-2-id' => $application->people->last()->id,
+                'application-type' => (string) ApplicationType::consumerJoint(),
+                'loan-type' => (string) LoanType::unsecured(),
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->assertJsonFragment([
+            'message' => 'Successful Service call.',
+        ]);
+
+    tap($pdPrimaryPerson->refresh(), function (PrivacyDisclosure $privacyDisclosure) use ($application) {
+        expect($privacyDisclosure->status)->toBe(PrivacyDisclosureStatus::Void);
+        expect($application->primaryApplicant()->privacyDisclosure)->toBeEmpty();
+    });
+
+    expect($application->secondaryPerson()->privacyDisclosure)->toBeEmpty();
+});
+
 dataset('consumerIndividualProvider', function () {
     return [
         // commercial-entity

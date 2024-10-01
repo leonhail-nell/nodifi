@@ -119,9 +119,11 @@ class AppConvertService extends Service
 
         $this->resetStepStatuses($application);
 
-        if ($application->privacyDisclosures->filter->isCurrent()->isNotEmpty()) {
-            $application->people->each(fn ($person) => $person->privacyDisclosure->void());
-        }
+        $application->people->each(function ($person) {
+            if ($person->privacyDisclosures->filter->isCurrent()->isNotEmpty()) {
+                $person->privacyDisclosure->void();
+            }
+        });
 
         event(new Converted($application));
     }

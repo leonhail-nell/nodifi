@@ -37651,11 +37651,6 @@ parameters:
 			path: app/Nodifi/Services/AppConvertService.php
 
 		-
-			message: "#^Cannot access property \\$privacyDisclosures on App\\\\Models\\\\Application\\\\Application\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Application\\>\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
 			message: "#^Cannot call method accessible\\(\\) on App\\\\Models\\\\Application\\\\Application\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Application\\>\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Services/AppConvertService.php
