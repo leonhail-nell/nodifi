@@ -6,8 +6,10 @@ namespace App\NodifiCRM\Jobs;
 
 use App\Models\Application\Application;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
+use Omniphx\Forrest\Exceptions\SalesforceException;
 
 class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
@@ -19,10 +21,16 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        $opportunityId = data_get($salesforce->sobjects("Opportunity/NodifiApplicationExternalID__c/{$this->application->id}"), 'Id');
+        try {
+            $opportunityId = data_get($salesforce->sobjects("Opportunity/NodifiApplicationExternalID__c/{$this->application->id}"), 'Id');
+        } catch (SalesforceException $salesforceException) {
+            $salesforceException->getCode() === Response::HTTP_NOT_FOUND
+                ? $opportunityId = null
+                : throw $salesforceException;
+        }
 
         if (! $opportunityId) {
-            Log::error("Opportunity for {$this->application->id} not found.");
+            Log::info("Opportunity for {$this->application->id} not found.");
 
             return;
         }

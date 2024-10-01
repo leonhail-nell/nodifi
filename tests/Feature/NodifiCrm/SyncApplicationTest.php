@@ -7,8 +7,12 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use GuzzleHttp\Exception\ClientException;
+use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
+use Omniphx\Forrest\Exceptions\SalesforceException;
 use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
@@ -137,6 +141,34 @@ it('syncs application information to an opportunity with no settlement date', fu
         'actual_term_months' => 60,
         'actual_balloon' => null,
     ])->save();
+
+    $application->group->forceFill([
+        'crm' => Crm::NodifiCRM,
+    ])->save();
+
+    $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
+
+    SyncApplicationToNodifiCrm::dispatch($application);
+});
+
+it('handles salesforce exception error when opportunity is not found', function () {
+    $this->mockForrest(function ($mock) {
+        $mock->shouldReceive('sobjects')->with('Opportunity/NodifiApplicationExternalID__c/25')->andThrow(new SalesforceException(
+            message: 'Not Found',
+            e: new ClientException(
+                message: 'Not Found',
+                request: new Request('GET', 'some-url'),
+                response: new Response(404))
+        )
+        )->once();
+    });
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'id' => 25,
+        'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
+        'settlement_date' => null,
+        'approval_date' => Date::create('2024-04-19'),
+    ]);
 
     $application->group->forceFill([
         'crm' => Crm::NodifiCRM,
