@@ -113,17 +113,24 @@ it('correctly sets locked discount as customer discount rate', function () {
     expect(ProxyHelpers::setCustomerDiscountRate($application->loan))->toBe(2.0);
 });
 
-it('defaults to customer discount rate when locked discount is not set', function () {
+it('defaults to customer discount rate when locked discount is not set', function (
+    mixed $actual,
+    float $expected,
+) {
     $application = Application::factory()->owned()->withLoan([
-        'customer_discount_rate' => 30,
+        'customer_discount_rate' => $actual,
     ])->create();
 
     $application->owner->userSetting()->update([
         'locked_discount' => null,
     ]);
 
-    expect(ProxyHelpers::setCustomerDiscountRate($application->loan))->toBe(30.0);
-});
+    expect(ProxyHelpers::setCustomerDiscountRate($application->loan))->toBe($expected);
+})->with([
+    'Customer discount rate is integer' => [30, 30.0],
+    'Customer discount rate is string' => ['15.24', 15.24],
+    'Customer discount rate is null' => [null, 0.0],
+]);
 
 dataset('britishAmericanProvider', function () {
     yield 'Australian Credit Licence' => ['Australian Credit License', 'Australian Credit Licence'];

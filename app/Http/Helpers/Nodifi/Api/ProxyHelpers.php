@@ -658,7 +658,7 @@ class ProxyHelpers
     public static function setCustomerDiscountRate($loan): float
     {
         if (! is_null($owner = $loan->application->owner()->first())) {
-            return (float) $owner->userSetting->locked_discount ?: $loan->customer_discount_rate;
+            return (float) ($owner->userSetting->locked_discount ?: $loan->customer_discount_rate);
         }
 
         return (float) $loan->customer_discount_rate;
