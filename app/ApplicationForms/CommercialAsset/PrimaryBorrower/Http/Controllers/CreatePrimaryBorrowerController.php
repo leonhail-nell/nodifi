@@ -30,7 +30,7 @@ class CreatePrimaryBorrowerController extends Controller
                 $request,
                 $application,
                 $request->input('selectExisting')
-                    ? Business::first($request->input('businessId'))
+                    ? Business::firstWhere('id', $request->input('businessId'))
                     : null
             )
         );

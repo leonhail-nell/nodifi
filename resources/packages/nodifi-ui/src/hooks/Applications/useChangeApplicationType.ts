@@ -22,6 +22,8 @@ export const useChangeApplicationType = () => {
       queryClient.resetQueries(['useGetLoanSpecificDetails', application]);
       queryClient.resetQueries(['useEntityStructureRoleTree', application]);
       queryClient.resetQueries(['useRoleTree', application]);
+      queryClient.resetQueries(['useGetPrimaryBorrower', application]);
+      queryClient.resetQueries(['useExistingBusinesses', application]);
     },
   });
 };

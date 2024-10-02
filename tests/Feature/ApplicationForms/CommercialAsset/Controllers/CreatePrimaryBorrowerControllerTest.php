@@ -9,7 +9,7 @@ use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\Nodifi\Enum\Kinds\Business as BusinessKind;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
 use Laravel\Passport\Passport;
@@ -50,7 +50,7 @@ describe(CreatePrimaryBorrowerController::class, function () {
             ]),
             [
                 'selectExisting' => false,
-                'entityType' => BusinessKind::company(),
+                'entityType' => Kinds\Business::company(),
                 'industry' => AnzsicDescription::KiwifruitGrowing->value,
                 'abn' => '49109875756',
                 'acn' => '000250000',
@@ -85,9 +85,29 @@ describe(CreatePrimaryBorrowerController::class, function () {
                 'application' => $this->application->guid,
             ]),
             [
-                'entityType' => BusinessKind::company(),
+                'entityType' => Kinds\Business::company(),
             ]
         )
             ->assertBadRequest();
+    });
+
+    it('creates primary borrower using existing business', function () {
+        $this->application->businesses()->save(
+            $business = Business::factory()->create(),
+        );
+
+        postJson(
+            route('api.v2.applications.forms.commercial-asset.primary-borrower.store', [
+                'application' => $this->application->guid,
+            ]),
+            [
+                'selectExisting' => true,
+                'businessId' => $business->id,
+                'partKindId' => Kinds\Part::applicant(),
+                'kindId' => Kinds\Business::company(),
+            ]
+        )
+            ->assertCreated()
+            ->assertJsonStructure(BusinessData::structure());
     });
 });

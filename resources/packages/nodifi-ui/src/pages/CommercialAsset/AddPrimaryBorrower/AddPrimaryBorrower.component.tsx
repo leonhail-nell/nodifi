@@ -10,7 +10,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 export const AddPrimaryBorrower = () => {
   const { application } = useParams();
   const { mutate: addPrimaryBorrower } = useAddPrimaryBorrower();
-  const { data: primaryBorrower, isLoading, isSuccess } = useGetPrimaryBorrower(application);
+  const { data: primaryBorrower, isFetching, isSuccess } = useGetPrimaryBorrower(application);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const existingBusinesses = useExistingBusinesses(application);
@@ -107,12 +107,12 @@ export const AddPrimaryBorrower = () => {
     })();
   };
 
-  if (isSuccess && primaryBorrower) {
-    return <Navigate to={'../entity-structure'} />;
+  if (isFetching) {
+    return <PageLoader isLoading />;
   }
 
-  if (isLoading) {
-    return <PageLoader isLoading />;
+  if (isSuccess && primaryBorrower) {
+    return <Navigate to={'../entity-structure'} />;
   }
 
   return (
