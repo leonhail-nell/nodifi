@@ -53,6 +53,11 @@ class Calculator extends Model
         return $this->belongsTo(Application::class);
     }
 
+    public function applicationQuote(): HasOne
+    {
+        return $this->hasOne(ApplicationQuote::class, 'loan_calculator_id');
+    }
+
     public function businesses(): MorphToMany
     {
         return $this->morphedByMany(Business::class, 'calculatable');

@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
 use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Calculation;
+use App\Models\Application\Calculator;
 use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Income;
 use App\Models\Application\Kind;
@@ -23,10 +25,13 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 use Spatie\Enum\Phpunit\EnumAssertions;
@@ -1027,6 +1032,28 @@ it('will calculate `actual_early_payout_date` of loan', function () {
 
     expect($application->actual_early_payout_date->toDateString())
         ->toBe(Date::createFromDate(2029, 07, 01)->setTime(0, 0)->toDateString());
+});
+
+it('syncs the application to salesforce when the application early payout date changes', function () {
+    Queue::fake();
+
+    $application = Application::factory()
+        ->withLoan()
+        ->has(Calculator::factory()->amortisation())
+        ->create();
+
+    $application->group->update([
+        'crm' => Crm::NodifiCRM,
+    ]);
+
+    $application
+        ->forceFill([
+            'actual_early_payout_date' => Date::now(),
+        ])
+        ->save();
+
+    Queue::assertPushed(SyncTRODataToNodifiCrm::class);
+    Queue::assertPushed(SyncApplicationToNodifiCrm::class);
 });
 
 /**

@@ -9,7 +9,10 @@ use App\Models\Application\Lead;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
+use Illuminate\Support\Facades\Queue;
 use Mockery\MockInterface;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
@@ -28,6 +31,11 @@ beforeEach(function () {
 });
 
 it('pushes a lead into salesforce', function () {
+    Queue::fake([
+        SyncTRODataToNodifiCrm::class,
+        SyncApplicationToNodifiCrm::class,
+    ]);
+
     $this->mockForrest(function (MockInterface $mock) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
             'totalSize' => 1,
@@ -117,6 +125,11 @@ it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
 });
 
 it('pushes a lead with no found owner user from SF', function (array $query) {
+    Queue::fake([
+        SyncTRODataToNodifiCrm::class,
+        SyncApplicationToNodifiCrm::class,
+    ]);
+
     $this->mockForrest(function (MockInterface $mock) use ($query) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn($query)->once();
 

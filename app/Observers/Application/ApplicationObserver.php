@@ -20,7 +20,7 @@ class ApplicationObserver
             ]);
         }
 
-        if ($application->group?->usesNodifiCrm() && $application->isDirty(['status', 'stage'])) {
+        if ($application->group?->usesNodifiCrm() && $application->isDirty()) {
             SyncApplicationToNodifiCrm::dispatch($application);
             SyncTRODataToNodifiCrm::dispatch($application);
         }

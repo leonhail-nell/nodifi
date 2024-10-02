@@ -8,6 +8,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Models\Application as Models;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -100,6 +101,56 @@ describe('Create structured payments calculator', function () {
             fn (ApplicationCalculatorWasCreated $event) => $event->calculator->application->is($application)
         );
     });
+
+    it('syncs calculator data on creation', function () {
+        Queue::fake(SyncTRODataToNodifiCrm::class);
+
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $application = Models\Application::factory()->for($user, 'owner')->create();
+
+        putJson(route('api.v2.calculators.structured-payments.create-or-update', $application), [
+            'type' => CalculatorType::AmortisationCalculator->value,
+            'input' => [
+                'name' => 'Loan Calculator',
+                'type' => 'chattel-mortgage-ssa',
+                'estimatedSettlementDate' => '2024-08-06',
+                'purchaseAmountExGst' => '0.00',
+                'isGstExempt' => false,
+                'purchaseAmount' => '20000',
+                'cashDeposit' => '2222222',
+                'tradeInAmount' => '0.00',
+                'payoutAmount' => '0.00',
+                'isCarLoan' => false,
+                'lctApplies' => false,
+                'fuelEfficient' => false,
+                'gstFreeAmount' => '0.00',
+                'paymentTerms' => 'In Arrears',
+                'loanReason' => '',
+                'term' => '60',
+                'paymentFrequency' => 'Monthly',
+                'wholesaleRate' => '6.00',
+                'balloon' => [
+                    'method' => '$',
+                    'amount' => '0.00',
+                    'percentage' => '0.00',
+                ],
+                'upfrontFees' => '0.00',
+                'financedFees' => '0.00',
+                'monthlyFee' => '0.00',
+                'brokerage' => [
+                    'method' => '$',
+                    'amount' => '0.00',
+                    'percentage' => '0.00',
+                ],
+                'itcApplies' => false,
+                'structuredPayments' => [],
+            ],
+        ])
+            ->assertCreated();
+
+        Queue::assertPushed(SyncTRODataToNodifiCrm::class);
+    });
 });
 
 describe('Update structured payments calculator', function () {
@@ -187,6 +238,8 @@ describe('Update structured payments calculator', function () {
 
         $calculator->save();
 
+        Queue::fake(SyncTRODataToNodifiCrm::class);
+
         putJson(route('api.v2.calculators.structured-payments.create-or-update', $application), [
             'type' => CalculatorType::AmortisationCalculator->value,
             'input' => $updatedInput,
@@ -203,6 +256,7 @@ describe('Update structured payments calculator', function () {
                     ])
             );
 
+        Queue::assertPushed(SyncTRODataToNodifiCrm::class);
         Event::assertNotDispatched(
             fn (ApplicationCalculatorWasCreated $event) => $event->calculator->application->is($application)
         );
