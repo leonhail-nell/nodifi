@@ -5,6 +5,7 @@ namespace App\Nodifi\Services;
 use App\Events\Application\Cloned;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Person;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Service;
@@ -189,7 +190,9 @@ class AppCloneService extends Service
 
                     $this->cloneRelationships($resource, $resourceClone, $relResRelationships);
                 } elseif (is_null($resourceClone) && $this->isCloneable($relModelClass) && $relationship != 'people') {
-                    if (($this->app->applicationType() === ApplicationType::consumerIndividual()->value && $resource->type === 'person') || ($resource instanceof Business && $relationship === 'businesses')) {
+                    if (($this->app->applicationType() === ApplicationType::consumerIndividual()->value && $resource->type === 'person') ||
+                        ($resource instanceof Business && $relationship === 'businesses') ||
+                        ($resource instanceof Person && $relationship === 'person')) {
                         continue;
                     }
 

@@ -5,6 +5,9 @@ declare(strict_types=1);
 use App\Events\Application\Cloned;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -329,6 +332,142 @@ it('clones correctly when address and occupancy is attached to both a person and
     $occupancy->address()->associate($address);
     $occupancy->person()->associate($application->people->first());
     $occupancy->save();
+
+    $clonedAppId = $this
+        ->postJson(route('run-service', 'clone'), [
+            'data' => [
+                'source-application-id' => $application->id,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->json('data.clone-application-id');
+
+    $clonedApplication = Application::query()
+        ->with('people.parentParts.kind')
+        ->withCount('businesses', 'people', 'parts')
+        ->find($clonedAppId);
+
+    expect($clonedApplication->businesses_count)->toBe(1);
+    expect($clonedApplication->people_count)->toBe(3);
+    expect($clonedApplication->parts_count)->toBe(4);
+});
+
+it('clones correctly when there are multiple director with complete FO and occupancies in a company', function () {
+    $application = Application::factory()->grouped()->commercialEntity()->create();
+
+    $address = $application->addresses()->save(
+        Address::factory()->make()
+    );
+
+    $address->businesses()->attach($application->businesses->first());
+
+    $person1 = $application->people->first();
+
+    $address1 = $application->addresses()->save(
+        Address::factory()->make()
+    );
+
+    $occupancy1 = $application->occupancies()->save(
+        Occupancy::factory()->current()->make([
+            'start_date' => Date::now()->subDays(30),
+        ])
+    );
+
+    $occupancy1->address()->associate($address1);
+    $occupancy1->save();
+    $occupancy1->person()->associate($person1);
+    $occupancy1->save();
+
+    $asset1 = $application->assets()->save(
+        Asset::factory()->make()
+    );
+    $asset1->people()->save($person1);
+    $asset1->address()->associate($address1);
+    $asset1->save();
+
+    $liability1 = $application->liabilities()->save(
+        Liability::factory()->make()
+    );
+    $liability1->assets()->attach($asset1);
+    $liability1->people()->save($person1);
+
+    $expense1 = $application->expenses()->save(
+        Expense::factory()->make()
+    );
+    $expense1->liabilities()->attach($expense1);
+    $expense1->people()->save($person1);
+
+    $person2 = $application->people[1];
+
+    $address2 = $application->addresses()->save(
+        Address::factory()->make()
+    );
+
+    $occupancy2 = $application->occupancies()->save(
+        Occupancy::factory()->current()->make([
+            'start_date' => Date::now()->subDays(30),
+        ])
+    );
+
+    $occupancy2->address()->associate($address2);
+    $occupancy2->save();
+    $occupancy2->person()->associate($person2);
+    $occupancy2->save();
+
+    $asset2 = $application->assets()->save(
+        Asset::factory()->make()
+    );
+    $asset2->people()->save($person2);
+    $asset2->address()->associate($address2);
+    $asset2->save();
+
+    $liability2 = $application->liabilities()->save(
+        Liability::factory()->make()
+    );
+    $liability2->assets()->attach($asset2);
+    $liability2->people()->save($person2);
+
+    $expense2 = $application->expenses()->save(
+        Expense::factory()->make()
+    );
+    $expense2->liabilities()->attach($expense2);
+    $expense2->people()->save($person2);
+
+    $person3 = $application->people->last();
+
+    $address3 = $application->addresses()->save(
+        Address::factory()->make()
+    );
+
+    $occupancy3 = $application->occupancies()->save(
+        Occupancy::factory()->current()->make([
+            'start_date' => Date::now()->subDays(30),
+        ])
+    );
+
+    $occupancy3->address()->associate($address3);
+    $occupancy3->save();
+    $occupancy3->person()->associate($person3);
+    $occupancy3->save();
+
+    $asset3 = $application->assets()->save(
+        Asset::factory()->make()
+    );
+    $asset3->people()->save($person3);
+    $asset3->address()->associate($address3);
+    $asset3->save();
+
+    $liability3 = $application->liabilities()->save(
+        Liability::factory()->make()
+    );
+    $liability3->assets()->attach($asset3);
+    $liability3->people()->save($person3);
+
+    $expense3 = $application->expenses()->save(
+        Expense::factory()->make()
+    );
+    $expense3->liabilities()->attach($expense3);
+    $expense3->people()->save($person3);
 
     $clonedAppId = $this
         ->postJson(route('run-service', 'clone'), [
