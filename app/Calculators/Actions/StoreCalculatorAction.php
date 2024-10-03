@@ -22,10 +22,6 @@ class StoreCalculatorAction
         Collection $aggregateChildren = new Collection(),
         Collection $parties = new Collection(),
     ): Calculator {
-        if ($type === CalculatorType::AmortisationCalculator) {
-            throw_if($application->calculators()->amortisationSchedule()->exists());
-        }
-
         $calculator = $application->calculators()->make([
             'type' => $type,
             'input' => CalculatorInput::fromCalculatorInputRequest($input, $type),

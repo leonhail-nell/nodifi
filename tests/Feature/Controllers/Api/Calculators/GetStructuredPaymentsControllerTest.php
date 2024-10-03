@@ -8,6 +8,7 @@ use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentsControll
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Models\Application\Application;
+use App\Models\Application\ApplicationQuote;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -69,5 +70,33 @@ describe(GetStructuredPaymentsController::class, function () {
                 )
                 ->etc()
             );
+    });
+
+    it('returns the correct amortisation schedule', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($user)
+            ->create();
+
+        ApplicationQuote::factory()
+            ->loanCalculator()
+            ->for($application)
+            ->create();
+
+        $application->calculators()->create([
+            'id' => '999999999999999999',
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => AmortisationFormData::fromArray([
+                'name' => 'Amortisation Test',
+                'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            ]),
+        ]);
+
+        getJson(route('api.v2.calculators.structured-payments.show', $application))
+            ->assertOk()
+            ->assertJson([
+                'id' => '999999999999999999',
+            ]);
     });
 });

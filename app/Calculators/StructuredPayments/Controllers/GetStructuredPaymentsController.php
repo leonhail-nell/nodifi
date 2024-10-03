@@ -19,7 +19,7 @@ class GetStructuredPaymentsController
         Application $application,
     ) {
         abort_unless(
-            $calculator = $application->calculators()->amortisationSchedule()->first(),
+            $calculator = $application->calculators()->amortisationSchedule()->forLoan()->first(),
             Response::HTTP_NOT_FOUND,
         );
 

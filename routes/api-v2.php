@@ -370,6 +370,7 @@ Route::middleware([
 
                 Route::prefix('quotes')->name('quotes.')->group(function () {
                     Route::get('/', EnablementQuotes\GetApplicationQuotesController::class)->name('index');
+                    Route::post('/', EnablementQuotes\CreateApplicationQuoteController::class)->name('store');
                     Route::get('{applicationQuote:id}', EnablementQuotes\GetApplicationQuoteController::class)->name('show');
                     Route::delete('{applicationQuote:id}', EnablementQuotes\DeleteApplicationQuoteController::class)->name('destroy');
                 });

@@ -20,6 +20,7 @@ class ApplicationQuote extends Model
     /** @var array<string, string> */
     protected $casts = [
         'id' => 'string',
+        'application_id' => 'string',
         'loan_calculator_id' => 'string',
         'lender_comparison_id' => 'string',
         'lender_id' => 'string',

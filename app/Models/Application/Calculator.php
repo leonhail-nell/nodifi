@@ -157,6 +157,11 @@ class Calculator extends Model
         $query->where('type', CalculatorType::AmortisationCalculator);
     }
 
+    public function scopeForLoan(Builder $query)
+    {
+        $query->doesntHave('applicationQuote');
+    }
+
     public function scopeFinancialScorecards(Builder $query)
     {
         $query->where('type', CalculatorType::FinancialScorecard);

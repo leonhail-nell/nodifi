@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enablement\Quotes\Enums\ApplicationQuoteType;
+use App\Models\Application\Application;
+use Laravel\Passport\Passport;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\postJson;
+
+uses(TenantedTestCase::class);
+
+it('creates a lender comparison', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.store', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => ApplicationQuoteType::LenderComparison->value,
+        ]
+    )->assertCreated();
+
+    expect($application->applicationQuotes)->toHaveCount(1);
+    expect($application->applicationQuotes->first()->lenderComparison)->not->toBeNull();
+    expect($application->applicationQuotes->first()->loanCalculator)->toBeNull();
+});
+
+it('creates a loan calculator', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.store', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => ApplicationQuoteType::LoanCalculator->value,
+        ]
+    )->assertCreated();
+
+    expect($application->applicationQuotes)->toHaveCount(1);
+    expect($application->applicationQuotes->first()->loanCalculator)->not->toBeNull();
+    expect($application->applicationQuotes->first()->lenderComparison)->toBeNull();
+});
+
+it('validates the type', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.store', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => 'cvffefe',
+        ]
+    )
+        ->assertBadRequest()
+        ->assertValidationFields('type');
+
+    expect($application->applicationQuotes)->toBeEmpty();
+});

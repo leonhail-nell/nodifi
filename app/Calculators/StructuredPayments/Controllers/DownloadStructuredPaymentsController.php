@@ -21,7 +21,7 @@ class DownloadStructuredPaymentsController
     public function __invoke(Application $application)
     {
         abort_if(
-            is_null($form = $application->calculators()->amortisationSchedule()->first()?->input),
+            is_null($form = $application->calculators()->amortisationSchedule()->forLoan()->first()?->input),
             Response::HTTP_NOT_FOUND
         );
 

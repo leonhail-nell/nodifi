@@ -33,7 +33,11 @@ class ApplicationQuoteFactory extends Factory
         return $this->afterCreating(function (ApplicationQuote $applicationQuote) {
             $applicationQuote
                 ->loanCalculator()
-                ->associate(Calculator::factory()->amortisation()->create())
+                ->associate(Calculator::factory()
+                    ->for($applicationQuote->application)
+                    ->amortisation()
+                    ->create()
+                )
                 ->save();
         });
     }

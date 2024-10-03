@@ -79,6 +79,7 @@ class PurchaseFactory extends Factory
             'variant' => 'TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
             'nvic' => '06E719',
             'vendor_known' => 'Yes',
+            'vendor_type' => VendorType::Dealer->value,
             'vin' => 'LRWYHCEK4MCR00103',
             'engine_number' => '1029384756',
             'registration_number' => 'AA123Z',
