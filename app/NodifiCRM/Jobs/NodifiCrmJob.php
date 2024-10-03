@@ -13,9 +13,4 @@ use Illuminate\Queue\SerializesModels;
 abstract class NodifiCrmJob
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
-
-    public function __construct()
-    {
-        $this->onQueue('nodificrm');
-    }
 }
