@@ -106,6 +106,25 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         ];
     }
 
+    public static function locationProvider(): iterable
+    {
+        yield 'Happy Results' => [
+            [
+                'postcode' => '3188',
+                'suburb' => 'HAMPTON EAST',
+            ],
+            'a4P6F000000WoiDUAS',
+        ];
+
+        yield 'No Results' => [
+            [
+                'postcode' => '1234',
+                'suburb' => 'CHOCO LING',
+            ],
+            null,
+        ];
+    }
+
     /**
      * @test
      *
@@ -171,5 +190,17 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $response,
     ) {
         $this->assertSame($response, LeadRelatedDataHelpers::getRelatedRelationshipId($partID, 'child', $resource));
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider locationProvider
+     */
+    public function it_should_return_location_object_id(
+        array $attributes,
+        ?string $expected,
+    ) {
+        $this->assertSame($expected, LeadRelatedDataHelpers::getLocation($attributes));
     }
 }
