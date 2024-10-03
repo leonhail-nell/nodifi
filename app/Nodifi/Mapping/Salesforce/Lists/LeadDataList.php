@@ -223,18 +223,13 @@ class LeadDataList
         $attributes = $this->loans['attributes'];
         $asset_type = isset($this->purchase_list[0]['Asset_Type__c']) ? $this->purchase_list[0]['Asset_Type__c'] : null;
         $sub_asset_type = isset($this->purchase_list[0]['Asset_Sub_Type__c']) ? $this->purchase_list[0]['Asset_Sub_Type__c'] : null;
-        $required_loan_amunt = isset($this->purchase_list[0]['Required_Loan_Amount__c']) ? $this->purchase_list[0]['Required_Loan_Amount__c'] : null;
         $purchase_price = isset($this->purchase_list[0]['Purchase_Price__c']) ? $this->purchase_list[0]['Purchase_Price__c'] : null;
         $loan_type = $this->getLeadLoanType($attributes);
-
-        // $isTickNFlick = $this->app->leads()->where('form', "Tick n Flick")->exists();
-        // $nod_submission_type = ($isTickNFlick) ? "Lead" : "Full Application";
-        $otherLeadSource = $this->getLeadSource();
-        // $isPMC = $this->app->leads()->form(Form::priceMyCar())->exists();
         $nod_submission_type = Helpers::setSubmissionType($this->app);
 
         $commitments = $this->app->commitments()->get();
         $terms = $this->formatTermsAndCommitments($commitments);
+        $lead = $this->app->leads()->first();
 
         return [
             'Finance_For_Business_Purposes__c' => $attributes['finance-for-business-purposes'],
@@ -248,7 +243,7 @@ class LeadDataList
             'Requested_Payment_Frequency__c' => $attributes['requested-payment-frequency'],
             'Channel__c' => $this->channel,
             'Partition__c' => $this->partition,
-            'NODIFI_Submission_Type__c' => ($this->partition == 'Nodifi' && is_null($otherLeadSource)) ? $nod_submission_type : null,
+            'NODIFI_Submission_Type__c' => ($this->partition == 'Nodifi' && is_null($this->getLeadSource($lead?->form))) ? $nod_submission_type : null,
             'Is_FullApp__c' => ($nod_submission_type == 'Full Application'),
             'Is_Hybrid_TnF__c' => (bool) ($this->app->hybrid_tnf),
             'RecordTypeId' => Helpers::getLeadRecordType($attributes['loan-type']),
@@ -267,7 +262,7 @@ class LeadDataList
             'Balloon_Requested__c' => $attributes['quoted-balloon'],
             'Mentioned_Rate__c' => $attributes['quoted-customer-rate'],
             'Scenario__c' => data_get($this->sub?->external_data, 'sf-case'),
-            'LeadSource' => $otherLeadSource,
+            'LeadSource' => $this->getLeadSource($lead?->form),
             'Accepted_Nodifi_Terms__c' => $terms,
         ];
     }
@@ -319,18 +314,15 @@ class LeadDataList
         return $terms;
     }
 
-    private function getLeadSource()
+    private function getLeadSource(?Form $form)
     {
-        if ($this->app->leads()->form(Form::priceMyCar())->exists()) {
-            return Form::priceMyCar()->value;
-        }
-
-        if ($this->app->leads()->form(Form::leadify())->exists()) {
-            return Form::leadify()->value;
-        }
-
-        if ($this->app->leads()->form(Form::carBuyers())->exists()) {
-            return Form::carBuyers()->value;
-        }
+        return match (true) {
+            $form?->isAfxTickFlick() => $form->toLeadSource()->value,
+            $form?->isMyCrmTickFlick() => $form->toLeadSource()->value,
+            $form?->isPriceMyCar() => $form->value,
+            $form?->isLeadify() => $form->value,
+            $form?->isCarBuyers() => $form->value,
+            default => null,
+        };
     }
 }
