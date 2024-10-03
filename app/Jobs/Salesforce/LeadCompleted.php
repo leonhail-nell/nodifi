@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Jobs\Salesforce;
 
 use App\Http\Helpers\DataHelpers;
@@ -44,7 +46,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
         }
 
         // We want to exit asap if flow from AFX and referredTo shouldn't trigger SF Levin
-        if (filled($this->application->referredTo) && $this->application->referredTo->trigger_assister_submission === false) {
+        if (filled($this->application?->referredTo) && $this->application->referredTo->trigger_assister_submission === false) {
             Log::info('Referral hub does not support assister submission.');
 
             return;
@@ -66,7 +68,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             if (blank($leadSalesforce)) {
                 $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData);
 
-                if ($this->lead->form == Form::agilityReferral()->value) {
+                if ($this->lead->form?->isAgilityReferral()) {
                     $this->createFileNote($sfLeadId, $this->getAgilityReferralFilenoteData());
                 }
 
@@ -81,11 +83,11 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 $this->createNodifiCxFileNote($leadSalesforce);
             }
 
-            if (! Form::tryFrom($this->lead?->form)?->equals(Form::scenario())) {
+            if (! $this->lead->form?->isScenario()) {
                 $this->resetTargetOfReferralLeads();
 
                 if (is_null($this->lead->application_type)) {
-                    $this->lead->update(['application_type' => $this->application->applicationType()]);
+                    $this->lead->update(['application_type' => $this->application?->applicationType()]);
                 }
 
                 App::make(LeadExpandService::class, [
@@ -100,7 +102,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
             Log::error('Salesforce data push failed', [
                 'error' => $e->getMessage(),
-                'application' => $this->application->id,
+                'application' => $this->application?->id,
             ]);
         }
     }
@@ -108,16 +110,16 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     public function leadData()
     {
         $finalJSONList = [
-            'Finance_For_Business_Purposes__c' => $this->lead->finance_for_business_purposes ?? null,
-            'Loan_Type__c' => $this->lead->salesforce_loan_type,
+            'Finance_For_Business_Purposes__c' => $this->lead?->finance_for_business_purposes ?? null,
+            'Loan_Type__c' => $this->lead?->salesforce_loan_type,
             'Bypass_Dupecheck__c' => true,
-            'Email' => $this->lead->person_1_email,
-            'FirstName' => $this->lead->person_1_first_name,
-            'LastName' => $this->lead->person_1_last_name ?? 'Unknown',
-            'MiddleName' => $this->lead->person_1_middle_name,
-            'MobilePhone' => $this->lead->person_1_mobile,
-            'Inbound_Submission_Comments__c' => $this->lead->notes,
-            'RecordTypeId' => Helpers::getLeadRecordType($this->lead->loan_type),
+            'Email' => $this->lead?->person_1_email,
+            'FirstName' => $this->lead?->person_1_first_name,
+            'LastName' => $this->lead?->person_1_last_name ?? 'Unknown',
+            'MiddleName' => $this->lead?->person_1_middle_name,
+            'MobilePhone' => $this->lead?->person_1_mobile,
+            'Inbound_Submission_Comments__c' => $this->lead?->notes,
+            'RecordTypeId' => Helpers::getLeadRecordType($this->lead?->loan_type),
             'Closed_Reason__c' => null,
             'From_Positive_Path__c' => false,
             'Latest_Comment__c' => null,
@@ -129,16 +131,16 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'Channel__c' => $this->channel,
             'Partition__c' => $this->partition,
             'NODIFI_Submission_Type__c' => $this->getSubmissionType(),
-            'Lead_Loan_Amount__c' => $this->lead->purchase_1_purchase_price ?? 0,
-            'Purchase_Price__c' => $this->lead->purchase_1_purchase_price ?? null,
+            'Lead_Loan_Amount__c' => $this->lead?->purchase_1_purchase_price ?? 0,
+            'Purchase_Price__c' => $this->lead?->purchase_1_purchase_price ?? null,
             'Is_FullApp__c' => false,
-            'LeadSource' => $this->getLeadSource($this->lead->form),
-            'Is_Hybrid_TnF__c' => $this->application->hybrid_tnf ? true : false,
-            'Referral_Type__c' => $this->application->salesforce_referral_type,
-            'Primary_Location__c' => Helpers::getLocation(['postcode' => $this->lead->person_1_address_1_postcode, 'suburb' => $this->lead->person_1_address_1_suburb]),
-            'Referral_Partner__c' => data_get($this->application->meta_data, 'form-data.partnerid') ?? null,
-            'Introducer__c' => data_get($this->application->meta_data, 'form-data.relid') ?? null,
-            'Lead_Quality__c' => $this->lead->lead_type,
+            'LeadSource' => $this->getLeadSource($this->lead?->form),
+            'Is_Hybrid_TnF__c' => $this->application?->hybrid_tnf ? true : false,
+            'Referral_Type__c' => $this->application?->salesforce_referral_type,
+            'Primary_Location__c' => Helpers::getLocation(['postcode' => $this->lead?->person_1_address_1_postcode, 'suburb' => $this->lead?->person_1_address_1_suburb]),
+            'Referral_Partner__c' => data_get($this->application?->meta_data, 'form-data.partnerid') ?? null,
+            'Introducer__c' => data_get($this->application?->meta_data, 'form-data.relid') ?? null,
+            'Lead_Quality__c' => $this->lead?->lead_type,
         ];
 
         if (blank($finalJSONList['Introducer__c'])) {
@@ -163,7 +165,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                         'type' => 'Application__c',
                     ],
                     'Application_External_Id__c' => 'levin-'.$this->levin.'-Application__c-0',
-                    'Primary_Applicant__c' => $this->lead->person_1_first_name.' '.$this->lead->person_1_last_name,
+                    'Primary_Applicant__c' => $this->lead?->person_1_first_name.' '.$this->lead?->person_1_last_name,
                 ],
             ],
         ];
@@ -174,11 +176,11 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     public function getAgilityReferralFilenoteData()
     {
         return implode('<br />', [
-            'Your Name: '.data_get($this->application->meta_data, 'form-data.your-name'),
-            'Your Email: '.data_get($this->application->meta_data, 'form-data.your-email'),
-            'Your Number: '.data_get($this->application->meta_data, 'form-data.your-number'),
-            'State: '.data_get($this->application->meta_data, 'form-data.state'),
-            'Aggregator: '.data_get($this->application->meta_data, 'form-data.aggregator'),
+            'Your Name: '.data_get($this->application?->meta_data, 'form-data.your-name'),
+            'Your Email: '.data_get($this->application?->meta_data, 'form-data.your-email'),
+            'Your Number: '.data_get($this->application?->meta_data, 'form-data.your-number'),
+            'State: '.data_get($this->application?->meta_data, 'form-data.state'),
+            'Aggregator: '.data_get($this->application?->meta_data, 'form-data.aggregator'),
         ]);
     }
 
@@ -188,7 +190,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
 
         (new CalculateService([
             'data' => [
-                'application-id' => $this->application->id,
+                'application-id' => $this->application?->id,
             ],
         ], false))->run();
     }
@@ -201,31 +203,33 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             return;
         }
 
-        $this->application->forceFill(['target' => null])->save();
+        $this->application?->forceFill(['target' => null])->save();
     }
 
-    private function getLeadSource($lead)
+    private function getLeadSource(?Form $lead)
     {
-        if ($lead == Form::agilityReferral()->value) {
-            return 'Nodifi - Unbounce';
-        }
-
-        return in_array($lead, [
-            Form::priceMyCar()->value,
-            Form::leadify()->value,
-            Form::carBuyers()->value,
-            Form::nodifiCx()->value,
-            Form::embr()->value,
-        ]) ? $lead : null;
+        return match (true) {
+            $lead?->isAgilityReferral() => 'Nodifi - Unbounce',
+            $lead?->isAfxTickFlick() => $lead->toLeadSource()->value,
+            $lead?->isMyCrmTickFlick() => $lead->toLeadSource()->value,
+            $lead?->isPriceMyCar() => $lead->value,
+            $lead?->isLeadify() => $lead->value,
+            $lead?->isCarBuyers() => $lead->value,
+            $lead?->isNodifiCx() => $lead->value,
+            $lead?->isEmbr() => $lead->value,
+            default => null,
+        };
     }
 
     private function getSubmissionType()
     {
-        if ($this->lead->form == Form::agilityReferral()->value) {
-            return 'Lead';
-        }
-
-        return ($this->partition == 'Nodifi' && is_null($this->getLeadSource($this->lead->form))) ? Helpers::setSubmissionType($this->application) : null;
+        return match (true) {
+            $this->lead?->form?->isAgilityReferral() => 'Lead',
+            $this->lead?->form?->isAfxTickFlick() => 'Lead',
+            $this->lead?->form?->isMyCrmTickFlick() => 'Lead',
+            $this->partition === 'Nodifi' && is_null($this->getLeadSource($this->lead?->form)) => Helpers::setSubmissionType($this->application),
+            default => null
+        };
     }
 
     private function createNodifiCxFileNote(string $salesforceLeadId)
@@ -246,10 +250,10 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'requestedTerm' => data_get($this->application, 'loan.requested_term_months'),
             'saleType' => data_get($this->application, 'loan.sale_type'),
             'residentialSituation' => $occupancy?->residential_situation,
-            'residentialMoveInDate' => $occupancy?->start_date->format('Y-m-d'),
+            'residentialMoveInDate' => $occupancy?->start_date?->format('Y-m-d'),
             'employmentSituation' => $income?->income_situation,
             'employmentStatus' => $income?->employment_job_status,
-            'employmentStartDate' => $occupancy?->start_date->format('Y-m-d'),
+            'employmentStartDate' => $occupancy?->start_date?->format('Y-m-d'),
             'selectedLender' => data_get($this->application, 'loan.quoted_lender_selected'),
             'quotedTerm' => data_get($this->application, 'loan.quoted_term_months'),
             'quotedMonthlyRepayments' => data_get($this->application, 'loan.quoted_monthly_payments'),
