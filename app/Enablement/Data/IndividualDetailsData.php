@@ -20,11 +20,11 @@ class IndividualDetailsData extends Data
         public string $email,
         public string $mobileNumber,
         public ?string $role,
-        public IndividualDetailsStatus $privacyStatement,
-        public ?IndividualDetailsStatus $creditGuide,
-        public IndividualDetailsStatus $factFind,
-        public ?IndividualDetailsStatus $bid,
-        public ?IndividualDetailsStatus $cpdd,
+        public IndividualDetailsStatus $privacyStatementStatus,
+        public ?IndividualDetailsStatus $creditGuideStatus,
+        public IndividualDetailsStatus $factFindStatus,
+        public ?IndividualDetailsStatus $bidStatus,
+        public ?IndividualDetailsStatus $cpddStatus,
     ) {}
 
     public static function fromPerson(Person $person, Part $part): self
@@ -35,11 +35,11 @@ class IndividualDetailsData extends Data
             email: $person->email ?: '',
             mobileNumber: $person->mobile_phone ?: '',
             role: KindData::from($part->kind)->name,
-            privacyStatement: $person->privacy_disclosure_status,
-            creditGuide: $person->credit_guide_and_quote_status,
-            factFind: $person->fact_find_status,
-            bid: $person->application->bid_status,
-            cpdd: $person->application->cpdd_status,
+            privacyStatementStatus: $person->privacy_disclosure_status,
+            creditGuideStatus: $person->credit_guide_and_quote_status,
+            factFindStatus: $person->fact_find_status,
+            bidStatus: $person->application->bid_status,
+            cpddStatus: $person->application->cpdd_status,
         );
     }
 }

@@ -29,26 +29,31 @@ export const SendDocumentsIndividualDetails = ({
         <ListItemText>
           <Typography variant="body2">{individual.name}</Typography>
           <Stack direction={'row'} spacing={1} alignItems={'start'} justifyContent={'start'}>
-            <Stack display={'block'} width={'24%'}>
-              <Typography color={(theme) => theme.palette.text.secondary} noWrap>
-                Privacy Statement
-              </Typography>
-              <Chip
-                size="small"
-                variant={IndividualDetailsStatusVariant[individual.privacyStatement]}
-                label={individual.privacyStatement}
-              />
-            </Stack>
-            <Stack display={'block'} width={'15%'}>
-              <Typography color={(theme) => theme.palette.text.secondary} noWrap>
-                Fact Find
-              </Typography>
-              <Chip
-                size="small"
-                variant={IndividualDetailsStatusVariant[individual.factFind]}
-                label={individual.factFind}
-              />
-            </Stack>
+            {individual.privacyStatementStatus && (
+              <Stack display={'block'} width={'24%'}>
+                <Typography color={(theme) => theme.palette.text.secondary} noWrap>
+                  Privacy Statement
+                </Typography>
+                <Chip
+                  size="small"
+                  variant={IndividualDetailsStatusVariant[individual.privacyStatementStatus]}
+                  label={individual.privacyStatementStatus}
+                />
+              </Stack>
+            )}
+
+            {individual.factFindStatus && (
+              <Stack display={'block'} width={'15%'}>
+                <Typography color={(theme) => theme.palette.text.secondary} noWrap>
+                  Fact Find
+                </Typography>
+                <Chip
+                  size="small"
+                  variant={IndividualDetailsStatusVariant[individual.factFindStatus]}
+                  label={individual.factFindStatus}
+                />
+              </Stack>
+            )}
             <KeyValue
               keyText="Mobile Number"
               valueText={individual.mobileNumber}

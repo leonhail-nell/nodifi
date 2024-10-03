@@ -1,17 +1,20 @@
+import { EnablementIndividualApplicationType } from '@/constants';
 import { useHttpClientContext } from '@/providers';
+import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
 export const useIndividualDetails = (
   application?: string,
-  options: { useErrorBoundary?: boolean; enabled?: boolean } = { enabled: true }
+  applicationType?: TypeOfNodifiEnumValuesApplicationType | null,
+  options?: { useErrorBoundary?: boolean }
 ) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Data.IndividualDetailsData[]>({
-    queryKey: ['useEnablementIndividualDetails', application],
+    queryKey: ['useIndividualDetails', application],
     queryFn: () => client.get(`applications/${application}/enablement/individual-details`),
-    ...options,
     refetchInterval: 20000,
-    enabled: !!application,
+    enabled: !!application && !!applicationType && EnablementIndividualApplicationType.includes(applicationType),
+    ...options,
   });
 };

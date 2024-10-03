@@ -15,28 +15,28 @@ import {
 import { useCallback, useMemo, useState } from 'react';
 
 type AssetsAndLiabilitiesTableProps = {
-  data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData;
+  assetsLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData | null;
   onClickRow?: (id: string, kindId: string) => void;
   showHeaderTotals?: boolean;
 };
 
 export const AssetsAndLiabilitiesTable = ({
-  data,
+  assetsLiabilities,
   onClickRow = () => {},
   showHeaderTotals = false,
 }: AssetsAndLiabilitiesTableProps) => {
   const sections = useMemo(
     () => [
-      { name: AssetsAndLiabilitiesTableSections.Property, data: data.property },
-      { name: AssetsAndLiabilitiesTableSections.Vehicles, data: data.vehicles },
-      { name: AssetsAndLiabilitiesTableSections.CashInBank, data: data.cashInBank },
-      { name: AssetsAndLiabilitiesTableSections.OtherInvestments, data: data.otherInvestments },
-      { name: AssetsAndLiabilitiesTableSections.CardsAndCredit, data: data.cardsAndCredit },
-      { name: AssetsAndLiabilitiesTableSections.OtherLoans, data: data.otherLoans },
-      { name: AssetsAndLiabilitiesTableSections.OtherLiabilities, data: data.otherLiabilities },
-      { name: AssetsAndLiabilitiesTableSections.HomeContents, data: data.homeContents },
+      { name: AssetsAndLiabilitiesTableSections.Property, data: assetsLiabilities?.property },
+      { name: AssetsAndLiabilitiesTableSections.Vehicles, data: assetsLiabilities?.vehicles },
+      { name: AssetsAndLiabilitiesTableSections.CashInBank, data: assetsLiabilities?.cashInBank },
+      { name: AssetsAndLiabilitiesTableSections.OtherInvestments, data: assetsLiabilities?.otherInvestments },
+      { name: AssetsAndLiabilitiesTableSections.CardsAndCredit, data: assetsLiabilities?.cardsAndCredit },
+      { name: AssetsAndLiabilitiesTableSections.OtherLoans, data: assetsLiabilities?.otherLoans },
+      { name: AssetsAndLiabilitiesTableSections.OtherLiabilities, data: assetsLiabilities?.otherLiabilities },
+      { name: AssetsAndLiabilitiesTableSections.HomeContents, data: assetsLiabilities?.homeContents },
     ],
-    [data]
+    [assetsLiabilities]
   );
 
   const [expanded, setExpanded] = useState<string[]>([]);
@@ -70,10 +70,10 @@ export const AssetsAndLiabilitiesTable = ({
       <Stack spacing={1} direction={'row'} justifyContent={showHeaderTotals ? 'space-between' : 'flex-end'}>
         {showHeaderTotals && (
           <Stack direction={'row'} spacing={6}>
-            <KeyValue keyText={'Assets'} valueText={data.totals.assetValue.currency} />
-            <KeyValue keyText={'Borrowed'} valueText={data.totals.borrowed.currency} />
-            <KeyValue keyText={'Owning'} valueText={data.totals.owing.currency} />
-            <KeyValue keyText={'Monthly Expenses'} valueText={data.totals.monthlyExpense.currency} />
+            <KeyValue keyText={'Assets'} valueText={assetsLiabilities?.totals.assetValue.currency} />
+            <KeyValue keyText={'Borrowed'} valueText={assetsLiabilities?.totals.borrowed.currency} />
+            <KeyValue keyText={'Owning'} valueText={assetsLiabilities?.totals.owing.currency} />
+            <KeyValue keyText={'Monthly Expenses'} valueText={assetsLiabilities?.totals.monthlyExpense.currency} />
           </Stack>
         )}
         <Button variant={'text'} startIcon={<UnfoldMore />} onClick={handleExpandCollapse}>
@@ -96,7 +96,8 @@ export const AssetsAndLiabilitiesTable = ({
           <TableBody>
             {sections.map(
               (section) =>
-                section.data.rows.length > 0 && (
+                section.data?.rows &&
+                section.data?.rows?.length > 0 && (
                   <AssetsAndLiabilitiesTableCategory
                     key={section.name}
                     name={section.name}
@@ -115,10 +116,14 @@ export const AssetsAndLiabilitiesTable = ({
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Details}>Total</TableCell>
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owners}></TableCell>
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.AssetValue}>
-                {data.totals.assetValue.currency}
+                {assetsLiabilities?.totals.assetValue.currency}
               </TableCell>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Borrowed}>{data.totals.borrowed.currency}</TableCell>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owing}>{data.totals.owing.currency}</TableCell>
+              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Borrowed}>
+                {assetsLiabilities?.totals.borrowed.currency}
+              </TableCell>
+              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owing}>
+                {assetsLiabilities?.totals.owing.currency}
+              </TableCell>
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Expenses}></TableCell>
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Actions}></TableCell>
             </StyledTableRow>

@@ -1,4 +1,5 @@
 import {
+  PageContainer,
   PageContent,
   PageLoader,
   ServicingMonthlyExpenses,
@@ -18,12 +19,14 @@ export const Servicing = () => {
   }
 
   return (
-    <PageContent spacing={2} marginBlock={2}>
-      <ServicingOverview />
-      <Typography variant={'h3'}>Monthly Income</Typography>
-      <ServicingMonthlyIncome />
-      <Typography variant={'h3'}>Monthly Expenses</Typography>
-      <ServicingMonthlyExpenses />
-    </PageContent>
+    <PageContainer disableGutters={true}>
+      <PageContent spacing={2} marginBlock={2}>
+        <ServicingOverview />
+        <Typography variant={'h3'}>Monthly Income</Typography>
+        <ServicingMonthlyIncome />
+        <Typography variant={'h3'}>Monthly Expenses</Typography>
+        <ServicingMonthlyExpenses />
+      </PageContent>
+    </PageContainer>
   );
 };

@@ -1,4 +1,4 @@
-import { ApplicationType, EnablementIndividualApplicationType, IndividualDetailsStatusVariant } from '@/constants';
+import { ApplicationType, IndividualDetailsStatusVariant } from '@/constants';
 import { useIndividualDetails } from '@/hooks';
 import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 import { getApplicationType } from '@/utils';
@@ -11,18 +11,16 @@ export interface IndividualDetailsProps {
 }
 
 export const IndividualDetails = ({ application, applicationType }: IndividualDetailsProps) => {
-  const { data, isLoading } = useIndividualDetails(application, {
-    enabled: !!application && !!applicationType && EnablementIndividualApplicationType.includes(applicationType),
-  });
+  const { data: applicantsData } = useIndividualDetails(application, applicationType);
 
   if (getApplicationType(applicationType) === ApplicationType.business) {
-    return;
+    return <></>;
   }
 
   return (
-    <Stack height={isLoading ? 100 : 'auto'} divider={<Divider />}>
-      {data?.map((person) => (
-        <Stack direction={'row'} flexWrap="wrap" justifyContent={'space-between'} my={1} key={person.id}>
+    <Stack height={!applicantsData ? 100 : 'auto'} divider={<Divider />}>
+      {applicantsData?.map((person, index) => (
+        <Stack direction={'row'} flexWrap="wrap" justifyContent={'space-between'} my={1} key={`applicant-${index}`}>
           <Stack direction={'row'} alignItems={'center'} justifyContent={'start'} spacing={2}>
             <Typography variant="h6" noWrap>
               {person.name}
@@ -30,6 +28,7 @@ export const IndividualDetails = ({ application, applicationType }: IndividualDe
             <Typography noWrap color={'text.secondary'}>
               {person.role}
             </Typography>
+
             {person.mobileNumber && (
               <Stack direction="row" spacing={1} alignItems="center">
                 <Phone sx={{ fontSize: 14 }} />
@@ -48,26 +47,38 @@ export const IndividualDetails = ({ application, applicationType }: IndividualDe
           <Stack direction={'row'} alignItems={'center'} justifyContent={{ md: 'start', lg: 'end' }} spacing={1}>
             <Chip
               size="small"
-              variant={IndividualDetailsStatusVariant[person.privacyStatement]}
-              label={`Privacy Statement: ${person.privacyStatement}`}
+              variant={IndividualDetailsStatusVariant[person.privacyStatementStatus]}
+              label={`Privacy Statement: ${person.privacyStatementStatus}`}
             />
-            {person.creditGuide && (
+
+            {person.creditGuideStatus && (
               <Chip
                 size="small"
-                variant={IndividualDetailsStatusVariant[person.creditGuide]}
-                label={`Credit Guide and Quote: ${person.creditGuide}`}
+                variant={IndividualDetailsStatusVariant[person.creditGuideStatus]}
+                label={`Credit Guide and Quote: ${person.creditGuideStatus}`}
               />
             )}
+
             <Chip
               size="small"
-              variant={IndividualDetailsStatusVariant[person.factFind]}
-              label={`Fact Find: ${person.factFind}`}
+              variant={IndividualDetailsStatusVariant[person.factFindStatus]}
+              label={`Fact Find: ${person.factFindStatus}`}
             />
-            {person.cpdd && (
-              <Chip size="small" variant={IndividualDetailsStatusVariant[person.cpdd]} label={`CPDD: ${person.cpdd}`} />
+
+            {person.cpddStatus && (
+              <Chip
+                size="small"
+                variant={IndividualDetailsStatusVariant[person.cpddStatus]}
+                label={`CPDD: ${person.cpddStatus}`}
+              />
             )}
-            {person.bid && (
-              <Chip size="small" variant={IndividualDetailsStatusVariant[person.bid]} label={`BID: ${person.bid}`} />
+
+            {person.bidStatus && (
+              <Chip
+                size="small"
+                variant={IndividualDetailsStatusVariant[person.bidStatus]}
+                label={`BID: ${person.bidStatus}`}
+              />
             )}
           </Stack>
         </Stack>

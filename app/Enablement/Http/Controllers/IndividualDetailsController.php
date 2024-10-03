@@ -14,7 +14,7 @@ class IndividualDetailsController
     {
         return $application
             ->loan
-            ->childParts
+            ?->childParts
             ->filter->isPeople()->map(fn (Part $part) => IndividualDetailsData::fromPerson($part->child, $part))
             ->values()
             ->toArray();

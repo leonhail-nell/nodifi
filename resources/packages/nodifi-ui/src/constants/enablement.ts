@@ -40,7 +40,7 @@ export const EnablementIndividualApplicationType: TypeOfNodifiEnumValuesApplicat
   NodifiEnumValuesApplicationType.ConsumerJoint,
   NodifiEnumValuesApplicationType.CommercialSoleTrader,
   NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee,
-];
+] as const;
 
 export const EnablementApplicationStatusStageOptions = {
   [NodifiEnumValuesApplicationStatus.Draft]: [NodifiEnumValuesApplicationStage.Active],

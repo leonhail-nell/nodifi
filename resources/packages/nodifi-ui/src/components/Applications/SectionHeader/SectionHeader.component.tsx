@@ -3,7 +3,7 @@ import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
 import { memo } from 'react';
 
 export const SectionHeader = memo(
-  ({ title, showEditButton = false, onEdit }: { title: string; showEditButton?: boolean; onEdit?: () => void }) => {
+  ({ title, onEdit }: { title?: string; showEditButton?: boolean; onEdit?: () => void }) => {
     return (
       <Stack direction={'row'} spacing={2}>
         <Box
@@ -17,7 +17,7 @@ export const SectionHeader = memo(
           <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
             <Typography variant={'h3'}>{title}</Typography>
 
-            {showEditButton && (
+            {!!onEdit && (
               <IconButton onClick={onEdit} size={'small'}>
                 <EditOutlined color={'info'} fontSize={'small'} />
               </IconButton>

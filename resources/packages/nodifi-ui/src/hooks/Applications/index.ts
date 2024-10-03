@@ -1,4 +1,5 @@
 export * from './useAddSecurity';
+export * from './useApplicationDetails';
 export * from './useChangeApplicationStatus';
 export * from './useChangeApplicationType';
 export * from './useDeleteSecurity';

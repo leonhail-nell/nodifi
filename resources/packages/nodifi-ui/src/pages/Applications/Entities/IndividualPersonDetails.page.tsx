@@ -60,12 +60,12 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
             valueText={individualPersonData!.generalExpenses.totalExpenses.currency}
           />
 
-          <ExpensesTableOld data={individualPersonData!.generalExpenses} />
+          <ExpensesTableOld generalExpenses={individualPersonData?.generalExpenses} />
         </Stack>
 
         <SectionHeader title={'Assets & Liabilities'} />
 
-        <AssetsAndLiabilitiesTable data={individualPersonData!.assetsLiabilities!} showHeaderTotals />
+        <AssetsAndLiabilitiesTable assetsLiabilities={individualPersonData?.assetsLiabilities} showHeaderTotals />
       </PageContent>
     </PageContainer>
   );

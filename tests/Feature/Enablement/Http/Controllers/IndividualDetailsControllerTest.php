@@ -41,8 +41,8 @@ it('displays the correct status when the privacy disclosure and credit guide has
             $jsonResponse = $response->json();
 
             expect($jsonResponse[0])
-                ->privacyStatement->toBe('Sent')
-                ->creditGuide->toBe('Sent');
+                ->privacyStatementStatus->toBe('Sent')
+                ->creditGuideStatus->toBe('Sent');
         });
 });
 
@@ -64,8 +64,8 @@ it('displays the correct status when the privacy disclosure and credit guide has
             $jsonResponse = $response->json();
 
             expect($jsonResponse[0])
-                ->privacyStatement->toBe('Signed')
-                ->creditGuide->toBe('Signed');
+                ->privacyStatementStatus->toBe('Signed')
+                ->creditGuideStatus->toBe('Signed');
         });
 });
 
@@ -87,7 +87,7 @@ it('displays the correct status when the privacy disclosure and credit guide has
         ->tap(function ($response) {
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
-                ->privacyStatement->toBe('Expired');
+                ->privacyStatementStatus->toBe('Expired');
         });
 });
 
@@ -110,8 +110,8 @@ it('shows cppd and hides bid if the application is non bid', function () {
             $jsonResponse = $response->json();
 
             expect($jsonResponse[0])
-                ->bid->toBe(null)
-                ->cpdd->toBe('Not Sent');
+                ->bidStatus->toBe(null)
+                ->cpddStatus->toBe('Not Sent');
         });
 });
 
@@ -134,8 +134,8 @@ it('shows bid and hides cpdd if the application is bid', function () {
             $jsonResponse = $response->json();
 
             expect($jsonResponse[0])
-                ->bid->toBe('Not Sent')
-                ->cpdd->toBe(null);
+                ->bidStatus->toBe('Not Sent')
+                ->cpddStatus->toBe(null);
         });
 });
 
@@ -156,7 +156,7 @@ it('displays the correct status when cpdd has been sent', function () {
         ->tap(function ($response) {
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
-                ->cpdd->toBe('Sent');
+                ->cpddStatus->toBe('Sent');
         });
 });
 
@@ -177,7 +177,7 @@ it('displays the correct status when fact-find has been sent', function () {
             $jsonResponse = $response->json();
 
             expect($jsonResponse[0])
-                ->factFind->toBe('Sent');
+                ->factFindStatus->toBe('Sent');
         });
 });
 
@@ -192,8 +192,8 @@ it('shows credit guide if the application is consumer', function () {
         ->tap(function ($response) {
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
-                ->privacyStatement->toBe('Not Signed')
-                ->creditGuide->toBe('Not Sent');
+                ->privacyStatementStatus->toBe('Not Signed')
+                ->creditGuideStatus->toBe('Not Sent');
         });
 });
 
@@ -208,7 +208,7 @@ it('hides credit guide if the application is commercial', function () {
         ->tap(function ($response) {
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
-                ->privacyStatement->toBe('Not Signed')
-                ->creditGuide->toBe(null);
+                ->privacyStatementStatus->toBe('Not Signed')
+                ->creditGuideStatus->toBe(null);
         });
 });

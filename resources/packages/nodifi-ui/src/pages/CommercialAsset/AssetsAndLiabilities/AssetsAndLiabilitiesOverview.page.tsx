@@ -62,10 +62,10 @@ export const AssetsAndLiabilitiesOverview = () => {
 
       <PageContent flexGrow={1}>
         {isPerson && personAssetsAndLiabilitiesIsSuccess ? (
-          <AssetsAndLiabilitiesTable data={personAssetsAndLiabilities} onClickRow={handleClickRow} />
+          <AssetsAndLiabilitiesTable assetsLiabilities={personAssetsAndLiabilities} onClickRow={handleClickRow} />
         ) : (
           businessAssetsAndLiabilitiesIsSuccess && (
-            <AssetsAndLiabilitiesTable data={businessAssetsAndLiabilities} onClickRow={handleClickRow} />
+            <AssetsAndLiabilitiesTable assetsLiabilities={businessAssetsAndLiabilities} onClickRow={handleClickRow} />
           )
         )}
       </PageContent>

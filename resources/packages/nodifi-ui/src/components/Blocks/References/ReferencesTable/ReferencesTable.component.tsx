@@ -7,8 +7,8 @@ import { memo, useMemo } from 'react';
 
 interface ReferencesTableProps {
   references?: App.ApplicationForms.References.Data.Responses.ReferenceData[];
-  onEdit: (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => void;
-  onDelete: (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => void;
+  onEdit?: (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => void;
+  onDelete?: (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => void;
   readOnly?: boolean;
 }
 
@@ -22,11 +22,11 @@ const ReferenceRow = memo(({ row, onEdit, onDelete, readOnly = false, noBorderBo
     return [
       {
         title: 'Edit',
-        onClick: () => onEdit(row),
+        onClick: () => onEdit?.(row),
       },
       {
         title: 'Delete',
-        onClick: () => onDelete(row),
+        onClick: () => onDelete?.(row),
       },
     ];
   }, [onDelete, onEdit, row]);
@@ -50,7 +50,7 @@ const ReferenceRow = memo(({ row, onEdit, onDelete, readOnly = false, noBorderBo
       noHover={readOnly}
       noCursor={readOnly}
       noBorderBottom={noBorderBottom}
-      onClick={(e) => (readOnly ? e.preventDefault() : onEdit(row))}
+      onClick={(e) => (readOnly ? e.preventDefault() : onEdit?.(row))}
     >
       <TableCell scope="row">
         <Typography>{row.kind?.name}</Typography>

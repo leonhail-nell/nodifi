@@ -4541,11 +4541,6 @@ parameters:
 			path: app/Enablement/Http/Controllers/GetLoanDetailsController.php
 
 		-
-			message: "#^Cannot access property \\$childParts on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Http/Controllers/IndividualDetailsController.php
-
-		-
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Enums/CommercialLending/AnzsicCode.php

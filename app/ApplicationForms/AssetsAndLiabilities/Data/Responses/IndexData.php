@@ -12,9 +12,9 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class IndexData extends Data
 {
     public function __construct(
-        public IndexApplicantData $household,
         public IndexApplicantData $primary,
         public ?IndexApplicantData $secondary,
+        public ?IndexApplicantData $household,
     ) {}
 
     public static function fromApplication(Application $application): self

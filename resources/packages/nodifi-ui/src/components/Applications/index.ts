@@ -3,6 +3,7 @@ export * from './AddressHistoryDetails';
 export * from './ApplicationHeader';
 export * from './ApplicationStatusStage';
 export * from './ApplicationType';
+export * from './AssetsAndLiabilitiesReadOnly';
 export * from './BusinessDetails';
 export * from './BusinessFinancials';
 export * from './ChangeApplicationStatusDialog';

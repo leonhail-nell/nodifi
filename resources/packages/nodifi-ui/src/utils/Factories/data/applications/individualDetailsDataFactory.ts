@@ -10,11 +10,11 @@ class Factory extends BaseFactory<App.Enablement.Data.IndividualDetailsData> {
       email: faker.internet.email(),
       mobileNumber: faker.phone.number(),
       role: 'Applicant',
-      privacyStatement: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
-      creditGuide: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
-      factFind: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
-      bid: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
-      cpdd: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
+      privacyStatementStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
+      creditGuideStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
+      factFindStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
+      bidStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
+      cpddStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
     };
   }
 }

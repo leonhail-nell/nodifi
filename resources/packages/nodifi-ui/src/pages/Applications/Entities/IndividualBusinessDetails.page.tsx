@@ -38,7 +38,7 @@ export const IndividualBusinessDetails = ({
         <Stack spacing={2}>
           <SectionHeader title={'Assets & Liabilities'} />
 
-          <AssetsAndLiabilitiesTable data={individualBusinessData!.assetsLiabilities!} showHeaderTotals />
+          <AssetsAndLiabilitiesTable assetsLiabilities={individualBusinessData?.assetsLiabilities} showHeaderTotals />
         </Stack>
       </PageContent>
     </PageContainer>

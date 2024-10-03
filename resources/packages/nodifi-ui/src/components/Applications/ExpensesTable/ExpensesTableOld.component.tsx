@@ -2,10 +2,10 @@ import { StyledTableRow } from '@/components';
 import { Table, TableBody, TableCell, TableHead } from '@mui/material';
 
 interface ExpensesTableProps {
-  data: App.Enablement.Data.Responses.Expenses.GeneralExpenseData;
+  generalExpenses?: App.Enablement.Data.Responses.Expenses.GeneralExpenseData;
 }
 
-const ExpenseContentRow = ({ title, value }: { title: string; value: string }) => {
+const ExpenseContentRow = ({ title, value }: { title?: string; value?: string }) => {
   return (
     <StyledTableRow noCursor noHover>
       <TableCell>{title}</TableCell>
@@ -14,9 +14,7 @@ const ExpenseContentRow = ({ title, value }: { title: string; value: string }) =
   );
 };
 
-export const ExpensesTableOld = ({ data }: ExpensesTableProps) => {
-  const { utilityExpenses, insuranceExpenses, educationExpenses, vehicleExpenses, otherLivingExpenses } = data;
-
+export const ExpensesTableOld = ({ generalExpenses }: ExpensesTableProps) => {
   return (
     <Table>
       <TableHead>
@@ -26,25 +24,49 @@ export const ExpensesTableOld = ({ data }: ExpensesTableProps) => {
         </StyledTableRow>
       </TableHead>
       <TableBody>
-        <ExpenseContentRow title={'Food & Clothing'} value={otherLivingExpenses.groceriesFoodAndAlcohol.currency} />
+        <ExpenseContentRow
+          title={'Food & Clothing'}
+          value={generalExpenses?.otherLivingExpenses.groceriesFoodAndAlcohol.currency}
+        />
 
-        <ExpenseContentRow title={'Transport'} value={vehicleExpenses.motorVehicleMaintenance.currency} />
+        <ExpenseContentRow
+          title={'Transport'}
+          value={generalExpenses?.vehicleExpenses.motorVehicleMaintenance.currency}
+        />
 
-        <ExpenseContentRow title={'Utilities & Rates'} value={utilityExpenses.electricity.currency} />
+        <ExpenseContentRow title={'Utilities & Rates'} value={generalExpenses?.utilityExpenses.electricity.currency} />
 
-        <ExpenseContentRow title={'Lifestyle'} value={otherLivingExpenses.recreationAndEntertainment.currency} />
+        <ExpenseContentRow
+          title={'Lifestyle'}
+          value={generalExpenses?.otherLivingExpenses.recreationAndEntertainment.currency}
+        />
 
-        <ExpenseContentRow title={'TV & Communications'} value={utilityExpenses.phoneAndInternet.currency} />
+        <ExpenseContentRow
+          title={'TV & Communications'}
+          value={generalExpenses?.utilityExpenses.phoneAndInternet.currency}
+        />
 
-        <ExpenseContentRow title={'Child Care Fees'} value={educationExpenses.earlyChildhoodEducation.currency} />
+        <ExpenseContentRow
+          title={'Child Care Fees'}
+          value={generalExpenses?.educationExpenses.earlyChildhoodEducation.currency}
+        />
 
-        <ExpenseContentRow title={'Family Maintenance'} value={otherLivingExpenses.familyMaintenance.currency} />
+        <ExpenseContentRow
+          title={'Family Maintenance'}
+          value={generalExpenses?.otherLivingExpenses.familyMaintenance.currency}
+        />
 
-        <ExpenseContentRow title={'Insurance'} value={insuranceExpenses.homeAndContentsInsurance.currency} />
+        <ExpenseContentRow
+          title={'Insurance'}
+          value={generalExpenses?.insuranceExpenses.homeAndContentsInsurance.currency}
+        />
 
-        <ExpenseContentRow title={'Education'} value={educationExpenses.publicSchooling.currency} />
+        <ExpenseContentRow title={'Education'} value={generalExpenses?.educationExpenses.publicSchooling.currency} />
 
-        <ExpenseContentRow title={'Other Living Expenses'} value={otherLivingExpenses.otherGeneralLiving.currency} />
+        <ExpenseContentRow
+          title={'Other Living Expenses'}
+          value={generalExpenses?.otherLivingExpenses.otherGeneralLiving.currency}
+        />
       </TableBody>
     </Table>
   );

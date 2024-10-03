@@ -16,6 +16,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class PersonalDetailsData extends Data
 {
     public function __construct(
+        public ?string $name,
         public ?string $mobileNumber,
         public ?string $otherPhone,
         public ?string $email,
@@ -28,6 +29,7 @@ class PersonalDetailsData extends Data
     public static function fromPerson(Person $person): self
     {
         return new self(
+            name: $person->display_name,
             mobileNumber: $person->mobile_phone,
             otherPhone: $person->other_phone,
             email: $person->email,
