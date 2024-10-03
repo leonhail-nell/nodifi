@@ -4,11 +4,28 @@ declare(strict_types=1);
 
 namespace App\Observers;
 
+use App\Jobs\CreateDefaultAgreementsForGroup;
 use App\Models\Application\UserSetting;
 use App\Nodifi\Enum\RoleName;
 
 class UserSettingObserver
 {
+    public function created(UserSetting $userSetting): void
+    {
+        CreateDefaultAgreementsForGroup::dispatchIf(
+            $this->shouldCreateDefaultAgreements($userSetting),
+            $userSetting->owner?->defaultGroup
+        );
+    }
+
+    public function updated(UserSetting $userSetting): void
+    {
+        CreateDefaultAgreementsForGroup::dispatchIf(
+            $this->shouldCreateDefaultAgreements($userSetting),
+            $userSetting->owner?->defaultGroup
+        );
+    }
+
     public function saving(UserSetting $userSetting): void
     {
         if (! config('features.provision_users_via_nodifi.enabled')) {
@@ -60,5 +77,12 @@ class UserSettingObserver
         return $userSetting->$type
             || $userSetting->owner?->hasRole(RoleName::GroupAppManager)
             || $userSetting->owner?->hasRole(RoleName::TenantAppManager);
+    }
+
+    private function shouldCreateDefaultAgreements(UserSetting $userSetting): bool
+    {
+        return $userSetting->isDirty('can_execute_referral_hub_agreement')
+            && filled($userSetting->owner?->defaultGroup)
+            && $userSetting->owner->canExecuteReferralHubAgreement();
     }
 }

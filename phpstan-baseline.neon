@@ -40581,11 +40581,6 @@ parameters:
 			path: app/TypeScriptTransformer/AsConstTransformedType.php
 
 		-
-			message: "#^Cannot access property \\$can_execute_referral_hub_agreement on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/User.php
-
-		-
 			message: "#^Cannot access property \\$can_select_app_owner_others on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
 			count: 1
 			path: app/User.php

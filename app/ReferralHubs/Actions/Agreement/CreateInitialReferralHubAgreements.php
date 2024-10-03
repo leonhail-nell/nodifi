@@ -9,7 +9,6 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\User;
 use Illuminate\Support\Collection;
-use RuntimeException;
 
 class CreateInitialReferralHubAgreements
 {
@@ -47,13 +46,8 @@ class CreateInitialReferralHubAgreements
     {
         $referralHubs->each(function (ReferralHub $hub) use ($executor, $group) {
             // Only a single agreement can exist between a default referral hub and a group at any one time.
-            throw_if(
-                ReferralHubAgreement::forHubAndGroup($hub, $group)->exists(),
-                RuntimeException::class,
-                'A referral hub agreement already exists between these two parties'
-            );
-
-            if ($this->isRequestingGroupNotInTheHubEnterprise($hub, $group)
+            if (ReferralHubAgreement::forHubAndGroup($hub, $group)->exists()
+                || $this->isRequestingGroupNotInTheHubEnterprise($hub, $group)
                 || $this->isHubOnlyForEnterprise($hub, $group)) {
                 return;
             }

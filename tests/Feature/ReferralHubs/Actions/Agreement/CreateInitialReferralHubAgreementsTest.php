@@ -18,7 +18,7 @@ uses(TenantedTestCase::class);
 beforeEach(function () {});
 
 describe(CreateInitialReferralHubAgreements::class, function () {
-    it('fails when trying to create the default agreements when already exist', function () {
+    it('exits early when trying to create the default agreements when it already exist', function () {
         $group = Group::factory()->create();
         $group->users()->save(
             User::factory()
@@ -50,7 +50,9 @@ describe(CreateInitialReferralHubAgreements::class, function () {
 
         expect(app(CreateInitialReferralHubAgreements::class)
             ->__invoke($group));
-    })->throws(RuntimeException::class);
+
+        expect(ReferralHubAgreement::forHubAndGroup($hub, $group)->count())->toBe(1);
+    });
 
     it('will not run the creation if no executors exist on the group', function () {
         $group = Group::factory()->create();
