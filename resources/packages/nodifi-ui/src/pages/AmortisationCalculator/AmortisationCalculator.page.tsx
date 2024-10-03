@@ -673,7 +673,8 @@ export const AmortisationCalculator = () => {
                               <CurrencyField
                                 fullWidth
                                 control={control}
-                                placeholder={'0'}
+                                placeholder={'0.00'}
+                                decimalScale={2}
                                 name={`structuredPayments.${index}.paymentAmount`}
                               />
                             </TableCell>
@@ -732,7 +733,8 @@ export const AmortisationCalculator = () => {
                               fullWidth
                               control={structuredPaymentsControl}
                               name={'paymentAmount'}
-                              placeholder={'0'}
+                              decimalScale={2}
+                              placeholder={'0.00'}
                             />
                           </TableCell>
                           <TableCell>
