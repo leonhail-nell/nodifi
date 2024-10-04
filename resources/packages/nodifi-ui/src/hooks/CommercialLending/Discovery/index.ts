@@ -8,6 +8,7 @@ export * from './useCopyAddressHistory';
 export * from './useCopyExistingAddress';
 export * from './useDeleteAddress';
 export * from './useDeleteNode';
+export * from './useDiscoveryLayoutRoute';
 export * from './useExistingBusinesses';
 export * from './useExistingPerson';
 export * from './useFinancialAnalysis';

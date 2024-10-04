@@ -2,6 +2,7 @@ export * from './applicationRoutes.routes';
 export * from './assetFinanceExchange.routes';
 export * from './brokerHub.routes';
 export * from './commercialAsset.routes';
+export * from './commercialLending.routes';
 export * from './consumerApplication.routes';
 export * from './creditPaper.routes';
 export * from './discovery.routes';

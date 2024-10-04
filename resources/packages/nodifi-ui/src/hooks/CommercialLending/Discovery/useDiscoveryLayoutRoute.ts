@@ -1,20 +1,26 @@
 import { useMatch } from 'react-router-dom';
 
 export const useDiscoveryLayoutRoute = () => {
-  const isNodeDetailsRoute = useMatch('/v2/applications/:application/discovery/role-tree/:structure/:node/details');
+  const isNodeDetailsRoute = useMatch(
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/details'
+  );
+
   const isCreateBusinessRoute = useMatch(
-    '/v2/applications/:application/discovery/role-tree/:structure/:node/business/create'
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/business/create'
   );
   const isCreatePersonRoute = useMatch(
-    '/v2/applications/:application/discovery/role-tree/:structure/:node/person/create'
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/person/create'
   );
   const isFinancialAnalysisRoute = useMatch(
-    '/v2/applications/:application/discovery/role-tree/:structure/:node/financial-analysis/*'
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/financial-analysis/*'
   );
   const isFinancialDataRoute = useMatch(
-    '/v2/applications/:application/discovery/role-tree/:structure/:node/financial-data'
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/financial-data'
   );
-  const isConsolidatedGroupRoute = useMatch('/v2/applications/:application/discovery/role-tree/consolidated-group/*');
+
+  const isConsolidatedGroupRoute = useMatch(
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/consolidated-group/*'
+  );
 
   const isRoute =
     isNodeDetailsRoute ||

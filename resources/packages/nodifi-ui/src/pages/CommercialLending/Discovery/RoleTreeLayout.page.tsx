@@ -1,6 +1,5 @@
 import { PageActions, PageLoader } from '@/components';
-import { useRoleTree } from '@/hooks';
-import { useDiscoveryLayoutRoute } from '@/hooks/CommercialLending/Discovery/useDiscoveryLayoutRoute';
+import { useDiscoveryLayoutRoute, useRoleTree } from '@/hooks';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { Add } from '@mui/icons-material';
 import { Button, Container, Stack, Tab, Tabs, Typography } from '@mui/material';

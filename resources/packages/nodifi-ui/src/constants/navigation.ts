@@ -21,32 +21,32 @@ import {
 
 export const ConsumerNavigationItems = [
   {
-    route: 'preferences-and-priorities',
+    route: 'consumer-asset/preferences-and-priorities',
     title: 'Preferences & Priorities',
     icon: BalanceOutlined,
   },
   {
-    route: 'people',
+    route: 'consumer-asset/people',
     title: 'People',
     icon: PeopleOutline,
   },
   {
-    route: 'income',
+    route: 'consumer-asset/income',
     title: 'Income',
     icon: AttachMoneyOutlined,
   },
   {
-    route: 'assets-and-liabilities',
+    route: 'consumer-asset/assets-and-liabilities',
     title: 'Assets & Liabilities',
     icon: HouseOutlined,
   },
   {
-    route: 'expenses',
+    route: 'consumer-asset/expenses',
     title: 'Expenses',
     icon: ReceiptOutlined,
   },
   {
-    route: 'references',
+    route: 'consumer-asset/references',
     title: 'References',
     icon: FactCheckOutlined,
   },
@@ -54,27 +54,27 @@ export const ConsumerNavigationItems = [
 
 export const CommercialLendingNavigationItems = [
   {
-    route: 'enquiry',
+    route: 'commercial-lending/enquiry',
     title: 'Enquiry',
     icon: EditNoteOutlined,
   },
   {
-    route: 'discovery',
+    route: 'commercial-lending/discovery',
     title: 'Discovery',
     icon: ExploreOutlined,
   },
   {
-    route: 'feasibility',
+    route: 'commercial-lending/feasibility',
     title: 'Feasibility',
     icon: BalanceOutlined,
   },
   {
-    route: 'scenarios',
+    route: 'commercial-lending/scenarios',
     title: 'Scenarios',
     icon: AccountBalanceOutlined,
   },
   {
-    route: 'credit-papers',
+    route: 'commercial-lending/credit-papers',
     title: 'Credit Papers',
     icon: DescriptionOutlined,
   },
@@ -160,6 +160,7 @@ export const ApplicationNavigationItems = (type: TypeOfNodifiEnumValuesApplicati
     case NodifiEnumValuesApplicationType.CommercialCompany:
     case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
     case NodifiEnumValuesApplicationType.CommercialPartnership:
+    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
       return CommercialAssetNavigationItems;
     case NodifiEnumValuesApplicationType.CommercialLending:
       return CommercialLendingNavigationItems;
@@ -167,10 +168,12 @@ export const ApplicationNavigationItems = (type: TypeOfNodifiEnumValuesApplicati
     case NodifiEnumValuesApplicationType.ConsumerIndividual:
     case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
     case NodifiEnumValuesApplicationType.ConsumerJoint:
-    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
     case NodifiEnumValuesApplicationType.CommercialSoleTrader:
     default:
-      return ConsumerNavigationItems;
+      return NodifiEnumValuesApplicationType.CommercialSoleTrader === type ||
+        NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage === type
+        ? ConsumerNavigationItems.filter((item) => !['consumer-asset/preferences-and-priorities'].includes(item.route))
+        : ConsumerNavigationItems;
   }
 };
 
@@ -182,6 +185,7 @@ export const NodeNavigationItems = (
     case NodifiEnumValuesApplicationType.CommercialCompany:
     case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
     case NodifiEnumValuesApplicationType.CommercialPartnership:
+    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
       return entityParentKindId === NodifiEnumKindsBusiness.Business
         ? CommercialAssetEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
         : CommercialAssetEntityNavigationItems;
@@ -193,10 +197,9 @@ export const NodeNavigationItems = (
     case NodifiEnumValuesApplicationType.ConsumerIndividual:
     case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
     case NodifiEnumValuesApplicationType.ConsumerJoint:
-    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
     case NodifiEnumValuesApplicationType.CommercialSoleTrader:
     default:
-      return ConsumerNavigationItems;
+      return [];
   }
 };
 

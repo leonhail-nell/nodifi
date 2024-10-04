@@ -15,7 +15,9 @@ describe('Preferences and Priorities', () => {
 
   beforeEach(() => {
     const router = createMemoryRouter(applicationRoutes(), {
-      initialEntries: ['/v2/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/preferences-and-priorities'],
+      initialEntries: [
+        '/v2/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/consumer-asset/preferences-and-priorities',
+      ],
     });
 
     cy.mount(

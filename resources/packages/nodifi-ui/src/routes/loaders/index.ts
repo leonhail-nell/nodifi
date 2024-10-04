@@ -1,6 +1,7 @@
 export * from './ApplicationLoader.loader';
 export * from './ApplicationQuoteLoader.loader';
 export * from './AssetsAndLiabilitiesLoader.loader';
+export * from './ConsumerAssetLoader.loader';
 export * from './CreditPapersLoader.loader';
 export * from './DiscoveryLoader.loader';
 export * from './FeasibilityLoader.loader';

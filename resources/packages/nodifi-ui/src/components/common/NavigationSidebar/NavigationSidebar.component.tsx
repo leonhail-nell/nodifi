@@ -17,7 +17,7 @@ const ConsolidatedGroupList = () => {
   const { application } = useNavigationContext();
 
   const createPath = useCallback((route: string) => {
-    return `discovery/role-tree/consolidated-group/${route}`;
+    return `commercial-lending/discovery/role-tree/consolidated-group/${route}`;
   }, []);
 
   if (!application) return null;
@@ -75,7 +75,7 @@ const NodeList = ({ applicationType, nodeId, entityParentKindId, structureId }: 
         case NodifiEnumValuesApplicationType.CommercialPartnership:
           return `commercial-asset/entity-structure/${nodeId}/${route}`;
         case NodifiEnumValuesApplicationType.CommercialLending:
-          return `discovery/role-tree/${structureId}/${nodeId}/${route}`;
+          return `commercial-lending/discovery/role-tree/${structureId}/${nodeId}/${route}`;
         default:
           throw new Error('Invalid application type - Cannot create paths');
       }

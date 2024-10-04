@@ -18,7 +18,7 @@ describe('References', () => {
 
   beforeEach(() => {
     const router = createMemoryRouter(applicationRoutes(), {
-      initialEntries: ['/v2/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770/references'],
+      initialEntries: ['/v2/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770/consumer-asset/references'],
     });
 
     cy.mount(

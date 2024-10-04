@@ -22,12 +22,8 @@ import {
   ApplicationLoader,
   ApplicationQuoteLoader,
   commercialAssetRoutes,
+  commercialLendingRoutes,
   consumerApplicationRoutes,
-  creditPaperRoutes,
-  discoveryRoutes,
-  enquiryRoutes,
-  feasibilityRoutes,
-  scenariosRoutes,
 } from '@/routes';
 import { RouteObject } from 'react-router-dom';
 
@@ -43,11 +39,7 @@ export const applicationRoutes = (): RouteObject[] => [
             index: true,
             element: <ApplicationLoader />,
           },
-          ...enquiryRoutes(),
-          ...discoveryRoutes(),
-          ...feasibilityRoutes(),
-          ...scenariosRoutes(),
-          ...creditPaperRoutes(),
+          ...commercialLendingRoutes(),
           ...consumerApplicationRoutes(),
           ...commercialAssetRoutes(),
         ],

@@ -1,3 +1,4 @@
+import { ApplicationErrorBoundary } from '@/components';
 import {
   AddAssetsAndLiabilities,
   AddEmployment,
@@ -18,135 +19,99 @@ import {
   ReferencesBrokerEdit,
   ReferencesBrokerIndex,
 } from '@/pages';
-import { AssetsAndLiabilitiesLoader, IncomeLoader, PeopleLoader } from '@/routes';
+import { AssetsAndLiabilitiesLoader, ConsumerAssetLoader, IncomeLoader, PeopleLoader } from '@/routes';
 import { RouteObject } from 'react-router-dom';
 
 export const consumerApplicationRoutes = (): RouteObject[] => {
   return [
     {
-      path: 'preferences-and-priorities',
-      element: <PreferencesConsumerWizard />,
-    },
-    {
-      id: 'people',
-      path: 'people',
+      path: 'consumer-asset',
+      errorElement: <ApplicationErrorBoundary />,
       children: [
         {
           index: true,
-          element: <PeopleLoader />,
+          element: <ConsumerAssetLoader />,
         },
         {
-          path: ':person',
-          element: <PeopleLayout />,
+          path: 'preferences-and-priorities',
+          element: <PreferencesConsumerWizard />,
+        },
+        {
+          id: 'people',
+          path: 'people',
           children: [
             {
               index: true,
-              element: <PeopleIndex />,
-            },
-          ],
-        },
-        {
-          path: 'create',
-          element: <AddPersonConsumer />,
-        },
-      ],
-    },
-    {
-      path: 'income',
-      children: [
-        {
-          index: true,
-          element: <IncomeLoader />,
-        },
-        {
-          path: ':person',
-          children: [
-            {
-              element: <IncomeLayout />,
-              children: [
-                {
-                  index: true,
-                  element: (
-                    <IncomeIndex
-                      nextButtonProps={{ to: '../../assets-and-liabilities' }}
-                      backButtonProps={{ to: '../../people' }}
-                    />
-                  ),
-                },
-              ],
-            },
-            {
-              path: 'create',
-              children: [
-                {
-                  index: true,
-                  element: <AddIncome />,
-                },
-              ],
-            },
-            {
-              path: 'employment',
-              children: [
-                {
-                  path: 'create',
-                  element: <AddEmployment />,
-                },
-                {
-                  path: ':income',
-                  element: <EditEmployment />,
-                },
-              ],
-            },
-            {
-              path: ':income',
-              children: [
-                {
-                  index: true,
-                  element: <EditIncome />,
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'assetsAndLiabilities',
-      path: 'assets-and-liabilities',
-      children: [
-        {
-          index: true,
-          element: <AssetsAndLiabilitiesLoader />,
-        },
-        {
-          element: <AssetsAndLiabilitiesLayout />,
-          children: [
-            {
-              path: 'household',
-              element: <AssetsAndLiabilitiesIndex household />,
+              element: <PeopleLoader />,
             },
             {
               path: ':person',
-              element: <AssetsAndLiabilitiesIndex />,
+              element: <PeopleLayout />,
+              children: [
+                {
+                  index: true,
+                  element: <PeopleIndex />,
+                },
+              ],
+            },
+            {
+              path: 'create',
+              element: <AddPersonConsumer />,
             },
           ],
         },
         {
-          path: 'household',
+          path: 'income',
           children: [
             {
-              path: 'create',
-              element: <AddAssetsAndLiabilities household backButtonProps={{ to: '../' }} />,
+              index: true,
+              element: <IncomeLoader />,
             },
             {
-              path: ':asset',
+              path: ':person',
               children: [
                 {
-                  path: ':kind',
+                  element: <IncomeLayout />,
                   children: [
                     {
-                      path: 'edit',
-                      element: <EditAssetsAndLiabilities backButtonProps={{ to: '../../../' }} />,
+                      index: true,
+                      element: (
+                        <IncomeIndex
+                          nextButtonProps={{ to: '../../assets-and-liabilities' }}
+                          backButtonProps={{ to: '../../people' }}
+                        />
+                      ),
+                    },
+                  ],
+                },
+                {
+                  path: 'create',
+                  children: [
+                    {
+                      index: true,
+                      element: <AddIncome />,
+                    },
+                  ],
+                },
+                {
+                  path: 'employment',
+                  children: [
+                    {
+                      path: 'create',
+                      element: <AddEmployment />,
+                    },
+                    {
+                      path: ':income',
+                      element: <EditEmployment />,
+                    },
+                  ],
+                },
+                {
+                  path: ':income',
+                  children: [
+                    {
+                      index: true,
+                      element: <EditIncome />,
                     },
                   ],
                 },
@@ -155,21 +120,67 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
           ],
         },
         {
-          path: ':person',
+          id: 'assetsAndLiabilities',
+          path: 'assets-and-liabilities',
           children: [
             {
-              path: 'create',
-              element: <AddAssetsAndLiabilities backButtonProps={{ to: '../' }} />,
+              index: true,
+              element: <AssetsAndLiabilitiesLoader />,
             },
             {
-              path: ':asset',
+              element: <AssetsAndLiabilitiesLayout />,
               children: [
                 {
-                  path: ':kind',
+                  path: 'household',
+                  element: <AssetsAndLiabilitiesIndex household />,
+                },
+                {
+                  path: ':person',
+                  element: <AssetsAndLiabilitiesIndex />,
+                },
+              ],
+            },
+            {
+              path: 'household',
+              children: [
+                {
+                  path: 'create',
+                  element: <AddAssetsAndLiabilities household backButtonProps={{ to: '../' }} />,
+                },
+                {
+                  path: ':asset',
                   children: [
                     {
-                      path: 'edit',
-                      element: <EditAssetsAndLiabilities backButtonProps={{ to: '../../../' }} />,
+                      path: ':kind',
+                      children: [
+                        {
+                          path: 'edit',
+                          element: <EditAssetsAndLiabilities backButtonProps={{ to: '../../../' }} />,
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              path: ':person',
+              children: [
+                {
+                  path: 'create',
+                  element: <AddAssetsAndLiabilities backButtonProps={{ to: '../' }} />,
+                },
+                {
+                  path: ':asset',
+                  children: [
+                    {
+                      path: ':kind',
+                      children: [
+                        {
+                          path: 'edit',
+                          element: <EditAssetsAndLiabilities backButtonProps={{ to: '../../../' }} />,
+                        },
+                      ],
                     },
                   ],
                 },
@@ -177,36 +188,36 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
             },
           ],
         },
-      ],
-    },
-    {
-      path: 'expenses',
-      children: [
         {
-          index: true,
-          element: (
-            <ExpensesIndexOld
-              nextButtonProps={{ to: '../references' }}
-              backButtonProps={{ to: '../assets-and-liabilities' }}
-            />
-          ),
-        },
-      ],
-    },
-    {
-      path: 'references',
-      children: [
-        {
-          index: true,
-          element: <ReferencesBrokerIndex backButtonProps={{ to: '../expenses' }} />,
+          path: 'expenses',
+          children: [
+            {
+              index: true,
+              element: (
+                <ExpensesIndexOld
+                  nextButtonProps={{ to: '../references' }}
+                  backButtonProps={{ to: '../assets-and-liabilities' }}
+                />
+              ),
+            },
+          ],
         },
         {
-          path: 'create',
-          element: <ReferencesBrokerAdd />,
-        },
-        {
-          path: ':reference',
-          element: <ReferencesBrokerEdit />,
+          path: 'references',
+          children: [
+            {
+              index: true,
+              element: <ReferencesBrokerIndex backButtonProps={{ to: '../expenses' }} />,
+            },
+            {
+              path: 'create',
+              element: <ReferencesBrokerAdd />,
+            },
+            {
+              path: ':reference',
+              element: <ReferencesBrokerEdit />,
+            },
+          ],
         },
       ],
     },
