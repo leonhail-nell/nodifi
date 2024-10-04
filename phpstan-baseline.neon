@@ -17581,11 +17581,6 @@ parameters:
 			path: app/Models/Application/Business.php
 
 		-
-			message: "#^Cannot call method equals\\(\\) on App\\\\Nodifi\\\\Enum\\\\Kinds\\\\Part\\|null\\.$#"
-			count: 1
-			path: app/Models/Application/Business.php
-
-		-
 			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Business\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Business.php

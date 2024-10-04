@@ -296,7 +296,7 @@ class Business extends Model implements FamResource
     {
         return $this->parentParts->contains(function (Part $part) {
             return $part->priority === 1
-                && $part->kind_type->equals(Kinds\Part::applicant());
+                && $part->kind_type?->equals(Kinds\Part::applicant());
         });
     }
 
