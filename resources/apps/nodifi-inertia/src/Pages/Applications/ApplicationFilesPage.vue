@@ -23,7 +23,7 @@ onMounted(() => {
     container: `#boxFolder${props.application.guid}`,
     canDownload: true,
     canDelete: true,
-    canRename: false,
+    canRename: true,
     canUpload: true,
     canShare: false,
     canSetShareAccess: false,

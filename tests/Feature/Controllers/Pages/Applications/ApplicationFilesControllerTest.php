@@ -78,7 +78,7 @@ it('creates folders if they havent been created', function () {
     Queue::assertPushed(CreateFoldersForApplication::class);
 });
 
-it('requests delete permissions for lender target', function () {
+it('requests all permissions for lender target', function () {
     Queue::fake();
 
     $application = Application::factory()
@@ -96,6 +96,7 @@ it('requests delete permissions for lender target', function () {
                 BoxScope::ItemDownload,
                 BoxScope::ItemUpload,
                 BoxScope::ItemDelete,
+                BoxScope::ItemRename,
             ]])
             ->andReturn('i-am-a-token')
     );
@@ -117,7 +118,7 @@ it('requests delete permissions for lender target', function () {
         );
 });
 
-it('doesnt request delete permissions for assister target', function () {
+it('requests all permissions for assister target', function () {
     Queue::fake();
 
     $application = Application::factory()
@@ -134,6 +135,8 @@ it('doesnt request delete permissions for assister target', function () {
                 BoxScope::BaseExplorer,
                 BoxScope::ItemDownload,
                 BoxScope::ItemUpload,
+                BoxScope::ItemDelete,
+                BoxScope::ItemRename,
             ]])
             ->andReturn('i-am-a-token')
     );

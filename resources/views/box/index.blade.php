@@ -5,7 +5,7 @@
     <!-- polyfill.io only loads the polyfills your browser needs -->
     <script src="https://cdn.polyfill.io/v2/polyfill.min.js?features=es6,Intl"></script>
     <!-- Alternatively, use polyfill hosted on the Box CDN
-    <script src="https://cdn01.boxcdn.net/polyfills/core-js/2.5.3/core.min.js"></script> 
+    <script src="https://cdn01.boxcdn.net/polyfills/core-js/2.5.3/core.min.js"></script>
     -->
 
     <!-- Latest version of the explorer css for your locale -->
@@ -32,7 +32,7 @@
             container: '.box-container',
             canDownload: true,
             canDelete: true,
-            canRename: false,
+            canRename: true,
             canUpload: true,
             canShare: false,
             canCreateNewFolder: false

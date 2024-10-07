@@ -406,9 +406,9 @@ class ApplicationController extends Controller
             BoxScope::BaseExplorer,
             BoxScope::ItemDownload,
             BoxScope::ItemUpload,
-        ])
-            ->pushWhen($application->target?->isLender(), BoxScope::ItemDelete)
-            ->toArray();
+            BoxScope::ItemDelete,
+            BoxScope::ItemRename,
+        ])->toArray();
 
         return Inertia::render('Applications/DocumentsPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,

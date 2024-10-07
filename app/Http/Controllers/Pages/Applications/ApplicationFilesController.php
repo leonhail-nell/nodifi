@@ -30,9 +30,9 @@ class ApplicationFilesController extends Controller
             BoxScope::BaseExplorer,
             BoxScope::ItemDownload,
             BoxScope::ItemUpload,
-        ])
-            ->pushWhen($application->target?->isLender(), BoxScope::ItemDelete)
-            ->toArray();
+            BoxScope::ItemDelete,
+            BoxScope::ItemRename,
+        ])->toArray();
 
         return Inertia::render('Applications/ApplicationFilesPage', [
             'application' => ApplicationListData::from($application),
