@@ -36,7 +36,6 @@ class LenderDetailsData extends Data
         public ?float $loanRate,
         public ?float $baseRate,
         public ?Money $brokerageIncGst,
-        public ?Money $brokerageFinanced,
         public ?Frequency $paymentFrequency,
         public ?PaymentTerm $paymentTerms,
         public ?Money $monthlyAccountKeepingFee,
@@ -66,7 +65,6 @@ class LenderDetailsData extends Data
             loanRate: $loan->actual_customer_rate,
             baseRate: $loan->actual_base_rate,
             brokerageIncGst: Money::makeWhen($loan->actual_broker_commission_inc_gst),
-            brokerageFinanced: Money::makeWhen($loan->actual_broker_fee),
             paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency),
             paymentTerms: $isSecured
                 ? PaymentTerm::tryFrom($loan->actual_payment_terms)

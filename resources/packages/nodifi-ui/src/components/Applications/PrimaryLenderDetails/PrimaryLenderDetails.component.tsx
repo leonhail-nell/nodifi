@@ -87,10 +87,7 @@ export const PrimaryLenderDetails = () => {
           valueText={loanDetails?.lenderDetailsData.baseRate ? `${loanDetails?.lenderDetailsData.baseRate} %` : null}
         />
         <KeyValue keyText={'Brokerage Inc GST'} valueText={loanDetails?.lenderDetailsData.brokerageIncGst?.currency} />
-        <KeyValue
-          keyText={'Brokerage Financed'}
-          valueText={loanDetails?.lenderDetailsData.brokerageFinanced?.currency}
-        />
+
         <KeyValue keyText={'Payment Frequency'} valueText={loanDetails?.lenderDetailsData.paymentFrequency} />
 
         {!loanDetails?.isUnsecured && (

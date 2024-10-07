@@ -58,7 +58,6 @@ it('returns lender details data correctly with the correct loan type', function 
         ->loanRate->toBe(500.0)
         ->baseRate->toBe(500.0)
         ->brokerageIncGst->toDecimal()->toBe('900.00')
-        ->brokerageFinanced->toDecimal()->toBe('200.00')
         ->paymentFrequency->toBe(Frequency::monthly())
         ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
         ->totalCommission->toDecimal()->toBe('900.00');
@@ -110,7 +109,6 @@ it('returns lender details data correctly when for a personal loan', function ()
         ->loanRate->toBe(500.0)
         ->baseRate->toBe(500.0)
         ->brokerageIncGst->toDecimal()->toBe('900.00')
-        ->brokerageFinanced->toDecimal()->toBe('200.00')
         ->paymentFrequency->toBe(Frequency::monthly())
         ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
         ->totalCommission->toDecimal()->toBe('900.00');
