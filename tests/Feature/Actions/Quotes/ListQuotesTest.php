@@ -6,6 +6,7 @@ namespace Tests\Feature\Actions\Quotes;
 
 use App\Actions\Quotes\ListQuotes;
 use App\Data\Quotes\QuoteSettingData;
+use App\Enums\QuoteType;
 use App\Http\Requests\Pages\Quotes\ListQuotesRequest;
 use App\Models\Application\QuoteSetting;
 use App\User;
@@ -46,6 +47,9 @@ class ListQuotesTest extends TenantedTestCase
         ]);
         QuoteSetting::factory()->count(5)->create([
             'template' => 0,
+        ]);
+        QuoteSetting::factory()->create([
+            'quote_type' => QuoteType::Application,
         ]);
 
         $quotes = $this->action->__invoke($this->request);

@@ -52,7 +52,7 @@ it('creates a lender comparison', function () {
         ->loan_product->toBe((string) LoanProduct::consumerAsset())
         ->amount_required->toBe(65296.0)
         ->balloon_requested->toBe(0.0)
-        ->term_requested->toBe('48')
+        ->term_requested->toBe('36')
         ->asset_type->toBe(AssetType::MotorVehicle->value)
         ->sub_asset_type->toBe(null)
         ->electric_vehicle->toBe(ElectricVehicle::No->value)

@@ -1,21 +1,59 @@
-import { ApplicationQuoteMenu, StyledTableRow } from '@/components';
-import { Add, WarningAmber } from '@mui/icons-material';
-import {
-  Box,
-  Button,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  Tooltip,
-  Typography,
-} from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { ApplicationQuoteMenu, DeleteDialog, StyledTableRow } from '@/components';
+import { Modal } from '@/constants';
+import { useApplicationQuotes, useDeleteApplicationQuote, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { Add } from '@mui/icons-material';
+import { Box, Button, Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { useCallback, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const Quotes = () => {
   const navigate = useNavigate();
+  const { application } = useParams();
+  const { data: applicationQuotes, isSuccess } = useApplicationQuotes(application, {
+    useErrorBoundary: true,
+  });
+
+  const [applicationQuote, setApplicationQuote] = useState('');
+  const { mutate: deleteApplicationQuote, isLoading: isDeletingApplicationQuote } = useDeleteApplicationQuote();
+  const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
+  const { addNotification } = useNotifications();
+
+  const handleDeleteModal = useCallback(
+    (applicationQuote: string) => {
+      setApplicationQuote(applicationQuote);
+      openDeleteModal();
+    },
+    [setApplicationQuote, openDeleteModal]
+  );
+
+  const handleDelete = useCallback(() => {
+    if (!application) {
+      addNotification({
+        severity: 'error',
+        description: 'Failed to delete quote.',
+      });
+
+      return;
+    }
+
+    deleteApplicationQuote(
+      {
+        application,
+        applicationQuote,
+      },
+      {
+        onSuccess: closeDeleteModal,
+        onError: () => {
+          closeDeleteModal();
+          addNotification({
+            severity: 'error',
+            description: 'Failed to delete quote.',
+          });
+        },
+      }
+    );
+  }, [application, applicationQuote, deleteApplicationQuote, addNotification, closeDeleteModal]);
 
   return (
     <Stack spacing={2} marginY={2}>
@@ -30,41 +68,46 @@ export const Quotes = () => {
             <StyledTableRow noCursor noHover>
               <TableCell>Name</TableCell>
               <TableCell>Product Type</TableCell>
-              <TableCell>Lender</TableCell>
               <TableCell>Loan Amount</TableCell>
               <TableCell>Balloon</TableCell>
               <TableCell>Term</TableCell>
               <TableCell>Date Created</TableCell>
               <TableCell></TableCell>
-              <TableCell></TableCell>
             </StyledTableRow>
           </TableHead>
 
           <TableBody>
-            <StyledTableRow noCursor noHover>
-              <TableCell>Loan Calculator</TableCell>
-              <TableCell>Chattel Mortgage / SSA</TableCell>
-              <TableCell>Pepper</TableCell>
-              <TableCell>$999,999,999.00</TableCell>
-              <TableCell>$999,999,999.00</TableCell>
-              <TableCell>60 Months</TableCell>
-              <TableCell>
-                <Typography color="text.secondary" variant="small">
-                  01/01/2024
-                </Typography>
-              </TableCell>
-              <TableCell>
-                <Tooltip title="Invalid Due To Updated Fact Find" placement="top">
-                  <WarningAmber color="warning" />
-                </Tooltip>
-              </TableCell>
-              <TableCell>
-                <ApplicationQuoteMenu />
-              </TableCell>
-            </StyledTableRow>
+            {isSuccess &&
+              application &&
+              applicationQuotes.map((applicationQuote) => (
+                <StyledTableRow key={applicationQuote.id} noCursor noHover>
+                  <TableCell>{applicationQuote.name}</TableCell>
+                  <TableCell>{applicationQuote.productType}</TableCell>
+                  <TableCell>{applicationQuote.loanAmount.currency}</TableCell>
+                  <TableCell>{applicationQuote.balloon.currency}</TableCell>
+                  <TableCell>{applicationQuote.term}</TableCell>
+                  <TableCell>
+                    <Typography color="text.secondary" variant="small">
+                      {applicationQuote.createdAt}
+                    </Typography>
+                  </TableCell>
+                  <TableCell sx={{ textAlign: 'right' }}>
+                    <ApplicationQuoteMenu onDelete={handleDeleteModal} applicationQuote={applicationQuote.id} />
+                  </TableCell>
+                </StyledTableRow>
+              ))}
           </TableBody>
         </Table>
       </TableContainer>
+      <DeleteDialog
+        title="Delete"
+        open={!!isOpen}
+        description="Are you sure you want to delete this quote?"
+        isLoading={isDeletingApplicationQuote}
+        onDelete={handleDelete}
+        onClose={() => closeDeleteModal()}
+        onCancel={() => closeDeleteModal()}
+      />
     </Stack>
   );
 };

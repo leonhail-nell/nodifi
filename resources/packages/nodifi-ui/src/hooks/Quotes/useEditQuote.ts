@@ -16,6 +16,7 @@ export const useEditQuote = () => {
     },
     onSettled: (data) => {
       queryClient.invalidateQueries(['useGetQuotes', data?.id]);
+      queryClient.resetQueries(['useApplicationQuotes']);
     },
   });
 };

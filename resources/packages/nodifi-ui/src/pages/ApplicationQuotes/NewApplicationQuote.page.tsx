@@ -4,31 +4,61 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   UnorderedList,
   UnorderedListItem,
 } from '@/components';
+import { useCreateApplicationQuote } from '@/hooks';
+import { useNotifications } from '@/providers';
+import {
+  EnablementQuotesEnumsApplicationQuoteType,
+  TypeOfEnablementQuotesEnumsApplicationQuoteType,
+} from '@/types/enums';
 import { Calculate, Compare } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const NewApplicationQuote = () => {
   const navigate = useNavigate();
 
-  const handleCreateLoanCalculator = useCallback(() => {
-    // TODO: Create application quote and navigate to it.
-    const quote = 'unknown';
+  const { application } = useParams();
 
-    navigate(`../${quote}`);
-  }, [navigate]);
+  const { mutate: createApplicationQuote, isLoading } = useCreateApplicationQuote();
 
-  const handleCreateLenderComparison = useCallback(() => {
-    // TODO: Create application quote and navigate to it.
-    const quote = 'unknown';
+  const { addNotification } = useNotifications();
 
-    navigate(`../${quote}`);
-  }, [navigate]);
+  const handleCreateApplicationQuote = useCallback(
+    (type: TypeOfEnablementQuotesEnumsApplicationQuoteType) => {
+      if (!application) {
+        addNotification({
+          severity: 'error',
+          title: 'Failed to create quote.',
+        });
+
+        return;
+      }
+
+      createApplicationQuote(
+        {
+          application,
+          data: {
+            type,
+          },
+        },
+        {
+          onSuccess: (applicationQuote) => navigate(`../${applicationQuote.id}`),
+          onError: () =>
+            addNotification({
+              severity: 'error',
+              title: 'Failed to create quote.',
+            }),
+        }
+      );
+    },
+    [navigate, createApplicationQuote, addNotification, application]
+  );
 
   return (
     <>
@@ -42,11 +72,13 @@ export const NewApplicationQuote = () => {
         <PageContent>
           <Stack spacing={2}>
             <NavigationCard
-              onClick={handleCreateLoanCalculator}
+              sx={{ position: 'relative' }}
+              onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LoanCalculator)}
               type="vertical"
               title={'Loan Calculator'}
               description={
                 <>
+                  <PageLoader isLoading={isLoading} />
                   <Typography>
                     Enter specific loan details for a lender. Supports the following types of product:
                   </Typography>
@@ -65,11 +97,13 @@ export const NewApplicationQuote = () => {
             />
 
             <NavigationCard
-              onClick={handleCreateLenderComparison}
+              sx={{ position: 'relative' }}
+              onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LenderComparison)}
               type="vertical"
               title={'Lender Comparison'}
               description={
                 <>
+                  <PageLoader isLoading={isLoading} />
                   <Typography>
                     Quickly compare offerings from multiple lenders. Supports the following types of product:
                   </Typography>

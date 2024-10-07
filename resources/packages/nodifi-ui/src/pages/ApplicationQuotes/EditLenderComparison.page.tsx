@@ -12,7 +12,15 @@ import {
   QuoteResults,
 } from '@/components';
 import { BrokerageMethods, Modal } from '@/constants';
-import { useEditQuote, useGenerateQuotePdf, useGetQuote, useModal, useRunQuote } from '@/hooks';
+import {
+  useApplicationQuote,
+  useDeleteApplicationQuote,
+  useEditQuote,
+  useGenerateQuotePdf,
+  useGetQuote,
+  useModal,
+  useRunQuote,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
 import { getServerError, transformQuoteForMutation } from '@/utils';
@@ -21,21 +29,24 @@ import { Delete, Description, ErrorOutline } from '@mui/icons-material';
 import { Alert, AlertTitle, Box, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditLenderComparison = () => {
-  // TODO: This will be used to retrieve the quote. It needs to be replaced
-  // with something like "useGetApplicationQuote".
+  const { application, quote: id } = useParams();
+  const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(application, id, {
+    useErrorBoundary: true,
+  });
   const {
     data: quote,
     isSuccess,
     isLoading: isLoadingQuote,
-  } = useGetQuote('1234', {
+  } = useGetQuote(applicationQuote?.lenderComparison?.id, {
     useErrorBoundary: true,
   });
 
   const { mutateAsync: editQuote, isLoading: isEditQuoteLoading } = useEditQuote();
   const { mutate: generateQuotePdf, isLoading: isGeneratingPdf } = useGenerateQuotePdf();
+  const { mutate: deleteApplicationQuote, isLoading: isDeletingApplicationQuote } = useDeleteApplicationQuote();
   const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
   const [openPdfModal] = useModal(Modal.QuoteResultsGenerateQuotePdf);
   const { addNotification } = useNotifications();
@@ -116,16 +127,46 @@ export const EditLenderComparison = () => {
   const quoteName = watch('templateDetails.name');
 
   const handleDelete = useCallback(() => {
-    console.log('Delete lender comparison.');
-    closeDeleteModal();
-  }, [closeDeleteModal]);
+    if (application === undefined || id === undefined) {
+      addNotification({
+        severity: 'error',
+        description: 'Failed to delete lender comparison.',
+      });
 
-  const handleSave = useCallback(async () => {
-    if (!quote?.id) return;
+      return;
+    }
+
+    deleteApplicationQuote(
+      {
+        application,
+        applicationQuote: id,
+      },
+      {
+        onSuccess: () => navigate('../'),
+        onError: () => {
+          closeDeleteModal();
+          addNotification({
+            severity: 'error',
+            description: 'Failed to delete lender comparison.',
+          });
+        },
+      }
+    );
+  }, [application, id, deleteApplicationQuote, addNotification, closeDeleteModal, navigate]);
+
+  const handleSave = useCallback(() => {
+    if (!quote?.id) {
+      addNotification({
+        severity: 'error',
+        description: 'Failed to save lender comparison.',
+      });
+
+      return;
+    }
 
     setError('');
 
-    await editQuote(
+    editQuote(
       {
         ...transformQuoteForMutation({
           ...(formState || quote),
@@ -200,7 +241,7 @@ export const EditLenderComparison = () => {
     [setFormState]
   );
 
-  if (!isSuccess) {
+  if (!isSuccess || !isApplicationQuoteSuccess) {
     return <PageLoader isLoading={true} />;
   }
 
@@ -223,7 +264,7 @@ export const EditLenderComparison = () => {
       <PageContent>
         <FormProvider {...methods}>
           <Stack spacing={2}>
-            <ApplicationQuotePreferencesAndPriorities />
+            <ApplicationQuotePreferencesAndPriorities applicationQuote={applicationQuote} />
 
             <Box paddingY={1} sx={{ borderTop: 1, borderBottom: 1, borderColor: 'divider' }}>
               <Stack direction="row" alignItems="center">
@@ -285,6 +326,7 @@ export const EditLenderComparison = () => {
         title="Delete"
         open={!!isOpen}
         description="Are you sure you want to delete this lender comparison?"
+        isLoading={isDeletingApplicationQuote}
         onDelete={handleDelete}
         onClose={() => closeDeleteModal()}
         onCancel={() => closeDeleteModal()}

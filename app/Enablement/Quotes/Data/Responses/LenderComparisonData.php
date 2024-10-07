@@ -8,7 +8,9 @@ use App\ApplicationForms\PreferencesAndPriorities\Data\Responses\PreferencesAndP
 use App\Data\Data;
 use App\Models\Application\ApplicationQuote;
 use RuntimeException;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 final class LenderComparisonData extends Data
 {
     public function __construct(

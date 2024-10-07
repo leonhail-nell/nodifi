@@ -20,6 +20,7 @@ final readonly class GetApplicationQuotesController
         return $application
             ->applicationQuotes
             ->sortByDesc->created_at
-            ->map(ApplicationQuoteIndexData::fromApplicationQuote(...));
+            ->map(ApplicationQuoteIndexData::fromApplicationQuote(...))
+            ->values();
     }
 }

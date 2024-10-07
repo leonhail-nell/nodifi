@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enums\Quote;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -12,6 +13,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum TermRequested: int
 {
+    use TriesFromNull;
+
     case TERM_12_MONTHS = 12;
 
     case TERM_24_MONTHS = 24;

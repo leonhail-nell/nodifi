@@ -82,8 +82,12 @@ it('returns application quotes with reasonable defaults', function () {
             [
                 'name' => '',
                 'productType' => '',
-                'loanAmount' => null,
-                'balloon' => null,
+                'loanAmount' => [
+                    'currency' => '$0.00',
+                ],
+                'balloon' => [
+                    'currency' => '$0.00',
+                ],
                 'term' => '',
                 'createdAt' => '01/01/2022',
             ],

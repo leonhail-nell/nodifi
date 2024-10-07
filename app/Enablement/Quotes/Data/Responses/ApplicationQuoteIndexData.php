@@ -7,15 +7,17 @@ namespace App\Enablement\Quotes\Data\Responses;
 use App\Data\Data;
 use App\Models\Application\ApplicationQuote;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 final class ApplicationQuoteIndexData extends Data
 {
     public function __construct(
         public readonly string $id,
         public readonly string $name,
         public readonly string $productType,
-        public readonly ?Money $loanAmount,
-        public readonly ?Money $balloon,
+        public readonly Money $loanAmount,
+        public readonly Money $balloon,
         public readonly string $term,
         public readonly string $createdAt,
     ) {}
@@ -26,8 +28,8 @@ final class ApplicationQuoteIndexData extends Data
             id: $applicationQuote->id,
             name: $applicationQuote->details->quoteName(),
             productType: $applicationQuote->details->productType(),
-            loanAmount: Money::makeWhen($applicationQuote->details->loanAmount()),
-            balloon: Money::makeWhen($applicationQuote->details->balloonAmount()),
+            loanAmount: Money::make($applicationQuote->details->loanAmount()),
+            balloon: Money::make($applicationQuote->details->balloonAmount()),
             term: $applicationQuote->details->loanTerm()
                 ? sprintf('%s Months', $applicationQuote->details->loanTerm())
                 : '',

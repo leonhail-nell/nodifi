@@ -1,9 +1,17 @@
+import { PageLoader } from '@/components';
+import { useApplicationQuote } from '@/hooks';
 import { EditLenderComparison, EditLoanCalculator } from '@/pages';
+import { useParams } from 'react-router-dom';
 
 export const ApplicationQuoteLoader = () => {
-  // TODO: Load application quote in order to switch components based
-  // on it's type.
-  const isLenderComparison = true;
+  const { application, quote: id } = useParams();
+  const { data: applicationQuote, isLoading } = useApplicationQuote(application, id, {
+    useErrorBoundary: true,
+  });
 
-  return <>{isLenderComparison ? <EditLenderComparison /> : <EditLoanCalculator />}</>;
+  if (isLoading) {
+    return <PageLoader isLoading />;
+  }
+
+  return applicationQuote?.lenderComparison ? <EditLenderComparison /> : <EditLoanCalculator />;
 };

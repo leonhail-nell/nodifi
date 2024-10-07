@@ -68,7 +68,8 @@ final readonly class CreateApplicationQuote
                 : LoanProduct::consumerUnsecured(),
             'amount_required' => (int) ($primarySecurity?->required_loan_amount ?: 0),
             'balloon_requested' => 0.0,
-            'term_requested' => (string) TermRequested::TERM_48_MONTHS->value,
+            'term_requested' => TermRequested::tryFromNull($application->loan?->requested_term_months)->value
+                ?? (string) TermRequested::TERM_48_MONTHS->value,
             'asset_type' => Purchase::purchase()->value === $primarySecurity?->kind?->parent?->id
                 ? $primarySecurity->kind->name ?? null
                 : $primarySecurity->kind->parent->name ?? null,
