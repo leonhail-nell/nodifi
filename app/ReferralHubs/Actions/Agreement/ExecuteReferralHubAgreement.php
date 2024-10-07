@@ -81,7 +81,7 @@ class ExecuteReferralHubAgreement
 
     private function sendHubAgreementAcceptedEmail(ReferralHub $referralHub, User $user, bool $firstTimeAgreement = false): void
     {
-        if ($firstTimeAgreement && $referralHub->automatically_create_default_agreement) {
+        if ($firstTimeAgreement && ($referralHub->automatically_create_default_agreement || $referralHub->only_enterprise_accessible)) {
             return;
         }
 
