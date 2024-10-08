@@ -9,6 +9,7 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\User;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 
 class CreateInitialReferralHubAgreements
 {
@@ -20,7 +21,11 @@ class CreateInitialReferralHubAgreements
     {
         $executor = $group->referralAgreementExecutors()->first();
 
-        if (is_null($executor)) {
+        if (is_null($executor?->defaultGroup)) {
+            Log::info('No default group found for executor', [
+                'executor' => $executor,
+            ]);
+
             return;
         }
 

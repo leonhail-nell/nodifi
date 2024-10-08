@@ -77,6 +77,27 @@ describe(CreateInitialReferralHubAgreements::class, function () {
         expect(ReferralHubAgreement::forHubAndGroup($hub, $group)->count())->toBe(0);
     });
 
+    it('will not run the creation if the executor who exist on the group does not have a default group', function () {
+        $group = Group::factory()->create();
+        $group->users()->save(
+            User::factory()
+                ->active()
+                ->create()
+        );
+
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create([
+                'name' => 'LMG Asset Finance',
+                'automatically_create_default_agreement' => true,
+            ]);
+
+        expect(app(CreateInitialReferralHubAgreements::class)
+            ->__invoke($group));
+
+        expect(ReferralHubAgreement::forHubAndGroup($hub, $group)->count())->toBe(0);
+    });
+
     it('creates an agreement for a group and the default hubs', function () {
         $group = Group::factory()->create();
         $group->users()->save(
