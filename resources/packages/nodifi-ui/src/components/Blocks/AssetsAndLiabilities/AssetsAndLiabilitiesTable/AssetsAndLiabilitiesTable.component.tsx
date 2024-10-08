@@ -18,12 +18,14 @@ type AssetsAndLiabilitiesTableProps = {
   assetsLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData | null;
   onClickRow?: (id: string, kindId: string) => void;
   showHeaderTotals?: boolean;
+  showOwners?: boolean;
 };
 
 export const AssetsAndLiabilitiesTable = ({
   assetsLiabilities,
   onClickRow = () => {},
   showHeaderTotals = false,
+  showOwners = false,
 }: AssetsAndLiabilitiesTableProps) => {
   const sections = useMemo(
     () => [
@@ -85,11 +87,13 @@ export const AssetsAndLiabilitiesTable = ({
         <Table sx={{ tableLayout: 'fixed' }}>
           <TableHead>
             <StyledTableRow noCursor>
-              {Object.values(AssetsAndLiabilitiesTableColumnConfig).map((column, key) => (
-                <TableCell key={key} {...column}>
-                  <Typography variant={'body2'}>{column.name}</Typography>
-                </TableCell>
-              ))}
+              {Object.values(AssetsAndLiabilitiesTableColumnConfig).map((column, key) =>
+                column.name === AssetsAndLiabilitiesTableColumnConfig.Owners.name && !showOwners ? null : (
+                  <TableCell key={key} {...column}>
+                    <Typography variant={'body2'}>{column.name}</Typography>
+                  </TableCell>
+                )
+              )}
             </StyledTableRow>
           </TableHead>
 
@@ -103,6 +107,7 @@ export const AssetsAndLiabilitiesTable = ({
                     name={section.name}
                     columns={AssetsAndLiabilitiesTableColumnConfig}
                     data={section.data}
+                    showOwners={showOwners}
                     expanded={expanded.includes(section.name)}
                     onClick={() => toggleExpanded(section.name)}
                     onClickRow={handleClickRow}
@@ -114,7 +119,7 @@ export const AssetsAndLiabilitiesTable = ({
           <TableFooter>
             <StyledTableRow noCursor>
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Details}>Total</TableCell>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owners}></TableCell>
+              {showOwners && <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owners}></TableCell>}
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.AssetValue}>
                 {assetsLiabilities?.totals.assetValue.currency}
               </TableCell>
@@ -124,7 +129,9 @@ export const AssetsAndLiabilitiesTable = ({
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owing}>
                 {assetsLiabilities?.totals.owing.currency}
               </TableCell>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Expenses}></TableCell>
+              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Expenses}>
+                {assetsLiabilities?.totals.monthlyExpense.currency}
+              </TableCell>
               <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Actions}></TableCell>
             </StyledTableRow>
           </TableFooter>

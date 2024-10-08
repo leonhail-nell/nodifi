@@ -9,9 +9,15 @@ type AssetsAndLiabilitiesTableRowProps = {
   onClick?: (row: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexRowData) => void;
   row: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexRowData;
   columns: Record<KeyOfAssetsAndLiabilitiesTableColumnConfig, Omit<ColumnConfig, 'name'>>;
+  showOwners?: boolean;
 };
 
-export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAndLiabilitiesTableRowProps) => {
+export const AssetsAndLiabilitiesTableRow = ({
+  onClick,
+  row,
+  columns,
+  showOwners,
+}: AssetsAndLiabilitiesTableRowProps) => {
   const showSplitsRow = useMemo(() => row.splits.length > 0, [row.splits]);
 
   return (
@@ -40,15 +46,17 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
             </Typography>
           </Stack>
         </TableCell>
-        <TableCell {...columns.Owners}>
-          <Stack>
-            {row.owners.map((owner) => (
-              <Typography key={owner.id} noWrap>
-                {owner.name}
-              </Typography>
-            ))}
-          </Stack>
-        </TableCell>
+        {showOwners && (
+          <TableCell {...columns.Owners}>
+            <Stack>
+              {row.owners.map((owner) => (
+                <Typography key={owner.id} noWrap>
+                  {owner.name}
+                </Typography>
+              ))}
+            </Stack>
+          </TableCell>
+        )}
         <TableCell {...columns.AssetValue}>
           <Typography>
             {itemExists(

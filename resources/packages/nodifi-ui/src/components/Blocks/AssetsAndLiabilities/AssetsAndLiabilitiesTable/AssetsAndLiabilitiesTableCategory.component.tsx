@@ -14,6 +14,7 @@ type AssetsAndLiabilitiesTableCategoryProps = {
   columns: Record<KeyOfAssetsAndLiabilitiesTableColumnConfig, Omit<ColumnConfig, 'name'>>;
   data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexGroupedRowData;
   expanded: boolean;
+  showOwners?: boolean;
   onClick?: (id: string) => void;
   onClickRow?: (row: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexRowData) => void;
 };
@@ -23,6 +24,7 @@ export const AssetsAndLiabilitiesTableCategory = ({
   columns,
   data,
   expanded,
+  showOwners,
   onClick,
   onClickRow,
 }: AssetsAndLiabilitiesTableCategoryProps) => {
@@ -38,7 +40,7 @@ export const AssetsAndLiabilitiesTableCategory = ({
             <Chip label={data.rows.length} size={'small'} variant={'light'} />
           </Stack>
         </TableCell>
-        <TableCell {...columns.Owners}></TableCell>
+        {showOwners && <TableCell {...columns.Owners}></TableCell>}
         <TableCell {...columns.AssetValue}>
           {itemExists(
             [
@@ -83,6 +85,7 @@ export const AssetsAndLiabilitiesTableCategory = ({
               AssetsAndLiabilitiesTableSections.Property,
               AssetsAndLiabilitiesTableSections.Vehicles,
               AssetsAndLiabilitiesTableSections.OtherInvestments,
+              AssetsAndLiabilitiesTableSections.CardsAndCredit,
               AssetsAndLiabilitiesTableSections.OtherLoans,
               AssetsAndLiabilitiesTableSections.OtherLiabilities,
             ],
@@ -107,7 +110,7 @@ export const AssetsAndLiabilitiesTableCategory = ({
       <TableRowCollapse
         open={expanded}
         tableRowProps={{ sx: (theme) => ({ backgroundColor: theme.palette.grey[100] }) }}
-        tableCellProps={{ colSpan: 7, padding: 'none' }}
+        tableCellProps={{ colSpan: showOwners ? 7 : 6, padding: 'none' }}
       >
         <TableContainer>
           <Table
@@ -117,7 +120,13 @@ export const AssetsAndLiabilitiesTableCategory = ({
           >
             <TableBody>
               {data.rows.map((row, idx) => (
-                <AssetsAndLiabilitiesTableRow key={idx} row={row} columns={columns} onClick={onClickRow} />
+                <AssetsAndLiabilitiesTableRow
+                  key={idx}
+                  row={row}
+                  columns={columns}
+                  onClick={onClickRow}
+                  showOwners={showOwners}
+                />
               ))}
             </TableBody>
           </Table>
