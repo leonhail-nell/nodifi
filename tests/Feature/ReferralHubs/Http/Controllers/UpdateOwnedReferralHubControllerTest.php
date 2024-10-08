@@ -51,4 +51,34 @@ describe(UpdateOwnedReferralHubController::class, function () {
                 ->description->toBe('This is a test description')
             );
     });
+
+    it('can will prevent the user updating the description greater than 320 characters.', function () {
+        $actor = $this->resolveActor('group_app_manager');
+
+        ReferralHub::factory()
+            ->for($actor->defaultGroup)
+            ->create([
+                'email' => null,
+                'phone' => null,
+                'description' => 'This is an old description',
+            ]);
+
+        $superLongDescription = 'This is a test description more than 320 characters in length. '
+            .'Due to how long it is, it should not be allowed to be updated. '
+            .'Unless the validation is incorrect or we decide we can allow more text on these cards. '
+            .'Let this explode in the test or I will be very sad as this is not by design. '
+            .'Screw Flanders. Screw Flanders. Screw Flanders. Screw Flanders. Screw Flanders.';
+
+        patchJson(
+            uri: route('api.v2.referral-hubs.owned.update'),
+            data: [
+                'email' => 'referralHub@test.com',
+                'phone' => '0419845874',
+                'description' => $superLongDescription,
+            ],
+            headers: $this->authenticateAs($actor),
+        )
+            ->assertBadRequest()
+            ->assertValidationFields('description');
+    });
 });

@@ -70,7 +70,8 @@ class ReferralHub extends Resource
                 ->saveAsJSON(),
 
             Trix::make('Description')
-                ->required(),
+                ->alwaysShow()
+                ->rules('required', 'max:320'),
 
             Boolean::make('Available')
                 ->required(),
