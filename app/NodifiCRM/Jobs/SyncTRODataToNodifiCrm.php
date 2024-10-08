@@ -104,7 +104,7 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'Customer_Rate__c' => $this->application->loan?->actual_customer_rate,
             'Establishment_Fee__c' => $this->application->loan?->actual_bank_fees,
             'Establishment_Fee_Financed__c' => $this->application->loan?->bank_fees_financed ?: false,
-            'Finance_for_Business_Purposes__c' => YesNo::fromBooleanValue($this->application->loan?->finance_for_business_purposes)?->value,
+            'Finance_for_Business_Purposes__c' => YesNo::tryFromNull($this->application->loan?->finance_for_business_purposes)?->toBoolean(),
             'Lender__c' => $this->application->loan?->actualLender?->name,
             'Lender_Business_Name__c' => $this->application->loan?->actualLender?->business_name,
             'TRO_Lender_Rebate_inc_GST__c' => $this->application->loan?->actual_lender_rebate,
