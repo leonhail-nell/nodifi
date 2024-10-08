@@ -29,7 +29,7 @@ export const WaleCalculation = ({ waleTotal }: WaleCalculationProps) => {
       <CalculatorTableContainer sx={{ width: '50%' }}>
         <Table>
           <ResultTableHeader>
-            <Typography variant={'h6'}>Weight Average Lease Export</Typography>
+            <Typography variant={'h6'}>Weight Average Lease Expiry</Typography>
           </ResultTableHeader>
           <TableBody>
             <StyledTableRow>

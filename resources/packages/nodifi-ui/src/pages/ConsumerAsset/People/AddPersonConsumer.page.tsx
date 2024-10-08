@@ -2,7 +2,7 @@ import {
   FieldWrapper,
   LayoutGrid,
   LayoutGridItem,
-  MaskedField,
+  MaskedPhoneField,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -240,14 +240,8 @@ export const AddPersonConsumer = () => {
               label="Phone"
               error={!!errors.personalDetails?.phone}
               errorMessage={errors.personalDetails?.phone?.message}
-              renderField={(error) => (
-                <MaskedField
-                  control={control}
-                  name={'personalDetails.phone'}
-                  format={'##########'}
-                  id="phone"
-                  error={error}
-                />
+              renderField={(error, id) => (
+                <MaskedPhoneField id={id} name={'personalDetails.phone'} control={control} error={error} />
               )}
             />
 
