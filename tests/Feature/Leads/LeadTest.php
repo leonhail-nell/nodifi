@@ -82,6 +82,6 @@ it('processes a gravity form webhoook', function () {
         'owner_user_id' => $user->id,
         'group_id' => '12345',
         'status' => 'Draft',
-        'stage' => 'New',
+        'stage' => 'Active',
     ]);
 });

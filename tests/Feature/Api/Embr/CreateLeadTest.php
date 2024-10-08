@@ -202,7 +202,7 @@ NOTES;
         'owner_user_id' => $user->id,
         'group_id' => $user->groups->first()->id,
         'status' => ApplicationStatus::draft()->value,
-        'stage' => ApplicationStage::new()->value,
+        'stage' => ApplicationStage::active()->value,
     ]);
 });
 
@@ -294,7 +294,7 @@ NOTES,
         'owner_user_id' => $user->id,
         'group_id' => $user->groups->first()->id,
         'status' => ApplicationStatus::draft()->value,
-        'stage' => ApplicationStage::new()->value,
+        'stage' => ApplicationStage::active()->value,
     ]);
 })->with([
     'No users found' => [

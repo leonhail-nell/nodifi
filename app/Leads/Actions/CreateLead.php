@@ -46,7 +46,7 @@ class CreateLead
             'owner_user_id' => $owner->id,
             'group_id' => $group->id,
             'status' => Values\ApplicationStatus::draft(),
-            'stage' => Values\ApplicationStage::new(),
+            'stage' => Values\ApplicationStage::active(),
         ]));
 
         $application->lead()->create([
