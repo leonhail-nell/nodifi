@@ -13,8 +13,8 @@ use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
 use App\MyCRM\Subscription\Data\Subscription;
 use App\Nodifi\Enum\RoleName;
 use App\User;
-use Config;
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\Concerns\HasPayloads;
@@ -164,5 +164,48 @@ describe('it can process subscriptions from mycrm', function () {
             ->not()->toBeNull();
 
         Queue::assertPushed(SendSubscriptionToLevin::class);
+    });
+
+    it('processes subscriptions without abn and registered name', function () {
+        $data = test()->fixture('mycrm/subscription/package-no-abn-no-registered-name');
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $this
+            ->postJson('/api/v1/run/salesforce-account-provision', $data)
+            ->assertOk();
+
+        expect(User::firstWhere('mycrm_id', '7018590'))
+            ->not()->toBeNull();
+
+        expect(Group::firstWhere('mycrm_id', '27523'))
+            ->not()->toBeNull();
+
+        Queue::assertPushed(SendSubscriptionToLevin::class);
+    });
+
+    it('creates a group from a subscription with no address state', function () {
+        $data = test()->fixture('mycrm/subscription/package-no-address');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+
+        expect($group = Group::firstWhere('mycrm_id', '27523'))
+            ->not()->toBeNull()
+            ->mycrm_id->toBe('27523')
+            ->name->toBe('One Ledger Finance Pty Ltd')
+            ->abn->toBe('55660252451')
+            ->enterprise_id->toBeNull()
+            ->crm->toBe(Crm::MyCRM)
+            ->suburb->toBe('Port Melbourne')
+            ->state->toBeNull()
+            ->address->toBe('100 Collins Street')
+            ->postcode->toBe('3207');
+
+        expect($group->settings)
+            ->not()->toBeNull()
+            ->theme->primaryColour->toBe('#02bbb9')
+            ->theme->logoPath->toBe("groups/{$group->id}/logos/One_Ledger_400px_03-19-16-08208.jpg");
     });
 });

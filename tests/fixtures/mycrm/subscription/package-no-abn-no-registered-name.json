@@ -1,0 +1,58 @@
+{
+  "data": {
+    "type": "salesforce-account-provision",
+    "attributes": {
+      "input": {
+        "business": {
+          "partnerRt": "Nodifi Organisation",
+          "inboundPartnerId": "27523",
+          "parentInboundPartnerId": null,
+          "abn": null,
+          "partnerName": "One Ledger Finance Pty Ltd",
+          "legalBusinessName": "One Ledger Finance Pty Ltd",
+          "registeredName": null,
+          "brandingColor": "#02bbb9",
+          "logoUrl": "https://lm-assets.mycrm.finance/BYOB/One_Ledger_400px_03-19-16-08208.jpg",
+          "creditAuthorityNumber": "544362",
+          "creditAuthorityType": "Authorised Credit Representative",
+          "licensee": "LMG Broker Services Pty Ltd",
+          "tenancy": null,
+          "bidFlow": true,
+          "rateLock": true,
+          "discountLock": 2,
+          "loanMarket": false,
+          "enterpriseId": null,
+          "phone": "0888888888",
+          "email": "aXXe@oXXXXXXXXXXXX.Xu"
+        },
+        "user": {
+          "firstName": "Anne",
+          "middleName": null,
+          "lastName": "SXXXXXXs",
+          "email": "aXXe@oXXXXXXXXXXXX.Xu",
+          "phone": "0429555555",
+          "preferredName": null,
+          "jobTitle": "Finance Director",
+          "partnerRefNumber": "7018590",
+          "contractorAbn": null,
+          "acrNumber": "544433",
+          "credRepEmployee": "Authorised Credit Rep",
+          "brokerManager": "AnneMarie DXXXXo",
+          "birthDate": null,
+          "tenancy": null,
+          "introducer": true,
+          "support": true,
+          "groupManager": true
+        },
+        "address": {
+          "postCode": "3207",
+          "streetNumber": "100",
+          "streetName": "Collins",
+          "streetType": "Street",
+          "suburb": "Port Melbourne",
+          "state": "Victoria"
+        }
+      }
+    }
+  }
+}

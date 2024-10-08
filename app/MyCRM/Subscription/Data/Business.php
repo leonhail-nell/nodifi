@@ -9,10 +9,10 @@ final readonly class Business
     public function __construct(
         public string $partnerRt,
         public string $inboundPartnerId,
-        public string $abn,
+        public ?string $abn,
         public string $partnerName,
         public string $legalBusinessName,
-        public string $registeredName,
+        public ?string $registeredName,
         public string $brandingColor,
         public ?string $logoUrl = null,
         public bool $bidFlow = false,

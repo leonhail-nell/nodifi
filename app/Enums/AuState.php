@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Options;
 use InvalidArgumentException;
@@ -15,6 +16,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 enum AuState: string
 {
     use Options;
+    use TriesFromNull;
 
     case ACT = 'ACT';
 
@@ -32,8 +34,12 @@ enum AuState: string
 
     case WA = 'WA';
 
-    public static function fromName(string $name): self
+    public static function fromName(?string $name): ?self
     {
+        if (is_null($name)) {
+            return null;
+        }
+
         return match (strtolower($name)) {
             'australian capital territory' => self::ACT,
             'new south wales' => self::NSW,

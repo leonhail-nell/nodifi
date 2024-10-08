@@ -18761,11 +18761,6 @@ parameters:
 			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
 
 		-
-			message: "#^Parameter \\#1 \\$name of static method App\\\\Enums\\\\AuState\\:\\:fromName\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateOrUpdateGroupFromSubscription.php
-
-		-
 			message: "#^Cannot access property \\$bid on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
 			count: 1
 			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
@@ -18791,11 +18786,6 @@ parameters:
 			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
 
 		-
-			message: "#^Parameter \\$abn of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
-
-		-
 			message: "#^Parameter \\$firstName of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\User constructor expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
@@ -18806,7 +18796,12 @@ parameters:
 			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
 
 		-
-			message: "#^Parameter \\$abn of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects string, bool\\|int\\|string given\\.$#"
+			message: "#^Parameter \\$abn of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects string\\|null, bool\\|int\\|string given\\.$#"
+			count: 1
+			path: app/MyCRM/Subscription/Data/Business.php
+
+		-
+			message: "#^Parameter \\$registeredName of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects string\\|null, bool\\|int\\|string given\\.$#"
 			count: 1
 			path: app/MyCRM/Subscription/Data/Business.php
 
@@ -18872,11 +18867,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\$rateLock of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects bool, bool\\|int\\|string given\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Data/Business.php
-
-		-
-			message: "#^Parameter \\$registeredName of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects string, bool\\|int\\|string given\\.$#"
 			count: 1
 			path: app/MyCRM/Subscription/Data/Business.php
 
