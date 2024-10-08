@@ -67,6 +67,9 @@ COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --chown=www-data:www-data . /var/www/html
 COPY ./deployment/docker/000-default.conf /etc/apache2/sites-available/000-default.conf
 
+# Use the default production configuration
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
     apt-get update && \
@@ -77,7 +80,7 @@ RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
     a2enmod rewrite headers && \
     docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl && \
     PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm install -g puppeteer@v21.11.0 && \
-    curl -LO https://github.com/DataDog/dd-trace-php/releases/latest/download/datadog-setup.php && \
+    curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.4.0/datadog-setup.php && \
     php datadog-setup.php --php-bin=all && \
     rm datadog-setup.php && \
     apt-get purge -y $PHPIZE_DEPS && \
