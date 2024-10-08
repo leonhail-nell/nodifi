@@ -59,6 +59,7 @@ it('returns lender details data correctly with the correct loan type', function 
         ->baseRate->toBe(500.0)
         ->brokerageIncGst->toDecimal()->toBe('900.00')
         ->paymentFrequency->toBe(Frequency::monthly())
+        ->paymentTerms->toBe($loan->isSecured() ? PaymentTerm::inArrears() : null)
         ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
         ->totalCommission->toDecimal()->toBe('900.00');
 })->with([

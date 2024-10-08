@@ -59,14 +59,14 @@ class LenderDetailsData extends Data
                 ? PersonalLoanReason::tryFromNull($loan->personal_loan_reason)
                 : null,
             loanTerm: LoanTerm::tryFromNull($loan->actual_term_months),
-            balloon: $isSecured = $loan->isSecured()
+            balloon: $loan->isSecured()
                 ? Money::makeWhen($loan->actual_balloon)
                 : null,
             loanRate: $loan->actual_customer_rate,
             baseRate: $loan->actual_base_rate,
             brokerageIncGst: Money::makeWhen($loan->actual_broker_commission_inc_gst),
             paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency),
-            paymentTerms: $isSecured
+            paymentTerms: $loan->isSecured()
                 ? PaymentTerm::tryFrom($loan->actual_payment_terms)
                 : null,
             monthlyAccountKeepingFee: Money::makeWhen($loan->actual_account_fee),
