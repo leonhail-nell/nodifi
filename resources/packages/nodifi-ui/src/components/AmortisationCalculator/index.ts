@@ -1,3 +1,4 @@
+export * from './AmortisationCalculator.component';
 export * from './AmortisationCalculatorAction.component';
 export * from './AmortisationCalculatorBrokerage';
 export * from './AmortisationCalculatorFeeDetails.component';
