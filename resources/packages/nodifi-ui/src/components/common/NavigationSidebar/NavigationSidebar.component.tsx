@@ -1,5 +1,6 @@
 import { BugFeedbackButton, NavigationItem } from '@/components';
 import {
+  ApplicationCategory,
   ApplicationNavigationItems,
   ConsolidatedGroupNavigationItems,
   ExitApplicationTo,
@@ -103,7 +104,10 @@ export const NavigationSidebar = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const nodeNavigation = !pathname.includes('create') && node;
+  const nodeNavigation =
+    (!pathname.includes('create') && node) ||
+    (pathname.includes('assets-and-liabilities') && pathname.includes('create') && node) ||
+    (pathname.includes('income') && pathname.includes('create') && node);
 
   const isConsolidatedGroup = ['consolidated-group/financial-analysis', 'consolidated-group/financial-data'].some(
     (route) => pathname.includes(route)
@@ -121,13 +125,15 @@ export const NavigationSidebar = () => {
         backgroundColor: theme.palette.grey[100],
       })}
     >
-      <Typography variant="h3">Application</Typography>
+      <Stack>
+        <Typography variant="h6" color={(theme) => theme.palette.text.secondary}>
+          {ApplicationCategory(application?.applicationType)}
+        </Typography>
 
-      <Stack spacing={0.25}>
-        <Typography variant="body2">{application?.name}</Typography>
-
-        {!(nodeNavigation || isConsolidatedGroup) && <Typography>{application?.type}</Typography>}
+        <Typography variant="h3">Application</Typography>
       </Stack>
+
+      <Typography variant="body2">{application?.name}</Typography>
 
       {nodeNavigation && (
         <Node

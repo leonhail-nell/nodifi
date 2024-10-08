@@ -24,7 +24,6 @@ export const groupSettingTopSixLenderSchema = z
       .array(),
   })
   .superRefine(({ topSixLenders }, ctx) => {
-    console.log(topSixLenders);
     if (!topSixLenders || topSixLenders.length !== 6) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

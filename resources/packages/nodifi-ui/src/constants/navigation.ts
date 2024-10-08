@@ -19,6 +19,26 @@ import {
   ReceiptOutlined,
 } from '@mui/icons-material';
 
+export const ApplicationCategory = (type?: TypeOfNodifiEnumValuesApplicationType | null): string => {
+  switch (type) {
+    case NodifiEnumValuesApplicationType.CommercialCompany:
+    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
+    case NodifiEnumValuesApplicationType.CommercialPartnership:
+    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
+      return 'Business';
+    case NodifiEnumValuesApplicationType.CommercialLending:
+      return 'Commercial';
+    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
+    case NodifiEnumValuesApplicationType.ConsumerIndividual:
+    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
+    case NodifiEnumValuesApplicationType.ConsumerJoint:
+    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
+      return 'Individual';
+    default:
+      return '';
+  }
+};
+
 export const ConsumerNavigationItems = [
   {
     route: 'consumer-asset/preferences-and-priorities',

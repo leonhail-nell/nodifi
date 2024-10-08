@@ -22,6 +22,10 @@ export const IncomeIndex = ({ backButtonProps, nextButtonProps }: IncomeIndexPro
   const { application, person } = useParams();
   const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
 
+  const showPrevious =
+    incomeData?.previousIncomes.length ||
+    (incomeData?.hasSufficientEmploymentHistory === false && incomeData.currentIncomes.length >= 1);
+
   const handleClickIncomeRow = useCallback(
     (id: string) => {
       navigate(`./${id}`);
@@ -60,21 +64,25 @@ export const IncomeIndex = ({ backButtonProps, nextButtonProps }: IncomeIndexPro
           situation={NodifiEnumValuesIncomeSituation.Current}
         />
 
-        <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-          <Typography variant="h5">Previous Employment</Typography>
+        {showPrevious && (
+          <>
+            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+              <Typography variant="h5">Previous Employment</Typography>
 
-          <Link to={'./employment/create'}>
-            <Button variant={'contained'} startIcon={<Add />}>
-              Employment
-            </Button>
-          </Link>
-        </Stack>
+              <Link to={'./employment/create'}>
+                <Button variant={'contained'} startIcon={<Add />}>
+                  Employment
+                </Button>
+              </Link>
+            </Stack>
 
-        <IncomeTable
-          data={incomeData?.previousIncomes}
-          onClick={handleClickEmploymentRow}
-          situation={NodifiEnumValuesIncomeSituation.Previous}
-        />
+            <IncomeTable
+              data={incomeData?.previousIncomes}
+              onClick={handleClickEmploymentRow}
+              situation={NodifiEnumValuesIncomeSituation.Previous}
+            />
+          </>
+        )}
       </PageContent>
 
       <PageActions
