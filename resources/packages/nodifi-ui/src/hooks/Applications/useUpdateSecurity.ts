@@ -67,6 +67,7 @@ export const useUpdateSecurity = () => {
     onSuccess: (_, { application, security }) => {
       queryClient.resetQueries(['useGetSecurity', application, security]);
       queryClient.resetQueries(['useGetSecurities', application]);
+      queryClient.resetQueries(['useGetLoanSpecificDetails']);
     },
   });
 };

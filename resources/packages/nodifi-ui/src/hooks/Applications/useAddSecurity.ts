@@ -67,7 +67,8 @@ export const useAddSecurity = () => {
         transformRequest(data)
       ),
     onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useGetSecurities'] });
+      queryClient.resetQueries(['useGetSecurities']);
+      queryClient.resetQueries(['useGetLoanSpecificDetails']);
     },
   });
 };
