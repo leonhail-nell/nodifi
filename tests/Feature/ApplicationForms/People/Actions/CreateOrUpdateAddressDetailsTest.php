@@ -511,4 +511,24 @@ describe('the create or update address action', function () {
 
         expect($application->liabilities)->toHaveCount(0);
     });
+
+    it('creates an address with an empty residential situation', function () {
+        $application = Application::factory()->create();
+        $application->people()->save(
+            $person = Person::factory()->create()
+        );
+
+        $request = UpdateAddressRequest::create('/', parameters: [
+            'type' => OccupancySituation::current()->value,
+            'situation' => null,
+        ]);
+
+        expect($this->action->__invoke(
+            $request,
+            $application,
+            $person,
+        ))
+            ->occupancy_situation
+            ->toBe(OccupancySituation::current()->value);
+    });
 });

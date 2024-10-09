@@ -68,7 +68,7 @@ class CreateOrUpdateAddressDetails
             UpdateExpenseData::from($request)
         );
 
-        if ($occupancy->isCurrent() && ResidentialSituation::from($occupancy->residential_situation)->isMortgageOwnerOccupied()) {
+        if ($occupancy->isCurrent() && ResidentialSituation::whenFilled($occupancy->residential_situation)?->isMortgageOwnerOccupied()) {
             FinancialObject::from($asset)
                 ->addLiability(
                     liability: $liability,

@@ -1546,11 +1546,6 @@ parameters:
 			path: app/ApplicationForms/People/Actions/CreateOrUpdateAddressDetails.php
 
 		-
-			message: "#^Parameter \\#1 \\$value of static method Spatie\\\\Enum\\\\Enum\\:\\:from\\(\\) expects int\\|string, string\\|null given\\.$#"
-			count: 1
-			path: app/ApplicationForms/People/Actions/CreateOrUpdateAddressDetails.php
-
-		-
 			message: "#^Parameter \\$liability of method App\\\\Nodifi\\\\Support\\\\FinancialObjects\\\\FinancialObject\\:\\:addLiability\\(\\) expects App\\\\Models\\\\Application\\\\Liability, App\\\\Models\\\\Application\\\\Liability\\|null given\\.$#"
 			count: 1
 			path: app/ApplicationForms/People/Actions/CreateOrUpdateAddressDetails.php
