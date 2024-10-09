@@ -38,6 +38,26 @@ app.kubernetes.io/part-of: {{ .Chart.Name }}
 {{- end }}
 
 {{/*
+Selector labels for `schedule-worker`
+*/}}
+{{- define "schedule-worker.selectorLabels" -}}
+app.kubernetes.io/name: schedule-worker
+app.kubernetes.io/instance: schedule-worker
+{{- end }}
+
+{{/*
+Common labels for `schedule-worker`
+*/}}
+{{- define "schedule-worker.labels" -}}
+helm.sh/chart: {{ .Chart.Name }}
+{{ include "schedule-worker.selectorLabels" . | trim }}
+app.kubernetes.io/version: {{ .Values.tag | squote }}
+app.kubernetes.io/component: worker
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+app.kubernetes.io/part-of: {{ .Chart.Name }}
+{{- end }}
+
+{{/*
 Selector labels for `queue-worker`
 */}}
 {{- define "queue-worker.selectorLabels" -}}

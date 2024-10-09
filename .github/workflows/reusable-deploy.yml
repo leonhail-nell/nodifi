@@ -41,8 +41,8 @@ jobs:
           role-skip-session-tagging: true
       - run: aws eks update-kubeconfig --region ap-southeast-2 --name ${{ vars.EKS_CLUSTER_NAME }}
       - run: |
-          helm package --app-version=${{ inputs.tag }} --version=0.4.0 deployment/charts/nodifi-data-new
-          helm upgrade --install --debug --wait --wait-for-jobs ${{ (!inputs.migrate-and-seed && '--no-hooks') || '' }} --timeout="10m0s" nodifi-data nodifi-data-0.4.0.tgz \
+          helm package --app-version=${{ inputs.tag }} --version=0.5.0 deployment/charts/nodifi-data-new
+          helm upgrade --install --debug --wait --wait-for-jobs ${{ (!inputs.migrate-and-seed && '--no-hooks') || '' }} --timeout="10m0s" nodifi-data nodifi-data-0.5.0.tgz \
             --create-namespace -n ${{ vars.EKS_NAMESPACE }} \
             --set-string tag=${{ inputs.tag }} \
             --set domains="${{ vars.NODIFI_DOMAINS }}" \

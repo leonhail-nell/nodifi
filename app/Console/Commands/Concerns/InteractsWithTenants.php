@@ -14,6 +14,7 @@ trait InteractsWithTenants
      */
     protected function askForTenant(string $question, ?string $default = null): Tenant
     {
+        /** @var \Illuminate\Support\Collection<Tenant> $tenants */
         $tenants = Tenancy::model()->all();
 
         $choice = select(

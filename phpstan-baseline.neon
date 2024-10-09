@@ -3056,11 +3056,6 @@ parameters:
 			path: app/Console/Commands/AddConnector.php
 
 		-
-			message: "#^Method App\\\\Console\\\\Commands\\\\AddConnector\\:\\:askForTenant\\(\\) should return App\\\\Tenant but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Console/Commands/AddConnector.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Console/Commands/AddLender.php
@@ -3191,11 +3186,6 @@ parameters:
 			path: app/Console/Commands/Concerns/InteractsWithTenants.php
 
 		-
-			message: "#^Method App\\\\Console\\\\Commands\\\\CreateApplicationFromScenario\\:\\:askForTenant\\(\\) should return App\\\\Tenant but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Console/Commands/CreateApplicationFromScenario.php
-
-		-
 			message: "#^Parameter \\#2 \\$callback of function tap expects \\(callable\\(object\\)\\: mixed\\)\\|null, Closure\\(Database\\\\Seeders\\\\Scenarios\\\\SubmissionScenarioSeeder\\)\\: void given\\.$#"
 			count: 1
 			path: app/Console/Commands/CreateApplicationFromScenario.php
@@ -3281,11 +3271,6 @@ parameters:
 			path: app/Console/Commands/MigrateFamResourcesToSnowflakes.php
 
 		-
-			message: "#^Method App\\\\Console\\\\Commands\\\\MigrateGroupToTenant\\:\\:askForTenant\\(\\) should return App\\\\Tenant but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Console/Commands/MigrateGroupToTenant.php
-
-		-
 			message: "#^Parameter \\#1 \\$value of method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\Models\\\\Application\\\\Group\\>\\:\\:limit\\(\\) expects int, string given\\.$#"
 			count: 1
 			path: app/Console/Commands/MigrateGroupToTenant.php
@@ -3336,24 +3321,9 @@ parameters:
 			path: app/Console/Commands/SetSalesforceSecret.php
 
 		-
-			message: "#^Method App\\\\Console\\\\Commands\\\\SetSalesforceSecret\\:\\:askForTenant\\(\\) should return App\\\\Tenant but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Console/Commands/SetSalesforceSecret.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Console/Commands/SetTenantKey.php
-
-		-
-			message: "#^Method App\\\\Console\\\\Commands\\\\SetTenantKey\\:\\:askForTenant\\(\\) should return App\\\\Tenant but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Console/Commands/SetTenantKey.php
-
-		-
-			message: "#^Method App\\\\Console\\\\Commands\\\\SnowflakeMigrationCommand\\:\\:askForTenant\\(\\) should return App\\\\Tenant but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Console/Commands/SnowflakeMigrationCommand.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -3429,11 +3399,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$tenant of method App\\\\Console\\\\Commands\\\\Tenants\\\\TenantsDelete\\:\\:deleteTenant\\(\\) expects App\\\\Tenant, Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null given\\.$#"
 			count: 2
 			path: app/Console/Commands/Tenants/TenantsDelete.php
-
-		-
-			message: "#^Method App\\\\Console\\\\Commands\\\\UpdateBrandForTenant\\:\\:askForTenant\\(\\) should return App\\\\Tenant but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Console/Commands/UpdateBrandForTenant.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
