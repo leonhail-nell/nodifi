@@ -319,4 +319,31 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         Mail::assertQueuedCount(2);
     });
+
+    it('will not send any mailables if no executor for a hub group', function () {
+        $this->principals->each->delete();
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        $this->hub->agreements()->create([
+            'group_id' => $this->user->defaultGroup->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'created_by_id' => $this->user->id,
+            'executed_by_id' => $this->user->id,
+            'executed_at' => Date::now(),
+            'terminated_by_id' => $this->user->id,
+            'terminated_at' => Date::now(),
+        ]);
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Mail::assertQueuedCount(0);
+    });
 });

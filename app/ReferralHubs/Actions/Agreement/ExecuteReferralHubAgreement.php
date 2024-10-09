@@ -13,6 +13,7 @@ use App\User;
 use Illuminate\Mail\Mailables\Address as MailAddress;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 
@@ -85,7 +86,13 @@ class ExecuteReferralHubAgreement
             return;
         }
 
-        $referralHub->group->referralAgreementExecutors()->each(
+        Log::info('Sending new referral agreement accepted email', [
+            'referral_hub' => $referralHub->id,
+            'user' => $user->id,
+            'executors' => $referralHub->group?->referralAgreementExecutors()->pluck('email'),
+        ]);
+
+        $referralHub->group?->referralAgreementExecutors()->each(
             fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
                 ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor))
         );

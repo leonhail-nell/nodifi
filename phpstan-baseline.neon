@@ -18766,11 +18766,6 @@ parameters:
 			path: app/MyCRM/Subscription/Data/Business.php
 
 		-
-			message: "#^Parameter \\$registeredName of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects string\\|null, bool\\|int\\|string given\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Data/Business.php
-
-		-
 			message: "#^Parameter \\$bidFlow of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects bool, bool\\|int\\|string given\\.$#"
 			count: 1
 			path: app/MyCRM/Subscription/Data/Business.php
@@ -18832,6 +18827,11 @@ parameters:
 
 		-
 			message: "#^Parameter \\$rateLock of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects bool, bool\\|int\\|string given\\.$#"
+			count: 1
+			path: app/MyCRM/Subscription/Data/Business.php
+
+		-
+			message: "#^Parameter \\$registeredName of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\Business constructor expects string\\|null, bool\\|int\\|string given\\.$#"
 			count: 1
 			path: app/MyCRM/Subscription/Data/Business.php
 
@@ -39747,11 +39747,6 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\ReferralHubAgreementTerms\\|null\\.$#"
-			count: 1
-			path: app/ReferralHubs/Actions/Agreement/ExecuteReferralHubAgreement.php
-
-		-
-			message: "#^Cannot call method referralAgreementExecutors\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 1
 			path: app/ReferralHubs/Actions/Agreement/ExecuteReferralHubAgreement.php
 
