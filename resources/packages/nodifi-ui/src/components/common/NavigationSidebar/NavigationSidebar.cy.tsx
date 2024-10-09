@@ -31,15 +31,15 @@ const fixture = {
   },
 };
 
-const WrappedComponent = ({ guid }: { guid: string }) => {
+const WrappedComponentCommercial = ({ guid }: { guid: string }) => {
   const routes = [
     {
-      path: `/:application`,
+      path: `/:application/commercial-lending/enquiry`,
       element: <NavigationProvider />,
     },
   ];
 
-  const router = createMemoryRouter(routes, { initialEntries: [`/${guid}`] });
+  const router = createMemoryRouter(routes, { initialEntries: [`/${guid}/commercial-lending/enquiry`] });
 
   return (
     <BaseProvider apiUrl={'http://localhost/'} token={''}>
@@ -67,7 +67,7 @@ describe('Navigation Sidebar renders', () => {
   });
 
   it('correct credit paper root nav items', () => {
-    cy.mount(<WrappedComponent guid={fixture.commercialLendingApplication.guid} />);
+    cy.mount(<WrappedComponentCommercial guid={fixture.commercialLendingApplication.guid} />);
 
     cy.contains('Enquiry').should('exist');
     cy.contains('Discovery').should('exist');
@@ -78,8 +78,27 @@ describe('Navigation Sidebar renders', () => {
     cy.contains('Exit').should('exist');
   });
 
+  const WrappedComponentConsumer = ({ guid }: { guid: string }) => {
+    const routes = [
+      {
+        path: `/:application/consumer-asset/preferences-and-priorities`,
+        element: <NavigationProvider />,
+      },
+    ];
+
+    const router = createMemoryRouter(routes, {
+      initialEntries: [`/${guid}/consumer-asset/preferences-and-priorities`],
+    });
+
+    return (
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  };
+
   it('correct consumer root nav items', () => {
-    cy.mount(<WrappedComponent guid={fixture.consumerAssetApplication.guid} />);
+    cy.mount(<WrappedComponentConsumer guid={fixture.consumerAssetApplication.guid} />);
 
     cy.contains('Preferences & Priorities').should('exist');
     cy.contains('People').should('exist');
@@ -90,8 +109,25 @@ describe('Navigation Sidebar renders', () => {
     cy.contains('Exit').should('exist');
   });
 
+  const WrappedComponentCommercialAsset = ({ guid }: { guid: string }) => {
+    const routes = [
+      {
+        path: `/:application/commercial-asset/entity-structure`,
+        element: <NavigationProvider />,
+      },
+    ];
+
+    const router = createMemoryRouter(routes, { initialEntries: [`/${guid}/commercial-asset/entity-structure`] });
+
+    return (
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  };
+
   it('correct commercial asset root nav items', () => {
-    cy.mount(<WrappedComponent guid={fixture.commercialAssetApplication.guid} />);
+    cy.mount(<WrappedComponentCommercialAsset guid={fixture.commercialAssetApplication.guid} />);
 
     cy.contains('Entity Structure').should('exist');
     cy.contains('References').should('exist');

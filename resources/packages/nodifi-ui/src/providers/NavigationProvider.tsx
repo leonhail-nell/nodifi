@@ -1,9 +1,10 @@
 import { NavigationSidebar } from '@/components';
+import { ApplicationTypePathname } from '@/constants';
 import { useApplication, useNode } from '@/hooks';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 import { Stack } from '@mui/material';
-import { ReactElement, createContext, useContext } from 'react';
-import { Outlet, useParams } from 'react-router-dom';
+import { createContext, useContext } from 'react';
+import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 
 interface NavigationContextInterface {
   application: App.Data.Applications.ApplicationData & {
@@ -16,7 +17,8 @@ interface NavigationContextInterface {
 
 export const NavigationContext = createContext<NavigationContextInterface | null>(null);
 
-export const NavigationProvider = (): ReactElement => {
+export const NavigationProvider = () => {
+  const { pathname } = useLocation();
   const { application: applicationGuid, node: nodeId, structure: structureId } = useParams();
   const { data: application, isSuccess: applicationIsSuccess } = useApplication(applicationGuid, {
     useErrorBoundary: true,
@@ -26,6 +28,19 @@ export const NavigationProvider = (): ReactElement => {
 
   if (!applicationIsSuccess) {
     return <></>;
+  }
+
+  if (!application.applicationType) {
+    throw new Error('Applicant type is required.');
+  }
+
+  if (!pathname.includes(ApplicationTypePathname(application.applicationType))) {
+    return (
+      <Navigate
+        to={`/v2/applications/${applicationGuid}/${ApplicationTypePathname(application.applicationType)}`}
+        replace
+      />
+    );
   }
 
   return (

@@ -1,5 +1,6 @@
 import { BaseProvider } from '@/providers';
 import { applicationRoutes } from '@/routes';
+import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { ApplicationDataFactory, ReferencesFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
@@ -8,7 +9,9 @@ describe('References', () => {
   before(() => {
     cy.mockEndpoint([
       http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {
-        return HttpResponse.json(ApplicationDataFactory.create());
+        return HttpResponse.json(
+          ApplicationDataFactory.create({ applicationType: NodifiEnumValuesApplicationType.ConsumerIndividual })
+        );
       }),
       http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770/forms/references', () => {
         return HttpResponse.json(ReferencesFactory.createMany(5));

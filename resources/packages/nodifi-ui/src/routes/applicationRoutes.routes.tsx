@@ -21,6 +21,7 @@ import { NavigationProvider } from '@/providers/NavigationProvider';
 import {
   ApplicationLoader,
   ApplicationQuoteLoader,
+  EntitiesLoader,
   commercialAssetRoutes,
   commercialLendingRoutes,
   consumerApplicationRoutes,
@@ -83,6 +84,7 @@ export const applicationRoutes = (): RouteObject[] => [
           },
           {
             path: 'entities',
+            element: <EntitiesLoader />,
             children: [
               {
                 index: true,
