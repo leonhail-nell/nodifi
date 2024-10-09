@@ -8,6 +8,7 @@ use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
 use App\ReferralHubs\Mail\SendReferralHubAgreement as SendReferralHubAgreementMailable;
 use App\User;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class SendReferralHubAgreement
@@ -25,6 +26,12 @@ class SendReferralHubAgreement
             $recipients->isEmpty(),
             UserException::userGroupWithoutExecutors()
         );
+
+        Log::info(SendReferralHubAgreementMailable::class, [
+            'referral_hub_id' => $referralHub->id,
+            'requested_by' => $user->id,
+            'recipients' => $recipients->toArray(),
+        ]);
 
         Mail::to($recipients)
             ->queue(new SendReferralHubAgreementMailable($referralHub, $user->defaultGroup, requestedBy: $user));

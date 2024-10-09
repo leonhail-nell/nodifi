@@ -59,6 +59,20 @@ describe(GetReferralController::class, function () {
             ->assertUnauthorized();
     });
 
+    it('prevents access to a referral if not referral associated to it', function () {
+        getJson(
+            route('api.v2.partner-portal.referrals.show', [
+                'application' => Application::factory()
+                    ->for($this->referralHub, 'referredTo')
+                    ->for($this->referralHub->group)
+                    ->for($this->actor, 'referredBy')
+                    ->for($this->principal, 'owner')
+                    ->create(),
+            ]),
+            $this->authenticateAs($this->actor)
+        )->assertNotFound();
+    });
+
     it('prevents the user seeing a referral they have not created within the same group', function () {
         $colleague = User::factory()
             ->active()
