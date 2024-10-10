@@ -77,14 +77,6 @@ spec:
               value: {{ .Values.nodifi.datadog.service | default "laravel-schedule" }}
             - name: DD_VERSION
               value: '{{ .Values.nodifi.datadog.version | default "latest" }}'
-            - name: DD_TRACE_CLI_ENABLED
-              value: "1"
-            - name: DD_TRACE_REMOVE_ROOT_SPAN_LARAVEL_QUEUE
-              value: "true"
-            - name: DD_TRACE_REMOVE_AUTOINSTRUMENTATION_ORPHANS
-              value: "true"
-            - name: DD_TRACE_SAMPLING_RULES
-              value: '[{"service": "pdo", "sample_rate": 0}]'
             - name: DD_TRACE_128_BIT_TRACEID_LOGGING_ENABLED
               value: "1"
       volumes:
