@@ -9,6 +9,7 @@ use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Lender;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
@@ -245,7 +246,7 @@ it('correctly display funding requirements', function () {
 
     $application->loan->update([
         'sale_type' => (string) SaleType::dealer(),
-        'sum_purchase_price' => 23000,
+        'sum_purchase_price' => 0,
         'actual_required_loan_amount' => 52000,
     ]);
 
@@ -260,10 +261,45 @@ it('correctly display funding requirements', function () {
 
     expect($result)
         ->saleType->toBe('Dealer')
-        ->purchasePrice->toBe('$23,000.00')
+        ->purchasePrice->toBe('$35,000.00')
         ->deposit->toBe('$10,000.00')
         ->tradeInAmount->toBe('$15,000.00')
         ->payoutAmount->toBe('$10,000.00')
+        ->requiredLoanAmount->toBe('$52,000.00');
+});
+
+it('correctly display funding requirements with multiple purchases', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $application->loan->update([
+        'sale_type' => (string) SaleType::dealer(),
+        'sum_purchase_price' => 0,
+        'actual_required_loan_amount' => 52000,
+    ]);
+
+    $application->purchases->first()->update([
+        'cash_deposit' => 10000,
+        'trade_in_amount' => 15000,
+        'payout_amount' => 10000,
+        'purchase_price' => 35000,
+    ]);
+
+    $application->purchases()->save(Purchase::factory()->motorVehicle()->make([
+        'cash_deposit' => 10000,
+        'trade_in_amount' => 15000,
+        'payout_amount' => 10000,
+        'purchase_price' => 35000,
+    ]));
+
+    $result = RequirementData::fromLoan($application->loan)->toArray();
+
+    expect($result)
+        ->saleType->toBe('Dealer')
+        ->purchasePrice->toBe('$70,000.00')
+        ->deposit->toBe('$20,000.00')
+        ->tradeInAmount->toBe('$30,000.00')
+        ->payoutAmount->toBe('$20,000.00')
         ->requiredLoanAmount->toBe('$52,000.00');
 });
 

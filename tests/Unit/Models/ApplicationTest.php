@@ -1056,6 +1056,31 @@ it('syncs the application to salesforce when the application early payout date c
     Queue::assertPushed(SyncApplicationToNodifiCrm::class);
 });
 
+it('correctly sum purchase price', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->withPurchases([
+            'purchase_price' => 50000,
+        ])
+        ->create();
+
+    $application->purchases()->save(
+        Purchase::factory()->make(['purchase_price' => 20000])
+    );
+
+    expect($application)->purchase_price->toFloat()->toBe(70000.0);
+});
+
+it('correctly pull out loan sum purchase price', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->create();
+
+    $application->loan->update(['sum_purchase_price' => 20000]);
+
+    expect($application)->purchase_price->toFloat()->toBe(20000.0);
+});
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used

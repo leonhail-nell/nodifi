@@ -27,7 +27,7 @@ class RequirementData
 
         return new self(
             saleType: SaleType::tryFrom($loan->sale_type) ?: SaleType::dealer(),
-            purchasePrice: Money::make($loan->sum_purchase_price ?: 0),
+            purchasePrice: Money::make($loan->application?->purchase_price ?: 0),
             deposit: Money::make($purchases?->sum->cash_deposit ?: 0),
             tradeInAmount: Money::make($purchases?->sum->trade_in_amount ?: 0),
             payoutAmount: Money::make($purchases?->sum->payout_amount ?: 0),

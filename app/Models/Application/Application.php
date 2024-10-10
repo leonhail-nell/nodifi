@@ -55,6 +55,7 @@ use Illuminate\Support\Str;
  * @property-read \Carbon\CarbonInterface|null $actual_early_payout_date
  * @property-read \App\Nodifi\Money\Money $purchase_deposit_trade_in_amount
  * @property-read \App\Nodifi\Money\Money $purchase_payment_payout_amount
+ * @property-read \App\Nodifi\Money\Money $purchase_price
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -1512,6 +1513,13 @@ class Application extends Model
         return new Attribute(
             get: fn () => Money::make($this->purchases->sum->purchase_price)
                 ->add(Money::make($this->purchases->sum->payout_amount))
+        );
+    }
+
+    protected function purchasePrice(): Attribute
+    {
+        return new Attribute(
+            get: fn () => Money::make($this->purchases->sum->purchase_price ?: $this->loan?->sum_purchase_price)
         );
     }
 
