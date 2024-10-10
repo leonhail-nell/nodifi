@@ -19926,87 +19926,12 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
 
 		-
-			message: "#^Cannot access property \\$businessName on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
 			message: "#^Cannot access property \\$introducer on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\SalesChannel\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateLead.php
 
 		-
 			message: "#^Cannot access property \\$introducerID on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\SalesChannel\\\\Introducer\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactEmail\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactEmail\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactFirstName\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactFirstName\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactHome\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactLastName\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactLastName\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactMobile\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactMobile\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactOffice\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactOther\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method contactOther\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method isBusiness\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\|App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
-			count: 3
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Cannot call method isBusiness\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateLead.php
 
@@ -20018,16 +19943,6 @@ parameters:
 		-
 			message: "#^PHPDoc tag @var above assignment does not specify variable name\\.$#"
 			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Parameter \\#1 \\$items of method Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\),App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\>\\:\\:merge\\(\\) expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<\\(int\\|string\\), App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\>\\|iterable\\<\\(int\\|string\\), App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\>, array\\<App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\> given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
-			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, string\\|null given\\.$#"
-			count: 2
 			path: app/Nodifi/Lixi/Actions/AssociateLead.php
 
 		-

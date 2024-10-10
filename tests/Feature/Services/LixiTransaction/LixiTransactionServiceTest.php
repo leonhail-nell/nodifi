@@ -735,6 +735,49 @@ it('requires a valid company applicant is specified', function (callable $destru
     $this->assertDatabaseCount(Application::class, 0);
 })->with('missingCompanyApplicantLeadDetailsProvider');
 
+it('requires a valid trust applicant is specified', function (callable $destructor, string $errorKey) {
+    Storage::fake();
+    Event::fake(TriggeredService::class);
+
+    $actor = tap($this->resolveActor('admin'), function (User $actor) {
+        Passport::actingAs($actor);
+
+        $actor->groups()->create([
+            'name' => 'My Group',
+            'can_own_applications' => 1,
+        ]);
+
+        $actor->load('groups');
+    });
+
+    tap(User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+    $lixi = $destructor($this->fixture('lixi/package/mycrm-2521439-tnf-company'));
+
+    // No person or company applicants for trust applications
+    Arr::set($lixi, 'Package.Content.Application.CompanyApplicant', []);
+    Arr::set($lixi, 'Package.Content.Application.PersonApplicant', []);
+
+    $this
+        ->postJson(route('run-service', 'lixi-transaction'), [
+            'lixi' => $lixi,
+            'loans' => [
+            ],
+            'groups' => [
+                'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+            ],
+            'users' => [
+                'id' => $actor->getKey(),
+            ],
+        ])
+        ->assertJsonValidationErrors($errorKey);
+
+    $this->assertDatabaseCount('application_user', 0);
+    $this->assertDatabaseCount(Application::class, 0);
+})->with('missingTrustApplicantLeadDetailsProvider');
+
 it('correctly sets the part when application is company', function () {
     Storage::fake();
     Event::fake([
@@ -1177,6 +1220,60 @@ dataset('missingCompanyApplicantLeadDetailsProvider', function () {
             Arr::set($lixi, 'Package.Content.Application.CompanyApplicant.0.Contact.ContactPerson.@Surname', ' A ');
         }),
         'lixi.Package.Content.Application.CompanyApplicant',
+    ];
+});
+
+dataset('missingTrustApplicantLeadDetailsProvider', function () {
+    yield 'No applicants' => [
+        fn ($lixi) => tap($lixi, function (&$lixi) {
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant', []);
+        }),
+        'lixi.Package.Content.Application.Applicant',
+    ];
+
+    yield 'No trust contact' => [
+        fn ($lixi) => tap($lixi, function (&$lixi) {
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact', null);
+        }),
+        'lixi.Package.Content.Application.TrustApplicant',
+    ];
+
+    yield 'No trust contact person' => [
+        fn ($lixi) => tap($lixi, function (&$lixi) {
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.ContactPerson', null);
+        }),
+        'lixi.Package.Content.Application.TrustApplicant',
+    ];
+
+    yield 'No contact details' => [
+        fn ($lixi) => tap($lixi, function (&$lixi) {
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.Email', null);
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.OfficeMobile', null);
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.OfficePhone', null);
+        }),
+        'lixi.Package.Content.Application.TrustApplicant',
+    ];
+
+    yield 'Invalid person contact details' => [
+        fn ($lixi) => tap($lixi, function (&$lixi) {
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.Email', 'notanemail');
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.OfficeMobile', [
+                '@Number' => '088123456',
+            ]);
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.OfficePhone', [
+                '@Number' => '049876543',
+            ]);
+        }),
+        'lixi.Package.Content.Application.TrustApplicant',
+    ];
+
+    // 🌶️ but first and last name should each be at least two non-space characters
+    yield 'Invalid person name' => [
+        fn ($lixi) => tap($lixi, function (&$lixi) {
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.ContactPerson.@FirstName', ' A ');
+            Arr::set($lixi, 'Package.Content.Application.TrustApplicant.0.Contact.ContactPerson.@Surname', ' A ');
+        }),
+        'lixi.Package.Content.Application.TrustApplicant',
     ];
 });
 

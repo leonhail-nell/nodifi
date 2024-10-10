@@ -13,13 +13,14 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AssociateLead extends LixiAction
 {
-    private PersonApplicant|CompanyApplicant|null $applicant;
+    private PersonApplicant|CompanyApplicant|TrustApplicant|null $applicant;
 
     public function execute(): void
     {
@@ -36,10 +37,12 @@ class AssociateLead extends LixiAction
             return;
         }
 
-        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant|\App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant|null */
-        $this->applicant = collect($application->personApplicant ?: [])
-            ->merge($application->companyApplicant ?: [])
-            ->first();
+        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant|\App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant|\App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant|null */
+        $this->applicant = collect([
+            ...($application->personApplicant ?: []),
+            ...($application->companyApplicant ?: []),
+            ...($application->trustApplicant ?: []),
+        ])->flatten(1)->first();
 
         if ($this->leadDetailsMissing()) {
             // Given this is a Tick and Flick, if there is no applicant, there is nothing to store.
@@ -47,8 +50,9 @@ class AssociateLead extends LixiAction
 
             if (is_null($this->applicant)) {
                 throw ValidationException::withMessages([
-                    'lixi.Package.Content.Application.PersonApplicant' => 'The lixi.Package.Content.Application.PersonApplicant is required when lixi.Package.Content.Application.CompanyApplicant is missing.',
-                    'lixi.Package.Content.Application.CompanyApplicant' => 'The lixi.Package.Content.Application.CompanyApplicant is required when lixi.Package.Content.Application.PersonApplicant is missing.',
+                    'lixi.Package.Content.Application.PersonApplicant' => 'The lixi.Package.Content.Application.PersonApplicant is required when lixi.Package.Content.Application.CompanyApplicant and lixi.Package.Content.Application.TrustApplicant are missing.',
+                    'lixi.Package.Content.Application.CompanyApplicant' => 'The lixi.Package.Content.Application.CompanyApplicant is required when lixi.Package.Content.Application.PersonApplicant and lixi.Package.Content.Application.TrustApplicant are missing.',
+                    'lixi.Package.Content.Application.TrustApplicant' => 'The lixi.Package.Content.Application.TrustApplicant is required when lixi.Package.Content.Application.PersonApplicant lixi.Package.Content.Application.CompanyApplicant are missing.',
                 ]);
             }
 
@@ -91,7 +95,7 @@ class AssociateLead extends LixiAction
 
     protected function contactEmailMissing(): bool
     {
-        if (is_null($this->applicant->contactEmail())) {
+        if (is_null($this->applicant?->contactEmail())) {
             return true;
         }
 
@@ -100,7 +104,7 @@ class AssociateLead extends LixiAction
 
     protected function contactMobileMissing(): bool
     {
-        if (is_null($this->applicant->contactMobile())) {
+        if (is_null($this->applicant?->contactMobile())) {
             return true;
         }
 
@@ -118,7 +122,7 @@ class AssociateLead extends LixiAction
 
     protected function contactNameMissing(): bool
     {
-        if (blank($this->applicant->contactFirstName()) && blank($this->applicant->contactLastName())) {
+        if (blank($this->applicant?->contactFirstName()) && blank($this->applicant?->contactLastName())) {
             return true;
         }
 
@@ -135,14 +139,15 @@ class AssociateLead extends LixiAction
             $this->contactNameMissing() => true,
             $this->applicant instanceof PersonApplicant => $this->individualContactDetailsMissing(),
             $this->applicant instanceof CompanyApplicant => $this->companyContactDetailsMissing(),
+            $this->applicant instanceof TrustApplicant => $this->trustContactDetailsMissing(),
             default => false
         };
     }
 
     protected function applicantContactNameMissing(): bool
     {
-        return Str::of($this->applicant->contactFirstName())->squish()->append(
-            Str::of($this->applicant->contactLastName())->squish()
+        return Str::of($this->applicant?->contactFirstName() ?: '')->squish()->append(
+            Str::of($this->applicant?->contactLastName() ?: '')->squish()
         )->length() < 4;
     }
 
@@ -152,7 +157,7 @@ class AssociateLead extends LixiAction
             return $this->request->input('loans.application_type');
         }
 
-        if ($this->applicant->isBusiness()) {
+        if ($this->applicant?->isBusiness()) {
             return ApplicationType::commercialCompany()->value;
         }
 
@@ -166,8 +171,8 @@ class AssociateLead extends LixiAction
                 ? "{$comment->contextDescription}: {$comment->comment}"
                 : $comment->comment
             )
-            ->when($this->applicant->isBusiness(), fn (Collection $notes) => $notes->push(
-                "Business Application: {$this->applicant->businessName}"
+            ->when($this->applicant?->isBusiness(), fn (Collection $notes) => $notes->push(
+                "Business Application: {$this->applicant->businessName}" // @phpstan-ignore-line
             ))
             ->implode("\n");
     }
@@ -183,7 +188,7 @@ class AssociateLead extends LixiAction
 
     protected function isFinanceForBusinessPurposes(?ReferralHubLoanType $loanType): bool
     {
-        if ($this->applicant->isBusiness()) {
+        if ($this->applicant?->isBusiness()) {
             return true;
         }
 
@@ -194,14 +199,22 @@ class AssociateLead extends LixiAction
     {
         return $this->contactEmailMissing()
             && $this->contactMobileMissing()
-            && $this->phoneMissing($this->applicant->contactHome());
+            && $this->phoneMissing($this->applicant?->contactHome());
     }
 
     private function companyContactDetailsMissing(): bool
     {
         return $this->contactEmailMissing()
             && $this->contactMobileMissing()
-            && $this->phoneMissing($this->applicant->contactOffice())
-            && $this->phoneMissing($this->applicant->contactOther());
+            && $this->phoneMissing($this->applicant?->contactOffice())
+            && $this->phoneMissing($this->applicant?->contactOther());
+    }
+
+    private function trustContactDetailsMissing(): bool
+    {
+        return $this->contactEmailMissing()
+            && $this->contactMobileMissing()
+            && $this->phoneMissing($this->applicant?->contactOffice())
+            && $this->phoneMissing($this->applicant?->contactOther());
     }
 }
