@@ -24,6 +24,8 @@ export const useChangeApplicationType = () => {
       queryClient.resetQueries(['useRoleTree', application]);
       queryClient.resetQueries(['useGetPrimaryBorrower', application]);
       queryClient.resetQueries(['useExistingBusinesses', application]);
+      queryClient.resetQueries(['useExistingPeople', application]);
+      queryClient.resetQueries(['useIndividualDetails', application]);
     },
   });
 };

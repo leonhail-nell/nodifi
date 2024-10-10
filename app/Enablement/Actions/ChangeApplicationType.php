@@ -31,13 +31,6 @@ final readonly class ChangeApplicationType
         }
 
         throw_if(
-            is_null($primaryPerson) && filled($secondaryPerson),
-            ValidationException::withMessages([
-                'primaryPerson' => 'Primary applicant is required.',
-            ])
-        );
-
-        throw_if(
             filled($secondaryPerson) && is_null($secondaryPersonRole),
             ValidationException::withMessages([
                 'secondaryPersonRole' => 'Secondary person role is required.',
@@ -85,6 +78,9 @@ final readonly class ChangeApplicationType
             return;
         }
 
+        $primaryPerson = $primaryPerson ?: $application->people()->save(Person::make(['kind_id' => Kinds\Person::individual()]));
+        $secondaryPerson = $secondaryPerson ?: $application->people()->save(Person::make(['kind_id' => Kinds\Person::individual()]));
+
         if ($primaryPerson) {
             AddApplicationPart::make($application)
                 ->add($primaryPerson)
@@ -102,8 +98,6 @@ final readonly class ChangeApplicationType
 
     private function deleteApplicationStructure(
         Application $application,
-        ApplicantType $type,
-        LoanType $loanType,
     ): void {
         $application->parts()->delete();
     }

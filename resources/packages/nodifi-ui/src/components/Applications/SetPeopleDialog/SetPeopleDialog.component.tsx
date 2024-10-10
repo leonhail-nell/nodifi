@@ -5,7 +5,7 @@ import { SetPeopleSchemaType, setPeopleSchema } from '@/schemas';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AddOutlined, DeleteOutlineSharp } from '@mui/icons-material';
-import { Button, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
+import { Button, Divider, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
 import { t } from 'i18next';
 import { useCallback, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -21,19 +21,24 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
   const [showSecondaryPerson, setShowSecondaryPerson] = useState(false);
   const { data: peopleData, isSuccess } = useExistingPeople(application);
 
+  const CREATE_NEW = 'new';
+
   const methods = useForm<SetPeopleSchemaType>({
     resolver: zodResolver(setPeopleSchema),
     defaultValues: {
-      primaryPerson: '',
+      primaryPerson: null,
+      secondaryPerson: null,
+      secondaryPersonRole: null,
     },
     mode: 'onBlur',
     ...(isSuccess &&
       peopleData?.length > 0 && {
         values: {
-          primaryPerson: peopleData[0]?.id ?? '',
+          primaryPerson: peopleData[0]?.id,
         },
       }),
   });
+
   const {
     control,
     watch,
@@ -48,25 +53,35 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
   const [, close, isOpen] = useModal(Modal.SetPeopleDialog);
 
   const addSecondaryPerson = useCallback(() => {
-    setValue('secondaryPerson', peopleData?.find((person) => person.id !== primaryPersonValue)?.id ?? '');
+    setValue('secondaryPerson', peopleData?.find((person) => person.id !== primaryPersonValue)?.id ?? null);
     setValue('secondaryPersonRole', NodifiEnumKindsPart.Applicant);
     setShowSecondaryPerson(true);
   }, [setShowSecondaryPerson, peopleData, setValue, primaryPersonValue]);
 
   const removeSecondaryPerson = useCallback(() => {
-    setValue('secondaryPerson', undefined);
+    setValue('secondaryPerson', null);
     setValue('secondaryPersonRole', undefined);
     setShowSecondaryPerson(false);
   }, [setShowSecondaryPerson, setValue]);
 
   const handleSavePeople = useCallback(() => {
-    handleSubmit(onSubmit)();
+    handleSubmit(
+      (data) => {
+        onSubmit({
+          primaryPerson: data.primaryPerson === CREATE_NEW ? null : data.primaryPerson,
+          secondaryPerson: data.secondaryPerson === CREATE_NEW ? null : data.secondaryPerson,
+          secondaryPersonRole: data.secondaryPersonRole,
+        });
+      },
+      (error) => console.warn('Form Error: ', error)
+    )();
+
     close();
   }, [handleSubmit, onSubmit, close]);
 
   const showAddPersonButton = useMemo(
-    () => !isForBusinessUse && peopleData && peopleData?.length > 1 && !showSecondaryPerson,
-    [peopleData, showSecondaryPerson, isForBusinessUse]
+    () => !isForBusinessUse && !showSecondaryPerson,
+    [showSecondaryPerson, isForBusinessUse]
   );
 
   const handleCancel = useCallback(() => {
@@ -83,8 +98,6 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
         buttonProps: {
           variant: 'contained',
           color: 'primary',
-          loading: false,
-          disabled: false,
         },
       }}
       secondaryAction={{
@@ -128,6 +141,8 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
                       {person.name}
                     </MenuItem>
                   ))}
+                  <Divider />
+                  <MenuItem value={CREATE_NEW}>Create New Person</MenuItem>
                 </Select>
               )}
             />
@@ -162,6 +177,8 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
                         {person.name}
                       </MenuItem>
                     ))}
+                    <Divider />
+                    <MenuItem value={CREATE_NEW}>Create New Person</MenuItem>
                   </Select>
                 )}
               />
