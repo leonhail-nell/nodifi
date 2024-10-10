@@ -35,6 +35,7 @@ export const QuoteResults = ({
   onProceedToApplication,
   results,
   onChange,
+  onClickResult,
   isSaved = false,
   isLoading = false,
   isApplicationQuote = false,
@@ -256,7 +257,8 @@ export const QuoteResults = ({
                 ...row,
                 paymentTerms: getValues('loanRequirements.paymentTerms'),
               });
-              openBasicTerms();
+              !isApplicationQuote && openBasicTerms();
+              onClickResult?.(row);
             }}
           />
         </Box>

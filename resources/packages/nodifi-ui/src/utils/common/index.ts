@@ -24,6 +24,7 @@ export * from './getServerError';
 export * from './getTradeValues';
 export * from './isFile';
 export * from './isKeywordPresent';
+export * from './isLender';
 export * from './isNonFutureDate';
 export * from './isNull';
 export * from './isNumber';

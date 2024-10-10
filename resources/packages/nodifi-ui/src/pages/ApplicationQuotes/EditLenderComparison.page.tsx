@@ -1,5 +1,6 @@
 import {
   ApplicationQuotePreferencesAndPriorities,
+  ApplicationQuoteSetPreferencesDrawer,
   DeleteDialog,
   GenerateQuotePdfDrawerProps,
   NavigationBack,
@@ -10,10 +11,12 @@ import {
   PageLoader,
   PageTitle,
   QuoteResults,
+  QuoteResultsTableData,
 } from '@/components';
 import { BrokerageMethods, Modal } from '@/constants';
 import {
   useApplicationQuote,
+  useCurrentUser,
   useDeleteApplicationQuote,
   useEditQuote,
   useGenerateQuotePdf,
@@ -23,7 +26,8 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
-import { getServerError, transformQuoteForMutation } from '@/utils';
+import { TypeOfEnumsLenderSlug } from '@/types/enums';
+import { getServerError, isLender, transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete, Description, ErrorOutline } from '@mui/icons-material';
 import { Alert, AlertTitle, Box, Stack, TextField, Typography } from '@mui/material';
@@ -33,6 +37,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditLenderComparison = () => {
   const { application, quote: id } = useParams();
+  const { data: currentUser } = useCurrentUser();
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(application, id, {
     useErrorBoundary: true,
   });
@@ -49,6 +54,7 @@ export const EditLenderComparison = () => {
   const { mutate: deleteApplicationQuote, isLoading: isDeletingApplicationQuote } = useDeleteApplicationQuote();
   const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
   const [openPdfModal] = useModal(Modal.QuoteResultsGenerateQuotePdf);
+  const [openPreferencesModal] = useModal(Modal.ApplicationQuotePreferencesDrawer);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const [error, setError] = useState('');
@@ -58,6 +64,7 @@ export const EditLenderComparison = () => {
     isFetching: isLoadingStatelessQuote,
     error: statelessQuoteError,
   } = useRunQuote(formState);
+  const [lender, setLender] = useState<TypeOfEnumsLenderSlug>();
 
   useEffect(() => {
     setError(getServerError(statelessQuoteError));
@@ -241,6 +248,23 @@ export const EditLenderComparison = () => {
     [setFormState]
   );
 
+  const handleClickRowResult = useCallback(
+    (row: QuoteResultsTableData) => {
+      if (!isLender(row.lender)) {
+        addNotification({
+          severity: 'error',
+          description: 'This lender is not supported.',
+        });
+
+        return;
+      }
+
+      setLender(row.lender);
+      openPreferencesModal();
+    },
+    [addNotification, openPreferencesModal, setLender]
+  );
+
   if (!isSuccess || !isApplicationQuoteSuccess) {
     return <PageLoader isLoading={true} />;
   }
@@ -289,6 +313,7 @@ export const EditLenderComparison = () => {
               isLoading={isLoadingQuote || isLoadingStatelessQuote}
               isForBusiness={quote.type === 'business'}
               onChange={handleChange}
+              onClickResult={handleClickRowResult}
               generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
               saveQuoteDrawerProps={{ onSave: () => {} }}
               saveAsQuoteDrawerProps={{ onSave: () => {} }}
@@ -330,6 +355,10 @@ export const EditLenderComparison = () => {
         onDelete={handleDelete}
         onClose={() => closeDeleteModal()}
         onCancel={() => closeDeleteModal()}
+      />
+      <ApplicationQuoteSetPreferencesDrawer
+        lender={lender}
+        preferenceFor={currentUser?.user.userSettings.bid ? 'bid' : 'cpdd'}
       />
     </PageContainer>
   );

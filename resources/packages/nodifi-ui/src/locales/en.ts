@@ -1,4 +1,5 @@
 import {
+  EnablementQuotesEnumsClientRecommendationReason,
   NodifiEnumApplicantType,
   NodifiEnumKindsAsset,
   NodifiEnumKindsExpense,
@@ -260,5 +261,11 @@ export default {
     OtherExpenses: 'Other Expenses',
     RentAndBoard: 'Rent / Board',
     Living: 'Living',
+  },
+  recommendationReason: {
+    [EnablementQuotesEnumsClientRecommendationReason.ClientBestInterest]:
+      'The product is in the best interests of the client',
+    [EnablementQuotesEnumsClientRecommendationReason.ClientRequested]: 'The client specifically requested this product',
+    [EnablementQuotesEnumsClientRecommendationReason.Other]: 'Other',
   },
 } as const;

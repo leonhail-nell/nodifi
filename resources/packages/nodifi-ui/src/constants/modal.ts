@@ -1,4 +1,5 @@
 export const Modal = {
+  ApplicationQuotePreferencesDrawer: 'application-quote-preferences-drawer',
   VehicleSpecificationDrawer: 'vehicle-specification-drawer',
   DeleteDialog: 'delete-dialog',
   EditAccommodationExpenses: 'edit-accommodation-expenses-drawer',
