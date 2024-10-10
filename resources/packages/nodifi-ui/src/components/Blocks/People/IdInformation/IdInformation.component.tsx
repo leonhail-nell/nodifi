@@ -1,18 +1,33 @@
 import {
   DriversLicenceIdInformation,
   IdInformationProps,
+  IdInformationState,
   MedicareIdInformation,
   PassportIdInformation,
   ProofOfAgeIdInformation,
 } from '@/components';
-import { IdInformationSchemaType } from '@/schemas';
+import { EditPersonDetailsSchemaType, IdInformationSchemaType } from '@/schemas';
 import { Checkbox, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
+import { useCallback } from 'react';
+import { useFormContext } from 'react-hook-form';
 
 export type IdInformation = {
   idInformation: IdInformationSchemaType;
 };
 
 export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
+  const { setValue, getValues } = useFormContext<EditPersonDetailsSchemaType>();
+
+  const handleChange = useCallback(
+    (data: IdInformationState) => {
+      setValue('idInformation.proofOfAge.number', `${getValues('idInformation.proofOfAge.number')} `, {
+        shouldDirty: true,
+      });
+      stateSetter(data);
+    },
+    [stateSetter, getValues, setValue]
+  );
+
   return (
     <>
       <Stack spacing={2} marginBottom={1}>
@@ -24,7 +39,7 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
               <Checkbox
                 checked={state.driversLicence}
                 onChange={(e) => {
-                  stateSetter({ ...state, driversLicence: e.target.checked });
+                  handleChange({ ...state, driversLicence: e.target.checked });
                 }}
                 name="driversLicence"
               />
@@ -36,7 +51,7 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
               <Checkbox
                 checked={state.medicare}
                 onChange={(e) => {
-                  stateSetter({ ...state, medicare: e.target.checked });
+                  handleChange({ ...state, medicare: e.target.checked });
                 }}
                 name="medicare"
               />
@@ -48,7 +63,7 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
               <Checkbox
                 checked={state.passport}
                 onChange={(e) => {
-                  stateSetter({ ...state, passport: e.target.checked });
+                  handleChange({ ...state, passport: e.target.checked });
                 }}
                 name="passport"
               />
@@ -60,7 +75,7 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
               <Checkbox
                 checked={state.proofOfAge}
                 onChange={(e) => {
-                  stateSetter({ ...state, proofOfAge: e.target.checked });
+                  handleChange({ ...state, proofOfAge: e.target.checked });
                 }}
                 name="proofOfAge"
               />
