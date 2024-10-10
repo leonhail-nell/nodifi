@@ -51,3 +51,15 @@ variable "onepassword_operator_token" {
   description = "The token 1Password Connect server access"
   sensitive   = true
 }
+
+variable "metabase_database_host" {
+  type        = string
+  description = "The database host for the metabase application database"
+  default     = ""
+}
+
+variable "metabase_database_name" {
+  type        = string
+  description = "The database name for the metabase application database"
+  default     = ""
+}

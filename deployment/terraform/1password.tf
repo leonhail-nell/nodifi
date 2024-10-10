@@ -21,7 +21,7 @@ resource "helm_release" "onepassword_operator" {
   }
 
   set {
-    name = "operator.pollingInterval"
+    name  = "operator.pollingInterval"
     value = "120"
   }
 }
