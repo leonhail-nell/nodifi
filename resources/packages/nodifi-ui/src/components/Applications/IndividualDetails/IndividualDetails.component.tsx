@@ -18,7 +18,7 @@ export const IndividualDetails = ({ application, applicationType }: IndividualDe
   }
 
   return (
-    <Stack height={!applicantsData ? 100 : 'auto'} divider={<Divider />}>
+    <Stack divider={<Divider />}>
       {applicantsData?.map((person, index) => (
         <Stack direction={'row'} flexWrap="wrap" justifyContent={'space-between'} my={1} key={`applicant-${index}`}>
           <Stack direction={'row'} alignItems={'center'} justifyContent={'start'} spacing={2}>

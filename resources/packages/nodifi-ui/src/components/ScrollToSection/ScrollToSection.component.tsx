@@ -1,0 +1,48 @@
+import { Stack } from '@mui/material';
+import { ReactElement, useEffect, useRef, useState } from 'react';
+import { ScrollToSectionDefaults, Section } from './ScrollToSection.types';
+
+interface ScrollToSectionProps {
+  sections: Section[];
+  renderContent: (
+    props: {
+      refs: Record<string, HTMLElement | null>;
+    } & ScrollToSectionDefaults
+  ) => ReactElement;
+}
+
+export const ScrollToSection = ({ sections, renderContent }: ScrollToSectionProps) => {
+  const refs = useRef<Record<string, HTMLElement | null>>({});
+  const [currentSection, setCurrentSection] = useState<string | null>(sections[0]?.id || null);
+
+  useEffect(() => {
+    if (!refs.current) return;
+
+    sections.map((section) => {
+      if (!refs.current?.[section.id]) {
+        refs.current[section.id] = null;
+      }
+
+      if (section.children?.length && section.children?.length > 0) {
+        section.children?.map((child) => {
+          if (!refs.current?.[child.id]) {
+            refs.current[child.id] = null;
+          }
+        });
+      }
+    });
+  }, [sections]);
+
+  const handleScrollToSection = (index: string) => {
+    if (refs?.current?.[index]) {
+      refs.current?.[index]?.scrollIntoView({ behavior: 'smooth' });
+      setCurrentSection(index);
+    }
+  };
+
+  return (
+    <Stack direction={'row'} spacing={4} sx={{ overflow: 'auto' }}>
+      {renderContent({ refs: refs.current, currentSection, handleScrollToSection })}
+    </Stack>
+  );
+};

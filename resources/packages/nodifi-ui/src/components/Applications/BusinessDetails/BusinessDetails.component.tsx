@@ -1,4 +1,4 @@
-import { KeyValue, LayoutGrid, LayoutGridItem, SectionHeader } from '@/components';
+import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 import { Stack } from '@mui/material';
 import { BusinessPartTable } from './BusinessPartTable.component';
 
@@ -10,8 +10,6 @@ interface BusinessDetailsProps {
 export const BusinessDetails = ({ children, details }: BusinessDetailsProps) => {
   return (
     <Stack spacing={2}>
-      <SectionHeader title={'Details'} />
-
       <LayoutGrid breakPoints={{ xs: 12, sm: 4, md: 3 }} spacing={2}>
         <KeyValue keyText={'ABN'} valueText={details.abn} />
 

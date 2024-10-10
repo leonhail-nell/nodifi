@@ -1,4 +1,4 @@
-import { KeyValue, LayoutGrid, SectionHeader } from '@/components';
+import { KeyValue, LayoutGrid } from '@/components';
 import { Stack } from '@mui/material';
 
 interface BusinessFinancialsProps {
@@ -10,8 +10,6 @@ export const BusinessFinancials = ({ income }: BusinessFinancialsProps) => {
 
   return (
     <Stack spacing={2}>
-      <SectionHeader title={'Financials'} />
-
       <LayoutGrid breakPoints={{ xs: 12, sm: 4, md: 3 }} spacing={2}>
         <KeyValue keyText={'Income Verification Method'} valueText={incomeVerificationMethod} />
 

@@ -1,4 +1,4 @@
-import { ApplicationHeader, IndividualDetails, PageContainer, PageContent, PageHeader, PageLoader } from '@/components';
+import { ApplicationHeader, IndividualDetails, PageContainer, PageHeader, PageLoader } from '@/components';
 import { enablementPages } from '@/constants';
 import { useApplication, useRouteMatch } from '@/hooks';
 import { getApplicationType } from '@/utils';
@@ -59,9 +59,7 @@ export const ApplicationLayout = (): ReactElement => {
         </Tabs>
       </Stack>
 
-      <PageContent>
-        <Outlet />
-      </PageContent>
+      <Outlet />
     </PageContainer>
   );
 };

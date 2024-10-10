@@ -18,6 +18,7 @@ export * from './Quotes';
 export * from './References';
 export * from './ReferralHubs';
 export * from './Scenarios';
+export * from './ScrollToSection';
 export * from './ServiceabilityCalculator';
 export * from './SimpleKYC';
 export * from './SmsWidget';
