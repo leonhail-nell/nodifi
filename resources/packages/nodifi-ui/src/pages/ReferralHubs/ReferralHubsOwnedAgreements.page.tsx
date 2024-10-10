@@ -60,7 +60,7 @@ export const ReferralHubsOwnedAgreements = () => {
       <PageHeader>
         <NavigationBack
           label="Back"
-          buttonProps={{ onClick: () => navigate(-1) }}
+          buttonProps={{ onClick: () => navigate('../../system-management') }}
           hide={!isContext(NodifiIntegrations.salesforce)}
         />
         <PageTitle title={`Referral Agreements`} />
