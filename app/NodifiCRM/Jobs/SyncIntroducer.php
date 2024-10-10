@@ -12,6 +12,8 @@ use RuntimeException;
 
 class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
 {
+    public $queue = 'nodificrm';
+
     public function __construct(public User $introducer, public User $owner) {}
 
     public function handle(Client $salesforce): void

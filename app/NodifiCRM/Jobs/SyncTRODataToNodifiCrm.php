@@ -19,6 +19,8 @@ use Throwable;
 
 class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
+    public $queue = 'nodificrm';
+
     public function __construct(public Application $application) {}
 
     public function handle(Client $salesforce): void

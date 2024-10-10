@@ -16,6 +16,8 @@ use Omniphx\Forrest\Client;
 
 class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
+    public $queue = 'nodificrm';
+
     public function __construct(public Lead $lead) {}
 
     public function handle(Client $salesforce): void

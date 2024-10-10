@@ -13,6 +13,8 @@ use Omniphx\Forrest\Exceptions\SalesforceException;
 
 class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
+    public $queue = 'nodificrm';
+
     public function __construct(public Application $application) {}
 
     public function handle(Client $salesforce): void

@@ -23,6 +23,7 @@ nodifi:
   # the number of instances of `nodifi-data` pods to run
   replicas: 1
   queueWorkers: 1
+  nodificrmQueueWorkers: 1
   scheduleWorkers: 1
 
   tenants:

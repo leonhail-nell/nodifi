@@ -38,6 +38,18 @@ app.kubernetes.io/part-of: {{ .Chart.Name }}
 {{- end }}
 
 {{/*
+Common labels for `queue-worker-nodificrm`
+*/}}
+{{- define "queue-worker-nodificrm.labels" -}}
+helm.sh/chart: {{ .Chart.Name }}
+{{ include "queue-worker-nodificrm.selectorLabels" . | trim }}
+app.kubernetes.io/version: {{ .Values.tag | squote }}
+app.kubernetes.io/component: queue
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+app.kubernetes.io/part-of: {{ .Chart.Name }}
+{{- end }}
+
+{{/*
 Selector labels for `schedule-worker`
 */}}
 {{- define "schedule-worker.selectorLabels" -}}
@@ -63,6 +75,14 @@ Selector labels for `queue-worker`
 {{- define "queue-worker.selectorLabels" -}}
 app.kubernetes.io/name: queue-worker
 app.kubernetes.io/instance: queue-worker
+{{- end }}
+
+{{/*
+Selector labels for `queue-worker-nodificrm`
+*/}}
+{{- define "queue-worker-nodificrm.selectorLabels" -}}
+app.kubernetes.io/name: queue-worker-nodificrm
+app.kubernetes.io/instance: queue-worker-nodificrm
 {{- end }}
 
 {{/*
