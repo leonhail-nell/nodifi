@@ -37,6 +37,7 @@ use App\Calculators\StructuredPayments\Controllers\CreateOrUpdateStructuredPayme
 use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentPeriodsController;
 use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentsController;
+use App\Calculators\StructuredPayments\Controllers\UpdateLoanFromLoanCalculatorController;
 use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
@@ -149,6 +150,9 @@ Route::middleware([
                 Route::get('/templates', GetTemplatesController::class)->name('templates');
                 Route::post('/send', SendSmsMessageController::class)->name('send');
             });
+
+            Route::post('{application:guid}/structured-payments/populate-loan', UpdateLoanFromLoanCalculatorController::class)
+                ->name('structured-payments.populate-loan');
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('commercial-asset')->name('commercial-asset.')->group(function () {

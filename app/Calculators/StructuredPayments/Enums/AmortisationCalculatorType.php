@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments\Enums;
 
+use App\Nodifi\Enum\Values\LoanType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -33,6 +34,18 @@ enum AmortisationCalculatorType: string
             self::LeaseNovatedLease => 'Lease / Novated Lease',
             self::RentalOperatingLease => 'Rental Operating Lease',
             self::InsurancePremiumFunding => 'Insurance Premuim Funding',
+        };
+    }
+
+    public function toLoanType(): LoanType
+    {
+        return match ($this) {
+            self::ChattelMortgageSSA,
+            self::ConsumerLoan,
+            self::RentalOperatingLease => LoanType::assetFinance(),
+            self::PersonalLoan,
+            self::InsurancePremiumFunding => LoanType::unsecured(),
+            self::LeaseNovatedLease => LoanType::novatedLease(),
         };
     }
 }

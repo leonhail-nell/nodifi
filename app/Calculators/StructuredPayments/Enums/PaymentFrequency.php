@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments\Enums;
 
+use App\Nodifi\Enum\Values;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Carbon\CarbonInterval;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -72,6 +73,19 @@ enum PaymentFrequency: string
             self::HalfYearly => CarbonInterval::months(6),
             self::Annual => CarbonInterval::year(),
             self::Structured => CarbonInterval::month(),
+        };
+    }
+
+    public function toFrequencyValue(): Values\Frequency
+    {
+        return match ($this) {
+            self::Weekly => Values\Frequency::weekly(),
+            self::Fortnightly => Values\Frequency::fortnightly(),
+            self::Monthly => Values\Frequency::monthly(),
+            self::Quarterly => Values\Frequency::quarterly(),
+            self::HalfYearly => Values\Frequency::halfYearly(),
+            self::Annual => Values\Frequency::annual(),
+            self::Structured => Values\Frequency::monthly(),
         };
     }
 }

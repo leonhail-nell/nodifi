@@ -17,7 +17,7 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\putJson;
 
 uses(TenantedTestCase::class)
-    ->group('Calculators');
+    ->group('Calculators', 'AmortisationCalculator');
 
 describe('Create structured payments calculator', function () {
     it('authorises creating a calculator for an application', function () {
@@ -85,7 +85,7 @@ describe('Create structured payments calculator', function () {
                 'structuredPayments' => [],
             ],
         ])
-            ->assertCreated()
+            ->assertOk()
             ->tap(
                 fn (TestResponse $response) => $response
                     ->assertJsonStructure(CalculatorData::structure())
@@ -147,7 +147,7 @@ describe('Create structured payments calculator', function () {
                 'structuredPayments' => [],
             ],
         ])
-            ->assertCreated();
+            ->assertOk();
 
         Queue::assertPushed(SyncTRODataToNodifiCrm::class);
     });
