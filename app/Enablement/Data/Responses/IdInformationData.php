@@ -25,10 +25,10 @@ class IdInformationData extends Data
     public static function fromPerson(Person $person): self
     {
         return new self(
-            driversLicence: $person->hasDriversLicence() ? DriversLicenceData::fromPerson($person) : null,
-            medicare: $person->hasMedicare() ? MedicareData::fromPerson($person) : null,
-            passport: $person->hasPassport() ? PassportData::fromPerson($person) : null,
-            proofOfAge: $person->hasProofOfAge() ? ProofOfAgeData::fromPerson($person) : null
+            driversLicence: $person->isDriversLicencePopulated() ? DriversLicenceData::fromPerson($person) : null,
+            medicare: $person->isMedicarePopulated() ? MedicareData::fromPerson($person) : null,
+            passport: $person->isPassportPopulated() ? PassportData::fromPerson($person) : null,
+            proofOfAge: $person->isProofOfAgePopulated() ? ProofOfAgeData::fromPerson($person) : null
         );
     }
 }

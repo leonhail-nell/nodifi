@@ -32,6 +32,9 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
       queryClient.resetQueries({ queryKey: ['usePerson'] });
       queryClient.invalidateQueries({ queryKey: ['useApplicationApplicants', data.applicationGuid] });
       queryClient.invalidateQueries({ queryKey: ['useApplicants', data.applicationGuid] });
+      queryClient.resetQueries({ queryKey: ['useGetPrivacyAndCreditGuideRecipients', data.applicationGuid] });
+      queryClient.resetQueries({ queryKey: ['useIndividualDetails', data.applicationGuid] });
+      queryClient.resetQueries({ queryKey: ['useApplicationDetails', data.applicationGuid] });
       onSuccess?.();
     },
     onError: () => onError?.(),

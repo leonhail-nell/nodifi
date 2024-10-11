@@ -53,8 +53,9 @@ export const AddressHistoryDetails = ({ addressHistory }: AddressDetailsProps) =
           </TableBody>
           <TableFooter>
             <TableRow>
-              <TableCell colSpan={4} />
-              <TableCell>Total: {totalOccupancyTime}</TableCell>
+              <TableCell colSpan={3} />
+              <TableCell sx={{ textAlign: 'right' }}>Total: </TableCell>
+              <TableCell>{totalOccupancyTime}</TableCell>
             </TableRow>
           </TableFooter>
         </Table>

@@ -72,7 +72,7 @@ export const IndividualBusinessDetails = ({
             </Stack>
 
             <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'hidden' }}>
-              <Stack ref={(el) => (refs['details'] = el)}>
+              <Stack spacing={2} ref={(el) => (refs['details'] = el)}>
                 <SectionHeader title={'Details'} />
 
                 <BusinessDetails
@@ -81,7 +81,7 @@ export const IndividualBusinessDetails = ({
                 />
               </Stack>
 
-              <Stack ref={(el) => (refs['financials'] = el)}>
+              <Stack spacing={2} ref={(el) => (refs['financials'] = el)}>
                 <SectionHeader title={'Financials'} />
 
                 <BusinessFinancials income={individualBusinessData!.businessIncome} />

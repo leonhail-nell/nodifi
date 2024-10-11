@@ -72,7 +72,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
             </Stack>
 
             <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'hidden' }}>
-              <Stack ref={(el) => (refs['details'] = el)}>
+              <Stack spacing={2} ref={(el) => (refs['details'] = el)}>
                 <SectionHeader title={'Details'} />
 
                 <PersonalDetails person={individualPersonData!.personDetails} />
@@ -97,7 +97,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
                 </Stack>
               </Stack>
 
-              <Stack ref={(el) => (refs['generalExpenses'] = el)}>
+              <Stack spacing={2} ref={(el) => (refs['generalExpenses'] = el)}>
                 <SectionHeader title={'General Expenses'} />
 
                 <Stack spacing={2}>
@@ -110,7 +110,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
                 </Stack>
               </Stack>
 
-              <Stack ref={(el) => (refs['assetsLiabilities'] = el)}>
+              <Stack spacing={2} ref={(el) => (refs['assetsLiabilities'] = el)}>
                 <SectionHeader title={'Assets & Liabilities'} />
 
                 <AssetsAndLiabilitiesTable

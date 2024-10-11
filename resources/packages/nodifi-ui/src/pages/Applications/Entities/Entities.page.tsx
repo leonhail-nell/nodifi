@@ -5,7 +5,7 @@ import { ReactFlowProvider } from 'reactflow';
 
 export const Entities = () => {
   const { application } = useParams();
-  const { data: roleTree, isLoading } = useReadOnlyRoleTree(application, { useErrorBoundary: true });
+  const { data: roleTree, isLoading } = useReadOnlyRoleTree(application);
 
   if (isLoading) {
     return <PageLoader isLoading />;

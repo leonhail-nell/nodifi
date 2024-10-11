@@ -18047,22 +18047,22 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, App\\\\Nodifi\\\\Enum\\\\Values\\\\MedicareColourOfCard\\|null given\\.$#"
-			count: 1
+			count: 2
 			path: app/Models/Application/Person.php
 
 		-
 			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, Carbon\\\\CarbonImmutable\\|null given\\.$#"
-			count: 3
+			count: 6
 			path: app/Models/Application/Person.php
 
 		-
 			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, int\\|null given\\.$#"
-			count: 1
+			count: 2
 			path: app/Models/Application/Person.php
 
 		-
 			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, string\\|null given\\.$#"
-			count: 6
+			count: 11
 			path: app/Models/Application/Person.php
 
 		-

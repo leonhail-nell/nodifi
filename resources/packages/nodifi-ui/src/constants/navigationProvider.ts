@@ -1,6 +1,6 @@
 import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 
-export const ApplicationTypePathname = (applicationType: TypeOfNodifiEnumValuesApplicationType) => {
+export const ApplicationTypePathname = (applicationType?: TypeOfNodifiEnumValuesApplicationType | null) => {
   switch (applicationType) {
     case NodifiEnumValuesApplicationType.CommercialCompany:
     case NodifiEnumValuesApplicationType.CommercialPartnership:

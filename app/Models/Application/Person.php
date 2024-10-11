@@ -542,6 +542,35 @@ class Person extends Model implements FamResource, Nameable
             && filled($this->proof_of_age_card_state);
     }
 
+    public function isDriversLicencePopulated(): bool
+    {
+        return Str::of($this->drivers_licence_state)->isNotEmpty()
+            || Str::of($this->drivers_licence_expiry)->isNotEmpty()
+            || Str::of($this->drivers_licence_number)->isNotEmpty()
+            || Str::of($this->drivers_licence_card_number)->isNotEmpty();
+    }
+
+    public function isMedicarePopulated(): bool
+    {
+        return Str::of($this->medicare_number)->isNotEmpty()
+            || Str::of($this->medicare_expiry)->isNotEmpty()
+            || Str::of($this->medicare_colour_of_card)->isNotEmpty()
+            || Str::of($this->medicare_position_on_card)->isNotEmpty();
+    }
+
+    public function isPassportPopulated(): bool
+    {
+        return Str::of($this->passport_expiry)->isNotEmpty()
+            || Str::of($this->passport_number)->isNotEmpty()
+            || Str::of((string) $this->passport_country_of_issue)->isNotEmpty();
+    }
+
+    public function isProofOfAgePopulated(): bool
+    {
+        return filled($this->proof_of_age_card_number)
+            || filled($this->proof_of_age_card_state);
+    }
+
     public function currentIncome(?Kinds\Income $kind = null): ?Income
     {
         return $this
