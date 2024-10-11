@@ -44,7 +44,7 @@ final class ServicingDetailsData extends Data
 
         return new self(
             commitment: Money::makeWhen($application->loan?->actual_monthly_payments),
-            incomes: MonthlyIncomeData::collection($people),
+            incomes: MonthlyIncomeData::collection($people->values()),
             totalExpenses: TotalExpensesData::from($expenses)
         );
     }

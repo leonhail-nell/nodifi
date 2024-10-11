@@ -28,7 +28,7 @@ final class ApplicationData extends Data
     {
         return new self(
             id: $application->id,
-            applicants: $application->people->filter->isApplicant()->map(ApplicantData::fromPerson(...))->all(),
+            applicants: $application->people->filter->isApplicant()->map(ApplicantData::fromPerson(...))->values()->all(),
             generalExpenses: GeneralExpenseData::fromApplication($application),
             assetsLiabilities: IndexData::fromApplication($application),
             references: $application->references->map(ReferenceData::fromReference(...))->all(),
