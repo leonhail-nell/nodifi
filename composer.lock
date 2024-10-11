@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "55138ef0b0a25c53c3cccec1814ad54c",
+    "content-hash": "ec045647c5ee213a25ef5a5a95be4ec9",
     "packages": [
         {
             "name": "amphp/amp",
@@ -4080,6 +4080,66 @@
                 }
             ],
             "time": "2023-10-27T10:59:02+00:00"
+        },
+        {
+            "name": "kaiserkiwi/nova-queue-management",
+            "version": "1.2.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/kaiserkiwi/nova-queue-management.git",
+                "reference": "4fc2f6a831ba95118d31b8743d80a77a786e50ef"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/kaiserkiwi/nova-queue-management/zipball/4fc2f6a831ba95118d31b8743d80a77a786e50ef",
+                "reference": "4fc2f6a831ba95118d31b8743d80a77a786e50ef",
+                "shasum": ""
+            },
+            "require": {
+                "laravel/nova": "^4.0",
+                "php": "^8.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Kaiserkiwi\\NovaQueueManagement\\ServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Kaiserkiwi\\NovaQueueManagement\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Marco Kaiser",
+                    "email": "marco@kaiser.kiwi"
+                },
+                {
+                    "name": "Dmitry Kadochnikov",
+                    "email": "iqmass@gmail.com"
+                }
+            ],
+            "description": "Queues resource for Laravel Nova. Based on the abandoned package by den1n.",
+            "homepage": "https://github.com/kaiserkiwi/nova-queue-management",
+            "keywords": [
+                "jobs",
+                "kaiserkiwi",
+                "laravel",
+                "nova",
+                "queues"
+            ],
+            "support": {
+                "issues": "https://github.com/kaiserkiwi/nova-queue-management/issues",
+                "source": "https://github.com/kaiserkiwi/nova-queue-management/tree/1.2.1"
+            },
+            "time": "2024-03-21T14:26:49+00:00"
         },
         {
             "name": "kelunik/certificate",

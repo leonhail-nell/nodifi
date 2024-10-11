@@ -15,6 +15,8 @@ use App\Nova\Resources\Tenant\ReferralHubAgreementTerms;
 use App\Nova\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
+use Kaiserkiwi\NovaQueueManagement\Resources\FailedJob;
+use Kaiserkiwi\NovaQueueManagement\Resources\Job;
 use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
 use Laravel\Nova\Nova;
@@ -47,6 +49,12 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::make(config('nova-two-factor.menu_text'))
                     ->path('/nova-two-factor')
                     ->icon(config('nova-two-factor.menu_icon')),
+
+                MenuSection::make('Queues', [
+                    MenuItem::resource(Job::class),
+                    MenuItem::resource(FailedJob::class),
+                ])
+                    ->icon('chip'),
             ];
 
             $tenant = [
@@ -86,6 +94,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
         return collect()
             ->unless(tenancy()->initialized, fn (Collection $tools) => $tools->merge([
                 new NovaTwoFactor(),
+                new \Kaiserkiwi\NovaQueueManagement\Tool(),
             ]))
             ->all();
     }
