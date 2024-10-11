@@ -17331,11 +17331,6 @@ parameters:
 			path: app/Models/Application/Application.php
 
 		-
-			message: "#^Cannot access property \\$bid on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 2
-			path: app/Models/Application/Application.php
-
-		-
 			message: "#^Cannot access property \\$flow on App\\\\Models\\\\Flex\\\\FlowStatus\\|null\\.$#"
 			count: 1
 			path: app/Models/Application/Application.php

@@ -1,0 +1,143 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enablement\Data\Responses\CpddDetailsData;
+use App\Enablement\Http\Controllers\GetCpddDetailsController;
+use App\Enums\CreditProposalDisclosureStatus;
+use App\Enums\LenderSlug;
+use App\Enums\YesNo;
+use App\Models\Application\Application;
+use App\Models\Application\CreditProposalDisclosure;
+use App\Models\Application\Lender;
+use Laravel\Passport\Passport;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\assertDatabaseCount;
+use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\getJson;
+
+uses(TenantedTestCase::class);
+
+describe(GetCpddDetailsController::class, function () {
+    it('authorises the endpoint', function () {
+        $application = Application::factory()
+            ->targetLender()
+            ->consumerIndividual()
+            ->owned($this->resolveActor('user'))
+            ->create();
+
+        getJson(route('api.v2.applications.enablement.cpdd.index', [
+            'application' => $application->guid,
+        ]))
+            ->assertUnauthorized();
+    });
+
+    it('creates CPDD if one does not exist and gets details', function () {
+        $actor = $this->resolveActor('user');
+
+        $actor->userSetting()->update([
+            'bid' => 0,
+        ]);
+
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::No,
+            ])
+            ->consumerIndividual()
+            ->owned($this->resolveActor('user'))
+            ->create();
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.cpdd.index', [
+            'application' => $application->guid,
+        ]))
+            ->assertJsonStructure([
+                'primaryLender' => [
+                    'lender',
+                    'otherLenderName',
+                    'requiredAmount' => [
+                        'value',
+                        'currency',
+                    ],
+                    'totalAmountFinanced' => [
+                        'value',
+                        'currency',
+                    ],
+                    'monthlyRepayment',
+                    'loanReference',
+                    'financeForBusinessPurpose',
+                    'loanProduct',
+                    'loanType',
+                    'loanTerm',
+                    'personalLoanReason',
+                    'balloon',
+                    'loanRate',
+                    'baseRate',
+                    'brokerageIncGst',
+                    'paymentFrequency',
+                    'paymentTerms',
+                    'monthlyAccountKeepingFee',
+                    'totalCommission',
+                    'lenderNotes',
+                ],
+                'clientPreferences' => [
+                    'loanAmount' => [
+                        'value',
+                        'currency',
+                    ],
+                    'term',
+                    'payment' => [
+                        'value',
+                        'currency',
+                    ],
+                    'paymentFrequency',
+                    'preferredLender',
+                ],
+                'recommendationReason',
+                'documentSent',
+            ]);
+
+        assertDatabaseHas('credit_proposal_disclosures', [
+            'application_id' => $application->id,
+            'status' => CreditProposalDisclosureStatus::Current->name,
+        ]);
+        assertDatabaseCount('credit_proposal_disclosures', 1);
+    });
+
+    it('gets cpdd details with primaryLender and credit proposal disclosure', function () {
+        $actor = $this->resolveActor('user');
+
+        $actor->userSetting()->update([
+            'bid' => 0,
+        ]);
+
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::No,
+            ])
+            ->consumerIndividual()
+            ->has(CreditProposalDisclosure::factory([
+                'lender_id' => $lender = Lender::where('slug', LenderSlug::Pepper)->value('id'),
+                'sent_at' => Date::now(),
+            ])->current())
+            ->owned($this->resolveActor('user'))
+            ->create();
+
+        $application->loan->actualLender()->associate($lender)->save();
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.cpdd.index', [
+            'application' => $application->guid,
+        ]))
+            ->assertJsonStructure(CpddDetailsData::structure());
+
+        assertDatabaseHas('credit_proposal_disclosures', [
+            'application_id' => $application->id,
+            'status' => CreditProposalDisclosureStatus::Current->name,
+        ]);
+        assertDatabaseCount('credit_proposal_disclosures', 1);
+    });
+});

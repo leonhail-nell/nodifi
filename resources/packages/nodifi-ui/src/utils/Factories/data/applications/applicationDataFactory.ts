@@ -22,6 +22,7 @@ class Factory extends BaseFactory<App.Data.Applications.ApplicationData & { type
       ownerLastName: faker.person.lastName(),
       ownerName: faker.person.fullName(),
       name: faker.lorem.sentence(3),
+      complianceDocumentType: null,
       type: faker.helpers.objectValue(NodifiEnumValuesAppLoanType),
       loanType: faker.helpers.objectValue(NodifiEnumValuesAppLoanType),
       applicationType: faker.helpers.objectValue(NodifiEnumValuesApplicationType),

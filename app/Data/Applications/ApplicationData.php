@@ -6,6 +6,7 @@ namespace App\Data\Applications;
 
 use App\Data\Data;
 use App\Data\MoneyData;
+use App\Enablement\Enums\ComplianceDocumentType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -40,6 +41,7 @@ class ApplicationData extends Data
         public bool $edited,
         public ApplicationStatus $status,
         public ApplicationStage $stage,
+        public ?ComplianceDocumentType $complianceDocumentType,
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
         public ?DateTimeImmutable $archivedAt,
@@ -82,6 +84,7 @@ class ApplicationData extends Data
             (bool) ($application->edited),
             $application->status ?: ApplicationStatus::draft(),
             $application->stage ?: ApplicationStage::active(),
+            ComplianceDocumentType::fromApplication($application),
             $application->created_at,
             $application->updated_at,
             $application->archived_at,

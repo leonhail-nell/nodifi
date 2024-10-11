@@ -1378,6 +1378,16 @@ class Application extends Model
         )->exists();
     }
 
+    public function requiresBid(): bool
+    {
+        return $this->isConsumer() && ((bool) $this->owner?->userSetting?->bid);
+    }
+
+    public function requiresCpdd(): bool
+    {
+        return $this->isConsumer() && ! ((bool) $this->owner?->userSetting?->bid);
+    }
+
     public function lixiPayload(): string
     {
         return rescue(
@@ -1478,7 +1488,7 @@ class Application extends Model
     {
         return Attribute::make(
             get: function () {
-                if ((bool) ($this->owner?->userSetting->bid)) {
+                if ($this->requiresBid()) {
                     return $this->bid?->isSent() ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
                 }
 
@@ -1491,7 +1501,7 @@ class Application extends Model
     {
         return Attribute::make(
             get: function () {
-                if (! (bool) ($this->owner?->userSetting->bid)) {
+                if ($this->requiresCpdd()) {
                     return $this->creditProposalDisclosure?->isSent() ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
                 }
 

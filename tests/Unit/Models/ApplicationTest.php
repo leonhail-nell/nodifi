@@ -1081,6 +1081,64 @@ it('correctly pull out loan sum purchase price', function () {
     expect($application)->purchase_price->toFloat()->toBe(20000.0);
 });
 
+it('returns false for requiresBid when user not bid', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->create();
+
+    expect($application->requiresBid())->toBe(false);
+});
+
+it('returns true for requiresBid when user is bid and consumer app', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => 1,
+    ]);
+
+    $application = Application::factory()
+        ->withLoan()
+        ->consumerIndividual()
+        ->owned($actor)
+        ->create();
+
+    expect($application->requiresBid())->toBe(true);
+});
+
+it('returns true for requiresCpdd when user not bid and consumer app', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => 0,
+    ]);
+
+    $application = Application::factory()
+        ->withLoan()
+        ->consumerIndividual()
+        ->owned($actor)
+        ->create();
+
+    expect($application->requiresCpdd())->toBe(true);
+});
+
+it('returns false for requiresCpdd when business app', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => 0,
+    ]);
+
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])
+        ->commercialPartnership()
+        ->owned($actor)
+        ->create();
+
+    expect($application->requiresCpdd())->toBe(false);
+});
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used
