@@ -29,6 +29,14 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
+        if (is_null($this->application->loan)) {
+            Log::warning('This application has no loan attached, it may be a Draft application and so may be an unexpanded.', [
+                'application' => $this->application->id,
+            ]);
+
+            return;
+        }
+
         try {
             try {
                 $reportingId = data_get($salesforce->sobjects("TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/{$this->application->id}"), 'Id');

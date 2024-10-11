@@ -126,6 +126,7 @@ class AppServiceProvider extends ServiceProvider
                     'to' => config('mail.to.platform_errors.address'),
                     'subject' => $env.' - Queue Failing',
                     'body' => [
+                        'job_id' => $event->job->getJobId(),
                         'job_name' => $body->displayName ?? 'No Display Name',
                         'tenant' => getCurrentTenantSubDomain(),
                         'data' => $data,
