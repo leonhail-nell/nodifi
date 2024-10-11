@@ -16,6 +16,8 @@ uses(TenantedTestCase::class);
 
 describe(GetIndividualPersonController::class, function () {
     beforeEach(function () {
+        Date::setTestNow('2024-06-25');
+
         $this->actor = $this->resolveActor('user');
 
         $this->application = Application::factory()
@@ -47,8 +49,6 @@ describe(GetIndividualPersonController::class, function () {
     });
 
     it('returns the individual person data details', function () {
-        Date::setTestNow('2024-06-25');
-
         Passport::actingAs($this->actor);
 
         getJson(route('api.v2.applications.enablement.business-entities.person', [
@@ -102,7 +102,7 @@ describe(GetIndividualPersonController::class, function () {
                     ->bankruptcyDischargedDate->toBe($this->primaryPerson->bankruptcy_discharge_date->format('Y-m-d'))
 
                     ->and($response->json('personDetails.addressHistory'))
-                    ->totalOccupancyTime->toBe('2 years, 9 months')
+                    ->totalOccupancyTime->toBe('3 years, 1 month')
                     ->addresses->toHaveCount(2)
 
                     ->and($response->json('currentIncomes'))
