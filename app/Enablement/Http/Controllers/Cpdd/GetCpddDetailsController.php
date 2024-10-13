@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Enablement\Http\Controllers;
+namespace App\Enablement\Http\Controllers\Cpdd;
 
 use App\Enablement\Data\Responses\CpddDetailsData;
 use App\Enums\ApiGroup;

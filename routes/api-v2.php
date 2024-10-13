@@ -356,12 +356,12 @@ Route::middleware([
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
+                Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
 
                 Route::prefix('cpdd')->name('cpdd.')->group(function () {
-                    Route::get('/', Enablement\GetCpddDetailsController::class)->name('index');
+                    Route::get('/', Enablement\Cpdd\GetCpddDetailsController::class)->name('index');
+                    Route::patch('/', Enablement\Cpdd\UpdateCpddDetailsController::class)->name('update');
                 });
-
-                Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
 
                 Route::prefix('business-entities')->name('business-entities.')->group(function () {
                     Route::get('/', Enablement\BusinessEntities\GetRoleTreeController::class)->name('index');

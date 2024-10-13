@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\Data\Responses\CpddDetailsData;
-use App\Enablement\Http\Controllers\GetCpddDetailsController;
+use App\Enablement\Http\Controllers\Cpdd\GetCpddDetailsController;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
