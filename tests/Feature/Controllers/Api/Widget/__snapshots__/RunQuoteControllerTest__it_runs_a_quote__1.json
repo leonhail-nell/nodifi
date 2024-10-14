@@ -42,6 +42,10 @@
         "totalCommission": {
             "value": "1850.00",
             "currency": "$1,850.00"
+        },
+        "ppsrFee": {
+            "value": "0.00",
+            "currency": "$0.00"
         }
     }
 ]

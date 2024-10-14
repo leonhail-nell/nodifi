@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Enums\BidLenderType;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -126,5 +127,15 @@ class BidLender extends Model
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
+    }
+
+    public function isPrimary(): bool
+    {
+        return $this->lender_type === BidLenderType::Primary->value;
+    }
+
+    public function isAlternative(): bool
+    {
+        return $this->lender_type === BidLenderType::Alternative->value;
     }
 }

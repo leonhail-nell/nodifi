@@ -29,9 +29,9 @@ abstract class Data extends LaravelData implements HasOpenApiSchema
     {
         return static::from(
             collect(static::structure())
-                ->mapWithKeys(fn ($property) => [$property => Optional::create()])
-                ->merge($input)
-                ->toArray()
+                ->mapWithKeys(fn ($_, $property) => [$property => Optional::create()])
+                ->merge($input ?: [])
+                ->all()
         );
     }
 }

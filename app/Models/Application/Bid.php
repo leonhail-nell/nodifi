@@ -18,6 +18,8 @@ use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 /**
  * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
  * @property-read string $bid_filename
+ * @property-read \App\Models\Application\BidLender|null $primary_lender
+ * @property-read \App\Models\Application\BidLender|null $alternative_lender
  */
 class Bid extends Model
 {
@@ -129,6 +131,20 @@ class Bid extends Model
     public function bidLenders(): HasMany
     {
         return $this->hasMany(BidLender::class);
+    }
+
+    public function primaryLender(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->bidLenders->first->isPrimary(),
+        );
+    }
+
+    public function alternativeLender(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->bidLenders->first->isAlternative(),
+        );
     }
 
     /**

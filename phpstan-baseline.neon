@@ -1221,11 +1221,6 @@ parameters:
 			path: app/ApplicationForms/Data/Models/UpdateBidData.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateBidData.php
-
-		-
 			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Kind\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Kind\\>\\|null\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdateBusinessData.php
@@ -3579,11 +3574,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Data/CreditPapers/TextData.php
-
-		-
-			message: "#^Parameter \\#1 \\$items of method Illuminate\\\\Support\\\\Collection\\<int\\|string,Spatie\\\\LaravelData\\\\Optional\\>\\:\\:merge\\(\\) expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<int\\|string, Spatie\\\\LaravelData\\\\Optional\\>\\|iterable\\<int\\|string, Spatie\\\\LaravelData\\\\Optional\\>, array\\|null given\\.$#"
-			count: 1
-			path: app/Data/Data.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$current_address\\.$#"

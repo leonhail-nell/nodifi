@@ -38,6 +38,7 @@ class ResultData extends Data implements HasOpenApiSchema
         public Money $balloon,
         public Money $commission,
         public Money $totalCommission,
+        public Money $ppsrFee,
     ) {}
 
     /**
@@ -92,6 +93,7 @@ class ResultData extends Data implements HasOpenApiSchema
             Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst'))
                 ->add(Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee'))),
+            Money::make(Arr::get($quoteResultLender, 'variables.ppsr')),
         );
     }
 
