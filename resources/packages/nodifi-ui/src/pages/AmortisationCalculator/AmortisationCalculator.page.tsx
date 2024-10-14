@@ -16,6 +16,7 @@ import {
   useGetAmortisationCalculator,
   useStoreAmortisationCalculator,
   useStructuredPaymentPeriods,
+  useUpdateLoanDetails,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
@@ -32,6 +33,7 @@ export const AmortisationCalculator = () => {
   const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
   const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(formData);
   const { mutate: downloadCsv, isLoading: downloadCsvIsLoading } = useDownloadAmortisationCalculator();
+  const { mutate: updateLoanDetails, isLoading: updateLoanDetailsIsLoading } = useUpdateLoanDetails();
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
   const {
     data: storedCalculator,
@@ -130,12 +132,33 @@ export const AmortisationCalculator = () => {
   }, [handleSubmit, reset]);
 
   const handleExportCsv = useCallback(async () => {
-    if (!application) return;
+    if (!application) {
+      return addNotification({ title: 'Application ID is required', severity: 'error' });
+    }
 
     downloadCsv(application, {
       onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
     });
   }, [addNotification, application, downloadCsv]);
+
+  const handleUpdateLoanDetails = useCallback(async () => {
+    if (!application) {
+      return addNotification({ title: 'Application ID is required', severity: 'error' });
+    }
+
+    handleSubmit(
+      (data) => {
+        updateLoanDetails(
+          { application, data },
+          {
+            onSuccess: () => addNotification({ title: 'Updated loan details', severity: 'success' }),
+            onError: () => addNotification({ title: 'Failed to update loan details', severity: 'error' }),
+          }
+        );
+      },
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [addNotification, application, handleSubmit, updateLoanDetails]);
 
   const pageActions: PageTitleProps['actions'] = useMemo(() => {
     return [
@@ -145,8 +168,13 @@ export const AmortisationCalculator = () => {
         disabled: downloadCsvIsLoading,
         variant: 'light',
       },
+      {
+        label: 'Update Loan Details',
+        onClick: handleUpdateLoanDetails,
+        disabled: updateLoanDetailsIsLoading,
+      },
     ];
-  }, [handleExportCsv, downloadCsvIsLoading]);
+  }, [handleExportCsv, downloadCsvIsLoading, updateLoanDetailsIsLoading, handleUpdateLoanDetails]);
 
   const results = calculatedResults || storedCalculator?.results;
 
