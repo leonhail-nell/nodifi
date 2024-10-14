@@ -23,6 +23,12 @@ trait ConfiguresTwoFactorAuthentication
             && $user->defaultGroup?->usesMyCrm() ?: false;
     }
 
+    protected function shouldLogInWithAfx(User $user): bool
+    {
+        return config('features.enforce_2fa.enabled')
+        && $user->defaultGroup?->usesAfx() ?: false;
+    }
+
     protected function shouldLogInWithNodifiCrm(User $user): bool
     {
         return config('features.enforce_2fa.enabled')

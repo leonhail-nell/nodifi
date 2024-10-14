@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Actions\Fortify\ConfirmTwoFactor;
 use App\Enums\Crm;
+use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\Observers\TokenObserver;
 use App\User;
@@ -113,6 +114,24 @@ describe('Passport two factor authentication', function () {
         requestToken()
             ->assertBadRequest()
             ->assertJsonPath('message.0', __('auth.mycrm_login_required'))
+            ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
+    });
+
+    it('forces AFX users to log in with AFX.', function () {
+        $user = User::factory()->b2b()->create([
+            'username' => 'testing.2fa',
+            'active' => true,
+            'password' => Hash::make('secret'),
+        ]);
+
+        $user->defaultGroup()->associate(Group::factory()->create([
+            'crm' => null,
+            'platform' => Platform::Afx,
+        ]))->save();
+
+        requestToken()
+            ->assertBadRequest()
+            ->assertJsonPath('message.0', __('auth.afx_login_required'))
             ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
     });
 

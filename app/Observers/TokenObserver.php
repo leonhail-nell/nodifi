@@ -43,6 +43,13 @@ class TokenObserver
             ])
         );
 
+        throw_if(
+            $token->user && $this->shouldLogInWithAfx($token->user),
+            ValidationException::withMessages([
+                static::TWO_FACTOR_USER_ERROR_FIELD => __('auth.afx_login_required'),
+            ])
+        );
+
         if ($this->requiresTwoFactorConfirmation($token)) {
             $this->confirmTwoFactor->__invoke($token->user, $this->request->input('code'));
 

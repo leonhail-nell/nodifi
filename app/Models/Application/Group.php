@@ -230,6 +230,11 @@ class Group extends Model implements LodataReadonly
         );
     }
 
+    public function usesAfx(): bool
+    {
+        return $this->crm === null && $this->platform === Platform::Afx;
+    }
+
     public function usesMyCrm(): bool
     {
         return $this->crm === Crm::MyCRM;

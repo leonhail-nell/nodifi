@@ -21,4 +21,5 @@ return [
     'two_factor_code_invalid' => 'Two factor authentication code is invalid.',
     'mycrm_login_required' => 'You must log in using MyCRM.',
     'nodificrm_login_required' => 'You must log in using NodifiCRM.',
+    'afx_login_required' => 'You must log in using AFX.',
 ];
