@@ -10,7 +10,7 @@ export const EntitiesLoader = () => {
     return null;
   }
 
-  if (!data.applicationType) {
+  if (!data.applicantType) {
     throw new Error('Applicant type is required.');
   }
 

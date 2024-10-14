@@ -31,7 +31,7 @@ export const NavigationProvider = () => {
   }
 
   if (!application.applicationType) {
-    throw new Error('Applicant type is required.');
+    throw new Error('Application type is required.');
   }
 
   if (!pathname.includes(ApplicationTypePathname(application.applicationType))) {
