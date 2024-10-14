@@ -11,6 +11,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Calculation;
 use App\Models\Application\Calculator;
 use App\Models\Application\CreditProposalDisclosure;
+use App\Models\Application\Group;
 use App\Models\Application\Income;
 use App\Models\Application\Kind;
 use App\Models\Application\Lead;
@@ -1137,6 +1138,27 @@ it('returns false for requiresCpdd when business app', function () {
         ->create();
 
     expect($application->requiresCpdd())->toBe(false);
+});
+
+it('determines we should update nodificrm when approved', function () {
+    $application = Application::factory()
+        ->approved()
+        ->make([
+            'group_id' => Group::factory()->nodifiCrm()->create(),
+        ]);
+
+    expect($application->shouldUpdateNodifiCrm())->toBeTrue();
+});
+
+it('determines we should not update nodificrm when draft', function () {
+    $application = Application::factory()
+        ->make([
+            'group_id' => Group::factory()->nodifiCrm()->create(),
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::new(),
+        ]);
+
+    expect($application->shouldUpdateNodifiCrm())->toBeFalse();
 });
 
 /**

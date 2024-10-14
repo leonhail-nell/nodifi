@@ -1436,6 +1436,18 @@ class Application extends Model
         return $this->status?->isClosedWon() || $this->status?->isClosedLost();
     }
 
+    public function shouldUpdateNodifiCrm(): bool
+    {
+        return $this->group?->usesNodifiCrm()
+            && ! $this->isDraftNew();
+    }
+
+    public function isDraftNew(): bool
+    {
+        return $this->status?->isDraft()
+            && $this->stage?->isNew();
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(

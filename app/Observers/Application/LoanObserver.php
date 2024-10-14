@@ -27,7 +27,7 @@ class LoanObserver
 
     public function updated(Models\Loan $loan): void
     {
-        if ($loan->application?->group?->usesNodifiCrm() && $loan->isDirty()) {
+        if ($loan->isDirty() && $loan->application?->shouldUpdateNodifiCrm()) {
             SyncApplicationToNodifiCrm::dispatch($loan->application);
             SyncTRODataToNodifiCrm::dispatch($loan->application);
         }
