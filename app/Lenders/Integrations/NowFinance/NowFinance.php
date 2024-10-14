@@ -8,6 +8,7 @@ use App\Lenders\Integrations\NowFinance\Enum\StreetType;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
@@ -347,16 +348,16 @@ trait NowFinance
         return [];
     }
 
-    public function getExpensePercentage($nonBorrowingSpouse)
+    public function getExpensePercentage(?Person $nonBorrowingSpouse)
     {
-        $nonBorrowingSpouseExp = $nonBorrowingSpouse->expenses()
+        $nonBorrowingSpouseExp = $nonBorrowingSpouse?->expenses()
             ->whereNotNull('lender_now_finance_accommodations_payed_by_partner')
             ->orWhereNotNull('lender_now_finance_living_expenses_payed_by_partner')
             ->first();
 
         return [
-            'lender_now_finance_accommodations_payed_by_partner' => $nonBorrowingSpouseExp?->lender_now_finance_accommodations_payed_by_partner ?? 0,
-            'lender_now_finance_living_expenses_payed_by_partner' => $nonBorrowingSpouseExp?->lender_now_finance_living_expenses_payed_by_partner ?? 0,
+            'lender_now_finance_accommodations_payed_by_partner' => $nonBorrowingSpouseExp?->lender_now_finance_accommodations_payed_by_partner ?: 0,
+            'lender_now_finance_living_expenses_payed_by_partner' => $nonBorrowingSpouseExp?->lender_now_finance_living_expenses_payed_by_partner ?: 0,
         ];
     }
 

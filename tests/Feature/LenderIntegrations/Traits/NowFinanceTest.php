@@ -958,6 +958,28 @@ it('returns lender percentage from non borrower spouse expense', function () {
     ]);
 });
 
+it('will not fail when there is no non-borrowing spouse', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+    $application->expenses()->delete();
+
+    $application->expenses()->saveMany([
+        $unsecuredLoan = Expense::factory()->unsecuredPersonalLoan()->create(),
+        $renterAgent = Expense::factory()->renterAgent()->create([
+            'payment_amount' => 800,
+        ]),
+    ]);
+
+    $unsecuredLoan->people()->attach($application->primaryApplicant());
+    $renterAgent->people()->attach($application->primaryApplicant());
+
+    $percentage = $this->getExpensePercentage($application->getNonBorrower());
+
+    expect($percentage)->toEqualCanonicalizing([
+        'lender_now_finance_accommodations_payed_by_partner' => 0,
+        'lender_now_finance_living_expenses_payed_by_partner' => 0,
+    ]);
+});
+
 dataset('monthlyFrequencyValueProvider', function () {
     return [
         'Monthly' => ['Monthly', 12345.00, 12345.00],
