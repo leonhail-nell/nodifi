@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
+use Date;
 
 class ApplicationObserver
 {
@@ -43,6 +44,13 @@ class ApplicationObserver
             is_null($application->target)
         ) {
             $application->target = ApplicationTarget::lender();
+        }
+
+        if ($application->isDirty('status')
+            && $application->status?->isClosedWon()
+            && ! filled($application->settlement_date)
+        ) {
+            $application->settlement_date = Date::now()->toImmutable();
         }
     }
 }

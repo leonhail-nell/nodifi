@@ -17321,11 +17321,6 @@ parameters:
 			path: app/Models/Application/Application.php
 
 		-
-			message: "#^Cannot access property \\$actual_term_months on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Models/Application/Application.php
-
-		-
 			message: "#^Cannot access property \\$application_type on App\\\\Models\\\\Application\\\\Calculation\\|null\\.$#"
 			count: 1
 			path: app/Models/Application/Application.php

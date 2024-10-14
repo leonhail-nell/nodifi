@@ -1480,7 +1480,7 @@ class Application extends Model
         return new Attribute(
             get: fn ($actualEarlyPayoutDate) => $actualEarlyPayoutDate
                 ? Date::parse($actualEarlyPayoutDate)
-                : $this->settlement_date?->addMonths($this->loan->actual_term_months)->setTime(0, 0)
+                : $this->settlement_date?->addMonths($this->loan?->actual_term_months)->setTime(0, 0)
         );
     }
 
