@@ -361,6 +361,7 @@ Route::middleware([
                 Route::prefix('cpdd')->name('cpdd.')->group(function () {
                     Route::get('/', Enablement\Cpdd\GetCpddDetailsController::class)->name('index');
                     Route::patch('/', Enablement\Cpdd\UpdateCpddDetailsController::class)->name('update');
+                    Route::post('/generate-pdf', Enablement\Cpdd\GenerateCpddController::class)->name('generate-pdf');
                 });
 
                 Route::prefix('business-entities')->name('business-entities.')->group(function () {
