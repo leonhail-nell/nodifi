@@ -4,6 +4,7 @@ import {
   AmortisationCalculator,
   ApplicationDetails,
   ApplicationLayout,
+  BidDocument,
   BrokerageAndOriginationFeeInvoiceIndex,
   CommercialLendingIndex,
   Documents,
@@ -122,6 +123,10 @@ export const applicationRoutes = (): RouteObject[] => [
           {
             path: 'brokerage-origination-fee-invoice',
             element: <BrokerageAndOriginationFeeInvoiceIndex />,
+          },
+          {
+            path: 'bid-document',
+            element: <BidDocument />,
           },
         ],
       },
