@@ -8,9 +8,12 @@ use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Group;
 use App\Nova\Resource;
+use App\ReferralHubs\Actions\RealignReferralHubFees;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Trix;
@@ -43,6 +46,32 @@ class ReferralHub extends Resource
     ];
 
     /**
+     * Register a callback to be called after the resource is created.
+     *
+     * @return void
+     */
+    public static function afterCreate(NovaRequest $request, Model $model)
+    {
+        /**
+         * @var \App\Models\Application\ReferralHub $model
+         */
+        (new RealignReferralHubFees())->__invoke($model);
+    }
+
+    /**
+     * Register a callback to be called after the resource is updated.
+     *
+     * @return void
+     */
+    public static function afterUpdate(NovaRequest $request, Model $model)
+    {
+        /**
+         * @var \App\Models\Application\ReferralHub $model
+         */
+        (new RealignReferralHubFees())->__invoke($model, $request->collect('loan_types'));
+    }
+
+    /**
      * Get the fields displayed by the resource.
      */
     public function fields(NovaRequest $request): array
@@ -58,6 +87,14 @@ class ReferralHub extends Resource
 
             Text::make('Name')
                 ->required(),
+
+            Text::make('Phone')
+                ->nullable()
+                ->onlyOnForms(),
+
+            Email::make('Email')
+                ->nullable()
+                ->onlyOnForms(),
 
             Multiselect::make('Loan Types')
                 ->required()
