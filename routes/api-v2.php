@@ -366,6 +366,10 @@ Route::middleware([
                     Route::post('/generate-pdf', Enablement\Cpdd\GenerateCpddController::class)->name('generate-pdf');
                 });
 
+                Route::prefix('bid')->name('bid.')->group(function () {
+                    Route::post('/send', Enablement\Bid\SendBidController::class)->name('send');
+                });
+
                 Route::prefix('business-entities')->name('business-entities.')->group(function () {
                     Route::get('/', Enablement\BusinessEntities\GetRoleTreeController::class)->name('index');
                     Route::get('/person/{person:id}', Enablement\BusinessEntities\GetIndividualPersonController::class)->name('person');
