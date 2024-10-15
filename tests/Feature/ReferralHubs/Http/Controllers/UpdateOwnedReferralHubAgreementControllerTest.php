@@ -11,7 +11,6 @@ use App\Models\Application\ReferralHubAgreementFee;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubAgreementController;
 use App\ReferralHubs\Mail\TerminateReferralHubAgreement as TerminateOwnedReferralHubAgreementMailable;
-
 use App\ReferralHubs\Mail\UpdatedReferralHubAgreement as SendUpdatedReferralHubAgreementMailable;
 use App\User;
 use Illuminate\Testing\TestResponse;
@@ -19,7 +18,6 @@ use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
-
 use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class);
@@ -33,7 +31,6 @@ describe(UpdateOwnedReferralHubAgreementController::class, function () {
             ->create();
 
         $this->referralHub = ReferralHub::factory()
-            ->for($this->agreementUser->defaultGroup)
             ->open()
             ->withLoanType(ReferralHubLoanType::ConsumerAsset)
             ->create();
@@ -199,17 +196,13 @@ describe(UpdateOwnedReferralHubAgreementController::class, function () {
         )->assertOk();
 
         expect($queuedEmails = Mail::queued(SendUpdatedReferralHubAgreementMailable::class))
-            ->toHaveCount(2)
+            ->toHaveCount(1)
             ->and($mailable = $queuedEmails[0])
             ->requestedBy->id->toBe($this->agreementUser->id)
             ->referralHub->id->toBe($this->referralHub->id)
             ->hasSubject('Referral Agreement for Sign Off | Asset Finance Exchange')
             ->and($mailable)->assertSeeInHtml('Referral Agreement Updated')
             ->and($mailable)->hasTo($this->agreementUser->email, $this->agreementUser->name);
-
-        expect($mailable = $queuedEmails[1])
-            ->requestedBy->id->toBe($this->hubAppManager->id)
-            ->and($mailable)->hasTo($this->hubAppManager->email, $this->hubAppManager->name);
     });
 
     it('throws an error if user has no access to manage the referral hub', function () {

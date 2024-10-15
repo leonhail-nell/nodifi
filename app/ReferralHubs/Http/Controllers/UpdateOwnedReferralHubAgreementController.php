@@ -32,13 +32,17 @@ class UpdateOwnedReferralHubAgreementController extends Controller
         SendUpdatedReferralHubAgreement $sendUpdatedReferralHubAgreement,
         TerminateOwnedReferralHubAgreement $terminateOwnedReferralHubAgreement,
     ): ReferralHubAgreementMetaData {
-        $user = $request->user();
+        $hubOwner = $request->user();
+
+        /** @var \App\Models\Application\Group $existingGroup */
+        $existingGroup = $referralHubAgreement->group;
         $referralHub = $referralHubAgreement->referralHub;
 
-        $terminateOwnedReferralHubAgreement($user, $referralHubAgreement, sendTerminateMailable: false);
+        $terminateOwnedReferralHubAgreement($hubOwner, $referralHubAgreement, sendTerminateMailable: false);
 
         $newReferralHubAgreement = $createReferralHubAgreement(
-            user: $user,
+            user: $hubOwner,
+            group: $existingGroup,
             referralHub: $referralHub,
             referralFees: ReferralFeeData::collection(ReferralFeeData::fromUpdateReferralHubAgreementRequest($request))
         );
@@ -46,7 +50,7 @@ class UpdateOwnedReferralHubAgreementController extends Controller
         $sendUpdatedReferralHubAgreement($referralHubAgreement->group, $referralHub);
 
         return ReferralHubAgreementMetaData::fromReferralHubAgreement(
-            user: $user,
+            user: $hubOwner,
             referralHub: $referralHub,
             agreement: $newReferralHubAgreement
         );

@@ -28,6 +28,12 @@ beforeEach(function () {
     ]);
 
     $this->hub = ReferralHub::factory()->open()->create();
+
+    $this->hub->group->users()->saveMany([
+        $this->hubUser = User::factory()->referralAgreementExecutor()->create([
+            'default_group_id' => $group->id,
+        ]),
+    ]);
 });
 
 describe(CreatePendingReferralHubAgreement::class, function () {
@@ -36,8 +42,9 @@ describe(CreatePendingReferralHubAgreement::class, function () {
 
         expect($referralHubAgreement = app(CreatePendingReferralHubAgreement::class)
             ->__invoke(
+                user: $this->hubUser,
+                group: $this->user->defaultGroup,
                 referralHub: $this->hub,
-                user: $this->user,
                 referralFees: ReferralFeeData::collection(
                     [
                         new ReferralFeeData(
@@ -67,6 +74,7 @@ describe(CreatePendingReferralHubAgreement::class, function () {
                 ))
         )->toBeInstanceOf(ReferralHubAgreement::class)
             ->and($referralHubAgreement)
+            ->group_id->toBe($this->user->defaultGroup->id)
             ->executed_by_id->toBeNull()
             ->executed_at->toBeNull()
             ->fees->toHaveCount(2)

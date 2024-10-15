@@ -39606,11 +39606,6 @@ parameters:
 			path: app/Providers/ValidationServiceProvider.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/ReferralHubs/Actions/Agreement/CreatePendingReferralHubAgreement.php
-
-		-
 			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\ReferralHubAgreementTerms\\|null\\.$#"
 			count: 1
 			path: app/ReferralHubs/Actions/Agreement/CreatePendingReferralHubAgreement.php

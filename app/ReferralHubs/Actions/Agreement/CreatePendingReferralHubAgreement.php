@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Actions\Agreement;
 
 use App\Enums\ReferralHubs\ReferralHubFeeType;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
@@ -16,6 +17,7 @@ class CreatePendingReferralHubAgreement
 {
     public function __invoke(
         User $user,
+        Group $group,
         ReferralHub $referralHub,
         /** @var \Spatie\LaravelData\DataCollection<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $referralFees */
         DataCollection $referralFees,
@@ -23,11 +25,11 @@ class CreatePendingReferralHubAgreement
         $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
 
         $referralHubAgreement = $referralHub->agreements()->create([
-            'group_id' => $user->defaultGroup->id,
+            'group_id' => $group->id,
             'referral_hub_agreement_terms_id' => $terms->id,
             'rendered_terms' => $terms->rendered(
                 broker: $referralHub->group,
-                referrer: $user->defaultGroup
+                referrer: $group,
             ),
             'created_by_id' => $user->id,
         ]);
