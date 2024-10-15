@@ -609,77 +609,19 @@ trait AppPDF
         ];
     }
 
-    public static function getRoleData($role, $roleName, $application, $loanType)
+    public static function getRoleData($role, $roleName): ?array
     {
         $dataArr = null;
 
         // * always check if object has related kind
-
         if (! empty($role->kind)) {
             $fields = self::getFields();
 
-            if ($role instanceof Person) {
-                $labels = array_keys($fields['Application PDF']['Detailed Information']);
-
-                $val = null;
-
-                foreach ($labels as $key => $lb) {
-                    foreach ($fields['Application PDF']['Detailed Information'][$lb] as $key => $field) {
-                        $val = $role->$key;
-
-                        if ($field == 'date') {
-                            $val = self::formatDate($role->$key);
-                        }
-
-                        if ($field == 'money') {
-                            $val = self::formatMoney($role->$key);
-                        }
-
-                        $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
-                    }
-                }
-
-                $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
-
-                $dataArr['Incomes'] = self::getIncomes($role, $roleName, $fields);
-            } else {
-                // * Business model
-                $data = [];
-
-                foreach ($fields['Application PDF']['Business Details'] as $key => $field) {
-                    $val = $role->$key;
-
-                    switch ($key) {
-                        case 'role_type':
-                            $kind_id = $role->kind()->first()->id;
-                            $className = get_class($role);
-                            $baseClass = class_basename($className);
-                            $role_kind = Helpers::getKindName($baseClass, $kind_id);
-                            $val = $role_kind;
-
-                            break;
-
-                        case 'business_address':
-                            $val = self::getAddress($role->address);
-
-                            break;
-                    }
-
-                    if ($field['type'] == 'date') {
-                        $val = self::formatDate($role->$key);
-                    } elseif ($field['type'] == 'money') {
-                        $val = self::formatMoney($role->$key);
-                    }
-
-                    $data[$field['label']] = $val;
-                }
-
-                $dataArr['Business Details'] = $data;
-
-                $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
-
-                $dataArr['Incomes'] = self::getIncomes($role, $roleName, $fields);
-            }
+            return match (true) {
+                $role instanceof Person => self::getPersonData($role, $roleName, $fields),
+                $role instanceof Business => self::getBusinessData($role, $roleName, $fields),
+                default => throw new \InvalidArgumentException('Unexpected role type: '.get_class($role)),
+            };
         }
 
         return $dataArr;
@@ -752,5 +694,75 @@ trait AppPDF
         });
 
         return $data;
+    }
+
+    private static function getPersonData(Person $role, string $roleName, array $fields): array
+    {
+        $labels = array_keys($fields['Application PDF']['Detailed Information']);
+
+        $val = null;
+
+        foreach ($labels as $key => $lb) {
+            foreach ($fields['Application PDF']['Detailed Information'][$lb] as $key => $field) {
+                $val = $role->$key;
+
+                if ($field == 'date') {
+                    $val = self::formatDate($role->$key);
+                }
+
+                if ($field == 'money') {
+                    $val = self::formatMoney($role->$key);
+                }
+
+                $dataArr['Detailed Information'][$lb][self::formatLabel($key)] = $val;
+            }
+        }
+
+        $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
+
+        $dataArr['Incomes'] = self::getIncomes($role, $roleName, $fields);
+
+        return $dataArr;
+    }
+
+    private static function getBusinessData(Business $role, string $roleName, array $fields): array
+    {
+        $data = [];
+
+        foreach ($fields['Application PDF']['Business Details'] as $key => $field) {
+            $val = $role->$key;
+
+            switch ($key) {
+                case 'role_type':
+                    $kind_id = $role->kind()->first()?->id;
+                    $className = get_class($role);
+                    $baseClass = class_basename($className);
+                    $role_kind = Helpers::getKindName($baseClass, $kind_id);
+                    $val = $role_kind;
+
+                    break;
+
+                case 'business_address':
+                    $val = $role->current_address?->fullAddress();
+
+                    break;
+            }
+
+            if ($field['type'] == 'date') {
+                $val = self::formatDate($role->$key);
+            } elseif ($field['type'] == 'money') {
+                $val = self::formatMoney($role->$key);
+            }
+
+            $data[$field['label']] = $val;
+        }
+
+        $dataArr['Business Details'] = $data;
+
+        $dataArr['Address History'] = self::getAddressHistoryOfRole($role);
+
+        $dataArr['Incomes'] = self::getIncomes($role, $roleName, $fields);
+
+        return $dataArr;
     }
 }

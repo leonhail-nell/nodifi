@@ -77,7 +77,7 @@ class ApplicationPdf
                     $pdfData['Key People'][] = $roleType.' - '.$role->display_name;
                 }
 
-                $pdfData['Applicants'][][$role->display_name] = self::getRoleData($role, $role->display_name, $application, $loanType);
+                $pdfData['Applicants'][][$role->display_name] = self::getRoleData($role, $role->display_name);
             }
         }
 
