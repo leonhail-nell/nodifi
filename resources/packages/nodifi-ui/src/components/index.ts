@@ -5,6 +5,7 @@ export * from './AssetFinanceExchange';
 export * from './BASCalculator';
 export * from './Blocks';
 export * from './BrokerHub';
+export * from './BrokerageAndOriginationFeeInvoice';
 export * from './Cards';
 export * from './Documents';
 export * from './Equifax';

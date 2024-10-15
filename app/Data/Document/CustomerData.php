@@ -21,18 +21,18 @@ class CustomerData extends Data
 
     public static function fromPerson(Person $person): self
     {
-        return new static(
-            $person->fullname(),
-            $person->current_address ? AddressData::fromAddress($person->current_address) : null,
+        return new self(
+            name: $person->display_name,
+            address: $person->current_address ? AddressData::fromAddress($person->current_address) : null,
         );
     }
 
     public static function fromBusiness(Business $business): self
     {
-        return new static(
-            $business->registered_business_name,
-            $business->current_address ? AddressData::fromAddress($business->current_address) : null,
-            $business->abn_number,
+        return new self(
+            name: $business->registered_business_name ?? $business->display_name,
+            address: $business->current_address ? AddressData::fromAddress($business->current_address) : null,
+            abn: $business->abn_number ?? '',
         );
     }
 }

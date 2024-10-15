@@ -3583,11 +3583,6 @@ parameters:
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 2
-			path: app/Data/Document/CustomerData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
 			path: app/Data/Employer.php
 
 		-

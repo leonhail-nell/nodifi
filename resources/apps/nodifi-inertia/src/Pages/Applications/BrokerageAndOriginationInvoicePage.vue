@@ -34,16 +34,7 @@ const routeFromPayload = (
 ): string => {
   return route(`inertia.brokerage-and-origination-invoice.${downloadType}`, {
     applicationGuid: props.application.guid,
-    invoiceType: payload.invoiceType,
-    lenderSlug: payload.lender,
-    invoiceTo: payload.invoiceTo,
-    invoiceDate: payload.invoiceDate,
-    invoiceReference: payload.invoiceReference,
-    lineItemDescription: payload.lineItemDescription,
-    priceIncGst: payload.lineItemPrice,
-    accountName: payload.accountName,
-    accountBsb: payload.accountBsb,
-    accountNumber: payload.accountNumber,
+    ...payload,
   });
 };
 </script>
@@ -63,7 +54,7 @@ const routeFromPayload = (
         :token="token"
         :component="BrokerageAndOriginationFeeInvoice"
         :data="{
-          applicationGuid: application.guid,
+          application: application.guid,
           onClickDownload: handleClickDownload,
           onClickPreview: handleClickPreview,
         }"

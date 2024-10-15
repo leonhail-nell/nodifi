@@ -60,15 +60,15 @@ class DownloadDocumentRequest extends FormRequest
                 'min:0',
             ],
             'accountName' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'accountBsb' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'accountNumber' => [
-                'required',
+                'nullable',
                 'string',
             ],
         ];
@@ -86,9 +86,9 @@ class DownloadDocumentRequest extends FormRequest
             lineItemDescription: $this->lineItemDescription,
             priceIncGst: Money::make($this->priceIncGst),
             isDraft: $preview,
-            accountName: $this->accountName,
-            accountBsb: $this->accountBsb,
-            accountNumber: $this->accountNumber
+            accountName: $this->accountName ?: '',
+            accountBsb: $this->accountBsb ?: '',
+            accountNumber: $this->accountNumber ?: ''
         );
     }
 }

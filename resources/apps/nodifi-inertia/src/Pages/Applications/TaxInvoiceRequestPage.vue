@@ -13,7 +13,7 @@ const props = defineProps<{
 }>();
 
 const data = computed(() => {
-  return { applicationGuid: props.application.guid };
+  return { application: props.application.guid };
 });
 
 function handleBack() {

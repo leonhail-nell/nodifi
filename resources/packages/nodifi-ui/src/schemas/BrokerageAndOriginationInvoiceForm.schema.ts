@@ -1,0 +1,19 @@
+import {
+  EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
+  EnumsDocumentsBrokerageAndOriginationInvoiceType,
+} from '@/types/enums';
+import { dateInUtc } from '@/utils';
+import { t } from 'i18next';
+import z from 'zod';
+
+export const brokerageAndOriginationInvoiceFormSchema = z.object({
+  invoiceType: z.nativeEnum(EnumsDocumentsBrokerageAndOriginationInvoiceType),
+  lenderSlug: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Lender' }) }),
+  invoiceTo: z.nativeEnum(EnumsDocumentsBrokerageAndOriginationInvoiceTarget),
+  invoiceDate: z.date({ required_error: t('common.required', { ns: 'fields', field: 'Date' }) }).transform(dateInUtc),
+  invoiceReference: z.string().min(1, t('common.required', { ns: 'fields', field: 'Reference' })),
+  lineItemDescription: z.string().min(1, t('common.required', { ns: 'fields', field: 'Description' })),
+  priceIncGst: z.string().min(1, t('common.required', { ns: 'fields', field: 'Price' })),
+});
+
+export type BrokerageAndOriginationInvoiceFormSchemaType = z.infer<typeof brokerageAndOriginationInvoiceFormSchema>;

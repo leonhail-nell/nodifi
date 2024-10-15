@@ -92,17 +92,17 @@
         <table class="text-sm width-half" style="margin-bottom: 8px;">
             <tr>
                 <td style="padding-bottom: 2px" class="font-bold">Account Name</td>
-                <td class="font-light">{{ $accountName }}</td>
+                <td class="font-light">{{ $accountName ?? '-' }}</td>
             </tr>
 
             <tr>
                 <td style="padding-bottom: 2px" class="font-bold">BSB</td>
-                <td class="font-light">{{ $accountBsb }}</td>
+                <td class="font-light">{{ $accountBsb ?? '-' }}</td>
             </tr>
 
             <tr>
                 <td class="font-bold">Account Number</td>
-                <td class="font-light">{{ $accountNumber }}</td>
+                <td class="font-light">{{ $accountNumber ?? '-' }}</td>
             </tr>
         </table>
 

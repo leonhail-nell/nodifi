@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 export const useSuggestedTarget = (
   invoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType | null,
   lenderSlug: string | null,
-  applicationGuid: string
+  applicationGuid?: string
 ) => {
   const { client } = useHttpClientContext();
 

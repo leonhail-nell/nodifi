@@ -3,7 +3,7 @@ import { Typography } from '@mui/material';
 import { ReactElement } from 'react';
 import { TaxInvoiceRequestProps } from './TaxInvoiceRequest.types';
 
-export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): ReactElement => {
+export const TaxInvoiceRequest = ({ application }: TaxInvoiceRequestProps): ReactElement => {
   return (
     <PageContainer>
       <PageHeader>
@@ -11,7 +11,7 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
         <Typography>Configure the tax invoice request then copy the content into an email to the dealer.</Typography>
       </PageHeader>
       <PageContent>
-        <TaxInvoice applicationGuid={applicationGuid} />
+        <TaxInvoice application={application} />
       </PageContent>
     </PageContainer>
   );

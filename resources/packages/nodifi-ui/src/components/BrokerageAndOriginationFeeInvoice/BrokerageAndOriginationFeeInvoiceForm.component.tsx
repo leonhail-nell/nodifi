@@ -1,0 +1,249 @@
+import {
+  CurrencyField,
+  DatePickerField,
+  FieldWrapper,
+  LayoutGrid,
+  LayoutGridItem,
+  ToggleButtonField,
+} from '@/components';
+import { DateFormat, MAX_QUOTABLE_VALUE } from '@/constants';
+import { useApplication, useLenders, useSuggestedTarget } from '@/hooks';
+import { BrokerageAndOriginationInvoiceFormSchemaType } from '@/schemas';
+import {
+  EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
+  EnumsDocumentsBrokerageAndOriginationInvoiceType,
+  TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
+} from '@/types/enums';
+import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { useCallback, useEffect, useMemo } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
+
+export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { application: string }) => {
+  const { data: applicationData } = useApplication(application);
+  const { data: lenders } = useLenders();
+
+  const {
+    control,
+    setValue,
+    watch,
+    register,
+    formState: { errors },
+  } = useFormContext<{ brokerageAndOriginationFeeInvoiceForm: BrokerageAndOriginationInvoiceFormSchemaType }>();
+
+  const selectedLender = watch('brokerageAndOriginationFeeInvoiceForm.lenderSlug');
+  const invoiceType = watch('brokerageAndOriginationFeeInvoiceForm.invoiceType');
+  const invoiceTo = watch('brokerageAndOriginationFeeInvoiceForm.invoiceTo');
+
+  const {
+    data: suggestedTarget,
+    isSuccess: isSuggestedTargetSuccess,
+    isPreviousData: isSuggestedTargetPreviousData,
+  } = useSuggestedTarget(invoiceType, selectedLender, application);
+
+  const invoiceToHelperText = useMemo(
+    () =>
+      isSuggestedTargetSuccess && invoiceType && selectedLender
+        ? `Suggested from setup: Invoice to ${suggestedTarget}.`
+        : '',
+    [isSuggestedTargetSuccess, invoiceType, selectedLender, suggestedTarget]
+  );
+
+  const shouldSetInvoiceTo = useMemo(
+    () => invoiceType && selectedLender && !isSuggestedTargetPreviousData && !invoiceTo,
+    [invoiceTo, invoiceType, isSuggestedTargetPreviousData, selectedLender]
+  );
+
+  const handleInvoiceTypeChange = useCallback(
+    (newInvoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType) => {
+      const newPrice =
+        newInvoiceType === EnumsDocumentsBrokerageAndOriginationInvoiceType.Brokerage
+          ? applicationData?.loan?.actualBrokerCommission.value
+          : applicationData?.loan?.originationFee.value;
+
+      setValue(
+        'brokerageAndOriginationFeeInvoiceForm.lineItemDescription',
+        `${newInvoiceType} Fee - ${applicationData?.loan?.lenderReference ?? '{Lender Reference Number}'}`,
+        { shouldValidate: true }
+      );
+      setValue('brokerageAndOriginationFeeInvoiceForm.priceIncGst', newPrice ?? '', { shouldValidate: true });
+    },
+    [
+      applicationData?.loan?.actualBrokerCommission,
+      applicationData?.loan?.originationFee,
+      applicationData?.loan?.lenderReference,
+      setValue,
+    ]
+  );
+
+  useEffect(() => {
+    if (shouldSetInvoiceTo && isSuggestedTargetSuccess) {
+      setValue('brokerageAndOriginationFeeInvoiceForm.invoiceTo', suggestedTarget, { shouldValidate: true });
+    }
+  }, [shouldSetInvoiceTo, suggestedTarget, isSuggestedTargetSuccess, setValue]);
+
+  return (
+    <Stack spacing={2}>
+      <Stack spacing={1}>
+        <Typography variant={'h4'}>
+          Setup
+          <LayoutGrid columnSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+            <FieldWrapper
+              fieldId="taxInvoiceInvoiceType"
+              label={'Invoice Type'}
+              error={!!errors?.brokerageAndOriginationFeeInvoiceForm?.invoiceType}
+              errorMessage={errors?.brokerageAndOriginationFeeInvoiceForm?.invoiceType?.message}
+              renderField={(_, id) => (
+                <ToggleButtonField
+                  exclusive
+                  control={control}
+                  name={'brokerageAndOriginationFeeInvoiceForm.invoiceType'}
+                  onChange={(_, value) => handleInvoiceTypeChange(value)}
+                  id={id}
+                >
+                  <ToggleButton value={EnumsDocumentsBrokerageAndOriginationInvoiceType.Brokerage}>
+                    Brokerage
+                  </ToggleButton>
+                  <ToggleButton value={EnumsDocumentsBrokerageAndOriginationInvoiceType.Origination}>
+                    Origination
+                  </ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+            <FieldWrapper
+              fieldId="brokerageAndOriginationFeeInvoiceLender"
+              label="Lender"
+              error={!!errors?.brokerageAndOriginationFeeInvoiceForm?.lenderSlug}
+              errorMessage={errors.brokerageAndOriginationFeeInvoiceForm?.lenderSlug?.message}
+              renderField={(error, id) => (
+                <Controller
+                  control={control}
+                  name={'brokerageAndOriginationFeeInvoiceForm.lenderSlug'}
+                  render={({ field: { ref, onChange, value, ...field } }) => (
+                    <Autocomplete
+                      id={id}
+                      options={lenders ?? []}
+                      getOptionLabel={(option) => option.name}
+                      value={lenders?.find((lender) => lender.slug === value) ?? null}
+                      onChange={(_, data) => onChange(data?.slug)}
+                      openOnFocus={false}
+                      isOptionEqualToValue={(option, value) => option.slug === value.slug}
+                      {...field}
+                      renderInput={(params) => <TextField ref={ref} error={error} {...params} />}
+                    />
+                  )}
+                />
+              )}
+            />
+          </LayoutGrid>
+        </Typography>
+      </Stack>
+
+      <Stack spacing={1}>
+        <Typography variant={'h4'}>
+          Invoice Details
+          <LayoutGrid columnSpacing={2} breakPoints={{ xs: 12, md: 6 }}>
+            <FieldWrapper
+              fieldId="brokerageAndOriginationFeeInvoiceInvoiceTo"
+              label="Invoice To"
+              error={!!errors.brokerageAndOriginationFeeInvoiceForm?.invoiceTo}
+              errorMessage={errors.brokerageAndOriginationFeeInvoiceForm?.invoiceTo?.message}
+              helpText={invoiceToHelperText}
+              renderField={(error, id) => (
+                <Controller
+                  control={control}
+                  name={'brokerageAndOriginationFeeInvoiceForm.invoiceTo'}
+                  render={({ field: { ref, onChange, value, ...field } }) => (
+                    <Autocomplete
+                      id={id}
+                      {...field}
+                      value={value ?? null}
+                      onChange={(_, option) => onChange(option)}
+                      options={Object.values(EnumsDocumentsBrokerageAndOriginationInvoiceTarget)}
+                      renderInput={(params) => <TextField ref={ref} error={error} {...params} />}
+                    />
+                  )}
+                />
+              )}
+            />
+            <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+              <FieldWrapper
+                fieldId={'brokerageAndOriginationFeeInvoiceDate'}
+                label={'Invoice Date'}
+                error={!!errors.brokerageAndOriginationFeeInvoiceForm?.invoiceDate}
+                errorMessage={errors.brokerageAndOriginationFeeInvoiceForm?.invoiceDate?.message}
+                renderField={(error, id) => (
+                  <DatePickerField
+                    id={id}
+                    control={control}
+                    name={'brokerageAndOriginationFeeInvoiceForm.invoiceDate'}
+                    format={DateFormat.DAY_MONTH_YEAR}
+                    error={error}
+                  />
+                )}
+              />
+            </LayoutGridItem>
+            <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+              <FieldWrapper
+                fieldId="brokerageAndOriginationFeeInvoiceReference"
+                label="Invoice Reference"
+                helpText="A unique reference so this invoice can be reconciled in your accounting system."
+                error={!!errors.brokerageAndOriginationFeeInvoiceForm?.invoiceReference}
+                errorMessage={errors.brokerageAndOriginationFeeInvoiceForm?.invoiceReference?.message}
+                renderField={(error, id) => (
+                  <TextField
+                    {...register('brokerageAndOriginationFeeInvoiceForm.invoiceReference')}
+                    id={id}
+                    error={error}
+                    placeholder="#ABC-123"
+                  />
+                )}
+              />
+            </LayoutGridItem>
+          </LayoutGrid>
+        </Typography>
+      </Stack>
+
+      <Stack spacing={1}>
+        <Typography variant={'h4'}>
+          Item
+          <LayoutGrid columnSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+            <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 8 }}>
+              <FieldWrapper
+                fieldId="brokerageAndOriginationFeeInvoiceDescription"
+                label="Description"
+                error={!!errors.brokerageAndOriginationFeeInvoiceForm?.lineItemDescription}
+                errorMessage={errors.brokerageAndOriginationFeeInvoiceForm?.lineItemDescription?.message}
+                renderField={(error, id) => (
+                  <TextField
+                    {...register('brokerageAndOriginationFeeInvoiceForm.lineItemDescription')}
+                    id={id}
+                    error={error}
+                    placeholder="{invoice_type} - {lender_reference}"
+                  />
+                )}
+              />
+            </LayoutGridItem>
+
+            <FieldWrapper
+              fieldId="brokerageAndOriginationFeeInvoicePrice"
+              label="Price"
+              helpText="Inclusive of GST"
+              error={!!errors.brokerageAndOriginationFeeInvoiceForm?.priceIncGst}
+              errorMessage={errors.brokerageAndOriginationFeeInvoiceForm?.priceIncGst?.message}
+              renderField={(error, id) => (
+                <CurrencyField
+                  decimalScale={2}
+                  control={control}
+                  name={'brokerageAndOriginationFeeInvoiceForm.priceIncGst'}
+                  id={id}
+                  error={error}
+                  maxValue={MAX_QUOTABLE_VALUE}
+                />
+              )}
+            />
+          </LayoutGrid>
+        </Typography>
+      </Stack>
+    </Stack>
+  );
+};

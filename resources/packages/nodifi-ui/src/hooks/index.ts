@@ -3,6 +3,7 @@ export * from './AmortisationCalculator';
 export * from './Applications';
 export * from './AssetFinanceExchange';
 export * from './BrokerHub';
+export * from './BrokerageAndOriginationFeeInvoice';
 export * from './BusinessActivityStatement';
 export * from './Calculators';
 export * from './CommercialAsset';

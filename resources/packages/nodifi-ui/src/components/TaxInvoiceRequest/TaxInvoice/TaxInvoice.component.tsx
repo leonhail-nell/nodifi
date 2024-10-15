@@ -4,8 +4,8 @@ import { useCurrentUser, useCustomer, useLenders } from '@/hooks';
 import { Stack } from '@mui/material';
 import { useMemo, useState } from 'react';
 
-export const TaxInvoice = ({ applicationGuid }: { applicationGuid?: string }) => {
-  const { data: customer } = useCustomer(applicationGuid);
+export const TaxInvoice = ({ application }: { application?: string }) => {
+  const { data: customer } = useCustomer(application);
   const { data } = useCurrentUser();
   const { data: lenders } = useLenders();
   const [replyTo, setReplyTo] = useState<App.Data.UserListData | null>(data?.user ?? null);

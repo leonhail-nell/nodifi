@@ -13,7 +13,7 @@ export const TaxInvoiceRequestIndex = () => {
         <Typography>Configure the tax invoice request then copy the content into an email to the dealer.</Typography>
       </PageHeader>
       <PageContent>
-        <TaxInvoice applicationGuid={application} />
+        <TaxInvoice application={application} />
       </PageContent>
     </PageContainer>
   );

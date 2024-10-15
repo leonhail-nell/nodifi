@@ -19,7 +19,7 @@ export default meta;
 
 export const Default: Story = {
   args: {
-    applicationGuid: '69a93505-8f2b-4bc1-8dd5-0f1539660770',
+    application: '69a93505-8f2b-4bc1-8dd5-0f1539660770',
   },
   parameters: {
     mocks: [

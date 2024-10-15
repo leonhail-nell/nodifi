@@ -1,5 +1,5 @@
 export interface TaxInvoiceRequestProps {
-  applicationGuid: string;
+  application: string;
 }
 
 export const TaxInvoiceRequestInvoiceTo = {

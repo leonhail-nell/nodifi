@@ -181,6 +181,8 @@ export default {
       required: 'Required',
       phone: 'Invalid phone number',
       mobileNumber: 'Invalid mobile number',
+      bsb: 'BSB must be valid',
+      accountNumber: 'Account Number must be valid',
     },
     number: {
       greaterThanZero: '{{field}} must be greater than 0',

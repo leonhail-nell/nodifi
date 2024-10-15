@@ -1,5 +1,6 @@
 export * from './ApplicationDetails.page';
 export * from './ApplicationLayout.page';
+export * from './Documents';
 export * from './Documents.page';
 export * from './Entities';
 export * from './GenerateDocument.page';

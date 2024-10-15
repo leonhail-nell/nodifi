@@ -6,7 +6,7 @@ import { HttpResponse, http } from 'msw';
 describe('TaxInvoiceRequest', () => {
   const WrappedComponent = () => (
     <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <TaxInvoiceRequest applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770" />
+      <TaxInvoiceRequest application="69a93505-8f2b-4bc1-8dd5-0f1539660770" />
     </BaseProvider>
   );
 

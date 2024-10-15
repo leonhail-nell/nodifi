@@ -84,6 +84,7 @@ use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
+use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Leads\Http\Controllers\Api\CreateEmbrLeadController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
@@ -436,6 +437,9 @@ Route::middleware([
 
             Route::get('brokerage-and-origination-invoice/suggested-target', SuggestedTargetController::class)
                 ->name('brokerage-and-origination-invoice.suggested-target');
+
+            Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)
+                ->name('brokerage-and-origination-invoice.download');
         });
 
         Route::prefix('equifax')->name('equifax-reports.')->group(function () {
