@@ -169,6 +169,7 @@ it('updates actual lender when assister application actual lender quote algorith
     $loan = Loan::factory()
         ->for(Application::factory()->targetAssister())
         ->create([
+            'selected_lender_quote_algorithm_slug' => null,
             'actual_lender_quote_algorithm_slug' => null,
         ]);
 
@@ -197,6 +198,7 @@ it('sets actual lender null when actual lender quote algorithm is null for assis
     $loan = Loan::factory()
         ->for(Application::factory()->targetAssister())
         ->create([
+            'selected_lender_quote_algorithm_slug' => null,
             'actual_lender_quote_algorithm_slug' => 'nod-asset-testing',
         ]);
 
@@ -215,38 +217,6 @@ it('sets actual lender null when actual lender quote algorithm is null for lende
     $loan->update(['selected_lender_quote_algorithm_slug' => null]);
 
     $this->assertNull($loan->fresh()->actualLender);
-});
-
-it('handles loan without parent application when setting actual lender quote algorithm', function () {
-    $lender = Lender::factory()
-        ->has(LenderQuoteAlgorithm::factory(['slug' => 'nod-asset-testing']))
-        ->create(['slug' => 'testing']);
-
-    $loan = Loan::factory()->create([
-        'actual_lender_id' => null,
-        'actual_lender_quote_algorithm_slug' => null,
-        'selected_lender_quote_algorithm_slug' => null,
-    ]);
-
-    $loan->update(['actual_lender_quote_algorithm_slug' => 'nod-asset-testing']);
-
-    $this->assertNull($loan->fresh()->actualLender);
-});
-
-it('handles loan without parent application when setting selected lender quote algorithm', function () {
-    $lender = Lender::factory()
-        ->has(LenderQuoteAlgorithm::factory(['slug' => 'nod-asset-testing']))
-        ->create(['slug' => 'testing']);
-
-    $loan = Loan::factory()->create([
-        'actual_lender_id' => null,
-        'actual_lender_quote_algorithm_slug' => null,
-        'selected_lender_quote_algorithm_slug' => null,
-    ]);
-
-    $loan->update(['selected_lender_quote_algorithm_slug' => 'nod-asset-testing']);
-
-    $this->assertTrue($loan->fresh()->actualLender->is($lender));
 });
 
 it('correctly identifies loan purpose', function (
@@ -370,6 +340,40 @@ it('will not add field amount to total_amount_financed if _financed field is fal
     ]);
 
     expect($loan->total_naf)->toBe(300.00);
+});
+
+it('sets actual lender to actual lender quote algorithm when selected lender quote algorithm is null for lender application', function () {
+    LenderQuoteAlgorithm::factory()->for(Lender::factory(['slug' => 'test-lender']))->create([
+        'slug' => 'nod-asset-testing',
+    ]);
+
+    $loan = Loan::factory()
+        ->for(Application::factory()->targetLender())
+        ->create([
+            'selected_lender_quote_algorithm_slug' => null,
+            'actual_lender_quote_algorithm_slug' => null,
+        ]);
+
+    $loan->update(['actual_lender_quote_algorithm_slug' => 'nod-asset-testing']);
+
+    $this->assertTrue($loan->fresh()->actualLender->is(Lender::firstWhere('slug', 'test-lender')));
+});
+
+it('sets actual lender to selected lender quote algorithm when actual lender quote algorithm is null for assister application', function () {
+    LenderQuoteAlgorithm::factory()->for(Lender::factory(['slug' => 'test-lender']))->create([
+        'slug' => 'nod-asset-testing',
+    ]);
+
+    $loan = Loan::factory()
+        ->for(Application::factory()->targetAssister())
+        ->create([
+            'selected_lender_quote_algorithm_slug' => null,
+            'actual_lender_quote_algorithm_slug' => null,
+        ]);
+
+    $loan->update(['selected_lender_quote_algorithm_slug' => 'nod-asset-testing']);
+
+    $this->assertTrue($loan->fresh()->actualLender->is(Lender::firstWhere('slug', 'test-lender')));
 });
 
 dataset('totalAmountFinancedProvider', function () {
