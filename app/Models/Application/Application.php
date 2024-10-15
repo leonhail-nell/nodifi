@@ -1512,12 +1512,11 @@ class Application extends Model
     protected function cpddStatus(): Attribute
     {
         return Attribute::make(
-            get: function () {
-                if ($this->requiresCpdd()) {
-                    return $this->creditProposalDisclosure?->isSent() ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
-                }
-
-                return null;
+            get: fn () => match (true) {
+                $this->requiresBid() => null,
+                $this->creditProposalDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
+                $this->creditProposalDisclosure?->isSent() => IndividualDetailsStatus::Sent,
+                default => IndividualDetailsStatus::NotSent
             }
         );
     }

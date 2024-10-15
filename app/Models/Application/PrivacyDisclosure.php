@@ -94,6 +94,11 @@ class PrivacyDisclosure extends Model implements FamResource
         return ! is_null($this->signed_at);
     }
 
+    public function isVoid(): bool
+    {
+        return $this->status === PrivacyDisclosureStatus::Void;
+    }
+
     public function void(): void
     {
         if ($this->status !== PrivacyDisclosureStatus::Current) {

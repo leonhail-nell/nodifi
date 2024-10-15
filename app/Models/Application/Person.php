@@ -848,6 +848,7 @@ class Person extends Model implements FamResource, Nameable
     {
         return Attribute::make(
             get: fn () => match (true) {
+                $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
                 $this->privacyDisclosure?->isExpiring() => IndividualDetailsStatus::Expired,
                 $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
@@ -861,6 +862,7 @@ class Person extends Model implements FamResource, Nameable
         return Attribute::make(
             get: fn () => match (true) {
                 $this->application->isCommercial() => null,
+                $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
                 $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
                 default => IndividualDetailsStatus::NotSent

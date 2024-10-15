@@ -91,7 +91,29 @@ it('displays the correct status when the privacy disclosure and credit guide has
         });
 });
 
-it('shows cppd and hides bid if the application is non bid', function () {
+it('displays the correct status when the privacy disclosure and credit guide has been void', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->make([
+            'status' => 'Void',
+        ])
+    );
+
+    getJson(route('api.v2.applications.enablement.individual-details', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(function ($response) {
+            $jsonResponse = $response->json();
+            expect($jsonResponse[0])
+                ->privacyStatementStatus->toBe('Void');
+        });
+});
+
+it('shows cpdd and hides bid if the application is non bid', function () {
     $actor = $this->resolveActor('user');
     $actor->userSetting->update([
         'bid' => 0,
@@ -157,6 +179,27 @@ it('displays the correct status when cpdd has been sent', function () {
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
                 ->cpddStatus->toBe('Sent');
+        });
+});
+
+it('displays the correct status when cpdd has been void', function () {
+    $application = Application::factory()->consumerIndividual()
+        ->has(CreditProposalDisclosure::factory()->current())
+        ->create();
+
+    $application->creditProposalDisclosure?->update([
+        'status' => 'Void',
+    ]);
+
+    Passport::actingAs($this->resolveActor('admin'));
+    getJson(route('api.v2.applications.enablement.individual-details', [
+        'application' => $application->guid,
+    ]))
+        ->assertStatus(Response::HTTP_OK)
+        ->tap(function ($response) {
+            $jsonResponse = $response->json();
+            expect($jsonResponse[0])
+                ->cpddStatus->toBe('Void');
         });
 });
 

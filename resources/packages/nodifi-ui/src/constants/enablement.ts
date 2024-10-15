@@ -32,6 +32,7 @@ export const IndividualDetailsStatusVariant: Record<
   [EnablementEnumsIndividualDetailsStatus.Active]: 'success',
   [EnablementEnumsIndividualDetailsStatus.Disabled]: 'warning',
   [EnablementEnumsIndividualDetailsStatus.Expired]: 'warning',
+  [EnablementEnumsIndividualDetailsStatus.Void]: 'error',
 } as const;
 
 export const EnablementIndividualApplicationType: TypeOfNodifiEnumValuesApplicationType[] = [

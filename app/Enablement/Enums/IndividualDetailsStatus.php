@@ -25,4 +25,6 @@ enum IndividualDetailsStatus: string
     case Disabled = 'Disabled';
 
     case Expired = 'Expired';
+
+    case Void = 'Void';
 }
