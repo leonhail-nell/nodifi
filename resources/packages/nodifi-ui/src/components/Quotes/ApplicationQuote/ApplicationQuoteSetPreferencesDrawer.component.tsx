@@ -6,7 +6,8 @@ import {
   FieldWrapper,
 } from '@/components';
 import { LenderLogosFromSlug, Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { useModal, useSaveBidPreference, useSaveBidSecondaryPreference, useSaveCpddPreference } from '@/hooks';
+import { useNotifications } from '@/providers';
 import {
   BidPreferenceSchemaType,
   BidSecondaryPreferenceSchemaType,
@@ -16,10 +17,12 @@ import {
   cpddPreferenceSchema,
 } from '@/schemas';
 import { EnablementQuotesEnumsClientRecommendationReason, TypeOfEnumsLenderSlug } from '@/types/enums';
+import { getServerError } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useCallback, useState } from 'react';
-import { FieldErrors, FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 
 type PreferenceType = 'primary' | 'secondary';
 
@@ -36,9 +39,14 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   lender,
   preferenceFor,
 }: ApplicationQuoteSetPreferencesDrawerProps) => {
+  const { application, quote: applicationQuote } = useParams();
+  const { addNotification } = useNotifications();
   const [, close, isOpen] = useModal(Modal.ApplicationQuotePreferencesDrawer);
-
   const [preference, setPreference] = useState<PreferenceType>(preferenceType ?? 'primary');
+  const { mutate: saveBidPreference, isLoading: isSavingBidPreference } = useSaveBidPreference();
+  const { mutate: saveBidSecondaryPreference, isLoading: isSavingBidSecondaryPreference } =
+    useSaveBidSecondaryPreference();
+  const { mutate: saveCpddPreference, isLoading: isSavingCpddPreference } = useSaveCpddPreference();
 
   const bidPreferenceMethods = useForm<BidPreferenceSchemaType>({
     resolver: zodResolver(bidPreferenceSchema),
@@ -56,12 +64,43 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
     },
   });
   const handleSubmitBidPreference = bidPreferenceMethods.handleSubmit(
-    (data: BidPreferenceSchemaType) => {
-      console.log(data);
+    (data) => {
+      if (!(application && applicationQuote && lender)) {
+        addNotification({
+          severity: 'error',
+          description: 'Failed to save primary preference as no application or quote is in context.',
+        });
+
+        return;
+      }
+
+      saveBidPreference(
+        {
+          application,
+          applicationQuote,
+          data: {
+            ...data,
+            lender,
+          },
+        },
+        {
+          onSuccess: () => {
+            close();
+            addNotification({
+              severity: 'success',
+              description: 'Primary lender preference saved.',
+            });
+          },
+          onError: (errors) => {
+            addNotification({
+              severity: 'error',
+              description: getServerError(errors),
+            });
+          },
+        }
+      );
     },
-    (errors: FieldErrors<BidPreferenceSchemaType>) => {
-      console.log(errors);
-    }
+    (errors) => console.warn(errors)
   );
 
   const bidSecondaryPreferenceMethods = useForm<BidSecondaryPreferenceSchemaType>({
@@ -70,12 +109,43 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
     mode: 'onBlur',
   });
   const handleSubmitBidSecondaryPreference = bidSecondaryPreferenceMethods.handleSubmit(
-    (data: BidSecondaryPreferenceSchemaType) => {
-      console.log(data);
+    (data) => {
+      if (!(application && applicationQuote && lender)) {
+        addNotification({
+          severity: 'error',
+          description: 'Failed to save secondary preference as no application or quote is in context.',
+        });
+
+        return;
+      }
+
+      saveBidSecondaryPreference(
+        {
+          application,
+          applicationQuote,
+          data: {
+            ...data,
+            lender,
+          },
+        },
+        {
+          onSuccess: () => {
+            close();
+            addNotification({
+              severity: 'success',
+              description: 'Secondary lender preference saved.',
+            });
+          },
+          onError: (errors) => {
+            addNotification({
+              severity: 'error',
+              description: getServerError(errors),
+            });
+          },
+        }
+      );
     },
-    (errors: FieldErrors<BidSecondaryPreferenceSchemaType>) => {
-      console.log(errors);
-    }
+    (errors) => console.warn(errors)
   );
 
   const cpddPreferenceMethods = useForm<CpddPreferenceSchemaType>({
@@ -84,12 +154,43 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
     mode: 'onBlur',
   });
   const handleSubmitCpddPreference = cpddPreferenceMethods.handleSubmit(
-    (data: CpddPreferenceSchemaType) => {
-      console.log(data);
+    (data) => {
+      if (!(application && applicationQuote && lender)) {
+        addNotification({
+          severity: 'error',
+          description: 'Failed to save preference as no application or quote is in context.',
+        });
+
+        return;
+      }
+
+      saveCpddPreference(
+        {
+          application,
+          applicationQuote,
+          data: {
+            ...data,
+            lender,
+          },
+        },
+        {
+          onSuccess: () => {
+            close();
+            addNotification({
+              severity: 'success',
+              description: 'Lender preference saved.',
+            });
+          },
+          onError: (errors) => {
+            addNotification({
+              severity: 'error',
+              description: getServerError(errors),
+            });
+          },
+        }
+      );
     },
-    (errors: FieldErrors<CpddPreferenceSchemaType>) => {
-      console.log(errors);
-    }
+    (errors) => console.warn(errors)
   );
 
   const handleSave = useCallback(() => {
@@ -114,8 +215,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
         onClick: handleSave,
         buttonProps: {
           variant: 'contained',
-          // TODO: Loading states.
-          // loading: isSaving,
+          loading: isSavingBidPreference || isSavingBidSecondaryPreference || isSavingCpddPreference,
         },
       }}
       secondaryAction={{

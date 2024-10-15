@@ -41,5 +41,7 @@ class SaveBidSecondaryPreferenceController
             type: BidLenderType::Alternative,
             bidData: UpdateBidData::fromSaveBidSecondaryPreferenceRequest($request),
         );
+
+        return response()->noContent();
     }
 }

@@ -1,0 +1,25 @@
+import { useHttpClientContext } from '@/providers';
+import { CpddPreferenceSchemaType } from '@/schemas';
+import { TypeOfEnumsLenderSlug } from '@/types/enums';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+type SaveCpddPreferenceRequest = {
+  application: string;
+  applicationQuote: string;
+  data: CpddPreferenceSchemaType & {
+    lender: TypeOfEnumsLenderSlug;
+  };
+};
+
+export const useSaveCpddPreference = () => {
+  const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ application, applicationQuote, data }: SaveCpddPreferenceRequest) =>
+      client.post(`applications/${application}/enablement/quotes/${applicationQuote}/cpdd-preference`, data),
+    onSuccess: () => {
+      queryClient.resetQueries({ queryKey: ['useApplicationQuotes'] });
+    },
+  });
+};

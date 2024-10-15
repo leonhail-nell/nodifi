@@ -39,5 +39,7 @@ class SaveCpddPreferenceController
             lender: Lender::where('slug', $request->input('lender'))->firstOrFail(),
             cpddData: UpdateCreditProposalDisclosureData::fromSaveCpddPreferenceRequest($request),
         );
+
+        return response()->noContent();
     }
 }

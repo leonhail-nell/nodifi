@@ -34,7 +34,7 @@ it('it saves a secondary bid preference', function () {
             'recommendationReason' => 'Plenti is a great alternative as they also offer no early repayment fee.',
         ]
     )
-        ->assertOk();
+        ->assertNoContent();
 
     $lender = Lender::where('slug', LenderSlug::Plenti)->firstOrFail();
 

@@ -1,0 +1,25 @@
+import { useHttpClientContext } from '@/providers';
+import { BidSecondaryPreferenceSchemaType } from '@/schemas';
+import { TypeOfEnumsLenderSlug } from '@/types/enums';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+type SaveBidSecondaryPreferenceRequest = {
+  application: string;
+  applicationQuote: string;
+  data: BidSecondaryPreferenceSchemaType & {
+    lender: TypeOfEnumsLenderSlug;
+  };
+};
+
+export const useSaveBidSecondaryPreference = () => {
+  const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ application, applicationQuote, data }: SaveBidSecondaryPreferenceRequest) =>
+      client.post(`applications/${application}/enablement/quotes/${applicationQuote}/bid-secondary-preference`, data),
+    onSuccess: () => {
+      queryClient.resetQueries({ queryKey: ['useApplicationQuotes'] });
+    },
+  });
+};

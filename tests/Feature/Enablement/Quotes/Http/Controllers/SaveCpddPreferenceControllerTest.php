@@ -38,7 +38,7 @@ it('it creates cpdd preferences', function () {
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
         ]
     )
-        ->assertOk();
+        ->assertNoContent();
 
     $lender = Lender::where('slug', LenderSlug::Plenti->value)->firstOrFail();
 
@@ -73,7 +73,7 @@ it('it updates cpdd preferences', function () {
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
         ]
     )
-        ->assertOk();
+        ->assertNoContent();
 
     $lender = Lender::where('slug', LenderSlug::Plenti->value)->firstOrFail();
 
@@ -108,7 +108,7 @@ it('it creates cpdd preferences when the existing cpdd preferences are voided', 
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
         ]
     )
-        ->assertOk();
+        ->assertNoContent();
 
     $lender = Lender::where('slug', LenderSlug::Plenti->value)->firstOrFail();
 

@@ -15,8 +15,8 @@ import {
 } from '@/components';
 import { BrokerageMethods, Modal } from '@/constants';
 import {
+  useApplication,
   useApplicationQuote,
-  useCurrentUser,
   useDeleteApplicationQuote,
   useEditQuote,
   useGenerateQuotePdf,
@@ -26,7 +26,7 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
-import { TypeOfEnumsLenderSlug } from '@/types/enums';
+import { EnablementEnumsComplianceDocumentType, TypeOfEnumsLenderSlug } from '@/types/enums';
 import { getServerError, isLender, transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete, Description, ErrorOutline } from '@mui/icons-material';
@@ -36,9 +36,9 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditLenderComparison = () => {
-  const { application, quote: id } = useParams();
-  const { data: currentUser } = useCurrentUser();
-  const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(application, id, {
+  const { application: applicationId, quote: id } = useParams();
+  const { data: application } = useApplication(applicationId);
+  const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {
     useErrorBoundary: true,
   });
   const {
@@ -145,7 +145,7 @@ export const EditLenderComparison = () => {
 
     deleteApplicationQuote(
       {
-        application,
+        application: application.id,
         applicationQuote: id,
       },
       {
@@ -358,7 +358,9 @@ export const EditLenderComparison = () => {
       />
       <ApplicationQuoteSetPreferencesDrawer
         lender={lender}
-        preferenceFor={currentUser?.user.userSettings.bid ? 'bid' : 'cpdd'}
+        preferenceFor={
+          application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
+        }
       />
     </PageContainer>
   );

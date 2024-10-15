@@ -41,5 +41,7 @@ class SaveBidPreferenceController
             type: BidLenderType::Primary,
             bidData: UpdateBidData::fromSaveBidPreferenceRequest($request),
         );
+
+        return response()->noContent();
     }
 }

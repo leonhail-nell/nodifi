@@ -44,7 +44,7 @@ it('saves a primary bid preference lender comparison', function () {
             'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
         ]
     )
-        ->assertOk();
+        ->assertNoContent();
 
     $lender = Lender::where('slug', LenderSlug::Plenti)->firstOrFail();
 
@@ -89,7 +89,7 @@ it('saves a primary bid preference when the tmd fit is no', function () {
             'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
         ]
     )
-        ->assertOk();
+        ->assertNoContent();
 
     $lender = Lender::where('slug', LenderSlug::Plenti)->firstOrFail();
 
@@ -257,7 +257,7 @@ it('maps lender comparison data', function () {
             'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
         ]
     )
-        ->assertOk();
+        ->assertNoContent();
 
     $lender = Lender::where('slug', LenderSlug::Plenti)->firstOrFail();
 
@@ -306,7 +306,7 @@ it('maps loan calculator data', function () {
             'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
         ]
     )
-        ->assertOk();
+        ->assertNoContent();
 
     $lender = Lender::where('slug', LenderSlug::Plenti)->firstOrFail();
 
