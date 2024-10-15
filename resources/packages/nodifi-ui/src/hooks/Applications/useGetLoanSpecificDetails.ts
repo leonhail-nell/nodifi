@@ -8,6 +8,7 @@ export const useGetLoanSpecificDetails = (application?: string, options?: { useE
     queryKey: ['useGetLoanSpecificDetails', application],
     queryFn: () => client.get(`applications/${application}/enablement/loan-details`),
     enabled: !!application,
+    refetchOnWindowFocus: true,
     ...options,
   });
 };

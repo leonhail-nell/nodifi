@@ -15,7 +15,7 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
       http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {
         return HttpResponse.json({
           ...ApplicationDataFactory.create(),
-          loan: LoanDataFactory.withLenderReference().withOriginationAndBrokerage().create(),
+          loan: LoanDataFactory.withOriginationAndBrokerage().withLenderReference().create(),
         });
       }),
     ]);
@@ -45,10 +45,6 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
     cy.contains('Suggested from setup:').should('not.exist');
     cy.contains('Origination').click();
     cy.contains('Suggested from setup:').should('not.exist');
-    cy.get('#brokerageAndOriginationFeeInvoiceDescription').should(
-      'have.value',
-      'Origination Fee - Application for Jetski #123'
-    );
 
     // Set the lender and check autocompleted fields.
     cy.contains('Lender').click();

@@ -43,7 +43,10 @@ Cypress.config('viewportHeight', 800);
 
 Cypress.Commands.add('mount', mount);
 
-MockService.startMockService();
+Cypress.on('test:before:run:async', async () => {
+  await MockService.startMockService();
+});
+
 MockService.mockEndpoint([
   http.get('http://localhost/users/current-user', () => HttpResponse.json(UserDataFactory.testAdmin().create())),
 ]);

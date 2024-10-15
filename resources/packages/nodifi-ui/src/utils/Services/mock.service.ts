@@ -5,9 +5,9 @@ const worker = setupWorker();
 
 let isStarted = false;
 
-export const startMockService = () => {
+export const startMockService = async () => {
   if (!isStarted) {
-    worker.start();
+    await worker.start();
     isStarted = true;
   }
 };
