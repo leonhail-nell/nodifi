@@ -7,6 +7,7 @@ export * from './useChangeApplicationType';
 export * from './useCreateApplicationQuote';
 export * from './useDeleteApplicationQuote';
 export * from './useDeleteSecurity';
+export * from './useGetApplicationFiles';
 export * from './useGetIndividualBusinessDetails';
 export * from './useGetIndividualPersonDetails';
 export * from './useGetLenderFlow';

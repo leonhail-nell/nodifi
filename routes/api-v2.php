@@ -358,6 +358,7 @@ Route::middleware([
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
                 Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
+                Route::get('files', Enablement\ApplicationFilesController::class)->name('files');
 
                 Route::prefix('cpdd')->name('cpdd.')->group(function () {
                     Route::get('/', Enablement\Cpdd\GetCpddDetailsController::class)->name('index');

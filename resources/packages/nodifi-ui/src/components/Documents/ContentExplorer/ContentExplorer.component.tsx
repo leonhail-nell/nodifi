@@ -18,8 +18,8 @@ const StyledContentExplorer = styled(Box)(() => ({
   },
 }));
 
-export const ContentExplorer = ({ boxFolderId, boxToken }: ContentExplorerProps) => {
-  useContentExplorer(boxFolderId, boxToken, '#box-container');
+export const ContentExplorer = ({ boxFolderId, boxToken, application }: ContentExplorerProps) => {
+  useContentExplorer({ boxFolderId, boxToken, application });
 
-  return <StyledContentExplorer id="box-container"></StyledContentExplorer>;
+  return <StyledContentExplorer id={`boxContainer-${boxFolderId}`}></StyledContentExplorer>;
 };

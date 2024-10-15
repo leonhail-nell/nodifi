@@ -1,4 +1,5 @@
 export interface ContentExplorerProps {
-  boxFolderId: string | number;
+  boxFolderId: string;
   boxToken: string | null;
+  application?: string;
 }

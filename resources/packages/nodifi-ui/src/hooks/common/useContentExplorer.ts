@@ -1,3 +1,4 @@
+import { LenderResultsLogo } from '@/constants';
 import { useCallback, useEffect, useRef } from 'react';
 
 class ContentExplorer {
@@ -20,7 +21,13 @@ interface BoxWindow extends Window {
 
 declare let window: BoxWindow;
 
-export const useContentExplorer = (boxFolderId: string | number, boxToken: string | null, container: string) => {
+interface UseContentExplorerProps {
+  boxFolderId: string;
+  boxToken: string | null;
+  application?: string;
+}
+
+export const useContentExplorer = ({ boxFolderId, boxToken, application }: UseContentExplorerProps) => {
   const contentExplorerRef = useRef<ContentExplorer | null>(null);
 
   const loadResource = useCallback((type: string, url: string) => {
@@ -55,11 +62,12 @@ export const useContentExplorer = (boxFolderId: string | number, boxToken: strin
       if ('Box' in window) {
         contentExplorerRef.current = new window.Box.ContentExplorer();
         contentExplorerRef.current.show(boxFolderId, boxToken, {
-          container,
+          ...(application && { logoUrl: LenderResultsLogo.nodifi }),
+          container: `#boxContainer-${boxFolderId}`,
           canDownload: true,
           canDelete: true,
           canRename: true,
-          canUpload: false,
+          canUpload: !!application,
           canShare: false,
           canSetShareAccess: false,
         });
@@ -70,7 +78,7 @@ export const useContentExplorer = (boxFolderId: string | number, boxToken: strin
       if (explorerCss.parentNode) document.head.removeChild(explorerCss);
       if (boxCdnExplorer.parentNode) document.head.removeChild(boxCdnExplorer);
     };
-  }, [boxFolderId, boxToken, container, loadResource]);
+  }, [boxFolderId, boxToken, application, loadResource]);
 
   return contentExplorerRef;
 };
