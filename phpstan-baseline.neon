@@ -4431,26 +4431,6 @@ parameters:
 			path: app/Enablement/Data/Responses/FundingInsuranceData.php
 
 		-
-			message: "#^Cannot access property \\$purchase_deposit_trade_in_amount on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Data/Responses/FundingRequirementsData.php
-
-		-
-			message: "#^Cannot access property \\$purchase_payment_payout_amount on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Data/Responses/FundingRequirementsData.php
-
-		-
-			message: "#^Cannot call method purchases\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Data/Responses/FundingRequirementsData.php
-
-		-
-			message: "#^Parameter \\#1 \\$value of static method App\\\\Enums\\\\YesNo\\:\\:tryFrom\\(\\) expects int\\|string, string\\|null given\\.$#"
-			count: 1
-			path: app/Enablement/Data/Responses/LenderDetailsData.php
-
-		-
 			message: "#^Cannot call method isClosed\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Enablement/Data/Responses/LoanDetailsData.php

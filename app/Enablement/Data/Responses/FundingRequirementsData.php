@@ -25,8 +25,8 @@ class FundingRequirementsData extends Data
     public static function fromLoan(Loan $loan): self
     {
         $purchases = $loan->application
-            ->purchases()
-            ->get();
+            ?->purchases()
+            ->get() ?: collect();
 
         return new self(
             saleType: SaleType::tryFrom($loan->sale_type),
@@ -35,7 +35,7 @@ class FundingRequirementsData extends Data
             tradeInAmount: Money::make($purchases->sum->trade_in_amount),
             payoutAmount: Money::make($purchases->sum->payout_amount),
             requiredLoanAmount: Money::makeWhen($loan->actual_required_loan_amount)
-                ?: $loan->application->purchase_payment_payout_amount->minus($loan->application->purchase_deposit_trade_in_amount),
+                ?: $loan->application?->purchase_payment_payout_amount?->minus($loan->application?->purchase_deposit_trade_in_amount ?: 0) ?: Money::make(0),
         );
     }
 }

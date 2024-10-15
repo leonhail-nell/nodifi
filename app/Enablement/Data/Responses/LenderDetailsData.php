@@ -48,11 +48,12 @@ class LenderDetailsData extends Data
         return new self(
             lender: LenderData::tryFrom($loan->actualLender),
             otherLenderName: $loan->other_lender_name,
-            requiredAmount: Money::make($loan->actual_required_loan_amount),
+            requiredAmount: Money::makeWhen($loan->actual_required_loan_amount)
+                ?: $loan->application?->purchase_payment_payout_amount?->minus($loan->application?->purchase_deposit_trade_in_amount ?: 0) ?: Money::make(0),
             totalAmountFinanced: Money::make($loan->actual_total_amount_financed),
             monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),
             loanReference: $loan->actual_lender_reference,
-            financeForBusinessPurpose: $isCommercial = YesNo::tryFrom($loan->finance_for_business_purposes)?->toBoolean() ?: false,
+            financeForBusinessPurpose: $isCommercial = YesNo::tryFromNull($loan->finance_for_business_purposes)?->toBoolean() ?: false,
             loanProduct: LoanType::tryFrom($loan->loan_type),
             loanType: $loan->getReferralHubLoanType(),
             personalLoanReason: ! $isCommercial && $loan->isUnsecured()
