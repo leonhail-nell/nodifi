@@ -1,5 +1,7 @@
 import {
   AmortisationCalculator,
+  ApplicationQuotePreferenceType,
+  ApplicationQuoteSetPreferencesDrawer,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -7,15 +9,24 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { AmortisationCalculatorType } from '@/constants';
+import { AmortisationCalculatorType, Modal } from '@/constants';
 import {
   StructuredPaymentPeriodsRequest,
   useAmortisationCalculator,
+  useApplication,
   useGetAmortisationCalculator,
+  useModal,
   useStructuredPaymentPeriods,
 } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
-import { EnumsFinancialMethod } from '@/types/enums';
+import {
+  EnablementEnumsComplianceDocumentType,
+  EnumsFinancialMethod,
+  EnumsLenderSlug,
+  TypeOfEnumsLenderSlug,
+} from '@/types/enums';
+import { isLender } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, ButtonGroup, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
 import { ArrowDropDownIcon } from '@mui/x-date-pickers';
@@ -24,8 +35,11 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditLoanCalculator = () => {
-  const { application } = useParams();
+  const { application: applicationId } = useParams();
+  const { data: application } = useApplication(applicationId);
   const [, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
+  const [lender, setLender] = useState<TypeOfEnumsLenderSlug>(EnumsLenderSlug.Other);
+  const [preferenceType, setPreferenceType] = useState<ApplicationQuotePreferenceType>('primary');
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
   // Comment out until integration has been completed we don't want to overwrite the app loan calculator
   // const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
@@ -35,11 +49,12 @@ export const EditLoanCalculator = () => {
     data: storedCalculator,
     isSuccess: storedCalculatorIsSuccess,
     isFetching: storedCalculatorIsFetching,
-  } = useGetAmortisationCalculator(application);
+  } = useGetAmortisationCalculator(applicationId);
   // Comment out until integration has been completed we don't want to overwrite the app loan calculator
-  // const { addNotification } = useNotifications();
+  const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [openPreferencesModal] = useModal(Modal.ApplicationQuotePreferencesDrawer);
 
   const methods = useForm<AmortisationCalculatorFormSchemaType>({
     resolver: zodResolver(amortisationCalculatorFormSchema),
@@ -106,7 +121,7 @@ export const EditLoanCalculator = () => {
   }, [handleSubmit, reset]);
 
   const handleSave = useCallback(() => {
-    if (!application) return;
+    if (!applicationId) return;
 
     // Comment out until integration has been completed we don't want to overwrite the app loan calculator
     // storeAmortisationCalculator(
@@ -128,7 +143,7 @@ export const EditLoanCalculator = () => {
     //       }),
     //   }
     // );
-  }, [application]);
+  }, [applicationId]);
 
   const handleSetRegularRepayment = useCallback(
     (regularRepayment: string) => {
@@ -163,12 +178,33 @@ export const EditLoanCalculator = () => {
   }, []);
 
   const handleSetPrimaryPreference = useCallback(() => {
-    console.log('Set primary preference.');
-  }, []);
+    if (application?.loan?.lender?.slug && isLender(application?.loan?.lender?.slug)) {
+      setLender(application?.loan?.lender?.slug);
+      setPreferenceType('primary');
+      openPreferencesModal();
+      return;
+    }
+
+    addNotification({
+      severity: 'error',
+      description: 'A lender must be set on the loan before setting a preference.',
+    });
+  }, [setPreferenceType, openPreferencesModal, setLender, addNotification, application]);
 
   const handleSetSecondaryPreference = useCallback(() => {
-    console.log('Set secondary preference.');
-  }, []);
+    if (application?.loan?.lender?.slug && isLender(application?.loan?.lender?.slug)) {
+      setLender(application?.loan?.lender?.slug);
+      setPreferenceType('secondary');
+      openPreferencesModal();
+      handleCloseMenu();
+      return;
+    }
+
+    addNotification({
+      severity: 'error',
+      description: 'A lender must be set on the loan before setting a secondary preference.',
+    });
+  }, [setPreferenceType, openPreferencesModal, handleCloseMenu, setLender, addNotification, application]);
 
   const results = calculatedResults || storedCalculator?.results;
 
@@ -187,9 +223,11 @@ export const EditLoanCalculator = () => {
                 </Button>
                 <ButtonGroup variant="contained" color="primary">
                   <Button onClick={handleSetPrimaryPreference}>Set Primary Preference</Button>
-                  <Button size="small" onClick={handleOpenMenu}>
-                    <ArrowDropDownIcon />
-                  </Button>
+                  {application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid && (
+                    <Button size="small" onClick={handleOpenMenu}>
+                      <ArrowDropDownIcon />
+                    </Button>
+                  )}
                 </ButtonGroup>
               </Stack>
             }
@@ -238,6 +276,14 @@ export const EditLoanCalculator = () => {
           <ListItemText>Set Secondary Preference</ListItemText>
         </MenuItem>
       </Menu>
+
+      <ApplicationQuoteSetPreferencesDrawer
+        lender={lender}
+        preferenceType={preferenceType}
+        preferenceFor={
+          application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
+        }
+      />
     </>
   );
 };

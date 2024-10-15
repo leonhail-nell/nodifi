@@ -20,18 +20,18 @@ import { EnablementQuotesEnumsClientRecommendationReason, TypeOfEnumsLenderSlug 
 import { getServerError } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
-type PreferenceType = 'primary' | 'secondary';
+export type ApplicationQuotePreferenceType = 'primary' | 'secondary';
 
-type PreferenceFor = 'bid' | 'cpdd';
+type ApplicationQuotePreferenceFor = 'bid' | 'cpdd';
 
 interface ApplicationQuoteSetPreferencesDrawerProps {
-  preferenceFor: PreferenceFor;
+  preferenceFor: ApplicationQuotePreferenceFor;
   lender?: TypeOfEnumsLenderSlug;
-  preferenceType?: PreferenceType;
+  preferenceType?: ApplicationQuotePreferenceType;
 }
 
 export const ApplicationQuoteSetPreferencesDrawer = ({
@@ -42,11 +42,22 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   const { application, quote: applicationQuote } = useParams();
   const { addNotification } = useNotifications();
   const [, close, isOpen] = useModal(Modal.ApplicationQuotePreferencesDrawer);
-  const [preference, setPreference] = useState<PreferenceType>(preferenceType ?? 'primary');
+  const [selectedPreference, setSelectedPreference] = useState<ApplicationQuotePreferenceType>(
+    preferenceType ?? 'primary'
+  );
   const { mutate: saveBidPreference, isLoading: isSavingBidPreference } = useSaveBidPreference();
   const { mutate: saveBidSecondaryPreference, isLoading: isSavingBidSecondaryPreference } =
     useSaveBidSecondaryPreference();
   const { mutate: saveCpddPreference, isLoading: isSavingCpddPreference } = useSaveCpddPreference();
+
+  // The preference type (primary or secondary) can be set by the parent component,
+  // and if not set we show a toggle button to set it in this component. Here we
+  // default to the provided preference type, then fall back to the toggle
+  // button if it is not set.
+  const preference = useMemo<ApplicationQuotePreferenceType>(
+    () => preferenceType ?? selectedPreference,
+    [preferenceType, selectedPreference]
+  );
 
   const bidPreferenceMethods = useForm<BidPreferenceSchemaType>({
     resolver: zodResolver(bidPreferenceSchema),
@@ -243,7 +254,12 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
                 : 'The current secondary preference will be replaced.'
             }
             renderField={() => (
-              <ToggleButtonGroup exclusive fullWidth onChange={(_, value) => setPreference(value)} value={preference}>
+              <ToggleButtonGroup
+                exclusive
+                fullWidth
+                onChange={(_, value) => setSelectedPreference(value)}
+                value={preference}
+              >
                 <ToggleButton value={'primary'}>Primary</ToggleButton>
                 <ToggleButton value={'secondary'}>Secondary</ToggleButton>
               </ToggleButtonGroup>
