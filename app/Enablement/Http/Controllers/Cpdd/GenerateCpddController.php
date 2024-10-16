@@ -9,7 +9,7 @@ use App\Documents\Documents;
 use App\Enablement\Http\Requests\Cpdd\UpdateCpddDetailsRequest;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
-use Illuminate\Http\Response;
+use Gate;
 
 class GenerateCpddController
 {
@@ -19,10 +19,9 @@ class GenerateCpddController
         Documents $documents,
         CreditProposalDisclosureDocument $creditProposalDisclosureDocument,
     ) {
-        abort_unless(
-            $application->requiresCpdd(),
-            Response::HTTP_FORBIDDEN,
-            'Application does not require a credit proposal disclosure document.'
+        Gate::allowIf(
+            condition: $application->requiresCpdd(),
+            message: 'Application does not require a credit proposal disclosure document.'
         );
 
         /** @var \App\Models\Application\CreditProposalDisclosure $creditProposalDisclosure */

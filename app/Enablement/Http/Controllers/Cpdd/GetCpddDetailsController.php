@@ -8,7 +8,7 @@ use App\Enablement\Data\Responses\CpddDetailsData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes;
-use Illuminate\Http\Response;
+use Gate;
 
 class GetCpddDetailsController
 {
@@ -20,10 +20,9 @@ class GetCpddDetailsController
     #[Attributes\Response(CpddDetailsData::class)]
     public function __invoke(Application $application)
     {
-        abort_unless(
-            $application->requiresCpdd(),
-            Response::HTTP_FORBIDDEN,
-            'Application does not require a credit proposal disclosure document.'
+        Gate::allowIf(
+            condition: $application->requiresCpdd(),
+            message: 'Application does not require a credit proposal disclosure document.'
         );
 
         if (! $application->creditProposalDisclosure) {

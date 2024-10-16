@@ -367,6 +367,7 @@ Route::middleware([
                 });
 
                 Route::prefix('bid')->name('bid.')->group(function () {
+                    Route::patch('/', Enablement\Bid\UpdateBidDetailsController::class)->name('update');
                     Route::post('/send', Enablement\Bid\SendBidController::class)->name('send');
                 });
 

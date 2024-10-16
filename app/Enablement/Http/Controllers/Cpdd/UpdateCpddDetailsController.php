@@ -8,6 +8,7 @@ use App\Enablement\Http\Requests\Cpdd\UpdateCpddDetailsRequest;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes;
+use Gate;
 use Illuminate\Http\Response;
 
 class UpdateCpddDetailsController
@@ -20,10 +21,9 @@ class UpdateCpddDetailsController
     #[Attributes\Response(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, UpdateCpddDetailsRequest $request)
     {
-        abort_unless(
-            $application->requiresCpdd(),
-            Response::HTTP_FORBIDDEN,
-            'Application does not require a credit proposal disclosure document.'
+        Gate::allowIf(
+            condition: $application->requiresCpdd(),
+            message: 'Application does not require a credit proposal disclosure document.'
         );
 
         $application->creditProposalDisclosure

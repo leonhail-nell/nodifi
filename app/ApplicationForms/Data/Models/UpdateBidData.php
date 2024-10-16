@@ -6,6 +6,7 @@ namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\PreferencesAndPriorities\Requests\UpdatePreferencesAndPrioritiesRequest;
 use App\Data\Data;
+use App\Enablement\Http\Requests\Bid\UpdateBidDetailsRequest;
 use App\Enablement\Quotes\Enums\ClientRecommendationReason;
 use App\Enablement\Quotes\Http\Requests\SaveBidPreferenceRequest;
 use App\Enablement\Quotes\Http\Requests\SaveBidSecondaryPreferenceRequest;
@@ -53,7 +54,7 @@ class UpdateBidData extends Data
         ]);
     }
 
-    public static function fromSaveBidPreferenceRequest(SaveBidPreferenceRequest $request): static
+    public static function fromSaveBidPreferenceRequest(SaveBidPreferenceRequest|UpdateBidDetailsRequest $request): static
     {
         return static::defaultOptional([
             'recommendation_cost' => $request->input('cost'),
