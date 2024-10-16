@@ -8,4 +8,6 @@ return [
     'npm_binary_path' => env('NPM_BINARY_PATH', '/usr/local/bin/npm'),
 
     'chrome_profile_path' => env('CHROME_PROFILE_PATH'),
+
+    'chrome_executable_path' => env('CHROME_EXECUTABLE_PATH', '/usr/bin/chromium'),
 ];

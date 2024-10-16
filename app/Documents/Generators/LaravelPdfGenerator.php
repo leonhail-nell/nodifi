@@ -49,6 +49,7 @@ class LaravelPdfGenerator implements PdfGeneratorInterface
                 $browsershot->setOption('args', $args);
                 $browsershot->setNodeBinary(config('puppeteer.node_binary_path'));
                 $browsershot->setNpmBinary(config('puppeteer.npm_binary_path'));
+                $browsershot->setChromePath(config('puppeteer.chrome_executable_path'));
             });
 
         $hasHeaderTemplate = $this->view->exists($headerTemplatePath = $template.'-header');
