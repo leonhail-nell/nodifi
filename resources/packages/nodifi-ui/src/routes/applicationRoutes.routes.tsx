@@ -7,6 +7,7 @@ import {
   BidDocument,
   BrokerageAndOriginationFeeInvoiceIndex,
   CommercialLendingIndex,
+  CpddDocument,
   Documents,
   EditSecurity,
   Entities,
@@ -127,6 +128,10 @@ export const applicationRoutes = (): RouteObject[] => [
           {
             path: 'bid-document',
             element: <BidDocument />,
+          },
+          {
+            path: 'cpdd-document',
+            element: <CpddDocument />,
           },
         ],
       },

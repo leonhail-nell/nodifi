@@ -4,19 +4,25 @@ import { Edit } from '@mui/icons-material';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 
-export const LoanSummaryPanel = ({ onEdit, loan }: { onEdit?: () => void; loan?: App.Data.Applications.LoanData }) => {
+export const LoanSummaryPanel = ({
+  onEdit,
+  lenderDetails,
+}: {
+  onEdit?: () => void;
+  lenderDetails?: App.Enablement.Data.Responses.LenderDetailsData;
+}) => {
   const lenderLogo = useMemo(() => {
     const defaultLogo = `${import.meta.env.VITE_S3_URL}/img/no-image.png`;
 
-    if (loan?.lender?.slug) {
-      return LenderLogosFromSlug[loan.lender.slug] ?? defaultLogo;
+    if (lenderDetails?.lender?.slug) {
+      return LenderLogosFromSlug[lenderDetails.lender.slug] ?? defaultLogo;
     }
 
     return defaultLogo;
-  }, [loan]);
+  }, [lenderDetails]);
 
   return (
-    <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50] })}>
+    <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50], maxWidth: 350 })}>
       <Stack spacing={2}>
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
           <Typography variant={'h5'}>Primary Lender</Typography>
@@ -33,12 +39,12 @@ export const LoanSummaryPanel = ({ onEdit, loan }: { onEdit?: () => void; loan?:
             height={'100%'}
             breakPoints={{ xs: 12 }}
           >
-            <Logo src={lenderLogo} alt={'Primary Lender Logo'} maxHeight={42} maxWidth={160} />
+            <Logo src={lenderLogo} alt={'Primary Lender Logo'} maxHeight={42} maxWidth={120} />
           </LayoutGridItem>
-          <KeyValue keyText={'Lender'} valueText={loan?.lender?.name} />
-          <KeyValue keyText={'Total Financed'} valueText={loan?.requiredLoanAmount.currency} />
-          <KeyValue keyText={'Monthly Fee'} valueText={loan?.actualAccountFee.currency} />
-          <KeyValue keyText={'Monthly Payment'} valueText={loan?.actualMonthlyPayments.currency} />
+          <KeyValue keyText={'Lender'} valueText={lenderDetails?.lender?.name} />
+          <KeyValue keyText={'Total Financed'} valueText={lenderDetails?.totalAmountFinanced.currency} />
+          <KeyValue keyText={'Monthly Fee'} valueText={lenderDetails?.requiredAmount.currency} />
+          <KeyValue keyText={'Monthly Payment'} valueText={lenderDetails?.monthlyRepayment?.currency} />
         </LayoutGrid>
 
         <Divider />
@@ -49,70 +55,71 @@ export const LoanSummaryPanel = ({ onEdit, loan }: { onEdit?: () => void; loan?:
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Loan Term'}
-            valueText={loan?.actualTermMonths}
+            valueText={lenderDetails?.loanTerm}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Payment Terms'}
-            valueText={loan?.actualPaymentTerms}
+            valueText={lenderDetails?.paymentTerms}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Balloon'}
-            valueText={loan?.actualBalloon.currency}
+            valueText={lenderDetails?.balloon?.currency}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Base Rate'}
-            valueText={loan?.actualBaseRate}
+            valueText={lenderDetails?.baseRate}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Loan Rate'}
-            valueText={loan?.actualCustomerRate}
+            valueText={lenderDetails?.loanRate}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Payment Frequency'}
-            valueText={loan?.actualPaymentFrequency}
+            valueText={lenderDetails?.paymentFrequency}
           />
+          {/* TODO: no mapping on DTO yet */}
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Brokerage Inc GST'}
-            valueText={loan?.actualBrokerFee.currency}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Origination Fee'}
-            valueText={loan?.originationFee.currency}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Origination Fee Financed'}
-            valueText={loan?.originationFeeFinanced ? 'Yes' : 'No'}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Total Commission'}
-            valueText={loan?.totalCommissions.currency}
+            valueText={''}
           />
 
           <Typography variant={'small'}>
@@ -123,49 +130,49 @@ export const LoanSummaryPanel = ({ onEdit, loan }: { onEdit?: () => void; loan?:
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Establishment Fee'}
-            valueText={loan?.establishmentFee.currency}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Establishment Fee Financed'}
-            valueText={loan?.establishmentFee ? 'Yes' : 'No'}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Risk Fee'}
-            valueText={loan?.riskFee.currency}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Risk Fee Financed'}
-            valueText={loan?.riskFeeFinanced ? 'Yes' : 'No'}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'PPSR Fee'}
-            valueText={loan?.ppsrFee.currency}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'PPSR Fee Financed'}
-            valueText={loan?.ppsrFeeFinanced ? 'Yes' : 'No'}
+            valueText={''}
           />
           <KeyValue
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Total Bank Fees'}
-            valueText={loan?.totalBankFees.currency}
+            valueText={''}
           />
         </Stack>
       </Stack>
