@@ -115,7 +115,7 @@ export const enablementPages: {
     label: 'Application',
     route: 'application',
     icon: DescriptionOutlined,
-    applicationType: [ApplicationType.individual, ApplicationType.business],
+    applicationType: [ApplicationType.individual],
   },
   {
     label: 'Documents',
