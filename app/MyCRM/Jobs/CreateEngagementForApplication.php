@@ -9,7 +9,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use App\MyCRM\Connector\MyCRMConnector;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Events\ShouldDispatchAfterCommit;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -17,7 +16,7 @@ use Illuminate\Queue\SerializesModels;
 use Omniphx\Forrest\Client;
 use RuntimeException;
 
-class CreateEngagementForApplication implements ShouldDispatchAfterCommit, ShouldQueue
+class CreateEngagementForApplication implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 

@@ -15,8 +15,8 @@ class LeadObserver
 {
     public function created(Lead $lead): void
     {
-        CreateEngagementForApplication::dispatch($lead);
-        PushLeadToNodifiCrm::dispatch($lead);
+        CreateEngagementForApplication::dispatch($lead)->afterCommit();
+        PushLeadToNodifiCrm::dispatch($lead)->afterCommit();
     }
 
     public function saving(Lead $lead): void

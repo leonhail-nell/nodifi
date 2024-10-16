@@ -10,12 +10,11 @@ use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
-use Illuminate\Contracts\Events\ShouldDispatchAfterCommit;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 
-class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldDispatchAfterCommit, ShouldQueue
+class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
     public $queue = 'nodificrm';
 
