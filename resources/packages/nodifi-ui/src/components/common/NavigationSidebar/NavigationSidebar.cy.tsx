@@ -10,7 +10,7 @@ const fixture = {
       applicationType: NodifiEnumValuesApplicationType.CommercialLending,
     }),
     loan: LoanDataFactory.create({
-      loanType: NodifiEnumValuesLoanType.CommercialLending,
+      loanType: NodifiEnumValuesLoanType.Unknown,
     }),
   },
   consumerAssetApplication: {
