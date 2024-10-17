@@ -1468,7 +1468,7 @@ class Application extends Model
     protected function type(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ApplicationType::tryFromNull(filled($value) ? $value : $this->applicationType()),
+            get: fn ($value) => ApplicationType::tryFromNull($this->applicationType() ?: $value),
             set: fn ($value) => ApplicationType::tryFromNull($value)?->value,
         );
     }

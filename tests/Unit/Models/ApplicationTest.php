@@ -987,6 +987,14 @@ it('has an application type that falls through to computed application type', fu
     expect($application->applicationType())->toBeNull();
 });
 
+it('has an application type that resolves from the application structure when it is present', function () {
+    $application = Application::factory()->consumerJoint()->create([
+        'type' => (string) ApplicationType::consumerIndividualNonBorrowingSpouse(),
+    ]);
+
+    expect($application->type->value)->toBe((string) ApplicationType::consumerJoint());
+});
+
 it('will reset the flow status if target is not assister', function (
     ?string $target,
     int $expected,
