@@ -137,16 +137,8 @@ export const SaleTypeOptions = [
     value: NodifiEnumValuesSaleType.Dealer,
   },
   {
-    label: NodifiEnumValuesSaleType.PreApproval,
-    value: NodifiEnumValuesSaleType.PreApproval,
-  },
-  {
     label: NodifiEnumValuesSaleType.PrivateSale,
     value: NodifiEnumValuesSaleType.PrivateSale,
-  },
-  {
-    label: NodifiEnumValuesSaleType.Purchase,
-    value: NodifiEnumValuesSaleType.Purchase,
   },
   {
     label: NodifiEnumValuesSaleType.Refinance,
@@ -155,14 +147,6 @@ export const SaleTypeOptions = [
   {
     label: NodifiEnumValuesSaleType.SaleBuyback,
     value: NodifiEnumValuesSaleType.SaleBuyback,
-  },
-  {
-    label: NodifiEnumValuesSaleType.TopUp,
-    value: NodifiEnumValuesSaleType.TopUp,
-  },
-  {
-    label: NodifiEnumValuesSaleType.Variation,
-    value: NodifiEnumValuesSaleType.Variation,
   },
 ] as const;
 

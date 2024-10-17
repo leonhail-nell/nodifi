@@ -2,7 +2,7 @@ import { FeeFinancedRow, FieldWrapper, LayoutGrid } from '@/components';
 import { SaleTypeOptions, loanReasonOptions } from '@/constants';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
-import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, Divider, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Control, Controller, UseFormWatch, useFormState } from 'react-hook-form';
 
@@ -75,18 +75,22 @@ export const FeesRequirements = ({
             renderField={(error, id) => (
               <Controller
                 control={control}
-                name={'feeRequirements.saleType'}
+                name={`feeRequirements.saleType`}
                 render={({ field: { ref, onChange, value, ...field } }) => (
-                  <Autocomplete
+                  <Select
                     id={id}
-                    onChange={(_, data) => {
-                      onChange(data?.value ?? null);
-                    }}
-                    value={SaleTypeOptions?.find((option) => option.value === value) ?? null}
-                    isOptionEqualToValue={(option, value) => option.value === value?.value}
-                    options={SaleTypeOptions}
-                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                  />
+                    inputRef={ref}
+                    error={error}
+                    onChange={(e) => onChange(e.target.value)}
+                    value={value ?? ''}
+                    {...field}
+                  >
+                    {SaleTypeOptions.map((option, index) => (
+                      <MenuItem key={index} value={option.value}>
+                        {option.label}
+                      </MenuItem>
+                    ))}
+                  </Select>
                 )}
               />
             )}
