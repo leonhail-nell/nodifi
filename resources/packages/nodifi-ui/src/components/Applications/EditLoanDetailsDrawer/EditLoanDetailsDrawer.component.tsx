@@ -22,7 +22,7 @@ import { useParams } from 'react-router-dom';
 export const EditLoanDetailsDrawer = () => {
   const { application } = useParams();
   const { data: lenders } = useLenders({ includeOther: true });
-  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { data: loanDetails, isSuccess } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
   const { mutate: updateLoanDetails, isLoading: updatingLoanDetails } = useUpdateLoanSpecificDetails();
   const { addNotification } = useNotifications();
 
@@ -37,43 +37,83 @@ export const EditLoanDetailsDrawer = () => {
     resolver: zodResolver(editLoanSpecificDetailsSchema),
     mode: 'onBlur',
     defaultValues: {
-      requiredLoanAmount: loanDetails?.lenderDetailsData.requiredAmount?.value,
-      lender: loanDetails?.lenderDetailsData.lender?.id.toString() ?? '',
-      otherLenderName: loanDetails?.lenderDetailsData.otherLenderName ?? '',
-      loanReference: loanDetails?.lenderDetailsData.loanReference ?? '',
-      loanTerm: loanDetails?.lenderDetailsData?.loanTerm
-        ? String(loanDetails?.lenderDetailsData.loanTerm)
-        : loanDetails?.lenderDetailsData.loanTerm,
-      balloon: loanDetails?.lenderDetailsData.balloon?.value ?? '',
-      loanRate: loanDetails?.lenderDetailsData.loanRate?.toString() ?? '',
-      baseRate: loanDetails?.lenderDetailsData.baseRate?.toString() ?? '',
-      brokerage: loanDetails?.lenderDetailsData.brokerageIncGst?.value ?? '',
-      paymentFrequency: loanDetails?.lenderDetailsData.paymentFrequency,
-      paymentTerms: loanDetails?.lenderDetailsData.paymentTerms,
-      monthlyAccountFees: loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
-      monthlyRepayment: loanDetails?.lenderDetailsData.monthlyRepayment?.value ?? '',
-      lenderNotes: loanDetails?.lenderDetailsData.lenderNotes ?? '',
+      requiredLoanAmount: '',
+      lender: '',
+      otherLenderName: '',
+      loanReference: '',
+      loanTerm: null,
+      balloon: '',
+      loanRate: '',
+      baseRate: '',
+      brokerage: '',
+      paymentFrequency: null,
+      paymentTerms: null,
+      monthlyAccountFees: '',
+      monthlyRepayment: '',
+      lenderNotes: '',
       feeRequirements: {
-        saleType: loanDetails?.fundingRequirementsData?.saleType ?? null,
-        personalLoanReason: loanDetails?.lenderDetailsData.personalLoanReason ?? null,
-        originationFee: loanDetails?.fundingInsuranceData.originationFee?.value ?? '',
-        originationFeeFinanced: loanDetails?.fundingInsuranceData.originationFeeFinanced,
-        lenderRebate: loanDetails?.fundingInsuranceData.lenderRebate?.value ?? '',
-        establishmentFee: loanDetails?.fundingInsuranceData.establishmentFee?.value ?? '',
-        establishmentFeeFinanced: loanDetails?.fundingInsuranceData.establishmentFeeFinanced,
-        riskFee: loanDetails?.fundingInsuranceData.riskFee?.value ?? '',
-        riskFeeFinanced: loanDetails?.fundingInsuranceData.riskFeeFinanced,
-        ppsrFee: loanDetails?.fundingInsuranceData.ppsrFee?.value ?? '',
-        ppsrFeeFinanced: loanDetails?.fundingInsuranceData.ppsrFeeFinanced,
-        otherBankFees: loanDetails?.fundingInsuranceData.otherBankFees?.value ?? '',
-        otherBankFeesFinanced: loanDetails?.fundingInsuranceData.otherBankFeesFinanced,
+        saleType: null,
+        personalLoanReason: null,
+        originationFee: '',
+        originationFeeFinanced: undefined,
+        lenderRebate: '',
+        establishmentFee: '',
+        establishmentFeeFinanced: undefined,
+        riskFee: '',
+        riskFeeFinanced: undefined,
+        ppsrFee: '',
+        ppsrFeeFinanced: undefined,
+        otherBankFees: '',
+        otherBankFeesFinanced: undefined,
       },
       payout: {
-        payoutQuote: loanDetails?.payoutData.payoutQuote?.value ?? '',
-        payoutQuoteExpiry: loanDetails?.payoutData.payoutExpiry ? new Date(loanDetails?.payoutData.payoutExpiry) : null,
-        actualPayoutAmount: loanDetails?.payoutData.actualPayoutAmount?.value ?? '',
+        payoutQuote: '',
+        payoutQuoteExpiry: null,
+        actualPayoutAmount: '',
       },
     },
+    ...(isSuccess && {
+      values: {
+        requiredLoanAmount: loanDetails?.lenderDetailsData.requiredAmount?.value,
+        lender: loanDetails?.lenderDetailsData.lender?.id.toString() ?? '',
+        otherLenderName: loanDetails?.lenderDetailsData.otherLenderName ?? '',
+        loanReference: loanDetails?.lenderDetailsData.loanReference ?? '',
+        loanTerm: loanDetails?.lenderDetailsData?.loanTerm
+          ? String(loanDetails?.lenderDetailsData.loanTerm)
+          : loanDetails?.lenderDetailsData.loanTerm,
+        balloon: loanDetails?.lenderDetailsData.balloon?.value ?? '',
+        loanRate: loanDetails?.lenderDetailsData.loanRate?.toString() ?? '',
+        baseRate: loanDetails?.lenderDetailsData.baseRate?.toString() ?? '',
+        brokerage: loanDetails?.lenderDetailsData.brokerageIncGst?.value ?? '',
+        paymentFrequency: loanDetails?.lenderDetailsData.paymentFrequency,
+        paymentTerms: loanDetails?.lenderDetailsData.paymentTerms,
+        monthlyAccountFees: loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
+        monthlyRepayment: loanDetails?.lenderDetailsData.monthlyRepayment?.value ?? '',
+        lenderNotes: loanDetails?.lenderDetailsData.lenderNotes ?? '',
+        feeRequirements: {
+          saleType: loanDetails?.fundingRequirementsData?.saleType ?? null,
+          personalLoanReason: loanDetails?.lenderDetailsData.personalLoanReason ?? null,
+          originationFee: loanDetails?.fundingInsuranceData.originationFee?.value ?? '',
+          originationFeeFinanced: loanDetails?.fundingInsuranceData.originationFeeFinanced,
+          lenderRebate: loanDetails?.fundingInsuranceData.lenderRebate?.value ?? '',
+          establishmentFee: loanDetails?.fundingInsuranceData.establishmentFee?.value ?? '',
+          establishmentFeeFinanced: loanDetails?.fundingInsuranceData.establishmentFeeFinanced,
+          riskFee: loanDetails?.fundingInsuranceData.riskFee?.value ?? '',
+          riskFeeFinanced: loanDetails?.fundingInsuranceData.riskFeeFinanced,
+          ppsrFee: loanDetails?.fundingInsuranceData.ppsrFee?.value ?? '',
+          ppsrFeeFinanced: loanDetails?.fundingInsuranceData.ppsrFeeFinanced,
+          otherBankFees: loanDetails?.fundingInsuranceData.otherBankFees?.value ?? '',
+          otherBankFeesFinanced: loanDetails?.fundingInsuranceData.otherBankFeesFinanced,
+        },
+        payout: {
+          payoutQuote: loanDetails?.payoutData.payoutQuote?.value ?? '',
+          payoutQuoteExpiry: loanDetails?.payoutData.payoutExpiry
+            ? new Date(loanDetails?.payoutData.payoutExpiry)
+            : null,
+          actualPayoutAmount: loanDetails?.payoutData.actualPayoutAmount?.value ?? '',
+        },
+      },
+    }),
   });
   const [, close, isOpen] = useModal(Modal.EditLoanDetailsDrawer);
 

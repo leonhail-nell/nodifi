@@ -17,6 +17,8 @@ export const useUpdateLoanSpecificDetails = () => {
     onSuccess: (_, { application }) => {
       queryClient.resetQueries(['useGetLoanSpecificDetails', application]);
       queryClient.resetQueries(['useGetLenderFlow', application]);
+      queryClient.resetQueries(['useGetLenderFlow', application]);
+      queryClient.resetQueries(['useGetCpddDetails', application]);
     },
   });
 };

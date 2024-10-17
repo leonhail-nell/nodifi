@@ -4,11 +4,11 @@ import {
   AmortisationCalculator,
   ApplicationDetails,
   ApplicationLayout,
-  BidDocument,
   BrokerageAndOriginationFeeInvoiceIndex,
   CommercialLendingIndex,
-  CpddDocument,
   Documents,
+  EditBidDocument,
+  EditCpddDocument,
   EditSecurity,
   Entities,
   GenerateDocument,
@@ -111,6 +111,14 @@ export const applicationRoutes = (): RouteObject[] => [
         element: <AmortisationCalculator />,
       },
       {
+        path: 'cpdd',
+        element: <EditCpddDocument />,
+      },
+      {
+        path: 'bid',
+        element: <EditBidDocument />,
+      },
+      {
         path: 'generate-documents',
         children: [
           {
@@ -124,14 +132,6 @@ export const applicationRoutes = (): RouteObject[] => [
           {
             path: 'brokerage-origination-fee-invoice',
             element: <BrokerageAndOriginationFeeInvoiceIndex />,
-          },
-          {
-            path: 'bid-document',
-            element: <BidDocument />,
-          },
-          {
-            path: 'cpdd-document',
-            element: <CpddDocument />,
           },
         ],
       },

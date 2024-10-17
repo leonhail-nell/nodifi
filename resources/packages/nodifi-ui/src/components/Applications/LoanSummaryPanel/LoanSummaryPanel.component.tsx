@@ -1,5 +1,7 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo, StyledCard } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
+import { NodifiEnumValuesAppLoanType } from '@/types/enums';
+import { itemExists } from '@/utils';
 import { Edit } from '@mui/icons-material';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
@@ -11,39 +13,38 @@ export const LoanSummaryPanel = ({
   onEdit?: () => void;
   lenderDetails?: App.Enablement.Data.Responses.LenderDetailsData;
 }) => {
-  const lenderLogo = useMemo(() => {
-    const defaultLogo = `${import.meta.env.VITE_S3_URL}/img/no-image.png`;
-
-    if (lenderDetails?.lender?.slug) {
-      return LenderLogosFromSlug[lenderDetails.lender.slug] ?? defaultLogo;
-    }
-
-    return defaultLogo;
-  }, [lenderDetails]);
+  const lenderLogo = useMemo(() => LenderLogosFromSlug[lenderDetails?.lender?.slug ?? ''], [lenderDetails]);
 
   return (
     <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50], maxWidth: 350 })}>
       <Stack spacing={2}>
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
           <Typography variant={'h5'}>Primary Lender</Typography>
+
           <Button variant={'text'} color={'info'} startIcon={<Edit fontSize={'small'} />} onClick={onEdit}>
             Edit
           </Button>
         </Stack>
 
         <LayoutGrid container spacing={2} breakPoints={{ xs: 6 }}>
-          <LayoutGridItem
-            direction={'row'}
-            justifyContent={'flex-start'}
-            alignItems={'center'}
-            height={'100%'}
-            breakPoints={{ xs: 12 }}
-          >
-            <Logo src={lenderLogo} alt={'Primary Lender Logo'} maxHeight={42} maxWidth={120} />
-          </LayoutGridItem>
+          {lenderLogo && (
+            <LayoutGridItem
+              direction={'row'}
+              justifyContent={'flex-start'}
+              alignItems={'center'}
+              height={'100%'}
+              breakPoints={{ xs: 12 }}
+            >
+              <Logo src={lenderLogo} alt={'Primary Lender Logo'} maxHeight={42} maxWidth={120} />
+            </LayoutGridItem>
+          )}
+
           <KeyValue keyText={'Lender'} valueText={lenderDetails?.lender?.name} />
+
           <KeyValue keyText={'Total Financed'} valueText={lenderDetails?.totalAmountFinanced.currency} />
+
           <KeyValue keyText={'Monthly Fee'} valueText={lenderDetails?.requiredAmount.currency} />
+
           <KeyValue keyText={'Monthly Payment'} valueText={lenderDetails?.monthlyRepayment?.currency} />
         </LayoutGrid>
 
@@ -57,20 +58,43 @@ export const LoanSummaryPanel = ({
             keyText={'Loan Term'}
             valueText={lenderDetails?.loanTerm}
           />
-          <KeyValue
-            direction={'row'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            keyText={'Payment Terms'}
-            valueText={lenderDetails?.paymentTerms}
-          />
-          <KeyValue
-            direction={'row'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            keyText={'Balloon'}
-            valueText={lenderDetails?.balloon?.currency}
-          />
+
+          {itemExists(
+            [
+              NodifiEnumValuesAppLoanType.CommercialAsset,
+              NodifiEnumValuesAppLoanType.BusinessFunding,
+              NodifiEnumValuesAppLoanType.ConsumerAsset,
+              NodifiEnumValuesAppLoanType.PersonalLoan,
+            ],
+            lenderDetails?.loanType
+          ) && (
+            <KeyValue
+              direction={'row'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              keyText={'Payment Terms'}
+              valueText={lenderDetails?.paymentTerms}
+            />
+          )}
+
+          {itemExists(
+            [
+              NodifiEnumValuesAppLoanType.CommercialAsset,
+              NodifiEnumValuesAppLoanType.BusinessFunding,
+              NodifiEnumValuesAppLoanType.ConsumerAsset,
+              NodifiEnumValuesAppLoanType.PersonalLoan,
+            ],
+            lenderDetails?.loanType
+          ) && (
+            <KeyValue
+              direction={'row'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              keyText={'Balloon'}
+              valueText={lenderDetails?.balloon?.currency}
+            />
+          )}
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -78,6 +102,7 @@ export const LoanSummaryPanel = ({
             keyText={'Base Rate'}
             valueText={lenderDetails?.baseRate}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -85,6 +110,7 @@ export const LoanSummaryPanel = ({
             keyText={'Loan Rate'}
             valueText={lenderDetails?.loanRate}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -92,6 +118,7 @@ export const LoanSummaryPanel = ({
             keyText={'Payment Frequency'}
             valueText={lenderDetails?.paymentFrequency}
           />
+
           {/* TODO: no mapping on DTO yet */}
           <KeyValue
             direction={'row'}
@@ -100,6 +127,7 @@ export const LoanSummaryPanel = ({
             keyText={'Brokerage Inc GST'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -107,6 +135,7 @@ export const LoanSummaryPanel = ({
             keyText={'Origination Fee'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -114,6 +143,7 @@ export const LoanSummaryPanel = ({
             keyText={'Origination Fee Financed'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -125,6 +155,7 @@ export const LoanSummaryPanel = ({
           <Typography variant={'small'}>
             <b>Bank Fees</b>
           </Typography>
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -132,6 +163,7 @@ export const LoanSummaryPanel = ({
             keyText={'Establishment Fee'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -139,6 +171,7 @@ export const LoanSummaryPanel = ({
             keyText={'Establishment Fee Financed'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -146,6 +179,7 @@ export const LoanSummaryPanel = ({
             keyText={'Risk Fee'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -153,6 +187,7 @@ export const LoanSummaryPanel = ({
             keyText={'Risk Fee Financed'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -160,6 +195,7 @@ export const LoanSummaryPanel = ({
             keyText={'PPSR Fee'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}
@@ -167,6 +203,7 @@ export const LoanSummaryPanel = ({
             keyText={'PPSR Fee Financed'}
             valueText={''}
           />
+
           <KeyValue
             direction={'row'}
             alignItems={'center'}

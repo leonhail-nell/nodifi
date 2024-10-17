@@ -14,7 +14,7 @@ import { LoadingButton } from '@mui/lab';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import { FormProvider, useForm } from 'react-hook-form';
 
-export const BidDocument = () => {
+export const EditBidDocument = () => {
   const methods = useForm<BidDocumentEditorFormSchemaType>({
     resolver: zodResolver(bidDocumentEditorFormSchema),
     defaultValues: {},

@@ -8,7 +8,7 @@
  * @param {string} [item] - The item to check for existence within the conditions. Optional.
  * @returns {boolean} - Returns true if the item exists in the conditions array, false otherwise.
  */
-export const itemExists = (conditions: string[], item?: string) => conditions.includes(item || '');
+export const itemExists = (conditions: string[], item?: string | null) => conditions.includes(item || '');
 
 /**
  * Checks if a given item does not exist in a list of conditions.
@@ -20,4 +20,4 @@ export const itemExists = (conditions: string[], item?: string) => conditions.in
  * @param {string} [item] - The item to check for non-existence within the conditions. Optional.
  * @returns {boolean} - Returns true if the item does not exist in the conditions array, false otherwise.
  */
-export const itemDoesNotExist = (conditions: string[], item?: string) => !conditions.includes(item || '');
+export const itemDoesNotExist = (conditions: string[], item?: string | null) => !conditions.includes(item || '');
