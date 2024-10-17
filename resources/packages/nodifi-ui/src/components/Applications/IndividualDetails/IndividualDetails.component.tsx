@@ -1,7 +1,7 @@
 import { ApplicationType, IndividualDetailsStatusVariant } from '@/constants';
 import { useIndividualDetails } from '@/hooks';
 import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
-import { getApplicationType } from '@/utils';
+import { formatPhoneWithPattern, getApplicationType } from '@/utils';
 import { MailOutline, Phone } from '@mui/icons-material';
 import { Chip, Divider, Stack, Typography } from '@mui/material';
 
@@ -32,7 +32,7 @@ export const IndividualDetails = ({ application, applicationType }: IndividualDe
             {person.mobileNumber && (
               <Stack direction="row" spacing={1} alignItems="center">
                 <Phone sx={{ fontSize: 14 }} />
-                <Typography variant={'label'}>{person.mobileNumber}</Typography>
+                <Typography variant={'label'}>{formatPhoneWithPattern(person.mobileNumber)}</Typography>
               </Stack>
             )}
 
