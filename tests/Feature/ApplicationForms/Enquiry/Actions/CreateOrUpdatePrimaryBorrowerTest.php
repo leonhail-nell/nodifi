@@ -3,13 +3,17 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryBorrower;
+use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\AnzsicDescription;
+use App\Enums\YesNo;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Business as BusinessKind;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
@@ -28,7 +32,6 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
         $application = Application::factory()->withLoan()->create();
 
         $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
-            'entityType' => BusinessKind::company()->value,
             'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
             'abn' => '49109875756',
             'acn' => '000250000',
@@ -83,7 +86,6 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
         );
 
         $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
-            'entityType' => BusinessKind::company()->value,
             'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
             'abn' => '49109875756',
             'acn' => '000250000',
@@ -191,4 +193,44 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
 
         expect($business->refresh()->isPrimaryBusiness())->toBeTrue();
     });
+
+    it('sets the loan kind when creating the primary borrower', function (
+        Kinds\Business $businessKind,
+        Kinds\Loan $expectedLoanKind,
+        ?string $expectedApplicationType,
+    ) {
+        $application = Application::factory()->withLoan([
+            'kind_id' => (string) Kinds\Loan::individual(),
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])->create();
+
+        $this->action->__invoke(
+            request: CreatePrimaryBorrowerRequest::create('/', parameters: [
+                'entityType' => (string) $businessKind,
+            ]),
+            application: $application,
+        );
+
+        expect($application->refresh()->primaryBusiness()->kind_id)->toBe((string) $businessKind);
+        expect($application->loan->kind_id)->toBe((string) $expectedLoanKind);
+        expect($application->type?->value)->toBe($expectedApplicationType);
+    })->with([
+        'Company' => [
+            fn () => Kinds\Business::company(),
+            fn () => Kinds\Loan::company(),
+            fn () => (string) ApplicationType::commercialCompany(),
+        ],
+        'Trust' => [
+            fn () => Kinds\Business::trust(),
+            fn () => Kinds\Loan::trust(),
+            // A trust application type cannot be resolved from the primary
+            // business alone.
+            fn () => null,
+        ],
+        'Partnership' => [
+            fn () => Kinds\Business::partnership(),
+            fn () => Kinds\Loan::partnership(),
+            fn () => (string) ApplicationType::commercialPartnership(),
+        ],
+    ]);
 });

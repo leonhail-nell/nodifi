@@ -12,6 +12,7 @@ use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Validation\ValidationException;
 
@@ -39,8 +40,10 @@ class CreateOrUpdatePrimaryBorrower
         );
 
         $business ??= Business::create();
-
-        $business->update(UpdateBusinessData::from($request)->toArray());
+        $business->update([
+            'kind_id' => (string) Kinds\Business::company(),
+            ...UpdateBusinessData::from($request)->toArray(),
+        ]);
 
         $this->saveAddressForBusiness->__invoke(
             $business,
@@ -54,6 +57,12 @@ class CreateOrUpdatePrimaryBorrower
                 ->toLoan()
                 ->asPrimaryApplicant()
                 ->save();
+        }
+
+        if ($business->kind_type) {
+            $application->loan?->forceFill([
+                'kind_id' => (string) $business->kind_type->toLoanKind(),
+            ])->save();
         }
 
         return $business->refresh();

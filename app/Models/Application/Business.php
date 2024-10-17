@@ -37,6 +37,7 @@ use Illuminate\Support\Str;
  * @property string|null $acn_number
  * @property string|null $previous_abn
  * @property-read string|null $name
+ * @property-read \App\Nodifi\Enum\Kinds\Business|null $kind_type
  * @property-read string $display_name
  * @property \App\DataTransferObjects\Lender\Business $lender
  * @property-read \App\Models\Application\Address|null $current_address

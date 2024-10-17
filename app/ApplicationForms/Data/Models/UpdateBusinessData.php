@@ -12,7 +12,6 @@ use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Data\Data;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\AnzsicDescription;
-use App\Models\Application\Kind;
 use App\Nodifi\Enum\Kinds;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
@@ -63,10 +62,7 @@ class UpdateBusinessData extends Data
         CreatePrimaryBorrowerRequest $request,
     ): self {
         return static::defaultOptional([
-            'kind_id' => $request->optional(
-                'entityType',
-                fn ($value) => Kind::find($value)->id
-            ),
+            'kind_id' => $request->optional('entityType'),
             'business_legal_name' => $request->optional('legalEntityName'),
             'abn_number' => $request->optional('abn'),
             'acn_number' => $request->optional('acn'),

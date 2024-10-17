@@ -27,4 +27,13 @@ class Business extends Kind
             default => EntityPartyType::Unknown,
         };
     }
+
+    public function toLoanKind(): Loan
+    {
+        return match (true) {
+            $this->isPartnership() => Loan::partnership(),
+            $this->isTrust() => Loan::trust(),
+            default => Loan::company(),
+        };
+    }
 }

@@ -1221,11 +1221,6 @@ parameters:
 			path: app/ApplicationForms/Data/Models/UpdateBidData.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Kind\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Kind\\>\\|null\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateBusinessData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdateCommercialEnquiryData.php
