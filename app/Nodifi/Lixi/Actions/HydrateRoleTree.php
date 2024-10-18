@@ -30,7 +30,11 @@ class HydrateRoleTree extends LixiAction
                 $business = Business::findOrFail($this->getFamResource($applicant->uniqueID));
 
                 collect($applicant->director)->each(function (CompanyApplicant\Director $director) use ($business) {
-                    $director = $this->ensureRelatedEntityExists($this->getRelatedEntity($director->x_Director));
+                    if (is_null($entity = $this->getRelatedEntity($director->x_Director))) {
+                        return;
+                    }
+
+                    $director = $this->ensureRelatedEntityExists($entity);
 
                     AddApplicationPart::make($this->getApplication())
                         ->add($director)
@@ -57,7 +61,11 @@ class HydrateRoleTree extends LixiAction
                 );
 
                 collect($applicant->trustee)->each(function (Trustee $trustee) use ($trust) {
-                    $child = $this->ensureRelatedEntityExists($this->getRelatedEntity($trustee->x_Trustee));
+                    if (is_null($entity = $this->getRelatedEntity($trustee->x_Trustee))) {
+                        return;
+                    }
+
+                    $child = $this->ensureRelatedEntityExists($entity);
 
                     AddApplicationPart::make($this->getApplication())
                         ->add($child)
@@ -87,6 +95,10 @@ class HydrateRoleTree extends LixiAction
             $beneficiary instanceof TrustBeneficiary,
             $beneficiary instanceof RelatedCompany\Beneficiary => $beneficiary->x_Beneficiary,
         });
+
+        if (is_null($entity)) {
+            return;
+        }
 
         AddApplicationPart::make($this->getApplication())
             ->add($child = $this->ensureRelatedEntityExists($entity))

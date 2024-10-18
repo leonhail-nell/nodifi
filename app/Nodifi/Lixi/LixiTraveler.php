@@ -104,7 +104,7 @@ class LixiTraveler
     /**
      * @throws \InvalidArgumentException If unable to find a related company or person
      */
-    public function getRelatedEntity(?string $uniqueIdentifier): RelatedCompany|RelatedPerson
+    public function getRelatedEntity(?string $uniqueIdentifier): RelatedCompany|RelatedPerson|null
     {
         throw_if(
             is_null($uniqueIdentifier),
@@ -121,9 +121,7 @@ class LixiTraveler
             return $company;
         }
 
-        throw new InvalidArgumentException(
-            "Unable to find `RelatedCompany` or `RelatedPerson` for `{$uniqueIdentifier}`",
-        );
+        return null;
     }
 
     public function getRelatedResource(RelatedCompany|RelatedPerson $related): Business|Person|null
