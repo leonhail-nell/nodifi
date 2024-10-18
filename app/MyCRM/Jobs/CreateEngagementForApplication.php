@@ -13,6 +13,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 use RuntimeException;
 
@@ -42,6 +43,12 @@ class CreateEngagementForApplication implements ShouldQueue
             return;
         }
 
+        if (is_null($this->application->owner?->mycrm_id)) {
+            Log::info("Unable to create enagagement for Application {$this->application->id}: mycrm_id is not set for user {$this->application->owner?->id}.");
+
+            return;
+        }
+
         $engagement = $this->createAssetFinanceEngagement();
 
         $this->application->update([
@@ -54,7 +61,7 @@ class CreateEngagementForApplication implements ShouldQueue
      */
     private function createAssetFinanceEngagement(): string
     {
-        $connector = MyCRMConnector::onBehalfOfUser($this->fetchContactReference());
+        $connector = MyCRMConnector::onBehalfOfUser($this->application->owner?->mycrm_id ?: '');
 
         $response = match (true) {
             ($this->application->isConsumer() || $this->application->isCommercialIndividual()) => $connector->engagement()->createIndividual($this->application),
@@ -73,13 +80,5 @@ class CreateEngagementForApplication implements ShouldQueue
         );
 
         return (string) $id;
-    }
-
-    /**
-     * This will be replaced with a field lookup on the user model in the future.
-     */
-    private function fetchContactReference(): string
-    {
-        return $this->application->owner?->mycrm_id ?: '';
     }
 }

@@ -6,7 +6,6 @@ use App\MyCRM\Connector\MyCRMConnector;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use App\User;
-use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Saloon;
@@ -82,22 +81,11 @@ describe('Create individual applicant engagement', function () {
             ]),
         ]);
 
-        $this->mockForrest(function (MockInterface $mock) {
-            $mock
-                ->shouldReceive('query')
-                ->with("SELECT Partner_Contact_Reference_Number1__c FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
-                ->andReturn([
-                    'totalSize' => 1,
-                    'records' => [
-                        [
-                            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-                        ],
-                    ],
-                ]);
-        }, 'forrest.levin');
-
         ($application = Models\Application::factory()->owned(
-            User::factory()->create(['username' => 'test.broker'])
+            User::factory()->create([
+                'username' => 'test.broker',
+                'mycrm_id' => 'partner-reference',
+            ])
         )->withIndividualLead()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();

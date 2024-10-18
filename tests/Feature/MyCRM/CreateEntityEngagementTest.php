@@ -173,7 +173,10 @@ describe('Create entity applicant engagement', function () {
         ]);
 
         ($application = Models\Application::factory()->owned(
-            User::factory()->create(['username' => 'test.broker'])
+            User::factory()->create([
+                'username' => 'test.broker',
+                'mycrm_id' => 'partner-reference',
+            ])
         )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();

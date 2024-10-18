@@ -116,4 +116,31 @@ describe('Create engagement for application', function () {
             fn () => Models\Lead::factory()->withoutApplication()->commercialPartnership()->create(),
         ],
     ]);
+
+    it('does not create engagement if mycrm id is not set', function () {
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            CreateIndividualAssetFinanceEngagement::class => new MockResponse([
+                'engagementId' => null,
+            ]),
+        ]);
+
+        $application = Models\Application::factory()->owned(
+            User::factory()->create([
+                'username' => 'viancs.testing',
+                'mycrm_id' => null,
+            ])
+        )->withIndividualLead()->withPrimaryIndividualApplicant()->create();
+
+        /** @var \App\Models\Application\Group */
+        $application->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
+
+        CreateEngagementForApplication::dispatch($application->lead);
+
+        Saloon::assertNotSent(CreateIndividualAssetFinanceEngagement::class);
+
+        expect($application->fresh())->source_external_reference->toBeNull();
+    });
 });
