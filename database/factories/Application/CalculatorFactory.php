@@ -330,6 +330,7 @@ class CalculatorFactory extends Factory
                 brokerage: new FixedPayment(method: FinancialMethod::Dollar, amount: '2000.00', percentage: '0'),
                 itcApplies: false,
                 structuredPayments: [],
+                notes: '',
                 regularRepaymentAdjustment: '0.00',
             ),
         ]);
@@ -385,6 +386,7 @@ class CalculatorFactory extends Factory
                     ],
                 ],
                 regularRepaymentAdjustment: '0.00',
+                notes: 'These are some notes',
             ),
         ]);
     }

@@ -47,6 +47,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
         /** @var \App\Calculators\StructuredPayments\Data\Input\ScheduledPayment[] */
         public array $structuredPayments,
         public string $regularRepaymentAdjustment,
+        public string $notes,
     ) {}
 
     public static function fromArray(array $input): static
@@ -84,6 +85,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             itcApplies: (bool) ($input['itcApplies'] ?? ''),
             structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->toArray(),
             regularRepaymentAdjustment: $input['regularRepaymentAdjustment'] ?? '0.00',
+            notes: $input['notes'] ?? '',
         );
     }
 

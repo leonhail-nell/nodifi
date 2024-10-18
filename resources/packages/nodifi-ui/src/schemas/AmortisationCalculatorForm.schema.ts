@@ -54,6 +54,7 @@ export const amortisationCalculatorFormSchema = z
         plusRegularPayment: z.boolean(),
       })
     ),
+    notes: z.string(),
   })
   .superRefine(({ type, purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, balloon, brokerage }, ctx) => {
     if (

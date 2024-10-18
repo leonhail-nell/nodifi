@@ -81,6 +81,7 @@ export const AmortisationCalculator = () => {
       regularRepaymentAdjustment: '',
       itcApplies: false,
       structuredPayments: [],
+      notes: '',
     },
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),
   });

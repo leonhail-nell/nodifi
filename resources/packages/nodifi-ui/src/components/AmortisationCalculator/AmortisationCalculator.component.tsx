@@ -10,6 +10,8 @@ import {
   AutocompleteField,
   CheckboxField,
   CurrencyField,
+  LayoutGrid,
+  LayoutGridItem,
   StyledTableRow,
 } from '@/components';
 import {
@@ -27,9 +29,10 @@ import {
 import { EnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AddOutlined, CalendarMonth, DeleteOutlined, Tune } from '@mui/icons-material';
+import { AddOutlined, CalendarMonth, DeleteOutlined, Notes, Tune } from '@mui/icons-material';
 import {
   Alert,
+  Box,
   Button,
   Divider,
   FormControlLabel,
@@ -61,6 +64,7 @@ type AmortisationCalculatorProps = {
   results?: App.Calculators.StructuredPayments.Data.Output;
   structuredPaymentPeriods?: App.Calculators.StructuredPayments.Data.Responses.Period[];
   onSetStructuredPayments: (data?: StructuredPaymentPeriodsRequest) => void;
+  showNotesTab?: boolean;
 } & UseFormReturn<AmortisationCalculatorFormSchemaType>;
 
 export const AmortisationCalculator = ({
@@ -77,10 +81,11 @@ export const AmortisationCalculator = ({
   isFetching,
   isError,
   structuredPaymentPeriods = [],
+  showNotesTab = false,
 }: AmortisationCalculatorProps) => {
   const [open, close, isOpen] = useModal(Modal.AmortisationCalculatorRepaymentRounding);
 
-  const [tab, setTab] = useState<'configuration' | 'repayment-schedule'>('configuration');
+  const [tab, setTab] = useState<'configuration' | 'repayment-schedule' | 'notes'>('configuration');
 
   const {
     control: structuredPaymentsControl,
@@ -339,6 +344,7 @@ export const AmortisationCalculator = ({
             iconPosition={'start'}
             value={'repayment-schedule'}
           />
+          {showNotesTab && <Tab label={'Notes'} icon={<Notes />} iconPosition={'start'} value={'notes'} />}
         </Tabs>
       </Stack>
 
@@ -688,6 +694,20 @@ export const AmortisationCalculator = ({
             </Table>
           </TableContainer>
         </Stack>
+      )}
+
+      {showNotesTab && tab === 'notes' && (
+        <Box marginTop={2}>
+          <LayoutGrid breakPoints={{ xs: 4 }} sx={{ width: '100%' }}>
+            <Typography variant="h4" component={'label'} htmlFor={'notes'}>
+              Calculator Notes
+            </Typography>
+
+            <LayoutGridItem breakPoints={{ xs: 8 }}>
+              <TextField id={'notes'} {...register('notes')} multiline fullWidth minRows={20} maxRows={40} />
+            </LayoutGridItem>
+          </LayoutGrid>
+        </Box>
       )}
 
       <AmortisationCalculatorRepaymentRoundingDialog

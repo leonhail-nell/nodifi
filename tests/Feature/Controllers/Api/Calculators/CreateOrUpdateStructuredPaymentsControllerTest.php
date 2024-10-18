@@ -146,6 +146,7 @@ describe('Create structured payments calculator', function () {
                 ],
                 'itcApplies' => false,
                 'structuredPayments' => [],
+                'notes' => '',
             ],
         ])
             ->assertOk();
@@ -198,6 +199,7 @@ describe('Update structured payments calculator', function () {
                 ],
                 'itcApplies' => false,
                 'structuredPayments' => [],
+                'notes' => '',
             ], $type),
         ]);
 
@@ -235,6 +237,7 @@ describe('Update structured payments calculator', function () {
             ],
             'itcApplies' => false,
             'structuredPayments' => [],
+            'notes' => 'This is a note',
         ];
 
         $calculator->save();

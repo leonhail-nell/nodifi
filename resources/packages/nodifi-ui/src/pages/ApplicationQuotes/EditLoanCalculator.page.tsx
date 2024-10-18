@@ -101,6 +101,7 @@ export const EditLoanCalculator = () => {
       regularRepaymentAdjustment: '',
       itcApplies: false,
       structuredPayments: [],
+      notes: '',
     },
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),
   });
@@ -264,6 +265,7 @@ export const EditLoanCalculator = () => {
             structuredPaymentPeriods={structuredPaymentPeriods}
             isFetching={isFetching}
             isError={isError}
+            showNotesTab
             {...methods}
           />
         </PageContent>
