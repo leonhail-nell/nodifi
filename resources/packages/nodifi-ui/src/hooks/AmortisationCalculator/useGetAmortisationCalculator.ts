@@ -20,12 +20,15 @@ export type GetAmortisationCalculatorResponse = {
   output: App.Calculators.StructuredPayments.Data.Output;
 };
 
-export const useGetAmortisationCalculator = (application?: string) => {
+export const useGetAmortisationCalculator = (application?: string, calculator?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useGetAmortisationCalculator', application],
-    queryFn: () => client.get<GetAmortisationCalculatorResponse>(`/calculators/${application}/structured-payments`),
+    queryKey: ['useGetAmortisationCalculator', application, calculator],
+    queryFn: () =>
+      client.get<GetAmortisationCalculatorResponse>(
+        `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}`
+      ),
     enabled: !!application,
     select: transformRequest,
   });

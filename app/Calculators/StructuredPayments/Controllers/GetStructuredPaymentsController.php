@@ -7,6 +7,7 @@ namespace App\Calculators\StructuredPayments\Controllers;
 use App\Calculators\Data\CalculatorData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\OpenApi\Attributes;
 use Illuminate\Http\Response;
 
@@ -17,9 +18,12 @@ class GetStructuredPaymentsController
     #[Attributes\Response(CalculatorData::class)]
     public function __invoke(
         Application $application,
+        ?Calculator $calculator = null,
     ) {
+        $calculator ??= $application->calculators()->amortisationSchedule()->forLoan()->first();
+
         abort_unless(
-            $calculator = $application->calculators()->amortisationSchedule()->forLoan()->first(),
+            $calculator?->isAmortisationCalculator() ?: false,
             Response::HTTP_NOT_FOUND,
         );
 

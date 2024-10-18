@@ -136,9 +136,12 @@ export const AmortisationCalculator = () => {
       return addNotification({ title: 'Application ID is required', severity: 'error' });
     }
 
-    downloadCsv(application, {
-      onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
-    });
+    downloadCsv(
+      { application },
+      {
+        onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
+      }
+    );
   }, [addNotification, application, downloadCsv]);
 
   const handleUpdateLoanDetails = useCallback(async () => {

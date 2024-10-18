@@ -25,7 +25,7 @@ final class LoanDetailsData extends Data
     {
         return new self(
             id: $loan->id,
-            isApplicationClosed: $loan->application->isClosed(),
+            isApplicationClosed: $loan->application?->isClosed() ?: false,
             isUnsecured: $isUnsecured = $loan->isUnsecured(),
             lenderDetailsData: LenderDetailsData::fromLoan($loan),
             fundingInsuranceData: FundingInsuranceData::fromLoan($loan),

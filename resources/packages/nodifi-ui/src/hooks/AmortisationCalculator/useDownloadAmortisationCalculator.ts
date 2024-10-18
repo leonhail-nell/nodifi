@@ -3,15 +3,24 @@ import { useHttpClientContext } from '@/providers';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 
+type DownloadAmortisationCalculatorRequest = {
+  application: string;
+  calculator?: string;
+};
+
 export const useDownloadAmortisationCalculator = () => {
   const { client } = useHttpClientContext();
 
   return useMutation({
     mutationKey: ['useDownloadAmortisationCalculator'],
-    mutationFn: async (application: string) => {
-      const data = await client.get<string>(`/calculators/${application}/structured-payments/download`, undefined, {
-        responseType: 'blob',
-      });
+    mutationFn: async ({ application, calculator }: DownloadAmortisationCalculatorRequest) => {
+      const data = await client.get<string>(
+        `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}/download`,
+        undefined,
+        {
+          responseType: 'blob',
+        }
+      );
 
       return data;
     },

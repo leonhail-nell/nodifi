@@ -7,6 +7,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
 } from '@/components';
 import { AmortisationCalculatorType, Modal } from '@/constants';
@@ -14,13 +15,17 @@ import {
   StructuredPaymentPeriodsRequest,
   useAmortisationCalculator,
   useApplication,
+  useApplicationQuote,
+  useDownloadAmortisationCalculator,
   useGetAmortisationCalculator,
   useModal,
+  useStoreAmortisationCalculator,
   useStructuredPaymentPeriods,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
 import {
+  CalculatorsEnumsCalculatorType,
   EnablementEnumsComplianceDocumentType,
   EnumsFinancialMethod,
   EnumsLenderSlug,
@@ -35,22 +40,24 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditLoanCalculator = () => {
-  const { application: applicationId } = useParams();
+  const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
-  const [, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
+  const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {
+    useErrorBoundary: true,
+  });
+  const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
   const [lender, setLender] = useState<TypeOfEnumsLenderSlug>(EnumsLenderSlug.Other);
   const [preferenceType, setPreferenceType] = useState<ApplicationQuotePreferenceType>('primary');
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
-  // Comment out until integration has been completed we don't want to overwrite the app loan calculator
-  // const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
-  const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(); // Removed formData until integration has been completed
+  const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
+  const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(formData);
+  const { mutate: downloadCsv, isLoading: downloadCsvIsLoading } = useDownloadAmortisationCalculator();
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
   const {
     data: storedCalculator,
     isSuccess: storedCalculatorIsSuccess,
     isFetching: storedCalculatorIsFetching,
-  } = useGetAmortisationCalculator(applicationId);
-  // Comment out until integration has been completed we don't want to overwrite the app loan calculator
+  } = useGetAmortisationCalculator(applicationId, applicationQuote?.loanCalculator?.id);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -97,7 +104,7 @@ export const EditLoanCalculator = () => {
     },
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),
   });
-  const { handleSubmit, reset, setValue } = methods;
+  const { handleSubmit, reset, setValue, getValues } = methods;
 
   const handleCalculate = useCallback(() => {
     handleSubmit(
@@ -123,43 +130,46 @@ export const EditLoanCalculator = () => {
   const handleSave = useCallback(() => {
     if (!applicationId) return;
 
-    // Comment out until integration has been completed we don't want to overwrite the app loan calculator
-    // storeAmortisationCalculator(
-    //   {
-    //     application,
-    //     type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
-    //     input: getValues(),
-    //   },
-    //   {
-    //     onSuccess: () =>
-    //       addNotification({
-    //         title: 'Saved loan calculator',
-    //         severity: 'success',
-    //       }),
-    //     onError: () =>
-    //       addNotification({
-    //         title: 'Failed to save loan calculator',
-    //         severity: 'error',
-    //       }),
-    //   }
-    // );
-  }, [applicationId]);
+    storeAmortisationCalculator(
+      {
+        application: applicationId,
+        calculator: applicationQuote?.loanCalculator?.id,
+        type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
+        input: getValues(),
+      },
+      {
+        onSuccess: () => {
+          addNotification({
+            title: 'Loan calculator saved.',
+            severity: 'success',
+          });
+
+          navigate('..');
+        },
+        onError: () =>
+          addNotification({
+            title: 'Failed to save loan calculator',
+            severity: 'error',
+          }),
+      }
+    );
+  }, [addNotification, applicationId, applicationQuote, getValues, storeAmortisationCalculator, navigate]);
 
   const handleSetRegularRepayment = useCallback(
     (regularRepayment: string) => {
       setValue('regularRepaymentAdjustment', regularRepayment);
 
       // Comment out until integration has been completed we don't want to overwrite the app loan calculator
-      // handleSubmit(
-      //   (data) => {
-      //     setFormData(data);
-      //     handleSave();
-      //     reset(data, { keepValues: false });
-      //   },
-      //   (errors) => console.warn('Form errors:', errors)
-      // )();
+      handleSubmit(
+        (data) => {
+          setFormData(data);
+          handleSave();
+          reset(data, { keepValues: false });
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
     },
-    [setValue]
+    [handleSave, handleSubmit, reset, setValue]
   );
 
   const handleOpenMenu = useCallback(
@@ -173,9 +183,16 @@ export const EditLoanCalculator = () => {
     setAnchorEl(null);
   }, [setAnchorEl]);
 
-  const handleExportCsv = useCallback(() => {
-    console.log('Export CSV.');
-  }, []);
+  const handleExportCsv = useCallback(async () => {
+    if (!applicationId) return;
+
+    downloadCsv(
+      { application: applicationId, calculator: applicationQuote?.loanCalculator?.id },
+      {
+        onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
+      }
+    );
+  }, [addNotification, applicationId, applicationQuote, downloadCsv]);
 
   const handleSetPrimaryPreference = useCallback(() => {
     if (application?.loan?.lender?.slug && isLender(application?.loan?.lender?.slug)) {
@@ -208,6 +225,10 @@ export const EditLoanCalculator = () => {
 
   const results = calculatedResults || storedCalculator?.results;
 
+  if (!storedCalculatorIsSuccess || !isApplicationQuoteSuccess) {
+    return <PageLoader isLoading={true} />;
+  }
+
   return (
     <>
       <PageContainer size={'xl'} disableGutters={false}>
@@ -218,7 +239,7 @@ export const EditLoanCalculator = () => {
             title="Loan Calculator"
             actions={
               <Stack direction="row" spacing={1}>
-                <Button variant="light" onClick={handleExportCsv}>
+                <Button variant="light" onClick={handleExportCsv} disabled={downloadCsvIsLoading}>
                   Export CSV
                 </Button>
                 <ButtonGroup variant="contained" color="primary">

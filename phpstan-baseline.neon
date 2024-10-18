@@ -2696,11 +2696,6 @@ parameters:
 			path: app/Calculators/StructuredPayments/Controllers/GetStructuredPaymentPeriodsController.php
 
 		-
-			message: "#^Parameter \\#1 \\$boolean of function abort_unless expects bool, App\\\\Models\\\\Application\\\\Calculator\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Controllers/GetStructuredPaymentsController.php
-
-		-
 			message: "#^Parameter \\$date of class App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment constructor expects Carbon\\\\CarbonInterface, bool\\|Carbon\\\\CarbonImmutable given\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/Data/AdditionalPayment.php
@@ -4424,11 +4419,6 @@ parameters:
 			message: "#^Cannot access property \\$purchase_payment_payout_amount on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Enablement/Data/Responses/FundingInsuranceData.php
-
-		-
-			message: "#^Cannot call method isClosed\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Data/Responses/LoanDetailsData.php
 
 		-
 			message: "#^Parameter \\$toType of callable App\\\\Enablement\\\\Actions\\\\ChangeApplicationType expects App\\\\Nodifi\\\\Enum\\\\ApplicantType, App\\\\Nodifi\\\\Enum\\\\ApplicantType\\|null given\\.$#"

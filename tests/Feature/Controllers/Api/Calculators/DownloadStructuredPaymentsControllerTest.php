@@ -7,6 +7,8 @@ use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsCon
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Models\Application\Application;
+use App\Models\Application\ApplicationQuote;
+use App\Models\Application\Calculator;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -19,7 +21,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
     it('authenticates the amortisation schedule endpoint', function () {
         $application = Application::factory()->owned()->create();
 
-        getJson(route('api.v2.calculators.structured-payments.download', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.download', $application))
             ->assertUnauthorized();
     });
 
@@ -28,7 +30,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
 
         $application = Application::factory()->owned()->create();
 
-        getJson(route('api.v2.calculators.structured-payments.download', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.download', $application))
             ->assertForbidden();
     });
 
@@ -37,7 +39,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
 
         $application = Application::factory()->owned($user)->create();
 
-        getJson(route('api.v2.calculators.structured-payments.download', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.download', $application))
             ->assertNotFound();
     });
 
@@ -53,7 +55,54 @@ describe(DownloadStructuredPaymentsController::class, function () {
             ]),
         ]);
 
-        getJson(route('api.v2.calculators.structured-payments.download', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.download', $application))
+            ->assertOk()
+            ->assertDownload("amortisation-schedule-{$application->guid}.csv");
+    });
+
+    it('handles missing calculator', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $application = Application::factory()->owned($user)->create();
+
+        getJson(route('api.v2.calculators.structured-payments.calculator.download', [
+            'application' => $application->guid,
+            'calculator' => 'foobar',
+        ]))
+            ->assertNotFound();
+    });
+
+    it('handles invalid calculator', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $application = Application::factory()->owned($user)->create();
+
+        $calculator = $application->calculators()->save(
+            Calculator::factory()->propertyDevelopmentFundingWorksheet()->create()
+        );
+
+        getJson(route('api.v2.calculators.structured-payments.calculator.download', [
+            'application' => $application->guid,
+            'calculator' => $calculator->id,
+        ]))
+            ->assertNotFound();
+    });
+
+    it('downloads csv for application quote with amortisation schedule', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $application = Application::factory()->owned($user)->create();
+
+        $calculator = ApplicationQuote::factory()
+            ->loanCalculator()
+            ->for($application)
+            ->create()
+            ->loanCalculator;
+
+        getJson(route('api.v2.calculators.structured-payments.calculator.download', [
+            'application' => $application->guid,
+            'calculator' => $calculator->id,
+        ]))
             ->assertOk()
             ->assertDownload("amortisation-schedule-{$application->guid}.csv");
     });

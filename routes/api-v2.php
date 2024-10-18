@@ -422,17 +422,18 @@ Route::middleware([
                 ->name('weighted-average-lease-expiry.download');
             Route::post('structured-payments', CalculateStructuredPaymentsController::class)
                 ->name('structured-payments');
-            Route::put('{application:guid}/structured-payments', CreateOrUpdateStructuredPaymentsController::class)
-                ->name('structured-payments.create-or-update')
-                ->middleware(AuthorizeApplicationForms::class);
-            Route::get('{application:guid}/structured-payments', GetStructuredPaymentsController::class)
-                ->name('structured-payments.show')
-                ->middleware(AuthorizeApplicationForms::class);
-            Route::get('{application:guid}/structured-payments/download', DownloadStructuredPaymentsController::class)
-                ->name('structured-payments.download')
-                ->middleware(AuthorizeApplicationForms::class);
             Route::post('structured-payment-periods', GetStructuredPaymentPeriodsController::class)
                 ->name('structured-payment-periods');
+
+            Route::prefix('{application:guid}/structured-payments')->middleware(AuthorizeApplicationForms::class)->name('structured-payments.')->group(function () {
+                Route::get('for-loan/download', DownloadStructuredPaymentsController::class)->name('loan.download');
+                Route::get('for-loan', GetStructuredPaymentsController::class)->name('loan.show');
+                Route::put('for-loan', CreateOrUpdateStructuredPaymentsController::class)->name('loan.create-or-update');
+
+                Route::get('{calculator:id}/download', DownloadStructuredPaymentsController::class)->name('calculator.download');
+                Route::get('{calculator:id}', GetStructuredPaymentsController::class)->name('calculator.show');
+                Route::put('{calculator:id}', CreateOrUpdateStructuredPaymentsController::class)->name('calculator.create-or-update');
+            });
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {

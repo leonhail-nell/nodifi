@@ -9,6 +9,7 @@ use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
+use App\Models\Application\Calculator;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -23,7 +24,7 @@ describe(GetStructuredPaymentsController::class, function () {
     it('authenticates the amortisation schedule endpoint', function () {
         $application = Application::factory()->owned()->create();
 
-        getJson(route('api.v2.calculators.structured-payments.show', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.show', $application))
             ->assertUnauthorized();
     });
 
@@ -32,7 +33,7 @@ describe(GetStructuredPaymentsController::class, function () {
 
         $application = Application::factory()->owned()->create();
 
-        getJson(route('api.v2.calculators.structured-payments.show', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.show', $application))
             ->assertForbidden();
     });
 
@@ -41,7 +42,7 @@ describe(GetStructuredPaymentsController::class, function () {
 
         $application = Application::factory()->owned($user)->create();
 
-        getJson(route('api.v2.calculators.structured-payments.show', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.show', $application))
             ->assertNotFound();
     });
 
@@ -57,7 +58,7 @@ describe(GetStructuredPaymentsController::class, function () {
             ]),
         ]);
 
-        getJson(route('api.v2.calculators.structured-payments.show', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.show', $application))
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
@@ -93,10 +94,70 @@ describe(GetStructuredPaymentsController::class, function () {
             ]),
         ]);
 
-        getJson(route('api.v2.calculators.structured-payments.show', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.show', $application))
             ->assertOk()
             ->assertJson([
                 'id' => '999999999999999999',
+            ]);
+    });
+
+    it('handles missing amortisation schedule', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $application = Application::factory()->owned($user)->create();
+
+        getJson(route('api.v2.calculators.structured-payments.calculator.show', [
+            'application' => $application->guid,
+            'calculator' => 'asdf',
+        ]))
+            ->assertNotFound();
+    });
+
+    it('handles incorrect calculator', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $application = Application::factory()->owned($user)->create();
+
+        $calculator = $application->calculators()->save(
+            Calculator::factory()->propertyDevelopmentFundingWorksheet()->create()
+        );
+
+        getJson(route('api.v2.calculators.structured-payments.calculator.show', [
+            'application' => $application->guid,
+            'calculator' => $calculator->id,
+        ]))
+            ->assertNotFound();
+    });
+
+    it('can return a amortisation schedule for a valid application quote', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($user)
+            ->create();
+
+        $calculator = ApplicationQuote::factory()
+            ->loanCalculator()
+            ->for($application)
+            ->create()
+            ->loanCalculator;
+
+        $application->calculators()->create([
+            'id' => '999999999999999999',
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => AmortisationFormData::fromArray([
+                'name' => 'Amortisation Test',
+                'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            ]),
+        ]);
+
+        getJson(route('api.v2.calculators.structured-payments.calculator.show', [
+            $application,
+            $calculator,
+        ]))
+            ->assertOk()
+            ->assertJson([
+                'id' => $calculator->id,
             ]);
     });
 });

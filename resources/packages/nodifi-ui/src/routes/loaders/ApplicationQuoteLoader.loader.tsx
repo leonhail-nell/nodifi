@@ -13,5 +13,5 @@ export const ApplicationQuoteLoader = () => {
     return <PageLoader isLoading />;
   }
 
-  return applicationQuote?.lenderComparison ? <EditLenderComparison /> : <EditLoanCalculator />;
+  return applicationQuote?.loanCalculator ? <EditLoanCalculator /> : <EditLenderComparison />;
 };
