@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { PlainLayout } from '@/Layouts';
 import { router } from '@inertiajs/core';
-import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 
 defineProps<{
@@ -21,8 +20,8 @@ defineOptions({ layout: PlainLayout });
     <div class="max-w-sm rounded-md bg-white p-4 shadow-md">
       <div class="mb-6 text-lg font-bold">{{ title }}</div>
       <div class="mb-6">{{ message }}</div>
-      <div class="mb-6">Alternatively, you may return to the home page:</div>
-      <Button @click="() => router.visit(route('inertia.home'))" size="small" label="Home" raised rounded />
+      <div class="mb-6">Alternatively, please try reloading the page:</div>
+      <Button @click="() => router.reload()" size="small" label="Reload Page" raised rounded />
       <div v-if="trace.length" class="mt-6 text-black">Trace ID: {{ trace }}</div>
     </div>
   </div>

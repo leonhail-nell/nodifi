@@ -29,6 +29,8 @@ export const BaseProvidersContext = createContext<BaseProvidersInterface | null>
 
 export const BaseProvider = ({ apiUrl, token, children, afx }: BaseProvidersInterface) => {
   const authToken = token || window.auth?.authStateManager.getAuthState().accessToken.accessToken;
+  console.log(authToken);
+
   const [nodifiClient] = useState(() => new NodifiClient({ apiUrl, token: authToken }));
   const [queryClient] = useState(
     () =>
