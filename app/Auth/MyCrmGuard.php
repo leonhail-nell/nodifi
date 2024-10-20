@@ -11,8 +11,10 @@ use Firebase\JWT\JWT;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\HttpFactory;
 use Illuminate\Auth\GuardHelpers;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Support\Facades\App;
+use stdClass;
 
 class MyCrmGuard implements Guard
 {
@@ -28,10 +30,14 @@ class MyCrmGuard implements Guard
         $this->factory = App::make(HttpFactory::class);
     }
 
-    public function user()
+    public function user(): ?Authenticatable
     {
         if (! is_null($this->user)) {
             return $this->user;
+        }
+
+        if (! filled($this->token)) {
+            return null;
         }
 
         return $this->user = $this->authenticateViaToken($this->token);
@@ -44,14 +50,8 @@ class MyCrmGuard implements Guard
 
     private function authenticateViaToken(string $token): ?User
     {
-        $jwksUrl = match (app()->environment()) {
-            'production' => config('auth.mycrm.production.jwks'),
-            'dev' => config('auth.mycrm.qa.jwks'),
-            default => config('auth.mycrm.sit.jwks'),
-        };
-
         $keySet = new CachedKeySet(
-            $jwksUrl,
+            $this->resolveJwksUrl($token),
             $this->client,
             $this->factory,
             app('cache.psr6'),
@@ -65,5 +65,25 @@ class MyCrmGuard implements Guard
         }
 
         return null;
+    }
+
+    private function resolveJwksUrl(string $token): string
+    {
+        $jwt = $this->decodeJwt($token);
+        $aud = data_get($jwt, 'aud');
+
+        return match ($aud) {
+            'api://mycrm' => config('auth.mycrm.production.jwks'),
+            'api://uat.mycrm' => config('auth.mycrm.uat.jwks'),
+            'api://qa.mycrm' => config('auth.mycrm.qa.jwks'),
+            default => config('auth.mycrm.sit.jwks'),
+        };
+    }
+
+    private function decodeJwt(string $token): stdClass
+    {
+        $body = data_get(explode('.', $token), 1);
+
+        return JWT::jsonDecode(JWT::urlsafeB64Decode($body));
     }
 }
