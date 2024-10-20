@@ -98,9 +98,9 @@ class AssociateLoan extends LixiAction
             return false;
         }
 
-        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany $employer */
+        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany|null $employer */
         $employer = $this->getRelatedEntity($employment->x_Employer);
 
-        return $employer->businessStructure?->isSoleTrader() ?: false;
+        return $employer?->businessStructure?->isSoleTrader() ?: false;
     }
 }
