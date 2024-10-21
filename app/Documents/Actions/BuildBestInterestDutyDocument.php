@@ -59,7 +59,7 @@ final readonly class BuildBestInterestDutyDocument
                     name: $owner->name,
                     partnerName: $application->group->name,
                     fullAddress: $application->group->address ?: 'N/A',
-                    creditAuthDetails: $creditLicense->formatCreditAuthDetails(),
+                    creditAuthDetails: $creditLicense->formatDetails(),
                     abn: $application->group->abn ?: 'N/A',
                 ),
                 creditType: '',
@@ -67,15 +67,13 @@ final readonly class BuildBestInterestDutyDocument
                 brandingColour: $application->group?->settings->theme->primaryColour ?: config('tenants.app.bid.primary_color'),
                 documentName: config('tenants.app.bid.document_name') ?? null,
                 logoUrl: $application->group?->settings->theme->logoPath ?: config('tenants.app.bid.logo_url'),
-                licensee: $creditLicense->isOrgCreditRepresentative === false
-                    ? new Licensee(
-                        name: $creditLicense->name,
-                        fullAddress: $creditLicense->address,
-                        abn: $creditLicense->businessNumber,
-                        email: $creditLicense->email,
-                        number: $creditLicense->creditLicenseNumber,
-                    )
-                    : null
+                licensee: new Licensee(
+                    name: $creditLicense->name,
+                    fullAddress: $creditLicense->address,
+                    abn: $creditLicense->businessNumber,
+                    email: $creditLicense->email,
+                    number: $creditLicense->formatLicenseeDetails(),
+                )
             )
         );
     }

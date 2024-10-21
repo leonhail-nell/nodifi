@@ -29,13 +29,13 @@ beforeEach(function () {
 
 describe(CreditLicense::class, function () {
     it('formats a credit authority line for an employee of a credit licensee', function () {
-        expect($this->creditLicense->formatCreditAuthDetails())->toBe('Australian Credit License Number: 475676');
+        expect($this->creditLicense->formatLicenseeDetails())->toBe('Australian Credit License Number: 475676');
     });
 
     it('formats a credit authority line for an employee who explicitly has a credit rep number', function () {
         $this->creditLicense->isBrokerCreditRepresentative = true;
         $this->creditLicense->creditRepresentativeNumber = '559031';
 
-        expect($this->creditLicense->formatCreditAuthDetails())->toBe('Credit Representative Number: 559031');
+        expect($this->creditLicense->formatCreditRepDetails())->toBe('Credit Representative Number: 559031');
     });
 });

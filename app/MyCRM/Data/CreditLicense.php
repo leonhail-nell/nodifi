@@ -50,18 +50,20 @@ class CreditLicense implements WithResponse
         );
     }
 
-    public function formatCreditAuthDetails(): string
+    public function formatDetails(): string
     {
-        // They are an employee of a business with a Credit License
-        if ($this->isBrokerCreditRepresentative === false) {
-            return $this->creditLicenseNumber
-                ? 'Australian Credit License Number: '.$this->creditLicenseNumber
-                : 'Australian Credit License Number: N/A';
-        }
+        return $this->isBrokerCreditRepresentative === false
+            ? $this->formatLicenseeDetails()
+            : $this->formatCreditRepDetails();
+    }
 
-        // They have their own Credit Rep Number
-        return $this->creditRepresentativeNumber
-            ? 'Credit Representative Number: '.$this->creditRepresentativeNumber
-            : 'Credit Representative Number: N/A';
+    public function formatCreditRepDetails(): string
+    {
+        return 'Credit Representative Number: '.($this->creditRepresentativeNumber ?: 'N/A');
+    }
+
+    public function formatLicenseeDetails(): string
+    {
+        return 'Australian Credit License Number: '.($this->creditLicenseNumber ?: 'N/A');
     }
 }

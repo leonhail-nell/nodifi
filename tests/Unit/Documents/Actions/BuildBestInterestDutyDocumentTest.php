@@ -88,7 +88,7 @@ it('gets data from mycrm and generates a bid document', function () {
         ->full_address->toBe('Level 5, 9-11 Cremorne St, Cremorne VIC 3121')
         ->abn->toBe('63605295234')
         ->email->toBe('damien@entourage.com.au')
-        ->number->toBe('475676')
+        ->number->toBe('Australian Credit License Number: 475676')
         ->and($bid['broker'])
         ->creditType->toBe('')
         ->legal_entity_name->toBe('Some Broker Group')

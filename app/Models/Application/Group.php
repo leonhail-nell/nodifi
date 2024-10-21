@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Mail\Mailables\Address as MailAddress;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * @property \App\Data\Groups\GroupSettingsData $settings
@@ -292,5 +293,14 @@ class Group extends Model implements LodataReadonly
     public function scopeEnterprise(Builder $query): void
     {
         $query->whereColumn('enterprise_id', '=', 'mycrm_id');
+    }
+
+    public function formatAddressLocality(): string
+    {
+        $locality = Str::of(collect([$this->suburb, $this->state?->value, $this->postcode])->join(' '))
+            ->squish()
+            ->value();
+
+        return $locality !== '' ? $locality : 'N/A';
     }
 }

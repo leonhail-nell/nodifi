@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Models;
 
+use App\Enums\AuState;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
@@ -150,3 +151,15 @@ it('can find all agreements the group has engaged in.', function () {
         ->created_by_id->toBe($executor->id)
         ->executed_by_id->toBe($executor->id);
 });
+
+it('formats address localities', function (string $expected, ?string $suburb, ?AuState $state, ?string $postcode) {
+    expect(Group::factory()->make([
+        'suburb' => $suburb,
+        'state' => $state,
+        'postcode' => $postcode,
+    ])->formatAddressLocality())->toBe($expected);
+})->with([
+    'all fields' => ['Adelaide SA 5000', 'Adelaide', AuState::SA, '5000'],
+    'all null' => ['N/A', null, null, null],
+    'missing state' => ['Adelaide 5000', 'Adelaide', null, '5000'],
+]);

@@ -6,9 +6,11 @@ namespace App\Documents;
 
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\MyCRM\Data\CreditLicense;
 use App\Nodifi\Money\Money;
+use App\User;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
@@ -38,7 +40,10 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
         $riskFee = Money::make($this->application->loan->quoted_risk_fee);
         $ppsrFee = Money::make($this->application->loan->quoted_ppsr_fee);
 
+        /** @var Group $partner */
         $partner = $this->application->group;
+
+        /** @var User $creditRep */
         $creditRep = $this->application->owner;
 
         return [
@@ -51,9 +56,9 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
             'licenseeAddress' => $this->creditLicense->address,
 
             'partnerName' => $partner->name,
-            'partnerCrn' => 'N/A',
-            'partnerAddressLine1' => $partner->address ?: 'N/A',
-            'partnerAddressLine2' => 'N/A',
+            'partnerCrn' => $this->creditLicense->orgCreditRepresentativeNumber ?: 'N/A',
+            'partnerAddressLine1' => $partner->address ? strtoupper($partner->address) : 'N/A',
+            'partnerAddressLine2' => $partner->formatAddressLocality(),
             'partnerAbn' => $partner->abn ?: 'N/A',
             'partnerPhone' => $partner->phone ?: 'N/A',
 
