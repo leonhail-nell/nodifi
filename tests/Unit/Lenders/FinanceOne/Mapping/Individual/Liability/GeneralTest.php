@@ -74,3 +74,15 @@ it('returns correct residential status if not null', function () {
 
     expect(General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()['owedTo'])->toBe('ANZ');
 });
+
+it('maps buy now pay later to other liability', function () {
+    $person = $this->application->primaryApplicant();
+
+    $person->liabilities()->delete();
+
+    $person->liabilities()->save(
+        Liability::factory()->buyNowPayLater()->create()
+    );
+
+    expect(General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()['type'])->toBe('other_liability');
+});

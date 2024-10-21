@@ -50,6 +50,7 @@ class StandardLiability extends Enum implements Nodifiable
             Liability::HECSHELP()->value => static::otherLiability()->value,
             Liability::outstandingTaxation()->value => static::otherLiability()->value,
             Liability::otherLiability()->value => static::otherLiability()->value,
+            Liability::buyNowPayLater()->value => static::otherLiability()->value,
         ];
     }
 

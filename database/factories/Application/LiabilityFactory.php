@@ -104,4 +104,11 @@ class LiabilityFactory extends Factory
             }
         });
     }
+
+    public function buyNowPayLater()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) LiabilityKind::buyNowPayLater(),
+        ]);
+    }
 }
