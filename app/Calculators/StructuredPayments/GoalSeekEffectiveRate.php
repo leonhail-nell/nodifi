@@ -6,6 +6,8 @@ namespace App\Calculators\StructuredPayments;
 
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
+use Illuminate\Log\Logger;
+use Illuminate\Support\Facades\Log;
 use MathPHP\NumericalAnalysis\RootFinding\NewtonsMethod;
 
 final class GoalSeekEffectiveRate
@@ -14,39 +16,54 @@ final class GoalSeekEffectiveRate
      * @return array{\Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>, \Brick\Math\BigDecimal}
      */
     public function __invoke(
-        BalancedAmortisationCalculator $calculator,
+        BalancedAmortisationCalculator $amortisation,
         BigDecimal $startingRate,
     ): array {
         $effectiveRate = NewtonsMethod::solve(
-            function: fn ($effectiveRate, $calculator) => (new CalculateEffectiveRate(
-                schedule: $calculator->schedule,
-                paymentFrequency: $calculator->input->paymentFrequency,
-                paymentTerm: $calculator->input->paymentTerm,
-                principal: $calculator->input->financedAmountExBrokerage,
-                balance: $calculator->totalAmountPayable,
-                balancedPayment: $calculator->balancedPayment,
-                actualPaymentAmount: $calculator->actualPaymentAmount,
+            function: fn ($effectiveRate, $amortisation) => (new CalculateEffectiveRate(
+                schedule: $amortisation->schedule,
+                paymentFrequency: $amortisation->input->paymentFrequency,
+                paymentTerm: $amortisation->input->paymentTerm,
+                principal: $amortisation->input->financedAmountExBrokerage,
+                balance: $amortisation->totalAmountPayable,
+                balancedPayment: $amortisation->balancedPayment,
+                actualPaymentAmount: $amortisation->actualPaymentAmount,
                 annualEffectiveRate: $effectiveRate,
             ))->interest->toFloat(),
             args: [
                 $startingRate->toFloat(),
-                $calculator,
+                $amortisation,
             ],
             target: 0,
             tol: 0.095
         );
 
+        Log::when(is_nan($effectiveRate), function (Logger $log) use ($amortisation, $startingRate) {
+            /** @var \App\Models\Application\Application|null */
+            $application = request()->route('application');
+
+            /** @var \App\Models\Application\Calculator|null */
+            $calculator = request()->route('calculator');
+
+            $log->info('Unable to determine effective rate during goal seek', [
+                'application' => $application?->guid,
+                'calculator' => $calculator?->id,
+                'startingRate' => $startingRate->toFloat(),
+                'input' => (array) $amortisation->input,
+            ]);
+        });
+
         $effectiveRate = (is_nan($effectiveRate) ? $startingRate : BigDecimal::of($effectiveRate));
 
         return [
             (new CalculateEffectiveRate(
-                schedule: $calculator->schedule,
-                paymentFrequency: $calculator->input->paymentFrequency,
-                paymentTerm: $calculator->input->paymentTerm,
-                principal: $calculator->input->financedAmountExBrokerage,
-                balance: $calculator->totalAmountPayable,
-                balancedPayment: $calculator->balancedPayment,
-                actualPaymentAmount: $calculator->actualPaymentAmount,
+                schedule: $amortisation->schedule,
+                paymentFrequency: $amortisation->input->paymentFrequency,
+                paymentTerm: $amortisation->input->paymentTerm,
+                principal: $amortisation->input->financedAmountExBrokerage,
+                balance: $amortisation->totalAmountPayable,
+                balancedPayment: $amortisation->balancedPayment,
+                actualPaymentAmount: $amortisation->actualPaymentAmount,
                 annualEffectiveRate: $effectiveRate->toFloat(),
             ))->schedule,
             $effectiveRate->toScale(scale: AmortisationCalculator::SCALE, roundingMode: RoundingMode::HALF_EVEN),
