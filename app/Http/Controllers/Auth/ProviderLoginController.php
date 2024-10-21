@@ -109,8 +109,8 @@ class ProviderLoginController
 
         Log::info('Local platform user', [$localUser]);
 
-        if (! $localUser) {
-            Log::debug("User {$user->getEmail()} has no access in login page.");
+        if (is_null($localUser)) {
+            Log::info("User {$user->getEmail()} has no access to Nodifi.");
         }
 
         return $localUser;

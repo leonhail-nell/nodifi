@@ -59,7 +59,7 @@ class AssociateLead extends LixiAction
             $key = sprintf('lixi.Package.Content.Application.%s', class_basename($this->applicant));
 
             throw ValidationException::withMessages([
-                $key => "The {$key} is required.",
+                $key => "The {$key} requires a valid name, mobile, and email address.",
             ]);
         }
 
