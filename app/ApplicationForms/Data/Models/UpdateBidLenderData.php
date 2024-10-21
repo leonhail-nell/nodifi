@@ -8,6 +8,8 @@ use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\Output;
 use App\Data\Data;
 use App\Data\Quotes\ResultData;
+use App\Enablement\Http\Requests\Bid\UpdateSecondaryLenderRequest;
+use App\Enums\BidLenderType;
 use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Models\Application\QuoteSetting;
@@ -18,6 +20,8 @@ use Spatie\LaravelData\Optional;
 final class UpdateBidLenderData extends Data
 {
     public function __construct(
+        public Optional|string|null $lender_type,
+        public Optional|string|null $lender_name,
         public Optional|string|null $loan_term,
         public Optional|float|null $balloon_amount,
         public Optional|float|null $required_loan_amount,
@@ -86,6 +90,25 @@ final class UpdateBidLenderData extends Data
                     new: Frequency::monthly(),
                 )
                 ->toDecimal(),
+        ]);
+    }
+
+    public static function fromSecondaryLenderRequest(UpdateSecondaryLenderRequest $request): static
+    {
+        return static::defaultOptional([
+            'lender_type' => BidLenderType::Alternative->value,
+            'lender_name' => Lender::find($request->integer('lender'))?->name,
+            'loan_term' => $request->input('loanTerm'),
+            'balloon_amount' => $request->input('balloon'),
+            'base_rate' => $request->input('baseRate'),
+            'brokerage_commission' => $request->input('brokerage'),
+            'payment_terms' => $request->input('paymentTerms'),
+            'monthly_payment' => $request->input('monthlyRepayment'),
+            'monthly_account_fee' => $request->input('monthlyAccountFees'),
+            'origination_fee' => $request->input('originationFee'),
+            'establishment_fee' => $request->input('establishmentFee'),
+            'risk_fee' => $request->input('riskFee'),
+            'ppsr_fee' => $request->input('ppsrFee'),
         ]);
     }
 }

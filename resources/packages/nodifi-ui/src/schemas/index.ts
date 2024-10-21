@@ -42,6 +42,7 @@ export * from './CustomerPrioritiesForm.schema';
 export * from './Dependants.schema';
 export * from './EditAccommodationExpensesForm.schema';
 export * from './EditAddressDrawer.schema';
+export * from './EditBidSecondaryLenderDrawer.component';
 export * from './EditBusinessIncomeForm.schema';
 export * from './EditCpddDocument.schema';
 export * from './EditFinancialAnalysis.schema';

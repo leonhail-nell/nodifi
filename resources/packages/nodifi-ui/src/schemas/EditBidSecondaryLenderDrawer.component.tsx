@@ -1,0 +1,19 @@
+import { NodifiEnumValuesPaymentTerm } from '@/types/enums';
+import { z } from 'zod';
+
+export const editBidSecondaryLenderFormSchema = z.object({
+  lender: z.string().nullable(),
+  loanTerm: z.string().nullable(),
+  balloon: z.string(),
+  baseRate: z.string(),
+  brokerage: z.string(),
+  paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm).nullable(),
+  monthlyAccountFees: z.string(),
+  monthlyRepayment: z.string(),
+  originationFee: z.string(),
+  establishmentFee: z.string(),
+  riskFee: z.string(),
+  ppsrFee: z.string(),
+});
+
+export type EditBidSecondaryLenderFormSchema = z.infer<typeof editBidSecondaryLenderFormSchema>;

@@ -1,5 +1,6 @@
 import {
   BidDocumentEditorForm,
+  EditBidSecondaryLenderDrawer,
   NavigationBack,
   PageContainer,
   PageContent,
@@ -7,6 +8,8 @@ import {
   PageTitle,
   StyledCard,
 } from '@/components';
+import { Modal } from '@/constants';
+import { useModal } from '@/hooks';
 import { BidDocumentEditorFormSchemaType, bidDocumentEditorFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DescriptionOutlined, WarningAmber } from '@mui/icons-material';
@@ -20,6 +23,7 @@ export const EditBidDocument = () => {
     defaultValues: {},
     mode: 'onChange',
   });
+  const [open] = useModal(Modal.EditBidSecondaryLenderDrawer);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -38,9 +42,11 @@ export const EditBidDocument = () => {
               <Typography>Primary Lender</Typography>
               <Typography variant={'small'}>Coming soon...</Typography>
             </StyledCard>
+
             <StyledCard sx={{ width: 350, height: 700 }}>
               <Typography>Secondary Lender</Typography>
               <Typography variant={'small'}>Coming soon...</Typography>
+              <Button onClick={open}>Edit</Button>
             </StyledCard>
           </Stack>
 
@@ -71,6 +77,8 @@ export const EditBidDocument = () => {
           </Stack>
         </Stack>
       </PageContent>
+
+      <EditBidSecondaryLenderDrawer />
     </PageContainer>
   );
 };

@@ -1,0 +1,37 @@
+import { useHttpClientContext } from '@/providers';
+import { EditBidSecondaryLenderFormSchema } from '@/schemas';
+import { useQuery } from '@tanstack/react-query';
+
+const transformResponse = (
+  data: App.Enablement.Data.Responses.BidSecondaryLenderData
+): EditBidSecondaryLenderFormSchema => {
+  return {
+    lender: data?.lender?.id.toString() || null,
+    loanTerm: data?.loanTerm ? String(data.loanTerm) : null,
+    balloon: data?.balloon?.value ?? '',
+    baseRate: data?.baseRate ?? '',
+    brokerage: data?.brokerageIncGst?.value ?? '',
+    paymentTerms: data?.paymentTerms ?? null,
+    monthlyAccountFees: data?.monthlyAccountKeepingFee?.value ?? '',
+    monthlyRepayment: data?.monthlyRepayment?.value ?? '',
+    originationFee: data?.originationFee?.value ?? '',
+    establishmentFee: data?.establishmentFee?.value ?? '',
+    riskFee: data?.riskFee?.value ?? '',
+    ppsrFee: data?.ppsrFee?.value ?? '',
+  };
+};
+
+export const useGetBidSecondaryLender = (application?: string, options?: { useErrorBoundary: boolean }) => {
+  const { client } = useHttpClientContext();
+
+  return useQuery({
+    queryKey: ['useGetBidSecondaryLender', application],
+    queryFn: () =>
+      client.get<App.Enablement.Data.Responses.BidSecondaryLenderData>(
+        `applications/${application}/enablement/bid/secondary-lender`
+      ),
+    enabled: !!application,
+    ...options,
+    select: transformResponse,
+  });
+};
