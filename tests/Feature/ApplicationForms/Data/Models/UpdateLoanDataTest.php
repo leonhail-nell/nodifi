@@ -46,12 +46,12 @@ describe(UpdateLoanData::class, function () {
             ->actual_balloon->toBe(10000.00)
             ->actual_customer_rate->toBe(9.71)
             ->actual_base_rate->toBe(8.54)
-            ->actual_broker_commission_inc_gst->toBe(2000.00)
+            ->actual_broker_commission_inc_gst->toBe(2200.00)
             ->actual_payment_frequency->toBe(Frequency::monthly()->value)
             ->actual_payment_terms->toBe(PaymentTerm::inArrears()->value)
             ->actual_account_fee->toBe(0.0)
             ->actual_monthly_payments->toBe(1241.71);
-    });
+    })->group('Calculators', 'AmortisationCalculator');
 
     it('updates loan details from loan calculator', function () {
         $input = new Input(
@@ -91,10 +91,10 @@ describe(UpdateLoanData::class, function () {
             ->actual_balloon->toBe(10_000.00)
             ->actual_customer_rate->toBe(9.71)
             ->actual_base_rate->toBe(8.54)
-            ->actual_broker_commission_inc_gst->toBe(2_000.00)
+            ->actual_broker_commission_inc_gst->toBe(2_200.00)
             ->actual_payment_frequency->toBe('Monthly')
             ->actual_payment_terms->toBe('In Arrears')
             ->actual_account_fee->toBe(0.00)
             ->actual_monthly_payments->toBe(1241.71);
-    });
+    })->group('Calculators', 'AmortisationCalculator');
 });

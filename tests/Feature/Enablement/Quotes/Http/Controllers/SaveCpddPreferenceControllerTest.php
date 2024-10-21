@@ -304,7 +304,7 @@ it('sets the loan actuals based on loan calculator data', function () {
         ->actual_balloon->toBe(10000.0)
         ->actual_customer_rate->toBe(9.71)
         ->actual_base_rate->toBe(8.54)
-        ->actual_broker_commission_inc_gst->toBe(2000.0)
+        ->actual_broker_commission_inc_gst->toBe(2200.0)
         ->actual_payment_frequency->toBe((string) Frequency::monthly())
         ->actual_monthly_payments->toBe(1241.71)
         ->actual_account_fee->toBe(0.00)
@@ -319,4 +319,4 @@ it('sets the loan actuals based on loan calculator data', function () {
         ->risk_fee_financed->toBe(false)
         ->ppsr_fee_financed->toBe(false)
         ->other_bank_fees_financed->toBe(false);
-});
+})->group('Calculators', 'AmortisationCalculator');

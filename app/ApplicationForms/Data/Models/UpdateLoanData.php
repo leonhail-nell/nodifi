@@ -81,7 +81,8 @@ class UpdateLoanData extends Data
             'actual_balloon' => $input->balloon->amount->toFloat(),
             'actual_customer_rate' => $output->effectiveRate,
             'actual_base_rate' => $input->annualInterestRate->multipliedBy(100)->toFloat(),
-            'actual_broker_commission_inc_gst' => $input->brokerage->amount->toFloat(),
+            // Loan Calculator is ex-GST, but loan is inc-GST
+            'actual_broker_commission_inc_gst' => $input->brokerage->amount->multipliedBy(1.1)->toFloat(),
             'actual_payment_frequency' => (string) $input->paymentFrequency->toFrequencyValue()->value,
             'actual_account_fee' => $input->monthlyFee->toFloat(),
             'actual_monthly_payments' => $output->regularPayment

@@ -114,7 +114,7 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
             ->actual_balloon->toBe(10_000.00)
             ->actual_customer_rate->toBe(9.71)
             ->actual_base_rate->toBe(8.54)
-            ->actual_broker_commission_inc_gst->toBe(2_000.00)
+            ->actual_broker_commission_inc_gst->toBe(2_200.00)
             ->actual_payment_frequency->toBe('Monthly')
             ->actual_payment_terms->toBe('In Arrears')
             ->actual_account_fee->toBe(0.00)
@@ -162,6 +162,18 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
             ->input->wholesaleRate->toBe('8.54')
             ->input->balloon->amount->toBe('10000.00')
             ->input->brokerage->amount->toBe('2000.00');
+
+        expect($application->loan->fresh())
+            ->loan_type->toBe('Asset Finance')
+            ->actual_term_months->toBe(60)
+            ->actual_balloon->toBe(10_000.00)
+            ->actual_customer_rate->toBe(9.71)
+            ->actual_base_rate->toBe(8.54)
+            ->actual_broker_commission_inc_gst->toBe(2_200.00)
+            ->actual_payment_frequency->toBe('Monthly')
+            ->actual_payment_terms->toBe('In Arrears')
+            ->actual_account_fee->toBe(0.00)
+            ->actual_monthly_payments->toBe(1241.71);
     });
 
     it('correctly updates the application loan calculator', function () {
@@ -208,5 +220,17 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
             ->input->wholesaleRate->toBe('8.54')
             ->input->balloon->amount->toBe('10000.00')
             ->input->brokerage->amount->toBe('2000.00');
+
+        expect($application->loan->fresh())
+            ->loan_type->toBe('Asset Finance')
+            ->actual_term_months->toBe(60)
+            ->actual_balloon->toBe(10_000.00)
+            ->actual_customer_rate->toBe(9.71)
+            ->actual_base_rate->toBe(8.54)
+            ->actual_broker_commission_inc_gst->toBe(2_200.00)
+            ->actual_payment_frequency->toBe('Monthly')
+            ->actual_payment_terms->toBe('In Arrears')
+            ->actual_account_fee->toBe(0.00)
+            ->actual_monthly_payments->toBe(1241.71);
     });
 });
