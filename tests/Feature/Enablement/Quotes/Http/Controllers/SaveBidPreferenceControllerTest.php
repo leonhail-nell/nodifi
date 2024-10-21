@@ -11,6 +11,7 @@ use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -21,6 +22,7 @@ uses(TenantedTestCase::class);
 
 it('saves a primary bid preference lender comparison', function () {
     $application = Application::factory()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->lenderComparison())
         ->create();
@@ -60,12 +62,14 @@ it('saves a primary bid preference lender comparison', function () {
     expect($application->refresh()->bid->bidLenders)
         ->toHaveCount(1);
     expect($application->refresh()->bid->bidLenders->first())
-        ->lender_type->toBe(BidLenderType::Primary->value)
-        ->lender_name->toBe($lender->name);
+        ->lender_type->toBe(BidLenderType::Primary->value);
+    expect($application->loan)
+        ->actual_lender_id->toBe($lender->id);
 });
 
 it('saves a primary bid preference when the tmd fit is no', function () {
     $application = Application::factory()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->lenderComparison())
         ->create();
@@ -100,12 +104,14 @@ it('saves a primary bid preference when the tmd fit is no', function () {
     expect($application->refresh()->bid->bidLenders)
         ->toHaveCount(1);
     expect($application->refresh()->bid->bidLenders->first())
-        ->lender_type->toBe(BidLenderType::Primary->value)
-        ->lender_name->toBe($lender->name);
+        ->lender_type->toBe(BidLenderType::Primary->value);
+    expect($application->loan)
+        ->actual_lender_id->toBe($lender->id);
 });
 
 it('fails if the user is not BID', function () {
     $application = Application::factory()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->lenderComparison())
         ->create();
@@ -140,6 +146,7 @@ it('fails if the user is not BID', function () {
 
 it('fails if the application is closed', function () {
     $application = Application::factory()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->lenderComparison())
         ->create();
@@ -175,6 +182,7 @@ it('fails if the application is closed', function () {
 
 it('fails with an invalid payload', function (array $payload, array $expectedFields) {
     $application = Application::factory()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->lenderComparison())
         ->create();
@@ -234,6 +242,7 @@ it('fails with an invalid payload', function (array $payload, array $expectedFie
 
 it('maps lender comparison data', function () {
     $application = Application::factory()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->lenderComparison())
         ->create();
@@ -279,10 +288,11 @@ it('maps lender comparison data', function () {
         ->brokerage_commission->toBe('1524.95')
         ->total_commission->toBe('1524.95')
         ->monthly_payment->toBe('570.16');
-});
+})->skip();
 
 it('maps loan calculator data', function () {
     $application = Application::factory()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->loanCalculator())
         ->create();
@@ -328,4 +338,119 @@ it('maps loan calculator data', function () {
         ->brokerage_commission->toBe('2000.00')
         ->total_commission->toBe('2000.00')
         ->monthly_payment->toBe('1241.71');
+})->skip();
+
+it('sets the loan actuals based on selected lender comparison data', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->lenderComparison())
+        ->create();
+
+    $lender = Lender::where('slug', LenderSlug::Plenti->value)->firstOrFail();
+
+    $actor->userSetting->update([
+        'bid' => 1,
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.bid-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => LenderSlug::Plenti,
+            'cost' => 'cost value',
+            'customerStatedPriorities' => 'priorities value',
+            'customerStatedNeedsAndObjectives' => 'objectives value',
+            'customerPersonalCircumstances' => 'circumstances value',
+            'otherRationaleOrComments' => 'comments value',
+            'meetsTargetMarketDetermination' => true,
+            'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
+            'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
+        ]
+    )->assertNoContent();
+
+    expect($application->loan->refresh())
+        ->actual_lender_id->toBe($lender->id)
+        ->actual_required_loan_amount->toBe(30499.0)
+        ->other_lender_name->toBe('')
+        ->actual_term_months->toBe(72)
+        ->actual_balloon->toBe(0.00)
+        ->actual_customer_rate->toBe(9.69)
+        ->actual_base_rate->toBe(7.69)
+        ->actual_broker_commission_inc_gst->toBe(1524.95)
+        ->actual_payment_frequency->toBe((string) Frequency::monthly())
+        ->actual_monthly_payments->toBe(570.16)
+        ->actual_account_fee->toBe(9.90)
+        ->actual_broker_fee->toBe(0.00)
+        ->actual_bank_fees->toBe(499.00)
+        ->actual_risk_fee->toBe(499.00)
+        ->actual_ppsr_fee->toBe(0.00)
+        ->actual_other_bank_fees->toBe(0.00)
+        ->origination_fee_financed->toBe(true)
+        ->bank_fees_financed->toBe(true)
+        ->risk_fee_financed->toBe(false)
+        ->ppsr_fee_financed->toBe(false)
+        ->other_bank_fees_financed->toBe(false);
+});
+
+it('sets the loan actuals based on loan calculator data', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->loanCalculator())
+        ->create();
+
+    $lender = Lender::where('slug', LenderSlug::Plenti->value)->firstOrFail();
+
+    $actor->userSetting->update([
+        'bid' => 1,
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.bid-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => LenderSlug::Plenti,
+            'cost' => 'cost value',
+            'customerStatedPriorities' => 'priorities value',
+            'customerStatedNeedsAndObjectives' => 'objectives value',
+            'customerPersonalCircumstances' => 'circumstances value',
+            'otherRationaleOrComments' => 'comments value',
+            'meetsTargetMarketDetermination' => true,
+            'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
+            'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
+        ]
+    )->assertNoContent();
+
+    expect($application->loan->refresh())
+        ->actual_lender_id->toBe($lender->id)
+        ->actual_required_loan_amount->toBe(67000.0)
+        ->other_lender_name->toBe('')
+        ->actual_term_months->toBe(60)
+        ->actual_balloon->toBe(10000.0)
+        ->actual_customer_rate->toBe(9.71)
+        ->actual_base_rate->toBe(8.54)
+        ->actual_broker_commission_inc_gst->toBe(2000.0)
+        ->actual_payment_frequency->toBe((string) Frequency::monthly())
+        ->actual_monthly_payments->toBe(1241.71)
+        ->actual_account_fee->toBe(0.00)
+        ->actual_broker_fee->toBe(2000.0)
+        ->actual_bank_fees->toBe(0.00)
+        ->actual_risk_fee->toBe(0.00)
+        ->actual_ppsr_fee->toBe(0.00)
+        ->actual_other_bank_fees->toBe(0.00)
+        ->actual_payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->origination_fee_financed->toBe(true)
+        ->bank_fees_financed->toBe(false)
+        ->risk_fee_financed->toBe(false)
+        ->ppsr_fee_financed->toBe(false)
+        ->other_bank_fees_financed->toBe(false);
 });

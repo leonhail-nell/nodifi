@@ -24,7 +24,7 @@ class UpdateLoanFromLoanCalculator
         );
 
         return tap($loan, function (Loan $loan) use ($data) {
-            $loan->update(UpdateLoanData::fromLoanCalculator(
+            $loan->update(UpdateLoanData::fromLoanCalculatorActuals(
                 $input = $data->toInput(),
                 $this->calculator->__invoke($input)
             )->toArray());

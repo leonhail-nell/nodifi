@@ -6,14 +6,14 @@ namespace App\Enablement\Quotes\Actions;
 
 use App\ApplicationForms\Data\Models\UpdateBidData;
 use App\ApplicationForms\Data\Models\UpdateBidLenderData;
+use App\ApplicationForms\Data\Models\UpdateLoanData;
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
 use App\Enums\BidLenderType;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
-use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
-use App\Models\Application\QuoteSetting;
+use App\Models\Application\Loan;
 use RuntimeException;
 
 class SaveBidPreference
@@ -29,6 +29,7 @@ class SaveBidPreference
         UpdateBidData $bidData,
     ): Bid {
         $application = $applicationQuote->application;
+        $loan = $application?->loan;
         $bid = $application?->bid ?: ($application?->bid()->save(Bid::make()) ?: null);
         $bidLender = match (true) {
             $type === BidLenderType::Primary && filled($bid?->primary_lender) => $bid->primary_lender,
@@ -39,31 +40,80 @@ class SaveBidPreference
         };
 
         throw_if(
-            is_null($application) || is_null($bid) || is_null($bidLender),
+            is_null($application) || is_null($loan) || is_null($bid) || is_null($bidLender),
             new RuntimeException(sprintf('Failed to find or create BID data for application quote `%s`', $applicationQuote->id)),
         );
 
         $bid->update($bidData->toArray());
 
-        $quote = $applicationQuote->lenderComparison ?: $applicationQuote->loanCalculator;
-        $bidLenderData = match (true) {
-            $quote instanceof QuoteSetting => UpdateBidLenderData::fromQuoteSetting(
-                quoteSetting: $quote,
-                lender: $lender,
-            ),
-            $quote instanceof Calculator => UpdateBidLenderData::fromAmortisationCalculator(
-                input: $input = $quote->input,
-                output: $this->calculate->__invoke($input->toInput()),
-            ),
-            default => UpdateBidLenderData::defaultOptional(),
-        };
+        if ($type === BidLenderType::Primary) {
+            // Save the primary lender preference actuals on the loan.
+            $this->savePrimaryPreferenceToLoan($loan, $applicationQuote, $lender);
+        }
 
-        $bidLender->update([
-            'lender_type' => $type->value,
-            'lender_name' => $lender->name,
-            ...$bidLenderData->toArray(),
-        ]);
+        if ($type === BidLenderType::Alternative) {
+            // When we are saving the secondary lender preference, we save it in the
+            // `bid_lenders` table as we have nowhere else in our data model to
+            // store the actual loan values for a non-primary preference.
+            $this->saveSecondaryPreferenceToBid($bidLender, $applicationQuote, $lender);
+        }
 
         return $bid->refresh();
+    }
+
+    public function savePrimaryPreferenceToLoan(
+        Loan $loan,
+        ApplicationQuote $applicationQuote,
+        Lender $lender,
+    ): void {
+        if (filled($applicationQuote->lenderComparison)) {
+            $loan->forceFill([
+                'actual_lender_id' => $lender->id,
+                'other_lender_name' => '',
+                ...UpdateLoanData::fromQuoteSettingActuals(
+                    quoteSetting: $applicationQuote->lenderComparison,
+                    lender: $lender
+                )->toArray(),
+            ])->save();
+        }
+
+        if (filled($applicationQuote->loanCalculator)) {
+            $loan->forceFill([
+                'actual_lender_id' => $lender->id,
+                'other_lender_name' => '',
+                ...UpdateLoanData::fromLoanCalculatorActuals(
+                    input: $input = $applicationQuote->loanCalculator->input->toInput(),
+                    output: $this->calculate->__invoke($input),
+                )->toArray(),
+            ])->save();
+        }
+    }
+
+    public function saveSecondaryPreferenceToBid(
+        BidLender $bidLender,
+        ApplicationQuote $applicationQuote,
+        Lender $lender,
+    ): void {
+        if (filled($applicationQuote->lenderComparison)) {
+            $bidLender->update([
+                'lender_type' => BidLenderType::Alternative->value,
+                'lender_name' => $lender->name,
+                ...UpdateBidLenderData::fromQuoteSetting(
+                    quoteSetting: $applicationQuote->lenderComparison,
+                    lender: $lender,
+                )->toArray(),
+            ]);
+        }
+
+        if (filled($applicationQuote->loanCalculator)) {
+            $bidLender->update([
+                'lender_type' => BidLenderType::Alternative->value,
+                'lender_name' => $lender->name,
+                ...UpdateBidLenderData::fromAmortisationCalculator(
+                    input: $input = $applicationQuote->loanCalculator->input->toInput(),
+                    output: $this->calculate->__invoke($input),
+                )->toArray(),
+            ]);
+        }
     }
 }

@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
-use App\Calculators\StructuredPayments\Data\AmortisationFormData;
+use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\Output;
 use App\Data\Data;
 use App\Data\Quotes\ResultData;
+use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Values\Frequency;
@@ -41,54 +42,50 @@ final class UpdateBidLenderData extends Data
 
         if (is_null($result)) {
             Log::warning(sprintf('No quote results found for lender `%s`.', $lender->slug));
+
+            return self::defaultOptional();
         }
 
         return self::defaultOptional([
-            'loan_term' => $result?->termInMonths,
-            'balloon_amount' => $result?->balloon->toFloat(),
-            'required_loan_amount' => $result?->loanAmount->toFloat(),
-            'total_loan_amount' => $result?->amountFinanced->toFloat(),
-            'origination_fee' => $result?->originationFee->toFloat(),
-            'establishment_fee' => $result?->bankSetupFee->toFloat(),
-            'risk_fee' => 0.0,
-            'ppsr_fee' => $result?->ppsrFee->toFloat(),
-            'monthly_account_fee' => $result?->monthlyAccountFee->toFloat(),
+            'loan_term' => $result->termInMonths,
+            'balloon_amount' => $result->balloon->toFloat(),
+            'required_loan_amount' => $result->loanAmount->toDecimal(),
+            'total_loan_amount' => $result->amountFinanced->toDecimal(),
+            'origination_fee' => $result->originationFee->toDecimal(),
+            'establishment_fee' => $result->bankSetupFee->toDecimal(),
+            'risk_fee' => $result->riskFee->toDecimal(),
+            'ppsr_fee' => $result->ppsrFee->toDecimal(),
+            'monthly_account_fee' => $result->monthlyAccountFee->toDecimal(),
             'payment_terms' => null,
-            'base_rate' => (float) $result?->interestRate,
-            'customer_rate' => (float) $result?->customerRate,
-            'brokerage_commission' => $result?->commission->toFloat(),
-            'total_commission' => $result?->totalCommission->toFloat(),
-            'monthly_payment' => $result?->monthlyPayment->toFloat(),
+            'base_rate' => (float) $result->interestRate,
+            'customer_rate' => (float) $result->customerRate,
+            'brokerage_commission' => $result->commission->toDecimal(),
+            'total_commission' => $result->totalCommission->toDecimal(),
+            'monthly_payment' => $result->monthlyPayment->toDecimal(),
         ]);
     }
 
-    public static function fromAmortisationCalculator(AmortisationFormData $input, Output $output): static
+    public static function fromAmortisationCalculator(Input $input, Output $output): static
     {
         return static::defaultOptional([
-            'loan_term' => $input->loanTerm(),
-            'balloon_amount' => $input->balloonAmount(),
-            'required_loan_amount' => $input->loanAmount(),
-            'total_loan_amount' => $output->totalAmountFinanced->toFloat(),
-            'origination_fee' => $output->totalAmountFinancedIncBrokerage
-                ->minus($output->totalAmountFinancedExBrokerage)
-                ->toFloat(),
-            'establishment_fee' => filled($input->upfrontFees) ? (float) $input->upfrontFees : null,
-            'monthly_account_fee' => filled($input->monthlyFee) ? (float) $input->monthlyFee : null,
-            'payment_terms' => $input->paymentTerms->value,
-            'base_rate' => filled($input->wholesaleRate) ? (float) $input->wholesaleRate : null,
+            'loan_term' => LoanTerm::tryFromNull($input->periods)?->value,
+            'balloon_amount' => $input->balloon->amount->toDecimal(),
+            'required_loan_amount' => $input->totalFinancedAmount->toDecimal(),
+            'total_loan_amount' => $output->totalAmountFinanced->toDecimal(),
+            'origination_fee' => $input->brokerage->amount->toDecimal(),
+            'establishment_fee' => $input->upfrontFees->toDecimal(),
+            'monthly_account_fee' => $input->monthlyFee->toDecimal(),
+            'payment_terms' => $input->paymentTerm->value,
+            'base_rate' => $input->annualInterestRate->multipliedBy(100)->toFloat(),
             'customer_rate' => $output->effectiveRate,
-            'brokerage_commission' => $output->totalAmountFinancedIncBrokerage
-                ->minus($output->totalAmountFinancedExBrokerage)
-                ->toFloat(),
-            'total_commission' => $output->totalAmountFinancedIncBrokerage
-                ->minus($output->totalAmountFinancedExBrokerage)
-                ->toFloat(),
+            'brokerage_commission' => $input->brokerage->amount->toDecimal(),
+            'total_commission' => $input->brokerage->amount->toDecimal(),
             'monthly_payment' => $output->regularPayment
                 ->normaliseFrequency(
                     current: $input->paymentFrequency->toFrequencyValue(),
                     new: Frequency::monthly(),
                 )
-                ->toFloat(),
+                ->toDecimal(),
         ]);
     }
 }

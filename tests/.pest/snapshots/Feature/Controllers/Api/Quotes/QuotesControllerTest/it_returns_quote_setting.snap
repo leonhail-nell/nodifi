@@ -82,6 +82,10 @@
             "ppsrFee": {
                 "value": "0.00",
                 "currency": "$0.00"
+            },
+            "riskFee": {
+                "value": "250.00",
+                "currency": "$250.00"
             }
         },
         {
@@ -131,6 +135,10 @@
             "ppsrFee": {
                 "value": "0.00",
                 "currency": "$0.00"
+            },
+            "riskFee": {
+                "value": "400.00",
+                "currency": "$400.00"
             }
         },
         {
@@ -180,6 +188,10 @@
             "ppsrFee": {
                 "value": "0.00",
                 "currency": "$0.00"
+            },
+            "riskFee": {
+                "value": "499.00",
+                "currency": "$499.00"
             }
         },
         {
@@ -229,6 +241,10 @@
             "ppsrFee": {
                 "value": "8.00",
                 "currency": "$8.00"
+            },
+            "riskFee": {
+                "value": "499.00",
+                "currency": "$499.00"
             }
         },
         {
@@ -278,6 +294,10 @@
             "ppsrFee": {
                 "value": "9.85",
                 "currency": "$9.85"
+            },
+            "riskFee": {
+                "value": "502.75",
+                "currency": "$502.75"
             }
         },
         {
@@ -327,6 +347,10 @@
             "ppsrFee": {
                 "value": "10.00",
                 "currency": "$10.00"
+            },
+            "riskFee": {
+                "value": "525.00",
+                "currency": "$525.00"
             }
         },
         {
@@ -376,6 +400,10 @@
             "ppsrFee": {
                 "value": "10.20",
                 "currency": "$10.20"
+            },
+            "riskFee": {
+                "value": "545.00",
+                "currency": "$545.00"
             }
         }
     ],

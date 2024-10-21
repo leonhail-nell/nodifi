@@ -18,8 +18,8 @@ use App\Nodifi\Money\Money;
 class UpdateLoanDetails
 {
     public function __invoke(
+        Loan $loan,
         ?Money $requiredLoanAmount,
-        ?Loan $loan,
         ?Lender $lender,
         ?string $otherLenderName,
         ?string $loanReference,
@@ -38,8 +38,6 @@ class UpdateLoanDetails
         ?PersonalLoanReason $personalLoanReason,
         ?string $lenderNotes,
     ): Loan {
-        $loan = $loan ?? Loan::make();
-
         $isSecured = $loan->isSecured();
         $isPersonalLoan = $loan->isConsumer() && $loan->isUnsecured();
 

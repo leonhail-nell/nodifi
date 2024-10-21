@@ -82,6 +82,10 @@
             "ppsrFee": {
                 "value": "0.00",
                 "currency": "$0.00"
+            },
+            "riskFee": {
+                "value": "795.00",
+                "currency": "$795.00"
             }
         }
     ],

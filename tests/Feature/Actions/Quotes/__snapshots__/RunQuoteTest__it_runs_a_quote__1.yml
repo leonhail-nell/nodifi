@@ -16,3 +16,4 @@
     commission: { value: '350.00', currency: $350.00 }
     totalCommission: { value: '1850.00', currency: '$1,850.00' }
     ppsrFee: { value: '0.00', currency: $0.00 }
+    riskFee: { value: '795.00', currency: $795.00 }

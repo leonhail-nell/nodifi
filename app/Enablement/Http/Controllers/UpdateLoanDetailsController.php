@@ -39,7 +39,7 @@ class UpdateLoanDetailsController
         return LoanDetailsData::fromLoan(
             $updateLoanDetails(
                 requiredLoanAmount: Money::makeWhen($request->input('requiredLoanAmount')),
-                loan: $application->loan,
+                loan: $application->loan()->firstOrFail(),
                 lender: Lender::find($request->integer('lender')),
                 otherLenderName: $request->input('otherLenderName'),
                 loanReference: $request->input('loanReference'),

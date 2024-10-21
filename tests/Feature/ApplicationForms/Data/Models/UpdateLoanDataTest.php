@@ -33,7 +33,7 @@ describe(UpdateLoanData::class, function () {
 
         $output = app(CalculateStructuredPayments::class)->__invoke($input);
 
-        expect(UpdateLoanData::fromLoanCalculator($input, $output))
+        expect(UpdateLoanData::fromLoanCalculatorActuals($input, $output))
             ->toBeInstanceOf(UpdateLoanData::class)
             ->requested_required_loan_amount->toEqual(new Optional())
             ->requested_balloon->toEqual(new Optional())
@@ -68,7 +68,7 @@ describe(UpdateLoanData::class, function () {
 
         $output = app(CalculateStructuredPayments::class)->__invoke($input);
 
-        $data = UpdateLoanData::fromLoanCalculator($input, $output);
+        $data = UpdateLoanData::fromLoanCalculatorActuals($input, $output);
 
         $loan = Loan::factory()->create([
             'loan_type' => null,
