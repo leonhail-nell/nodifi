@@ -23,19 +23,17 @@ class InAdvance extends Amortise
 
     protected function firstPayment(CarbonInterface $paymentDate): ScheduledPayment
     {
-        $principal = $this->calculatePrincipal();
-        $interest = $this->calculateInterest();
-
-        $this->remainingPrincipal = $this->totalFinancedAmount->minus($this->balancedPayment);
+        $this->remainingPrincipal = $this->calculator->input->financedAmountExBrokerage->toRational()
+            ->minus($this->actualPaymentAmount);
 
         return new ScheduledPayment(
             period: 1,
             date: $paymentDate,
             remainingPrincipal: $this->remainingPrincipal->toMoney(),
-            principal: Money::make($principal),
-            interest: Money::make($interest),
+            principal: $this->actualPaymentAmount,
+            interest: Money::make(0),
             runningBalance: $this->runningBalance->toMoney(),
-            amount: Money::make($principal->plus($interest)),
+            amount: $this->actualPaymentAmount,
         );
     }
 
@@ -45,26 +43,23 @@ class InAdvance extends Amortise
             return $this->balloonPayment($paymentDate);
         }
 
-        $principalPaid = $this->schedule->reduce(
-            fn (Money $carry, ScheduledPayment $payment) => $carry->plus($payment->principal),
-            Money::make(0)
-        );
-
-        $principal = $this->totalFinancedAmount->minus($principalPaid);
-        $interest = $this->balancedPayment->minus($principal);
+        $principal = $this->totalFinancedAmount
+            ->minus($this->principalPaid())
+            ->minus($this->totalFinancedAmount->minus($this->calculator->input->financedAmountExBrokerage));
+        $interest = $this->actualPaymentAmount->minus($principal);
 
         $this->remainingPrincipal = $this->remainingPrincipal
             ->minus($this->balloon->amount)
-            ->minus($this->balancedPayment);
+            ->minus($this->actualPaymentAmount);
 
         return new ScheduledPayment(
             period: $this->currentPeriod,
             date: $paymentDate,
             remainingPrincipal: $this->balancing ? $this->remainingPrincipal->toMoney() : Money::make(0),
             principal: $principal->toMoney(),
-            interest: $interest->toMoney(),
+            interest: $interest,
             runningBalance: $this->runningBalance->toMoney(),
-            amount: $interest->plus($principal)->toMoney(),
+            amount: $this->actualPaymentAmount,
         );
     }
 
@@ -73,7 +68,7 @@ class InAdvance extends Amortise
         $principal = $this->calculatePrincipal();
         $interest = $this->calculateInterest();
 
-        $this->remainingPrincipal = $this->remainingPrincipal->minus($this->balancedPayment);
+        $this->remainingPrincipal = $this->remainingPrincipal->minus($this->actualPaymentAmount);
 
         return new ScheduledPayment(
             period: $this->currentPeriod,
@@ -82,7 +77,7 @@ class InAdvance extends Amortise
             principal: Money::make($principal),
             interest: Money::make($interest),
             runningBalance: $this->runningBalance->toMoney(),
-            amount: Money::make($principal->plus($interest)),
+            amount: $this->actualPaymentAmount,
         );
     }
 
@@ -90,12 +85,17 @@ class InAdvance extends Amortise
     {
         $this->remainingPrincipal = $this->remainingPrincipal->minus($this->balancedPayment);
 
+        $principal = $this->totalFinancedAmount->minus($this->principalPaid())->minus(
+            $this->totalFinancedAmount->minus($this->calculator->input->financedAmountExBrokerage)
+        );
+        $interest = $this->balloon->amount->minus($principal);
+
         return new ScheduledPayment(
             period: $this->currentPeriod,
             date: $paymentDate,
             remainingPrincipal: $this->balancing ? $this->remainingPrincipal->toMoney() : Money::make(0),
-            principal: $this->calculator->input->goalSeekValue,
-            interest: $this->balloon->amount->toRational()->minus($this->calculator->input->goalSeekValue)->toMoney(),
+            principal: $principal->toMoney(),
+            interest: $interest,
             runningBalance: Money::make(0),
             amount: $this->balloon->amount,
         );

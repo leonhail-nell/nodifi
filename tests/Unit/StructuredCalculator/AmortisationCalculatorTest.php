@@ -167,9 +167,9 @@ describe('calculating amortisation schedules', function () {
             ->toBeInstanceOf(ScheduledPayment::class)
             ->period->toBe(1)
             ->date->toDateString()->toBe('2024-08-24')
-            ->remainingPrincipal->toEqual(Money::make(66_235.11))
-            ->principal->toEqual(Money::make(764.89))
-            ->interest->toEqual(Money::make(476.82))
+            ->remainingPrincipal->toEqual(Money::make(64_284.31))
+            ->principal->toEqual(Money::make(715.69))
+            ->interest->toEqual(Money::make(526.02))
             ->amount->toEqual(Money::make(1_241.71))
             ->runningBalance->toEqual(Money::make(83_260.89)); //83,260.78 in excel, but precision/rounding
 
@@ -177,9 +177,9 @@ describe('calculating amortisation schedules', function () {
             ->toBeInstanceOf(ScheduledPayment::class)
             ->period->toBe(2)
             ->date->toDateString()->toBe('2024-09-24')
-            ->remainingPrincipal->toEqual(Money::make(65_464.77))
-            ->principal->toEqual(Money::make(770.33))
-            ->interest->toEqual(Money::make(471.38))
+            ->remainingPrincipal->toEqual(Money::make(63_562.82))
+            ->principal->toEqual(Money::make(721.48))
+            ->interest->toEqual(Money::make(520.23))
             ->amount->toEqual(Money::make(1_241.71))
             ->runningBalance->toEqual(Money::make(82_019.18)); //83,260.78 in excel, but precision/rounding
 
@@ -187,9 +187,9 @@ describe('calculating amortisation schedules', function () {
             ->toBeInstanceOf(ScheduledPayment::class)
             ->period->toBe(60)
             ->date->toDateString()->toBe('2029-07-24')
-            ->remainingPrincipal->toEqual(Money::make(10_000))
-            ->principal->toEqual(Money::make(1_162.23))
-            ->interest->toEqual(Money::make(79.48))
+            ->remainingPrincipal->toEqual(Money::make(0))
+            ->principal->toEqual(Money::make(11_151.50))
+            ->interest->toEqual(Money::make(90.21))
             ->amount->toEqual(Money::make(11_241.71))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -216,7 +216,7 @@ describe('calculating amortisation schedules', function () {
             ->toBeInstanceOf(ScheduledPayment::class)
             ->period->toBe(1)
             ->date->toDateString()->toBe('2024-07-24')
-            ->remainingPrincipal->toEqual(Money::make(65_767.06))
+            ->remainingPrincipal->toEqual(Money::make(63_767.06))
             ->principal->toEqual(Money::make(1_232.94))
             ->interest->toEqual(Money::make(0))
             ->amount->toEqual(Money::make(1_232.94))
@@ -226,9 +226,9 @@ describe('calculating amortisation schedules', function () {
             ->toBeInstanceOf(ScheduledPayment::class)
             ->period->toBe(2)
             ->date->toDateString()->toBe('2024-08-24')
-            ->remainingPrincipal->toEqual(Money::make(65_002.16))
-            ->principal->toEqual(Money::make(764.89))
-            ->interest->toEqual(Money::make(468.04))
+            ->remainingPrincipal->toEqual(Money::make(63_052.03))
+            ->principal->toEqual(Money::make(715.03))
+            ->interest->toEqual(Money::make(517.91))
             ->amount->toEqual(Money::make(1_232.94))
             ->runningBalance->toEqual(Money::make(81_510.52));
 
@@ -236,9 +236,9 @@ describe('calculating amortisation schedules', function () {
             ->toBeInstanceOf(ScheduledPayment::class)
             ->period->toBe(60)
             ->date->toDateString()->toBe('2029-06-24')
-            ->remainingPrincipal->toEqual(Money::make(9_928.97))
-            ->principal->toEqual(Money::make(1_154.06))
-            ->interest->toEqual(Money::make(78.88))
+            ->remainingPrincipal->toEqual(Money::make(9_919.43))
+            ->principal->toEqual(Money::make(1_143.09))
+            ->interest->toEqual(Money::make(89.85))
             ->amount->toEqual(Money::make(1_232.94))
             ->runningBalance->toEqual(Money::make(10_000));
 
@@ -247,8 +247,8 @@ describe('calculating amortisation schedules', function () {
             ->period->toBe(61)
             ->date->toDateString()->toBe('2029-07-24')
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(9_929.34))
-            ->interest->toEqual(Money::make(70.66))
+            ->principal->toEqual(Money::make(9_919.41))
+            ->interest->toEqual(Money::make(80.59))
             ->amount->toEqual(Money::make(10_000.00))
             ->runningBalance->toEqual(Money::make(0));
     });

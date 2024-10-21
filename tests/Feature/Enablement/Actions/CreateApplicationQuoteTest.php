@@ -22,7 +22,7 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
 
 it('creates a lender comparison', function () {
     Date::setTestNow('30-06-2024');

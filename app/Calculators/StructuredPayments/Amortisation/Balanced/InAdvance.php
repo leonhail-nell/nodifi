@@ -33,12 +33,11 @@ class InAdvance extends AmortiseWithAdditionalPayments
 
     protected function lastPayment(CarbonInterface $paymentDate): ScheduledPayment
     {
-        $principal = $this->remainingPrincipal->toMoney();
+        $principal = $this->remainingPrincipal->minus($this->principalPaid())->toMoney();
         $interest = $this->remainingPrincipal->multipliedBy(
             $this->interestRatePerPeriod,
             RoundingMode::DOWN,
         )->toMoney();
-        $amount = $principal->plus($interest);
 
         return new ScheduledPayment(
             period: $this->currentPeriod,
@@ -48,7 +47,7 @@ class InAdvance extends AmortiseWithAdditionalPayments
             principal: $principal,
             interest: $interest,
             runningBalance: Money::make(0),
-            amount: $amount,
+            amount: $principal->plus($interest)->plus($this->actualPaymentDelta),
         );
     }
 
@@ -65,7 +64,7 @@ class InAdvance extends AmortiseWithAdditionalPayments
         )->minus($amount);
 
         $principal = $previousPrincipal->minus($this->remainingPrincipal);
-        $interest = $amount->toRational()->minus($principal);
+        $interest = $amount->toRational()->minus($principal)->plus($this->actualPaymentDelta);
 
         $this->runningBalance = $this->runningBalance->minus($amount);
 

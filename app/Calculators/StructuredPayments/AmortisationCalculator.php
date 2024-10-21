@@ -6,10 +6,10 @@ namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
+use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
-use Brick\Math\BigRational;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
 use Carbon\CarbonPeriod;
@@ -22,10 +22,14 @@ class AmortisationCalculator
 
     public const int SCALE = 7;
 
+    public Money $actualPaymentAmount;
+
     /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment> */
     public Collection $additionalPayments;
 
     public BigDecimal $effectiveRate;
+
+    public BigDecimal $effectiveRatePerPeriod;
 
     public CarbonInterface $firstPaymentDate;
 
@@ -53,6 +57,7 @@ class AmortisationCalculator
     public function __construct(
         public Input $input,
         public Money $balancedPayment = new Money(0),
+        public Money $adjustedBalancedPayment = new Money(0),
     ) {
         $this->aggregateAdditionalPayments();
         $this->calculateRepaymentPeriods();
@@ -60,14 +65,25 @@ class AmortisationCalculator
         $this->calculateEffectiveRate();
         $this->calculateTotalAmountPayable();
         $this->calculateLeaseFields();
+
+        $this->actualPaymentAmount = $this->adjustedBalancedPayment->isPositive()
+            ? $this->adjustedBalancedPayment
+            : $this->balancedPayment;
+
         $this->calculateAmortisationSchedule();
     }
 
     public static function fromInput(Input $input): static
     {
         return match (true) {
-            $input->additionalPayments->isNotEmpty() => new BalancedAmortisationCalculator($input, $input->standardPaymentAdjustment),
-            default => new AmortisationCalculator($input, $input->standardPaymentAdjustment),
+            $input->additionalPayments->isNotEmpty() => new BalancedAmortisationCalculator(
+                input: $input,
+                adjustedBalancedPayment: $input->standardPaymentAdjustment,
+            ),
+            default => new AmortisationCalculator(
+                input: $input,
+                adjustedBalancedPayment: $input->standardPaymentAdjustment,
+            ),
         };
     }
 
@@ -81,6 +97,14 @@ class AmortisationCalculator
         $this->totalAmountPayable = $this->balancedPayment
             ->multipliedBy($this->periodCount)
             ->plus($this->input->balloon->amount);
+    }
+
+    protected function principalPaid(): Money
+    {
+        return $this->schedule->reduce(
+            fn (Money $carry, ScheduledPayment $payment) => Money::make($carry->plus($payment->principal->getAmount())),
+            Money::make(0),
+        );
     }
 
     private function aggregateAdditionalPayments()
@@ -106,20 +130,20 @@ class AmortisationCalculator
     private function calculateEffectiveRate()
     {
         if ($this->standardPayment->isZero()) {
-            $this->effectiveRate = BigDecimal::zero()->toScale(5);
+            $this->effectiveRate = $this->effectiveRatePerPeriod = BigDecimal::zero()->toScale(5);
 
             return;
         }
 
-        $rate = Finance::rate(
+        $this->effectiveRatePerPeriod = BigDecimal::of(Finance::rate(
             periods: $this->periodCount,
             payment: $this->standardPayment->toFloat(),
             present_value: $this->input->financedAmountExBrokerage->negated()->toFloat(),
             future_value: $this->input->balloon->amount->toFloat(),
             beginning: $this->input->paymentTerm->isInAdvance(),
-        );
+        ));
 
-        $this->effectiveRate = BigRational::of($rate)
+        $this->effectiveRate = $this->effectiveRatePerPeriod
             ->multipliedBy($this->input->paymentFrequency->annualMultiplier())
             ->toScale(self::SCALE, RoundingMode::HALF_EVEN);
     }

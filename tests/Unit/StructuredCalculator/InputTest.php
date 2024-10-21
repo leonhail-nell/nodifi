@@ -15,6 +15,7 @@ describe(Input::class, function () {
     it('correctly calculates total financed amount', function () {
         expect(new Input(
             type: AmortisationCalculatorType::ChattelMortgageSSA,
+            annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
         ))
             ->financedAmountExBrokerage->toEqual(Money::make(65_000))
@@ -24,6 +25,7 @@ describe(Input::class, function () {
     it('accounts for deposit when calculating total financed amount', function () {
         expect(new Input(
             type: AmortisationCalculatorType::ChattelMortgageSSA,
+            annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
             depositAmount: Money::make(10_000),
         ))
@@ -34,6 +36,7 @@ describe(Input::class, function () {
     it('accounts for trade in when calculating total financed amount', function () {
         expect(new Input(
             type: AmortisationCalculatorType::ChattelMortgageSSA,
+            annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
             tradeInAmount: Money::make(9_000),
         ))
@@ -44,6 +47,7 @@ describe(Input::class, function () {
     it('accounts for payout when calculating total financed amount', function () {
         expect(new Input(
             type: AmortisationCalculatorType::ChattelMortgageSSA,
+            annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
             payoutAmount: Money::make(5_000),
         ))
@@ -54,6 +58,7 @@ describe(Input::class, function () {
     it('accounts for financed fees when calculating total financed amount', function () {
         expect(new Input(
             type: AmortisationCalculatorType::ChattelMortgageSSA,
+            annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
             financedFees: Money::make(250),
         ))
@@ -104,6 +109,7 @@ describe(Input::class, function () {
     it('can calculate novated lease inputs for a non-fuel efficient car where lct applies', function () {
         expect(new Input(
             type: AmortisationCalculatorType::LeaseNovatedLease,
+            annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(100_000),
             totalGstFreeAmount: Money::make(0),
             isCarLoan: true,
@@ -121,6 +127,7 @@ describe(Input::class, function () {
     it('can calculate novated lease inputs for a non-fuel efficient car where lct does not apply', function () {
         expect(new Input(
             type: AmortisationCalculatorType::LeaseNovatedLease,
+            annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(80_000),
             totalGstFreeAmount: Money::make(0),
             isCarLoan: true,
@@ -138,6 +145,7 @@ describe(Input::class, function () {
     it('can calculate novated lease inputs for a efficient car where lct applies', function () {
         expect(new Input(
             type: AmortisationCalculatorType::LeaseNovatedLease,
+            annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(90_000),
             totalGstFreeAmount: Money::make(0),
             isCarLoan: true,
@@ -155,6 +163,7 @@ describe(Input::class, function () {
     it('can calculate novated lease inputs for a efficient car where lct does not apply', function () {
         expect(new Input(
             type: AmortisationCalculatorType::LeaseNovatedLease,
+            annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(75_000),
             totalGstFreeAmount: Money::make(0),
             isCarLoan: true,
@@ -172,6 +181,7 @@ describe(Input::class, function () {
     it('correctly calculates claimable gst when it is below the maximum', function () {
         expect(new Input(
             type: AmortisationCalculatorType::LeaseNovatedLease,
+            annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(54_000),
             totalGstFreeAmount: Money::make(0),
             isCarLoan: true,

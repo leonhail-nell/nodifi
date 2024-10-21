@@ -22,7 +22,7 @@ use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class, MocksForrest::class)
-    ->group('SalesforceNodifiCrm');
+    ->group('SalesforceNodifiCrm', 'AmortisationCalculator');
 
 describe(SyncTRODataToNodifiCrm::class, function () {
     it('throws when creating TRO fails', function () {

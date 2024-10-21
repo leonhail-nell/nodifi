@@ -23,18 +23,13 @@ class InArrears extends Amortise
     {
         $principal = $this->calculatePrincipal();
         $interest = $this->calculateInterest();
-
-        $principalPaid = $this->schedule->reduce(
-            fn (Money $carry, ScheduledPayment $payment) => $carry->plus($payment->principal),
-            Money::make(0)
-        );
-
         $delta = $this->totalFinancedAmount
             ->minus($this->balloon->amount)
-            ->minus($principalPaid->toRational()->plus(Money::make($principal)));
+            ->minus($this->principalPaid()->toRational()->plus(Money::make($principal)))
+            ->minus($this->totalFinancedAmount->minus($this->calculator->input->financedAmountExBrokerage));
 
         return [
-            $principal->plus($delta->getAmount()),
+            $principal->plus($delta->getAmount())->plus($this->balloon->amount->getAmount()),
             $interest->minus($delta->getAmount()),
         ];
     }
@@ -43,7 +38,7 @@ class InArrears extends Amortise
     {
         // Paying in arrears, we need to add interest to the first payment
         $this->remainingPrincipal = $this->remainingPrincipal->multipliedBy(
-            $this->interestRatePerPeriod->plus(1),
+            $this->effectiveRatePerPeriod->plus(1),
             RoundingMode::DOWN
         )->minus($this->balancedPayment);
 
@@ -72,14 +67,12 @@ class InArrears extends Amortise
         return new ScheduledPayment(
             period: $this->currentPeriod,
             date: $paymentDate,
-            remainingPrincipal: $this->balancing ? $this->remainingPrincipal->toMoney() : $this->calculator->input->goalSeekValue,
+            remainingPrincipal: $this->balancing ? $this->remainingPrincipal->toMoney() : Money::make(0),
             principal: Money::make($principal),
             // Sometimes the balanced payment will result in an interest payment < 0, which we don't want to show
             interest: Money::max(Money::make(0), Money::make($interest)),
             runningBalance: $this->runningBalance->toMoney(),
-            amount: Money::make(
-                $principal->plus($interest)->plus($this->calculator->input->goalSeekValue->getAmount())
-            ),
+            amount: Money::make($principal->plus($interest)),
         );
     }
 

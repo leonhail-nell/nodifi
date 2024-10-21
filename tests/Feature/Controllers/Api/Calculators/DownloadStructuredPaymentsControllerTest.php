@@ -52,6 +52,8 @@ describe(DownloadStructuredPaymentsController::class, function () {
             'input' => AmortisationFormData::fromArray([
                 'name' => 'Amortisation Test',
                 'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+                'wholesaleRate' => '8.54',
+                'purchaseAmount' => '65000.00',
             ]),
         ]);
 

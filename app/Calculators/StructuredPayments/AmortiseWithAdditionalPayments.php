@@ -6,8 +6,10 @@ namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
+use Brick\Math\BigDecimal;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
+use MathPHP\Finance;
 
 abstract class AmortiseWithAdditionalPayments extends Amortise
 {
@@ -21,6 +23,8 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
         public Collection $additionalPayments,
     ) {
         parent::__construct($calculator, $schedule);
+
+        $this->remainingPrincipal = $this->previousPrincipal = $this->totalFinancedAmount;
     }
 
     /**
@@ -39,6 +43,27 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
         });
     }
 
+    protected function calculateInterest(): BigDecimal
+    {
+        if ($this->currentPeriod > $this->calculator->periodCount) {
+            return BigDecimal::zero();
+        }
+
+        $interest = BigDecimal::of(Finance::ipmt(
+            rate: $this->interestRatePerPeriod->toFloat(),
+            period: $this->currentPeriod,
+            periods: $this->calculator->periodCount,
+            present_value: $this->totalFinancedAmount->toMoney()->negated()->toFloat(),
+            future_value: 0,
+            beginning: $this->paymentTerm->isInAdvance(),
+        ));
+
+        // We need to calculate the delta between standard and balanced payments, in order
+        // to handle situations where a user will explicitly pass an arbitrary value in.
+        // We add this to the interest, such that we don't impact the paid principal.
+        return $interest->minus($this->actualPaymentDelta->getAmount());
+    }
+
     /**
      * @return array{\App\Calculators\StructuredPayments\Data\AdditionalPayment, \App\Nodifi\Money\Money}
      */
@@ -47,15 +72,31 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
         $additional = $this->additionalPaymentFor();
 
         $amount = match (true) {
-            $additional?->plusRegularPayment === true => $this->balancedPayment->plus($additional->amount),
+            $additional?->plusRegularPayment === true => $this->actualPaymentAmount->plus($additional->amount)->toRational(),
             $additional?->plusRegularPayment === false => $additional->amount->toRational(),
-            default => $this->balancedPayment,
+            default => $this->actualPaymentAmount->toRational(),
         };
 
         return [
             $additional ?: AdditionalPayment::none($this->currentPeriod, $date),
             $amount->toMoney(),
         ];
+    }
+
+    protected function calculatePrincipal(): BigDecimal
+    {
+        if ($this->currentPeriod > $this->calculator->periodCount) {
+            return BigDecimal::of($this->balloon->amount->getAmount());
+        }
+
+        return BigDecimal::of(Finance::ppmt(
+            rate: $this->interestRatePerPeriod->toFloat(),
+            period: $this->currentPeriod,
+            periods: $this->calculator->periodCount,
+            present_value: $this->totalFinancedAmount->toMoney()->negated()->toFloat(),
+            future_value: 0,
+            beginning: $this->paymentTerm->isInAdvance(),
+        ));
     }
 
     protected function additionalPaymentFor(): ?AdditionalPayment

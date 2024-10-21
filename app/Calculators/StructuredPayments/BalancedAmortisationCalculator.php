@@ -17,6 +17,7 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
     public function __construct(
         public Input $input,
         ?Money $balancedPayment = null,
+        public Money $adjustedBalancedPayment = new Money(0),
     ) {
         // If the balanced payment is zero, we need to convert it to null so we balance the payments
         if ($balancedPayment?->isZero()) {
@@ -26,7 +27,10 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
         parent::__construct(
             input: $this->input,
             balancedPayment: $balancedPayment ?: $this->balancePayments(),
+            adjustedBalancedPayment: $adjustedBalancedPayment,
         );
+
+        [$this->schedule, $this->effectiveRate] = (new GoalSeekEffectiveRate())($this, $this->effectiveRate);
 
         $this->balanceLastPayment();
     }
@@ -36,15 +40,16 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
         $this->totalAmountPayable = $this->input->balloon->amount
             ->plus($this->balancedPayment->multipliedBy($this->periodCount))
             ->plus($this->additionalPayments->reduce(function (Money $carry, AdditionalPayment $additionalPayment) {
-                return $additionalPayment->plusRegularPayment
+                return Money::make($additionalPayment->plusRegularPayment
                     ? $carry->plus($additionalPayment->amount)
-                    : $carry->plus($additionalPayment->amount->minus($this->balancedPayment));
+                    : $carry->plus($additionalPayment->amount->minus($this->balancedPayment))
+                );
             }, Money::make(0)))
             // We must subtract a balanced payment amount for any $0 structured
             // payment that excludes the calculated scheduled payment amount.
             ->minus($this->additionalPayments->reduce(function (Money $carry, AdditionalPayment $additionalPayment) {
                 if ($additionalPayment->amount->isZero() && $additionalPayment->plusRegularPayment === false) {
-                    return $carry->plus($this->balancedPayment);
+                    return Money::make($carry->plus($this->balancedPayment));
                 }
 
                 return $carry;
@@ -58,9 +63,7 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
      */
     private function balanceLastPayment(): void
     {
-        $finalPayment = $this->hasAdditionalPayments() && $this->input->paymentTerm->isInAdvance()
-            ? $this->schedule->firstWhere('period', $this->input->goalSeekTarget - 1)
-            : $this->schedule->last();
+        $finalPayment = $this->schedule->firstWhere('period', $this->input->goalSeekTarget);
 
         $this->schedule = match (true) {
             $this->input->paymentTerm->isInAdvance() => $this->balanceLastPaymentInAdvance($finalPayment),
@@ -108,16 +111,12 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
             return $this->balanceLastPaymentInAdvanceWithBalloon($finalPayment);
         }
 
-        $principalPaid = $this->schedule->reduce(function (Money $carry, ScheduledPayment $payment) {
-            return $carry->plus($payment->principal);
-        }, Money::make(0));
-
-        $delta = $this->input->totalFinancedAmount->minus($principalPaid);
-        $principal = $finalPayment->remainingPrincipal;
-        $interest = $this->balancedPayment->minus($finalPayment->remainingPrincipal)->minus($delta);
+        $principalPaid = $this->principalPaid()->minus($finalPayment->principal);
+        $principal = $this->input->financedAmountExBrokerage->minus($principalPaid);
+        $interest = $this->balancedPayment->minus($principal);
 
         return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
-            period: $finalPayment->period + 1,
+            period: $finalPayment->period,
             date: $finalPayment->date,
             remainingPrincipal: Money::make(0),
             principal: $principal,
@@ -133,20 +132,14 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
      */
     private function balanceLastPaymentInArrears(ScheduledPayment $finalPayment): Collection
     {
-        $principalPaid = $this->schedule->reduce(function (Money $carry, ScheduledPayment $payment) {
-            return $carry->plus($payment->principal);
-        }, Money::make(0));
-
-        $delta = $this->input->totalFinancedAmount
-            ->minus($this->input->balloon->amount)
-            ->minus($principalPaid);
+        $delta = $this->principalPaid()->minus($this->input->financedAmountExBrokerage);
 
         return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
             period: $finalPayment->period,
             date: $finalPayment->date,
-            remainingPrincipal: $this->input->balloon->amount,
-            principal: $finalPayment->principal->plus($delta),
-            interest: $finalPayment->interest->minus($delta),
+            remainingPrincipal: Money::make(0),
+            principal: $finalPayment->principal->minus($delta),
+            interest: $finalPayment->interest->plus($delta),
             runningBalance: $finalPayment->runningBalance,
             amount: $finalPayment->amount,
             additionalPayment: $finalPayment->additionalPayment,
@@ -158,16 +151,18 @@ class BalancedAmortisationCalculator extends AmortisationCalculator
      */
     private function balanceLastPaymentInAdvanceWithBalloon(ScheduledPayment $finalPayment): Collection
     {
-        $interest = $this->input->balloon->amount->minus($this->input->goalSeekValue);
+        $principalPaid = $this->principalPaid()->minus($finalPayment->principal);
+        $principal = $this->input->financedAmountExBrokerage->minus($principalPaid);
+        $interest = $this->input->balloon->amount->minus($principal);
 
         return $this->schedule->replace([$this->schedule->keys()->last() => new ScheduledPayment(
-            period: $finalPayment->period + 1,
+            period: $finalPayment->period,
             date: $finalPayment->date,
             remainingPrincipal: Money::make(0),
-            principal: $this->input->goalSeekValue,
+            principal: $principal,
             interest: $interest,
             runningBalance: Money::make(0),
-            amount: $this->input->goalSeekValue->plus($interest),
+            amount: $principal->plus($interest),
             additionalPayment: $finalPayment->additionalPayment,
         )]);
     }

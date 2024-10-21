@@ -366,7 +366,7 @@ describe(BalancedAmortisationCalculator::class, function () {
                     new AdditionalPayment(period: 1, date: Date::today(), amount: Money::make(2_000)),
                 ])
             )),
-        )->effectiveRate->toFloat()->toBe(0.0971109);
+        )->effectiveRate->toFloat()->toBe(0.0972301);
     });
 
     it('uses explicit balanced payment when provided', function () {

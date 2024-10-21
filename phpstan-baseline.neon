@@ -2397,12 +2397,7 @@ parameters:
 
 		-
 			message: "#^Call to an undefined method Brick\\\\Money\\\\RationalMoney\\:\\:toMoney\\(\\)\\.$#"
-			count: 6
-			path: app/Calculators/StructuredPayments/Amortisation/Balanced/InAdvance.php
-
-		-
-			message: "#^Parameter \\$amount of class App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment constructor expects App\\\\Nodifi\\\\Money\\\\Money, Brick\\\\Money\\\\Money given\\.$#"
-			count: 1
+			count: 7
 			path: app/Calculators/StructuredPayments/Amortisation/Balanced/InAdvance.php
 
 		-
@@ -2437,17 +2432,12 @@ parameters:
 
 		-
 			message: "#^Call to an undefined method Brick\\\\Money\\\\RationalMoney\\:\\:toMoney\\(\\)\\.$#"
-			count: 8
-			path: app/Calculators/StructuredPayments/Amortisation/Standard/InAdvance.php
-
-		-
-			message: "#^Parameter \\#1 \\$amount of static method App\\\\Nodifi\\\\Money\\\\Money\\:\\:make\\(\\) expects App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money\\|float\\|int\\|string\\|null, Brick\\\\Math\\\\BigDecimal given\\.$#"
 			count: 6
 			path: app/Calculators/StructuredPayments/Amortisation/Standard/InAdvance.php
 
 		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<int,App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\>\\:\\:reduce\\(\\) expects callable\\(App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment, int\\)\\: Brick\\\\Money\\\\Money, Closure\\(App\\\\Nodifi\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\)\\: Brick\\\\Money\\\\Money given\\.$#"
-			count: 1
+			message: "#^Parameter \\#1 \\$amount of static method App\\\\Nodifi\\\\Money\\\\Money\\:\\:make\\(\\) expects App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money\\|float\\|int\\|string\\|null, Brick\\\\Math\\\\BigDecimal given\\.$#"
+			count: 2
 			path: app/Calculators/StructuredPayments/Amortisation/Standard/InAdvance.php
 
 		-
@@ -2463,11 +2453,6 @@ parameters:
 		-
 			message: "#^Parameter \\#1 \\$amount of static method App\\\\Nodifi\\\\Money\\\\Money\\:\\:make\\(\\) expects App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money\\|float\\|int\\|string\\|null, Brick\\\\Math\\\\BigDecimal given\\.$#"
 			count: 10
-			path: app/Calculators/StructuredPayments/Amortisation/Standard/InArrears.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<int,App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\>\\:\\:reduce\\(\\) expects callable\\(App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment, int\\)\\: Brick\\\\Money\\\\Money, Closure\\(App\\\\Nodifi\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\)\\: Brick\\\\Money\\\\Money given\\.$#"
-			count: 1
 			path: app/Calculators/StructuredPayments/Amortisation/Standard/InArrears.php
 
 		-
@@ -2621,21 +2606,6 @@ parameters:
 			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
 
 		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<int,App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\>\\:\\:reduce\\(\\) expects callable\\(App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment, int\\)\\: \\(\\(App\\\\Nodifi\\\\Money\\\\Money&TReduceInitial\\)\\|\\(App\\\\Nodifi\\\\Money\\\\Money&TReduceReturnType\\)\\|Brick\\\\Money\\\\Money\\), Closure\\(App\\\\Nodifi\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\)\\: \\(App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money\\) given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<int,App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\>\\:\\:reduce\\(\\) expects callable\\(App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment, int\\)\\: Brick\\\\Money\\\\Money, Closure\\(App\\\\Nodifi\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\)\\: Brick\\\\Money\\\\Money given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<int,App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\>\\:\\:reduce\\(\\) expects callable\\(App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment, int\\)\\: Brick\\\\Money\\\\Money, Closure\\(App\\\\Nodifi\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\)\\: Brick\\\\Money\\\\Money given\\.$#"
-			count: 2
-			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
-
-		-
 			message: "#^Parameter \\#1 \\$finalPayment of method App\\\\Calculators\\\\StructuredPayments\\\\BalancedAmortisationCalculator\\:\\:balanceLastPaymentInAdvance\\(\\) expects App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment\\|null given\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
@@ -2656,7 +2626,7 @@ parameters:
 			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
 
 		-
-			message: "#^Parameter \\$principal of class App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment constructor expects App\\\\Nodifi\\\\Money\\\\Money, Brick\\\\Money\\\\Money given\\.$#"
+			message: "#^Parameter \\$interest of class App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment constructor expects App\\\\Nodifi\\\\Money\\\\Money, Brick\\\\Money\\\\Money given\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
 
@@ -2664,6 +2634,16 @@ parameters:
 			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\AmortisationCalculator\\:\\:\\$totalAmountPayable \\(App\\\\Nodifi\\\\Money\\\\Money\\) does not accept Brick\\\\Money\\\\Money\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/BalancedAmortisationCalculator.php
+
+		-
+			message: "#^Parameter \\$principal of class App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\ScheduledPayment constructor expects App\\\\Nodifi\\\\Money\\\\Money, Brick\\\\Money\\\\Money given\\.$#"
+			count: 1
+			path: app/Calculators/StructuredPayments/CalculateEffectiveRate.php
+
+		-
+			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\CalculateEffectiveRate\\:\\:\\$interest \\(App\\\\Nodifi\\\\Money\\\\Money\\) does not accept Brick\\\\Money\\\\Money\\.$#"
+			count: 1
+			path: app/Calculators/StructuredPayments/CalculateEffectiveRate.php
 
 		-
 			message: "#^Parameter \\#1 \\$content of function response expects array\\|Illuminate\\\\Contracts\\\\View\\\\View\\|string\\|null, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\Output given\\.$#"

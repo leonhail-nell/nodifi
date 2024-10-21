@@ -9,6 +9,7 @@ use App\Calculators\StructuredPayments\Amortisation\Standard;
 use App\Calculators\StructuredPayments\Data\FixedPayment;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Enum\Values\PaymentTerm;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Money\RationalMoney;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
@@ -26,6 +27,8 @@ abstract class Amortise
 
     protected BigDecimal $interestRatePerPeriod;
 
+    protected BigDecimal $effectiveRatePerPeriod;
+
     protected PaymentTerm $paymentTerm;
 
     protected int $periodCount;
@@ -42,6 +45,10 @@ abstract class Amortise
 
     protected RationalMoney $totalFinancedAmount;
 
+    protected Money $actualPaymentAmount;
+
+    protected RationalMoney $actualPaymentDelta;
+
     /**
      * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment>  $schedule
      */
@@ -51,12 +58,15 @@ abstract class Amortise
         protected bool $balancing = false,
     ) {
         $this->interestRatePerPeriod = $this->calculator->input->interestRatePerPeriod;
+        $this->effectiveRatePerPeriod = $this->calculator->effectiveRatePerPeriod;
         $this->balancedPayment = $this->calculator->balancedPayment->toRational();
         $this->standardPayment = $this->calculator->standardPayment->toRational();
+        $this->actualPaymentAmount = $this->calculator->actualPaymentAmount;
+        $this->actualPaymentDelta = $this->actualPaymentAmount->minus($this->balancedPayment)->toRational();
         $this->paymentTerm = $this->calculator->input->paymentTerm;
         $this->balloon = $this->calculator->input->balloon;
         $this->totalFinancedAmount = $this->calculator->input->totalFinancedAmount->toRational();
-        $this->remainingPrincipal = $this->previousPrincipal = $this->totalFinancedAmount;
+        $this->remainingPrincipal = $this->previousPrincipal = $this->calculator->input->financedAmountExBrokerage->toRational();
         $this->runningBalance = $this->totalAmountPayable = $this->calculator->totalAmountPayable->toRational();
     }
 
@@ -120,10 +130,10 @@ abstract class Amortise
         }
 
         $interest = BigDecimal::of(Finance::ipmt(
-            rate: $this->interestRatePerPeriod->toFloat(),
+            rate: $this->calculator->effectiveRatePerPeriod->toFloat(),
             period: $this->currentPeriod,
             periods: $this->calculator->periodCount,
-            present_value: $this->totalFinancedAmount->toMoney()->negated()->toFloat(),
+            present_value: $this->calculator->input->financedAmountExBrokerage->negated()->toFloat(),
             future_value: $this->balloon->amount->toFloat(),
             beginning: $this->paymentTerm->isInAdvance(),
         ));
@@ -131,10 +141,7 @@ abstract class Amortise
         // We need to calculate the delta between standard and balanced payments, in order
         // to handle situations where a user will explicitly pass an arbitrary value in.
         // We add this to the interest, such that we don't impact the paid principal.
-        $delta = $this->standardPayment->minus($this->balancedPayment);
-        $interest = $interest->minus($delta->getAmount());
-
-        return $interest;
+        return $interest->plus($this->actualPaymentDelta->getAmount());
     }
 
     protected function calculatePrincipal(): BigDecimal
@@ -144,10 +151,10 @@ abstract class Amortise
         }
 
         return BigDecimal::of(Finance::ppmt(
-            rate: $this->interestRatePerPeriod->toFloat(),
+            rate: $this->calculator->effectiveRatePerPeriod->toFloat(),
             period: $this->currentPeriod,
             periods: $this->calculator->periodCount,
-            present_value: $this->totalFinancedAmount->multipliedBy(-1, RoundingMode::DOWN)->toMoney()->toFloat(),
+            present_value: $this->calculator->input->financedAmountExBrokerage->negated()->toFloat(),
             future_value: $this->balloon->amount->toFloat(),
             beginning: $this->paymentTerm->isInAdvance(),
         ));
@@ -156,7 +163,7 @@ abstract class Amortise
     protected function calculateRemainingPrincipal(): RationalMoney
     {
         return $this->remainingPrincipal->multipliedBy(
-            $this->interestRatePerPeriod->plus(1),
+            $this->effectiveRatePerPeriod->plus(1),
             RoundingMode::DOWN
         );
     }
@@ -176,11 +183,19 @@ abstract class Amortise
             return false;
         }
 
-        if ($this->balloon->amount->isZero() && ! $this->calculator->input->hasAdditionalPayments()) {
-            return $period === ($this->calculator->periodCount - 1);
+        if ($this->balloon->amount->isPositive()) {
+            return $period === $this->calculator->periodCount;
         }
 
         return $this->currentPeriod === ($this->calculator->periodCount + 1);
+    }
+
+    protected function principalPaid(): Money
+    {
+        return $this->schedule->reduce(
+            fn (Money $carry, ScheduledPayment $payment) => Money::make($carry->plus($payment->principal->getAmount())),
+            Money::make(0),
+        );
     }
 
     private function calculateRunningBalance(): void

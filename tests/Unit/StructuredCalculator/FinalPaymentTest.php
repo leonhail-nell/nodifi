@@ -38,13 +38,14 @@ describe('Final payment without structured payments', function () {
         expect($calculator)
             ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0983855)
+            //->effectiveRatePerPeriod->toFloat()->toBe(0.0081988)
             ->standardPayment->toEqual(Money::make(1_375.90))
             ->balancedPayment->toEqual(Money::make(1_375.90));
 
         expect($calculator->schedule->last())
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(1_366.19))
-            ->interest->toEqual(Money::make(9.71))
+            ->principal->toEqual(Money::make(1_364.73))
+            ->interest->toEqual(Money::make(11.17))
             ->amount->toEqual(Money::make(1_375.90))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -71,13 +72,14 @@ describe('Final payment without structured payments', function () {
         expect($calculator)
             ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0988666)
+            //->effectiveRatePerPeriod->toFloat()->toBe(0.0082389)
             ->standardPayment->toEqual(Money::make(1_366.18))
             ->balancedPayment->toEqual(Money::make(1_366.18));
 
         expect($calculator->schedule->last())
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(1_356.53))
-            ->interest->toEqual(Money::make(9.65))
+            ->principal->toEqual(Money::make(1_355.02))
+            ->interest->toEqual(Money::make(11.16))
             ->amount->toEqual(Money::make(1_366.18))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -103,13 +105,14 @@ describe('Final payment without structured payments', function () {
 
         expect($calculator)
             ->effectiveRate->toFloat()->toBe(0.0971109)
+            //->effectiveRatePerPeriod->toFloat()->toBe(0.0080926)
             ->standardPayment->toEqual(Money::make(1_241.71))
             ->balancedPayment->toEqual(Money::make(1_241.71));
 
         expect($calculator->schedule->last())
-            ->remainingPrincipal->toEqual(Money::make(10_000.00))
-            ->principal->toEqual(Money::make(1_162.23))
-            ->interest->toEqual(Money::make(79.48))
+            ->remainingPrincipal->toEqual(Money::make(0.00))
+            ->principal->toEqual(Money::make(11_151.50))
+            ->interest->toEqual(Money::make(90.21))
             ->amount->toEqual(Money::make(11_241.71))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -138,13 +141,14 @@ describe('Final payment without structured payments', function () {
         expect($calculator)
             ->schedule->toHaveCount(61)
             ->effectiveRate->toFloat()->toBe(0.0974633)
+            //->effectiveRatePerPeriod->toFloat()->toBe(0.0081219)
             ->standardPayment->toEqual(Money::make(1_232.94))
             ->balancedPayment->toEqual(Money::make(1_232.94));
 
         expect($calculator->schedule->last())
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(9_929.34))
-            ->interest->toEqual(Money::make(70.66))
+            ->principal->toEqual(Money::make(9_919.41))
+            ->interest->toEqual(Money::make(80.59))
             ->amount->toEqual(Money::make(10_000.00))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -177,14 +181,14 @@ describe('Final payment with structured payments', function () {
 
         expect($calculator)
             ->schedule->toHaveCount(60)
-            ->effectiveRate->toFloat()->toBe(0.0983855)
+            ->effectiveRate->toFloat()->toBe(0.0992678)
             ->standardPayment->toEqual(Money::make(1_375.90))
             ->balancedPayment->toEqual(Money::make(1_276.10));
 
         expect($calculator->schedule->last())
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(1_266.64))
-            ->interest->toEqual(Money::make(9.46))
+            ->principal->toEqual(Money::make(1_265.54))
+            ->interest->toEqual(Money::make(10.56))
             ->amount->toEqual(Money::make(1_276.10))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -215,15 +219,15 @@ describe('Final payment with structured payments', function () {
 
         expect($calculator)
             ->schedule->toHaveCount(60)
-            ->effectiveRate->toFloat()->toBe(0.0988666)
+            ->effectiveRate->toFloat()->toBe(0.0998215)
             ->standardPayment->toEqual(Money::make(1_366.18))
             ->balancedPayment->toEqual(Money::make(1_266.37));
 
         expect($calculator->schedule->last())
             ->period->toBe(60)
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(1_257.48))
-            ->interest->toEqual(Money::make(8.85))
+            ->principal->toEqual(Money::make(1_255.91))
+            ->interest->toEqual(Money::make(10.46))
             ->amount->toEqual(Money::make(1_266.37))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -252,14 +256,14 @@ describe('Final payment with structured payments', function () {
 
         expect($calculator)
             ->schedule->toHaveCount(60)
-            ->effectiveRate->toFloat()->toBe(0.0971109)
+            ->effectiveRate->toFloat()->toBe(0.0978227)
             ->standardPayment->toEqual(Money::make(1_241.71))
             ->balancedPayment->toEqual(Money::make(1_141.90));
 
         expect($calculator->schedule->last())
-            ->remainingPrincipal->toEqual(Money::make(10_000.00))
-            ->principal->toEqual(Money::make(1_063.34))
-            ->interest->toEqual(Money::make(78.56))
+            ->remainingPrincipal->toEqual(Money::make(0.00))
+            ->principal->toEqual(Money::make(11_051.78))
+            ->interest->toEqual(Money::make(90.12))
             ->amount->toEqual(Money::make(11_141.90))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -288,14 +292,14 @@ describe('Final payment with structured payments', function () {
 
         expect($calculator)
             ->schedule->toHaveCount(61)
-            ->effectiveRate->toFloat()->toBe(0.0974633)
+            ->effectiveRate->toFloat()->toBe(0.0982233)
             ->standardPayment->toEqual(Money::make(1_232.94))
             ->balancedPayment->toEqual(Money::make(1_133.12));
 
         expect($calculator->schedule->last())
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(9_929.34))
-            ->interest->toEqual(Money::make(70.66))
+            ->principal->toEqual(Money::make(9_918.88))
+            ->interest->toEqual(Money::make(81.12))
             ->amount->toEqual(Money::make(10_000.00))
             ->runningBalance->toEqual(Money::make(0));
     });
