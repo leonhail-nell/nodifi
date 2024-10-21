@@ -38816,11 +38816,6 @@ parameters:
 			path: app/Observers/Application/PurchaseObserver.php
 
 		-
-			message: "#^Cannot call method purchases\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Observers/Application/PurchaseObserver.php
-
-		-
 			message: "#^Cannot access property \\$two_factor_confirmed on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Observers/TokenObserver.php

@@ -6,13 +6,16 @@ namespace App\Enablement\Actions;
 
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\Enablement\Data\SaveSecurityData;
-use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use Illuminate\Support\Arr;
 
 class SaveSecurity
 {
+    public function __construct(
+        private SaveSecurityVendorAddress $saveSecurityVendorAddress,
+    ) {}
+
     public function __invoke(
         Application $application,
         SaveSecurityData $securityData,
@@ -23,17 +26,9 @@ class SaveSecurity
             ? $application->purchases()->save($purchase = Purchase::create($securityData->toArray()))
             : $purchase->update(Arr::except($securityData->toArray(), 'kind_id'));
 
-        if (blank($addressData->toArray())) {
-            return $purchase->refresh();
-        }
+        $purchase->refresh()->update(Arr::except($securityData->toArray(), 'kind_id'));
 
-        $address = $purchase->address;
-        $address = is_null($address)
-            ? Address::create($addressData->toArray())
-            : tap($address)->update($addressData->toArray());
-
-        $purchase->address()->associate($address)->save();
-        $address->application()->associate($purchase->application)->save();
+        $this->saveSecurityVendorAddress->__invoke($purchase, $addressData);
 
         return $purchase->refresh();
     }

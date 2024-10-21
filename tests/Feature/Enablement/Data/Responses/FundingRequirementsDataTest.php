@@ -62,6 +62,8 @@ it('calculated off the purchase if loan amount does not exist', function () {
                 ])
         );
 
+    $loan->refresh();
+
     expect(FundingRequirementsData::from($loan))
         ->toBeInstanceOf(FundingRequirementsData::class)
         ->saleType->toBe(SaleType::dealer())

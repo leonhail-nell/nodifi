@@ -24,7 +24,6 @@ it('returns lender details data correctly with the correct loan type', function 
         ->for(Application::factory())
         ->create([
             'actual_required_loan_amount' => 9000,
-            'actual_total_amount_financed' => 11714.87,
             'actual_monthly_payments' => 9000,
             'actual_lender_reference' => 'A-01234567',
             'finance_for_business_purposes' => $financeForBusinessPurpose,
@@ -49,7 +48,7 @@ it('returns lender details data correctly with the correct loan type', function 
         ->toBeInstanceOf(LenderDetailsData::class)
         ->lender->toBeInstanceOf(LenderData::class)
         ->requiredAmount->toDecimal()->toBe('9000.00')
-        ->totalAmountFinanced->toDecimal()->toBe('11714.87')
+        ->totalAmountFinanced->toDecimal()->toBe('9200.00')
         ->monthlyRepayment->toDecimal()->toBe('9000.00')
         ->loanReference->toBe('A-01234567')
         ->loanType->value->toBe($loanType)
@@ -61,7 +60,7 @@ it('returns lender details data correctly with the correct loan type', function 
         ->paymentFrequency->toBe(Frequency::monthly())
         ->paymentTerms->toBe($loan->isSecured() ? PaymentTerm::inArrears() : null)
         ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
-        ->totalCommission->toDecimal()->toBe('900.00');
+        ->totalCommission->toDecimal()->toBe('1100.00');
 })->with([
     'Novated Lease' => ['No', 'Novated Lease', ReferralHubLoanType::NovatedLease->value],
     'Consumer Asset' => ['No', 'Asset Finance', ReferralHubLoanType::ConsumerAsset->value],
@@ -75,7 +74,6 @@ it('returns lender details data correctly when for a personal loan', function ()
         ->for(Application::factory())
         ->create([
             'actual_required_loan_amount' => 9000,
-            'actual_total_amount_financed' => 11714.87,
             'actual_monthly_payments' => 9000,
             'actual_lender_reference' => 'A-01234567',
             'finance_for_business_purposes' => 'No',
@@ -100,7 +98,7 @@ it('returns lender details data correctly when for a personal loan', function ()
         ->toBeInstanceOf(LenderDetailsData::class)
         ->lender->toBeInstanceOf(LenderData::class)
         ->requiredAmount->toDecimal()->toBe('9000.00')
-        ->totalAmountFinanced->toDecimal()->toBe('11714.87')
+        ->totalAmountFinanced->toDecimal()->toBe('9200.00')
         ->monthlyRepayment->toDecimal()->toBe('9000.00')
         ->loanReference->toBe('A-01234567')
         ->personalLoanReason->toBe(PersonalLoanReason::repairs())
@@ -112,5 +110,5 @@ it('returns lender details data correctly when for a personal loan', function ()
         ->brokerageIncGst->toDecimal()->toBe('900.00')
         ->paymentFrequency->toBe(Frequency::monthly())
         ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
-        ->totalCommission->toDecimal()->toBe('900.00');
+        ->totalCommission->toDecimal()->toBe('1100.00');
 });

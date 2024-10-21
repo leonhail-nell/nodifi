@@ -154,7 +154,6 @@ it('returns floaty fields as floats', function () {
             'actual_base_rate' => 8.54,
             'actual_customer_rate' => 9.75,
             'actual_balloon' => 10_000.50,
-            'actual_total_amount_financed' => 66_999.99,
             'actual_bank_fees' => 234.56,
             'actual_broker_fee' => 345.67,
             'actual_broker_commission_inc_gst' => 34.56,
@@ -175,7 +174,7 @@ it('returns floaty fields as floats', function () {
                 ->base_rate->toBe(8.54)
                 ->customer_rate->toBe(9.75)
                 ->balloon->toBe(10_000.50)
-                ->total_amount_financed->toBe(66_999.99)
+                ->total_amount_financed->toBe(661.69)
                 ->bank_fees->toBe(234.56)
                 ->broker_fee->toBe(345.67)
                 ->broker_commission_inc_gst->toBe(34.56)

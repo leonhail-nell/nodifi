@@ -48,8 +48,7 @@ class LenderDetailsData extends Data
         return new self(
             lender: LenderData::tryFrom($loan->actualLender),
             otherLenderName: $loan->other_lender_name,
-            requiredAmount: Money::makeWhen($loan->actual_required_loan_amount)
-                ?: $loan->application?->purchase_payment_payout_amount?->minus($loan->application?->purchase_deposit_trade_in_amount ?: 0) ?: Money::make(0),
+            requiredAmount: Money::make($loan->actual_required_loan_amount),
             totalAmountFinanced: Money::make($loan->actual_total_amount_financed),
             monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),
             loanReference: $loan->actual_lender_reference,
@@ -71,7 +70,7 @@ class LenderDetailsData extends Data
                 ? PaymentTerm::tryFrom($loan->actual_payment_terms)
                 : null,
             monthlyAccountKeepingFee: Money::makeWhen($loan->actual_account_fee),
-            totalCommission: Money::makeWhen($loan->actual_broker_commission_inc_gst),
+            totalCommission: Money::makeWhen($loan->total_commissions),
             lenderNotes: $loan->submission_comments,
         );
     }

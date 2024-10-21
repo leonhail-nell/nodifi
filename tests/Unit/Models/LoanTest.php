@@ -113,9 +113,14 @@ it('sets default value for payment terms', function (): void {
 
 it('handles fallback of total amount financed', function (?int $actualTotalAmountFinanced, int $expected): void {
     /** @var \App\Models\Application\Loan */
-    $loan = Loan::factory()->withApplication()->create([
+    $loan = Loan::factory()->withApplication()->createQuietly([
         'actual_total_amount_financed' => $actualTotalAmountFinanced,
         'actual_required_loan_amount' => 1000,
+        'actual_ppsr_fee' => 100,
+        'actual_risk_fee' => 100,
+        'actual_broker_fee' => 100,
+        'actual_bank_fees' => 100,
+        'actual_other_bank_fees' => 100,
     ]);
 
     $this->assertEquals(Money::make($expected), $loan->lender_submission_fields->totalAmountFinanced);
