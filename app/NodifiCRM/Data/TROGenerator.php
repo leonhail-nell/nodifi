@@ -86,7 +86,6 @@ class TROGenerator
             'Risk_Fee__c' => $application->loan?->actual_risk_fee,
             'Risk_Fee_Financed__c' => $application->loan?->risk_fee_financed ?: false,
             'Settlement_Fate__c' => $application->settlement_date?->format('Y-m-d'),
-            'Source_Application_ID__c' => $application->id,
             'Stage__c' => $application->stage?->value,
             'Status__c' => $application->status?->value,
             'Submitted_Date__c' => $application->target == 'lender'
