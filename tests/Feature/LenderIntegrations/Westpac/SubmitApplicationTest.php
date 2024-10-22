@@ -101,6 +101,6 @@ class SubmitApplicationTest extends TenantedTestCase
             ]);
 
         EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->fresh()->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->fresh()->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->fresh()->stage);
     }
 }

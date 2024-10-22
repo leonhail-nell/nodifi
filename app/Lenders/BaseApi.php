@@ -116,7 +116,7 @@ abstract class BaseApi
             if ($this->application->target?->equals(ApplicationTarget::lender()) ?: false) {
                 $this->application->update([
                     'status' => ApplicationStatus::draft(),
-                    'stage' => ApplicationStage::submissionToTargetFailed(),
+                    'stage' => ApplicationStage::active(),
                 ]);
             }
 

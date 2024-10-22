@@ -58,7 +58,7 @@ abstract class SubmitApplication extends BaseApi
 
             $this->application->update([
                 'status' => ApplicationStatus::draft(),
-                'stage' => ApplicationStage::submissionToTargetFailed(),
+                'stage' => ApplicationStage::active(),
             ]);
 
             throw $e;

@@ -195,7 +195,7 @@ it('fails when sent with invalid request', function (
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
         EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
         $this->assertNull($application->submitted_to_lender_date);
     });

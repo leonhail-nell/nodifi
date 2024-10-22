@@ -516,7 +516,7 @@ it('restores application on failed submission', function (): void {
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
         EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         $this->assertNull($application->submitted_to_lender_date);
     });
 
@@ -953,6 +953,69 @@ it('should display external message when error encountered using society one', f
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
         $this->assertNull($application->submitted_to_lender_date);
     });
+});
+
+it('allows to resubmit a lender when the previous lender submission is failed', function (): void {
+    $this->mockGuzzle([
+        new Response(200),
+    ]);
+
+    $this->travelTo('2022-08-29');
+
+    Event::fake(TriggeredService::class);
+
+    $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
+        return new FakeSubmitApplication($parameters['application']);
+    });
+
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+
+    /** @var \App\Models\Application\LenderSubmission $previousLenderSubmission */
+    $previousLenderSubmission = LenderSubmission::factory()->submissionFailedActiveLenderNowFinance()->create();
+    $previousLenderSubmission->application()->associate($application)->save();
+
+    $message = $this
+        ->postJson(route('run-service', 'lender-submit'), [
+            'data' => [
+                'application' => $application->guid,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->json('message');
+
+    expect($message)->toBe('Lender Submission Successful');
+    expect($application->lenderSubmissions()->active()->count())->toBe(1);
+    expect($previousLenderSubmission->fresh()->active)->toBe(0);
+    expect($application->lenderSubmissions->last()->status)->toBe(LenderSubmissionStatus::lenderSubmissionSuccessful());
+});
+
+it('resets application status on failed submission', function (): void {
+    $this->mockGuzzle([
+        new Response(200),
+    ]);
+
+    Event::fake(TriggeredService::class);
+
+    $this->app->bind(SubmitApplication::class, function ($app, $parameters) {
+        return new FakeSubmitApplication($parameters['application'], false);
+    });
+
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+
+    $message = $this
+        ->postJson(route('run-service', 'lender-submit'), [
+            'data' => [
+                'application' => $application->guid,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->json('message');
+
+    expect($message)->toBe('Lender Submission Failed');
+    expect($application->refresh()->status)->toBe(ApplicationStatus::draft());
+    expect($application->refresh()->stage)->toBe(ApplicationStage::active());
 });
 
 dataset('lenderProvider', function () {
