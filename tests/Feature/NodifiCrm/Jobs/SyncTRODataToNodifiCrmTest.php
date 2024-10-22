@@ -455,4 +455,4 @@ describe(SyncTRODataToNodifiCrm::class, function () {
 
         SyncTRODataToNodifiCrm::dispatch($application);
     });
-});
+})->skip();

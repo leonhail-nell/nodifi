@@ -1,0 +1,117 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\NodifiCRM\Data;
+
+use App\Calculators\StructuredPayments\AmortisationReport;
+use App\Calculators\StructuredPayments\Data\AdditionalPayment;
+use App\Enums\YesNo;
+use App\Models\Application\Application;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Omniphx\Forrest\Client;
+use RuntimeException;
+use Throwable;
+
+class TROGenerator
+{
+    public function __construct(private Client $salesforce) {}
+
+    public function fromApplication(Application $application): array
+    {
+        $amortisationCalculator = $application->calculators->first->isAmortisationCalculator();
+
+        try {
+            $amortisationReport = filled($amortisationCalculator)
+                ? new AmortisationReport($amortisationCalculator)
+                : null;
+        } catch (Throwable $t) {
+            Log::error(sprintf('An error has occurred creating an Amortisation Report while syncing a TROGenerator object: %s', $t->getMessage()), [
+                'application' => $application->id,
+            ]);
+
+            $amortisationReport = null;
+        }
+
+        $ownerId = Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", function () use ($application) {
+            $response = $this->salesforce->query("SELECT Id FROM User WHERE NodifiUserId__c = '{$application->owner_user_id}' AND IsActive = TRUE");
+
+            return data_get($response, 'records.0.Id');
+        });
+
+        throw_if(! $ownerId, new RuntimeException("No Salesforce User found for user {$application->owner_user_id}"));
+
+        return [
+            'Actual_Early_Payout_Date__c' => $application->actual_early_payout_date?->toDateString(),
+            'Actual_Payout_Amount__c' => $application->loan?->actual_payout_amount,
+            'Applicant_Name__c' => $application->applicationName(),
+            'Application_Type__c' => $application->applicationType(),
+            'Approval_Date__c' => $application->approval_date?->format('Y-m-d'),
+            'Balloon__c' => $application->loan?->actual_balloon,
+            'Base_Rate__c' => $application->loan?->actual_base_rate,
+            'Brokerage_inc_GST__c' => $application->loan?->actual_broker_commission_inc_gst,
+            'CalculatorModel_Loan_Repayment__c' => $amortisationReport?->payment->toFloat() ?: '0.00',
+            'CalculatorModel_Next_12m_Payments__c' => $amortisationReport?->nextTwelveMonthsPayments->toFloat() ?: '0.00',
+            'CalculatorModel_Remaining_Loan_Balance__c' => $amortisationReport?->remainingBalance->toFloat() ?: '0.00',
+            'CalculatorModel_Structured_Payments__c' => $this->structuredLoanPayments($amortisationReport),
+            'Closed_Date__c' => $application->closed_date?->format('Y-m-d'),
+            'COG_Record_ID__c' => $application->source_external_reference ?: '',
+            'Customer_Rate__c' => $application->loan?->actual_customer_rate,
+            'Establishment_Fee__c' => $application->loan?->actual_bank_fees,
+            'Establishment_Fee_Financed__c' => $application->loan?->bank_fees_financed ?: false,
+            'Finance_for_Business_Purposes__c' => YesNo::tryFromNull($application->loan?->finance_for_business_purposes)?->toBoolean(),
+            'Lender__c' => $application->loan?->actualLender?->name,
+            'Lender_Business_Name__c' => $application->loan?->actualLender?->business_name,
+            'TRO_Lender_Rebate_inc_GST__c' => $application->loan?->actual_lender_rebate,
+            'Lender_Reference__c' => $application->loan?->actual_lender_reference,
+            'Loan_Description__c' => $application->purchases->pluck('formatted_description')->filter(fn ($description) => filled($description))->implode(', ') ?: '',
+            'Loan_Type__c' => $application->loan?->loan_type,
+            'Monthly_Account_Fee__c' => $application->loan?->actual_account_fee,
+            'Monthly_Repayment__c' => $application->loan?->actual_monthly_payments,
+            'Nodifi_Group_ID__c' => $application->group_id,
+            'Nodifi_GUID__c' => $application->guid,
+            'Nodifi_Record_ID__c' => $application->id,
+            'Nodifi_User_ID__c' => $application->owner_user_id,
+            'Notes__c' => $application->notes,
+            'Origination_Fee__c' => $application->loan?->actual_broker_fee,
+            'Origination_Fee_Financed__c' => $application->loan?->origination_fee_financed ?: false,
+            'Other_Bank_Fees__c' => $application->loan?->actual_other_bank_fees,
+            'Other_Bank_Fees_Financed__c' => $application->loan?->other_bank_fees_financed ?: false,
+            'OwnerId' => $ownerId,
+            'Payout_Expiry__c' => $application->loan?->payout_expiry,
+            'Payout_Quote__c' => $application->loan?->payout_quote,
+            'PPSR_Fee__c' => $application->loan?->actual_ppsr_fee,
+            'PPSR_Fee_Financed__c' => $application->loan?->ppsr_fee_financed ?: false,
+            'Risk_Fee__c' => $application->loan?->actual_risk_fee,
+            'Risk_Fee_Financed__c' => $application->loan?->risk_fee_financed ?: false,
+            'Settlement_Fate__c' => $application->settlement_date?->format('Y-m-d'),
+            'Source_Application_ID__c' => $application->id,
+            'Stage__c' => $application->stage?->value,
+            'Status__c' => $application->status?->value,
+            'Submitted_Date__c' => $application->target == 'lender'
+                ? $application->submitted_to_lender_date?->format('Y-m-d')
+                : $application->submitted_to_assister_date?->format('Y-m-d'),
+            'Term__c' => $application->loan?->actual_term_months,
+            'Total_Amount_Financed_ex_Brokerage__c' => $application->loan?->actual_total_amount_financed,
+            'Updated_at__c' => $application->updated_at?->format('Y-m-d'),
+            'Frequency__c' => $application->loan?->actual_payment_frequency,
+            'Deposit_Sum__c' => (float) $application->purchases->sum->cash_deposit,
+            'Purchase_Price_Sum__c' => (float) $application->purchases->sum->purchase_price,
+            'Trade_In_Sum__c' => (float) $application->purchases->sum->trade_in_amount,
+            'Trade_Payout_Sum__c' => (float) $application->purchases->sum->payout_amount,
+            'Payment_Terms__c' => $application->loan?->actual_payment_terms,
+        ];
+    }
+
+    private function structuredLoanPayments(?AmortisationReport $amortisationReport): string
+    {
+        return $amortisationReport?->scheduledPayments->map(
+            fn (AdditionalPayment $payment) => vsprintf('Payment %d (%s) - %s', [
+                $payment->period,
+                $payment->date->format('d/m/Y'),
+                $payment->amount->toDollars(),
+            ])
+        )->implode(PHP_EOL) ?: '';
+    }
+}

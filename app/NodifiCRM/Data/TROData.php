@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\NodifiCRM\Data;
+
+use App\Data\Data;
+
+class TROData extends Data
+{
+    public function __construct(public $Actual_Early_Payout_Date__c,
+        public $Actual_Payout_Amount__c,
+        public $Applicant_Name__c,
+        public $Application_Type__c,
+        public $Approval_Date__c,
+        public $Balloon__c,
+        public $Base_Rate__c,
+        public $Brokerage_inc_GST__c,
+        public $CalculatorModel_Loan_Repayment__c,
+        public $CalculatorModel_Next_12m_Payments__c,
+        public $CalculatorModel_Remaining_Loan_Balance__c,
+        public $CalculatorModel_Structured_Payments__c,
+        public $Closed_Date__c,
+        public $COG_Record_ID__c,
+        public $Customer_Rate__c,
+        public $Establishment_Fee__c,
+        public $Establishment_Fee_Financed__c,
+        public $Finance_for_Business_Purposes__c,
+        public $Lender__c,
+        public $Lender_Business_Name__c,
+        public $TRO_Lender_Rebate_inc_GST__c,
+        public $Lender_Reference__c,
+        public $Loan_Description__c,
+        public $Loan_Type__c,
+        public $Monthly_Account_Fee__c,
+        public $Monthly_Repayment__c,
+        public $Nodifi_Group_ID__c,
+        public $Nodifi_GUID__c,
+        public $Nodifi_Record_ID__c,
+        public $Nodifi_User_ID__c,
+        public $Notes__c,
+        public $Origination_Fee__c,
+        public $Origination_Fee_Financed__c,
+        public $Other_Bank_Fees__c,
+        public $Other_Bank_Fees_Financed__c,
+        public $OwnerId,
+        public $Payout_Expiry__c,
+        public $Payout_Quote__c,
+        public $PPSR_Fee__c,
+        public $PPSR_Fee_Financed__c,
+        public $Risk_Fee__c,
+        public $Risk_Fee_Financed__c,
+        public $Settlement_Fate__c,
+        public $Source_Application_ID__c,
+        public $Stage__c,
+        public $Status__c,
+        public $Submitted_Date__c,
+        public $Term__c,
+        public $Total_Amount_Financed_ex_Brokerage__c,
+        public $Updated_at__c,
+        public $Frequency__c,
+        public $Deposit_Sum__c,
+        public $Purchase_Price_Sum__c,
+        public $Trade_In_Sum__c,
+        public $Trade_Payout_Sum__c,
+        public $Payment_Terms__c) {}
+}

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\NodifiCRM\Jobs;
 
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\ApplicationStage;
+use App\NodifiCRM\Data\OpportunityData;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
@@ -20,7 +20,7 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function handle(Client $salesforce): void
     {
-        if (! $this->application->group->usesNodifiCrm()) {
+        if (! $this->application->group?->usesNodifiCrm()) {
             return;
         }
 
@@ -38,29 +38,9 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        $body = [
-            'Lender__c' => $this->application->loan?->actualLender?->name,
-            'Amount' => $this->application->loan?->total_commissions->toDecimal(),
-            'NetAmountFinanced__c' => $this->application->loan?->actual_total_amount_financed,
-            'StageName' => $this->application->status?->value,
-            'SubStage__c' => $this->mapStageToSubStage($this->application->stage)?->value,
-            'SettlementDate__c' => $this->application->settlement_date?->format('Y-m-d'),
-            'LoanTerm__c' => $this->application->loan->actual_term_months,
-            'BalloonAmount__c' => $this->application->loan?->actual_balloon,
-            'ApprovalDate__c' => $this->application->approval_date?->format('Y-m-d'),
-        ];
-
         $salesforce->sobjects("Opportunity/{$opportunityId}", [
             'method' => 'PATCH',
-            'body' => $body,
+            'body' => OpportunityData::fromApplication($this->application)->toArray(),
         ]);
-    }
-
-    private function mapStageToSubStage(?ApplicationStage $status): ?ApplicationStage
-    {
-        return match ($status) {
-            ApplicationStage::won() => ApplicationStage::closedWon(),
-            default => $status,
-        };
     }
 }

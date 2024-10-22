@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Console\Commands\SyncApplicationsToNodifiCRM;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Subscription\Actions\SendSubscriptionToLevin;
 use App\Nodifi\Salesforce\Salesforce;
+use App\NodifiCRM\Data\TROGenerator;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncIntroducer;
@@ -52,6 +54,8 @@ class SalesforceServiceProvider extends ServiceProvider
             SyncIntroducer::class => 'forrest.nodificrm',
             SendSubscriptionToLevin::class => 'forrest.levin',
             SyncTRODataToNodifiCrm::class => 'forrest.nodificrm',
+            TROGenerator::class => 'forrest.nodificrm',
+            SyncApplicationsToNodifiCRM::class => 'forrest.nodificrm',
         ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)
