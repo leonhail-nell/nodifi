@@ -35,10 +35,10 @@ class SalesforceCreditProposalDisclosureDocument extends CreditProposalDisclosur
             ->take(2)
             ->values();
 
-        $amountFinanced = Money::make($this->application->loan->quoted_naf);
-        $establishmentFee = Money::make($this->application->loan->quoted_bank_fees);
-        $riskFee = Money::make($this->application->loan->quoted_risk_fee);
-        $ppsrFee = Money::make($this->application->loan->quoted_ppsr_fee);
+        $amountFinanced = Money::make($this->application->loan?->actual_total_amount_financed ?: 0);
+        $establishmentFee = Money::make($this->application->loan?->actual_bank_fees ?: 0);
+        $riskFee = Money::make($this->application->loan?->actual_risk_fee ?: 0);
+        $ppsrFee = Money::make($this->application->loan?->actual_ppsr_fee ?: 0);
 
         return [
             'currentDate' => Date::now()->format('Y-m-d'),
@@ -67,12 +67,12 @@ class SalesforceCreditProposalDisclosureDocument extends CreditProposalDisclosur
                 'email' => $applicant->email,
             ]),
 
-            'financier' => $this->application->loan->actualLender->name ?? Str::title($this->application->creditProposalDisclosure?->lender_name),
+            'financier' => $this->application->loan?->actualLender->name ?? Str::title($this->application->creditProposalDisclosure?->lender_name),
             'financedAmount' => $amountFinanced->toDollars(),
-            'financeTerm' => $this->application->loan->quoted_term_months,
-            'balloon' => Money::make($this->application->loan->quoted_balloon)->toDollars(),
-            'monthlyRepayment' => Money::make($this->application->loan->quoted_monthly_payments)->toDollars(),
-            'originationFee' => Money::make($this->application->loan->quoted_broker_fee)->toDollars(),
+            'financeTerm' => $this->application->loan?->actual_term_months,
+            'balloon' => Money::make($this->application->loan?->actual_balloon ?: 0)->toDollars(),
+            'monthlyRepayment' => Money::make($this->application->loan?->actual_monthly_payments ?: 0)->toDollars(),
+            'originationFee' => Money::make($this->application->loan?->actual_broker_fee ?: 0)->toDollars(),
             'establishmentFee' => $establishmentFee->toDollars(),
             'riskFee' => $riskFee->toDollars(),
             'ppsrFee' => $ppsrFee->toDollars(),

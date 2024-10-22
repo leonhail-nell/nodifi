@@ -4151,46 +4151,6 @@ parameters:
 			path: app/Documents/MyCRMCreditGuideAndQuote.php
 
 		-
-			message: "#^Cannot access property \\$quoted_balloon on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_bank_fees on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_broker_fee on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_monthly_payments on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_naf on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_ppsr_fee on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_risk_fee on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_term_months on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
 			message: "#^Cannot access property \\$referral_fee_estimate on App\\\\Models\\\\Application\\\\CreditProposalDisclosure\\|null\\.$#"
 			count: 1
 			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
@@ -4214,46 +4174,6 @@ parameters:
 			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 2
 			path: app/Documents/SalesforceCreditGuideAndQuote.php
-
-		-
-			message: "#^Cannot access property \\$quoted_balloon on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_bank_fees on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_broker_fee on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_monthly_payments on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_naf on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_ppsr_fee on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_risk_fee on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$quoted_term_months on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
 
 		-
 			message: "#^Cannot access property \\$referral_fee_estimate on App\\\\Models\\\\Application\\\\CreditProposalDisclosure\\|null\\.$#"

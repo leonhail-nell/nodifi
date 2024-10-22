@@ -64,10 +64,18 @@ it('gets data from mycrm and generates a credit proposal disclosure document', f
 
     $application->loan()->save(
         Loan::factory()->consumerIndividual()->create([
-            'quoted_naf' => 20000.50,
-            'quoted_risk_fee' => 245.24,
-            'quoted_ppsr_fee' => 123.45,
-            'quoted_bank_fees' => 400.25,
+            'actual_required_loan_amount' => 20000.50,
+            'actual_risk_fee' => 245.24,
+            'risk_fee_financed' => false,
+            'actual_ppsr_fee' => 123.45,
+            'ppsr_fee_financed' => false,
+            'actual_bank_fees' => 400.25,
+            'bank_fees_financed' => false,
+            'origination_fee_financed' => false,
+            'actual_broker_fee' => 452.2,
+            'actual_term_months' => 36,
+            'actual_balloon' => 100,
+            'actual_monthly_payments' => 191800.41,
         ])
     );
 
