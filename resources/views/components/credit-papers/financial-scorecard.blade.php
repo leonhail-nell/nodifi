@@ -177,7 +177,18 @@
                 <td class="text-right strong">{{ $period->balanceSheet?->totalLiabilities->toDollars() ?: '-' }}</td>
             @endforeach
         </tr>
-
+        <tr>
+            <td>Accounts Payable</td>
+            @foreach($scorecard->periods as $period)
+                <td class="text-right">{{ $period->balanceSheet?->accountsPayable->toDollars() ?: '-' }}</td>
+            @endforeach
+        </tr>
+        <tr>
+            <td>Total Current Liabilities</td>
+            @foreach($scorecard->periods as $period)
+                <td class="text-right">{{ $period->balanceSheet?->totalCurrentLiabilities->toDollars() ?: '-' }}</td>
+            @endforeach
+        </tr>
         <tr>
             <td colspan="5" class="strong">
                 Lending (Included in Total Liabilities)
