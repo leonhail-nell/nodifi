@@ -218,13 +218,15 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns this financial year number of referrals by default', function () {
+        $group = Group::factory()->create();
+
         $user = User::factory()
             ->groupAppManager()
             ->referralAgreementExecutor()
             ->active()
-            ->create();
-
-        $group = Group::factory()->create();
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
 
         $group->users()->saveMany([
             $user,
@@ -272,13 +274,15 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns number of referrals last financial year', function () {
+        $group = Group::factory()->create();
+
         $user = User::factory()
             ->referralAgreementExecutor()
             ->groupAppManager()
             ->active()
-            ->create();
-
-        $group = Group::factory()->create();
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
 
         $group->users()->saveMany([
             $user,
@@ -315,13 +319,15 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns number of referrals for this month', function () {
+        $group = Group::factory()->create();
+
         $user = User::factory()
             ->referralAgreementExecutor()
             ->groupAppManager()
             ->active()
-            ->create();
-
-        $group = Group::factory()->create();
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
 
         $group->users()->saveMany([
             $user,

@@ -277,7 +277,8 @@ class Group extends Model implements LodataReadonly
     {
         return $this
             ->users
-            ->filter->canExecuteReferralHubAgreement();
+            ->filter->canExecuteReferralHubAgreement()
+            ->where('default_group_id', $this->id);
     }
 
     /**

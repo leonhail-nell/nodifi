@@ -86,6 +86,31 @@ it('can find all the referral agreement executors', function () {
         ->first()->id->toBe($executor->id);
 });
 
+it('will ignore the referral agreement executors that have a different default group', function () {
+    $group = Group::factory()->create();
+
+    $executor = User::factory()->referralAgreementExecutor()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    $executorDifferentDefault = User::factory()
+        ->referralAgreementExecutor()
+        ->withDefaultGroup()
+        ->createMany(5);
+
+    $group->users()->saveMany([
+        $executor,
+        ...$executorDifferentDefault,
+        ...User::factory(3)->create([
+            'default_group_id' => $group->id,
+        ]),
+    ]);
+
+    expect($group->referralAgreementExecutors())
+        ->toHaveCount(1)
+        ->first()->id->toBe($executor->id);
+});
+
 it('can find all the group app managers', function () {
     $group = Group::factory()->create();
 
