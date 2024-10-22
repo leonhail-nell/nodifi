@@ -5,7 +5,7 @@ export const useNode = (application?: string, node?: string, options?: { useErro
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData>({
-    queryKey: ['getNode', node],
+    queryKey: ['applications', application, 'forms', 'role-tree', node],
     queryFn: () => client.get(`applications/${application}/forms/role-tree/${node}`),
     enabled: !!node && !!application,
     ...options,

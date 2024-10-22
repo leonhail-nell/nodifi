@@ -9,11 +9,12 @@ type ApplyReportResponse = App.Equifax.Data.EquifaxReportData & {
   };
   formRequest: EquifaxReportsApplyOptionsSchemaType & EquifaxReportRequestDetailsSchemaType;
 };
+
 export const useEquifaxGetApplyReport = (id?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<ApplyReportResponse>({
-    queryKey: ['useEquifaxGetApplyReport', id],
+    queryKey: ['equifax', id, 'apply-report'],
     queryFn: () => client.get(`equifax/${id}`),
     enabled: !!id,
     refetchInterval: (data) => {

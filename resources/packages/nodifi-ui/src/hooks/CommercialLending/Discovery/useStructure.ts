@@ -5,7 +5,7 @@ export const useStructure = (application?: string, id?: string, options?: { useE
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData>({
-    queryKey: ['getRoleTreeStructure', id],
+    queryKey: ['applications', application, 'forms', 'role-tree', id],
     queryFn: () => client.get(`applications/${application}/forms/role-tree/${id}`),
     enabled: !!id && !!application,
     ...options,

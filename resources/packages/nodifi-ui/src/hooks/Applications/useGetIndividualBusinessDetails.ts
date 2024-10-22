@@ -9,7 +9,7 @@ export const useGetIndividualBusinessDetails = (
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Data.Responses.IndividualBusinessData>({
-    queryKey: ['useGetIndividualBusinessDetails', application, business],
+    queryKey: ['applications', application, 'enablement', 'business-entities', 'business', business],
     queryFn: () => client.get(`applications/${application}/enablement/business-entities/business/${business}`),
     enabled: !!application && !!business,
     ...options,

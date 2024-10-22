@@ -5,7 +5,7 @@ export const useAbnSearch = (searchTerm?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Nodifi.Abr.Data.BusinessEntity[]>({
-    queryKey: ['searchAbn', searchTerm],
+    queryKey: ['abr', 'search', 'abn', searchTerm],
     queryFn: () => {
       return client.get('abr/search/abn', {
         searchTerm: searchTerm,

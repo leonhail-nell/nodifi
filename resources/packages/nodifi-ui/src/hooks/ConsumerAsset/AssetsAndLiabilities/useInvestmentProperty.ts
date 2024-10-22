@@ -47,7 +47,7 @@ export const useInvestmentProperty = (
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useInvestmentProperty', application, asset],
+    queryKey: ['applications', application, 'forms', 'assets-liabilities', 'investment-properties', asset],
     queryFn: () =>
       client.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.InvestmentPropertyFormData>(
         `applications/${application}/forms/assets-liabilities/investment-properties/${asset}`

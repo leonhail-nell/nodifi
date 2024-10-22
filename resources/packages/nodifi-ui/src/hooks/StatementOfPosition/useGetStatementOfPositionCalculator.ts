@@ -42,7 +42,7 @@ export const useGetStatementOfPositionCalculator = (application?: string, calcul
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['getCalculators', application, calculator],
+    queryKey: ['applications', application, 'forms', 'calculators', calculator],
     queryFn: (): Promise<
       App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.StatementsOfPosition.Data.Input;

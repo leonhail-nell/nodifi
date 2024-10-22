@@ -5,7 +5,7 @@ export const useIncomes = (application?: string, person?: string, options?: { us
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.Incomes.Data.Responses.IncomeOverviewData>({
-    queryKey: ['useIncomes', application, person],
+    queryKey: ['applications', application, 'forms', 'incomes', 'people', person],
     queryFn: () => client.get(`applications/${application}/forms/incomes/people/${person}`),
     enabled: !!application,
     ...options,

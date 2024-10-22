@@ -14,9 +14,8 @@ export const useCreateLiability = () => {
   return useMutation({
     mutationFn: ({ application, data }: CreateLiabilityRequest) =>
       client.post(`applications/${application}/forms/assets-liabilities/liabilities`, data),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useLiability'] });
-      queryClient.resetQueries({ queryKey: ['useAssetsAndLiabilities'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

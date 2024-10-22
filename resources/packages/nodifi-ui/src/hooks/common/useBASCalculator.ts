@@ -6,7 +6,7 @@ export const useBASCalculator = (formData?: { input?: BusinessActivityStatementF
   const { client } = useHttpClientContext();
 
   return useQuery<App.Calculators.BusinessActivityStatements.Data.BasCalculatorOutput>({
-    queryKey: ['getBASCalculator', formData?.input],
+    queryKey: ['calculators', 'business-activity-statement', formData?.input],
     queryFn: () => {
       return client.post('calculators/business-activity-statement', formData?.input);
     },

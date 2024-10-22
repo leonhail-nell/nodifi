@@ -111,7 +111,7 @@ export const useGetPropertyDevelopmentFundingWorksheetCalculator = (application?
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['getCalculators', application, calculator],
+    queryKey: ['applications', application, 'forms', 'calculators', calculator],
     queryFn: (): Promise<
       App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.PropertyDevelopmentFundingWorksheets.Data.Input;

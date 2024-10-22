@@ -33,9 +33,15 @@ export const EditAssetsAndLiabilities = ({
   const { data: node } = useNode(application, nodeId);
   const { data: dataApplicants, isSuccess } = useApplicants(application);
   const navigate = useNavigate();
-  const isAssetFetching = Boolean(useIsFetching({ queryKey: ['useAsset'] }));
-  const isLiabilityFetching = Boolean(useIsFetching({ queryKey: ['useLiability'] }));
-  const isAssetWithLiabilityFetching = Boolean(useIsFetching({ queryKey: ['useAssetWithLiability'] }));
+  const isAssetFetching = Boolean(
+    useIsFetching({ queryKey: ['applications', application, 'forms', 'assets-liabilities', 'assets'] })
+  );
+  const isLiabilityFetching = Boolean(
+    useIsFetching({ queryKey: ['applications', application, 'forms', 'assets-liabilities', 'liabilities'] })
+  );
+  const isAssetWithLiabilityFetching = Boolean(
+    useIsFetching({ queryKey: ['applications', application, 'forms', 'assets-liabilities', 'assets'] })
+  );
 
   if (!kind) {
     throw new Error('Kind is required');

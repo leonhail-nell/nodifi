@@ -19,9 +19,8 @@ export const useEditPrimaryEntity = () => {
         `applications/${application}/forms/enquiry/business/${business}`,
         data
       ),
-    onSuccess: () => [
-      queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
-      queryClient.invalidateQueries({ queryKey: ['getPrimaryEntity'] }),
-    ],
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
+    },
   });
 };

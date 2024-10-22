@@ -18,7 +18,7 @@ export const useEntityStructureBusinessIncome = (application?: string, business?
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['application', application, 'forms', 'incomes', 'business', business],
+    queryKey: ['applications', application, 'forms', 'incomes', 'business', business],
     queryFn: (): Promise<App.ApplicationForms.Incomes.Data.Responses.BusinessIncomeData> =>
       client.get(`applications/${application}/forms/incomes/business/${business}`),
     enabled: !!application && !!business,

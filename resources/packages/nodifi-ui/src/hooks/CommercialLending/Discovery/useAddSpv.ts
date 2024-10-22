@@ -38,9 +38,8 @@ export const useAddSpv = () => {
           ...data,
         }
       ),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
-      queryClient.invalidateQueries({ queryKey: ['useScenario'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

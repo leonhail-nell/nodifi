@@ -13,7 +13,14 @@ export const useDebtServicingRatios = (data?: DebtServicingRatiosParams) => {
 
   return useQuery<App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput>(
     {
-      queryKey: ['getDebtServicingRatios', data?.data],
+      queryKey: [
+        'applications',
+        data?.application,
+        'forms',
+        'commercial-scenarios',
+        data?.scenario,
+        'calculate-debt-servicing',
+      ],
       queryFn: () => {
         return client.post(
           `applications/${data?.application}/forms/commercial-scenarios/${data?.scenario}/calculate-debt-servicing`,

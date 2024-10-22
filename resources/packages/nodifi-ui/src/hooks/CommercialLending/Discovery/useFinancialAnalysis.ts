@@ -84,7 +84,15 @@ export const useFinancialAnalysis = (application?: string, calculator?: string) 
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useFinancialAnalysis', application, calculator],
+    queryKey: [
+      'applications',
+      application,
+      'forms',
+      'discovery',
+      'financial-scorecard',
+      calculator,
+      'financial-analysis',
+    ],
     queryFn: () => {
       return client.get<App.Calculators.Data.FinancialAnalysisData, []>(
         `applications/${application}/forms/discovery/financial-scorecard/${calculator}/financial-analysis`

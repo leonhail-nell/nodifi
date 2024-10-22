@@ -12,10 +12,8 @@ export const useCreateFinancialScorecardCalculator = () => {
         ...data,
         parties: data?.input?.selectedBusiness ? [data.input.selectedBusiness] : [],
       }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
-      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
-      queryClient.invalidateQueries({ queryKey: ['useFinancialAnalysis'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

@@ -5,7 +5,7 @@ export const useEnquiryPeople = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.Data.Responses.PersonData[]>({
-    queryKey: ['useEnquiryPeople', application],
+    queryKey: ['applications', application, 'forms', 'enquiry', 'people'],
     queryFn: () => client.get(`applications/${application}/forms/enquiry/people`),
   });
 };

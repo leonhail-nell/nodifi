@@ -5,7 +5,7 @@ export const useAssetsAndLiabilities = (application?: string, options?: { useErr
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexData>({
-    queryKey: ['useAssetsAndLiabilities', application],
+    queryKey: ['applications', application, 'forms', 'assets-liabilities'],
     queryFn: () => client.get(`applications/${application}/forms/assets-liabilities`),
     enabled: !!application,
     ...options,

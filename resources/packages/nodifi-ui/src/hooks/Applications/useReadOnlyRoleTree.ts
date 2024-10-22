@@ -5,7 +5,7 @@ export const useReadOnlyRoleTree = (application?: string, options?: { useErrorBo
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData>({
-    queryKey: ['useReadOnlyRoleTree', application],
+    queryKey: ['applications', application, 'enablement', 'business-entities'],
     queryFn: () => client.get(`applications/${application}/enablement/business-entities`),
     enabled: !!application,
     ...options,

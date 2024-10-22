@@ -12,10 +12,6 @@ export const useExecuteReferralHubAgreement = () => {
   return useMutation({
     mutationFn: ({ referralHub }: ExecuteReferralHubAgreementRequest) =>
       client.post(`referral-hubs/${referralHub}/agreement/execute`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useGetReferralHubAgreement'] });
-      queryClient.invalidateQueries({ queryKey: ['useGetOwnedReferralHubAgreement'] });
-      queryClient.invalidateQueries({ queryKey: ['useInfiniteReferralHubs'] });
-    },
+    onSuccess: () => queryClient.resetQueries({ queryKey: ['referral-hubs'] }),
   });
 };

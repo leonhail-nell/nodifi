@@ -2,20 +2,21 @@ import { useHttpClientContext } from '@/providers';
 import { AddPersonSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const useEditKeyContact = (application?: string) => {
+type UseEditKeyContactParams = AddPersonSchemaType & { application: string };
+
+export const useEditKeyContact = () => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['editKeyContact'],
-    mutationFn: (data: AddPersonSchemaType) =>
+    mutationFn: ({ application, ...data }: UseEditKeyContactParams) =>
       client.patch<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData, AddPersonSchemaType>(
         `applications/${application}/forms/enquiry/key-contacts/${data.personId}`,
         data
       ),
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['getEnquiry'] });
-      queryClient.invalidateQueries({ queryKey: ['getKeyContact', application, data.id] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

@@ -5,7 +5,7 @@ export const useGetReferral = (application?: string, options?: { useErrorBoundar
   const { client } = useHttpClientContext();
 
   return useQuery<App.PartnerPortal.Referrals.Data.Responses.ReferralData>({
-    queryKey: ['useGetReferral', application],
+    queryKey: ['partner-portal', 'referrals', application],
     queryFn: () => client.get(`partner-portal/referrals/${application}`),
     enabled: !!application,
     ...options,

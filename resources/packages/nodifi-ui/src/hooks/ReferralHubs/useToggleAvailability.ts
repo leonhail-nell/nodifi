@@ -7,6 +7,6 @@ export const useToggleReferralHubAvailability = () => {
 
   return useMutation({
     mutationFn: () => client.post('referral-hubs/owned/toggle-availability'),
-    onSuccess: () => queryClient.invalidateQueries(['useGetReferralHubOwner']),
+    onSuccess: () => queryClient.invalidateQueries(['referral-hubs', 'owned']),
   });
 };

@@ -33,12 +33,8 @@ export const useAddPerson = () => {
       client.post(`applications/${application}/forms/role-tree/${node}/add-person`, {
         ...data,
       }),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useRoleTree'] });
-      queryClient.resetQueries({ queryKey: ['useEnquiryPeople'] });
-      queryClient.resetQueries({ queryKey: ['getNode'] });
-      queryClient.resetQueries({ queryKey: ['useEntityStructureRoleTree'] });
-      queryClient.resetQueries({ queryKey: ['useExistingPeople'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

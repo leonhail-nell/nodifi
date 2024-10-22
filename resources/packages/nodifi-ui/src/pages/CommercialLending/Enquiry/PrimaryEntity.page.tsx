@@ -9,6 +9,7 @@ import {
   PageTitle,
 } from '@/components';
 import { useAddPrimaryEntity, useEditPrimaryEntity, usePrimaryEntity } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
@@ -18,9 +19,10 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const PrimaryEntity = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
+  const { addNotification } = useNotifications();
 
   const { data: primaryEntity, isFetching } = usePrimaryEntity(application, id, { useErrorBoundary: true });
-  const addPrimaryEntity = useAddPrimaryEntity(application);
+  const addPrimaryEntity = useAddPrimaryEntity();
   const editPrimaryEntity = useEditPrimaryEntity();
   const isExisting = !!id;
   const handleBack = useCallback(
@@ -64,15 +66,22 @@ export const PrimaryEntity = () => {
   });
 
   const handleSave = useCallback(() => {
+    if (!application) {
+      return addNotification({
+        title: 'Application Id not found',
+        severity: 'error',
+      });
+    }
+
     methods.handleSubmit((data: CommercialEntitySchemaType) => {
       if (isExisting) {
         editPrimaryEntity.mutate({ application, business: id, data });
       } else {
-        addPrimaryEntity.mutate(data);
+        addPrimaryEntity.mutate({ application, ...data });
       }
       handleBack();
     })();
-  }, [addPrimaryEntity, editPrimaryEntity, methods, handleBack, isExisting, application, id]);
+  }, [application, methods, addNotification, isExisting, handleBack, editPrimaryEntity, id, addPrimaryEntity]);
 
   if (isFetching) {
     return <PageLoader isLoading />;

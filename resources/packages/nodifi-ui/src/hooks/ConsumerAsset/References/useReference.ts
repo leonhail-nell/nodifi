@@ -19,7 +19,7 @@ export const useReference = (application?: string, reference?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useReference', application, reference],
+    queryKey: ['applications', application, 'forms', 'references', reference],
     queryFn: () =>
       client.get<App.ApplicationForms.References.Data.Responses.ReferenceData, ReferenceEditorSchemaType>(
         `applications/${application}/forms/references/${reference}`

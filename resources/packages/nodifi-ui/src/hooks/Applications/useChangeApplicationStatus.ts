@@ -15,7 +15,7 @@ export const useChangeApplicationStatus = () => {
     mutationFn: ({ application, data }: useChangeApplicationStatusRequest) =>
       client.patch(`applications/${application}/enablement/change-stage-and-status`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['getApplication', application]);
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

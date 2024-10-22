@@ -13,8 +13,8 @@ export const useDeleteLiability = () => {
   return useMutation({
     mutationFn: ({ application, liability }: DeleteLiabilityRequest) =>
       client.delete(`applications/${application}/forms/assets-liabilities/liabilities/${liability}`),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useAssetsAndLiabilities'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

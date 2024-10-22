@@ -25,10 +25,8 @@ export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}
         `applications/${application}/forms/businesses/${business}`,
         data
       ),
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['getBusiness', data.id] });
-      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
-      queryClient.resetQueries({ queryKey: ['useEntityStructureRoleTree'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
       onSuccess?.();
     },
     onError: () => onError?.(),

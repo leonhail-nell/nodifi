@@ -18,8 +18,9 @@ export interface UserConnectorsResponse {
 export const useUserConnectors = (query: UserConnectorsQuery) => {
   const { client } = useHttpClientContext();
   const hasQuery = !!query?.['users[]'];
+
   return useQuery<UserConnectorsResponse>({
-    queryKey: ['getUserConnectors'],
+    queryKey: ['connectors', query],
     queryFn: () => client.get('connectors', query),
     enabled: hasQuery,
   });

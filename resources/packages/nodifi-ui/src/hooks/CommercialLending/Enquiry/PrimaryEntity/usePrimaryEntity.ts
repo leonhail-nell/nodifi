@@ -10,7 +10,7 @@ export const usePrimaryEntity = (
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['getPrimaryEntity', application, primaryEntity],
+    queryKey: ['applications', application, 'forms', 'enquiry', 'business', primaryEntity],
     queryFn: (): Promise<App.ApplicationForms.Data.Responses.BusinessData> =>
       client.get(`applications/${application}/forms/enquiry/business/${primaryEntity}`),
     enabled: !!application && !!primaryEntity,

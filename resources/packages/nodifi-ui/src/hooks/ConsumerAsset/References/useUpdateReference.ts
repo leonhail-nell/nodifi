@@ -18,9 +18,8 @@ export const useUpdateReference = () => {
         `applications/${application}/forms/references/${reference}`,
         data
       ),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useReferences'] });
-      queryClient.resetQueries({ queryKey: ['useReference'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

@@ -9,7 +9,7 @@ export const useGetCalculator = (
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useGetCalculator', application, calculator],
+    queryKey: ['applications', application, 'forms', 'calculators', calculator],
     queryFn: () => client.get(`applications/${application}/forms/calculators/${calculator}`),
     enabled: !!application && !!calculator,
     ...options,

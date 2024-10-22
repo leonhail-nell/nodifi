@@ -11,7 +11,7 @@ export const useEquifaxEnable = () => {
       return client.patch<App.Data.FeatureStatusData, null>(`equifax/group/enable`);
     },
     onSuccess: (data) => {
-      queryClient.setQueryData(['useEquifaxCheck'], data);
+      queryClient.setQueryData(['equifax', 'group', 'check'], data);
     },
   });
 };

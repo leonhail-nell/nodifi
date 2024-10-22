@@ -13,7 +13,7 @@ export const useSubmitToLender = () => {
     mutationFn: ({ application }: useSubmitToLenderRequest) =>
       client.post(`applications/${application}/enablement/submit-to-lender`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['getApplication', application]);
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

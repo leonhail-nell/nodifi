@@ -5,7 +5,7 @@ export const useApplicationQuotes = (application?: string, options?: { useErrorB
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Quotes.Data.Responses.ApplicationQuoteIndexData[]>({
-    queryKey: ['useApplicationQuotes', application],
+    queryKey: ['applications', application, 'enablement', 'quotes'],
     queryFn: () => client.get(`applications/${application}/enablement/quotes/`),
     enabled: !!application,
     ...options,

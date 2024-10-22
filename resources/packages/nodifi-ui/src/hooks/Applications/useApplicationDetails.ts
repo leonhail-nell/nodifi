@@ -5,7 +5,7 @@ export const useApplicationDetails = (application?: string, options?: { useError
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Data.Responses.ApplicationData>({
-    queryKey: ['useApplicationDetails', application],
+    queryKey: ['applications', application, 'enablement', 'application-details'],
     queryFn: () => client.get(`applications/${application}/enablement/application-details`),
     enabled: !!application,
     ...options,

@@ -5,7 +5,7 @@ export const useGetGroupReferrers = (groupId: string, options?: { useErrorBounda
   const { client } = useHttpClientContext();
 
   return useQuery<App.ReferralHubs.Data.Responses.ReferrerData[]>({
-    queryKey: ['useGetGroupReferrers', groupId],
+    queryKey: ['referral-hubs', 'owned', 'available-referrers', groupId],
     queryFn: () => client.get(`referral-hubs/owned/available-referrers/${groupId}`),
     ...options,
     enabled: !!groupId,

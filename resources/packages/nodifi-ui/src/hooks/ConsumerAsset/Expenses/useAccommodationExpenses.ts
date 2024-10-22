@@ -5,7 +5,7 @@ export const useAccommodationExpenses = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useAccommodationExpenses', application],
+    queryKey: ['applications', application, 'forms', 'expenses', 'accommodation'],
     queryFn: () =>
       client.get<App.ApplicationForms.Expenses.Data.Responses.ExpenseData[]>(
         `applications/${application}/forms/expenses/accommodation`

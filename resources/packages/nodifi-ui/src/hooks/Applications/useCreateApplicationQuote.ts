@@ -19,9 +19,8 @@ export const useCreateApplicationQuote = () => {
         `applications/${application}/enablement/quotes`,
         data
       ),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useApplicationQuotes'] });
-      queryClient.resetQueries({ queryKey: ['useApplicationQuote'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

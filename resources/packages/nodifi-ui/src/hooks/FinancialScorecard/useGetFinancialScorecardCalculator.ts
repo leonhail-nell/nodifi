@@ -6,7 +6,7 @@ export const useGetFinancialScorecardCalculator = (application?: string, calcula
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['getCalculators', application, calculator],
+    queryKey: ['applications', application, 'forms', 'calculators', calculator],
     queryFn: (): Promise<
       App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.FinancialScorecards.Data.Scorecard;

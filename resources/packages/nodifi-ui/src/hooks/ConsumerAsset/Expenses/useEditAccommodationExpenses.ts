@@ -16,11 +16,8 @@ export const useEditAccommodationExpenses = () => {
     mutationKey: ['useEditAccommodationExpenses'],
     mutationFn: ({ application, expense, data }: EditAccommodationExpensesRequest) =>
       client.patch(`applications/${application}/forms/expenses/accommodation/${expense}`, data),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useAccommodationExpenses'] });
-      queryClient.resetQueries({ queryKey: ['useAccommodationExpensesForPerson'] });
-      queryClient.resetQueries({ queryKey: ['useAddress'] });
-      queryClient.resetQueries({ queryKey: ['usePersonAddresses'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

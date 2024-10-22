@@ -13,7 +13,7 @@ export const useSendAgreementApproval = () => {
     mutationFn: ({ referralHub }: SendAgreementApprovalRequest) =>
       client.post(`referral-hubs/${referralHub}/agreement/send`, {}),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useInfiniteReferralHubs'] });
+      queryClient.invalidateQueries({ queryKey: ['referral-hubs'] });
     },
   });
 };

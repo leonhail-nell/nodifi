@@ -64,10 +64,8 @@ export const useUpdateSecurity = () => {
   return useMutation({
     mutationFn: ({ application, security, data }: useUpdateSecurityRequest) =>
       client.patch(`applications/${application}/enablement/securities/${security}`, transformRequest(data)),
-    onSuccess: (_, { application, security }) => {
-      queryClient.resetQueries(['useGetSecurity', application, security]);
-      queryClient.resetQueries(['useGetSecurities', application]);
-      queryClient.resetQueries(['useGetLoanSpecificDetails']);
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

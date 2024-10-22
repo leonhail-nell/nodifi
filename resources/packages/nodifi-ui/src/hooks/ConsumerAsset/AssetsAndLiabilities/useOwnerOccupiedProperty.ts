@@ -33,7 +33,7 @@ export const useOwnerOccupiedProperty = (
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useOwnerOccupiedProperty', application, asset],
+    queryKey: ['applications', application, 'forms', 'assets-liabilities', 'owner-occupied-properties', asset],
     queryFn: () =>
       client.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.OwnerOccupiedPropertyFormData>(
         `applications/${application}/forms/assets-liabilities/owner-occupied-properties/${asset}`

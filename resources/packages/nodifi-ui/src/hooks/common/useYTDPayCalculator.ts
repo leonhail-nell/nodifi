@@ -17,7 +17,7 @@ export const useYTDPayCalculator = (formData?: YTDPayCalculatorFormSchemaType) =
   };
 
   return useQuery<{ data: App.Calculators.YearToDateWages.Data.YTDWageCalculatorOutput }>({
-    queryKey: ['ytdPayCalculator', requestData],
+    queryKey: ['calculators', 'ytd-wage', requestData],
     queryFn: () => {
       return client.post('calculators/ytd-wage', requestData);
     },

@@ -6,7 +6,7 @@ export const useStatementOfPosition = (data?: { input: StatementOfPositionFormSc
   const { client } = useHttpClientContext();
 
   return useQuery<App.Calculators.StatementsOfPosition.Data.Output>({
-    queryKey: ['getStatementOfPosition', data],
+    queryKey: ['calculators', 'statement-of-position', data],
     queryFn: () => {
       return client.post('calculators/statement-of-position', data?.input);
     },

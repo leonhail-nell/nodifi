@@ -20,9 +20,9 @@ export const useCreateOrUpdateBusinessIncome = ({ onSuccess, onError }: UseCreat
   return useMutation({
     mutationFn: ({ application, business, data }: CreateOrUpdateBusinessIncomeRequest) =>
       client.post(`applications/${application}/forms/incomes/business/${business}/income`, data),
-    onSuccess: (_data, { application, business }) => {
-      queryClient.resetQueries({ queryKey: ['application', application, 'forms', 'incomes', 'business', business] });
+    onSuccess: (_, { application }) => {
       onSuccess?.();
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
     onError: () => onError?.(),
   });

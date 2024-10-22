@@ -15,7 +15,7 @@ export const useEquifaxGetPPSRDetails = (id?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<PPSRDetailsResponse>({
-    queryKey: ['useEquifaxGetPPSRDetails', id],
+    queryKey: ['equifax', id, 'ppsr-details'],
     queryFn: () => client.get(`equifax/${id}`),
     enabled: !!id,
     refetchInterval: (data) => {

@@ -5,7 +5,7 @@ export const useEntityStructureRoleTree = (application?: string, options?: { use
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData>({
-    queryKey: ['useEntityStructureRoleTree', application],
+    queryKey: ['applications', application, 'forms', 'commercial-asset', 'entity-structure'],
     queryFn: () => client.get(`applications/${application}/forms/commercial-asset/entity-structure`),
     enabled: !!application,
     ...options,

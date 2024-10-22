@@ -15,8 +15,8 @@ export const useCopyExistingAddress = () => {
   return useMutation({
     mutationFn: ({ application, people, data }: CopyExistingAddressParams) =>
       client.post(`applications/${application}/forms/people/${people}/copy-address`, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['usePersonAddresses'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

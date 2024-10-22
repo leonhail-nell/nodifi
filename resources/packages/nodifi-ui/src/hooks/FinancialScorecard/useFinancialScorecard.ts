@@ -47,7 +47,7 @@ export const useFinancialScorecard = (data?: { input: FinancialScorecardFormSche
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['getFinancialScorecard', data?.input.periods],
+    queryKey: ['calculators', 'financial-scorecard', data?.input.periods],
     queryFn: (): Promise<App.Calculators.FinancialScorecards.Data.Scorecard> =>
       client.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
     enabled: !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear,

@@ -33,7 +33,7 @@ export const useGetBusinessActivityStatementCalculator = (application?: string, 
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['getCalculators', application, id],
+    queryKey: ['applications', application, 'forms', 'calculators', id],
     queryFn: (): Promise<
       App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.BusinessActivityStatements.Data.BasCalculatorInput;

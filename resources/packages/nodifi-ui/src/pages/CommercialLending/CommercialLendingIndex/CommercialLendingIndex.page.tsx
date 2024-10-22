@@ -37,22 +37,25 @@ export const CommercialLendingIndex = () => {
   );
 
   const handleDeleteApplication = useCallback(() => {
-    deleteApplication.mutate(selectedApplication?.guid, {
-      onSuccess: () => {
-        addNotification({
-          title: 'Successfully deleted application',
-          severity: 'success',
-        });
-        setOpen(false);
-      },
-      onError: () => {
-        addNotification({
-          title: 'Failed to delete application',
-          severity: 'error',
-        });
-        setOpen(false);
-      },
-    });
+    deleteApplication.mutate(
+      { application: selectedApplication?.guid },
+      {
+        onSuccess: () => {
+          addNotification({
+            title: 'Successfully deleted application',
+            severity: 'success',
+          });
+          setOpen(false);
+        },
+        onError: () => {
+          addNotification({
+            title: 'Failed to delete application',
+            severity: 'error',
+          });
+          setOpen(false);
+        },
+      }
+    );
   }, [selectedApplication, deleteApplication, addNotification]);
 
   const handleClickOpen = (application: App.Data.Applications.ApplicationListData, event: MouseEvent) => {

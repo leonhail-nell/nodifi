@@ -14,8 +14,9 @@ export interface SimpleKYCResponse {
 
 export const useSimpleKYC = (query: SimpleKYCQuery) => {
   const { client } = useHttpClientContext();
+
   return useQuery<SimpleKYCResponse>({
-    queryKey: ['getSimpleKYC'],
+    queryKey: ['kyc', query],
     queryFn: () => client.get('kyc', query),
     refetchInterval: 20000,
   });

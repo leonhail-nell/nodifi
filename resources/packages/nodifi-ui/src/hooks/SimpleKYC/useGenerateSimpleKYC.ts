@@ -15,6 +15,7 @@ export interface GenerateSimpleKYCResponse {
 
 export const useGenerateSimpleKYC = () => {
   const { client } = useHttpClientContext();
+
   return useMutation({
     mutationKey: ['generateSimpleKYC'],
     mutationFn: async (data: GenerateSimpleKYCRequest) =>

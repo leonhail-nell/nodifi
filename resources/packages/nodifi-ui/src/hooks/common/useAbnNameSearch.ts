@@ -7,7 +7,7 @@ export const useAbnNameSearch = (page: number, rowsPerPage: number, searchTerm?:
   const { client } = useHttpClientContext();
 
   return useQuery<Paginator<App.Nodifi.Abr.Data.SearchResult>>({
-    queryKey: ['searchName', searchTerm, filters, page, rowsPerPage],
+    queryKey: ['abr', 'search', 'name', searchTerm, filters, page, rowsPerPage],
     queryFn: async () => {
       return await client.get('abr/search/name', {
         searchTerm: searchTerm,

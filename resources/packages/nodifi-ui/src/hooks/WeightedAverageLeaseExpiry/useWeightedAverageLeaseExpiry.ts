@@ -6,7 +6,7 @@ export const useWeightedAverageLeaseExpiry = (data?: { input: WeightedAverageLea
   const { client } = useHttpClientContext();
 
   return useQuery<App.Calculators.WALE.Data.Output>({
-    queryKey: ['useWeightedAverageLeaseExpiry', data?.input],
+    queryKey: ['calculators', 'weighted-average-lease-expiry', data],
     queryFn: () => client.post('calculators/weighted-average-lease-expiry', data?.input),
     keepPreviousData: true,
   });

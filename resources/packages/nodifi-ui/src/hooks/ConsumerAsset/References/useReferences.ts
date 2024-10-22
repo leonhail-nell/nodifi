@@ -5,7 +5,7 @@ export const useReferences = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.References.Data.Responses.ReferenceData[]>({
-    queryKey: ['useReferences', application],
+    queryKey: ['applications', application, 'forms', 'references'],
     queryFn: () => client.get(`applications/${application}/forms/references`),
     enabled: !!application,
   });

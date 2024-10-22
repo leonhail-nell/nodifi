@@ -13,7 +13,7 @@ export const useRunQuote = (params?: QuoteFormSchemaType) => {
   }
 
   return useQuery({
-    queryKey: ['useRunQuote', params],
+    queryKey: ['quotes', 'run', params],
     queryFn: () =>
       client.post<CreateQuoteRequest & { results: App.Data.Quotes.ResultData[] }, CreateQuoteRequest>(
         `quotes/run`,

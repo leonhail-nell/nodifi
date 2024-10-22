@@ -7,7 +7,7 @@ export const useGetReferralStatistics = (filters?: OverviewFiltersType) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.PartnerPortal.Referrals.Data.Responses.TotalReferralsData>({
-    queryKey: ['useGetReferralStatistics', filters],
+    queryKey: ['partner-portal', 'referrals', 'total', filters],
     queryFn: () => client.get(buildPathWithFilterParameters('partner-portal/referrals/total', filters)),
   });
 };

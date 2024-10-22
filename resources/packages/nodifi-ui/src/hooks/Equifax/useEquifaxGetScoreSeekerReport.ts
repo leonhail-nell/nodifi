@@ -9,10 +9,11 @@ type ScoreSeekerReportResponse = App.Equifax.Data.EquifaxReportData & {
   };
   formRequest: EquifaxReportsScoreSeekerOptionsSchemaType & EquifaxReportRequestDetailsSchemaType;
 };
+
 export const useEquifaxGetScoreSeekerReport = (id?: string) => {
   const { client } = useHttpClientContext();
   return useQuery<ScoreSeekerReportResponse>({
-    queryKey: ['useEquifaxGetScoreSeekerReport'],
+    queryKey: ['equifax', id, 'score-seeker-report'],
     queryFn: () => client.get(`equifax/${id}`),
     enabled: !!id,
     refetchInterval: (data) => {

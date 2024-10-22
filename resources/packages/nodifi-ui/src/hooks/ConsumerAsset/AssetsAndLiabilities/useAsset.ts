@@ -21,7 +21,7 @@ export const useAsset = (application?: string, asset?: string, options?: { useEr
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useAsset', application, asset],
+    queryKey: ['applications', application, 'forms', 'assets-liabilities', 'assets', asset],
     queryFn: () =>
       client.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.AssetFormData>(
         `applications/${application}/forms/assets-liabilities/assets/${asset}`

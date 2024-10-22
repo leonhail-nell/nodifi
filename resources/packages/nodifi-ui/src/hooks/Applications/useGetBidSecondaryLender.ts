@@ -25,7 +25,7 @@ export const useGetBidSecondaryLender = (application?: string, options?: { useEr
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useGetBidSecondaryLender', application],
+    queryKey: ['applications', application, 'enablement', 'secondary-lender'],
     queryFn: () =>
       client.get<App.Enablement.Data.Responses.BidSecondaryLenderData>(
         `applications/${application}/enablement/bid/secondary-lender`

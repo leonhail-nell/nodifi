@@ -21,10 +21,8 @@ export const useCreateScenarioEntity = () => {
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities`,
         transformRequest(data, HTTP_METHODS.POST)
       ),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useScenario'] });
-      queryClient.invalidateQueries({ queryKey: ['useScenarioEntity'] });
-      queryClient.invalidateQueries({ queryKey: ['getDebtServicingRatios'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

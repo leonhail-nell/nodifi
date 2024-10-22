@@ -25,16 +25,8 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
         `applications/${application}/forms/people/${person}`,
         data
       ),
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
-      queryClient.invalidateQueries({ queryKey: ['usePeople'] });
-      queryClient.resetQueries({ queryKey: ['useEntityStructureRoleTree'] });
-      queryClient.resetQueries({ queryKey: ['usePerson'] });
-      queryClient.invalidateQueries({ queryKey: ['useApplicationApplicants', data.applicationGuid] });
-      queryClient.invalidateQueries({ queryKey: ['useApplicants', data.applicationGuid] });
-      queryClient.resetQueries({ queryKey: ['useGetPrivacyAndCreditGuideRecipients', data.applicationGuid] });
-      queryClient.resetQueries({ queryKey: ['useIndividualDetails', data.applicationGuid] });
-      queryClient.resetQueries({ queryKey: ['useApplicationDetails', data.applicationGuid] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
       onSuccess?.();
     },
     onError: () => onError?.(),

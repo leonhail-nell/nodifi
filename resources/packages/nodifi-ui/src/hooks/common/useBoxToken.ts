@@ -14,7 +14,7 @@ export const useBoxToken = ({ folderId }: UseBoxTokenProps) => {
 
   return {
     getBoxToken: useQuery<BoxTokenData>({
-      queryKey: ['getBoxToken'],
+      queryKey: ['lender-resources', 'box-token', folderId],
       queryFn: () => client.get('lender-resources/box-token', { folderId }),
     }),
   };

@@ -12,11 +12,10 @@ export const useEditQuote = () => {
       return client.patch<App.Data.Quotes.QuoteSettingDetailedData, CreateQuoteRequest>(`quotes/${data.id}`, data);
     },
     onSuccess: (data) => {
-      queryClient.setQueryData(['useGetQuote', data.id], data);
+      queryClient.setQueryData(['quotes', data.id], data);
     },
     onSettled: (data) => {
-      queryClient.invalidateQueries(['useGetQuotes', data?.id]);
-      queryClient.resetQueries(['useApplicationQuotes']);
+      queryClient.invalidateQueries(['quotes', data?.id]);
     },
   });
 };

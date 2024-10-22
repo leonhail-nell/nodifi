@@ -6,7 +6,9 @@ export const useArchiveApplication = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (guid?: string) => client.patch(`applications/${guid}/archive`),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useApplications'] }),
+    mutationFn: ({ application }: { application?: string }) => client.patch(`applications/${application}/archive`),
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
+    },
   });
 };

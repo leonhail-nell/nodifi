@@ -9,7 +9,7 @@ export const useGetQuote = (
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useGetQuote', id],
+    queryKey: ['quotes', id],
     queryFn: () => client.get<App.Data.Quotes.QuoteSettingDetailedData, unknown>(`quotes/${id}`),
     enabled: !!id && !!(options.enabled ?? true),
     select: (data) => transformQuote(data),

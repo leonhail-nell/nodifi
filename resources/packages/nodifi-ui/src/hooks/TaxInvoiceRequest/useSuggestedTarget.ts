@@ -14,7 +14,14 @@ export const useSuggestedTarget = (
   const { client } = useHttpClientContext();
 
   return useQuery<TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget>({
-    queryKey: ['getBrokerageAndOriginationInvoiceSuggestedTarget', invoiceType, lenderSlug, applicationGuid],
+    queryKey: [
+      'documents',
+      'brokerage-and-origination-invoice',
+      'suggested-target',
+      invoiceType,
+      lenderSlug,
+      applicationGuid,
+    ],
     queryFn: async () => {
       if (!invoiceType || !lenderSlug || !applicationGuid) {
         return EnumsDocumentsBrokerageAndOriginationInvoiceTarget.Customer;

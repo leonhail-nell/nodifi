@@ -5,7 +5,7 @@ export const useGlassesGuideYears = () => {
   const { client } = useHttpClientContext();
 
   return useQuery<string[]>({
-    queryKey: ['getGlassGuideYears'],
+    queryKey: ['glass-guide', 'years'],
     queryFn: () => {
       return client.get('/glass-guide/years');
     },
@@ -16,7 +16,7 @@ export const useGlassesGuideManufacturers = (year: string | null) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.GlassGuide.ManufacturerData[]>({
-    queryKey: ['getGlassGuideManufacturer', year],
+    queryKey: ['glass-guide', 'manufacturers', year],
     queryFn: () => {
       return client.get('/glass-guide/manufacturers', {
         year,
@@ -30,7 +30,7 @@ export const useGlassesGuideModels = (year: string | null, manufacturer: string 
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.GlassGuide.ModelData[]>({
-    queryKey: ['getGlassGuideModel', year, manufacturer],
+    queryKey: ['glass-guide', 'models', year, manufacturer],
     queryFn: () => {
       return client.get('/glass-guide/models', {
         year,
@@ -45,7 +45,7 @@ export const useGlassesGuideVariants = (year: string | null, manufacturer: strin
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.GlassGuide.VariantData[]>({
-    queryKey: ['getGlassGuideVariants', year, manufacturer, model],
+    queryKey: ['glass-guide', 'variants', year, manufacturer, model],
     queryFn: () => {
       return client.get('/glass-guide/variants', {
         year,
@@ -66,7 +66,7 @@ export const useGlassesGuideAutoDetails = (
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.GlassGuide.AutoDetailsData[]>({
-    queryKey: ['getGlassGuideAutoDetails', year, manufacturer, model, variant],
+    queryKey: ['glass-guide', 'auto-details', year, manufacturer, model, variant],
     queryFn: () => {
       return client.get('/glass-guide/auto-details', {
         year,
@@ -83,7 +83,7 @@ export const useGlassesGuideVehicleSpec = (nvic?: string | null) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.GlassGuide.AutoDetailsSpecificationData>({
-    queryKey: ['getGlassGuideVehicleSpecification', nvic],
+    queryKey: ['glass-guide', 'vehicle-specification', nvic],
     queryFn: () => {
       return client.get('/glass-guide/vehicle-specification', {
         nvic,
@@ -102,7 +102,7 @@ export const useGlassesGuideKilometerAdjustment = (
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.GlassGuide.KilometersAdjustmentData>({
-    queryKey: ['getGlassGuideKilometerAdjustment', nvic, averagekm, actualkm],
+    queryKey: ['glass-guide', 'kilometer-adjustment', nvic, averagekm, actualkm],
     queryFn: () => {
       return client.get('/glass-guide/kilometer-adjustment', {
         nvic,

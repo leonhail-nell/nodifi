@@ -15,10 +15,7 @@ export const useUpdateLoanSpecificDetails = () => {
     mutationFn: ({ application, data }: useUpdateLoanSpecificDetailsRequest) =>
       client.patch(`applications/${application}/enablement/loan-details`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['useGetLoanSpecificDetails', application]);
-      queryClient.resetQueries(['useGetLenderFlow', application]);
-      queryClient.resetQueries(['useGetLenderFlow', application]);
-      queryClient.resetQueries(['useGetCpddDetails', application]);
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

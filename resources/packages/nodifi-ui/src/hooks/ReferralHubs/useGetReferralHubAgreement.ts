@@ -5,7 +5,7 @@ export const useGetReferralHubAgreement = (id?: string, options?: { useErrorBoun
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useGetReferralHubAgreement', id],
+    queryKey: ['referral-hubs', id, 'agreement'],
     queryFn: (): Promise<App.ReferralHubs.Data.ReferralHubAgreementMetaData> =>
       client.get(`referral-hubs/${id}/agreement`),
     enabled: !!id,

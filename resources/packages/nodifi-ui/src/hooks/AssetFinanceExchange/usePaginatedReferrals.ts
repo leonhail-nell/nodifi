@@ -10,7 +10,7 @@ export const usePaginatedReferrals = (
 ) => {
   return usePaginated<App.PartnerPortal.Referrals.Data.Responses.ReferralData>(
     buildPathWithFilterParameters('partner-portal/referrals', filters, searchTerm),
-    ['usePaginatedReferrals', page, rows, filters, searchTerm],
+    ['partner-portal', 'referrals', page, rows, filters, searchTerm],
     page + 1,
     rows
   );

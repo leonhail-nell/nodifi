@@ -24,7 +24,7 @@ export const useAnnualiseFinancialScorecard = (data?: PeriodFormSchemaType, isOp
   const { client } = useHttpClientContext();
 
   return useQuery<App.Calculators.FinancialScorecards.Data.Period>({
-    queryKey: ['useAnnualiseFinancialScorecard', data],
+    queryKey: ['calculators', 'financial-scorecard', 'annualise', data],
     queryFn: () =>
       client.post('calculators/financial-scorecard/annualise', {
         ...transformAnnualisedData(data?.annualised?.dataType === 'Annualised' ? data?.annualised : data),

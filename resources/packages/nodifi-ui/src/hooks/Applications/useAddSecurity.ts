@@ -66,9 +66,8 @@ export const useAddSecurity = () => {
         `applications/${application}/enablement/securities`,
         transformRequest(data)
       ),
-    onSuccess: () => {
-      queryClient.resetQueries(['useGetSecurities']);
-      queryClient.resetQueries(['useGetLoanSpecificDetails']);
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

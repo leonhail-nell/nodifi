@@ -12,6 +12,7 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import { useDeleteKeyContact, useEditKeyContact, useKeyContact, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete } from '@mui/icons-material';
@@ -23,6 +24,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const EditKeyContact = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
+  const { addNotification } = useNotifications();
   const { data: keyContact, isFetching } = useKeyContact(application, id, { useErrorBoundary: true });
 
   const methods = useForm<AddPersonSchemaType>({
@@ -66,29 +68,49 @@ export const EditKeyContact = () => {
 
   const fullName = keyContact?.fullName ?? watch('personalDetails.firstName');
 
-  const editKeyContact = useEditKeyContact(application);
-  const deleteKeyContact = useDeleteKeyContact(application);
+  const editKeyContact = useEditKeyContact();
+  const deleteKeyContact = useDeleteKeyContact();
 
   const handleBack = useCallback(() => navigate('../../../../enquiry', { relative: 'path' }), [navigate]);
 
   const handleDelete = useCallback(() => {
-    deleteKeyContact.mutate(keyContact?.personId, {
-      onSuccess: () => {
-        setClose();
-        handleBack();
-      },
-    });
-  }, [setClose, deleteKeyContact, keyContact, handleBack]);
+    if (!keyContact?.personId || !application) {
+      return addNotification({
+        title: 'Application Id or Key Contact Id not found',
+        severity: 'error',
+      });
+    }
 
-  const handleUpdate = useCallback(() => {
-    handleSubmit((keyContact: AddPersonSchemaType) => {
-      editKeyContact.mutate(keyContact, {
+    deleteKeyContact.mutate(
+      { id: keyContact?.personId, application },
+      {
         onSuccess: () => {
+          setClose();
           handleBack();
         },
+      }
+    );
+  }, [keyContact?.personId, application, deleteKeyContact, addNotification, setClose, handleBack]);
+
+  const handleUpdate = useCallback(() => {
+    if (!application) {
+      return addNotification({
+        title: 'Application Id not found',
+        severity: 'error',
       });
+    }
+
+    handleSubmit((data: AddPersonSchemaType) => {
+      editKeyContact.mutate(
+        { application, ...data },
+        {
+          onSuccess: () => {
+            handleBack();
+          },
+        }
+      );
     })();
-  }, [editKeyContact, handleSubmit, handleBack]);
+  }, [application, handleSubmit, addNotification, editKeyContact, handleBack]);
 
   if (isFetching) {
     return <PageLoader isLoading />;

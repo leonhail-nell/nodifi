@@ -7,7 +7,7 @@ export const useGetOwnedReferralHubAgreements = (
 ) => {
   return usePaginated<App.ReferralHubs.Data.ReferralHubAgreementData>(
     'referral-hubs/owned/agreements',
-    ['useGetOwnedReferralHubAgreements', page, rows],
+    ['referral-hubs', 'owned', 'agreements', page, rows],
     page,
     rows,
     options

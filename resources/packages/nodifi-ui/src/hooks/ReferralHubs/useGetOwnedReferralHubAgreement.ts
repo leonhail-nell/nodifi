@@ -5,7 +5,7 @@ export const useGetOwnedReferralHubAgreement = (id?: string, options?: { useErro
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useGetOwnedReferralHubAgreement', id],
+    queryKey: ['referral-hubs', 'owned', 'agreements', id],
     queryFn: (): Promise<App.ReferralHubs.Data.ReferralHubAgreementMetaData> =>
       client.get(`referral-hubs/owned/agreements/${id}`),
     enabled: !!id,

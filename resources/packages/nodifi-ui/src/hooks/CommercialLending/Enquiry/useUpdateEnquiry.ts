@@ -2,17 +2,26 @@ import { useHttpClientContext } from '@/providers';
 import { EnquiryFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const useUpdateEnquiry = (application?: string) => {
+type useUpdateEnquiryProps = {
+  onSuccess?: () => void;
+  onError?: () => void;
+};
+
+export const useUpdateEnquiry = ({ onSuccess, onError }: useUpdateEnquiryProps = {}) => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['updateEnquiry'],
-    mutationFn: (data: Partial<EnquiryFormSchemaType>) =>
+    mutationFn: ({ application, data }: { application?: string; data: Partial<EnquiryFormSchemaType> }) =>
       client.patch<App.ApplicationForms.Enquiry.Data.Responses.EnquiryData, Partial<EnquiryFormSchemaType>>(
         `applications/${application}/forms/enquiry`,
         data
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
+      onSuccess?.();
+    },
+    onError: () => onError?.(),
   });
 };

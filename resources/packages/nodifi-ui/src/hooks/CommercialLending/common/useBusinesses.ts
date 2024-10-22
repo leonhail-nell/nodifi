@@ -5,7 +5,7 @@ export const useBusinesses = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.Data.Responses.BusinessData[]>({
-    queryKey: ['getBusinesses', application],
+    queryKey: ['applications', application, 'forms', 'role-tree', 'businesses', 'attached'],
     queryFn: () => client.get(`applications/${application}/forms/role-tree/businesses/attached`),
   });
 };

@@ -5,7 +5,7 @@ export const useGetLoanSpecificDetails = (application?: string, options?: { useE
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Data.Responses.LoanDetailsData>({
-    queryKey: ['useGetLoanSpecificDetails', application],
+    queryKey: ['applications', application, 'enablement', 'loan-details'],
     queryFn: () => client.get(`applications/${application}/enablement/loan-details`),
     enabled: !!application,
     refetchOnWindowFocus: true,

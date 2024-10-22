@@ -6,7 +6,7 @@ export const useKeyContact = (application?: string, keyContact?: string, options
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['getKeyContact', application, keyContact],
+    queryKey: ['applications', application, 'forms', 'enquiry', 'key-contacts', keyContact],
     queryFn: (): Promise<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData> =>
       client.get(`applications/${application}/forms/enquiry/key-contacts/${keyContact}`),
     enabled: !!application,

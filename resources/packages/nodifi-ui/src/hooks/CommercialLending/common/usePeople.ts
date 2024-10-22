@@ -5,7 +5,7 @@ export const usePeople = (application?: string, options?: { useErrorBoundary: bo
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData[]>({
-    queryKey: ['usePeople', application],
+    queryKey: ['applications', application, 'forms', 'role-tree', 'people', 'attached'],
     queryFn: () => client.get(`applications/${application}/forms/role-tree/people/attached`),
     ...options,
   });

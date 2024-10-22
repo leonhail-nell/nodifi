@@ -48,7 +48,7 @@ export const useAddress = (application?: string, occupancy?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useAddress', application, occupancy],
+    queryKey: ['applications', application, 'forms', 'people', 'addresses', occupancy],
     queryFn: (): Promise<App.ApplicationForms.People.Data.Responses.OccupancyData> =>
       client.get(`applications/${application}/forms/people/addresses/${occupancy}`),
     enabled: !!application && !!occupancy,

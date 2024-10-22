@@ -5,7 +5,7 @@ export const useFeasibility = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.Feasibility.Data.FeasibilityData>({
-    queryKey: ['useFeasibility', application],
+    queryKey: ['applications', application, 'forms', 'feasibility'],
     queryFn: () => client.get(`applications/${application}/forms/feasibility`),
     enabled: !!application,
   });

@@ -1,6 +1,7 @@
 import { ActionsMenu, DeleteDialog, Order, PageLoader, SortableHeadCell, SortableTableHead } from '@/components';
 import { Modal } from '@/constants';
 import { useDeleteKeyContact, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { PropertyPath } from '@/types';
 import { Add, Delete, Edit } from '@mui/icons-material';
 import { Button, Stack, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';
@@ -24,6 +25,7 @@ export const KeyContactTable = ({
   const { application } = useParams();
   const navigate = useNavigate();
   const [setOpen, setClose, isOpen] = useModal(Modal.KeyContactDeleteDialog);
+  const { addNotification } = useNotifications();
 
   const [selectedKeyContact, setSelectedKeyContact] =
     useState<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>();
@@ -31,7 +33,7 @@ export const KeyContactTable = ({
   const [orderKey, setOrderKey] =
     useState<PropertyPath<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>>('personalDetails.fullName');
 
-  const deleteKeyContact = useDeleteKeyContact(application);
+  const deleteKeyContact = useDeleteKeyContact();
 
   const handleRequestSort = (
     _event: React.MouseEvent<unknown>,
@@ -48,13 +50,23 @@ export const KeyContactTable = ({
   };
 
   const handleDelete = useCallback(() => {
-    deleteKeyContact.mutate(selectedKeyContact?.id, {
-      onSuccess: () => {
-        setSelectedKeyContact(undefined);
-        setClose();
-      },
-    });
-  }, [setClose, setSelectedKeyContact, selectedKeyContact, deleteKeyContact]);
+    if (!selectedKeyContact?.id || !application) {
+      return addNotification({
+        title: 'Application Id or Key Contact Id not found',
+        severity: 'error',
+      });
+    }
+
+    deleteKeyContact.mutate(
+      { id: selectedKeyContact.id, application },
+      {
+        onSuccess: () => {
+          setSelectedKeyContact(undefined);
+          setClose();
+        },
+      }
+    );
+  }, [selectedKeyContact?.id, application, deleteKeyContact, addNotification, setClose]);
 
   const headCells: SortableHeadCell<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>[] = [
     {

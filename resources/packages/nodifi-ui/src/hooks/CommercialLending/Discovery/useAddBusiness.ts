@@ -35,10 +35,8 @@ export const useAddBusiness = () => {
       client.post(`applications/${application}/forms/role-tree/${node}/add-business`, {
         ...data,
       }),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useRoleTree'] });
-      queryClient.resetQueries({ queryKey: ['getNode'] });
-      queryClient.resetQueries({ queryKey: ['useEntityStructureRoleTree'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

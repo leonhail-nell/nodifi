@@ -5,7 +5,7 @@ export const useCommercialEntities = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.Data.Responses.BusinessData[]>({
-    queryKey: ['getCommercialEntities', application],
+    queryKey: ['applications', application, 'forms', 'enquiry', 'commercial-entities'],
     queryFn: () => client.get(`applications/${application}/forms/enquiry/commercial-entities`),
   });
 };

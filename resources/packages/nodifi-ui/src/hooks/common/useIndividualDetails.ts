@@ -11,7 +11,7 @@ export const useIndividualDetails = (
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Data.IndividualDetailsData[]>({
-    queryKey: ['useIndividualDetails', application],
+    queryKey: ['applications', application, 'enablement', 'individual-details'],
     queryFn: () => client.get(`applications/${application}/enablement/individual-details`),
     refetchInterval: 20000,
     enabled: !!application && !!applicationType && EnablementIndividualApplicationType.includes(applicationType),

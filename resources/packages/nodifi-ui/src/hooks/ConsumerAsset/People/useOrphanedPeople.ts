@@ -5,7 +5,7 @@ export const useOrphanedPeople = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useOrphanedPeople', application],
+    queryKey: ['applications', application, 'forms', 'people', 'orphaned-people'],
     queryFn: () =>
       client.get<App.ApplicationForms.Data.Responses.PersonData[]>(
         `applications/${application}/forms/people/orphaned-people`

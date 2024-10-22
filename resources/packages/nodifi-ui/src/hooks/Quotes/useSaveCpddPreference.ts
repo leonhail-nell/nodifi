@@ -18,8 +18,8 @@ export const useSaveCpddPreference = () => {
   return useMutation({
     mutationFn: ({ application, applicationQuote, data }: SaveCpddPreferenceRequest) =>
       client.post(`applications/${application}/enablement/quotes/${applicationQuote}/cpdd-preference`, data),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useApplicationQuotes'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

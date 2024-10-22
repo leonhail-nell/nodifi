@@ -5,7 +5,7 @@ export const useGetReferralPartners = (options?: { useErrorBoundary: boolean }) 
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.Groups.GroupListData[]>({
-    queryKey: ['useGetReferralPartners'],
+    queryKey: ['referral-hubs', 'owned', 'available-groups'],
     queryFn: () => client.get(`referral-hubs/owned/available-groups`),
     ...options,
   });

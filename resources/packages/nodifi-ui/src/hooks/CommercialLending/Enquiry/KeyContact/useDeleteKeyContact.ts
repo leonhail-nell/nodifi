@@ -1,15 +1,20 @@
 import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const useDeleteKeyContact = (application?: string) => {
+type DeleteKeyContactParams = {
+  id: string;
+  application: string;
+};
+
+export const useDeleteKeyContact = () => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id?: string) => client.delete(`applications/${application}/forms/enquiry/key-contacts/${id}`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['getEnquiry'] });
-      queryClient.invalidateQueries({ queryKey: ['useEnquiryPeople'] });
+    mutationFn: ({ id, application }: DeleteKeyContactParams) =>
+      client.delete(`applications/${application}/forms/enquiry/key-contacts/${id}`),
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

@@ -10,9 +10,8 @@ export const useCompleteCreditPaper = () => {
       client.put<App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperData, unknown>(
         `applications/${application}/forms/credit-papers/${creditPaper}`
       ),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useCreditPapers'] });
-      queryClient.invalidateQueries({ queryKey: ['useCreditPaper'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

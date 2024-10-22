@@ -13,9 +13,8 @@ export const useDeleteAsset = () => {
   return useMutation({
     mutationFn: ({ application, asset }: DeleteAssetRequest) =>
       client.delete(`applications/${application}/forms/assets-liabilities/assets/${asset}`),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useAssets'] });
-      queryClient.resetQueries({ queryKey: ['useAssetsAndLiabilities'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

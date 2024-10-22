@@ -14,8 +14,7 @@ export const useDeleteSecurity = () => {
     mutationFn: ({ application, security }: DeleteSecurityRequest) =>
       client.delete(`applications/${application}/enablement/securities/${security}`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['useGetSecurities', application]);
-      queryClient.resetQueries(['useGetLoanSpecificDetails']);
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

@@ -8,7 +8,7 @@ export const useGetPrivacyAndCreditGuideRecipients = (
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Data.Responses.PrivacyPolicyRecipientData[]>({
-    queryKey: ['useGetPrivacyAndCreditGuideRecipients', application],
+    queryKey: ['applications', application, 'enablement', 'privacy-policy-recipients'],
     queryFn: () => client.get(`applications/${application}/enablement/privacy-recipients`),
     enabled: !!application,
     ...options,

@@ -5,7 +5,7 @@ export const useCopyableAddressHistories = (application?: string, person?: strin
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.Data.Responses.PersonData[]>({
-    queryKey: ['useCopyableAddressHistories', application, person],
+    queryKey: ['applications', application, 'forms', 'people', person, 'copyable-address-histories'],
     queryFn: () => client.get(`applications/${application}/forms/people/${person}/copyable-address-histories`),
     enabled: !!application && !!person,
   });

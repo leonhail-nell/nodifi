@@ -18,9 +18,8 @@ export const useCreateBusinessActivityStatementCalculator = () => {
         ...data,
         parties: data?.input?.selectedBusiness ? [data?.input?.selectedBusiness] : [],
       }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
-      queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

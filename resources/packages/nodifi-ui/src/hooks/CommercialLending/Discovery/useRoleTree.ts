@@ -5,7 +5,7 @@ export const useRoleTree = (application?: string, options?: { useErrorBoundary: 
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData>({
-    queryKey: ['useRoleTree', application],
+    queryKey: ['applications', application, 'forms', 'role-tree'],
     queryFn: () => client.get(`applications/${application}/forms/role-tree`),
     enabled: !!application,
     ...options,

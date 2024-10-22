@@ -128,7 +128,7 @@ export const useIncome = (
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useIncome', application, person, income],
+    queryKey: ['applications', application, 'forms', 'incomes', 'people', person, 'incomes', income],
     queryFn: (): Promise<App.ApplicationForms.Incomes.Data.Forms.IncomeForm.IncomeFormData> =>
       client.get(`applications/${application}/forms/incomes/people/${person}/incomes/${income}`),
     enabled: !!application && !!person && !!income,

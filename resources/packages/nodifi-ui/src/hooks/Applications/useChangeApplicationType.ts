@@ -14,18 +14,6 @@ export const useChangeApplicationType = () => {
   return useMutation({
     mutationFn: ({ application, data }: useChangeApplicationTypeRequest) =>
       client.patch(`applications/${application}/enablement/change-application-type`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['getApplication', application]);
-      queryClient.resetQueries(['useGetApplicationType', application]);
-      queryClient.resetQueries(['useGetLenderFlow', application]);
-      queryClient.resetQueries(['useEnablementIndividualDetails', application]);
-      queryClient.resetQueries(['useGetLoanSpecificDetails', application]);
-      queryClient.resetQueries(['useEntityStructureRoleTree', application]);
-      queryClient.resetQueries(['useRoleTree', application]);
-      queryClient.resetQueries(['useGetPrimaryBorrower', application]);
-      queryClient.resetQueries(['useExistingBusinesses', application]);
-      queryClient.resetQueries(['useExistingPeople', application]);
-      queryClient.resetQueries(['useIndividualDetails', application]);
-    },
+    onSuccess: (_, { application }) => queryClient.resetQueries({ queryKey: ['applications', application] }),
   });
 };

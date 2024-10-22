@@ -26,7 +26,7 @@ export const useLiability = (application?: string, liability?: string, options?:
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useLiability', application, liability],
+    queryKey: ['applications', application, 'forms', 'assets-liabilities', 'liabilities', liability],
     queryFn: () =>
       client.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData>(
         `applications/${application}/forms/assets-liabilities/liabilities/${liability}`

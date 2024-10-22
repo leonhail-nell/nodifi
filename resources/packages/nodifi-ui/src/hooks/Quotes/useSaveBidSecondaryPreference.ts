@@ -18,8 +18,8 @@ export const useSaveBidSecondaryPreference = () => {
   return useMutation({
     mutationFn: ({ application, applicationQuote, data }: SaveBidSecondaryPreferenceRequest) =>
       client.post(`applications/${application}/enablement/quotes/${applicationQuote}/bid-secondary-preference`, data),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useApplicationQuotes'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

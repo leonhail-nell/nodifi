@@ -18,10 +18,8 @@ export const useUpdateScenario = () => {
       client.patch(`applications/${application}/forms/commercial-scenarios/${scenario}`, {
         ...data,
       }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useScenario'] });
-      queryClient.invalidateQueries({ queryKey: ['useScenarios'] });
-      queryClient.invalidateQueries({ queryKey: ['getDebtServicingRatios'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

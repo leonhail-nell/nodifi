@@ -107,7 +107,7 @@ export const useSendSms = (rowsPerPage: number, application?: string) => {
           : { message: data.message, recipientId: data.recipientId }
       ),
     onMutate: async (newSms: CreateSmsRequest) => {
-      await queryClient.cancelQueries({ queryKey: ['usePaginatedSmsList', rowsPerPage] });
+      await queryClient.cancelQueries({ queryKey: ['applications', application, 'sms', rowsPerPage] });
 
       const previousSmsList = pushNewOptimisticSms(queryClient, rowsPerPage, newSms);
       return previousSmsList;

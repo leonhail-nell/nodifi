@@ -6,7 +6,7 @@ export const useGetSmsTemplates = (application?: string, peopleId?: string) => {
   const queryParams = peopleId ? { peopleId } : {};
 
   return useQuery<App.SMS.Data.Responses.TemplateCategory[]>({
-    queryKey: ['useGetSmsTemplates', application, peopleId],
+    queryKey: ['applications', application, 'sms', 'templates'],
     queryFn: () => client.get(`applications/${application}/sms/templates`, queryParams),
     enabled: !!application,
   });

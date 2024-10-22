@@ -5,7 +5,7 @@ export const useGetServicingDetails = (application?: string, options?: { useErro
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Data.Responses.ServicingDetailsData>({
-    queryKey: ['useGetServicingDetails', application],
+    queryKey: ['applications', application, 'enablement', 'servicing-details'],
     queryFn: () => client.get(`applications/${application}/enablement/servicing-details`),
     enabled: !!application,
     ...options,

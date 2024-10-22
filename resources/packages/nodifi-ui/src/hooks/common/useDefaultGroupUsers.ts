@@ -5,7 +5,7 @@ export const useDefaultGroupUsers = () => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.UserData[]>({
-    queryKey: ['getDefaultGroupUsers'],
+    queryKey: ['users', 'default-group'],
     queryFn: () => client.get('users/default-group'),
   });
 };

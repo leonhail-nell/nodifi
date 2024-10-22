@@ -62,7 +62,7 @@ export const useGetSecurity = (application?: string, security?: string, options?
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useGetSecurity', application, security],
+    queryKey: ['applications', application, 'enablement', 'securities', security],
     queryFn: () =>
       client.get<App.Enablement.Data.Responses.SecurityFormData>(
         `applications/${application}/enablement/securities/${security}`

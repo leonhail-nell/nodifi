@@ -8,6 +8,8 @@ export const useUpdateRoleTree = () => {
   return useMutation({
     mutationFn: ({ application, consolidatedGroupName }: { application?: string; consolidatedGroupName: string }) =>
       client.patch(`applications/${application}/forms/role-tree`, { consolidatedGroupName }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useRoleTree'] }),
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
+    },
   });
 };

@@ -6,7 +6,7 @@ export const useServiceabilityCalculator = (form: ServiceabilityCalculatorReques
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.ServicingCalculator.LenderData[]>({
-    queryKey: ['ServiceabilityCalculator', form],
+    queryKey: ['servicing-calculator', form],
     queryFn: () =>
       client.post('servicing-calculator', {
         ...form,

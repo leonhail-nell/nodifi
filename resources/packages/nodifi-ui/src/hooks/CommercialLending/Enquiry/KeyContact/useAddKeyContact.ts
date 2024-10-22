@@ -34,9 +34,8 @@ export const useAddKeyContact = () => {
         `applications/${request.application}/forms/enquiry/key-contacts/`,
         request.data
       ),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['getEnquiry'] });
-      queryClient.invalidateQueries({ queryKey: ['useEnquiryPeople'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

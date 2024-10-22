@@ -5,7 +5,7 @@ export const useGetLenderFlow = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Enablement.Data.Responses.LenderFlowData>({
-    queryKey: ['useGetLenderFlow', application],
+    queryKey: ['applications', application, 'enablement', 'lender-flow'],
     queryFn: () => client.get(`applications/${application}/enablement/lender-flow`),
     enabled: !!application,
   });

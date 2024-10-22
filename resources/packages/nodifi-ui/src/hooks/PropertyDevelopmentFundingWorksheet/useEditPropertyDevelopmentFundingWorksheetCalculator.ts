@@ -24,8 +24,8 @@ export const useEditPropertyDevelopmentFundingWorksheetCalculator = () => {
           properties: [...mapWithIndexAndFilterInvalidRows(data?.input?.properties)],
         },
       }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

@@ -15,9 +15,8 @@ export const useUpdateOwnerOccupiedProperty = () => {
   return useMutation({
     mutationFn: ({ application, asset, data }: UpdateOwnerOccupiedPropertyRequest) =>
       client.patch(`applications/${application}/forms/assets-liabilities/owner-occupied-properties/${asset}`, data),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useOwnerOccupiedProperty'] });
-      queryClient.resetQueries({ queryKey: ['useAssetsAndLiabilities'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

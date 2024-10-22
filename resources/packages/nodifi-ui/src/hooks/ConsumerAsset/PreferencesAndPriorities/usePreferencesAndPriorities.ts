@@ -28,7 +28,7 @@ export const usePreferencesAndPriorities = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['usePreferencesAndPriorities', application],
+    queryKey: ['applications', application, 'forms', 'preferences-and-priorities'],
     queryFn: () =>
       client.get<App.ApplicationForms.PreferencesAndPriorities.Data.Responses.PreferencesAndPrioritiesData, unknown>(
         `applications/${application}/forms/preferences-and-priorities`

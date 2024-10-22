@@ -8,6 +8,8 @@ export const useDeleteCreditPaper = () => {
   return useMutation({
     mutationFn: ({ application, creditPaper }: { application?: string; creditPaper: string }) =>
       client.delete(`applications/${application}/forms/credit-papers/${creditPaper}`),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useCreditPapers'] }),
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
+    },
   });
 };

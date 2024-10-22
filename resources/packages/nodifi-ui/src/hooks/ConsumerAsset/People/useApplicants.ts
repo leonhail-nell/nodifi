@@ -5,7 +5,7 @@ export const useApplicants = (application?: string, options?: { useErrorBoundary
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.RoleTree.Data.Responses.NodeData[]>({
-    queryKey: ['useApplicants', application],
+    queryKey: ['applications', application, 'forms', 'people', 'applicants'],
     queryFn: () =>
       client.get<App.ApplicationForms.RoleTree.Data.Responses.NodeData[]>(
         `applications/${application}/forms/people/applicants`

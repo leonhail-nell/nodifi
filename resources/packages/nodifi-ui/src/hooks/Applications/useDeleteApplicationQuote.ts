@@ -13,8 +13,8 @@ export const useDeleteApplicationQuote = () => {
   return useMutation({
     mutationFn: ({ application, applicationQuote }: DeleteApplicatonQuoteRequest) =>
       client.delete(`applications/${application}/enablement/quotes/${applicationQuote}`),
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useApplicationQuotes'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

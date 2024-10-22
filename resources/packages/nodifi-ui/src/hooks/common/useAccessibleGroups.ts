@@ -5,7 +5,7 @@ export const useAccessibleGroups = () => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.Groups.GroupListData[]>({
-    queryKey: ['getAccessibleGroups'],
+    queryKey: ['users', 'accessible-groups'],
     queryFn: () => client.get('users/accessible-groups'),
   });
 };

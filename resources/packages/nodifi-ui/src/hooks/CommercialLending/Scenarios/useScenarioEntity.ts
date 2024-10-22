@@ -54,7 +54,15 @@ export const useScenarioEntity = (
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useScenarioEntity', application, scenario, entity],
+    queryKey: [
+      'applications',
+      application,
+      'forms',
+      'commercial-scenarios',
+      scenario,
+      'commercial-scenario-entities',
+      entity,
+    ],
     queryFn: (): Promise<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData> =>
       client.get(
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${entity}`

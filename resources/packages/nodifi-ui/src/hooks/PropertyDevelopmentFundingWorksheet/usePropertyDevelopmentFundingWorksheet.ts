@@ -28,7 +28,7 @@ export const usePropertyDevelopmentFundingWorksheet = (data?: {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Calculators.PropertyDevelopmentFundingWorksheets.Data.Output>({
-    queryKey: ['getPropertyDevelopmentFundingWorksheet', data?.input],
+    queryKey: ['calculators', 'property-development-funding-worksheet'],
     queryFn: () => {
       return client.post('calculators/property-development-funding-worksheet', {
         ...data?.input,

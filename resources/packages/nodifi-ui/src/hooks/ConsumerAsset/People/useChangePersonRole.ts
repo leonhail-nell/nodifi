@@ -16,9 +16,8 @@ export const useChangePersonRole = () => {
       client.patch(`applications/${application}/forms/people/${person}/change-role`, {
         partKind,
       }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useApplicants'] });
-      queryClient.invalidateQueries({ queryKey: ['usePerson'] });
+    onSuccess: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application] });
     },
   });
 };

@@ -12,7 +12,7 @@ export const useGetQuotes = ({ filter, user, template, rowsPerPage }: UseGetQuot
   const { client } = useHttpClientContext();
 
   return usePaginatedInfiniteScroll<App.Data.Quotes.QuoteSettingData>({
-    queryKey: ['useInfiniteQuotes', filter, user, template, rowsPerPage],
+    queryKey: ['quotes', filter, user, template, rowsPerPage],
     queryFn: ({ pageParam = 1 }) => client.get('quotes', { page: pageParam, filter, user, template, rowsPerPage }),
   });
 };

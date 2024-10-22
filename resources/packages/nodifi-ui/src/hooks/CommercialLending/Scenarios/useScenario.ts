@@ -6,7 +6,7 @@ export const useScenario = (application?: string, scenario?: string, options?: {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useScenario', application, scenario],
+    queryKey: ['applications', application, 'forms', 'commercial-scenarios', scenario],
     queryFn: (): Promise<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData> =>
       client.get(`applications/${application}/forms/commercial-scenarios/${scenario}`),
     enabled: !!application && !!scenario,
