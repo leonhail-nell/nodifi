@@ -250,7 +250,9 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       : undefined,
     assetYear: data.assetInformation.yearOfManufacture,
     businessIncomeVerificationMethod: data.applicantSituationCommercial.incomeVerificationMethod,
-    abnRegisteredTerm: format(data.applicantSituationCommercial.abnRegisteredDate, DateFormat.YEAR_MONTH_DAY),
+    abnRegisteredTerm: data.applicantSituationCommercial.abnRegisteredDate
+      ? format(data.applicantSituationCommercial.abnRegisteredDate ?? '', DateFormat.YEAR_MONTH_DAY)
+      : undefined,
     gstRegisteredTerm: data.applicantSituationCommercial.isGstRegistered
       ? format(data.applicantSituationCommercial.gstRegistrationDate ?? '', DateFormat.YEAR_MONTH_DAY)
       : undefined,

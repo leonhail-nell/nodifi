@@ -9,6 +9,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Enablement\Quotes\Enums\ApplicationQuoteType;
 use App\Enums\ProductType;
+use App\Enums\Quote\AssetType;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
@@ -18,7 +19,10 @@ use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Kinds\Purchase;
+use App\Nodifi\Enum\Values\CreditStatus;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\ResidentialSituation;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -71,8 +75,8 @@ final readonly class CreateApplicationQuote
             'term_requested' => TermRequested::tryFromNull($application->loan?->requested_term_months)->value
                 ?? (string) TermRequested::TERM_48_MONTHS->value,
             'asset_type' => Purchase::purchase()->value === $primarySecurity?->kind?->parent?->id
-                ? $primarySecurity->kind->name ?? null
-                : $primarySecurity->kind->parent->name ?? null,
+                ? $primarySecurity->kind->name ?? AssetType::OtherEquipment->value
+                : $primarySecurity->kind->parent->name ?? AssetType::OtherEquipment->value,
             'sub_asset_type' => Purchase::purchase()->value === $primarySecurity?->kind?->parent?->id
                 ? null
                 : $primarySecurity->kind->value ?? null,
@@ -91,11 +95,11 @@ final readonly class CreateApplicationQuote
             'requested_writing_rate' => '0',
             'requested_broker_fee' => '0',
             'customer_discount_rate' => (string) ($application->owner->userSetting->locked_discount ?? '0'),
-            'residential_status' => $primaryApplicant?->current_occupancy?->residential_situation,
+            'residential_status' => $primaryApplicant?->current_occupancy?->residential_situation ?: ResidentialSituation::boarder()->value,
             'term_current_residential' => $primaryApplicant?->current_occupancy?->start_date,
-            'employment_type' => $primaryApplicant?->current_employment?->employment_job_status,
+            'employment_type' => $primaryApplicant?->current_employment?->employment_job_status ?: EmploymentJobStatus::partTime()->value,
             'term_current_employment' => $primaryApplicant?->current_employment?->start_date,
-            'credit_history' => $primaryApplicant?->credit_status,
+            'credit_history' => $primaryApplicant?->credit_status ?: CreditStatus::unsure()->value,
             'credit_score_range' => $primaryApplicant?->comprehensive_credit_score,
             'property_owner' => $primaryApplicant
                 ? YesNo::fromBooleanValue($primaryApplicant->ownsProperty())?->value
