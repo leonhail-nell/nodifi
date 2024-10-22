@@ -43,7 +43,7 @@ class ChangeApplicationTypeRequest extends FormRequest implements HasOpenApiSche
                 Rule::exists(Person::class, 'id'),
             ],
             'secondaryPersonRole' => [
-                'required_with:secondaryPerson',
+                Rule::excludeIf(fn () => is_null($this->input('secondaryPerson'))),
                 Rule::in([
                     Part::applicant()->value,
                     Part::nonBorrowingSpouse()->value,
