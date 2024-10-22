@@ -1,10 +1,10 @@
 import { useHttpClientContext } from '@/providers';
 import { SecuritiesEditFormSchemaType } from '@/schemas';
 import {
-  TypeOfEnumsAuState,
   TypeOfNodifiEnumBodyType,
   TypeOfNodifiEnumFuelType,
   TypeOfNodifiEnumTransmission,
+  TypeOfNodifiEnumValuesState,
 } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
@@ -45,7 +45,7 @@ const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData)
       engineNumber: additionalDetails.engineNumber,
       hin: additionalDetails.hin,
       registrationNumber: additionalDetails.registrationNumber,
-      registrationState: additionalDetails.registrationState as TypeOfEnumsAuState,
+      registrationState: additionalDetails.registrationState as TypeOfNodifiEnumValuesState,
       buildDate: additionalDetails.buildDate ? new Date(additionalDetails.buildDate) : null,
       complianceDate: additionalDetails.complianceDate ? new Date(additionalDetails.complianceDate) : null,
       colour: additionalDetails.colour,

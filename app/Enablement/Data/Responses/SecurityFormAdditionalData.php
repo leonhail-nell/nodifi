@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Enablement\Data\Responses;
 
 use App\Data\Data;
+use App\Enums\AuState;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\State;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -19,7 +21,7 @@ final class SecurityFormAdditionalData extends Data
         public string $hin,
         public string $engineNumber,
         public string $registrationNumber,
-        public string $registrationState,
+        public ?State $registrationState,
         public ?CarbonInterface $buildDate,
         public ?CarbonInterface $complianceDate,
         public string $colour,
@@ -39,7 +41,7 @@ final class SecurityFormAdditionalData extends Data
             hin: $purchase->hin ?: '',
             engineNumber: $purchase->engine_number ?: '',
             registrationNumber: $purchase->registration_number ?: '',
-            registrationState: $purchase->registration_state ?: '',
+            registrationState: AuState::tryFromNull($purchase->registration_state)?->toState() ?: State::tryFrom($purchase->registration_state),
             buildDate: $purchase->build_date,
             complianceDate: $purchase->compliance_date,
             colour: $purchase->colour ?: '',

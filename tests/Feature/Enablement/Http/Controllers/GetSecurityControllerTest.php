@@ -12,7 +12,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Transmission;
 
 use App\Nodifi\Enum\Values\Condition;
-
+use App\Nodifi\Enum\Values\State;
 use Laravel\Passport\Passport;
 
 use Tests\TenantedTestCase;
@@ -131,7 +131,7 @@ it('returns the correct data in the correct format', function () {
                 'hin' => '234',
                 'engineNumber' => '345',
                 'registrationNumber' => '456',
-                'registrationState' => AuState::ACT->value,
+                'registrationState' => State::australianCapitalTerritory()->value,
                 'buildDate' => '2022-06-01',
                 'complianceDate' => '2023-02-28',
                 'colour' => 'Yellow',

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\CreateSecurityController;
-use App\Enums\AuState;
 use App\Enums\Purchases\VendorType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\BodyType;
@@ -58,7 +57,7 @@ beforeEach(function () {
             'hin' => '12345',
             'engineNumber' => 'B123',
             'registrationNumber' => 'ABC678',
-            'registrationState' => AuState::ACT->value,
+            'registrationState' => State::australianCapitalTerritory()->value,
             'buildDate' => '2021-12-30',
             'complianceDate' => '2021-12-14',
             'colour' => 'red',

@@ -7,8 +7,10 @@ namespace App\Enablement\Data;
 use App\Enablement\Http\Requests\SaveSecurityRequest;
 use App\Enums\AuState;
 use App\Enums\Purchases\VendorType;
+
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Transmission;
+use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Date;
@@ -44,7 +46,7 @@ class SaveSecurityData extends Data
         public ?string $hin,
         public ?string $engine_number,
         public ?string $registration_number,
-        public ?string $registration_state,
+        public ?State $registration_state,
         public ?DateTimeInterface $build_date,
         public ?DateTimeInterface $compliance_date,
         public ?string $colour,
@@ -83,7 +85,7 @@ class SaveSecurityData extends Data
             hin: $request->input('additionalDetails.hin'),
             engine_number: $request->input('additionalDetails.engineNumber'),
             registration_number: $request->input('additionalDetails.registrationNumber'),
-            registration_state: $request->enum('additionalDetails.registrationState', AuState::class)?->value,
+            registration_state: AuState::tryFromNull($request->input('additionalDetails.registrationState'))?->toState() ?: State::tryFrom($request->input('additionalDetails.registrationState')),
             build_date: $request->date('additionalDetails.buildDate') ? Date::parse($request->date('additionalDetails.buildDate')) : null,
             compliance_date: $request->date('additionalDetails.complianceDate') ? Date::parse($request->date('additionalDetails.complianceDate')) : null,
             colour: $request->input('additionalDetails.colour'),

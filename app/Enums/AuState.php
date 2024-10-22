@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enums;
 
 use App\Enums\Concerns\TriesFromNull;
+use App\Nodifi\Enum\Values\State;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Options;
 use InvalidArgumentException;
@@ -64,6 +65,20 @@ enum AuState: string
             self::TAS => 'Tasmania',
             self::VIC => 'Victoria',
             self::WA => 'Western Australia',
+        };
+    }
+
+    public function toState(): State
+    {
+        return match ($this) {
+            self::ACT => State::australianCapitalTerritory(),
+            self::NSW => State::newSouthWales(),
+            self::NT => State::northernTerritory(),
+            self::QLD => State::queensland(),
+            self::SA => State::southAustralia(),
+            self::TAS => State::tasmania(),
+            self::VIC => State::victoria(),
+            self::WA => State::westernAustralia(),
         };
     }
 }

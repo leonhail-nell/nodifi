@@ -1,4 +1,4 @@
-import { EnumsAuState, NodifiEnumBodyType, NodifiEnumFuelType, NodifiEnumTransmission } from '@/types/enums';
+import { NodifiEnumBodyType, NodifiEnumFuelType, NodifiEnumTransmission, NodifiEnumValuesState } from '@/types/enums';
 import { isNonFutureDate } from '@/utils';
 import { z } from 'zod';
 
@@ -9,7 +9,7 @@ export const additionalInformationSchema = z.object({
   engineNumber: z.string(),
   hin: z.string(),
   registrationNumber: z.string(),
-  registrationState: z.nativeEnum(EnumsAuState).or(z.undefined()).or(z.literal('')),
+  registrationState: z.nativeEnum(NodifiEnumValuesState).or(z.undefined()).or(z.literal('')),
   buildDate: z
     .date()
     .refine(isNonFutureDate, { message: 'Build date cannot be in the future' })

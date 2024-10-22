@@ -232,7 +232,7 @@ describe(SaveSecurity::class, function () {
             ->hin->toBe('12345')
             ->engineNumber->toBe('B123')
             ->registrationNumber->toBe('ABC678')
-            ->registrationState->toBe(AuState::ACT->value)
+            ->registrationState->value->toBe(State::australianCapitalTerritory()->value)
             ->buildDate->toDateString()->toBe('2021-12-30')
             ->complianceDate->toDateString()->toBe('2021-12-14')
             ->colour->toBe('red')

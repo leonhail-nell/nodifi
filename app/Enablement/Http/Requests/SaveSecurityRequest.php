@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
-use App\Enums\AuState;
 use App\Enums\Purchases\VendorType;
 use App\Models\Application\Kind;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Values\State;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
@@ -159,7 +159,7 @@ class SaveSecurityRequest extends FormRequest implements HasOpenApiSchema
             ],
             'additionalDetails.registrationState' => [
                 'nullable',
-                Rule::enum(AuState::class),
+                new AcceptedEnum(State::class),
             ],
             'additionalDetails.buildDate' => [
                 'nullable',
