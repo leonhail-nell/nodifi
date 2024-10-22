@@ -9,6 +9,7 @@ use App\Data\Applications\TotalExpensesData;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\PartTree\PartTree;
 use Spatie\LaravelData\Attributes\Computed;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
@@ -39,7 +40,7 @@ final class ServicingDetailsData extends Data
 
     public static function fromApplication(Application $application): self
     {
-        $people = $application->people->reject->isOrphan();
+        $people = PartTree::make($application)->people();
         $expenses = $application->expenses;
 
         return new self(

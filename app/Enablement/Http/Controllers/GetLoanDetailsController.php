@@ -8,7 +8,6 @@ use App\Enablement\Data\Responses\LoanDetailsData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes;
-use Illuminate\Http\Request;
 
 class GetLoanDetailsController
 {
@@ -19,7 +18,6 @@ class GetLoanDetailsController
     #[Attributes\Tag(ApiGroup::Enablement->value)]
     #[Attributes\Response(LoanDetailsData::class)]
     public function __invoke(
-        Request $request,
         Application $application,
     ): LoanDetailsData {
         return LoanDetailsData::fromLoan(

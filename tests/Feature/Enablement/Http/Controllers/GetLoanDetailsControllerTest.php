@@ -202,6 +202,7 @@ describe(GetLoanDetailsController::class, function () {
                     ->id->toBe($application->loan->id)
                     ->isUnsecured->toBeTrue()
                     ->fundingInsuranceData->not->toBeEmpty()
+                    ->fundingInsuranceData->originationFee->value->toBe('50.00')
                     ->fundingInsuranceData->lenderRebate->value->toBe('100.00')
                     ->fundingInsuranceData->totalBankFees->value->toBe('2000.00')
                     ->fundingInsuranceData->totalUpfrontFees->value->toBe('800.00')

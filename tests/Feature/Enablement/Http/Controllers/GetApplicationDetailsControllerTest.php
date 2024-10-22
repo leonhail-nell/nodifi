@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enablement\Http\Controllers\GetApplicationDetailsController;
 use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Models\Application\Reference;
 
 use App\Nodifi\Enum\Values\Frequency;
@@ -119,6 +120,44 @@ describe(GetApplicationDetailsController::class, function () {
                 ->personDetails->idInformation->not->toBeEmpty()
                 ->personDetails->creditInformation->not->toBeEmpty()
                 ->personDetails->addressHistory->not->toBeEmpty()
+            );
+    });
+
+    it('handles a consumer nbs application', function () {
+        Passport::actingAs($this->actor);
+
+        $application = Application::factory()
+            ->consumerIndividualNbs()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+            ]);
+
+        getJson(route('api.v2.applications.enablement.application-details', [
+            'application' => $application->guid,
+        ]))->assertOk()
+            ->tap(fn ($response) => expect($response->json())
+                ->id->toBe($application->id)
+                ->applicants->toHaveCount(2)
+            );
+    });
+
+    it('does not show orphaned people', function () {
+        Passport::actingAs($this->actor);
+
+        $application = Application::factory()
+            ->consumerIndividualNbs()
+            ->create([
+                'owner_user_id' => $this->actor->id,
+            ]);
+
+        $application->people()->save(Person::factory()->applicant()->create());
+
+        getJson(route('api.v2.applications.enablement.application-details', [
+            'application' => $application->guid,
+        ]))->assertOk()
+            ->tap(fn ($response) => expect($response->json())
+                ->id->toBe($application->id)
+                ->applicants->toHaveCount(2)
             );
     });
 });

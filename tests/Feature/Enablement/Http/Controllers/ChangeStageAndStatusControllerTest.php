@@ -35,6 +35,30 @@ it('changes the stage and status of an application', function () {
     assertEquals((string) ApplicationStage::lost(), $application->stage);
 });
 
+it('fails if application is closed', function () {
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    $application->update([
+        'state' => (string) ApplicationStage::closedLost(),
+        'status' => (string) ApplicationStatus::closedLost(),
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::closedLost(),
+            'stage' => (string) ApplicationStage::lost(),
+        ]
+    )
+        ->assertForbidden();
+});
+
 it('validates the payload', function () {
     $application = Application::factory()->targetNone()->create([
         'owner_user_id' => ($actor = $this->resolveActor('user'))->id,

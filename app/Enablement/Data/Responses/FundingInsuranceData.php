@@ -44,13 +44,11 @@ class FundingInsuranceData extends Data
             ppsrFeeFinanced: $loan->ppsr_fee_financed,
             otherBankFees: Money::make($loan->actual_other_bank_fees),
             otherBankFeesFinanced: $loan->other_bank_fees_financed,
-            originationFee: $originationFee = Money::make($loan->actual_broker_fee),
+            originationFee: Money::make($loan->actual_broker_fee),
             originationFeeFinanced: $loan->origination_fee_financed,
             totalBankFees: $loan->total_bank_fees,
             totalFinancedFees: $loan->total_financed_fees,
-            totalUpfrontFees: $loan->total_bank_fees
-                ->add($originationFee)
-                ->minus($loan->total_financed_fees),
+            totalUpfrontFees: $loan->total_upfront_fees,
             lenderRebate: Money::make($loan->actual_lender_rebate),
             nafBeforeInsurance: $isUnsecured
                 ? null

@@ -61,7 +61,7 @@ class SaveBidPreference
         return $bid->refresh();
     }
 
-    public function savePrimaryPreferenceToLoan(
+    private function savePrimaryPreferenceToLoan(
         Loan $loan,
         ApplicationQuote $applicationQuote,
         Lender $lender,
@@ -89,7 +89,7 @@ class SaveBidPreference
         }
     }
 
-    public function saveSecondaryPreferenceToBid(
+    private function saveSecondaryPreferenceToBid(
         BidLender $bidLender,
         ApplicationQuote $applicationQuote,
         Lender $lender,

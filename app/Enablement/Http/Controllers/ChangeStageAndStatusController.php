@@ -13,6 +13,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\OpenApi\Attributes;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Gate;
 
 class ChangeStageAndStatusController extends Controller
 {
@@ -25,6 +26,8 @@ class ChangeStageAndStatusController extends Controller
         Application $application,
         StatusStage $changeStatusAndStage,
     ) {
+        Gate::denyIf($application->isClosed());
+
         $changeStatusAndStage(
             $application,
             ApplicationStatus::from($request->status),

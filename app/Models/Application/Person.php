@@ -50,6 +50,7 @@ use Illuminate\Support\Str;
  * @property-read \Carbon\CarbonInterval $total_employment_history
  * @property-read \Carbon\CarbonInterval $total_occupancy_duration
  * @property-read \App\Models\Application\Employment|null $current_employment
+ * @property-read \Illuminate\Support\Collection<\App\Models\Application\Income> $secondary_incomes
  * @property-read \App\Nodifi\Money\Money $total_monthly_income
  * @property-read string $display_name
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
@@ -710,6 +711,16 @@ class Person extends Model implements FamResource, Nameable
                 ->employments
                 ->filter->isCurrent()
                 ->first(),
+        );
+    }
+
+    protected function secondaryIncomes(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this
+                ->incomes
+                ->filter->isCurrent()
+                ->reject(fn (Income $income) => $income->id === $this->current_employment?->id),
         );
     }
 

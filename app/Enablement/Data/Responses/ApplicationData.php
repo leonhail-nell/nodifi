@@ -9,6 +9,7 @@ use App\ApplicationForms\References\Data\Responses\ReferenceData;
 use App\Data\Data;
 use App\Enablement\Data\Responses\Expenses\GeneralExpenseData;
 use App\Models\Application\Application;
+use App\Nodifi\Support\PartTree\PartTree;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -28,7 +29,10 @@ final class ApplicationData extends Data
     {
         return new self(
             id: $application->id,
-            applicants: $application->people->filter->isApplicant()->map(ApplicantData::fromPerson(...))->values()->all(),
+            applicants: PartTree::make($application)
+                ->people()
+                ->map(ApplicantData::fromPerson(...))
+                ->all(),
             generalExpenses: GeneralExpenseData::fromApplication($application),
             assetsLiabilities: IndexData::fromApplication($application),
             references: $application->references->map(ReferenceData::fromReference(...))->all(),

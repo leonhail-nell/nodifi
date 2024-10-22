@@ -288,7 +288,9 @@ export const EditLenderComparison = () => {
       <PageContent>
         <FormProvider {...methods}>
           <Stack spacing={2}>
-            <ApplicationQuotePreferencesAndPriorities applicationQuote={applicationQuote} />
+            {application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid && (
+              <ApplicationQuotePreferencesAndPriorities applicationQuote={applicationQuote} />
+            )}
 
             <Box paddingY={1} sx={{ borderTop: 1, borderBottom: 1, borderColor: 'divider' }}>
               <Stack direction="row" alignItems="center">

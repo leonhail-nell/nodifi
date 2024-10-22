@@ -29,6 +29,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $total_commissions
  * @property-read \App\Nodifi\Money\Money $total_bank_fees
  * @property-read \App\Nodifi\Money\Money $total_financed_fees
+ * @property-read \App\Nodifi\Money\Money $total_upfront_fees
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
@@ -464,6 +465,15 @@ class Loan extends Model
                 ->add(Money::make($this->actual_risk_fee))
                 ->add(Money::make($this->actual_ppsr_fee))
                 ->add(Money::make($this->actual_other_bank_fees))
+        );
+    }
+
+    protected function totalUpfrontFees(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->total_bank_fees
+                ->add(Money::make($this->actual_broker_fee))
+                ->minus($this->total_financed_fees)
         );
     }
 

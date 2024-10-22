@@ -21,20 +21,22 @@ class MonthlyIncomeData extends Data
         public Money $totalPrimaryIncome,
         public Money $totalSecondaryIncome,
     ) {
-        $this->totalIncome = Money::make($totalPrimaryIncome->plus($totalSecondaryIncome));
+        $this->totalIncome = $totalPrimaryIncome->add($totalSecondaryIncome);
     }
 
     public static function fromPerson(Person $person): self
     {
-        $currentIncome = ! is_null($current = $person->incomes->shift())
-        ? ServicingIncomeData::fromIncomeAndPerson($current, $person)
-        : null;
+        $primaryIncome = ! is_null($current = $person->current_employment)
+            ? ServicingIncomeData::fromIncomeAndPerson($current, $person)->monthlyAmount
+            : Money::make(0);
 
-        $secondaryIncomes = $person->incomes->filter->isCurrent()->values()->map(fn ($income) => ServicingIncomeData::fromIncomeAndPerson($income, $person));
+        $secondaryIncomes = $person
+            ->secondary_incomes
+            ->map(fn ($income) => ServicingIncomeData::fromIncomeAndPerson($income, $person));
 
         return new self(
             name: $person->display_name,
-            totalPrimaryIncome: Money::make(0)->add($currentIncome?->monthlyAmount ?: Money::make(0)),
+            totalPrimaryIncome: $primaryIncome,
             totalSecondaryIncome: Money::make(0)->add(...$secondaryIncomes->map->monthlyAmount),
         );
     }
