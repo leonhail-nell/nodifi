@@ -5,7 +5,7 @@ import {
   FieldWrapper,
   LayoutGrid,
 } from '@/components';
-import { DateFormat, EmploymentJobStatusOptions } from '@/constants';
+import { DateFormat, SelfEmployedEmploymentJobStatusOptions } from '@/constants';
 import { IndividualIncomeDetailsFormSchemaType, IndividualIncomeOverviewFormSchemaType } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Autocomplete, Stack, TextField } from '@mui/material';
@@ -77,9 +77,9 @@ export const AddSelfEmployedForm = ({ situation }: AddSelfEmployedFormProps) => 
                   onChange={(_, data) => {
                     onChange(data?.value ?? null);
                   }}
-                  value={EmploymentJobStatusOptions.find((o) => o.value === value) ?? null}
+                  value={SelfEmployedEmploymentJobStatusOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={EmploymentJobStatusOptions}
+                  options={SelfEmployedEmploymentJobStatusOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}

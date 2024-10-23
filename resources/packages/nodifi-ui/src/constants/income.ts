@@ -19,3 +19,18 @@ export const EmploymentJobStatusOptions = [
     label: t(NodifiEnumValuesEmploymentJobStatus.Contract, { ns: 'kinds' }),
   },
 ];
+
+export const SelfEmployedEmploymentJobStatusOptions = [
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader,
+    label: t(NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader, { ns: 'kinds' }),
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany,
+    label: t(NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany, { ns: 'kinds' }),
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.SelfEmployedOther,
+    label: t(NodifiEnumValuesEmploymentJobStatus.SelfEmployedOther, { ns: 'kinds' }),
+  },
+];
