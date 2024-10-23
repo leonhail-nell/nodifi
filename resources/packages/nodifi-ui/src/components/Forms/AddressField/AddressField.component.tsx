@@ -22,14 +22,14 @@ export const AddressField = ({
 
   const addressUpdate = useCallback(
     (addressDetails: App.Google.Data.AutocompleteAddress | undefined) => {
-      setValue(`${name}.streetNumber`, addressDetails?.streetNumber ?? '');
-      setValue(`${name}.streetName`, addressDetails?.streetName ?? '');
-      setValue(`${name}.streetType`, addressDetails?.streetType ?? '');
-      setValue(`${name}.suburb`, addressDetails?.suburb ?? '');
-      setValue(`${name}.postcode`, addressDetails?.postcode ?? '');
-      setValue(`${name}.state`, addressDetails?.state ?? '');
-      setValue(`${name}.fullAddress`, addressDetails?.fullAddress ?? '');
-      setValue(`${name}.placeId`, addressDetails?.id ?? '');
+      setValue(`${name}.streetNumber`, addressDetails?.streetNumber ?? '', { shouldDirty: true });
+      setValue(`${name}.streetName`, addressDetails?.streetName ?? '', { shouldDirty: true });
+      setValue(`${name}.streetType`, addressDetails?.streetType ?? '', { shouldDirty: true });
+      setValue(`${name}.suburb`, addressDetails?.suburb ?? '', { shouldDirty: true });
+      setValue(`${name}.postcode`, addressDetails?.postcode ?? '', { shouldDirty: true });
+      setValue(`${name}.state`, addressDetails?.state ?? '', { shouldDirty: true });
+      setValue(`${name}.fullAddress`, addressDetails?.fullAddress ?? '', { shouldDirty: true });
+      setValue(`${name}.placeId`, addressDetails?.id ?? '', { shouldDirty: true });
     },
     [setValue, name]
   );

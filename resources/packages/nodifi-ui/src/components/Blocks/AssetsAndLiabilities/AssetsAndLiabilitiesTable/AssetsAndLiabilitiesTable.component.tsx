@@ -12,6 +12,7 @@ import {
   TableHead,
   Typography,
 } from '@mui/material';
+import { isEmpty } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 
 type AssetsAndLiabilitiesTableProps = {
@@ -67,6 +68,19 @@ export const AssetsAndLiabilitiesTable = ({
     onClickRow(row.id, row.kind);
   };
 
+  const isAssetsAndLiabilitiesEmpty = useMemo(
+    () =>
+      isEmpty(assetsLiabilities?.property?.rows) &&
+      isEmpty(assetsLiabilities?.vehicles.rows) &&
+      isEmpty(assetsLiabilities?.cashInBank.rows) &&
+      isEmpty(assetsLiabilities?.otherInvestments.rows) &&
+      isEmpty(assetsLiabilities?.cardsAndCredit.rows) &&
+      isEmpty(assetsLiabilities?.otherLoans.rows) &&
+      isEmpty(assetsLiabilities?.otherLiabilities.rows) &&
+      isEmpty(assetsLiabilities?.homeContents.rows),
+    [assetsLiabilities]
+  );
+
   return (
     <Stack spacing={1} flex={1} marginTop={1}>
       <Stack spacing={1} direction={'row'} justifyContent={showHeaderTotals ? 'space-between' : 'flex-end'}>
@@ -96,45 +110,54 @@ export const AssetsAndLiabilitiesTable = ({
               )}
             </StyledTableRow>
           </TableHead>
+          {isAssetsAndLiabilitiesEmpty ? (
+            <TableBody>
+              <StyledTableRow noCursor>
+                <TableCell colSpan={6}>No Assets & Liabilities Found</TableCell>
+              </StyledTableRow>
+            </TableBody>
+          ) : (
+            <>
+              <TableBody>
+                {sections.map(
+                  (section) =>
+                    section.data?.rows &&
+                    section.data?.rows?.length > 0 && (
+                      <AssetsAndLiabilitiesTableCategory
+                        key={section.name}
+                        name={section.name}
+                        columns={AssetsAndLiabilitiesTableColumnConfig}
+                        data={section.data}
+                        showOwners={showOwners}
+                        expanded={expanded.includes(section.name)}
+                        onClick={() => toggleExpanded(section.name)}
+                        onClickRow={handleClickRow}
+                      />
+                    )
+                )}
+              </TableBody>
 
-          <TableBody>
-            {sections.map(
-              (section) =>
-                section.data?.rows &&
-                section.data?.rows?.length > 0 && (
-                  <AssetsAndLiabilitiesTableCategory
-                    key={section.name}
-                    name={section.name}
-                    columns={AssetsAndLiabilitiesTableColumnConfig}
-                    data={section.data}
-                    showOwners={showOwners}
-                    expanded={expanded.includes(section.name)}
-                    onClick={() => toggleExpanded(section.name)}
-                    onClickRow={handleClickRow}
-                  />
-                )
-            )}
-          </TableBody>
-
-          <TableFooter>
-            <StyledTableRow noCursor>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Details}>Total</TableCell>
-              {showOwners && <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owners}></TableCell>}
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.AssetValue}>
-                {assetsLiabilities?.totals.assetValue.currency}
-              </TableCell>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Borrowed}>
-                {assetsLiabilities?.totals.borrowed.currency}
-              </TableCell>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owing}>
-                {assetsLiabilities?.totals.owing.currency}
-              </TableCell>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Expenses}>
-                {assetsLiabilities?.totals.monthlyExpense.currency}
-              </TableCell>
-              <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Actions}></TableCell>
-            </StyledTableRow>
-          </TableFooter>
+              <TableFooter>
+                <StyledTableRow noCursor>
+                  <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Details}>Total</TableCell>
+                  {showOwners && <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owners}></TableCell>}
+                  <TableCell {...AssetsAndLiabilitiesTableColumnConfig.AssetValue}>
+                    {assetsLiabilities?.totals.assetValue.currency}
+                  </TableCell>
+                  <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Borrowed}>
+                    {assetsLiabilities?.totals.borrowed.currency}
+                  </TableCell>
+                  <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Owing}>
+                    {assetsLiabilities?.totals.owing.currency}
+                  </TableCell>
+                  <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Expenses}>
+                    {assetsLiabilities?.totals.monthlyExpense.currency}
+                  </TableCell>
+                  <TableCell {...AssetsAndLiabilitiesTableColumnConfig.Actions}></TableCell>
+                </StyledTableRow>
+              </TableFooter>
+            </>
+          )}
         </Table>
       </TableContainer>
     </Stack>

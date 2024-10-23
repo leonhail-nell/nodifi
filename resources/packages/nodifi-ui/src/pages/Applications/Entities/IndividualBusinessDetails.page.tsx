@@ -10,10 +10,11 @@ import {
   ScrollToSectionSidebar,
   SectionHeader,
 } from '@/components';
-import { useGetIndividualBusinessDetails } from '@/hooks';
+import { ApplicationTypePathname } from '@/constants';
+import { useApplication, useGetIndividualBusinessDetails } from '@/hooks';
 import { Stack } from '@mui/material';
-import { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const IndividualBusinessDetails = ({
   node,
@@ -21,9 +22,29 @@ export const IndividualBusinessDetails = ({
   node: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
 }) => {
   const { application } = useParams();
+  const { data: applicationData } = useApplication(application);
   const { data: individualBusinessData, isLoading } = useGetIndividualBusinessDetails(application, node.entity.id, {
     useErrorBoundary: true,
   });
+  const navigate = useNavigate();
+
+  const handleDetailsEdit = useCallback(() => {
+    return navigate(
+      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/details`
+    );
+  }, [applicationData?.applicationType, navigate, node.id]);
+
+  const handleFinancialsEdit = useCallback(() => {
+    return navigate(
+      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/income`
+    );
+  }, [navigate, applicationData?.applicationType, node.id]);
+
+  const handleAssetsLiabilitiesEdit = useCallback(() => {
+    return navigate(
+      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/assets-and-liabilities`
+    );
+  }, [navigate, applicationData?.applicationType, node.id]);
 
   const sections = useMemo(() => {
     return [
@@ -73,7 +94,7 @@ export const IndividualBusinessDetails = ({
 
             <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'hidden' }}>
               <Stack spacing={2} ref={(el) => (refs['details'] = el)}>
-                <SectionHeader title={'Details'} />
+                <SectionHeader title={'Details'} onEdit={handleDetailsEdit} />
 
                 <BusinessDetails
                   details={individualBusinessData!.businessDetails}
@@ -82,13 +103,13 @@ export const IndividualBusinessDetails = ({
               </Stack>
 
               <Stack spacing={2} ref={(el) => (refs['financials'] = el)}>
-                <SectionHeader title={'Financials'} />
+                <SectionHeader title={'Financials'} onEdit={handleFinancialsEdit} />
 
                 <BusinessFinancials income={individualBusinessData!.businessIncome} />
               </Stack>
 
               <Stack spacing={2} ref={(el) => (refs['assetsLiabilities'] = el)}>
-                <SectionHeader title={'Assets & Liabilities'} />
+                <SectionHeader title={'Assets & Liabilities'} onEdit={handleAssetsLiabilitiesEdit} />
 
                 <AssetsAndLiabilitiesTable
                   assetsLiabilities={individualBusinessData?.assetsLiabilities}

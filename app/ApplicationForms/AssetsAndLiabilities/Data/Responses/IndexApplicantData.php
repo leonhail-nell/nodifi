@@ -35,12 +35,16 @@ class IndexApplicantData extends Data
     public static function fromHousehold(
         Person $primaryPerson,
         ?Person $secondaryPerson,
-    ): self {
+    ): ?self {
+        if (is_null($secondaryPerson)) {
+            return null;
+        }
+
         $assets = $primaryPerson->assets
-            ->concat($secondaryPerson?->assets ?: []);
+            ->concat($secondaryPerson->assets);
 
         $liabilities = $primaryPerson->liabilities
-            ->concat($secondaryPerson?->liabilities ?: []);
+            ->concat($secondaryPerson->liabilities);
 
         return new self(
             name: 'Household',
