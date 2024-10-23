@@ -93,7 +93,7 @@ class TROGenerator
                 : $application->submitted_to_assister_date?->format('Y-m-d'),
             'Term__c' => $application->loan?->actual_term_months,
             'Total_Amount_Financed_ex_Brokerage__c' => $application->loan?->actual_total_amount_financed,
-            'Updated_at__c' => $application->updated_at?->format('Y-m-d'),
+            'Updated_at__c' => $application->updated_at?->toIso8601String(),
             'Frequency__c' => $application->loan?->actual_payment_frequency,
             'Deposit_Sum__c' => (float) $application->purchases->sum->cash_deposit,
             'Purchase_Price_Sum__c' => (float) $application->purchases->sum->purchase_price,

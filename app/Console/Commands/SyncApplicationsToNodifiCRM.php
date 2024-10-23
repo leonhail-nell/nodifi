@@ -18,7 +18,7 @@ class SyncApplicationsToNodifiCRM extends Command
      *
      * @var string
      */
-    protected $signature = 'app:nodificrm:sync {groupId?} {applicationId?}';
+    protected $signature = 'app:nodificrm:sync {groupId?} {applicationId?} {--csv}';
 
     private Client $salesforce;
 
@@ -34,6 +34,8 @@ class SyncApplicationsToNodifiCRM extends Command
         $this->salesforce = app('forrest.nodificrm');
         $this->troGenerator = new TROGenerator($this->salesforce);
 
+        $doCsv = $this->input->getOption('csv');
+
         $applications = match (true) {
             $this->input->hasArgument('groupId') => Application::where('group_id', $this->input->getArgument('groupId'))->get(),
             $this->input->hasArgument('applicationId') => Application::where('id', $this->input->getArgument('applicationId'))->get(),
@@ -44,21 +46,52 @@ class SyncApplicationsToNodifiCRM extends Command
 
         $bar = $this->output->createProgressBar($chunks->count());
 
-        foreach ($chunks as $chunk) {
-            $this->syncTro($chunk);
-            $this->syncOpportunity($chunk);
+        $troCsv = '';
+        $oppCsv = '';
+
+        foreach ($chunks as $index => $chunk) {
+            if ($doCsv) {
+                $oppCsv .= $this->arrayToCsv(
+                    $applications->map(fn ($a) => [
+                        'NodifiApplicationExternalID__c' => $a->id,
+                        ...OpportunityData::fromApplication($a)->toArray(),
+                    ]),
+                    addHeader: $index === 0
+                );
+
+                $troCsv .= $this->arrayToCsv(
+                    $applications->map(fn ($a) => [
+                        'Source_Application_ID__c' => $a->id,
+                        ...$this->troGenerator->fromApplication($a),
+                    ]),
+                    addHeader: $index === 0
+                );
+            } else {
+                $this->syncTro($chunk);
+                $this->syncOpportunity($chunk);
+            }
 
             $bar->advance();
+        }
+
+        if ($doCsv) {
+            file_put_contents('tro.csv', $troCsv);
+            file_put_contents('opp.csv', $oppCsv);
         }
 
         $bar->finish();
     }
 
-    public function arrayToCsv(Collection $records): string
+    public function arrayToCsv(Collection $records, bool $addHeader = true): string
     {
         $stream = fopen('php://temp', 'r+');
+        $header = array_keys($records->first());
 
         if ($stream) {
+            if ($addHeader) {
+                fputcsv($stream, $header);
+            }
+
             $records->each(fn ($r) => fputcsv($stream, $r));
             rewind($stream);
             $csv = stream_get_contents($stream);
@@ -76,7 +109,10 @@ class SyncApplicationsToNodifiCRM extends Command
     private function syncTro(Collection $applications): void
     {
         $csv = $this->arrayToCsv(
-            $applications->map(fn ($a) => $this->troGenerator->fromApplication($a))
+            $applications->map(fn ($a) => [
+                'Source_Application_ID__c' => $a->id,
+                ...$this->troGenerator->fromApplication($a),
+            ]),
         );
 
         $bulkJob = $this->salesforce->jobs('ingest', [
@@ -111,7 +147,10 @@ class SyncApplicationsToNodifiCRM extends Command
     private function syncOpportunity(Collection $applications): void
     {
         $csv = $this->arrayToCsv(
-            $applications->map(fn ($a) => OpportunityData::fromApplication($a)->toArray())
+            $applications->map(fn ($a) => [
+                'NodifiApplicationExternalID__c' => $a->id,
+                ...OpportunityData::fromApplication($a)->toArray(),
+            ])
         );
 
         $bulkJob = $this->salesforce->jobs('ingest', [
