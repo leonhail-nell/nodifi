@@ -29,26 +29,26 @@ class TokenObserver
 
     public function created(Token $token)
     {
-        // There are situations where we do not want to block token creation,
-        // such as when creating refresh tokens, or when using grant types
-        // that are not "password".
-        if (! $this->requiresTwoFactorCheck($token)) {
-            return;
-        }
-
         throw_if(
-            $this->shouldLogInWithMyCrm($token->user) && $this->usesNodifiCloudClient($token),
+            $this->requiresPlatformCheck($token) && $this->shouldLogInWithMyCrm($token->user) && $this->usesNodifiCloudClient($token),
             ValidationException::withMessages([
                 static::TWO_FACTOR_USER_ERROR_FIELD => __('auth.mycrm_login_required'),
             ])
         );
 
         throw_if(
-            $token->user && $this->shouldLogInWithAfx($token->user),
+            $this->requiresPlatformCheck($token) && $this->shouldLogInWithAfx($token->user) && $this->usesNodifiCloudClient($token),
             ValidationException::withMessages([
                 static::TWO_FACTOR_USER_ERROR_FIELD => __('auth.afx_login_required'),
             ])
         );
+
+        // There are situations where we do not want to block token creation,
+        // such as when creating refresh tokens, or when using grant types
+        // that are not "password".
+        if (! $this->requiresTwoFactorCheck($token)) {
+            return;
+        }
 
         if ($this->requiresTwoFactorConfirmation($token)) {
             $this->confirmTwoFactor->__invoke($token->user, $this->request->input('code'));
@@ -75,6 +75,16 @@ class TokenObserver
         );
 
         // Noop if two factor check passes.
+    }
+
+    public function requiresPlatformCheck(Token $token): bool
+    {
+        return (
+            $this->request->input('grant_type') === 'password'
+            || $this->request->input('grant_type') === 'refresh_token'
+        )
+            && $token->client?->password_client
+            && $token->user;
     }
 
     private function prepareTwoFactorSetupRequiredException(User $user): HttpResponseException

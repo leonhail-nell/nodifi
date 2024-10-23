@@ -17,16 +17,16 @@ trait ConfiguresTwoFactorAuthentication
         'nodifi-cloud',
     ];
 
-    protected function shouldLogInWithMyCrm(User $user): bool
+    protected function shouldLogInWithMyCrm(?User $user): bool
     {
         return config('features.enforce_2fa.enabled')
-            && $user->defaultGroup?->usesMyCrm() ?: false;
+            && $user?->defaultGroup?->usesMyCrm() ?: false;
     }
 
-    protected function shouldLogInWithAfx(User $user): bool
+    protected function shouldLogInWithAfx(?User $user): bool
     {
         return config('features.enforce_2fa.enabled')
-        && $user->defaultGroup?->usesAfx() ?: false;
+        && $user?->defaultGroup?->usesAfx() ?: false;
     }
 
     protected function shouldLogInWithNodifiCrm(User $user): bool

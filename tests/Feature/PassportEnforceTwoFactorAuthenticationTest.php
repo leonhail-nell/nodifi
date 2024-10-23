@@ -453,6 +453,119 @@ describe('Passport two factor authentication', function () {
         expect($user->refresh()->isTwoFactorConfirmed())->toBeTrue();
     });
 
+    it('can request a client credentials token for the nodifi-cloud client', function () {
+        User::factory()->withDefaultGroup([
+            'platform' => Platform::Afx->value,
+            'crm' => null,
+        ])
+            ->b2b()
+            ->create([
+                'username' => 'testing.2fa',
+                'active' => true,
+                'password' => Hash::make('secret'),
+            ]);
+
+        requestClientCredentials()
+            ->assertOk();
+    });
+
+    it('rejects an afx user from non-afx domains when requesting a access token', function () {
+        User::factory()->withDefaultGroup([
+            'platform' => Platform::Afx->value,
+            'crm' => null,
+        ])
+            ->b2b()
+            ->create([
+                'username' => 'testing.2fa',
+                'active' => true,
+                'password' => Hash::make('secret'),
+            ]);
+
+        requestToken()
+            ->assertBadRequest()
+            ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
+    });
+
+    it('rejects an afx user from non-afx domains when requesting a refresh token', function () {
+        $user = User::factory()->withDefaultGroup([
+            'platform' => Platform::Nodifi->value,
+            'crm' => null,
+        ])
+            ->b2b()
+            ->create([
+                'username' => 'testing.2fa',
+                'active' => true,
+                'password' => Hash::make('secret'),
+            ]);
+
+        enable2fa($user);
+
+        partialMock(TwoFactorAuthenticationProvider::class, function ($mock) {
+            $mock->shouldReceive('verify')->andReturn(true);
+        });
+
+        $client = createClient();
+        $refreshToken = requestToken(client: $client, code: 'foo')
+            ->assertOk()
+            ->json('refresh_token');
+
+        $user->defaultGroup()->update([
+            'platform' => Platform::Afx->value,
+        ]);
+        requestRefreshedToken($refreshToken, $client)
+            ->assertBadRequest()
+            ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
+    });
+
+    it('rejects a mycrm user from non-mycrm domains when requesting a access token', function () {
+        User::factory()->withDefaultGroup([
+            'platform' => Platform::Nodifi->value,
+            'crm' => Crm::MyCRM->value,
+        ])
+            ->b2b()
+            ->create([
+                'username' => 'testing.2fa',
+                'active' => true,
+                'password' => Hash::make('secret'),
+            ]);
+
+        requestToken()
+            ->assertBadRequest()
+            ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
+    });
+
+    it('rejects an mycrm user from non-mycrm domains when requesting a refresh token', function () {
+        $user = User::factory()->withDefaultGroup([
+            'platform' => Platform::Nodifi->value,
+            'crm' => null,
+        ])
+            ->b2b()
+            ->create([
+                'username' => 'testing.2fa',
+                'active' => true,
+                'password' => Hash::make('secret'),
+            ]);
+
+        enable2fa($user);
+
+        partialMock(TwoFactorAuthenticationProvider::class, function ($mock) {
+            $mock->shouldReceive('verify')->andReturn(true);
+        });
+
+        $client = createClient();
+        $refreshToken = requestToken(client: $client, code: 'foo')
+            ->assertOk()
+            ->json('refresh_token');
+
+        $user->defaultGroup()->update([
+            'crm' => Crm::MyCRM->value,
+        ]);
+
+        requestRefreshedToken($refreshToken, $client)
+            ->assertBadRequest()
+            ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
+    });
+
     function createClient(string $name = 'nodifi-cloud'): Client
     {
         return App::make(ClientRepository::class)->createPasswordGrantClient(null, $name, '');
@@ -513,6 +626,17 @@ describe('Passport two factor authentication', function () {
             'client_secret' => $client->secret,
             'refresh_token' => $token,
             'grant_type' => 'refresh_token',
+        ]);
+    }
+
+    function requestClientCredentials(?Client $client = null): TestResponse
+    {
+        $client ??= createClient();
+
+        return postJson(route('passport.token'), [
+            'client_id' => $client->id,
+            'client_secret' => $client->secret,
+            'grant_type' => 'client_credentials',
         ]);
     }
 });
