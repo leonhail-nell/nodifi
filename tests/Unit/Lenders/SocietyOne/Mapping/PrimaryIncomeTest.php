@@ -61,6 +61,51 @@ it('correctly sets income type', function (string $employmentJobStatus, string $
     expect($primaryIncome['type'])->toBe($expected);
 })->with('employmentJobStatusProvider');
 
+it('only maps current income as primary income', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+    $application->primaryApplicant()->incomes()->delete();
+
+    $application->primaryApplicant()->incomes()->save(
+        Income::factory()->currentPaygEmployment()->create([
+            'net_monthly_amount' => 15000.0,
+        ])
+    )->application()->associate($application)->save();
+
+    $application->primaryApplicant()->incomes()->save(
+        Income::factory()->secondarySuperannuation()->create()
+    )->application()->associate($application)->save();
+
+    $primaryIncome = PrimaryIncome::fromModel($application->refresh());
+
+    expect($primaryIncome->amount)->toEqual(Money::make(15000.0));
+});
+
+it('correctly gets primary income amount', function (
+    string $applicationType,
+    string $primaryApplicant,
+) {
+    $application = Application::factory()->{$applicationType}()->create();
+    $application->{$primaryApplicant}()->incomes()->delete();
+
+    $application->{$primaryApplicant}()->incomes()->save(
+        Income::factory()->currentPaygEmployment()->create([
+            'net_monthly_amount' => 15000.0,
+        ])
+    )->application()->associate($application)->save();
+
+    $application->{$primaryApplicant}()->incomes()->save(
+        Income::factory()->secondarySuperannuation()->create()
+    )->application()->associate($application)->save();
+
+    $primaryIncome = PrimaryIncome::fromModel($application->refresh());
+
+    expect($primaryIncome->amount)->toEqual(Money::make(15000.0));
+})->with([
+    'Consumer Individual - Primary Person' => ['consumerIndividual', 'primaryApplicant'],
+    'Sole Trader - Primary Person' => ['commercialIndividual', 'primaryApplicant'],
+    'Commercial - Primary Business' => ['commercialEntity', 'primaryBusiness'],
+]);
+
 dataset('employmentJobStatusProvider', function () {
     return [
         'Full-Time' => ['Full-Time', 'Full-time'],

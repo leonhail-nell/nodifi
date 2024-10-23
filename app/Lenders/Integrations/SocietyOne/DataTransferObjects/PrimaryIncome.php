@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\SocietyOne\DataTransferObjects;
 
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Frequency;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\IncomeType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
 
@@ -37,26 +37,24 @@ class PrimaryIncome extends SubmitApplicationRequest
 
     public static function fromModel(Application $application): self
     {
-        $primaryPerson = $application->getPrimaryPerson();
-        $primaryBusiness = $application->primaryBusiness();
-        $currentIncome = ProxyHelpers::getCurrentIncome($primaryPerson->incomes);
+        $primaryApplicant = self::getPrimaryApplicant($application);
+        $currentIncome = $primaryApplicant?->incomes?->first?->isCurrent();
 
         return new static([
-            'type' => IncomeType::fromNodifi($currentIncome->employment_job_status),
-            'name' => $currentIncome->employer_name ?? 'N/A',
-            'amount' => static::netMonthlyAmount($primaryPerson, $primaryBusiness),
+            'type' => IncomeType::fromNodifi($currentIncome?->employment_job_status),
+            'name' => $currentIncome?->employer_name ?? 'N/A',
+            'amount' => $currentIncome?->net_monthly_amount,
             'frequency' => Frequency::monthly(),
             'partnerIncome' => static::spouseGrossAnnualIncome($application),
         ]);
     }
 
-    private static function netMonthlyAmount(Person $primaryPerson, ?Business $primaryBusiness): Money
+    private static function getPrimaryApplicant(Application $application): Person|Business|null
     {
-        if ($primaryBusiness) {
-            return Money::make($primaryBusiness->incomes->reject->isPrevious()->sum('net_monthly_amount'));
-        }
-
-        return Money::make($primaryPerson->incomes->reject->isPrevious()->sum('net_monthly_amount'));
+        return match ($application->applicant_type) {
+            ApplicantType::business() => $application->primaryBusiness(),
+            default => $application->primaryApplicant()
+        };
     }
 
     private static function spouseGrossAnnualIncome(Application $application): int

@@ -14931,22 +14931,7 @@ parameters:
 			path: app/Lenders/Integrations/SocietyOne/DataTransferObjects/PrimaryIncome.php
 
 		-
-			message: "#^Cannot access property \\$incomes on App\\\\Models\\\\Application\\\\Person\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/SocietyOne/DataTransferObjects/PrimaryIncome.php
-
-		-
-			message: "#^Parameter \\#1 \\$primaryPerson of static method App\\\\Lenders\\\\Integrations\\\\SocietyOne\\\\DataTransferObjects\\\\PrimaryIncome\\:\\:netMonthlyAmount\\(\\) expects App\\\\Models\\\\Application\\\\Person, App\\\\Models\\\\Application\\\\Person\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/SocietyOne/DataTransferObjects/PrimaryIncome.php
-
-		-
 			message: "#^Unsafe call to private method App\\\\Lenders\\\\Integrations\\\\SocietyOne\\\\DataTransferObjects\\\\PrimaryIncome\\:\\:getNonBorrowerSpouse\\(\\) through static\\:\\:\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/SocietyOne/DataTransferObjects/PrimaryIncome.php
-
-		-
-			message: "#^Unsafe call to private method App\\\\Lenders\\\\Integrations\\\\SocietyOne\\\\DataTransferObjects\\\\PrimaryIncome\\:\\:netMonthlyAmount\\(\\) through static\\:\\:\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/SocietyOne/DataTransferObjects/PrimaryIncome.php
 
