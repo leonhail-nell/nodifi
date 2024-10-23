@@ -12,6 +12,7 @@ use Illuminate\Validation\Rules;
 use Laravel\Nova\Fields\Avatar;
 use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\ID;
@@ -118,6 +119,16 @@ class User extends Resource
             BelongsToMany::make('Roles'),
 
             BelongsToMany::make('Groups')->searchable(),
+
+            DateTime::make('Created At')
+                ->readonly()
+                ->onlyOnDetail()
+                ->filterable(),
+
+            DateTime::make('Updated At')
+                ->readonly()
+                ->onlyOnDetail()
+                ->filterable(),
         ];
     }
 

@@ -9,9 +9,11 @@ use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Models\Application as Models;
 use App\Models\Application\Lender;
+use App\Nova\Actions\Tenants\CreateDefaultAgreements;
 use App\Nova\Resource;
 use App\Rules\Abn;
 use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
@@ -115,6 +117,20 @@ class Group extends Resource
             ]),
 
             HasMany::make('Users'),
+
+            HasMany::make('ReferralHubAgreements', 'agreements', ReferralHubAgreement::class)
+                ->hideWhenCreating()
+                ->hideWhenUpdating(),
+
+            DateTime::make('Created At')
+                ->readonly()
+                ->onlyOnDetail()
+                ->filterable(),
+
+            DateTime::make('Updated At')
+                ->readonly()
+                ->onlyOnDetail()
+                ->filterable(),
         ];
     }
 
@@ -147,7 +163,9 @@ class Group extends Resource
      */
     public function actions(NovaRequest $request): array
     {
-        return [];
+        return [
+            resolve(CreateDefaultAgreements::class),
+        ];
     }
 
     private function getTopLenderByIndex($index): callable

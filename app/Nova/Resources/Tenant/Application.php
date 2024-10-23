@@ -12,7 +12,7 @@ use App\Nova\Resource;
 use App\Nova\User;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Code;
-use Laravel\Nova\Fields\Date;
+use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Select;
@@ -69,8 +69,8 @@ class Application extends Resource
             Text::make('External Reference', 'source_external_reference')->readonly(),
             Text::make('Lead Source', fn (ApplicationModel $a) => $a->lead?->form),
             Code::make('Lixi', fn (ApplicationModel $a) => json_encode(json_decode($a->lixiPayload()), JSON_PRETTY_PRINT))->showOnDetail(fn () => ! is_null($this->resource->lixiId()))->readonly()->json(),
-            Date::make('Created At')->readonly()->filterable(),
-            Date::make('Updated At')->readonly()->filterable(),
+            DateTime::make('Created At')->readonly()->filterable(),
+            DateTime::make('Updated At')->readonly()->filterable(),
             HasMany::make('Lender Submissions'),
         ];
     }

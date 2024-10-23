@@ -9,6 +9,7 @@ use App\Models\Application\ReferralHubAgreementFee;
 use App\Nova\Resource;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
 use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
+use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
@@ -43,6 +44,14 @@ class ReferralHubAgreement extends Resource
     public static $search = [
         'id',
     ];
+
+    /**
+     * Determine if the user can create new resources.
+     */
+    public static function authorizedToCreate(Request $request): bool
+    {
+        return false;
+    }
 
     /**
      * Get the fields displayed by the resource.
