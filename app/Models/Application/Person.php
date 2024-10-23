@@ -619,6 +619,14 @@ class Person extends Model implements FamResource, Nameable
         ]);
     }
 
+    public function isMarried(): bool
+    {
+        return in_array($this->marital_status, [
+            MaritalStatus::married()->value,
+            MaritalStatus::deFacto()->value,
+        ]);
+    }
+
     public function workPhone(): ?Attribute
     {
         return Attribute::make(

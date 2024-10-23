@@ -111,7 +111,7 @@
                     "income": []
                 },
                 "otherIncome": [],
-                "partnerTotalAnnualIncome": 0,
+                "partnerTotalAnnualIncome": 120000,
                 "personalLoans": [],
                 "rent": null,
                 "taxableIncome": {
@@ -306,14 +306,14 @@
                     "income": []
                 },
                 "otherIncome": [],
-                "partnerTotalAnnualIncome": 0,
+                "partnerTotalAnnualIncome": 120000,
                 "personalLoans": [],
                 "rent": null,
                 "taxableIncome": {
                     "income": [
                         {
-                            "incomeAmount": 119442,
-                            "netAmount": 119442,
+                            "incomeAmount": 10000,
+                            "netAmount": 10000,
                             "incomeDescription": "PAYG Employment",
                             "incomeFrequency": "monthly",
                             "isPartnerIncome": false

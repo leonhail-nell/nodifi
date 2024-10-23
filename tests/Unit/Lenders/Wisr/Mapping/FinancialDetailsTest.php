@@ -256,6 +256,35 @@ it('handles to be paid out personal loans details', function () {
     expect(count($details['personalLoans']))->toBe(2);
 });
 
+it('exclude partner total annual income when primary person is not married', function () {
+    ($person = $this->traveler->getApplication()->getPrimaryPerson())->update([
+        'marital_status' => 'Single',
+    ]);
+
+    $details = FinancialDetails::fromModel($person->refresh())->toArray();
+
+    expect(isset($details['partnerTotalAnnualIncome']))->toBeFalse();
+});
+
+it('maps partner total annual income when primary person is married', function () {
+    ($person = $this->traveler->getApplication()->getPrimaryPerson())->update([
+        'marital_status' => 'Married',
+    ]);
+
+    $this->traveler->getApplication()->secondaryPerson()->incomes->first()->update([
+        'net_monthly_amount' => 10000,
+        'overtime_pay_monthly_net' => 0,
+        'bonus_monthly_net' => 0,
+        'commission_monthly_net' => 0,
+        'work_allowance_net_monthly' => 0,
+    ]);
+
+    $details = FinancialDetails::fromModel($person->refresh())->toArray();
+
+    expect(isset($details['partnerTotalAnnualIncome']))->toBeTrue();
+    expect($details['partnerTotalAnnualIncome'])->toBe(120000);
+});
+
 dataset('nonMonthlyFrequencyProvider', function () {
     return [
         'Daily' => ['Daily', 1.00, 30.42],

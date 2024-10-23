@@ -857,6 +857,26 @@ it('checks if the person is secondary', function () {
     expect($primaryPerson->isSecondaryPerson())->toBeFalse();
 });
 
+it('checks if the person is married', function () {
+    $personMarried = Person::factory()->create([
+        'marital_status' => 'Married',
+    ]);
+    $personDeFacto = Person::factory()->create([
+        'marital_status' => 'DeFacto',
+    ]);
+    $personSingle = Person::factory()->create([
+        'marital_status' => 'Single',
+    ]);
+    $personWidowed = Person::factory()->create([
+        'marital_status' => 'Widowed',
+    ]);
+
+    expect($personMarried->isMarried())->toBeTrue();
+    expect($personDeFacto->isMarried())->toBeTrue();
+    expect($personSingle->isMarried())->toBeFalse();
+    expect($personWidowed->isMarried())->toBeFalse();
+});
+
 dataset('personTitleProvider', function () {
     yield 'Male - Unmarried' => [
         [

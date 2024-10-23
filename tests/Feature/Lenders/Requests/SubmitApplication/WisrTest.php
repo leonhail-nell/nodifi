@@ -31,6 +31,14 @@ it('builds request from application personal', function (): void {
         'first_name' => 'Platinum',
     ]);
 
+    $application->secondaryPerson()->incomes->first()->update([
+        'net_monthly_amount' => 10000,
+        'overtime_pay_monthly_net' => 0,
+        'bonus_monthly_net' => 0,
+        'commission_monthly_net' => 0,
+        'work_allowance_net_monthly' => 0,
+    ]);
+
     wisrRateEstimateRequestFromApplication($application);
     wisrApplicationRequestFromApplication($application);
 });
@@ -42,6 +50,14 @@ it('builds request from application asset', function (): void {
         'number_of_dependants' => 12,
     ]);
 
+    $application->secondaryPerson()->incomes->first()->update([
+        'net_monthly_amount' => 10000,
+        'overtime_pay_monthly_net' => 0,
+        'bonus_monthly_net' => 0,
+        'commission_monthly_net' => 0,
+        'work_allowance_net_monthly' => 0,
+    ]);
+
     wisrRateEstimateRequestFromApplication($application);
     wisrApplicationRequestFromApplication($application);
 });
@@ -50,6 +66,14 @@ it('builds request from application personal no business', function (): void {
     $application = Application::firstWhere('guid', WisrSeeder::APPLICATION_UNSECURED_WISR);
     $application->getPrimaryPerson()->update([
         'first_name' => 'Platinum',
+    ]);
+
+    $application->secondaryPerson()->incomes->first()->update([
+        'net_monthly_amount' => 10000,
+        'overtime_pay_monthly_net' => 0,
+        'bonus_monthly_net' => 0,
+        'commission_monthly_net' => 0,
+        'work_allowance_net_monthly' => 0,
     ]);
     $application->businesses()->delete();
 
@@ -61,6 +85,14 @@ it('builds request from application personal no primary business', function (): 
     $application = Application::firstWhere('guid', WisrSeeder::APPLICATION_UNSECURED_WISR);
     $application->getPrimaryPerson()->update([
         'first_name' => 'Platinum',
+    ]);
+
+    $application->secondaryPerson()->incomes->first()->update([
+        'net_monthly_amount' => 10000,
+        'overtime_pay_monthly_net' => 0,
+        'bonus_monthly_net' => 0,
+        'commission_monthly_net' => 0,
+        'work_allowance_net_monthly' => 0,
     ]);
     $application->primaryBusiness()->delete();
 
@@ -81,6 +113,14 @@ it('builds request from application personal no previous address', function (): 
         ->sortBy('start_date')
         ->firstWhere('occupancy_situation', '<>', 'Current')
         ->delete();
+
+    $application->secondaryPerson()->incomes->first()->update([
+        'net_monthly_amount' => 10000,
+        'overtime_pay_monthly_net' => 0,
+        'bonus_monthly_net' => 0,
+        'commission_monthly_net' => 0,
+        'work_allowance_net_monthly' => 0,
+    ]);
 
     wisrRateEstimateRequestFromApplication($application);
     wisrApplicationRequestFromApplication($application);

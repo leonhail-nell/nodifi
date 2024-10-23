@@ -15,7 +15,9 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applican
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class FinancialDetails extends DataTransferObject
@@ -63,7 +65,12 @@ final class FinancialDetails extends DataTransferObject
             ),
             'nonTaxableIncome' => NonTaxableIncome::fromModel($person),
             'otherIncome' => self::mapOtherIncome($person),
-            'partnerTotalAnnualIncome' => 0,
+            'partnerTotalAnnualIncome' => $person->isMarried()
+                ? $person->application?->people?->first?->isSpouse()?->total_monthly_income?->normaliseFrequency(
+                    current: Frequency::monthly(),
+                    new: Frequency::annual()
+                )
+                : 0,
             'personalLoans' => self::mapPersonalLoans($person),
             'rent' => $rentExpense ? Rent::fromModel($rentExpense) : null,
             'taxableIncome' => TaxableIncome::fromModel($person),
@@ -102,9 +109,11 @@ final class FinancialDetails extends DataTransferObject
 
     public function toArray(): array
     {
-        return array_merge(parent::toArray(), [
+        return collect(array_merge(parent::toArray(), [
             'partnerTotalAnnualIncome' => $this->partnerTotalAnnualIncome->toInteger(),
             'totalLiabilities' => $this->totalLiabilities->toInteger(),
-        ]);
+        ]))
+            ->when(empty($this->partnerTotalAnnualIncome?->toInteger()), fn (Collection $fields) => $fields->except('partnerTotalAnnualIncome'))
+            ->toArray();
     }
 }
