@@ -534,7 +534,7 @@ describe('Passport two factor authentication', function () {
             ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
     });
 
-    it('rejects an mycrm user from non-mycrm domains when requesting a refresh token', function () {
+    it('allows a mycrm user from non-mycrm domains when requesting a refresh token', function () {
         $user = User::factory()->withDefaultGroup([
             'platform' => Platform::Nodifi->value,
             'crm' => null,
@@ -562,8 +562,11 @@ describe('Passport two factor authentication', function () {
         ]);
 
         requestRefreshedToken($refreshToken, $client)
-            ->assertBadRequest()
-            ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
+            ->assertOk()
+            ->assertJsonStructure([
+                'access_token',
+                'refresh_token',
+            ]);
     });
 
     function createClient(string $name = 'nodifi-cloud'): Client

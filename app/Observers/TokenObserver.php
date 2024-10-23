@@ -30,13 +30,6 @@ class TokenObserver
     public function created(Token $token)
     {
         throw_if(
-            $this->requiresPlatformCheck($token) && $this->shouldLogInWithMyCrm($token->user) && $this->usesNodifiCloudClient($token),
-            ValidationException::withMessages([
-                static::TWO_FACTOR_USER_ERROR_FIELD => __('auth.mycrm_login_required'),
-            ])
-        );
-
-        throw_if(
             $this->requiresPlatformCheck($token) && $this->shouldLogInWithAfx($token->user) && $this->usesNodifiCloudClient($token),
             ValidationException::withMessages([
                 static::TWO_FACTOR_USER_ERROR_FIELD => __('auth.afx_login_required'),
@@ -49,6 +42,13 @@ class TokenObserver
         if (! $this->requiresTwoFactorCheck($token)) {
             return;
         }
+
+        throw_if(
+            $this->requiresPlatformCheck($token) && $this->shouldLogInWithMyCrm($token->user) && $this->usesNodifiCloudClient($token),
+            ValidationException::withMessages([
+                static::TWO_FACTOR_USER_ERROR_FIELD => __('auth.mycrm_login_required'),
+            ])
+        );
 
         if ($this->requiresTwoFactorConfirmation($token)) {
             $this->confirmTwoFactor->__invoke($token->user, $this->request->input('code'));
