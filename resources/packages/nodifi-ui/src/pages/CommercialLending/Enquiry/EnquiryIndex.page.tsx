@@ -25,10 +25,7 @@ export const EnquiryIndex = () => {
   const { addNotification } = useNotifications();
 
   const { data: enquiry, isSuccess: isEnquirySuccess, isLoading: isEnquiryLoading } = useEnquiry(application);
-  const updateEnquiry = useUpdateEnquiry({
-    onSuccess: () => navigate('../discovery'),
-    onError: () => addNotification({ title: 'Failed to update enquiry', severity: 'error' }),
-  });
+  const updateEnquiry = useUpdateEnquiry();
 
   const methods = useForm<EnquiryFormSchemaType, EnquiryFormSchemaType>({
     resolver: zodResolver(enquirySchema),
@@ -59,8 +56,16 @@ export const EnquiryIndex = () => {
   const [open] = useModal(Modal.ExistingEntitiesDrawer);
 
   const handleNext = useCallback(() => {
-    handleSubmit((enquiry: EnquiryFormSchemaType) => updateEnquiry.mutate({ application, data: enquiry }))();
-  }, [handleSubmit, updateEnquiry, application]);
+    handleSubmit((enquiry: EnquiryFormSchemaType) =>
+      updateEnquiry.mutate(
+        { application, data: enquiry },
+        {
+          onSuccess: () => navigate('../discovery'),
+          onError: () => addNotification({ title: 'Failed to update enquiry', severity: 'error' }),
+        }
+      )
+    )();
+  }, [handleSubmit, updateEnquiry, application, navigate, addNotification]);
 
   const onNavigate = useCallback(() => {
     handleSubmit((enquiry: EnquiryFormSchemaType) => updateEnquiry.mutate({ application, data: enquiry }))();
