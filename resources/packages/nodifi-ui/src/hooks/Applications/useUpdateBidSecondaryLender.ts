@@ -1,10 +1,10 @@
 import { useHttpClientContext } from '@/providers';
-import { EditBidSecondaryLenderFormSchema } from '@/schemas';
+import { EditBidSecondaryLenderFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type UseUpdateBidSecondaryLenderRequest = {
   application?: string;
-  data: EditBidSecondaryLenderFormSchema;
+  data: EditBidSecondaryLenderFormSchemaType;
 };
 
 export const useUpdateBidSecondaryLender = () => {
@@ -15,7 +15,7 @@ export const useUpdateBidSecondaryLender = () => {
     mutationFn: ({ application, data }: UseUpdateBidSecondaryLenderRequest) =>
       client.patch(`applications/${application}/enablement/bid/secondary-lender`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['useGetBidSecondaryLender', application]);
+      queryClient.invalidateQueries(['applications', application]);
     },
   });
 };

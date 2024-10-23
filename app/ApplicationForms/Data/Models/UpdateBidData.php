@@ -67,6 +67,7 @@ class UpdateBidData extends Data
             'tmd_client_recommendation_reason_other' => $request->boolean('meetsTargetMarketDetermination')
                 ? null
                 : $request->input('whyCustomerDoesNotMeetTargetMarket'),
+            'alternative_summary' => $request->input('secondaryLenderReason'),
         ]);
     }
 

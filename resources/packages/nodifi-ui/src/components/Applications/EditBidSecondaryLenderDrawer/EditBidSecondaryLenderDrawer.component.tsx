@@ -2,7 +2,7 @@ import { BaseDrawer, CurrencyField, FieldWrapper, LayoutGrid, PercentageField } 
 import { Modal, PaymentTermOptions, termOptions } from '@/constants';
 import { useGetBidSecondaryLender, useLenders, useModal, useUpdateBidSecondaryLender } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { EditBidSecondaryLenderFormSchema, editBidSecondaryLenderFormSchema } from '@/schemas';
+import { EditBidSecondaryLenderFormSchemaType, editBidSecondaryLenderFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -21,7 +21,7 @@ export const EditBidSecondaryLenderDrawer = () => {
     formState: { errors },
     handleSubmit,
     reset,
-  } = useForm<EditBidSecondaryLenderFormSchema>({
+  } = useForm<EditBidSecondaryLenderFormSchemaType>({
     resolver: zodResolver(editBidSecondaryLenderFormSchema),
     mode: 'onBlur',
     defaultValues: {

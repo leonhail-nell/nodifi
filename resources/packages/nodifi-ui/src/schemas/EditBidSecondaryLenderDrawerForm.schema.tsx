@@ -16,4 +16,4 @@ export const editBidSecondaryLenderFormSchema = z.object({
   ppsrFee: z.string(),
 });
 
-export type EditBidSecondaryLenderFormSchema = z.infer<typeof editBidSecondaryLenderFormSchema>;
+export type EditBidSecondaryLenderFormSchemaType = z.infer<typeof editBidSecondaryLenderFormSchema>;

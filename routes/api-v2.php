@@ -367,6 +367,7 @@ Route::middleware([
                 });
 
                 Route::prefix('bid')->name('bid.')->group(function () {
+                    Route::get('/', Enablement\Bid\GetBidDetailsController::class)->name('index');
                     Route::patch('/', Enablement\Bid\UpdateBidDetailsController::class)->name('update');
                     Route::get('/secondary-lender', Enablement\Bid\GetSecondaryLenderController::class)->name('secondary-lender.index');
                     Route::patch('/secondary-lender', Enablement\Bid\UpdateSecondaryLenderController::class)->name('secondary-lender.update');

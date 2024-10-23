@@ -101,9 +101,9 @@ describe(UpdateBidDetailsController::class, function () {
                 'customerStatedNeedsAndObjectives' => 'Some objectives',
                 'customerPersonalCircumstances' => 'A personal circumstance',
                 'otherRationaleOrComments' => 'Some other comments',
-                'meetsTargetMarketDetermination' => true,
-                'recommendationReason' => 'Other',
-                'whyCustomerDoesNotMeetTargetMarket' => '',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'Other',
+                'secondaryLenderReason' => 'secondary lender reason',
             ]
         )
             ->assertNoContent();
@@ -115,9 +115,9 @@ describe(UpdateBidDetailsController::class, function () {
             'recommendation_needs_objectives' => 'Some objectives',
             'recommendation_circumstances' => 'A personal circumstance',
             'recommendation_other' => 'Some other comments',
-            'tmd_client_fit' => 'Yes',
-            'tmd_client_recommendation_reason' => 'Other',
-            'tmd_client_recommendation_reason_other' => null,
+            'tmd_client_fit' => 'No',
+            'tmd_client_recommendation_reason_other' => 'Other',
+            'alternative_summary' => 'secondary lender reason',
         ]);
         assertDatabaseCount('bids', 1);
     });

@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Requests\Bid;
 
-use App\Enablement\Quotes\Enums\ClientRecommendationReason;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class UpdateBidDetailsRequest extends FormRequest
 {
@@ -37,11 +35,11 @@ class UpdateBidDetailsRequest extends FormRequest
                 'nullable',
                 'boolean',
             ],
-            'recommendationReason' => [
-                'nullable',
-                Rule::enum(ClientRecommendationReason::class),
-            ],
             'whyCustomerDoesNotMeetTargetMarket' => [
+                'nullable',
+                'string',
+            ],
+            'secondaryLenderReason' => [
                 'nullable',
                 'string',
             ],

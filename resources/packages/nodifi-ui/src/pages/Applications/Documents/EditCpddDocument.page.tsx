@@ -1,6 +1,7 @@
 import {
   CpddDocumentEditorForm,
   EditLoanDetailsDrawer,
+  LoanSummaryPanel,
   NavigationBack,
   PageContainer,
   PageContent,
@@ -8,7 +9,6 @@ import {
   PageTitle,
   StyledCard,
 } from '@/components';
-import { LoanSummaryPanel } from '@/components/Applications/LoanSummaryPanel';
 import { Modal } from '@/constants';
 import { useDownloadCpdd, useGetCpddDetails, useModal, useUpdateCpddDetails } from '@/hooks';
 import { useNotifications } from '@/providers';

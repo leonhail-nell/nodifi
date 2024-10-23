@@ -2,58 +2,64 @@ import { FieldWrapper, ToggleButtonField } from '@/components/Forms';
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components/common';
 import { BidDocumentEditorFormSchemaType } from '@/schemas';
 import { InfoOutlined } from '@mui/icons-material';
-import {
-  Alert,
-  AlertTitle,
-  MenuItem,
-  Select,
-  Stack,
-  TextField,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from '@mui/material';
-import { isNull } from 'lodash';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Alert, AlertTitle, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { useFormContext } from 'react-hook-form';
 
 type BidDocumentEditorFormProps = {
-  hasPrimaryLender?: boolean;
-  hasSecondaryLender?: boolean;
+  primaryLender?: App.Enablement.Data.Responses.LenderDetailsData;
+  secondaryLender?: App.Enablement.Data.Responses.BidSecondaryLenderData;
+  priorities?: string;
+  loanAmount?: string;
+  term?: string | null;
+  payment?: string;
+  paymentFrequency?: string | null;
+  preferredLender?: string;
 };
 
-// TODO: Props for the mapping of the data
-export const BidDocumentEditorForm = ({ hasPrimaryLender, hasSecondaryLender }: BidDocumentEditorFormProps) => {
+export const BidDocumentEditorForm = ({
+  primaryLender,
+  secondaryLender,
+  loanAmount,
+  priorities,
+  term,
+  payment,
+  paymentFrequency,
+  preferredLender,
+}: BidDocumentEditorFormProps) => {
   const {
     register,
     control,
+    watch,
     formState: { errors },
   } = useFormContext<BidDocumentEditorFormSchemaType>();
+
+  const meetsTargetMarketDetermination = watch('meetsTargetMarketDetermination');
 
   return (
     <Stack spacing={2}>
       <Typography variant={'h5'}>Client Preferences and Priorities</Typography>
 
       <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-        <KeyValue keyText={'Loan Amount'} valueText={'$ 100,000'} />
-        <KeyValue keyText={'Term'} valueText={'$ 100,000'} />
-        <KeyValue keyText={'Payment'} valueText={'$ 500'} />
-        <KeyValue keyText={'Payment Frequency'} valueText={'Week'} />
-        <KeyValue keyText={'Preferred Lender'} valueText={'ANZ'} />
+        <KeyValue keyText={'Loan Amount'} valueText={loanAmount ?? '-'} />
+
+        <KeyValue keyText={'Term'} valueText={term ?? '-'} />
+
+        <KeyValue keyText={'Payment'} valueText={payment ?? '-'} />
+
+        <KeyValue keyText={'Payment Frequency'} valueText={paymentFrequency ?? '-'} />
+
+        <KeyValue keyText={'Preferred Lender'} valueText={preferredLender ?? '-'} />
+
         <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <KeyValue
-            keyText={'Priorities'}
-            valueText={
-              'Lowest Repayments, Low Early Payout Fees, Maximum Pre-Approval Limit, Fast Settlement, Loan flexibility'
-            }
-          />
+          <KeyValue keyText={'Priorities'} valueText={priorities ?? '-'} />
         </LayoutGridItem>
       </LayoutGrid>
 
       <Stack spacing={1}>
         <Stack>
-          {hasPrimaryLender && (
+          {primaryLender?.lender && (
             <Typography variant={'h6'} color={'text.secondary'}>
-              Pepper Money
+              {primaryLender.lender.name}
             </Typography>
           )}
 
@@ -61,169 +67,104 @@ export const BidDocumentEditorForm = ({ hasPrimaryLender, hasSecondaryLender }: 
           <Typography>Please provide the rationale for why this is the primary recommendation.</Typography>
         </Stack>
 
-        {hasPrimaryLender ? (
-          <LayoutGrid columnSpacing={3} rowSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
-            <FieldWrapper
-              fieldId={'cost'}
-              label={'Cost'}
-              error={!!errors?.bidDocumentEditorForm?.cost}
-              errorMessage={errors?.bidDocumentEditorForm?.cost?.message}
-              renderField={(error, id) => (
-                <TextField id={id} rows={4} multiline {...register('bidDocumentEditorForm.cost')} error={error} />
-              )}
-            />
-            <FieldWrapper
-              fieldId={'customerStatedPriorities'}
-              label={'Customer Stated Priorities'}
-              error={!!errors?.bidDocumentEditorForm?.customerStatedPriorities}
-              errorMessage={errors?.bidDocumentEditorForm?.customerStatedPriorities?.message}
-              renderField={(error, id) => (
-                <TextField
-                  id={id}
-                  rows={4}
-                  multiline
-                  {...register('bidDocumentEditorForm.customerStatedPriorities')}
-                  error={error}
+        <LayoutGrid columnSpacing={3} rowSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+          <FieldWrapper
+            fieldId={'cost'}
+            label={'Cost'}
+            error={!!errors?.cost}
+            errorMessage={errors?.cost?.message}
+            renderField={(error, id) => <TextField id={id} rows={4} multiline {...register('cost')} error={error} />}
+          />
+
+          <FieldWrapper
+            fieldId={'customerStatedPriorities'}
+            label={'Customer Stated Priorities'}
+            error={!!errors?.customerStatedPriorities}
+            errorMessage={errors?.customerStatedPriorities?.message}
+            renderField={(error, id) => (
+              <TextField id={id} rows={4} multiline {...register('customerStatedPriorities')} error={error} />
+            )}
+          />
+
+          <FieldWrapper
+            fieldId={'customerStatedNeedsAndObjectives'}
+            label={'Customer Stated Needs And Objectives'}
+            error={!!errors?.customerStatedNeedsAndObjectives}
+            errorMessage={errors?.customerStatedNeedsAndObjectives?.message}
+            renderField={(error, id) => (
+              <TextField id={id} rows={4} multiline {...register('customerStatedNeedsAndObjectives')} error={error} />
+            )}
+          />
+
+          <FieldWrapper
+            fieldId={'customerPersonalCircumstances'}
+            label={'Customer Personal Circumstances'}
+            error={!!errors?.customerPersonalCircumstances}
+            errorMessage={errors?.customerPersonalCircumstances?.message}
+            renderField={(error, id) => (
+              <TextField id={id} rows={4} multiline {...register('customerPersonalCircumstances')} error={error} />
+            )}
+          />
+
+          <FieldWrapper
+            fieldId={'otherRationaleOrComments'}
+            label={'Other Rational or Comments'}
+            error={!!errors?.otherRationaleOrComments}
+            errorMessage={errors?.otherRationaleOrComments?.message}
+            renderField={(error, id) => (
+              <TextField id={id} rows={4} multiline {...register('otherRationaleOrComments')} error={error} />
+            )}
+          />
+
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+              <Typography>
+                Does the client fit the <b>Target Market Determination</b> for the product?
+              </Typography>
+
+              <Stack width={260}>
+                <FieldWrapper
+                  fieldId="meetsTargetMarketDetermination"
+                  error={!!errors?.meetsTargetMarketDetermination}
+                  errorMessage={errors?.meetsTargetMarketDetermination?.message}
+                  renderField={(_, id) => (
+                    <ToggleButtonField clearable control={control} name={'meetsTargetMarketDetermination'} id={id}>
+                      <ToggleButton value={true}>Yes</ToggleButton>
+                      <ToggleButton value={false}>No</ToggleButton>
+                    </ToggleButtonField>
+                  )}
                 />
-              )}
-            />
-            <FieldWrapper
-              fieldId={'customerStatedNeedsAndObjectives'}
-              label={'Customer Stated Needs And Objectives'}
-              error={!!errors?.bidDocumentEditorForm?.customerStatedNeedsAndObjectives}
-              errorMessage={errors?.bidDocumentEditorForm?.customerStatedNeedsAndObjectives?.message}
-              renderField={(error, id) => (
-                <TextField
-                  id={id}
-                  rows={4}
-                  multiline
-                  {...register('bidDocumentEditorForm.customerStatedNeedsAndObjectives')}
-                  error={error}
-                />
-              )}
-            />
-            <FieldWrapper
-              fieldId={'customerPersonalCircumstances'}
-              label={'Customer Personal Circumstances'}
-              error={!!errors?.bidDocumentEditorForm?.customerPersonalCircumstances}
-              errorMessage={errors?.bidDocumentEditorForm?.customerPersonalCircumstances?.message}
-              renderField={(error, id) => (
-                <TextField
-                  id={id}
-                  rows={4}
-                  multiline
-                  {...register('bidDocumentEditorForm.customerPersonalCircumstances')}
-                  error={error}
-                />
-              )}
-            />
-            <FieldWrapper
-              fieldId={'otherRationalOrComments'}
-              label={'Other Rational or Comments'}
-              error={!!errors?.bidDocumentEditorForm?.otherRationalOrComments}
-              errorMessage={errors?.bidDocumentEditorForm?.otherRationalOrComments?.message}
-              renderField={(error, id) => (
-                <TextField
-                  id={id}
-                  rows={4}
-                  multiline
-                  {...register('bidDocumentEditorForm.otherRationalOrComments')}
-                  error={error}
-                />
-              )}
-            />
-            <LayoutGridItem breakPoints={{ xs: 12 }}>
-              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-                <Typography>
-                  Does the client fit the <b>Target Market Determination</b> for the product?
-                </Typography>
-                <Stack width={260}>
-                  <FieldWrapper
-                    fieldId="isClientFit"
-                    label={'Invoice Type'}
-                    error={!!errors?.bidDocumentEditorForm?.isClientFit}
-                    errorMessage={errors?.bidDocumentEditorForm?.isClientFit?.message}
-                    renderField={(_, id) => (
-                      <ToggleButtonField exclusive control={control} name={'bidDocumentEditorForm.isClientFit'} id={id}>
-                        <Controller
-                          control={control}
-                          name="bidDocumentEditorForm.isClientFit"
-                          render={({ field: { onChange, value, ...field } }) => (
-                            <ToggleButtonGroup
-                              {...field}
-                              value={value}
-                              onChange={(_, data) => (isNull(data) ? undefined : onChange(data))}
-                              fullWidth
-                              exclusive
-                            >
-                              <ToggleButton value={true}>Yes</ToggleButton>
-                              <ToggleButton value={false}>No</ToggleButton>
-                            </ToggleButtonGroup>
-                          )}
-                        />
-                      </ToggleButtonField>
-                    )}
-                  />
-                </Stack>
               </Stack>
-            </LayoutGridItem>
+            </Stack>
+          </LayoutGridItem>
+
+          {meetsTargetMarketDetermination === false && (
             <LayoutGridItem breakPoints={{ xs: 12 }}>
               <FieldWrapper
-                fieldId={`recommendationForTheProductToTheClient`}
-                error={!!errors?.bidDocumentEditorForm?.recommendationForTheProductToTheClient}
-                errorMessage={errors?.bidDocumentEditorForm?.recommendationForTheProductToTheClient?.message}
-                disableHelperText
-                renderField={(error) => (
-                  <Controller
-                    control={control}
-                    name={`bidDocumentEditorForm.recommendationForTheProductToTheClient`}
-                    render={({ field: { ref, onChange, ...field } }) => (
-                      <Select
-                        inputRef={ref}
-                        error={error}
-                        {...field}
-                        onChange={(e) => {
-                          onChange(e.target.value);
-                        }}
-                      >
-                        {[
-                          'The product is in the best interests of the client',
-                          'The client specifically requested this product',
-                          'Other',
-                        ].map((value, index) => (
-                          <MenuItem key={index} value={value}>
-                            {value}
-                          </MenuItem>
-                        ))}
-                      </Select>
-                    )}
-                  />
-                )}
-              />
-            </LayoutGridItem>
-            <LayoutGridItem breakPoints={{ xs: 12 }}>
-              <FieldWrapper
-                fieldId={'clientReasonToMeetTheTargetMarket'}
+                fieldId={'whyCustomerDoesNotMeetTargetMarket'}
                 label={'Please outline how the customer does not meet the Target Market?'}
-                error={!!errors?.bidDocumentEditorForm?.clientReasonToMeetTheTargetMarket}
-                errorMessage={errors?.bidDocumentEditorForm?.clientReasonToMeetTheTargetMarket?.message}
+                error={!!errors?.whyCustomerDoesNotMeetTargetMarket}
+                errorMessage={errors?.whyCustomerDoesNotMeetTargetMarket?.message}
                 renderField={(error, id) => (
                   <TextField
                     id={id}
                     rows={4}
                     multiline
-                    {...register('bidDocumentEditorForm.clientReasonToMeetTheTargetMarket')}
+                    {...register('whyCustomerDoesNotMeetTargetMarket')}
                     error={error}
                   />
                 )}
               />
             </LayoutGridItem>
-          </LayoutGrid>
-        ) : (
+          )}
+        </LayoutGrid>
+
+        {!primaryLender?.lender && (
           <Alert severity="error">
             <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
               No primary lender set.
             </AlertTitle>
+
             <Typography variant="body2">
               Please set a lender from either a loan calculator or lender comparison quote.
             </Typography>
@@ -232,6 +173,7 @@ export const BidDocumentEditorForm = ({ hasPrimaryLender, hasSecondaryLender }: 
 
         <Stack direction={'row'} spacing={1}>
           <InfoOutlined fontSize={'small'} />
+
           <Typography variant={'small'}>
             <b>Please note:</b> Under broker Design and Distribution Obligations (RG 274) please ensure that you
             carefully consider your client and the product target market when answering this question. If you indicate
@@ -243,9 +185,9 @@ export const BidDocumentEditorForm = ({ hasPrimaryLender, hasSecondaryLender }: 
 
       <Stack spacing={1}>
         <Stack>
-          {hasSecondaryLender && (
+          {secondaryLender?.lender && (
             <Typography variant={'h6'} color={'text.secondary'}>
-              Plenti
+              {secondaryLender?.lender?.name}
             </Typography>
           )}
 
@@ -253,29 +195,24 @@ export const BidDocumentEditorForm = ({ hasPrimaryLender, hasSecondaryLender }: 
           <Typography>Please provide the rationale for why this is the secondary recommendation.</Typography>
         </Stack>
 
-        {hasSecondaryLender ? (
-          <LayoutGrid breakPoints={{ xs: 12, sm: 6 }}>
-            <FieldWrapper
-              fieldId={'recommendationReason'}
-              label={'Why this is the secondary option.'}
-              error={!!errors?.bidDocumentEditorForm?.secondaryLenderReason}
-              errorMessage={errors?.bidDocumentEditorForm?.secondaryLenderReason?.message}
-              renderField={(error, id) => (
-                <TextField
-                  id={id}
-                  rows={4}
-                  multiline
-                  {...register('bidDocumentEditorForm.secondaryLenderReason')}
-                  error={error}
-                />
-              )}
-            />
-          </LayoutGrid>
-        ) : (
+        <LayoutGrid breakPoints={{ xs: 12, sm: 6 }}>
+          <FieldWrapper
+            fieldId={'secondaryLenderReason'}
+            label={'Why this is the secondary option.'}
+            error={!!errors?.secondaryLenderReason}
+            errorMessage={errors?.secondaryLenderReason?.message}
+            renderField={(error, id) => (
+              <TextField id={id} rows={4} multiline {...register('secondaryLenderReason')} error={error} />
+            )}
+          />
+        </LayoutGrid>
+
+        {!secondaryLender?.lender && (
           <Alert severity="error">
             <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
               No secondary lender set.
             </AlertTitle>
+
             <Typography variant="body2">
               Please set a lender from either a loan calculator or lender comparison quote.
             </Typography>

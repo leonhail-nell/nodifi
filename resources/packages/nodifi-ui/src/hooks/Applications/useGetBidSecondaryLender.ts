@@ -1,10 +1,10 @@
 import { useHttpClientContext } from '@/providers';
-import { EditBidSecondaryLenderFormSchema } from '@/schemas';
+import { EditBidSecondaryLenderFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (
   data: App.Enablement.Data.Responses.BidSecondaryLenderData
-): EditBidSecondaryLenderFormSchema => {
+): EditBidSecondaryLenderFormSchemaType => {
   return {
     lender: data?.lender?.id.toString() || null,
     loanTerm: data?.loanTerm ? String(data.loanTerm) : null,
