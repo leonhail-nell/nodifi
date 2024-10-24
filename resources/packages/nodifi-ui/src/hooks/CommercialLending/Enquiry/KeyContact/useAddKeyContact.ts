@@ -35,7 +35,7 @@ export const useAddKeyContact = () => {
         request.data
       ),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'enquiry'] });
     },
   });
 };

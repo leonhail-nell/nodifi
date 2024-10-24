@@ -1,45 +1,49 @@
-import { Enquiry } from '@/features/ApplicationFlow/Enquiry/Enquiry.component';
 import { BaseProvider } from '@/providers/BaseProvider';
-import { CommercialEntityDataFactory } from '@/utils/Factories';
+import { applicationRoutes } from '@/routes';
+import { NodifiEnumValuesApplicationType } from '@/types/enums';
+import { ApplicationDataFactory, CommercialEntityDataFactory } from '@/utils/Factories';
 import { CommercialLenderDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/commercialLenderDataFactory';
 import { EnquiryDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/enquiryDataFactory';
 import { orderBy } from 'lodash';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 
 describe('Enquiry', () => {
-  const application = '69a93505-8f2b-4bc1-8dd5-0f1539660770';
-
-  const WrappedComponent = () => (
-    <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <Enquiry />
-    </BaseProvider>
-  );
-
+  const application = ApplicationDataFactory.create({
+    applicationType: NodifiEnumValuesApplicationType.CommercialLending,
+  });
   const enquiry = EnquiryDataFactory.withKeyContacts(8).create();
   const lenders = CommercialLenderDataFactory.createMany(8);
+  const entities = CommercialEntityDataFactory.createMany(6);
 
   before(() => {
     cy.mockEndpoint([
-      http.get(`http://localhost/applications/${application}/forms/enquiry`, () => {
+      http.get(`http://localhost/applications/${application.guid}`, () => {
+        return HttpResponse.json(application);
+      }),
+      http.get(`http://localhost/applications/${application.guid}/forms/enquiry`, () => {
         return HttpResponse.json(enquiry);
       }),
       http.get('http://localhost/commercial-lenders', () => {
         return HttpResponse.json(lenders);
       }),
-      http.get(`http://localhost/applications/${application}/forms/enquiry/commercial-entities`, () => {
-        return HttpResponse.json(CommercialEntityDataFactory.createMany(6));
+      http.get(`http://localhost/applications/${application.guid}/forms/enquiry/commercial-entities`, () => {
+        return HttpResponse.json(entities);
       }),
     ]);
   });
 
-  beforeEach(() =>
+  beforeEach(() => {
+    const router = createMemoryRouter(applicationRoutes(), {
+      initialEntries: [`/v2/applications/${application.guid}/commercial-lending/enquiry`],
+    });
+
     cy.mount(
-      <MemoryRouter initialEntries={[`/application/${application}/enquiry`]}>
-        <WrappedComponent />
-      </MemoryRouter>
-    )
-  );
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  });
 
   it('renders with a list of key contacts ordered by name', () => {
     cy.get('[data-testid="key-contacts-table"]').should('exist').find('tbody').find('tr').should('have.length', 8);
@@ -88,7 +92,7 @@ describe('Enquiry', () => {
 
     before(() => {
       cy.mockEndpoint([
-        http.get(`http://localhost/applications/${application}/forms/enquiry`, () => {
+        http.get(`http://localhost/applications/${application.guid}/forms/enquiry`, () => {
           return HttpResponse.json(EnquiryDataFactory.withSingleKeyContact(name).create());
         }),
         http.get('http://localhost/commercial-lenders', () => {
@@ -126,13 +130,13 @@ describe('Enquiry', () => {
   describe('With Primary Entity Selected', () => {
     before(() => {
       cy.mockEndpoint([
-        http.get(`http://localhost/applications/${application}/forms/enquiry`, () => {
+        http.get(`http://localhost/applications/${application.guid}/forms/enquiry`, () => {
           return HttpResponse.json(EnquiryDataFactory.withPrimaryBorrower().create());
         }),
-        http.get(`http://localhost/applications/${application}/forms/enquiry/commercial-entities`, () => {
+        http.get(`http://localhost/applications/${application.guid}/forms/enquiry/commercial-entities`, () => {
           return HttpResponse.json(CommercialEntityDataFactory.createMany(6));
         }),
-        http.get(`http://localhost/applications/${application}/forms/enquiry/business/*`, () => {
+        http.get(`http://localhost/applications/${application.guid}/forms/enquiry/business/*`, () => {
           return HttpResponse.json(CommercialEntityDataFactory.create());
         }),
       ]);

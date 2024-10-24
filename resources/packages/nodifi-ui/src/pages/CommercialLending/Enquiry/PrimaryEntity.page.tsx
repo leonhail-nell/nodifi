@@ -21,7 +21,7 @@ export const PrimaryEntity = () => {
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
 
-  const { data: primaryEntity, isFetching } = usePrimaryEntity(application, id, { useErrorBoundary: true });
+  const { data: primaryEntity, isLoading } = usePrimaryEntity(application, id, { useErrorBoundary: true });
   const addPrimaryEntity = useAddPrimaryEntity();
   const editPrimaryEntity = useEditPrimaryEntity();
   const isExisting = !!id;
@@ -83,7 +83,7 @@ export const PrimaryEntity = () => {
     })();
   }, [application, methods, addNotification, isExisting, handleBack, editPrimaryEntity, id, addPrimaryEntity]);
 
-  if (isFetching) {
+  if (isExisting && isLoading) {
     return <PageLoader isLoading />;
   }
 

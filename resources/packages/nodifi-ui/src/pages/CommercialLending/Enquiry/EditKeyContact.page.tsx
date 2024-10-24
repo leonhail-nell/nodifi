@@ -25,7 +25,7 @@ export const EditKeyContact = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { data: keyContact, isFetching } = useKeyContact(application, id, { useErrorBoundary: true });
+  const { data: keyContact, isLoading } = useKeyContact(application, id, { useErrorBoundary: true });
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
@@ -112,7 +112,7 @@ export const EditKeyContact = () => {
     })();
   }, [application, handleSubmit, addNotification, editKeyContact, handleBack]);
 
-  if (isFetching) {
+  if (isLoading) {
     return <PageLoader isLoading />;
   }
 

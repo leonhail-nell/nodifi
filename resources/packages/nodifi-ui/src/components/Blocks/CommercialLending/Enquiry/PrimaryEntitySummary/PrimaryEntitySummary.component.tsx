@@ -9,23 +9,14 @@ import { useNavigate } from 'react-router-dom';
 export interface PrimaryEntitySummaryProps {
   openModal: () => void;
   activeBorrower?: App.ApplicationForms.Data.Responses.BusinessData | null;
-  onNavigate?: () => void;
 }
 
-export const PrimaryEntitySummary = ({ openModal, activeBorrower, onNavigate }: PrimaryEntitySummaryProps) => {
+export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntitySummaryProps) => {
   const navigate = useNavigate();
-
-  const handleSetPrimaryEntity = useCallback(() => {
-    onNavigate?.();
-    navigate('primary-entity/create');
-  }, [onNavigate, navigate]);
-
+  const handleSetPrimaryEntity = useCallback(() => navigate('primary-entity/create'), [navigate]);
   const handleEditPrimaryEntity = useCallback(
-    (primaryEntityId: string) => {
-      onNavigate?.();
-      navigate(`primary-entity/${primaryEntityId}/edit`);
-    },
-    [onNavigate, navigate]
+    (primaryEntityId: string) => navigate(`primary-entity/${primaryEntityId}/edit`),
+    [navigate]
   );
 
   return (

@@ -13,15 +13,9 @@ export interface KeyContactTableProps {
   keyContacts: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData[];
   isKeyContactsSuccess?: boolean;
   isKeyContactsLoading?: boolean;
-  onNavigate?: () => void;
 }
 
-export const KeyContactTable = ({
-  keyContacts,
-  isKeyContactsLoading,
-  isKeyContactsSuccess,
-  onNavigate,
-}: KeyContactTableProps) => {
+export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContactsSuccess }: KeyContactTableProps) => {
   const { application } = useParams();
   const navigate = useNavigate();
   const [setOpen, setClose, isOpen] = useModal(Modal.KeyContactDeleteDialog);
@@ -90,10 +84,11 @@ export const KeyContactTable = ({
     },
   ];
 
-  const handleAddContact = useCallback(() => {
-    onNavigate?.();
-    navigate('./key-contacts/create');
-  }, [onNavigate, navigate]);
+  const handleAddContact = useCallback(() => navigate('./key-contacts/create'), [navigate]);
+  const handleEditContact = useCallback(
+    (contactId: string) => navigate(`./key-contacts/${contactId}/edit`),
+    [navigate]
+  );
 
   const sortedRows = useMemo(() => orderBy(keyContacts, orderKey, order), [keyContacts, orderKey, order]);
 
@@ -104,17 +99,12 @@ export const KeyContactTable = ({
       personalDetails: { fullName, phone, email },
     } = row;
 
-    const handleOnEdit = (contactId: string) => {
-      onNavigate?.();
-      navigate(`./key-contacts/${contactId}/edit`);
-    };
-
     const referenceActions = useMemo(() => {
       return [
         {
           icon: Edit,
           title: 'Edit',
-          onClick: () => handleOnEdit(id),
+          onClick: () => handleEditContact(id),
         },
         {
           icon: Delete,
@@ -125,7 +115,7 @@ export const KeyContactTable = ({
     }, [row, id]);
 
     return (
-      <TableRow onClick={() => handleOnEdit(id)}>
+      <TableRow onClick={() => handleEditContact(id)}>
         <TableCell>
           <Typography>{commercialRole}</Typography>
         </TableCell>
