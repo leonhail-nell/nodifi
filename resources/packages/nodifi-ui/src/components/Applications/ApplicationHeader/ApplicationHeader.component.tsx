@@ -8,9 +8,16 @@ import {
   SendPrivacyPolicyAndCreditGuideDialog,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useApplication, useGetLenderFlow, useModal, usePrintApplication, useSubmitToLender } from '@/hooks';
+import {
+  useApplication,
+  useFeatureAccess,
+  useGetLenderFlow,
+  useModal,
+  usePrintApplication,
+  useSubmitToLender,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
-import { NodifiEnumValuesApplicationStatus } from '@/types/enums';
+import { EnablementEnumsComplianceDocumentType, NodifiEnumValuesApplicationStatus } from '@/types/enums';
 import { ArrowDropDown, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
 import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
@@ -28,6 +35,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(application);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
+  const { isAccessible } = useFeatureAccess();
 
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
@@ -116,6 +124,22 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     [openPrivacyPolicyAndCreditGuide, handleClose]
   );
 
+  const handleGenerateCpdd = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      navigate('./cpdd');
+      handleClose(e);
+    },
+    [navigate, handleClose]
+  );
+
+  const handleSendBid = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      navigate('./bid');
+      handleClose(e);
+    },
+    [navigate, handleClose]
+  );
+
   const applicationActionsMap = useMemo(
     () => [
       {
@@ -191,6 +215,24 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             </ListItemIcon>
             <ListItemText>{applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q'}</ListItemText>
           </MenuItem>
+          {isAccessible('enablementV2') &&
+            applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd && (
+              <MenuItem onClick={handleGenerateCpdd}>
+                <ListItemIcon>
+                  <DescriptionOutlined />
+                </ListItemIcon>
+                <ListItemText>Generate CPDD Document</ListItemText>
+              </MenuItem>
+            )}
+          {isAccessible('enablementV2') &&
+            applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid && (
+              <MenuItem onClick={handleSendBid}>
+                <ListItemIcon>
+                  <DescriptionOutlined />
+                </ListItemIcon>
+                <ListItemText>Send BID Document</ListItemText>
+              </MenuItem>
+            )}
           <MenuItem onClick={handlePrintApplication} divider>
             <ListItemIcon>
               {isGeneratingPdf ? <CircularProgress size={20} sx={{ ml: 0.2 }} /> : <PrintOutlined />}

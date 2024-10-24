@@ -8,6 +8,7 @@ use App\Data\Data;
 use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use DateTimeInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -17,6 +18,7 @@ class BidDetailsData extends Data
         public LenderDetailsData $primaryLender,
         public BidSecondaryLenderData $secondaryLender,
         public ClientPreferencesData $clientPreferences,
+        public FundingInsuranceData $fundingInsurance,
         public string $priorities,
         public string $cost,
         public string $customerStatedPriorities,
@@ -26,6 +28,7 @@ class BidDetailsData extends Data
         public ?bool $meetsTargetMarketDetermination,
         public string $whyCustomerDoesNotMeetTargetMarket,
         public string $secondaryLenderReason,
+        public ?DateTimeInterface $documentSentAt,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -38,6 +41,7 @@ class BidDetailsData extends Data
             primaryLender: LenderDetailsData::fromLoan($application->loan()->firstOrFail()),
             secondaryLender: BidSecondaryLenderData::fromBidLender($application->bid->alternative_lender),
             clientPreferences: ClientPreferencesData::fromLoan($application->loan()->firstOrFail()),
+            fundingInsurance: FundingInsuranceData::fromLoan($application->loan()->firstOrFail()),
             priorities: $application->bid
                 ->customer_priorities
                 ?->implode(fn (CustomerPriority $customerPriority) => $customerPriority->value, ', ') ?? '',
@@ -49,6 +53,7 @@ class BidDetailsData extends Data
             meetsTargetMarketDetermination: YesNo::tryFromNull($application->bid->tmd_client_fit)?->toBoolean() ?? false,
             whyCustomerDoesNotMeetTargetMarket: $application->bid->tmd_client_recommendation_reason_other ?? '',
             secondaryLenderReason: $application->bid->alternative_summary ?? '',
+            documentSentAt: $application->bid->document_sent_at,
         );
     }
 }

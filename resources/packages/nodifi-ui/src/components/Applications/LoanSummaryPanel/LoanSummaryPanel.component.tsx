@@ -1,18 +1,19 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo, StyledCard } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
 import { NodifiEnumValuesAppLoanType } from '@/types/enums';
-import { itemExists } from '@/utils';
+import { booleanToYesNoString, itemExists } from '@/utils';
 import { Edit } from '@mui/icons-material';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 
-export const LoanSummaryPanel = ({
-  onEdit,
-  lenderDetails,
-}: {
+type LoanSummaryPanelProps = {
   onEdit?: () => void;
   lenderDetails?: App.Enablement.Data.Responses.LenderDetailsData;
-}) => {
+  fundingInsurance?: App.Enablement.Data.Responses.FundingInsuranceData;
+  bidSent?: boolean;
+};
+
+export const LoanSummaryPanel = ({ onEdit, lenderDetails, fundingInsurance, bidSent }: LoanSummaryPanelProps) => {
   const lenderLogo = useMemo(() => LenderLogosFromSlug[lenderDetails?.lender?.slug ?? ''], [lenderDetails]);
 
   return (
@@ -21,9 +22,11 @@ export const LoanSummaryPanel = ({
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
           <Typography variant={'h5'}>Primary Lender</Typography>
 
-          <Button variant={'text'} color={'info'} startIcon={<Edit fontSize={'small'} />} onClick={onEdit}>
-            Edit
-          </Button>
+          {!bidSent && (
+            <Button variant={'text'} color={'info'} startIcon={<Edit fontSize={'small'} />} onClick={onEdit}>
+              Edit
+            </Button>
+          )}
         </Stack>
 
         <LayoutGrid container spacing={2} breakPoints={{ xs: 6 }}>
@@ -125,7 +128,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Brokerage Inc GST'}
-            valueText={''}
+            valueText={lenderDetails?.brokerageIncGst?.currency}
           />
 
           <KeyValue
@@ -133,7 +136,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Origination Fee'}
-            valueText={''}
+            valueText={fundingInsurance?.originationFee?.currency}
           />
 
           <KeyValue
@@ -141,7 +144,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Origination Fee Financed'}
-            valueText={''}
+            valueText={booleanToYesNoString(fundingInsurance?.originationFeeFinanced)}
           />
 
           <KeyValue
@@ -149,7 +152,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Total Commission'}
-            valueText={''}
+            valueText={lenderDetails?.totalCommission?.currency}
           />
 
           <Typography variant={'small'}>
@@ -161,7 +164,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Establishment Fee'}
-            valueText={''}
+            valueText={fundingInsurance?.establishmentFee?.currency}
           />
 
           <KeyValue
@@ -169,7 +172,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Establishment Fee Financed'}
-            valueText={''}
+            valueText={booleanToYesNoString(fundingInsurance?.establishmentFeeFinanced)}
           />
 
           <KeyValue
@@ -177,7 +180,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Risk Fee'}
-            valueText={''}
+            valueText={fundingInsurance?.riskFee?.currency}
           />
 
           <KeyValue
@@ -185,7 +188,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Risk Fee Financed'}
-            valueText={''}
+            valueText={booleanToYesNoString(fundingInsurance?.riskFeeFinanced)}
           />
 
           <KeyValue
@@ -193,7 +196,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'PPSR Fee'}
-            valueText={''}
+            valueText={fundingInsurance?.ppsrFee?.currency}
           />
 
           <KeyValue
@@ -201,7 +204,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'PPSR Fee Financed'}
-            valueText={''}
+            valueText={booleanToYesNoString(fundingInsurance?.ppsrFeeFinanced)}
           />
 
           <KeyValue
@@ -209,7 +212,7 @@ export const LoanSummaryPanel = ({
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Total Bank Fees'}
-            valueText={''}
+            valueText={fundingInsurance?.totalBankFees?.currency}
           />
         </Stack>
       </Stack>

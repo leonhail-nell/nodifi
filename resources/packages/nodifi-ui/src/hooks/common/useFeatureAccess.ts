@@ -2,22 +2,22 @@ import { useCurrentUser } from '@/hooks';
 import { featureAccessType } from '@/types';
 
 export const useFeatureAccess = () => {
-  const { data: data } = useCurrentUser();
+  const { data: currentUser } = useCurrentUser();
 
   const isAccessible = (feature: featureAccessType) => {
     if (typeof feature === 'string') {
       return Boolean(
-        data?.user.userSettings?.[feature as unknown as keyof App.Data.UserSettingData] ||
-          data?.tenant.features?.[feature as unknown as keyof App.Data.FeatureData]
+        currentUser?.user.userSettings?.[feature as unknown as keyof App.Data.UserSettingData] ||
+          currentUser?.tenant.features?.[feature as unknown as keyof App.Data.FeatureData]
       );
     }
     return feature.every((f) => {
       return Boolean(
-        data?.user.userSettings?.[f as unknown as keyof App.Data.UserSettingData] ||
-          data?.tenant.features?.[f as unknown as keyof App.Data.FeatureData]
+        currentUser?.user.userSettings?.[f as unknown as keyof App.Data.UserSettingData] ||
+          currentUser?.tenant.features?.[f as unknown as keyof App.Data.FeatureData]
       );
     });
   };
 
-  return { isAccessible, currentUser: data };
+  return { isAccessible, currentUser };
 };

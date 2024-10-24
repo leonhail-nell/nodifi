@@ -105,6 +105,23 @@ describe(GetBidDetailsController::class, function () {
                     'paymentFrequency',
                     'preferredLender',
                 ],
+                'fundingInsurance' => [
+                    'establishmentFee',
+                    'establishmentFeeFinanced',
+                    'ppsrFee',
+                    'ppsrFeeFinanced',
+                    'riskFee',
+                    'riskFeeFinanced',
+                    'originationFee',
+                    'originationFeeFinanced',
+                    'otherBankFees',
+                    'otherBankFeesFinanced',
+                    'lenderRebate',
+                    'totalBankFees',
+                    'totalFinancedFees',
+                    'totalUpfrontFees',
+                    'nafBeforeInsurance',
+                ],
                 'priorities',
                 'cost',
                 'customerStatedPriorities',
@@ -114,6 +131,7 @@ describe(GetBidDetailsController::class, function () {
                 'meetsTargetMarketDetermination',
                 'whyCustomerDoesNotMeetTargetMarket',
                 'secondaryLenderReason',
+                'documentSentAt',
             ]);
 
         assertDatabaseHas('bids', [

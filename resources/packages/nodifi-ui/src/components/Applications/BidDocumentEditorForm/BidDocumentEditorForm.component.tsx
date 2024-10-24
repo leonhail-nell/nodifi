@@ -14,6 +14,7 @@ type BidDocumentEditorFormProps = {
   payment?: string;
   paymentFrequency?: string | null;
   preferredLender?: string;
+  bidSent?: boolean;
 };
 
 export const BidDocumentEditorForm = ({
@@ -25,6 +26,7 @@ export const BidDocumentEditorForm = ({
   payment,
   paymentFrequency,
   preferredLender,
+  bidSent,
 }: BidDocumentEditorFormProps) => {
   const {
     register,
@@ -73,7 +75,9 @@ export const BidDocumentEditorForm = ({
             label={'Cost'}
             error={!!errors?.cost}
             errorMessage={errors?.cost?.message}
-            renderField={(error, id) => <TextField id={id} rows={4} multiline {...register('cost')} error={error} />}
+            renderField={(error, id) => (
+              <TextField id={id} disabled={bidSent} rows={4} multiline {...register('cost')} error={error} />
+            )}
           />
 
           <FieldWrapper
@@ -82,7 +86,14 @@ export const BidDocumentEditorForm = ({
             error={!!errors?.customerStatedPriorities}
             errorMessage={errors?.customerStatedPriorities?.message}
             renderField={(error, id) => (
-              <TextField id={id} rows={4} multiline {...register('customerStatedPriorities')} error={error} />
+              <TextField
+                id={id}
+                rows={4}
+                disabled={bidSent}
+                multiline
+                {...register('customerStatedPriorities')}
+                error={error}
+              />
             )}
           />
 
@@ -92,7 +103,14 @@ export const BidDocumentEditorForm = ({
             error={!!errors?.customerStatedNeedsAndObjectives}
             errorMessage={errors?.customerStatedNeedsAndObjectives?.message}
             renderField={(error, id) => (
-              <TextField id={id} rows={4} multiline {...register('customerStatedNeedsAndObjectives')} error={error} />
+              <TextField
+                id={id}
+                rows={4}
+                disabled={bidSent}
+                multiline
+                {...register('customerStatedNeedsAndObjectives')}
+                error={error}
+              />
             )}
           />
 
@@ -102,7 +120,14 @@ export const BidDocumentEditorForm = ({
             error={!!errors?.customerPersonalCircumstances}
             errorMessage={errors?.customerPersonalCircumstances?.message}
             renderField={(error, id) => (
-              <TextField id={id} rows={4} multiline {...register('customerPersonalCircumstances')} error={error} />
+              <TextField
+                id={id}
+                rows={4}
+                disabled={bidSent}
+                multiline
+                {...register('customerPersonalCircumstances')}
+                error={error}
+              />
             )}
           />
 
@@ -112,7 +137,14 @@ export const BidDocumentEditorForm = ({
             error={!!errors?.otherRationaleOrComments}
             errorMessage={errors?.otherRationaleOrComments?.message}
             renderField={(error, id) => (
-              <TextField id={id} rows={4} multiline {...register('otherRationaleOrComments')} error={error} />
+              <TextField
+                id={id}
+                rows={4}
+                disabled={bidSent}
+                multiline
+                {...register('otherRationaleOrComments')}
+                error={error}
+              />
             )}
           />
 
@@ -128,7 +160,13 @@ export const BidDocumentEditorForm = ({
                   error={!!errors?.meetsTargetMarketDetermination}
                   errorMessage={errors?.meetsTargetMarketDetermination?.message}
                   renderField={(_, id) => (
-                    <ToggleButtonField clearable control={control} name={'meetsTargetMarketDetermination'} id={id}>
+                    <ToggleButtonField
+                      clearable
+                      control={control}
+                      name={'meetsTargetMarketDetermination'}
+                      id={id}
+                      disabled={bidSent}
+                    >
                       <ToggleButton value={true}>Yes</ToggleButton>
                       <ToggleButton value={false}>No</ToggleButton>
                     </ToggleButtonField>
@@ -150,7 +188,8 @@ export const BidDocumentEditorForm = ({
                     id={id}
                     rows={4}
                     multiline
-                    {...register('whyCustomerDoesNotMeetTargetMarket')}
+                    disabled={bidSent}
+                    {...register('whyCustomerDoesNotMeetTargetMarket', { shouldUnregister: true })}
                     error={error}
                   />
                 )}
@@ -202,7 +241,14 @@ export const BidDocumentEditorForm = ({
             error={!!errors?.secondaryLenderReason}
             errorMessage={errors?.secondaryLenderReason?.message}
             renderField={(error, id) => (
-              <TextField id={id} rows={4} multiline {...register('secondaryLenderReason')} error={error} />
+              <TextField
+                id={id}
+                rows={4}
+                multiline
+                disabled={bidSent}
+                {...register('secondaryLenderReason')}
+                error={error}
+              />
             )}
           />
         </LayoutGrid>

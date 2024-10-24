@@ -12,22 +12,23 @@ import {
   StyledCard,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useGetBidDetails, useModal } from '@/hooks';
+import { useGetBidDetails, useModal, useSendBid } from '@/hooks';
 import { useUpdateBidDetails } from '@/hooks/Applications/useUpdateBidDetails';
 import { useNotifications } from '@/providers';
 import { BidDocumentEditorFormSchemaType, bidDocumentEditorFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DescriptionOutlined, WarningAmber } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
-import { Button, Divider, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { Alert, AlertTitle, Divider, Stack, Typography } from '@mui/material';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
 export const EditBidDocument = () => {
   const { application } = useParams();
   const { data: bidDetails, isSuccess } = useGetBidDetails(application);
-  const { mutate: updateBidDetails, isLoading } = useUpdateBidDetails();
+  const { mutate: updateBidDetails, isLoading: isUpdateBidDetailsLoading } = useUpdateBidDetails();
+  const { mutate: sendBid, isLoading: isSendBidLoading, isError: isSendBidError } = useSendBid();
   const { addNotification } = useNotifications();
   const methods = useForm<BidDocumentEditorFormSchemaType>({
     resolver: zodResolver(bidDocumentEditorFormSchema),
@@ -42,16 +43,7 @@ export const EditBidDocument = () => {
       secondaryLenderReason: '',
     },
     ...(isSuccess && {
-      values: {
-        cost: bidDetails?.cost ?? '',
-        customerStatedPriorities: bidDetails?.customerStatedPriorities ?? '',
-        customerStatedNeedsAndObjectives: bidDetails?.customerStatedNeedsAndObjectives ?? '',
-        customerPersonalCircumstances: bidDetails?.customerPersonalCircumstances ?? '',
-        otherRationaleOrComments: bidDetails?.otherRationaleOrComments ?? '',
-        meetsTargetMarketDetermination: bidDetails?.meetsTargetMarketDetermination ?? null,
-        whyCustomerDoesNotMeetTargetMarket: bidDetails?.whyCustomerDoesNotMeetTargetMarket ?? '',
-        secondaryLenderReason: bidDetails?.secondaryLenderReason ?? '',
-      },
+      values: bidDetails,
     }),
     mode: 'onBlur',
   });
@@ -91,24 +83,41 @@ export const EditBidDocument = () => {
     )();
   }, [addNotification, application, handleSubmit, updateBidDetails]);
 
+  const bidSent = useMemo(() => !!bidDetails?.documentSentAt, [bidDetails?.documentSentAt]);
+
+  const handleSend = useCallback(() => {
+    if (!application) {
+      addNotification({
+        title: 'Application ID is missing',
+        severity: 'error',
+      });
+    }
+
+    sendBid({ application });
+  }, [addNotification, application, sendBid]);
+
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Deal Enablement" to={'../../loan-details'} />
-        <Stack justifyContent={'space-between'} direction={'row'}>
-          <PageTitle title={'BID Document'} />
-          <Button variant={'light'}>Export PDF</Button>
-        </Stack>
+        <NavigationBack label="Deal Enablement" to={'../loan-details'} />
+
+        <PageTitle title={'BID Document'} />
       </PageHeader>
 
       <PageContent>
         <Stack direction={'row'} height={'auto'} spacing={2}>
           <Stack spacing={2}>
-            <LoanSummaryPanel lenderDetails={bidDetails?.primaryLender} onEdit={openLoanDetailsDrawer} />
+            <LoanSummaryPanel
+              lenderDetails={bidDetails?.primaryLender}
+              fundingInsurance={bidDetails?.fundingInsurance}
+              onEdit={openLoanDetailsDrawer}
+              bidSent={bidSent}
+            />
 
             <SecondaryLenderSummaryCard
               lenderDetails={bidDetails?.secondaryLender}
               onEdit={openSecondaryLenderDrawer}
+              bidSent={bidSent}
             />
           </Stack>
 
@@ -116,11 +125,14 @@ export const EditBidDocument = () => {
             <StyledCard sx={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
               <Stack direction={'row'} alignItems={'center'} spacing={10}>
                 <Stack direction={'row'} alignItems={'center'} spacing={2}>
-                  <WarningAmber fontSize={'small'} color={'warning'} />
+                  {!bidSent && <WarningAmber fontSize={'small'} color={'warning'} />}
+
                   <Typography variant={'h6'}>BID Document</Typography>
                 </Stack>
 
-                <Typography sx={(theme) => ({ color: theme.palette.warning.main })}>BID Document Not Sent</Typography>
+                {!bidSent && (
+                  <Typography sx={(theme) => ({ color: theme.palette.warning.main })}>BID Document Not Sent</Typography>
+                )}
               </Stack>
             </StyledCard>
 
@@ -136,20 +148,43 @@ export const EditBidDocument = () => {
                     paymentFrequency={bidDetails?.primaryLender.paymentFrequency}
                     preferredLender={'preferred lender'}
                     priorities={bidDetails?.priorities}
+                    bidSent={bidSent}
                   />
                 </FormProvider>
 
                 <Divider />
 
                 <Stack direction={'row'} justifyContent={'flex-end'} spacing={2}>
-                  <LoadingButton variant={'light'} onClick={handleSave} disabled={isLoading}>
+                  <LoadingButton
+                    variant={'light'}
+                    onClick={handleSave}
+                    loading={isUpdateBidDetailsLoading}
+                    disabled={bidSent}
+                  >
                     Save Changes
                   </LoadingButton>
 
-                  <Button variant={'contained'} startIcon={<DescriptionOutlined fontSize={'small'} />}>
+                  <LoadingButton
+                    variant={'contained'}
+                    startIcon={<DescriptionOutlined fontSize={'small'} />}
+                    onClick={handleSend}
+                    loading={isSendBidLoading}
+                    loadingPosition="start"
+                    disabled={bidSent}
+                  >
                     BID Document
-                  </Button>
+                  </LoadingButton>
                 </Stack>
+
+                {isSendBidError && (
+                  <Alert severity="error">
+                    <AlertTitle>Application Data Missing</AlertTitle>
+
+                    <Typography>
+                      Please ensure all required fields are filled out before sending the BID Document.
+                    </Typography>
+                  </Alert>
+                )}
               </Stack>
             </StyledCard>
           </Stack>

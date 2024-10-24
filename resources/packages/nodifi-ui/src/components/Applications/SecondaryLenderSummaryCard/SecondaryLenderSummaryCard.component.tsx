@@ -7,20 +7,23 @@ import { useMemo } from 'react';
 type SecondaryLenderSummaryCardProps = {
   onEdit?: () => void;
   lenderDetails?: App.Enablement.Data.Responses.BidSecondaryLenderData;
+  bidSent?: boolean;
 };
 
-export const SecondaryLenderSummaryCard = ({ onEdit, lenderDetails }: SecondaryLenderSummaryCardProps) => {
+export const SecondaryLenderSummaryCard = ({ onEdit, lenderDetails, bidSent }: SecondaryLenderSummaryCardProps) => {
   const lenderLogo = useMemo(() => LenderLogosFromSlug[lenderDetails?.lender?.slug ?? ''], [lenderDetails]);
 
   return (
     <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50], maxWidth: 350 })}>
       <Stack spacing={2}>
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-          <Typography variant={'h5'}>Primary Lender</Typography>
+          <Typography variant={'h6'}>Secondary Lender</Typography>
 
-          <Button variant={'text'} color={'info'} startIcon={<Edit fontSize={'small'} />} onClick={onEdit}>
-            Edit
-          </Button>
+          {!bidSent && (
+            <Button variant={'text'} color={'info'} startIcon={<Edit fontSize={'small'} />} onClick={onEdit}>
+              Edit
+            </Button>
+          )}
         </Stack>
 
         <LayoutGrid container spacing={2} breakPoints={{ xs: 6 }}>
@@ -32,7 +35,7 @@ export const SecondaryLenderSummaryCard = ({ onEdit, lenderDetails }: SecondaryL
               height={'100%'}
               breakPoints={{ xs: 12 }}
             >
-              <Logo src={lenderLogo} alt={'Primary Lender Logo'} maxHeight={42} maxWidth={120} />
+              <Logo src={lenderLogo} alt={'Secondary Lender Logo'} maxHeight={42} maxWidth={120} />
             </LayoutGridItem>
           )}
 

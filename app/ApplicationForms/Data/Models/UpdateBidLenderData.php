@@ -12,6 +12,7 @@ use App\Enablement\Http\Requests\Bid\UpdateSecondaryLenderRequest;
 use App\Enums\BidLenderType;
 use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
+use App\Models\Application\Loan;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Support\Facades\Log;
@@ -109,6 +110,31 @@ final class UpdateBidLenderData extends Data
             'establishment_fee' => $request->input('establishmentFee'),
             'risk_fee' => $request->input('riskFee'),
             'ppsr_fee' => $request->input('ppsrFee'),
+        ]);
+    }
+
+    public static function fromLoan(Loan $loan, BidLenderType $bidLenderType = BidLenderType::Primary): static
+    {
+        return static::defaultOptional([
+            'lender_type' => $bidLenderType->value,
+            'lender_name' => $loan->actualLender?->name,
+            'lender_logo_class' => $loan->actualLender?->logo,
+            'loan_term' => $loan->actual_term_months,
+            'balloon_amount' => $loan->actual_balloon,
+            'required_loan_amount' => $loan->actual_required_loan_amount,
+            'loan_fees_amount' => $loan->total_bank_fees,
+            'total_loan_amount' => $loan->actual_total_amount_financed,
+            'origination_fee' => $loan->actual_broker_fee,
+            'establishment_fee' => $loan->actual_bank_fees,
+            'risk_fee' => $loan->actual_risk_fee,
+            'ppsr_fee' => $loan->actual_ppsr_fee,
+            'monthly_account_fee' => $loan->actual_account_fee,
+            'payment_terms' => $loan->actual_payment_terms,
+            'base_rate' => $loan->actual_base_rate,
+            'customer_rate' => $loan->actual_customer_rate,
+            'brokerage_commission' => $loan->total_commissions->toDecimal(),
+            'total_commission' => $loan->total_commissions->toDecimal(),
+            'monthly_payment' => $loan->actual_monthly_payments,
         ]);
     }
 }

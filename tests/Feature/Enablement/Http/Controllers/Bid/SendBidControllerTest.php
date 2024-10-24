@@ -87,36 +87,6 @@ describe(SendBidController::class, function () {
             ->assertBadRequest();
     });
 
-    it('returns bad request if no primary bid lender exists on application', function () {
-        Queue::fake();
-
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
-
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->owned($actor = $this->resolveActor('user'))
-            ->create();
-
-        $bid = $application->bid()->save(
-            Bid::factory()->make()->forceFill([
-                'application_id' => $application->id,
-            ])
-        );
-
-        $bid->bidLenders()->save(
-            BidLender::factory()->alternative()->make([
-                'lender_name' => 'Macquarie',
-            ])
-        );
-
-        Passport::actingAs($actor);
-
-        postJson(route('api.v2.applications.enablement.bid.send', [
-            'application' => $application->guid,
-        ]))
-            ->assertBadRequest();
-    });
-
     it('returns bad request if no alternative bid lender exists on application', function () {
         Queue::fake();
 
