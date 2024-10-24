@@ -4,16 +4,13 @@ declare(strict_types=1);
 
 namespace App\Enablement\Actions;
 
-use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
-use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part;
-use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
-use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
-use Illuminate\Validation\ValidationException;
+use App\Nodifi\Support\RestructureApplication\RestructureApplication;
+use Illuminate\Auth\Access\AuthorizationException;
 
 final readonly class ChangeApplicationType
 {
@@ -26,119 +23,36 @@ final readonly class ChangeApplicationType
         ?Person $secondaryPerson,
         ?Part $secondaryPersonRole,
     ): Application {
-        if ($this->noChangesAreRequired($application, $toType, $loanType, $isForBusinessUse)) {
-            return $application;
-        }
-
         throw_if(
-            filled($secondaryPerson) && is_null($secondaryPersonRole),
-            ValidationException::withMessages([
-                'secondaryPersonRole' => 'Secondary person role is required.',
-            ])
+            $loanType->isNovatedLease() || $loanType->isPropertyFinance() || $loanType->isUnknown(),
+            new AuthorizationException(sprintf('Cannot change application type as loan type `%s` is unsupported.', $loanType->value)),
         );
 
-        $this->updateApplication(
-            $application,
-            $toType,
-            $isForBusinessUse
-        );
+        if ($toType->isPerson()) {
+            $restructure = RestructureApplication::make($application)
+                ->individual()
+                ->secured($loanType->isAssetFinance())
+                ->commercial($isForBusinessUse)
+                ->withPrimaryApplicant($primaryPerson ?: Person::create());
 
-        $this->updateLoan(
-            $application,
-            $toType,
-            $loanType,
-            $isForBusinessUse
-        );
+            if ($secondaryPersonRole?->isNonBorrowingSpouse()) {
+                $restructure->withNonBorrowingSpouse($secondaryPerson ?: Person::create());
+            }
 
-        $this->deleteApplicationStructure(
-            $application,
-            $toType,
-            $loanType,
-        );
+            if ($secondaryPersonRole?->isApplicant()) {
+                $restructure->withSecondApplicant($secondaryPerson ?: Person::create());
+            }
 
-        $this->setPeopleRoles(
-            $toType,
-            $application,
-            $primaryPerson,
-            $secondaryPerson,
-            $secondaryPersonRole,
-        );
-
-        return $application->refresh();
-    }
-
-    private function setPeopleRoles(
-        ApplicantType $type,
-        Application $application,
-        ?Person $primaryPerson,
-        ?Person $secondaryPerson,
-        ?Part $secondaryPersonRole,
-    ): void {
-        if ($type->isBusiness()) {
-            return;
+            return $restructure->save();
         }
 
-        $primaryPerson = $primaryPerson ?: $application->people()->save(Person::make(['kind_id' => Kinds\Person::individual()]));
-        $secondaryPerson = $secondaryPerson ?: $application->people()->save(Person::make(['kind_id' => Kinds\Person::individual()]));
-
-        if ($primaryPerson) {
-            AddApplicationPart::make($application)
-                ->add($primaryPerson)
-                ->toLoan()
-                ->asPrimaryApplicant()->save();
+        if ($toType->isBusiness()) {
+            return $restructure = RestructureApplication::make($application)
+                ->business()
+                ->secured($loanType->isAssetFinance())
+                ->save();
         }
 
-        if ($secondaryPerson && $secondaryPersonRole) {
-            AddApplicationPart::make($application)
-                ->add($secondaryPerson)
-                ->toLoan()
-                ->as($secondaryPersonRole)->save();
-        }
-    }
-
-    private function deleteApplicationStructure(
-        Application $application,
-    ): void {
-        $application->parts()->delete();
-    }
-
-    private function updateApplication(
-        Application $application,
-        ApplicantType $type,
-        bool $isForBusinessUse,
-    ): void {
-        $application->forceFill([
-            'type' => match (true) {
-                $type->isBusiness() => ApplicationType::commercialCompany(),
-                $type->isPerson() && $isForBusinessUse => ApplicationType::commercialPAYGChattelMortgage(),
-                default => ApplicationType::consumerIndividual()
-            },
-        ])->save();
-    }
-
-    private function updateLoan(
-        Application $application,
-        ApplicantType $type,
-        LoanType $loanType,
-        bool $isForBusinessUse,
-    ): void {
-        $application->loan->forceFill([
-            'kind_id' => $type->isBusiness()
-                ? (string) Kinds\Loan::company()
-                : (string) Kinds\Loan::individual(),
-            'finance_for_business_purposes' => YesNo::fromBooleanValue($type->isBusiness() || $isForBusinessUse)->value,
-            'personal_loan_reason' => null,
-            'loan_type' => $loanType,
-        ])->save();
-    }
-
-    private function noChangesAreRequired(
-        Application $application,
-        ApplicantType $type,
-        LoanType $loanType,
-        bool $isForBusinessUse,
-    ): bool {
-        return $application->applicant_type?->equals($type)
-            && $application->isCommercial() === $isForBusinessUse && $application->loan?->loan_type === $loanType->value;
+        return $application;
     }
 }

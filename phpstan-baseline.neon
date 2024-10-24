@@ -4196,21 +4196,6 @@ parameters:
 			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
 
 		-
-			message: "#^Cannot access property \\$value on App\\\\Enums\\\\YesNo\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/ChangeApplicationType.php
-
-		-
-			message: "#^Cannot call method forceFill\\(\\) on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/ChangeApplicationType.php
-
-		-
-			message: "#^Method App\\\\Enablement\\\\Actions\\\\ChangeApplicationType\\:\\:deleteApplicationStructure\\(\\) invoked with 3 parameters, 1 required\\.$#"
-			count: 1
-			path: app/Enablement/Actions/ChangeApplicationType.php
-
-		-
 			message: "#^Method App\\\\Enablement\\\\Actions\\\\UpdateLoanDetails\\:\\:__invoke\\(\\) should return App\\\\Models\\\\Application\\\\Loan but returns App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Enablement/Actions/UpdateLoanDetails.php

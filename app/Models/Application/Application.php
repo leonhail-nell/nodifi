@@ -1553,12 +1553,12 @@ class Application extends Model
                 $this->type?->isConsumerIndividualNonBorrowingSpouse(),
                 $this->type?->isConsumerJoint(),
                 $this->type?->isCommercialPAYGChattelMortgage(),
-                $this->type?->isCommercialTrustIndividualTrustee(),
                 $this->type?->isCommercialSoleTrader() => ApplicantType::person(),
                 filled($this->primaryBusiness()),
                 $this->type?->isCommercialCompany(),
                 $this->type?->isCommercialPartnership(),
                 $this->type?->isCommercialTrustCompanyTrustee(),
+                $this->type?->isCommercialTrustIndividualTrustee(),
                 $this->type?->isCommercialLending() => ApplicantType::business(),
                 default => ApplicantType::tryFromNull($this->primaryApplicantType()),
             }

@@ -6,7 +6,7 @@ namespace App\Enablement\Http\Requests;
 
 use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
-use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\LoanType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
@@ -27,7 +27,10 @@ class ChangeApplicationTypeRequest extends FormRequest implements HasOpenApiSche
             ],
             'loanType' => [
                 'required',
-                new AcceptedEnum(LoanType::class),
+                Rule::in([
+                    LoanType::assetFinance()->value,
+                    LoanType::unsecured()->value,
+                ]),
             ],
             'isForBusinessUse' => [
                 'required_if:type,'.ApplicantType::person()->value,
@@ -36,17 +39,18 @@ class ChangeApplicationTypeRequest extends FormRequest implements HasOpenApiSche
             ],
             'primaryPerson' => [
                 'nullable',
-                Rule::exists(Person::class, 'id'),
+                'present_with:secondaryPerson',
+                Rule::exists(Person::class, 'id')->where('application_id', $this->application?->id),
             ],
             'secondaryPerson' => [
                 'nullable',
-                Rule::exists(Person::class, 'id'),
+                Rule::exists(Person::class, 'id')->where('application_id', $this->application?->id),
             ],
             'secondaryPersonRole' => [
-                Rule::excludeIf(fn () => is_null($this->input('secondaryPerson'))),
+                'required_with:secondaryPerson',
                 Rule::in([
-                    Part::applicant()->value,
-                    Part::nonBorrowingSpouse()->value,
+                    Kinds\Part::applicant()->value,
+                    Kinds\Part::nonBorrowingSpouse()->value,
                 ]),
             ],
         ];

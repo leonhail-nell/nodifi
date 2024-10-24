@@ -10,7 +10,6 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part as KindsPart;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
-use Illuminate\Validation\ValidationException;
 use Tests\TenantedTestCase;
 
 use function PHPUnit\Framework\assertCount;
@@ -18,7 +17,6 @@ use function PHPUnit\Framework\assertEmpty;
 use function PHPUnit\Framework\assertEquals;
 use function PHPUnit\Framework\assertNotEmpty;
 use function PHPUnit\Framework\assertNotNull;
-use function PHPUnit\Framework\assertNull;
 use function PHPUnit\Framework\assertTrue;
 
 uses(TenantedTestCase::class);
@@ -27,7 +25,6 @@ it('does not change the application type and loan type if the application are al
     $application = Application::factory()->consumerIndividual()->create();
     $application->loan->update([
         'loan_type' => LoanType::unsecured(),
-        'personal_loan_reason' => 'I should not be removed',
     ]);
 
     app(ChangeApplicationType::class)->__invoke(
@@ -56,9 +53,6 @@ it('changes the application type', function (
     int $partsCount,
 ) {
     $application = Application::factory()->{$factoryApplicationType}()->create();
-    $application->loan->update([
-        'personal_loan_reason' => 'I should be removed',
-    ]);
 
     $primaryPerson = $application->isCommercial() ? $application->people()->save(Person::make(['kind_id' => Kinds\Person::individual()])) : $application->primaryApplicant();
 
@@ -74,15 +68,14 @@ it('changes the application type', function (
 
     assertEquals($newApplicationType(), $application->refresh()->type);
     assertEquals((string) $newLoanKind(), $application->loan->kind_id);
-    assertNull($application->loan->personal_loan_reason);
     assertCount($partsCount, $application->parts);
 })->with([
-    'consumer individual to chattel mortgage' => [
+    'consumer individual to sole trader' => [
         'consumerIndividual',
         fn () => ApplicantType::person(),
         true,
-        fn () => ApplicationType::commercialPAYGChattelMortgage(),
-        fn () => Kinds\Loan::individual(),
+        fn () => ApplicationType::commercialSoleTrader(),
+        fn () => Kinds\Loan::soleTrader(),
         1,
     ],
     'consumer individual to commerical company' => [
@@ -93,12 +86,12 @@ it('changes the application type', function (
         fn () => Kinds\Loan::company(),
         0,
     ],
-    'commercial company to chattel mortgage' => [
+    'commercial company to sole trader' => [
         'commercialEntity',
         fn () => ApplicantType::person(),
         true,
-        fn () => ApplicationType::commercialPAYGChattelMortgage(),
-        fn () => Kinds\Loan::individual(),
+        fn () => ApplicationType::commercialSoleTrader(),
+        fn () => Kinds\Loan::soleTrader(),
         1,
     ],
     'commercial company to consumer individual' => [
@@ -126,24 +119,6 @@ it('changes the application type', function (
         1,
     ],
 ]);
-
-it('throws an exception when secondary role is null', function () {
-    $application = Application::factory()->{'commercialIndividual'}()->create();
-    $primaryPerson = Person::make(['kind_id' => Kinds\Person::individual()]);
-
-    app(ChangeApplicationType::class)->__invoke(
-        application: $application,
-        toType: ApplicantType::person(),
-        isForBusinessUse: false,
-        loanType: LoanType::assetFinance(),
-        primaryPerson: $primaryPerson,
-        secondaryPerson: Person::make(['kind_id' => Kinds\Person::individual()]),
-        secondaryPersonRole: null,
-    );
-})->throws(
-    exception: ValidationException::class,
-    exceptionMessage: 'Secondary person role is required',
-);
 
 it('will attach a secondary person with a role of non borrowing spouse when changing the application', function () {
     $application = Application::factory()->{'commercialIndividual'}()->create();

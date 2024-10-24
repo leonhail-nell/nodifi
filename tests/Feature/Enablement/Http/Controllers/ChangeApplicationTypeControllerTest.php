@@ -36,7 +36,7 @@ it('changes the application type', function () {
         ],
     )->assertNoContent();
 
-    assertEquals(ApplicationType::commercialPAYGChattelMortgage(), $application->refresh()->type);
+    assertEquals(ApplicationType::commercialSoleTrader(), $application->refresh()->type);
 });
 
 it('only requires the business use and loan type parameter when needed', function () {
@@ -168,7 +168,7 @@ it('can change secondary applicant into non-borrowing spouse', function () {
         data: [
             'type' => (string) ApplicantType::person(),
             'loanType' => LoanType::unsecured(),
-            'isForBusinessUse' => true,
+            'isForBusinessUse' => false,
             'primaryPerson' => $primary->id,
             'secondaryPerson' => $secondary->id,
             'secondaryPersonRole' => Part::nonBorrowingSpouse()->value,
@@ -237,10 +237,11 @@ it('creates a new primary applicant', function () {
             'type' => (string) ApplicantType::person(),
             'isForBusinessUse' => true,
             'loanType' => LoanType::assetFinance(),
+            'primaryPerson' => null,
             'secondaryPerson' => $secondary->id,
             'secondaryPersonRole' => Part::applicant()->value,
         ],
-    );
+    )->assertNoContent();
 
     assertEquals($application->refresh()->people->count(), 3);
 });
@@ -315,11 +316,13 @@ it('can create new people for application', function () {
         ]),
         data: [
             'type' => (string) ApplicantType::person(),
-            'isForBusinessUse' => true,
+            'isForBusinessUse' => false,
             'loanType' => LoanType::assetFinance(),
+            'primaryPerson' => null,
+            'secondaryPerson' => null,
             'secondaryPersonRole' => Part::applicant()->value,
         ],
-    );
+    )->assertNoContent();
 
     assertEquals($application->refresh()->people->count(), 4);
 });
