@@ -76,8 +76,7 @@ class UpdateLoanData extends Data
     {
         return static::defaultOptional([
             'loan_type' => $input->type->toLoanType(),
-            'actual_required_loan_amount' => $input->totalFinancedAmount->toFloat(),
-            'actual_term_months' => LoanTerm::tryFromNull($input->periods)?->value,
+            'actual_term_months' => $input->periods,
             'actual_balloon' => $input->balloon->amount->toFloat(),
             'actual_customer_rate' => $output->effectiveRate,
             'actual_base_rate' => $input->annualInterestRate->multipliedBy(100)->toFloat(),
@@ -91,20 +90,7 @@ class UpdateLoanData extends Data
                     new: Frequency::monthly(),
                 )
                 ->toFloat(),
-            'actual_broker_fee' => $input->brokerageAmount->toFloat(),
-            'actual_bank_fees' => $input->upfrontFees->toFloat(),
-            'actual_risk_fee' => 0.0,
-            'actual_ppsr_fee' => 0.0,
-            'actual_other_bank_fees' => 0.0,
             'actual_payment_terms' => $input->paymentTerm->value,
-
-            // We set risk, ppsr, and other fees to false as we can't resolve
-            // those values from this calculator.
-            'origination_fee_financed' => true,
-            'bank_fees_financed' => $input->upfrontFees->isPositive(),
-            'risk_fee_financed' => false,
-            'ppsr_fee_financed' => false,
-            'other_bank_fees_financed' => false,
         ]);
     }
 
