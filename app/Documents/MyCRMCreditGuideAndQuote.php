@@ -35,7 +35,7 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
         $licenseeLenders = $this->topLenders->licenseeInfo->topLenderList;
 
         /** @var User $creditRep */
-        $creditRep = $this->application->owner;
+        $creditRep = $this->application->loan_writer;
         $creditRepLenders = $this->topLenders->brokerInfo->topLenderList;
 
         return [
@@ -87,7 +87,7 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
         );
 
         throw_unless(
-            $this->application->owner,
+            $this->application->loan_writer,
             DocumentGenerationFailed::missingData(static::class, 'Application is missing owner')
         );
     }

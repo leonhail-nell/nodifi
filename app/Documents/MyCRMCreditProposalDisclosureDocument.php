@@ -44,7 +44,7 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
         $partner = $this->application->group;
 
         /** @var User $creditRep */
-        $creditRep = $this->application->owner;
+        $creditRep = $this->application->loan_writer;
 
         return [
             'currentDate' => Date::now()->format('Y-m-d'),
@@ -115,7 +115,7 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
         );
 
         throw_unless(
-            $this->application->owner,
+            $this->application->loan_writer,
             DocumentGenerationFailed::missingData(static::class, 'Application is missing owner')
         );
     }

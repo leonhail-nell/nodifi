@@ -3846,22 +3846,7 @@ parameters:
 			path: app/Documents/Actions/BuildBestInterestDutyDocument.php
 
 		-
-			message: "#^Cannot access property \\$guid on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
-			message: "#^Cannot access property \\$loan_writer on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
 			message: "#^Cannot access property \\$mycrm_id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
-			message: "#^Cannot access property \\$owner on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Documents/Actions/CreditGuideAndQuote.php
 
@@ -3903,11 +3888,6 @@ parameters:
 		-
 			message: "#^Cannot access property \\$mycrm_id on App\\\\User\\|null\\.$#"
 			count: 3
-			path: app/Documents/Actions/CreditProposalDisclosure.php
-
-		-
-			message: "#^Cannot access property \\$owner on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
 			path: app/Documents/Actions/CreditProposalDisclosure.php
 
 		-

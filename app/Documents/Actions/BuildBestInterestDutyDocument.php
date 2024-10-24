@@ -24,9 +24,9 @@ final readonly class BuildBestInterestDutyDocument
             new RuntimeException("BID does not exist for application {$application->id}"),
         );
 
-        $owner = $application->owner;
+        $owner = $application->loan_writer;
         $bidFilename = $application->bid->bid_filename;
-        $brokerId = $application->owner->mycrm_id;
+        $brokerId = $application->loan_writer->mycrm_id;
         $bidLender = $application->bid->bidLenders
             ->where('lender_type', 'Primary')
             ->first();

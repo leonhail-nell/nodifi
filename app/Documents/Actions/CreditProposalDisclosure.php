@@ -42,7 +42,7 @@ class CreditProposalDisclosure
 
     protected function createWithDataFromMyCRM(CPD $cpd): CreditProposalDisclosureDocument
     {
-        $owner = $cpd->application->owner;
+        $owner = $cpd->application?->loan_writer;
 
         throw_if(
             is_null($owner->mycrm_id),

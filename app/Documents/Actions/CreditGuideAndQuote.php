@@ -19,8 +19,8 @@ class CreditGuideAndQuote
     public function __invoke(Person $person): Documents\CreditGuideAndQuote
     {
         throw_if(
-            is_null($person->application->loan_writer),
-            new RuntimeException("Application {$person->application->guid} has loan writer.")
+            is_null($person->application?->loan_writer),
+            new RuntimeException("Application {$person->application?->guid} has loan writer.")
         );
 
         return Feature::active(DocumentDataViaMyCRM::class)
@@ -54,7 +54,7 @@ class CreditGuideAndQuote
 
     protected function createWithDataFromMyCRM(Person $person): Documents\CreditGuideAndQuote
     {
-        $userId = $person->application->owner->mycrm_id;
+        $userId = $person->application?->loan_writer->mycrm_id;
 
         $connector = MyCRMConnector::onBehalfOfUser($userId);
 
