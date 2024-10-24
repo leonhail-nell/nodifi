@@ -73,6 +73,22 @@ export const PayoutDetails = ({ control }: PayoutDetailsProps) => {
           )}
         />
 
+        <FieldWrapper
+          fieldId={'actualPayoutAmount'}
+          label={'Actual Payout Date'}
+          error={!!errors.payout?.actualPayoutDate}
+          errorMessage={errors.payout?.actualPayoutDate?.message}
+          renderField={(error, id) => (
+            <DatePickerField
+              id={id}
+              control={control}
+              name={'payout.actualPayoutDate'}
+              format={DateFormat.DAY_MONTH_YEAR}
+              error={error}
+            />
+          )}
+        />
+
         <LayoutGridItem xs={12}>
           <FieldWrapper
             fieldId={'lenderNotes'}

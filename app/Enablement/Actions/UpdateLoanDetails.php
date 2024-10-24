@@ -86,6 +86,10 @@ class UpdateLoanDetails
             'submission_comments' => $lenderNotes,
         ])->save();
 
+        $loan->application?->update([
+            'actual_early_payout_date' => $payout?->actualPayoutDate,
+        ]);
+
         return $loan->fresh();
     }
 }

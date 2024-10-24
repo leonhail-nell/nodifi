@@ -27,6 +27,7 @@ export const payoutFeesSchema = z.object({
   payoutQuote: z.string(),
   payoutQuoteExpiry: z.date().nullable().transform(dateInUtc),
   actualPayoutAmount: z.string(),
+  actualPayoutDate: z.date().nullable().transform(dateInUtc),
 });
 
 export const editLoanSpecificDetailsSchema = z.object({

@@ -18,6 +18,7 @@ class PayoutData extends Data
         public ?Money $payoutQuote,
         public ?Money $actualPayoutAmount,
         public ?CarbonInterface $payoutExpiry,
+        public ?CarbonInterface $actualPayoutDate,
     ) {}
 
     public static function fromLoan(Loan $loan): self
@@ -26,6 +27,7 @@ class PayoutData extends Data
             actualPayoutAmount: Money::makeWhen($loan->actual_payout_amount),
             payoutQuote: Money::makeWhen($loan->payout_quote),
             payoutExpiry: $loan->payout_expiry,
+            actualPayoutDate: $loan->application?->actual_early_payout_date,
         );
     }
 
@@ -35,6 +37,7 @@ class PayoutData extends Data
             actualPayoutAmount: Money::makeWhen($request->input('payout.actualPayoutAmount')),
             payoutQuote: Money::makeWhen($request->input('payout.payoutQuote')),
             payoutExpiry: $request->date('payout.payoutQuoteExpiry'),
+            actualPayoutDate: $request->date('payout.actualPayoutDate'),
         );
     }
 }

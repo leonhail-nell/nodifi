@@ -70,6 +70,7 @@ export const EditLoanDetailsDrawer = () => {
         payoutQuote: '',
         payoutQuoteExpiry: null,
         actualPayoutAmount: '',
+        actualPayoutDate: null,
       },
     },
     ...(isSuccess && {
@@ -111,6 +112,9 @@ export const EditLoanDetailsDrawer = () => {
             ? new Date(loanDetails?.payoutData.payoutExpiry)
             : null,
           actualPayoutAmount: loanDetails?.payoutData.actualPayoutAmount?.value ?? '',
+          actualPayoutDate: loanDetails?.payoutData.actualPayoutDate
+            ? new Date(loanDetails?.payoutData.actualPayoutDate)
+            : null,
         },
       },
     }),

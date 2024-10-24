@@ -44,6 +44,7 @@ beforeEach(function () {
         payoutQuote: Money::make('1000'),
         actualPayoutAmount: Money::make('1000'),
         payoutExpiry: Date::parse('2023-01-01'),
+        actualPayoutDate: Date::parse('2023-01-01'),
     );
 });
 
@@ -151,6 +152,9 @@ describe(UpdateLoanDetails::class, function () {
             ->payout_expiry->toBeNull()
             ->actual_payout_amount->toBeNull()
             ->submission_comments->toBeNull();
+
+        expect($loan->application)
+            ->actual_early_payout_date->toBeNull();
     });
 
     it('updates can set the other lender name when option selected', function (Lender $lender, ?string $expectedLenderName) {
