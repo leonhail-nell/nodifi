@@ -132,6 +132,35 @@ it('defaults to customer discount rate when locked discount is not set', functio
     'Customer discount rate is null' => [null, 0.0],
 ]);
 
+it('returns zero when incomes has no current employment', function () {
+    $application = Application::factory()->create();
+
+    $application->incomes()->save(
+        Income::factory()->secondaryAgePension()->create()
+    );
+
+    expect(ProxyHelpers::getTimeInEmploymentMonths($application->incomes))->toBe(0);
+});
+
+it('returns correctly term current employment', function (
+    callable $currentIncome,
+    float $expectedDuration,
+) {
+    Carbon::setTestNow('2024-10-24');
+    $application = Application::factory()->create();
+
+    $application->incomes()->save(
+        $currentIncome()
+    );
+
+    expect(ProxyHelpers::getTimeInEmploymentMonths($application->incomes))->toBe($expectedDuration);
+})->with([
+    'PAYG Employment' => [fn () => Income::factory()->currentPaygEmployment()->create(), 100.2],
+    'Self Employed' => [fn () => Income::factory()->currentSelfEmployed()->create(['start_date' => '2023-08-01']), 15.0],
+    'Business Income' => [fn () => Income::factory()->currentBusinessIncome()->create(), 75.86666666666666],
+    'Company Director Income' => [fn () => Income::factory()->currentCompanyDirectorIncome()->create(), 161.1],
+]);
+
 dataset('britishAmericanProvider', function () {
     yield 'Australian Credit Licence' => ['Australian Credit License', 'Australian Credit Licence'];
 

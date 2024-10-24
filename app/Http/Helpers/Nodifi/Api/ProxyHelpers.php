@@ -234,6 +234,7 @@ class ProxyHelpers
                     break;
 
                     // # updated logic to set previous residential(occupancy)/employment to 0 when current >= 36 months
+                case 'getTimeInEmploymentMonths':
                 case 'getTimeInPreviousEmploymentMonths':
                 case 'getHowLongWasTheGapWeeks':
                     if (self::getTimeInEmploymentMonths($resource) >= 36) {
@@ -472,7 +473,7 @@ class ProxyHelpers
         if (! empty($current_income->estimated_term_in_months)) {
             return $current_income->estimated_term_in_months;
         } else {
-            return;
+            return 0;
         }
     }
 
