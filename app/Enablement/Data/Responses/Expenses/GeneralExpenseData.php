@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Data\Responses\Expenses;
 
+use App\ApplicationForms\Expenses\Concerns\FiltersExpenses;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -15,10 +16,13 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 class GeneralExpenseData extends Data
 {
+    use FiltersExpenses;
+
     #[Computed]
     public Money $totalExpenses;
 
     public function __construct(
+        public AccommodationExpenseData $accommodationExpenses,
         public PropertyExpenseData $propertyExpenses,
         public UtilityExpenseData $utilityExpenses,
         public InsuranceExpenseData $insuranceExpenses,
@@ -26,7 +30,8 @@ class GeneralExpenseData extends Data
         public VehicleExpenseData $vehicleExpenses,
         public OtherLivingExpenseData $otherLivingExpenses,
     ) {
-        $this->totalExpenses = $propertyExpenses->totalExpenses
+        $this->totalExpenses = $accommodationExpenses->totalExpenses
+            ->add($propertyExpenses->totalExpenses)
             ->add($utilityExpenses->totalExpenses)
             ->add($insuranceExpenses->totalExpenses)
             ->add($educationExpenses->totalExpenses)
@@ -36,14 +41,18 @@ class GeneralExpenseData extends Data
 
     public static function fromPerson(Person $person): self
     {
+        $livingExpense = $person->expenses->first->isLivingExpenses();
+        $accommodationExpenses = $person->expenses->filter(fn ($expense) => self::isAccommodationExpense($expense));
+
         /**
          * @var Collection<string, \App\Nodifi\Money\Money> $livingExpenses
          */
-        $livingExpenses = $person->expenses->first()?->livingExpenses
+        $livingExpenses = $livingExpense?->livingExpenses
             ->keyBy('type.value')
             ->map->monthly_amount;
 
         return new self(
+            accommodationExpenses: AccommodationExpenseData::fromAccommodationExpenses($accommodationExpenses),
             propertyExpenses: PropertyExpenseData::fromLivingExpenses($livingExpenses),
             utilityExpenses: UtilityExpenseData::fromLivingExpenses($livingExpenses),
             insuranceExpenses: InsuranceExpenseData::fromLivingExpenses($livingExpenses),
@@ -55,16 +64,18 @@ class GeneralExpenseData extends Data
 
     public static function fromApplication(Application $application): self
     {
-        $expense = $application->expenses->first->isLivingExpense();
+        $livingExpense = $application->expenses->first->isLivingExpense();
+        $accommodationExpenses = $application->expenses->filter(fn ($expense) => self::isAccommodationExpense($expense));
 
         /**
          * @var Collection<string, \App\Nodifi\Money\Money> $livingExpenses
          */
-        $livingExpenses = $expense?->livingExpenses
+        $livingExpenses = $livingExpense?->livingExpenses
             ->keyBy('type.value')
             ->map->monthly_amount;
 
         return new self(
+            accommodationExpenses: AccommodationExpenseData::fromAccommodationExpenses($accommodationExpenses),
             propertyExpenses: PropertyExpenseData::fromLivingExpenses($livingExpenses),
             utilityExpenses: UtilityExpenseData::fromLivingExpenses($livingExpenses),
             insuranceExpenses: InsuranceExpenseData::fromLivingExpenses($livingExpenses),

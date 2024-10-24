@@ -25,6 +25,10 @@ export const ExpensesTableOld = ({ generalExpenses }: ExpensesTableProps) => {
       </TableHead>
       <TableBody>
         <ExpenseContentRow
+          title={'Rent / Board'}
+          value={generalExpenses?.accommodationExpenses.totalExpenses.currency}
+        />
+        <ExpenseContentRow
           title={'Food & Clothing'}
           value={generalExpenses?.otherLivingExpenses.groceriesFoodAndAlcohol.currency}
         />
