@@ -464,7 +464,7 @@ class ProxyHelpers
         $months = 0;
 
         if (! empty($current_income->start_date)) {
-            $now = date('d/m/Y');
+            $now = Date::now();
             $days = self::diff_in_days($current_income->start_date, $now);
 
             return (float) $days / 30;  //round one month to 30 days;
