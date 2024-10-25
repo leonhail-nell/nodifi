@@ -149,7 +149,7 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
         description: data.description || '',
       },
       applicantSituation: {
-        dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : new Date(),
+        dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : undefined,
         employmentType: data.employmentType,
         residentialStatus: data.residentialStatus,
         hasInvestmentProperty: !!data.propertyOwner,
@@ -220,15 +220,17 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
               maskitoParseNumber(data.loanRequirements.balloon)
             ),
       termRequested: data.loanRequirements.preferredLoanTerm,
-      dateOfBirth: format(data.applicantSituation.dateOfBirth, DateFormat.YEAR_MONTH_DAY),
+      dateOfBirth: data.applicantSituation.dateOfBirth
+        ? format(data.applicantSituation.dateOfBirth, DateFormat.YEAR_MONTH_DAY)
+        : undefined,
       employmentStatus: data.applicantSituation.employmentType,
       residentialStatus: data.applicantSituation.residentialStatus,
       propertyOwner: data.applicantSituation.hasInvestmentProperty ?? false,
       creditStatus: data.applicantSituation.creditDefaults,
       previouslyBankrupt: data.applicantSituation.bankruptcyClaimed,
       creditScore: data.applicantSituation.creditScore || undefined,
-      requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee),
-      customerDiscountRate: data.quoteCustomisation.customerRateReduction,
+      requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee || '0'),
+      customerDiscountRate: data.quoteCustomisation.customerRateReduction ?? '0',
       template: isTemplate,
     };
   }
@@ -282,7 +284,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     creditStatus: data.applicantSituationCommercial.creditDefaults,
     previouslyBankrupt: data.applicantSituationCommercial.bankruptcyClaimed,
     creditScore: data.applicantSituationCommercial.creditScore || undefined,
-    requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee),
+    requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee || '0'),
     preferredRate:
       data.quoteCustomisation.brokerageMethod === BrokerageMethods.preferredRate
         ? data.quoteCustomisation.preferredRate

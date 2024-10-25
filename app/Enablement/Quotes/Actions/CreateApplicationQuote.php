@@ -9,6 +9,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Enablement\Quotes\Enums\ApplicationQuoteType;
 use App\Enums\ProductType;
+use App\Enums\Purchases\VendorType;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\ElectricVehicle;
@@ -18,11 +19,13 @@ use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\QuoteSetting;
+use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -67,9 +70,9 @@ final readonly class CreateApplicationQuote
             'product_type' => $primarySecurity
                 ? ProductType::Secured
                 : ProductType::Unsecured,
-            'loan_product' => $primarySecurity
-                ? LoanProduct::consumerAsset()
-                : LoanProduct::consumerUnsecured(),
+            'loan_product' => $application->isCommercial()
+                ? LoanProduct::commercialAsset()
+                : LoanProduct::consumerAsset(),
             'amount_required' => (int) ($primarySecurity?->required_loan_amount ?: 0),
             'balloon_requested' => 0.0,
             'term_requested' => TermRequested::tryFromNull($application->loan?->requested_term_months)->value
@@ -80,12 +83,12 @@ final readonly class CreateApplicationQuote
             'sub_asset_type' => Purchase::purchase()->value === $primarySecurity?->kind?->parent?->id
                 ? null
                 : $primarySecurity->kind->value ?? null,
-            'electric_vehicle' => ElectricVehicle::No->value,
+            'electric_vehicle' => ElectricVehicle::fromFuelType(FuelType::tryFromNull($primarySecurity?->fuel_type)),
             'vehicle_condition' => $primarySecurity?->condition,
             'vehicle_year' => $primarySecurity?->year_of_manufacture,
             'vehicle_purchase_price' => $primarySecurity?->purchase_price,
             'nvic' => $primarySecurity?->nvic,
-            'vendor_type' => $primarySecurity?->vendor_type,
+            'vendor_type' => SaleType::fromVendorType(VendorType::tryFromNull($primarySecurity?->vendor_type)),
             'deposit' => $primarySecurity?->cash_deposit,
             'payout_amount' => (int) ($primarySecurity?->payout_amount ?: 0),
             'trade_value' => (int) ($primarySecurity?->trade_in_amount ?: 0),

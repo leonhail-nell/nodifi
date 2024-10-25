@@ -115,6 +115,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
                   variant="outlined"
                   allowNegative={false}
                   value={value}
+                  placeholder="0.00"
                   InputProps={{
                     startAdornment: <InputAdornment position="start">$</InputAdornment>,
                     inputProps: { style: { textAlign: 'right' } },

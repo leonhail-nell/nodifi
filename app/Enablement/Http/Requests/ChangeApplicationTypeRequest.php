@@ -47,6 +47,7 @@ class ChangeApplicationTypeRequest extends FormRequest implements HasOpenApiSche
                 Rule::exists(Person::class, 'id')->where('application_id', $this->application?->id),
             ],
             'secondaryPersonRole' => [
+                'nullable',
                 'required_with:secondaryPerson',
                 Rule::in([
                     Kinds\Part::applicant()->value,

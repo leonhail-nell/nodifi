@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Enums\Purchases\VendorType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -26,4 +27,14 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-class SaleType extends Value {}
+class SaleType extends Value
+{
+    public static function fromVendorType(?VendorType $vendorType): ?self
+    {
+        return match ($vendorType) {
+            VendorType::Dealer => static::dealer(),
+            VendorType::Private => static::privateSale(),
+            default => null,
+        };
+    }
+}

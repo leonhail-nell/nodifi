@@ -129,7 +129,7 @@ class QuotesController extends Controller
                 ? IncomeVerificationMethod::from($request->businessIncomeVerificationMethod)
                 : null,
             paymentTerms: PaymentTerm::tryFrom($request->input('paymentTerms')) ?: PaymentTerm::inArrears(),
-            creditScoreRange: $request->creditScoreRange,
+            creditScoreRange: $request->creditScore,
             dateOfBirth: Date::parse($request->dateOfBirth),
             customerDiscountRate: $request->customerDiscountRate,
             requestedBrokerFee: $request->requestedBrokerFee,

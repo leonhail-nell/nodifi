@@ -348,3 +348,27 @@ it('requires valid primary person', function () {
         ->assertBadRequest()
         ->assertValidationFields('primaryPerson');
 });
+
+it('only requires secondary person role when it is needed', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => (string) ApplicantType::person(),
+            'isForBusinessUse' => true,
+            'loanType' => LoanType::assetFinance(),
+            'primaryPerson' => null,
+            'secondaryPerson' => null,
+            'secondaryPersonRole' => null,
+        ],
+    )->assertNoContent();
+
+    assertEquals($application->refresh()->people->count(), 1);
+});

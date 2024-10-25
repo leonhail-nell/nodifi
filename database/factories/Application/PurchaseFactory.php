@@ -6,6 +6,7 @@ use App\Enums\Purchases\VendorType;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Kinds;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Arr;
@@ -90,6 +91,7 @@ class PurchaseFactory extends Factory
             'odometer' => 5000,
             'body_type' => 'sedan',
             'purchase_known' => null,
+            'fuel_type' => FuelType::Electric->value,
         ]);
     }
 

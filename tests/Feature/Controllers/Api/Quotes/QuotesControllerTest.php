@@ -358,6 +358,7 @@ it('can edit quote setting', function (): void {
             'previouslyBankrupt' => false,
             'propertyOwner' => false,
             'creditStatus' => CreditStatus::noInfringements()->value,
+            'creditScore' => '1200',
         ], $this->authenticateAs($this->resolveActor('user')))
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());

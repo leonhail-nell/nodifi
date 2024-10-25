@@ -55,7 +55,7 @@ it('creates a lender comparison', function () {
         ->term_requested->toBe('36')
         ->asset_type->toBe(AssetType::MotorVehicle->value)
         ->sub_asset_type->toBe(null)
-        ->electric_vehicle->toBe(ElectricVehicle::No->value)
+        ->electric_vehicle->toBe(ElectricVehicle::FullElectric->value)
         ->vehicle_condition->toBe((string) Condition::used())
         ->vehicle_year->toBe('2019')
         ->vehicle_purchase_price->toBe(88296.0)
@@ -102,7 +102,7 @@ it('creates a lender comparison from an empty application', function () {
         ->name->toBe('Lender Comparison')
         ->description->toBe('')
         ->product_type->toBe(ProductType::Unsecured)
-        ->loan_product->toBe((string) LoanProduct::consumerUnsecured())
+        ->loan_product->toBe((string) LoanProduct::consumerAsset())
         ->amount_required->toBe(0.0)
         ->balloon_requested->toBe(0.0)
         ->term_requested->toBe('48')
@@ -192,4 +192,28 @@ it('creates a loan calculator that is seperate from the one attached to the loan
     expect($applicationQuote->loanCalculator)->not->toBeNull();
     expect($applicationQuote->loanCalculator)->type->toBe(CalculatorType::AmortisationCalculator);
     expect($application->calculators)->toHaveCount(2);
+});
+
+it('creates a commercial lender comparison', function () {
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application = Application::factory()
+            ->owned()
+            ->commercialEntity()
+            ->create(),
+        type: ApplicationQuoteType::LenderComparison
+    );
+
+    expect($applicationQuote->lenderComparison->loan_product)->toBe(LoanProduct::commercialAsset()->value);
+});
+
+it('creates a consumer lender comparison', function () {
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application = Application::factory()
+            ->owned()
+            ->consumerIndividual()
+            ->create(),
+        type: ApplicationQuoteType::LenderComparison
+    );
+
+    expect($applicationQuote->lenderComparison->loan_product)->toBe(LoanProduct::consumerAsset()->value);
 });

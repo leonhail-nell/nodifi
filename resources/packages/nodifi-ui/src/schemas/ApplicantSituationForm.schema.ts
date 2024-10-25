@@ -7,9 +7,11 @@ import z from 'zod';
 
 export const applicantSituationFormSchema = z
   .object({
-    dateOfBirth: z.date({
-      required_error: 'Date Of Birth required',
-    }),
+    dateOfBirth: z
+      .date({
+        required_error: 'Date Of Birth required',
+      })
+      .optional(),
     employmentType: z.nativeEnum(NodifiEnumValuesEmploymentJobStatus, {
       required_error: 'Employment Type required',
     }),
