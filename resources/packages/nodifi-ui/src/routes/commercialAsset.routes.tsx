@@ -1,29 +1,38 @@
-import { ApplicationErrorBoundary, PageContainer, PageHeader, PageLoader, PageTitle } from '@/components';
+import {
+  ApplicationErrorBoundary,
+  ErrorBoundary,
+  PageContainer,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+} from '@/components';
 import { useNode } from '@/hooks';
 import {
   AddAssetsAndLiabilities,
   AddEmployment,
   AddIncome,
   AddPrimaryBorrower,
+  AddSpv,
   AssetsAndLiabilitiesOverview,
   CommercialAssetExpensesIndex,
   EditAssetsAndLiabilities,
   EditBusinessIncome,
   EditEmployment,
   EditIncome,
-  EntityStructure,
   EntityStructureEditDetails,
+  EntityStructureRoleTreeLayout,
   IncomeIndex,
   ReferencesBrokerAdd,
   ReferencesBrokerEdit,
   ReferencesBrokerIndex,
+  RoleTree,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
 } from '@/pages';
+import { EntityStructureLoader, NodeLoader } from '@/routes';
 import { NodifiEnumKindsPerson } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { Navigate, RouteObject, useParams } from 'react-router-dom';
-
 const IncomeLoader = () => {
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId, { useErrorBoundary: true });
@@ -70,149 +79,178 @@ export const commercialAssetRoutes = (): RouteObject[] => {
       children: [
         {
           index: true,
-          element: <Navigate to={'./add-primary-borrower'} />,
-        },
-        {
-          path: 'add-primary-borrower',
-          element: <AddPrimaryBorrower />,
+          element: <Navigate to={'./entity-structure/add-primary-borrower'} />,
         },
         {
           path: 'entity-structure',
+          errorElement: <ErrorBoundary />,
           children: [
             {
               index: true,
-              element: <EntityStructure />,
+              element: <EntityStructureLoader />,
             },
             {
-              path: ':node',
+              path: 'role-tree',
+              element: <EntityStructureRoleTreeLayout />,
               children: [
                 {
-                  path: 'person',
-                  children: [
-                    {
-                      path: 'create',
-                      element: <RoleTreeAddPerson backButtonProps={{ to: '../../../', label: 'Entity Structure' }} />,
-                    },
-                  ],
-                },
-                {
-                  path: 'business',
-                  children: [
-                    {
-                      path: 'create',
-                      element: <RoleTreeAddBusiness backButtonProps={{ to: '../../../', label: 'Entity Structure' }} />,
-                    },
-                  ],
-                },
-                {
-                  path: 'details',
-                  element: <EntityStructureEditDetails nextButtonProps={{ to: '../income' }} />,
-                },
-                {
-                  path: 'income',
+                  path: ':structure',
                   children: [
                     {
                       index: true,
-                      element: <IncomeLoader />,
-                    },
-                    {
-                      path: ':person',
-                      children: [
-                        {
-                          index: true,
-                          element: (
-                            <CommercialAssetIncomeIndex
-                              nextButtonProps={{ to: '../../assets-and-liabilities' }}
-                              backButtonProps={{ to: '../../details' }}
-                            />
-                          ),
-                        },
-                        {
-                          path: 'create',
-                          children: [
-                            {
-                              index: true,
-                              element: <AddIncome />,
-                            },
-                          ],
-                        },
-                        {
-                          path: 'employment',
-                          children: [
-                            {
-                              path: 'create',
-                              element: <AddEmployment />,
-                            },
-                            {
-                              path: ':income',
-                              element: <EditEmployment />,
-                            },
-                          ],
-                        },
-                        {
-                          path: ':income',
-                          children: [
-                            {
-                              index: true,
-                              element: <EditIncome />,
-                            },
-                          ],
-                        },
-                      ],
-                    },
-                  ],
-                },
-                {
-                  path: 'assets-and-liabilities',
-                  children: [
-                    {
-                      index: true,
-                      element: <AssetsAndLiabilitiesOverview />,
+                      element: <RoleTree />,
                     },
                     {
                       path: ':node',
+                      element: <NodeLoader />,
                       children: [
                         {
-                          path: 'create',
-                          element: <AddAssetsAndLiabilities commercialAsset backButtonProps={{ to: '../../' }} />,
-                        },
-                        {
-                          path: ':asset',
+                          path: 'person',
                           children: [
                             {
-                              path: ':kind',
+                              path: 'create',
+                              element: (
+                                <RoleTreeAddPerson backButtonProps={{ to: '../../../', label: 'Entity Structure' }} />
+                              ),
+                            },
+                          ],
+                        },
+                        {
+                          path: 'business',
+                          children: [
+                            {
+                              path: 'create',
+                              element: (
+                                <RoleTreeAddBusiness backButtonProps={{ to: '../../../', label: 'Entity Structure' }} />
+                              ),
+                            },
+                          ],
+                        },
+                        {
+                          path: 'details',
+                          element: <EntityStructureEditDetails nextButtonProps={{ to: '../income' }} />,
+                        },
+                        {
+                          path: 'income',
+                          children: [
+                            {
+                              index: true,
+                              element: <IncomeLoader />,
+                            },
+                            {
+                              path: ':person',
                               children: [
                                 {
-                                  path: 'edit',
+                                  index: true,
                                   element: (
-                                    <EditAssetsAndLiabilities
-                                      commercialAsset
-                                      backButtonProps={{ to: '../../../../' }}
+                                    <CommercialAssetIncomeIndex
+                                      nextButtonProps={{ to: '../../assets-and-liabilities' }}
+                                      backButtonProps={{ to: '../../details' }}
                                     />
                                   ),
+                                },
+                                {
+                                  path: 'create',
+                                  children: [
+                                    {
+                                      index: true,
+                                      element: <AddIncome />,
+                                    },
+                                  ],
+                                },
+                                {
+                                  path: 'employment',
+                                  children: [
+                                    {
+                                      path: 'create',
+                                      element: <AddEmployment />,
+                                    },
+                                    {
+                                      path: ':income',
+                                      element: <EditEmployment />,
+                                    },
+                                  ],
+                                },
+                                {
+                                  path: ':income',
+                                  children: [
+                                    {
+                                      index: true,
+                                      element: <EditIncome />,
+                                    },
+                                  ],
                                 },
                               ],
                             },
                           ],
                         },
+                        {
+                          path: 'assets-and-liabilities',
+                          children: [
+                            {
+                              index: true,
+                              element: <AssetsAndLiabilitiesOverview />,
+                            },
+                            {
+                              path: ':node',
+                              children: [
+                                {
+                                  path: 'create',
+                                  element: (
+                                    <AddAssetsAndLiabilities commercialAsset backButtonProps={{ to: '../../' }} />
+                                  ),
+                                },
+                                {
+                                  path: ':asset',
+                                  children: [
+                                    {
+                                      path: ':kind',
+                                      children: [
+                                        {
+                                          path: 'edit',
+                                          element: (
+                                            <EditAssetsAndLiabilities
+                                              commercialAsset
+                                              backButtonProps={{ to: '../../../../' }}
+                                            />
+                                          ),
+                                        },
+                                      ],
+                                    },
+                                  ],
+                                },
+                              ],
+                            },
+                          ],
+                        },
+                        {
+                          path: 'expenses',
+                          children: [
+                            {
+                              index: true,
+                              element: (
+                                <CommercialAssetExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />
+                              ),
+                            },
+                          ],
+                        },
+                        {
+                          path: 'relationships',
+                          element: <>relationships</>,
+                        },
                       ],
                     },
                   ],
                 },
-                {
-                  path: 'expenses',
-                  children: [
-                    {
-                      index: true,
-                      element: <CommercialAssetExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />,
-                    },
-                  ],
-                },
-                {
-                  path: 'relationships',
-                  element: <>relationships</>,
-                },
               ],
+            },
+            {
+              path: 'spv/create',
+              element: <AddSpv backButtonProps={{ label: 'Entity Structure' }} />,
+            },
+            {
+              path: 'add-primary-borrower',
+              element: <AddPrimaryBorrower />,
             },
           ],
         },

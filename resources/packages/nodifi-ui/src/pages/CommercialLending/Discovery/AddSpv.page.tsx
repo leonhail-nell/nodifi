@@ -15,7 +15,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
-export const AddSpv = () => {
+type AddSpvProps = {
+  backButtonProps?: {
+    label: string;
+    to?: string;
+  };
+};
+
+export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
   const { application } = useParams();
   const navigate = useNavigate();
   const addSpvMutation = useAddSpv();
@@ -113,8 +120,8 @@ export const AddSpv = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        <Link to={`../`}>
-          <NavigationBack label="Discovery" />
+        <Link to={backButtonProps?.to ?? `../`}>
+          <NavigationBack label={backButtonProps?.label ?? 'Back'} />
         </Link>
 
         <PageTitle title={'Add Additional Entity'} />

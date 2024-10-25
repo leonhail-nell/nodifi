@@ -74,7 +74,7 @@ const NodeList = ({ applicationType, nodeId, entityParentKindId, structureId }: 
         case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
         case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
         case NodifiEnumValuesApplicationType.CommercialPartnership:
-          return `commercial-asset/entity-structure/${nodeId}/${route}`;
+          return `commercial-asset/entity-structure/role-tree/${structureId}/${nodeId}/${route}`;
         case NodifiEnumValuesApplicationType.CommercialLending:
           return `commercial-lending/discovery/role-tree/${structureId}/${nodeId}/${route}`;
         default:

@@ -38,7 +38,7 @@ export const discoveryRoutes = (): RouteObject[] => {
               children: [
                 {
                   index: true,
-                  element: <RoleTree />,
+                  element: <RoleTree allowDeleteNode={false} />,
                 },
                 {
                   path: ':node',
@@ -154,7 +154,7 @@ export const discoveryRoutes = (): RouteObject[] => {
         },
         {
           path: 'spv/create',
-          element: <AddSpv />,
+          element: <AddSpv backButtonProps={{ label: 'Discovery' }} />,
         },
         {
           path: 'no-primary-entity',

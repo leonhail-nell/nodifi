@@ -5,6 +5,7 @@ export * from './ConsumerAssetLoader.loader';
 export * from './CreditPapersLoader.loader';
 export * from './DiscoveryLoader.loader';
 export * from './EntitiesLoader.loader';
+export * from './EntityStructureLoader.loader';
 export * from './FeasibilityLoader.loader';
 export * from './FeasibilityToolLoader.loader';
 export * from './IncomeLoader.loader';

@@ -1,6 +1,7 @@
 import { BaseDialog, BaseDialogProps } from '@/components';
 import { useUpdateSpv } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { DeleteOutline } from '@mui/icons-material';
 import { Stack, TextField, Typography } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { useParams, useRevalidator } from 'react-router-dom';
@@ -10,9 +11,10 @@ export interface EditSpvDialogProps extends BaseDialogProps {
   purpose: string;
   description?: string;
   onClose: () => void;
+  onDelete?: () => void;
 }
 
-export const EditSpvNameDialog = ({ title, purpose, actions, onClose, ...rest }: EditSpvDialogProps) => {
+export const EditSpvDialog = ({ title, purpose, actions, onClose, onDelete, ...rest }: EditSpvDialogProps) => {
   const { register, handleSubmit } = useForm<{ purpose: string }>({
     defaultValues: {
       purpose,
@@ -66,6 +68,17 @@ export const EditSpvNameDialog = ({ title, purpose, actions, onClose, ...rest }:
           color: 'inherit',
         },
       }}
+      tertiaryAction={
+        onDelete && {
+          text: 'Delete Structure',
+          onClick: onDelete,
+          icon: DeleteOutline,
+          buttonProps: {
+            variant: 'text',
+            color: 'error',
+          },
+        }
+      }
       {...rest}
     >
       <Stack spacing={2}>
