@@ -3272,7 +3272,7 @@ parameters:
 
 		-
 			message: "#^Call to an undefined method Omniphx\\\\Forrest\\\\Client\\:\\:jobs\\(\\)\\.$#"
-			count: 6
+			count: 3
 			path: app/Console/Commands/SyncApplicationsToNodifiCRM.php
 
 		-

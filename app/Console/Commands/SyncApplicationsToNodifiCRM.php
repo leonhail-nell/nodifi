@@ -52,7 +52,7 @@ class SyncApplicationsToNodifiCRM extends Command
         foreach ($chunks as $index => $chunk) {
             if ($doCsv) {
                 $oppCsv .= $this->arrayToCsv(
-                    $applications->map(fn ($a) => [
+                    $chunk->map(fn ($a) => [
                         'NodifiApplicationExternalID__c' => $a->id,
                         ...OpportunityData::fromApplication($a)->toArray(),
                     ]),
@@ -60,7 +60,7 @@ class SyncApplicationsToNodifiCRM extends Command
                 );
 
                 $troCsv .= $this->arrayToCsv(
-                    $applications->map(fn ($a) => [
+                    $chunk->map(fn ($a) => [
                         'Source_Application_ID__c' => $a->id,
                         ...$this->troGenerator->fromApplication($a),
                     ]),
@@ -68,7 +68,6 @@ class SyncApplicationsToNodifiCRM extends Command
                 );
             } else {
                 $this->syncTro($chunk);
-                $this->syncOpportunity($chunk);
             }
 
             $bar->advance();
@@ -122,44 +121,6 @@ class SyncApplicationsToNodifiCRM extends Command
                 'externalIdFieldName' => 'Source_Application_ID__c',
                 'contentType' => 'CSV',
                 'operation' => 'upsert',
-            ],
-        ]);
-
-        $this->salesforce->jobs("ingest/{$bulkJob['id']}/batches", [
-            'method' => 'PUT',
-            'headers' => [
-                'Content-Type' => 'text/csv',
-            ],
-            'body' => $csv,
-        ]);
-
-        $this->salesforce->jobs("ingest/{$bulkJob['id']}/", [
-            'method' => 'PATCH',
-            'body' => [
-                'state' => 'UploadComplete',
-            ],
-        ]);
-    }
-
-    /**
-     * @param  Collection<Application>  $applications
-     */
-    private function syncOpportunity(Collection $applications): void
-    {
-        $csv = $this->arrayToCsv(
-            $applications->map(fn ($a) => [
-                'NodifiApplicationExternalID__c' => $a->id,
-                ...OpportunityData::fromApplication($a)->toArray(),
-            ])
-        );
-
-        $bulkJob = $this->salesforce->jobs('ingest', [
-            'method' => 'POST',
-            'body' => [
-                'object' => 'Opportunity',
-                'externalIdFieldName' => 'NodifiApplicationExternalID__c',
-                'contentType' => 'CSV',
-                'operation' => 'update',
             ],
         ]);
 
