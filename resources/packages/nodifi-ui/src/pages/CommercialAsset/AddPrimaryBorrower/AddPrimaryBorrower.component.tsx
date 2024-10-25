@@ -112,7 +112,7 @@ export const AddPrimaryBorrower = () => {
   }
 
   if (isSuccess && primaryBorrower) {
-    return <Navigate to={'../entity-structure'} />;
+    return <Navigate to={'../../entity-structure'} />;
   }
 
   return (
