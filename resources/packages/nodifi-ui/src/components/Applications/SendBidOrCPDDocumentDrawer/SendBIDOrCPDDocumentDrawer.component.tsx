@@ -4,19 +4,19 @@ import { useModal } from '@/hooks';
 import { Checkbox, Chip, ListItem, ListItemButton, ListItemIcon, ListItemText, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
 
-export const SendBIDOrCPDDDocumentDrawer = ({
+export const SendBIDOrCPDDocumentDrawer = ({
   people = [],
   onSend,
 }: {
   people: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData[];
   onSend?: (data: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData[]) => void;
 }) => {
-  const [, close, isOpen] = useModal(Modal.SendBIDOrCPDDDocumentDrawer);
+  const [, close, isOpen] = useModal(Modal.SendBIDOrCPDDocumentDrawer);
   const [selectedApplicants, setSelectedApplicants] = useState<string[]>([]);
 
   return (
     <BaseDrawer
-      title={'Send BID/CPDD Document'}
+      title={'Send BID/CPD Document'}
       open={isOpen}
       onClose={close}
       disableContentPadding

@@ -31,7 +31,7 @@ describe(SendBidController::class, function () {
             ->assertUnauthorized();
     });
 
-    it('dispatches send bid document event', function () {
+    it('dispatches send bid document event and returns uri', function () {
         Queue::fake();
 
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -64,7 +64,8 @@ describe(SendBidController::class, function () {
         postJson(route('api.v2.applications.enablement.bid.send', [
             'application' => $application->guid,
         ]))
-            ->assertCreated();
+            ->assertCreated()
+            ->assertJsonPath('uri', fn ($uri) => ! empty($uri));
 
         Queue::assertPushed(SendBidDocumentToSign::class);
     });

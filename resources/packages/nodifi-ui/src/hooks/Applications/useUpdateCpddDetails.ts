@@ -16,7 +16,7 @@ export const useUpdateCpddDetails = () => {
     mutationFn: ({ application, data }: useUpdateCpddDetailsRequest) =>
       client.patch(`applications/${application}/enablement/cpdd`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries(['applications', application]);
+      queryClient.invalidateQueries(['applications', application]);
     },
   });
 };

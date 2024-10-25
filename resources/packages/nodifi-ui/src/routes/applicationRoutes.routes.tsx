@@ -8,7 +8,7 @@ import {
   CommercialLendingIndex,
   Documents,
   EditBidDocument,
-  EditCpddDocument,
+  EditCpdDocument,
   EditSecurity,
   Entities,
   GenerateDocument,
@@ -112,7 +112,7 @@ export const applicationRoutes = (): RouteObject[] => [
       },
       {
         path: 'cpdd',
-        element: <EditCpddDocument />,
+        element: <EditCpdDocument />,
       },
       {
         path: 'bid',

@@ -221,7 +221,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
                 <ListItemIcon>
                   <DescriptionOutlined />
                 </ListItemIcon>
-                <ListItemText>Generate CPDD Document</ListItemText>
+                <ListItemText>Generate CPD Document</ListItemText>
               </MenuItem>
             )}
           {isAccessible('enablementV2') &&

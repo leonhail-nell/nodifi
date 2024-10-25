@@ -9,7 +9,7 @@ export * from './BusinessDetails';
 export * from './BusinessFinancials';
 export * from './ChangeApplicationStatusDialog';
 export * from './ChangeApplicationTypeDialog';
-export * from './CpddDocumentEditorForm';
+export * from './CpdDocumentEditorForm';
 export * from './EditBidSecondaryLenderDrawer';
 export * from './EditLoanDetailsDrawer';
 export * from './ExpensesTable';

@@ -1,5 +1,5 @@
 import { FieldWrapper, KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
-import { EditCpddDocumentSchemaType } from '@/schemas';
+import { EditCpdDocumentSchemaType } from '@/schemas';
 import { Alert, AlertTitle, Stack, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
@@ -9,7 +9,7 @@ type CpddDocumentEditorFormProps = {
   primaryLender?: App.Enablement.Data.Responses.LenderDetailsData;
 };
 
-export const CpddDocumentEditorForm = ({
+export const CpdDocumentEditorForm = ({
   clientPreferences,
   priorities,
   primaryLender,
@@ -17,7 +17,7 @@ export const CpddDocumentEditorForm = ({
   const {
     register,
     formState: { errors },
-  } = useFormContext<EditCpddDocumentSchemaType>();
+  } = useFormContext<EditCpdDocumentSchemaType>();
 
   return (
     <Stack spacing={2}>
