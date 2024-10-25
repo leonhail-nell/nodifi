@@ -16,8 +16,10 @@ export const useUpdateAddress = () => {
   return useMutation({
     mutationFn: ({ application, people, occupancy, data }: UpdateAddressRequest) =>
       client.patch(`applications/${application}/forms/people/${people}/addresses/${occupancy}`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+    onSuccess: (_, { application, people }) => {
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'forms', 'people', people],
+      });
     },
   });
 };

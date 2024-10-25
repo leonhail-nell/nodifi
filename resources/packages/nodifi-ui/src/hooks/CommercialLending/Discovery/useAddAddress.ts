@@ -17,8 +17,10 @@ export const useAddAddress = () => {
       occupancy?: string;
       data?: EditAddressDrawerSchemaType;
     }) => client.post(`applications/${application}/forms/people/${people}/addresses`, { ...data }),
-    onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+    onSuccess: (_, { application, people }) => {
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'forms', 'people', people],
+      });
     },
   });
 };
