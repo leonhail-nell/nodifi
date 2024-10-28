@@ -1,10 +1,10 @@
 import {
   EnumsPurchasesVendorType,
   NodifiEnumValuesCondition,
-  TypeOfEnumsAuState,
   TypeOfNodifiEnumBodyType,
   TypeOfNodifiEnumFuelType,
   TypeOfNodifiEnumTransmission,
+  TypeOfNodifiEnumValuesState,
 } from '@/types/enums';
 import { KindDataFactory, MoneyDataFactory } from '@/utils/Factories';
 import { Factory as BaseFactory } from '@/utils/Factories/factory';
@@ -46,7 +46,7 @@ class Factory extends BaseFactory<App.Enablement.Data.Responses.SecurityIndexDat
       vin: faker.vehicle.vin(),
       engineNumber: faker.vehicle.vin(),
       registrationNumber: faker.vehicle.vin(),
-      registrationState: faker.location.state() as TypeOfEnumsAuState,
+      registrationState: faker.location.state() as TypeOfNodifiEnumValuesState,
       buildDate: faker.datatype
         .number({
           min: 1990,

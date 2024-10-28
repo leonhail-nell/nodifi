@@ -7,6 +7,9 @@ namespace App\Enablement\Data\Responses;
 use App\Data\Data;
 use App\Enums\AuState;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\BodyType;
+use App\Nodifi\Enum\FuelType;
+use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\State;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -25,11 +28,11 @@ final class SecurityFormAdditionalData extends Data
         public ?CarbonInterface $buildDate,
         public ?CarbonInterface $complianceDate,
         public string $colour,
-        public string $bodyType,
-        public string $transmission,
+        public ?BodyType $bodyType,
+        public ?Transmission $transmission,
         public string $odometer,
         public string $hours,
-        public string $fuelType,
+        public ?FuelType $fuelType,
     ) {}
 
     public static function fromPurchase(Purchase $purchase): static
@@ -45,11 +48,11 @@ final class SecurityFormAdditionalData extends Data
             buildDate: $purchase->build_date,
             complianceDate: $purchase->compliance_date,
             colour: $purchase->colour ?: '',
-            bodyType: $purchase->body_type ?: '',
-            transmission: $purchase->transmission ?: '',
+            bodyType: BodyType::tryFromNull($purchase->body_type),
+            transmission: Transmission::tryFromNull($purchase->transmission),
             odometer: (string) $purchase->odometer ?: '',
             hours: (string) $purchase->hours ?: '',
-            fuelType: $purchase->fuel_type ?: '',
+            fuelType: FuelType::tryFromNull($purchase->fuel_type),
         );
     }
 }

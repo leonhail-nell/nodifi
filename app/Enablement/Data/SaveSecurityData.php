@@ -7,7 +7,7 @@ namespace App\Enablement\Data;
 use App\Enablement\Http\Requests\SaveSecurityRequest;
 use App\Enums\AuState;
 use App\Enums\Purchases\VendorType;
-
+use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\State;
@@ -50,11 +50,11 @@ class SaveSecurityData extends Data
         public ?DateTimeInterface $build_date,
         public ?DateTimeInterface $compliance_date,
         public ?string $colour,
-        public ?string $body_type,
-        public ?string $transmission,
+        public ?BodyType $body_type,
+        public ?Transmission $transmission,
         public ?string $odometer,
         public ?string $hours,
-        public ?string $fuel_type,
+        public ?FuelType $fuel_type,
     ) {}
 
     public static function fromSaveSecurityRequest(SaveSecurityRequest $request): self
@@ -89,11 +89,11 @@ class SaveSecurityData extends Data
             build_date: $request->date('additionalDetails.buildDate') ? Date::parse($request->date('additionalDetails.buildDate')) : null,
             compliance_date: $request->date('additionalDetails.complianceDate') ? Date::parse($request->date('additionalDetails.complianceDate')) : null,
             colour: $request->input('additionalDetails.colour'),
-            body_type: $request->input('additionalDetails.bodyType'),
-            transmission: Transmission::tryFromNull($request->input('additionalDetails.transmission'))?->value,
+            body_type: BodyType::tryFromNull($request->input('additionalDetails.bodyType')),
+            transmission: Transmission::tryFromNull($request->input('additionalDetails.transmission')),
             odometer: $request->input('additionalDetails.odometer'),
             hours: $request->input('additionalDetails.hours'),
-            fuel_type: FuelType::tryFromNull($request->input('additionalDetails.fuelType'))?->value,
+            fuel_type: FuelType::tryFromNull($request->input('additionalDetails.fuelType')),
         );
     }
 }

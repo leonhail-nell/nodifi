@@ -9,7 +9,7 @@ export const additionalInformationSchema = z.object({
   engineNumber: z.string(),
   hin: z.string(),
   registrationNumber: z.string(),
-  registrationState: z.nativeEnum(NodifiEnumValuesState).or(z.undefined()).or(z.literal('')),
+  registrationState: z.nativeEnum(NodifiEnumValuesState).nullable(),
   buildDate: z
     .date()
     .refine(isNonFutureDate, { message: 'Build date cannot be in the future' })
@@ -21,11 +21,11 @@ export const additionalInformationSchema = z.object({
     .or(z.undefined())
     .nullable(),
   colour: z.string(),
-  bodyType: z.nativeEnum(NodifiEnumBodyType).or(z.undefined()).or(z.literal('')),
-  transmission: z.nativeEnum(NodifiEnumTransmission).or(z.undefined()).or(z.literal('')),
+  bodyType: z.nativeEnum(NodifiEnumBodyType).nullable(),
+  transmission: z.nativeEnum(NodifiEnumTransmission).nullable(),
   odometer: z.string().or(z.undefined()),
   hours: z.string().or(z.undefined()),
-  fuelType: z.nativeEnum(NodifiEnumFuelType).or(z.undefined()).or(z.literal('')),
+  fuelType: z.nativeEnum(NodifiEnumFuelType).nullable(),
 });
 
 export type AdditionalInformationSchemaType = z.infer<typeof additionalInformationSchema>;

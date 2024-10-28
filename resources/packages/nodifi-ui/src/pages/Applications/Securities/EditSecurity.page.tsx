@@ -78,15 +78,15 @@ export const EditSecurity = () => {
         engineNumber: '',
         hin: '',
         registrationNumber: '',
-        registrationState: undefined,
+        registrationState: null,
         buildDate: undefined,
         complianceDate: undefined,
         colour: '',
-        bodyType: undefined,
-        transmission: undefined,
+        bodyType: null,
+        transmission: null,
         odometer: '',
         hours: '',
-        fuelType: undefined,
+        fuelType: null,
       },
     },
     ...(isSecuritySuccess && { values: securityData }),
@@ -129,7 +129,7 @@ export const EditSecurity = () => {
   }
 
   return (
-    <PageContainer size={'xl'}>
+    <PageContainer disableGutters={false} size={'xl'}>
       <PageHeader>
         <NavigationBack label="Securities" to={'../'} />
 

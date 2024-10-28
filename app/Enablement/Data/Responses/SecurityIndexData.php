@@ -13,6 +13,7 @@ use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -45,7 +46,7 @@ final class SecurityIndexData extends Data
         public ?int $hours,
         public string $engineNumber,
         public string $registrationNumber,
-        public ?AuState $registrationState,
+        public ?State $registrationState,
         public ?CarbonInterface $buildDate,
         public ?CarbonInterface $complianceDate,
         public string $colour,
@@ -89,7 +90,7 @@ final class SecurityIndexData extends Data
             hours: $purchase->hours,
             engineNumber: $purchase->engine_number ?: '',
             registrationNumber: $purchase->registration_number ?: '',
-            registrationState: AuState::tryFrom($purchase->registration_state ?: ''),
+            registrationState: AuState::tryFromNull($purchase->registration_state)?->toState() ?: State::tryFrom($purchase->registration_state),
             buildDate: $purchase->build_date,
             complianceDate: $purchase->compliance_date,
             colour: $purchase->colour ?: '',

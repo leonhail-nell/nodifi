@@ -236,10 +236,10 @@ describe(SaveSecurity::class, function () {
             ->buildDate->toDateString()->toBe('2021-12-30')
             ->complianceDate->toDateString()->toBe('2021-12-14')
             ->colour->toBe('red')
-            ->bodyType->toBe('Sedan')
-            ->transmission->toBe('Automatic')
+            ->bodyType->toBe(BodyType::Sedan)
+            ->transmission->toBe(Transmission::Automatic)
             ->odometer->toBe('20')
             ->hours->toBe('24')
-            ->fuelType->toBe('Diesel');
+            ->fuelType->toBe(FuelType::Diesel);
     });
 });
