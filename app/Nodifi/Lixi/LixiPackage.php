@@ -135,6 +135,10 @@ class LixiPackage
         );
 
         foreach ($recursor as $key => $value) {
+            if (blank($value)) {
+                continue;
+            }
+
             if ($key === $needle) {
                 $keys = [];
 
