@@ -56,7 +56,7 @@ export const AgriculturalMachinery = () => {
               <Autocomplete
                 id="registrationState"
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={stateOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}

@@ -63,7 +63,7 @@ export const MotorVehicle = () => {
               <Autocomplete
                 id="registrationState"
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={stateOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -124,7 +124,7 @@ export const MotorVehicle = () => {
               <Autocomplete
                 id="bodyType"
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={bodyTypeOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -148,7 +148,7 @@ export const MotorVehicle = () => {
               <Autocomplete
                 id="transmission"
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={transmissionOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -187,7 +187,7 @@ export const MotorVehicle = () => {
               <Autocomplete
                 id="fuelType"
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={fuelTypeOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
