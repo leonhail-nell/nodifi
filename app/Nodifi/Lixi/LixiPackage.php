@@ -131,7 +131,7 @@ class LixiPackage
         $references = [];
 
         $recursor = new RecursiveIteratorIterator(
-            new RecursiveArrayIterator($this->package->content->toArray())
+            new RecursiveArrayIterator($this->package->content->toArray(), RecursiveArrayIterator::CHILD_ARRAYS_ONLY)
         );
 
         foreach ($recursor as $key => $value) {
