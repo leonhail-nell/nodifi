@@ -16,7 +16,7 @@ export const useUpdateInvestmentProperty = () => {
     mutationFn: ({ application, asset, data }: UpdateInvestmentPropertyRequest) =>
       client.patch(`applications/${application}/forms/assets-liabilities/investment-properties/${asset}`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });
     },
   });
 };

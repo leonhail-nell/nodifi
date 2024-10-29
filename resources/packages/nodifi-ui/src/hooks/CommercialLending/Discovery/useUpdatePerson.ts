@@ -26,7 +26,8 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
         data
       ),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'people'] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'details'] });
       onSuccess?.();
     },
     onError: () => onError?.(),

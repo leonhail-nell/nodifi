@@ -279,7 +279,7 @@ export const PeopleIndex = () => {
 
   return (
     <>
-      <PageContent isLoading={person.isFetching}>
+      <PageContent isLoading={person.isLoading}>
         <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleUpdate} />
 
         <FormProvider {...methods}>

@@ -22,7 +22,7 @@ export const useCreateScenarioEntity = () => {
         transformRequest(data, HTTP_METHODS.POST)
       ),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'commercial-scenarios'] });
     },
   });
 };

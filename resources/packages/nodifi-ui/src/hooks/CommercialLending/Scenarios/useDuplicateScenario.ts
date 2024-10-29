@@ -15,7 +15,7 @@ export const useDuplicateScenario = () => {
     mutationFn: ({ application, scenario }: DuplicateScenarioParams) =>
       client.post(`applications/${application}/forms/commercial-scenarios/${scenario}/duplicate`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'commercial-scenarios'] });
     },
   });
 };

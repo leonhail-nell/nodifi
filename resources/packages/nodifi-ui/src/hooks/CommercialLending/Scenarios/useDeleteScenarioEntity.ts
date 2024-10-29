@@ -1,5 +1,5 @@
 import { useHttpClientContext } from '@/providers';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface DeleteScenarioEntityParams {
   application?: string;
@@ -9,6 +9,7 @@ interface DeleteScenarioEntityParams {
 
 export const useDeleteScenarioEntity = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useDeleteScenarioEntity'],
@@ -16,5 +17,8 @@ export const useDeleteScenarioEntity = () => {
       client.delete(
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${entity}`
       ),
+    onSuccess: (_, { application }) => {
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'commercial-scenarios'] });
+    },
   });
 };

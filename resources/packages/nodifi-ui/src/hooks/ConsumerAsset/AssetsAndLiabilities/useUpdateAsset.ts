@@ -16,7 +16,7 @@ export const useUpdateAsset = () => {
     mutationFn: ({ application, asset, data }: UpdateAssetRequest) =>
       client.patch(`applications/${application}/forms/assets-liabilities/assets/${asset}`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });
     },
   });
 };

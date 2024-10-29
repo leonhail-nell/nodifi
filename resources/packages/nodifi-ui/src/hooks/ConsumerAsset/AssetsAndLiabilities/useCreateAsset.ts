@@ -15,7 +15,7 @@ export const useCreateAsset = () => {
     mutationFn: ({ application, data }: CreateAssetRequest) =>
       client.post(`applications/${application}/forms/assets-liabilities/assets`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });
     },
   });
 };

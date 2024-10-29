@@ -37,7 +37,7 @@ export const useUpdateScenarioEntity = () => {
         transformRequest(data, HTTP_METHODS.PATCH)
       ),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'commercial-scenarios'] });
     },
   });
 };

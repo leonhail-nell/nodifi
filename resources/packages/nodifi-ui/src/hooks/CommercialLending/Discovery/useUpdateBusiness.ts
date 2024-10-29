@@ -26,7 +26,8 @@ export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}
         data
       ),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'businesses'] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'role-tree'] });
       onSuccess?.();
     },
     onError: () => onError?.(),

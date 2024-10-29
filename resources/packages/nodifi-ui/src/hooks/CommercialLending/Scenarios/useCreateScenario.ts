@@ -16,7 +16,7 @@ export const useCreateScenario = () => {
         `applications/${application}/forms/commercial-scenarios`
       ),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'commercial-scenarios'] });
     },
   });
 };

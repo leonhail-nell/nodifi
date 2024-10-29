@@ -14,7 +14,7 @@ export const useDeleteReference = () => {
     mutationFn: ({ application, reference }: DeleteReferenceRequest) =>
       client.delete(`applications/${application}/forms/references/${reference}`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'references'] });
     },
   });
 };

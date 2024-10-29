@@ -15,7 +15,7 @@ export const useCreateInvestmentProperty = () => {
     mutationFn: ({ application, data }: CreateInvestmentPropertyRequest) =>
       client.post(`applications/${application}/forms/assets-liabilities/investment-properties`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });
     },
   });
 };

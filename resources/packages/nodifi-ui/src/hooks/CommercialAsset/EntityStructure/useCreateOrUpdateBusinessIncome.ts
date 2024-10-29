@@ -22,7 +22,7 @@ export const useCreateOrUpdateBusinessIncome = ({ onSuccess, onError }: UseCreat
       client.post(`applications/${application}/forms/incomes/business/${business}/income`, data),
     onSuccess: (_, { application }) => {
       onSuccess?.();
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'incomes'] });
     },
     onError: () => onError?.(),
   });

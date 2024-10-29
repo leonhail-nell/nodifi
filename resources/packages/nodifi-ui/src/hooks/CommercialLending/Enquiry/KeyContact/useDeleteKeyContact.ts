@@ -14,7 +14,7 @@ export const useDeleteKeyContact = () => {
     mutationFn: ({ id, application }: DeleteKeyContactParams) =>
       client.delete(`applications/${application}/forms/enquiry/key-contacts/${id}`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'enquiry'] });
     },
   });
 };

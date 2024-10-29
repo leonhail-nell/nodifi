@@ -15,7 +15,7 @@ export const useDeleteScenario = () => {
     mutationFn: ({ application, scenario }: DeleteScenarioParams) =>
       client.delete(`applications/${application}/forms/commercial-scenarios/${scenario}`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'commercial-scenarios'] });
     },
   });
 };

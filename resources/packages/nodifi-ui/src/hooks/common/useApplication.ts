@@ -11,7 +11,7 @@ export const useApplication = (application?: string, options?: { useErrorBoundar
       type: Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan'>;
     }
   >({
-    queryKey: ['applications', application],
+    queryKey: ['applications', application, 'details'],
     queryFn: () => client.get(`applications/${application}`),
     enabled: !!application,
     ...options,

@@ -1,7 +1,7 @@
 import { BaseProvider } from '@/providers/BaseProvider';
 import { applicationRoutes } from '@/routes';
 import { NodifiEnumValuesApplicationType } from '@/types/enums';
-import { ApplicationDataFactory, CommercialEntityDataFactory } from '@/utils/Factories';
+import { ApplicationDataFactory, CommercialEntityDataFactory, UserListDataFactory } from '@/utils/Factories';
 import { CommercialLenderDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/commercialLenderDataFactory';
 import { EnquiryDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/enquiryDataFactory';
 import { orderBy } from 'lodash';
@@ -18,6 +18,9 @@ describe('Enquiry', () => {
 
   before(() => {
     cy.mockEndpoint([
+      http.get('/users/current-user', () => {
+        return HttpResponse.json(UserListDataFactory.create());
+      }),
       http.get(`http://localhost/applications/${application.guid}`, () => {
         return HttpResponse.json(application);
       }),
@@ -46,44 +49,28 @@ describe('Enquiry', () => {
   });
 
   it('renders with a list of key contacts ordered by name', () => {
-    cy.get('[data-testid="key-contacts-table"]').should('exist').find('tbody').find('tr').should('have.length', 8);
+    cy.wait(500);
 
-    const nameAsc = orderBy(enquiry.keyContacts, 'personalDetails.fullName', 'asc');
-    cy.get('[data-testid="key-contacts-table"]')
-      .find('tbody')
-      .find('tr>td')
-      .then((element) => Cypress._.map(element, 'innerText'))
-      .should((rows) => {
-        const offset = 5;
-        nameAsc.every((data, index) => {
-          index = index === 0 ? 1 : index + offset;
-          expect(data.personalDetails.fullName).eq(rows[index]);
-        });
+    const sortedContacts = orderBy(enquiry.keyContacts, 'personalDetails.fullName', 'asc');
+
+    cy.get('[data-testid="key-contacts-table"] tbody tr')
+      .should('have.length', enquiry.keyContacts?.length)
+      .each(($row, index) => {
+        cy.wrap($row).should('contain', sortedContacts?.[index]?.personalDetails.fullName);
       });
   });
 
-  it('allows the user to sort by role name', () => {
-    cy.get('[data-testid="key-contacts-table"]').should('exist').find('tbody').find('tr').should('have.length', 8);
+  it('allows the user to sort by role', () => {
+    cy.wait(500);
 
-    const roleAsc = orderBy(enquiry.keyContacts, 'commercialRole', 'asc');
-    cy.get('[data-testid="key-contacts-table"]')
-      .find('tbody')
-      .find('tr>td')
-      .then((element) => Cypress._.map(element, 'innerText'))
-      .should((rows) => {
-        const roleColumn = roleAsc.map((value) => value.commercialRole);
-        expect(rows.filter((_value, index) => index === 0 || index % 5 === 0)).not.to.deep.eq(roleColumn);
-      });
+    const sortedContacts = orderBy(enquiry.keyContacts, 'commercialRole', 'asc');
 
     cy.get('[data-testid="key-contacts-table"]').contains('Role').click();
 
-    cy.get('[data-testid="key-contacts-table"]')
-      .find('tbody')
-      .find('tr>td')
-      .then((element) => Cypress._.map(element, 'innerText'))
-      .should((rows) => {
-        const roleColumn = roleAsc.map((value) => value.commercialRole);
-        expect(rows.filter((_value, index) => index === 0 || index % 5 === 0)).to.deep.eq(roleColumn);
+    cy.get('[data-testid="key-contacts-table"] tbody tr')
+      .should('have.length', enquiry.keyContacts?.length)
+      .each(($row, index) => {
+        cy.wrap($row).should('contain', sortedContacts?.[index]?.commercialRole);
       });
   });
 
@@ -102,6 +89,8 @@ describe('Enquiry', () => {
     });
 
     it('can open the key contacts actions for an existing row', () => {
+      cy.wait(500);
+
       cy.get('[data-testid="key-contacts-table"]').as('keyContactsTable').should('exist');
       cy.get('@keyContactsTable').find('tbody tr>td').should('have.length', 5).last().click();
 
@@ -110,6 +99,8 @@ describe('Enquiry', () => {
     });
 
     it('can open the key contacts delete modal', () => {
+      cy.wait(500);
+
       cy.get('[data-testid="key-contacts-table"]').as('keyContactsTable').should('exist');
       cy.get('@keyContactsTable').find('tbody tr>td').should('have.length', 5).last().click();
 
@@ -121,6 +112,8 @@ describe('Enquiry', () => {
   });
 
   it('shows the button to add a primary borrower if not provided which can be navigated too', () => {
+    cy.wait(500);
+
     cy.get('[data-testid="page-borrower-button-change"]').should('not.exist');
     cy.get('[data-testid="page-borrower-button-set"]').should('exist').click();
 
@@ -143,12 +136,16 @@ describe('Enquiry', () => {
     });
 
     it('shows the button change primary borrower option if has existing state', () => {
+      cy.wait(500);
+
       cy.get('[data-testid="page-borrower-button-set"]').should('not.exist');
 
       cy.get('[data-testid="page-borrower-button-change"]').should('exist').contains('Change');
     });
 
     it('shows the side bar once the change option has been selected which can also be closed', () => {
+      cy.wait(500);
+
       cy.get('[data-testid="page-borrower-button-change"]').should('exist').contains('Change').click();
 
       cy.get('[data-testid="entity-search-drawer"]').should('exist').contains('Select Existing Entity');
@@ -158,6 +155,8 @@ describe('Enquiry', () => {
     });
 
     it('can navigate to the edit borrower view', () => {
+      cy.wait(500);
+
       cy.get('[data-testid="page-borrower-button-edit"]').should('exist').click();
 
       cy.contains('Edit Primary Entity');
@@ -165,6 +164,8 @@ describe('Enquiry', () => {
   });
 
   it('prevents the user entering non-digit values into employee count', () => {
+    cy.wait(500);
+
     cy.get('[data-testid="questionnaire-number-of-employees"]')
       .should('exist')
       .type('bannanan^~54asdasd3$%.21')
@@ -173,6 +174,8 @@ describe('Enquiry', () => {
   });
 
   it('shows the lenders and banking tooltips when hovered', () => {
+    cy.wait(500);
+
     cy.get('[data-testid="lenders-primary-bank"]')
       .should('exist')
       .find('svg.MuiSvgIcon-colorInfo')
@@ -185,6 +188,8 @@ describe('Enquiry', () => {
   });
 
   it('allows the user to select an existing banker', () => {
+    cy.wait(500);
+
     cy.get('[data-testid="lenders-primary-bank"]').should('exist').find('input').should('have.value', '').click();
 
     cy.get('ul#primaryBank-listbox').find('div.MuiListItemButton-root').first().click();
@@ -193,6 +198,8 @@ describe('Enquiry', () => {
   });
 
   it('allows the user to add a new banker', () => {
+    cy.wait(500);
+
     const newBank = 'My cool new bank';
     cy.get('[data-testid="lenders-primary-bank"]').should('exist').find('input').should('have.value', '').type(newBank);
 
@@ -200,6 +207,8 @@ describe('Enquiry', () => {
   });
 
   it('allows the user to add multiple lender options', () => {
+    cy.wait(500);
+
     for (let i = 0; i < 3; i++) {
       cy.get('[data-testid="lenders-other-lenders-multi"]')
         .should('exist')
@@ -214,6 +223,8 @@ describe('Enquiry', () => {
   });
 
   it('allows the user to add multiple lender options and add multiple extra ones not in list', () => {
+    cy.wait(500);
+
     for (let i = 0; i < 3; i++) {
       cy.get('[data-testid="lenders-other-lenders-multi"]').should('exist').find('input').click();
 

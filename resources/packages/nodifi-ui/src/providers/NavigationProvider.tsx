@@ -27,7 +27,25 @@ export const NavigationProvider = () => {
   const { data: structure } = useNode(applicationGuid, structureId);
 
   if (!applicationIsSuccess) {
-    return <></>;
+    return (
+      <Stack direction="row" height={'100%'}>
+        <Stack
+          direction="column"
+          spacing={2}
+          sx={(theme) => ({
+            paddingX: theme.spacing(2),
+            paddingY: theme.spacing(3),
+            width: theme.spacing(32),
+            flexShrink: 0,
+            backgroundColor: theme.palette.grey[100],
+          })}
+        />
+
+        <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>
+          <Outlet />
+        </Stack>
+      </Stack>
+    );
   }
 
   if (!application.applicationType) {

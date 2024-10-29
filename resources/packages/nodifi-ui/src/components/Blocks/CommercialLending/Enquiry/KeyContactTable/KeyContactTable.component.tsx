@@ -162,7 +162,7 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
         />
         <TableBody>
           {isKeyContactsLoading && (
-            <TableRow>
+            <TableRow data-testid={'key-contacts-table-row'}>
               <TableCell colSpan={12} align={'center'}>
                 <PageLoader isLoading />
               </TableCell>

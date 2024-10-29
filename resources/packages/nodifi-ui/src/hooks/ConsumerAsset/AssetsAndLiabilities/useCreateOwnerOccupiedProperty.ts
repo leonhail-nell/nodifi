@@ -15,7 +15,7 @@ export const useCreateOwnerOccupiedProperty = () => {
     mutationFn: ({ application, data }: CreateAssetWithLiabilityRequest) =>
       client.post(`applications/${application}/forms/assets-liabilities/owner-occupied-properties`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });
     },
   });
 };

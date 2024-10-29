@@ -15,7 +15,7 @@ export const useDeleteIncome = () => {
     mutationFn: ({ application, person, income }: DeleteIncomeRequest) =>
       client.delete(`applications/${application}/forms/incomes/people/${person}/incomes/${income}`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'incomes'] });
     },
   });
 };
