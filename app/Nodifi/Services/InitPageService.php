@@ -151,6 +151,9 @@ class InitPageService extends Service
                     'email',
                     'postcode',
                     'platform',
+                    'account_name',
+                    'bsb_number',
+                    'account_number',
                 ],
             ],
             [
@@ -168,6 +171,9 @@ class InitPageService extends Service
                     'email',
                     'postcode',
                     'platform',
+                    'account_name',
+                    'bsb_number',
+                    'account_number',
                 ],
             ],
             [

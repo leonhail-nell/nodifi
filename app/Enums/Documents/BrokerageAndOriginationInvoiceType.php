@@ -15,4 +15,6 @@ enum BrokerageAndOriginationInvoiceType: string
     case Brokerage = 'Brokerage';
 
     case Origination = 'Origination';
+
+    case Rebate = 'Rebate';
 }

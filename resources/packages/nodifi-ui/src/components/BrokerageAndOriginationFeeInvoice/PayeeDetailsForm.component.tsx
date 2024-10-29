@@ -6,8 +6,13 @@ import { useFormContext } from 'react-hook-form';
 export const PayeeDetailsForm = () => {
   const {
     register,
-    formState: { errors },
+    watch,
+    formState: { errors, dirtyFields },
   } = useFormContext<{ payeeDetailsForm: PayeeDetailsFormSchemaType }>();
+
+  const accountName = watch('payeeDetailsForm.accountName');
+  const accountBsb = watch('payeeDetailsForm.accountBsb');
+  const accountNumber = watch('payeeDetailsForm.accountNumber');
 
   return (
     <Stack spacing={2}>
@@ -21,7 +26,15 @@ export const PayeeDetailsForm = () => {
               error={!!errors.payeeDetailsForm?.accountName}
               errorMessage={errors.payeeDetailsForm?.accountName?.message}
               renderField={(error, id) => (
-                <TextField {...register('payeeDetailsForm.accountName')} id={id} error={error} />
+                <TextField
+                  {...register('payeeDetailsForm.accountName')}
+                  id={id}
+                  error={error}
+                  disabled={
+                    !!accountName &&
+                    !(typeof dirtyFields?.payeeDetailsForm === 'object' && dirtyFields?.payeeDetailsForm?.accountName)
+                  }
+                />
               )}
             />
             <FieldWrapper
@@ -30,7 +43,15 @@ export const PayeeDetailsForm = () => {
               error={!!errors.payeeDetailsForm?.accountBsb}
               errorMessage={errors.payeeDetailsForm?.accountBsb?.message}
               renderField={(error, id) => (
-                <TextField {...register('payeeDetailsForm.accountBsb')} id={id} error={error} />
+                <TextField
+                  {...register('payeeDetailsForm.accountBsb')}
+                  id={id}
+                  error={error}
+                  disabled={
+                    !!accountBsb &&
+                    !(typeof dirtyFields?.payeeDetailsForm === 'object' && dirtyFields?.payeeDetailsForm?.accountBsb)
+                  }
+                />
               )}
             />
             <FieldWrapper
@@ -39,7 +60,15 @@ export const PayeeDetailsForm = () => {
               error={!!errors.payeeDetailsForm?.accountNumber}
               errorMessage={errors.payeeDetailsForm?.accountNumber?.message}
               renderField={(error, id) => (
-                <TextField {...register('payeeDetailsForm.accountNumber')} id={id} error={error} />
+                <TextField
+                  {...register('payeeDetailsForm.accountNumber')}
+                  id={id}
+                  error={error}
+                  disabled={
+                    !!accountNumber &&
+                    !(typeof dirtyFields?.payeeDetailsForm === 'object' && dirtyFields?.payeeDetailsForm?.accountNumber)
+                  }
+                />
               )}
             />
           </LayoutGrid>

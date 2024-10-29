@@ -106,6 +106,7 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
                   <ToggleButton value={EnumsDocumentsBrokerageAndOriginationInvoiceType.Origination}>
                     Origination
                   </ToggleButton>
+                  <ToggleButton value={EnumsDocumentsBrokerageAndOriginationInvoiceType.Rebate}>Rebate</ToggleButton>
                 </ToggleButtonField>
               )}
             />

@@ -177,6 +177,9 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                                     'target' => null,
                                 ],
                                 'canUseEquifax' => null,
+                                'accountName' => '',
+                                'bsbNumber' => '',
+                                'accountNumber' => '',
                             ])
                             ->where('userSettings', [
                                 'assetBroker' => null,

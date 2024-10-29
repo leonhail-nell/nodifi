@@ -23,6 +23,9 @@ export const AccountPersonalInformationData = {
       topSixLenders: [],
       widget: null,
       canUseEquifax: false,
+      accountName: null,
+      bsbNumber: null,
+      accountNumber: null,
     },
     {
       id: '2b1a1be5-6c8d-42b0-abfa-b6b1ac6d12de',
@@ -41,6 +44,9 @@ export const AccountPersonalInformationData = {
       topSixLenders: [],
       widget: null,
       canUseEquifax: true,
+      accountName: null,
+      bsbNumber: null,
+      accountNumber: null,
     },
   ],
   userSettings: {
@@ -88,6 +94,9 @@ export const AccountPersonalInformationData = {
     topSixLenders: [],
     widget: null,
     canUseEquifax: true,
+    accountName: null,
+    bsbNumber: null,
+    accountNumber: null,
   },
   features: {
     applications: true,

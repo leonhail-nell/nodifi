@@ -14,6 +14,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Lender;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Storage;
@@ -74,6 +75,19 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'accountName' => $this->accountName,
             'accountBsb' => $this->accountBsb,
             'accountNumber' => $this->accountNumber,
+            'businessName' => $this->application->group?->name,
+            'businessAbn' => vsprintf('ABN: %s', [
+                $this->application->group?->abn,
+            ]),
+            'businessAddress1' => $this->application->group?->address,
+            'businessAddress2' => $this->application->group?->formatAddressLocality(),
+            'clientName' => $this->clientName(),
+            'clientAddress' => $this->primaryApplicant?->current_address?->fullAddress(),
+            'financeType' => $this->application->calculators()->amortisationSchedule()->forLoan()->first()?->input?->type?->toLabel(),
+            'loanTerm' => $this->application->loan?->actual_term_months,
+            'lenderReference' => $this->application->loan?->actual_lender_reference,
+            'wholeSaleRate' => $this->application->loan?->actual_base_rate,
+            'amountFinanced' => $this->application->loan?->actual_total_amount_financed,
         ];
     }
 
@@ -118,5 +132,18 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
         }
 
         return '[No Applicant Address]';
+    }
+
+    private function clientName(): string
+    {
+        if ($this->primaryApplicant instanceof Business) {
+            return $this->primaryApplicant->registered_business_name ?: '';
+        }
+
+        if ($this->primaryApplicant instanceof Person && $this->application->type === ApplicationType::consumerJoint()) {
+            return $this->application->name ?: '';
+        }
+
+        return $this->primaryApplicant?->fullname() ?: '';
     }
 }

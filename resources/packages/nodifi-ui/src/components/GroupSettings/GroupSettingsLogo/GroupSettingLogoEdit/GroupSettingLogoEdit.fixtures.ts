@@ -121,4 +121,7 @@ export const GroupData = {
   ],
   widget: null,
   canUseEquifax: true,
+  accountName: null,
+  bsbNumber: null,
+  accountNumber: null,
 };

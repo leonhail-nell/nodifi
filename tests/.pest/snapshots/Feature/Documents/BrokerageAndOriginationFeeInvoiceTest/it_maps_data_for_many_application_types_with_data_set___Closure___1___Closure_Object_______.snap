@@ -11,5 +11,16 @@
     "total": "$123.45",
     "accountName": "TRUST OF THE TESTY TEST",
     "accountBsb": "123 456",
-    "accountNumber": "1234 5678"
+    "accountNumber": "1234 5678",
+    "businessName": "Nodifi",
+    "businessAbn": "ABN: ",
+    "businessAddress1": null,
+    "businessAddress2": "N\/A",
+    "clientName": "John Smiths Construction",
+    "clientAddress": "262 Marion Road, Netley, South Australia, 5037",
+    "financeType": null,
+    "loanTerm": 60,
+    "lenderReference": null,
+    "wholeSaleRate": null,
+    "amountFinanced": 73450
 }

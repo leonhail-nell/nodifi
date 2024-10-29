@@ -4,17 +4,25 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Documents;
 
+use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Database\Seeders\Scenarios\SoleTraderWithDealerMotorVehicleSale;
+
 use Illuminate\Support\Facades\Date;
+use Laravel\Passport\Passport;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\postJson;
 
 uses(
     TenantedTestCase::class,
@@ -142,6 +150,179 @@ it('creates drafts', function () {
 
     $this->assertInstanceOf(BrokerageAndOriginationFeeInvoice::class, $document);
     $this->assertEquals(true, $document->data()['isDraft']);
+});
+
+it('maps broker group details', function (): void {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
+        ->businessName->toBe('Vianca Industrial Group LTD')
+        ->businessAbn->toBe('ABN: 15624191082')
+        ->businessAddress1->toBe('29 Chambers Avenue')
+        ->businessAddress2->toBe('Richmond QLD 4000');
+});
+
+it('correctly sets client name', function (
+    callable $createApplication,
+    string $expectedClientName,
+): void {
+    $application = $createApplication()->refresh();
+
+    if (filled($application->primaryApplicant())) {
+        $application->primaryApplicant()->update([
+            'middle_name' => 'Test',
+        ]);
+    }
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))->clientName->toBe($expectedClientName);
+})->with([
+    'Consumer Individual' => [fn () => Application::factory()->consumerIndividual()->create(), 'Jane Test Smith'],
+    'Consumer Joint' => [fn () => Application::factory()->consumerJoint()->create(), 'Jane Smith and John Smith'],
+    'Consumer Individual NBS' => [fn () => Application::factory()->consumerIndividualNbs()->create(), 'Jane Test Smith'],
+    'Commercial Company' => [fn () => test()->seedScenario(CompanyWithPrivateMotorVehicleSale::class), 'John Smiths Construction'],
+    'Commercial Individual - Sole Trader' => [fn () => test()->seedScenario(SoleTraderWithDealerMotorVehicleSale::class), 'John Test Doe'],
+]);
+
+it('correctly sets client address', function (
+    callable $createApplication,
+    string $expectedClientAddress,
+): void {
+    $application = $createApplication()->refresh();
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))->clientAddress->toBe($expectedClientAddress);
+})->with([
+    'Primary Applicant - Business' => [fn () => test()->seedScenario(CompanyWithPrivateMotorVehicleSale::class), '262 Marion Road, Netley, South Australia, 5037'],
+    'Primary Applicant - Person' => [fn () => test()->seedScenario(SoleTraderWithDealerMotorVehicleSale::class), '262 Marion Road, Netley, South Australia, Australia, 5000'],
+]);
+
+it('maps loan details', function (): void {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $application->loan->update([
+        'actual_term_months' => 84,
+        'actual_lender_reference' => 'ref#143',
+        'actual_base_rate' => 1.43,
+    ]);
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
+        ->loanTerm->toBe(84)
+        ->lenderReference->toBe('ref#143')
+        ->wholeSaleRate->toBe(1.43)
+        ->amountFinanced->toBe(73450.0);
+});
+
+it('correctly maps finance type', function (): void {
+    test()->travelTo('2024-10-08');
+    Passport::actingAs($actor = test()->resolveActor('user'));
+
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->owner()->associate($actor)->save();
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    postJson(route('api.v2.applications.structured-payments.populate-loan', $application), [
+        'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+        'estimatedSettlementDate' => '2024-10-08',
+        'purchaseAmount' => '65000.00',
+        'paymentTerms' => PaymentTerm::inArrears()->value,
+        'term' => '60',
+        'paymentFrequency' => PaymentFrequency::Monthly->value,
+        'wholesaleRate' => '8.54',
+        'balloon' => [
+            'method' => '$',
+            'amount' => '10000.00',
+        ],
+        'brokerage' => [
+            'method' => '$',
+            'amount' => '2000.00',
+        ],
+    ])->assertNoContent();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
+        ->financeType->toBe('Chattel Mortgage / SSA');
 });
 
 function removeEnvironmentData(array $data)

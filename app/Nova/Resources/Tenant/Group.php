@@ -92,6 +92,12 @@ class Group extends Resource
             Text::make('ABN')
                 ->rules(new Abn()),
 
+            Text::make('Account Name'),
+
+            Text::make('BSB Number'),
+
+            Text::make('Account Number'),
+
             Text::make('Phone'),
 
             Email::make('Email'),

@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Data\Groups\GroupSettingsData;
+use App\Enums\AuState;
 use App\Enums\Crm;
 use App\Models\Application\Group;
 use App\Models\Application\Theme;
@@ -105,6 +106,18 @@ class GroupFactory extends Factory
                     'logoPath' => fake()->imageUrl(),
                 ],
             ]),
+        ]);
+    }
+
+    public function withBrokerDetails()
+    {
+        return $this->state(fn () => [
+            'name' => 'Vianca Industrial Group LTD',
+            'postcode' => '4000',
+            'state' => AuState::QLD,
+            'suburb' => 'Richmond',
+            'address' => '29 Chambers Avenue',
+            'abn' => '15624191082',
         ]);
     }
 }

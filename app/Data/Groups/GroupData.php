@@ -42,6 +42,9 @@ class GroupData extends Data
         public readonly DataCollection $topSixLenders,
         public readonly ?GroupWidgetData $widget,
         public readonly bool $canUseEquifax,
+        public readonly ?string $accountName = '',
+        public readonly ?string $bsbNumber = '',
+        public readonly ?string $accountNumber = '',
     ) {}
 
     public static function fromGroup(Group $group): GroupData
@@ -62,7 +65,10 @@ class GroupData extends Data
             self::getLogoUrl($group->settings->theme->logoPath),
             self::getLendersOrdered($group->settings->lenders->topSix),
             $group->settings->widget,
-            $group->settings->canUseEquifax
+            $group->settings->canUseEquifax,
+            $group->account_name,
+            $group->bsb_number,
+            $group->account_number
         );
     }
 
