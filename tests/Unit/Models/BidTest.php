@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
+use App\Models\Application\BidLender;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use Tests\TenantedTestCase;
@@ -207,4 +208,23 @@ it('sets customer priorities from empty collection', function () {
     expect($bid->customer_priorities_ratings)->toBe('[]');
 
     $bid = Bid::factory()->create();
+});
+
+it('can find the most recent primary bid lender', function () {
+    $bid = Bid::factory()->create();
+
+    $bid->bidLenders()->save(
+        BidLender::factory()->create([
+            'created_at' => '2024-01-01 00:00:00',
+        ])
+    );
+
+    $bid->bidLenders()->save(
+        BidLender::factory()->create([
+            'created_at' => '2024-01-02 00:00:00',
+        ])
+    );
+
+    expect($bid->bidLenders->count())->toBe(2)
+        ->and($bid->primary_lender->created_at->format('Y-m-d'))->toBe('2024-01-02');
 });

@@ -26,10 +26,8 @@ final readonly class BuildBestInterestDutyDocument
 
         $owner = $application->loan_writer;
         $bidFilename = $application->bid->bid_filename;
-        $brokerId = $application->loan_writer->mycrm_id;
-        $bidLender = $application->bid->bidLenders
-            ->where('lender_type', 'Primary')
-            ->first();
+        $brokerId = $application->owner->mycrm_id;
+        $bidLender = $application->bid->primary_lender;
 
         $creditLicense = MyCRMConnector::onBehalfOfUser($brokerId)
             ->creditLicense()

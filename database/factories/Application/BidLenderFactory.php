@@ -46,6 +46,20 @@ class BidLenderFactory extends Factory
         ];
     }
 
+    public function plenti()
+    {
+        return $this->state(fn () => [
+            'lender_name' => 'Plenti',
+        ]);
+    }
+
+    public function macquarie()
+    {
+        return $this->state(fn () => [
+            'lender_name' => 'Macquarie',
+        ]);
+    }
+
     public function alternative()
     {
         return $this->state(fn () => [

@@ -115,6 +115,14 @@ class UserFactory extends Factory
         });
     }
 
+    public function bid()
+    {
+        return $this->afterCreating(function (User $user) {
+            $user->userSetting()->update(['bid' => 1]);
+            $user->refresh();
+        });
+    }
+
     public function grouped()
     {
         return $this->afterCreating(function (User $user) {

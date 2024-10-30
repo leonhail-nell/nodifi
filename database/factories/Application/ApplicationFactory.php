@@ -377,11 +377,11 @@ class ApplicationFactory extends Factory
         });
     }
 
-    public function withBid()
+    public function withBid(array $parameters = [])
     {
-        return $this->afterCreating(function (Application $application) {
+        return $this->afterCreating(function (Application $application) use ($parameters) {
             $application->bid()->save(
-                Bid::factory()->make()
+                Bid::factory()->make($parameters)
             );
         });
     }
@@ -389,9 +389,11 @@ class ApplicationFactory extends Factory
     public function withBidLenders()
     {
         return $this->afterCreating(function (Application $application) {
-            $application->bid()->save(
+            $bid = $application->bid()->save(
                 Bid::factory()->make()
-            )->bidLenders()->save(
+            );
+
+            $bid->bidLenders()->save(
                 BidLender::factory()->make()
             );
         });
@@ -525,11 +527,12 @@ class ApplicationFactory extends Factory
         });
     }
 
-    public function withLoanSelectedLenderPlenti()
+    public function withLoanSelectedLenderPlenti(array $parameters = [])
     {
-        return $this->afterCreating(function (Application $application) {
+        return $this->afterCreating(function (Application $application) use ($parameters) {
             $application->loan()->save(
                 Loan::factory()->consumer()->secured()->make([
+                    ...$parameters,
                     'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Plenti->value),
                     'selected_lender_quote_algorithm_slug' => 'api-personal-plenti',
                 ])

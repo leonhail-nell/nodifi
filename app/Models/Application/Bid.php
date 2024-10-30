@@ -136,14 +136,14 @@ class Bid extends Model
     public function primaryLender(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->bidLenders->first->isPrimary(),
+            get: fn () => $this->bidLenders()->primary()->latest()->first()
         );
     }
 
     public function alternativeLender(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->bidLenders->first->isAlternative(),
+            get: fn () => $this->bidLenders()->alternative()->latest()->first()
         );
     }
 

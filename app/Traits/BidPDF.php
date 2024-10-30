@@ -2,6 +2,7 @@
 
 namespace App\Traits;
 
+use App\Enums\BidLenderType;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
 use App\Models\Application\Application;
@@ -14,6 +15,7 @@ use App\Nodifi\Support\NormalisePaymentFrequency;
 use Exception;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 trait BidPDF
 {
@@ -391,26 +393,39 @@ trait BidPDF
         return $return_data;
     }
 
-    public static function getSelectedProduct($application, $lender_type = null)
+    public static function getSelectedProduct(Application $application, string $lender_type)
     {
-        $bid = $application->bid()->first();
-        $return_data = [];
+        $bid = $application->bid;
 
-        $bidLender = $bid->bidLenders()
-            ->where('lender_type', $lender_type)
-            ->first();
+        throw_if(
+            is_null($bid),
+            new RuntimeException("The BID does not exist for this application `{$application->id}`"),
+        );
+
+        $bidLender = match ($lender_type) {
+            BidLenderType::Primary->value => $bid->primary_lender,
+            BidLenderType::Alternative->value => $bid->alternative_lender,
+            default => throw new RuntimeException("Invalid lender type: {$lender_type}")
+        };
+
+        throw_if(
+            is_null($bidLender),
+            new RuntimeException("The {$lender_type} BID Lender does not exist for this application `{$application->id}`"),
+        );
+
+        $return_data = [];
 
         $return_data['Lender Name'] = $bidLender->lender_name;
         $return_data['Lender Class'] = $bidLender->lender_logo_class;
         $return_data['Loan Term'] = $bidLender->loan_term.' Months';
-        $return_data['Balloon Amount'] = '$ '.number_format($bidLender->balloon_amount, 2);
-        $return_data['Estimated Interest Rate'] = number_format($bidLender->customer_rate, 2);
-        $return_data['Estimated Repayment'] = '$ '.number_format($bidLender->monthly_payment, 2);
-        $return_data['Required Loan Amount'] = '$ '.number_format($bidLender->required_loan_amount, 2);
-        $return_data['Loan Fees Amount'] = '$ '.number_format($bidLender->loan_fees_amount, 2);
-        $return_data['Total Loan Amount'] = '$ '.number_format($bidLender->total_loan_amount, 2);
-        $return_data['Total Cost Range From'] = '$ '.number_format($bidLender->total_cost_range_from, 2);
-        $return_data['Total Cost Range To'] = '$ '.number_format($bidLender->total_cost_range_to, 2);
+        $return_data['Balloon Amount'] = '$ '.number_format((float) $bidLender->balloon_amount, 2);
+        $return_data['Estimated Interest Rate'] = number_format((float) $bidLender->customer_rate, 2);
+        $return_data['Estimated Repayment'] = '$ '.number_format((float) $bidLender->monthly_payment, 2);
+        $return_data['Required Loan Amount'] = '$ '.number_format((float) $bidLender->required_loan_amount, 2);
+        $return_data['Loan Fees Amount'] = '$ '.number_format((float) $bidLender->loan_fees_amount, 2);
+        $return_data['Total Loan Amount'] = '$ '.number_format((float) $bidLender->total_loan_amount, 2);
+        $return_data['Total Cost Range From'] = '$ '.number_format((float) $bidLender->total_cost_range_from, 2);
+        $return_data['Total Cost Range To'] = '$ '.number_format((float) $bidLender->total_cost_range_to, 2);
 
         if ($lender_type == 'Alternative') {
             $return_data['Alternative Summary'] = $bid->alternative_summary;
@@ -458,11 +473,8 @@ trait BidPDF
     public static function getFullTransparencyP1($application)
     {
         $return_data = [];
-        $bid = $application->bid()->first();
-        $loan = $application->loan()->first();
-        $bidLender = $bid->bidLenders()
-            ->where('lender_type', 'Primary')
-            ->first();
+        $bid = $application->bid;
+        $bidLender = $bid->primary_lender;
 
         $orignation_fee = $bidLender->origination_fee;
         $return_data['Origination Fee'] = '$ '.number_format($orignation_fee, 2);
@@ -477,11 +489,8 @@ trait BidPDF
     public static function getFullTransparencyP2($application)
     {
         $return_data = [];
-        $bid = $application->bid()->first();
-        $loan = $application->loan()->first();
-        $bidLender = $bid->bidLenders()
-            ->where('lender_type', 'Primary')
-            ->first();
+        $bid = $application->bid;
+        $bidLender = $bid->primary_lender;
 
         $setup_risk_fees = $bidLender->risk_fee + $bidLender->establishment_fee;
         $ppsr_fee = $bidLender->ppsr_fee;
@@ -507,12 +516,10 @@ trait BidPDF
     public static function getHowWeCalculated($application)
     {
         $return_data = [];
-        $bid = $application->bid()->first();
+        $bid = $application->bid;
         $loan = $application->loan()->first();
         $purchases = $application->purchases()->first();
-        $bidLender = $bid->bidLenders()
-            ->where('lender_type', 'Primary')
-            ->first();
+        $bidLender = $bid->primary_lender;
 
         $required_loan_amount = number_format($bidLender->required_loan_amount, 2);
         $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);

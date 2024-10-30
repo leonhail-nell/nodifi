@@ -518,7 +518,7 @@ class Application extends Model
 
     public function bid(): HasOne
     {
-        return $this->hasOne(Bid::class);
+        return $this->hasOne(Bid::class)->latest();
     }
 
     public function bidLenders(): HasManyThrough

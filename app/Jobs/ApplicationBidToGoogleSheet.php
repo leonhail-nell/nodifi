@@ -46,7 +46,7 @@ class ApplicationBidToGoogleSheet implements ShouldQueue
 
     private function generateValueRange(): ValueRange
     {
-        $lenders = $this->application->bid?->bidLenders ?: collect();
+        $lenders = $this->application->bidLenders();
 
         return new ValueRange([
             'values' => [
@@ -60,13 +60,13 @@ class ApplicationBidToGoogleSheet implements ShouldQueue
                     data_get($this->application, 'bid.client_settlement') ?: '',
                     data_get($this->application, 'bid.customer_priorities_ratings') ?: '',
                     data_get($this->application, 'bid.other_priorities') ?: '',
-                    data_get($lenders->firstWhere('lender_type', 'Primary'), 'lender_name') ?: '',
+                    data_get($lenders->where('lender_type', 'Primary')->latest(), 'lender_name') ?: '',
                     data_get($this->application, 'bid.recommendation_circumstances') ?: '',
                     data_get($this->application, 'bid.recommendation_cost') ?: '',
                     data_get($this->application, 'bid.recommendation_needs_objectives') ?: '',
                     data_get($this->application, 'bid.recommendation_other') ?: '',
                     data_get($this->application, 'bid.recommendation_priorities') ?: '',
-                    data_get($lenders->firstWhere('lender_type', 'Alternative'), 'lender_name') ?: '',
+                    data_get($lenders->where('lender_type', 'Alternative')->latest(), 'lender_name') ?: '',
                     data_get($this->application, 'bid.why_this_lender') ?: '',
                     data_get($this->application, 'bid.tmd_client_fit') ?: '',
                     data_get($this->application, 'bid.tmd_client_recommendation_reason') ?: '',

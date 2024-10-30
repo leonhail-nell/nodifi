@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Enums\BidLenderType;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -137,5 +138,15 @@ class BidLender extends Model
     public function isAlternative(): bool
     {
         return $this->lender_type === BidLenderType::Alternative->value;
+    }
+
+    protected function scopePrimary(Builder $query): Builder
+    {
+        return $query->where('lender_type', BidLenderType::Primary->value);
+    }
+
+    protected function scopeAlternative(Builder $query): Builder
+    {
+        return $query->where('lender_type', BidLenderType::Alternative->value);
     }
 }
