@@ -8,6 +8,7 @@ use App\Enablement\Quotes\Enums\ApplicationQuoteType;
 use App\Enums\ProductType;
 use App\Enums\Purchases\VendorType;
 use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\ElectricVehicle;
 use App\Enums\QuoteType;
@@ -20,6 +21,7 @@ use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\SaleType;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
@@ -65,15 +67,15 @@ it('creates a lender comparison', function () {
         ->payout_amount->toBe(2000.0)
         ->trade_value->toBe(15000.0)
         ->asset_broker->toBe(YesNo::No->value)
-        ->brokerage_amount->toBe(0.0)
-        ->brokerage_method->toBe(BrokerageMethod::Dollar->value)
-        ->requested_writing_rate->toBe('0')
+        ->brokerage_amount->toBeNull()
+        ->brokerage_method->toBeNull()
+        ->requested_writing_rate->toBeNull()
         ->requested_broker_fee->toBe('0')
         ->customer_discount_rate->toBe('2.2')
         ->residential_status->toBe((string) ResidentialSituation::mortgageOwnerOccupied())
-        ->term_current_residential->toBe(Date::parse('31-05-2024')->format('Y-m-d H:i:s'))
+        ->term_current_residential->toBeNull()
         ->employment_type->toBe((string) EmploymentJobStatus::fullTime())
-        ->term_current_employment->toBe(Date::parse('01-08-2016')->format('Y-m-d H:i:s'))
+        ->term_current_employment->toBeNull()
         ->credit_history->toBe((string) CreditStatus::noInfringements())
         ->credit_score_range->toBe('999')
         ->property_owner->toBe(YesNo::No->value)
@@ -102,18 +104,18 @@ it('creates a lender comparison from an empty application', function () {
         ->name->toBe('Lender Comparison')
         ->description->toBe('')
         ->product_type->toBe(ProductType::Unsecured)
-        ->loan_product->toBe((string) LoanProduct::consumerAsset())
+        ->loan_product->toBe((string) LoanProduct::commercialAsset())
         ->amount_required->toBe(0.0)
         ->balloon_requested->toBe(0.0)
         ->term_requested->toBe('48')
         ->asset_type->toBe(AssetType::OtherEquipment->value)
-        ->sub_asset_type->toBeNull()
+        ->sub_asset_type->toBe(AssetTypeOtherEquipment::OtherNotListed->value)
         ->electric_vehicle->toBe(ElectricVehicle::No->value)
-        ->vehicle_condition->toBeNull()
-        ->vehicle_year->toBeNull()
+        ->vehicle_condition->toBe(Condition::new()->value)
+        ->vehicle_year->toBe('2024')
         ->vehicle_purchase_price->toBeNull()
         ->nvic->toBeNull()
-        ->vendor_type->toBeNull()
+        ->vendor_type->toBe(SaleType::dealer()->value)
         ->deposit->toBeNull()
         ->payout_amount->toBe(0.0)
         ->trade_value->toBe(0.0)
@@ -122,15 +124,15 @@ it('creates a lender comparison from an empty application', function () {
         ->brokerage_method->toBe(BrokerageMethod::Dollar->value)
         ->requested_writing_rate->toBe('0')
         ->requested_broker_fee->toBe('0')
-        ->customer_discount_rate->toBe('0')
-        ->residential_status->toBe(ResidentialSituation::boarder()->value)
+        ->customer_discount_rate->toBeNull()
+        ->residential_status->toBe(ResidentialSituation::renterAgent()->value)
         ->term_current_residential->toBeNull()
-        ->employment_type->toBe(EmploymentJobStatus::partTime()->value)
+        ->employment_type->toBe(EmploymentJobStatus::selfEmployedCompany()->value)
         ->term_current_employment->toBeNull()
-        ->credit_history->toBe(CreditStatus::unsure()->value)
+        ->credit_history->toBe(CreditStatus::noInfringements()->value)
         ->credit_score_range->toBeNull()
         ->property_owner->toBe(YesNo::No->value)
-        ->previous_bankrupt->toBeNull()
+        ->previous_bankrupt->toBe(YesNo::No->value)
         ->date_of_birth->toBeNull()
         ->template->toBe(0);
 });

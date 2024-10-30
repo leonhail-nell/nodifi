@@ -49,9 +49,9 @@ export const QuoteResults = ({
     setValue,
   } = methods;
   const [clickedLender, setClickedLender] = useState<(QuoteResultsTableData & { paymentTerms?: string }) | undefined>();
-  const [openEditAssetInformation] = useModal(Modal.QuoteResultsEditAssetInformation);
-  const [openEditLoanRequirements] = useModal(Modal.QuoteResultsEditLoanRequirements);
-  const [openEditApplicantSituation] = useModal(Modal.QuoteResultsEditApplicantSituation);
+  const [openEditAssetInformation, closeEditAssetInformation] = useModal(Modal.QuoteResultsEditAssetInformation);
+  const [openEditLoanRequirements, closeEditLoanRequirements] = useModal(Modal.QuoteResultsEditLoanRequirements);
+  const [openEditApplicantSituation, closeEditApplicantSituation] = useModal(Modal.QuoteResultsEditApplicantSituation);
   const [openBasicTerms] = useModal(Modal.QuoteResultsBasicTerms);
   const [openSaveQuote] = useModal(Modal.QuoteResultsSaveQuote);
   const [openSaveAsQuote] = useModal(Modal.QuoteResultsSaveAsQuote);
@@ -132,11 +132,28 @@ export const QuoteResults = ({
     return actions;
   }, [handleProceedToApplication, isSaved, quote?.template, openGenerateQuotePdf, openSaveQuote, openSaveAsQuote]);
 
+  const onDrawerChange = useCallback(
+    (quote: QuoteFormSchemaType) => {
+      handleSubmit(
+        () => {
+          onChange(quote);
+          closeEditAssetInformation();
+          closeEditLoanRequirements();
+          closeEditApplicantSituation();
+        },
+        (errors) => {
+          console.log(errors);
+        }
+      )();
+    },
+    [onChange, handleSubmit, closeEditApplicantSituation, closeEditLoanRequirements, closeEditAssetInformation]
+  );
+
   return (
     <>
-      <EditAssetInformationDrawer onSave={onChange} />
-      <EditLoanRequirementsDrawer onSave={onChange} />
-      <EditApplicantSituationDrawer onSave={onChange} isForBusiness={isBusinessQuote} />
+      <EditAssetInformationDrawer onSave={onDrawerChange} />
+      <EditLoanRequirementsDrawer onSave={onDrawerChange} />
+      <EditApplicantSituationDrawer onSave={onDrawerChange} isForBusiness={isBusinessQuote} />
       <BasicTermsAndFeesDrawer lender={clickedLender} />
       <SaveQuoteDrawer onSave={saveQuoteDrawerProps.onSave} />
       <SaveAsQuoteDrawer onSave={saveAsQuoteDrawerProps.onSave} />

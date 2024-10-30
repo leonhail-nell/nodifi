@@ -33,7 +33,7 @@ export const transformRunQuoteResponse = (
       >,
       assetCondition: (data.assetCondition ?? '') as Extract<TypeOfNodifiEnumValuesCondition, 'New' | 'Used'>,
       vehicleKnown: !!data.nvic,
-      nvic: data.nvic ?? '',
+      assetNvic: data.nvic ?? '',
       yearOfManufacture: data.assetYear ?? '',
     },
     loanRequirements: {
@@ -113,7 +113,7 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       vendorType: data.vendorType as Extract<TypeOfNodifiEnumValuesSaleType, 'Dealer' | 'Private Sale' | 'Refinance'>,
       assetCondition: data.vehicleCondition as Extract<TypeOfNodifiEnumValuesCondition, 'New' | 'Used'>,
       vehicleKnown: !!data.nvic,
-      nvic: data.nvic,
+      assetNvic: data.nvic,
       yearOfManufacture: data.vehicleYear,
     },
     loanRequirements: {
@@ -197,7 +197,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       saleType: data.assetInformation.vendorType,
       assetCondition: data.assetInformation.assetCondition,
       electricVehicle: data.assetInformation.electricVehicle || 'No',
-      assetNvic: data.assetInformation.assetNvic || '',
+      nvic: data.assetInformation.assetNvic || '',
       assetRetailValue: parseInt(data.assetInformation.assetRetailValue || '0'),
       assetDealerValue: data.assetInformation.assetDealerValue
         ? parseInt(data.assetInformation.assetDealerValue)
@@ -230,7 +230,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       previouslyBankrupt: data.applicantSituation.bankruptcyClaimed,
       creditScore: data.applicantSituation.creditScore || undefined,
       requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee || '0'),
-      customerDiscountRate: data.quoteCustomisation.customerRateReduction ?? '0',
+      customerDiscountRate: data.quoteCustomisation.customerRateReduction || '0',
       template: isTemplate,
     };
   }
@@ -245,7 +245,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     saleType: data.assetInformation.vendorType,
     electricVehicle: data.assetInformation.electricVehicle || 'No',
     assetCondition: data.assetInformation.assetCondition,
-    assetNvic: data.assetInformation.assetNvic || '',
+    nvic: data.assetInformation.assetNvic || '',
     assetRetailValue: parseInt(data.assetInformation.assetRetailValue || '0'),
     assetDealerValue: data.assetInformation.assetDealerValue
       ? parseInt(data.assetInformation.assetDealerValue)

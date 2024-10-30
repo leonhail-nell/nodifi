@@ -139,6 +139,7 @@ class QuotesController extends Controller
             gstRegisteredTerm: $request->gstRegisteredTerm,
             preferredRate: $request->preferredRate,
             assetBroker: YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
+            nvic: $request->nvic,
         );
 
         $proxy->runQuoteSetting($newQuoteSetting);

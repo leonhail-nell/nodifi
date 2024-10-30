@@ -25,7 +25,6 @@ export const EditApplicantSituationDrawer = ({ onSave, isForBusiness = false }: 
         text: 'Save',
         onClick: () => {
           onSave(getValues());
-          closeEditApplicantSituation();
         },
       }}
       secondaryAction={{

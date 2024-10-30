@@ -44,6 +44,7 @@ export const assetInformationFormSchema = z
       .string({
         required_error: 'Year of manufacture is required.',
       })
+      .length(4, { message: 'Year of manufacture is required.' })
       .superRefine((value, ctx) => {
         const year = parseInt(value);
 
@@ -53,8 +54,7 @@ export const assetInformationFormSchema = z
             message: `Year of manufacture must be after 1900 and before ${addYears(new Date(), 2).getFullYear()}.`,
           });
         }
-      })
-      .optional(),
+      }),
     electricVehicle: z
       .enum([EnumsQuoteElectricVehicle.No, EnumsQuoteElectricVehicle.FullElectric, EnumsQuoteElectricVehicle.PHEV], {
         required_error: 'Electric Vehicle required',

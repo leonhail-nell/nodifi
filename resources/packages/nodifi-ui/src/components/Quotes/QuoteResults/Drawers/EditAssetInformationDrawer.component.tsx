@@ -18,7 +18,6 @@ export const EditAssetInformationDrawer = ({ onSave }: EditAssetDetailsDrawerPro
         text: 'Save',
         onClick: () => {
           onSave(getValues());
-          closeEditAssetInformation();
         },
       }}
       secondaryAction={{

@@ -25,7 +25,6 @@ export const EditLoanRequirementsDrawer = ({ onSave }: EditLoanRequirementsDrawe
         text: 'Save',
         onClick: () => {
           onSave(getValues());
-          closeEditLoanRequirements();
         },
       }}
     >
