@@ -15,6 +15,8 @@ use Tests\TestCase;
 
 uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
 
+beforeEach(fn () => test()->travelTo('2024-10-01'));
+
 describe('Final payment without structured payments', function () {
     it('handles without balloon in arrears', function () {
         $calculator = AmortisationCalculator::fromInput(
@@ -38,7 +40,7 @@ describe('Final payment without structured payments', function () {
         expect($calculator)
             ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0983855)
-            //->effectiveRatePerPeriod->toFloat()->toBe(0.0081988)
+            ->effectiveRatePerPeriod->toFloat()->toBe(0.0081987922988855)
             ->standardPayment->toEqual(Money::make(1_375.90))
             ->balancedPayment->toEqual(Money::make(1_375.90));
 
@@ -72,7 +74,7 @@ describe('Final payment without structured payments', function () {
         expect($calculator)
             ->schedule->toHaveCount(60)
             ->effectiveRate->toFloat()->toBe(0.0988666)
-            //->effectiveRatePerPeriod->toFloat()->toBe(0.0082389)
+            ->effectiveRatePerPeriod->toFloat()->toBe(0.0082388836511195)
             ->standardPayment->toEqual(Money::make(1_366.18))
             ->balancedPayment->toEqual(Money::make(1_366.18));
 
@@ -105,7 +107,7 @@ describe('Final payment without structured payments', function () {
 
         expect($calculator)
             ->effectiveRate->toFloat()->toBe(0.0971109)
-            //->effectiveRatePerPeriod->toFloat()->toBe(0.0080926)
+            ->effectiveRatePerPeriod->toFloat()->toBe(0.0080925745345146)
             ->standardPayment->toEqual(Money::make(1_241.71))
             ->balancedPayment->toEqual(Money::make(1_241.71));
 
@@ -141,7 +143,7 @@ describe('Final payment without structured payments', function () {
         expect($calculator)
             ->schedule->toHaveCount(61)
             ->effectiveRate->toFloat()->toBe(0.0974633)
-            //->effectiveRatePerPeriod->toFloat()->toBe(0.0081219)
+            ->effectiveRatePerPeriod->toFloat()->toBe(0.0081219423253256)
             ->standardPayment->toEqual(Money::make(1_232.94))
             ->balancedPayment->toEqual(Money::make(1_232.94));
 

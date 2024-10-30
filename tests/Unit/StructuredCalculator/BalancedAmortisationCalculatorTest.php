@@ -21,6 +21,8 @@ use Tests\TestCase;
 
 uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
 
+beforeEach(fn () => test()->travelTo('2024-08-01'));
+
 describe('resovles calculator from input', function () {
     it('resolves balanced amortisation calculator', function () {
         expect(
@@ -35,8 +37,6 @@ describe('resovles calculator from input', function () {
 
 describe(BalancedAmortisationCalculator::class, function () {
     it('identifies a calculator with additional payments', function () {
-        test()->travelTo('2024-08-01');
-
         expect(new AmortisationCalculator(
             input: balancedAmortisationInput(
                 additionalPayments: collect([
@@ -51,8 +51,6 @@ describe(BalancedAmortisationCalculator::class, function () {
     });
 
     it('identifies a calculator without additional payments', function () {
-        test()->travelTo('2024-08-01');
-
         expect(new AmortisationCalculator(
             input: balancedAmortisationInput(
                 additionalPayments: collect()
@@ -114,8 +112,6 @@ describe(BalancedAmortisationCalculator::class, function () {
     });
 
     it('includes regular payment when aggregating when any of the payments include regular payment', function () {
-        test()->travelTo('2024-08-07');
-
         $input = balancedAmortisationInput(
             additionalPayments: collect([
                 new AdditionalPayment(
@@ -146,8 +142,6 @@ describe(BalancedAmortisationCalculator::class, function () {
     });
 
     it('excludes regular payment when aggregating when all of the payments exclude regular payment', function () {
-        test()->travelTo('2024-08-07');
-
         $input = balancedAmortisationInput(
             additionalPayments: collect([
                 new AdditionalPayment(
@@ -178,8 +172,6 @@ describe(BalancedAmortisationCalculator::class, function () {
     });
 
     it('can calculate additional payments in advance', function () {
-        test()->travelTo('2024-08-01');
-
         $input = balancedAmortisationInput(
             paymentTerm: PaymentTerm::inAdvance(),
             additionalPayments: collect([
@@ -225,8 +217,6 @@ describe(BalancedAmortisationCalculator::class, function () {
     });
 
     it('calculates additional payments in arrears', function () {
-        test()->travelTo('2024-08-02');
-
         $input = balancedAmortisationInput(
             additionalPayments: collect([
                 new AdditionalPayment(
@@ -271,8 +261,6 @@ describe(BalancedAmortisationCalculator::class, function () {
     });
 
     it('supports zero dollar additional payments', function () {
-        test()->travelTo('2024-08-01');
-
         $input = balancedAmortisationInput(
             paymentTerm: PaymentTerm::inAdvance(),
             additionalPayments: collect([
@@ -321,8 +309,6 @@ describe(BalancedAmortisationCalculator::class, function () {
     });
 
     it('uses the correct amortisation strategy for arrears payments', function () {
-        test()->travelTo('2024-08-01');
-
         $input = balancedAmortisationInput(
             paymentTerm: PaymentTerm::inArrears(),
             additionalPayments: collect([
@@ -339,8 +325,6 @@ describe(BalancedAmortisationCalculator::class, function () {
     });
 
     it('uses the correct amortisation strategy for advance payments', function () {
-        test()->travelTo('2024-08-01');
-
         $input = balancedAmortisationInput(
             paymentTerm: PaymentTerm::inAdvance(),
             additionalPayments: collect([

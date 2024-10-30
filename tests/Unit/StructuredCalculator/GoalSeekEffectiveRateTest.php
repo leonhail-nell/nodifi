@@ -18,6 +18,8 @@ use Tests\TestCase;
 
 uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
 
+beforeEach(fn () => test()->travelTo('2024-10-21'));
+
 describe(GoalSeekEffectiveRate::class, function () {
     it('calculates effective rate for schedule without balloon in arrears', function () {
         // This is because I am far too lazy to hydrate a 60-payment calculator by hand.
