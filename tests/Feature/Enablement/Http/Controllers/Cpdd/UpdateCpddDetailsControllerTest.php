@@ -64,9 +64,10 @@ describe(UpdateCpddDetailsController::class, function () {
                 'owner_user_id' => $actor->id,
             ]);
 
-        patchJson(route('api.v2.applications.enablement.cpdd.update', [
-            'application' => $application->guid,
-        ]),
+        patchJson(
+            route('api.v2.applications.enablement.cpdd.update', [
+                'application' => $application->guid,
+            ]),
             [
                 'recommendationReason' => 'A really good reason',
             ]
@@ -104,9 +105,10 @@ describe(UpdateCpddDetailsController::class, function () {
 
         Passport::actingAs($actor);
 
-        patchJson(route('api.v2.applications.enablement.cpdd.update', [
-            'application' => $application->guid,
-        ]),
+        patchJson(
+            route('api.v2.applications.enablement.cpdd.update', [
+                'application' => $application->guid,
+            ]),
             [
                 'recommendationReason' => 'A really good reason',
             ]

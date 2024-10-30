@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\Documents\DataTransferObjects\Loan;
+use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Model;
 use App\Observers\Application\CreditProposalDisclosureObserver;
@@ -16,6 +17,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
+/**
+ * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
+ */
 #[ObservedBy(CreditProposalDisclosureObserver::class)]
 class CreditProposalDisclosure extends Model
 {
@@ -32,6 +36,27 @@ class CreditProposalDisclosure extends Model
     ];
 
     protected $guarded = [];
+
+    protected $fillable = [
+        'client_settlement',
+        'client_additional_payments',
+        'why_this_lender',
+        'client_lender_preference',
+        'customer_priorities',
+        'other_priorities',
+        'lender_name',
+        'client_budgeted_monthly_repayment',
+        'needs_objectives',
+        'priorities',
+        'tmd_client_fit',
+        'tmd_client_recommendation_reason',
+        'status',
+        'lender_id',
+        'fingerprint',
+        'referral_payment',
+        'referral_partner_name',
+        'referral_fee_estimate',
+    ];
 
     protected $casts = [
         'id' => 'string',
@@ -135,5 +160,30 @@ class CreditProposalDisclosure extends Model
     public function isSent(): bool
     {
         return filled($this->sent_at);
+    }
+
+    protected function customerPriorities(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Str::of($this->priorities)
+                ->trim('[]')
+                ->explode(',')
+                ->unique()
+                ->map(CustomerPriority::tryFrom(...))
+                ->filter()
+                ->values(),
+            set: fn (?iterable $value) => [
+                'priorities' => is_null($value)
+                    ? null
+                    : sprintf(
+                        '[%s]',
+                        collect($value)
+                            ->filter()
+                            ->map->value
+                            ->unique()
+                            ->join(',')
+                    ),
+            ]
+        );
     }
 }

@@ -18,9 +18,24 @@ class PreferencesAndPrioritiesData extends Data
 
     public static function fromApplication(Application $application): self
     {
-        return new static(
-            preferences: PreferencesData::fromApplication($application),
-            priorities: PrioritiesData::fromApplication($application),
+        return $application->requiresBid()
+            ? static::fromApplicationForBid($application)
+            : static::fromApplicationForCpd($application);
+    }
+
+    public static function fromApplicationForBid(Application $application): self
+    {
+        return new self(
+            preferences: PreferencesData::fromApplicationForBid($application),
+            priorities: PrioritiesData::fromApplicationForBid($application),
+        );
+    }
+
+    public static function fromApplicationForCpd(Application $application): self
+    {
+        return new self(
+            preferences: PreferencesData::fromApplicationForCpd($application),
+            priorities: PrioritiesData::fromApplicationForCpd($application),
         );
     }
 }

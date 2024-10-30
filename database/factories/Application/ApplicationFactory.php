@@ -15,6 +15,7 @@ use App\Models\Application\Business;
 use App\Models\Application\CommercialEnquiry;
 use App\Models\Application\Commitment;
 use App\Models\Application\CreditPaper;
+use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Expense;
 use App\Models\Application\FinancialLog;
 use App\Models\Application\Group;
@@ -382,6 +383,15 @@ class ApplicationFactory extends Factory
         return $this->afterCreating(function (Application $application) use ($parameters) {
             $application->bid()->save(
                 Bid::factory()->make($parameters)
+            );
+        });
+    }
+
+    public function withCpd()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->creditProposalDisclosure()->save(
+                CreditProposalDisclosure::factory()->make()
             );
         });
     }

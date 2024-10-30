@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\PreferencesAndPriorities\Controllers;
 
 use App\ApplicationForms\Data\Models\UpdateBidData;
+use App\ApplicationForms\Data\Models\UpdateCreditProposalDisclosureData;
 use App\ApplicationForms\Data\Models\UpdateLoanData;
 use App\ApplicationForms\PreferencesAndPriorities\Data\Responses\PreferencesAndPrioritiesData;
 use App\ApplicationForms\PreferencesAndPriorities\Requests\UpdatePreferencesAndPrioritiesRequest;
@@ -14,6 +15,7 @@ use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
+use Illuminate\Validation\ValidationException;
 
 class UpdatePreferencesAndPrioritiesController
 {
@@ -25,16 +27,33 @@ class UpdatePreferencesAndPrioritiesController
         UpdatePreferencesAndPrioritiesRequest $request,
         Application $application,
     ) {
-        $application->bid()->firstOrCreate();
+        throw_unless(
+            condition: $application->requiresBid() || $application->requiresCpdd(),
+            exception: ValidationException::withMessages([
+                'user' => 'Must be BID or CPD user',
+            ]),
+        );
+
+        if ($application->requiresBid()) {
+            $application->bid()->firstOrCreate();
+
+            $application->bid->update(
+                UpdateBidData::fromUpdatePreferencesAndPrioritiesRequest($request)->toArray()
+            );
+        }
+
+        if ($application->requiresCpdd()) {
+            $application->creditProposalDisclosure()->firstOrCreate();
+
+            $application->creditProposalDisclosure?->update(
+                UpdateCreditProposalDisclosureData::fromUpdatePreferencesAndPrioritiesRequest($request)->toArray()
+            );
+        }
 
         $application->loan->update(
-            UpdateLoanData::from($request)->toArray()
+            UpdateLoanData::fromUpdatePreferencesAndPrioritiesRequest($request)->toArray()
         );
 
-        $application->bid->update(
-            UpdateBidData::from($request)->toArray()
-        );
-
-        return PreferencesAndPrioritiesData::from($application->refresh());
+        return PreferencesAndPrioritiesData::fromApplication($application->refresh());
     }
 }

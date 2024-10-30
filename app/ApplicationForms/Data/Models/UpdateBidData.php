@@ -41,7 +41,7 @@ class UpdateBidData extends Data
         return static::defaultOptional([
             'client_additional_payments' => $request->optional(
                 'preferences.additionalPayments',
-                fn ($value) => YesNo::fromBooleanValue($value)->value
+                fn ($value) => YesNo::fromBooleanValue($value)?->value
             ),
             'client_settlement' => $request->optional('preferences.preferredSettlement'),
             'client_lender_preference' => $request->optional('preferences.preferredLender') ?: '',

@@ -17,13 +17,23 @@ class PrioritiesData extends Data
         public string $otherCustomerPriorities,
     ) {}
 
-    public static function fromApplication(Application $application): self
+    public static function fromApplicationForBid(Application $application): self
     {
         $bid = $application->bid;
 
-        return new static(
+        return new self(
             customerPriorities: $bid?->customer_priorities?->toArray() ?: [],
             otherCustomerPriorities: $bid?->other_priorities ?: ''
+        );
+    }
+
+    public static function fromApplicationForCpd(Application $application): self
+    {
+        $cpd = $application->creditProposalDisclosure;
+
+        return new self(
+            customerPriorities: $cpd?->customer_priorities?->toArray() ?: [],
+            otherCustomerPriorities: $cpd?->other_priorities ?: ''
         );
     }
 }

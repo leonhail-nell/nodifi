@@ -70,6 +70,7 @@ describe(GenerateCpddController::class, function () {
             ->withLoan([
                 'finance_for_business_purposes' => YesNo::No,
             ])
+            ->withCpd()
             ->consumerIndividual()
             ->owned($actor)
             ->create();
@@ -82,9 +83,10 @@ describe(GenerateCpddController::class, function () {
             'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
         ])->save();
 
-        postJson(route('api.v2.applications.enablement.cpdd.generate-pdf', [
-            'application' => $application->guid,
-        ]),
+        postJson(
+            route('api.v2.applications.enablement.cpdd.generate-pdf', [
+                'application' => $application->guid,
+            ]),
             [
                 'recommendationReason' => 'A really good reason',
             ]

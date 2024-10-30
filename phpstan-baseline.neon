@@ -1216,11 +1216,6 @@ parameters:
 			path: app/ApplicationForms/Data/Models/UpdateAddressData.php
 
 		-
-			message: "#^Cannot access property \\$value on App\\\\Enums\\\\YesNo\\|null\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateBidData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdateCommercialEnquiryData.php
@@ -1711,24 +1706,9 @@ parameters:
 			path: app/ApplicationForms/PreferencesAndPriorities/Controllers/UpdatePreferencesAndPrioritiesController.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/PreferencesAndPriorities/Data/Responses/PreferencesAndPrioritiesData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/PreferencesAndPriorities/Data/Responses/PreferencesData.php
-
-		-
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\Application\\\\Loan\\. Use \\-\\> instead\\.$#"
 			count: 3
 			path: app/ApplicationForms/PreferencesAndPriorities/Data/Responses/PreferencesData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/PreferencesAndPriorities/Data/Responses/PrioritiesData.php
 
 		-
 			message: "#^Parameter \\#1 \\$application of method App\\\\ApplicationForms\\\\PreferencesAndPriorities\\\\Requests\\\\UpdatePreferencesAndPrioritiesRequest\\:\\:ensureApplicationHasLoan\\(\\) expects App\\\\Models\\\\Application\\\\Application, object\\|string\\|null given\\.$#"
