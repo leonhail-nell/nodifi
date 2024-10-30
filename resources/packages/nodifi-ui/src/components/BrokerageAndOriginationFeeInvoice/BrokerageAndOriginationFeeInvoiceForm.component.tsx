@@ -58,7 +58,9 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
       const newPrice =
         newInvoiceType === EnumsDocumentsBrokerageAndOriginationInvoiceType.Brokerage
           ? applicationData?.loan?.actualBrokerCommission.value
-          : applicationData?.loan?.originationFee.value;
+          : newInvoiceType === EnumsDocumentsBrokerageAndOriginationInvoiceType.Rebate
+            ? applicationData?.loan?.actualLenderRebate.value
+            : applicationData?.loan?.originationFee.value;
 
       setValue(
         'brokerageAndOriginationFeeInvoiceForm.lineItemDescription',
@@ -71,6 +73,7 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
       applicationData?.loan?.actualBrokerCommission,
       applicationData?.loan?.originationFee,
       applicationData?.loan?.lenderReference,
+      applicationData?.loan?.actualLenderRebate,
       setValue,
     ]
   );
@@ -79,7 +82,18 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
     if (shouldSetInvoiceTo && isSuggestedTargetSuccess) {
       setValue('brokerageAndOriginationFeeInvoiceForm.invoiceTo', suggestedTarget, { shouldValidate: true });
     }
-  }, [shouldSetInvoiceTo, suggestedTarget, isSuggestedTargetSuccess, setValue]);
+
+    if (!selectedLender && applicationData?.loan?.lender?.slug) {
+      setValue('brokerageAndOriginationFeeInvoiceForm.lenderSlug', applicationData?.loan?.lender?.slug);
+    }
+  }, [
+    shouldSetInvoiceTo,
+    suggestedTarget,
+    isSuggestedTargetSuccess,
+    setValue,
+    selectedLender,
+    applicationData?.loan?.lender?.slug,
+  ]);
 
   return (
     <Stack spacing={2}>

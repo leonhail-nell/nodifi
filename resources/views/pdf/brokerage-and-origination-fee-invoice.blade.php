@@ -41,7 +41,9 @@
                 <td colspan="2">
                     <div class="text-md font-bold">INVOICE TO:</div>
                     <div class="text-md color-gray" style="padding-bottom: 10px;">{{ $invoiceToName }}</div>
-                    <div class="text-md color-gray">{{ $invoiceToAddress }}</div>
+                    <div class="text-md color-gray">
+                      <span style="border-bottom: 1px solid #CCCCCC; display: inline-block; padding: 0 0 5px;">{{ $invoiceToAddress }}</span>
+                    </div>
                     @if ($invoiceToAbn)
                         <div class="text-md color-gray">ABN: {{ $invoiceToAbn }}</div>
                     @endif
