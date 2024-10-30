@@ -36,9 +36,6 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
         private string $invoiceReference,
         private string $lineItemDescription,
         private Money $priceIncGst,
-        private string $accountName,
-        private string $accountBsb,
-        private string $accountNumber,
         private bool $isDraft = false,
     ) {
         $this->primaryApplicant = $application->primaryApplicantType() === ApplicantType::business()->value
@@ -72,9 +69,9 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'totalExGst' => $this->priceIncGst->dividedBy(11)->multipliedBy(10)->toDollars(),
             'totalGst' => $this->priceIncGst->dividedBy(11)->toDollars(),
             'total' => $this->priceIncGst->toDollars(),
-            'accountName' => $this->accountName,
-            'accountBsb' => $this->accountBsb,
-            'accountNumber' => $this->accountNumber,
+            'accountName' => $this->application->group?->account_name,
+            'accountBsb' => $this->application->group?->bsb_number,
+            'accountNumber' => $this->application->group?->account_number,
             'businessName' => $this->application->group?->name,
             'businessAbn' => vsprintf('ABN: %s', [
                 $this->application->group?->abn,

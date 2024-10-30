@@ -120,4 +120,13 @@ class GroupFactory extends Factory
             'abn' => '15624191082',
         ]);
     }
+
+    public function withBankDetails()
+    {
+        return $this->state(fn () => [
+            'account_name' => 'TRUST OF THE TESTY TEST',
+            'bsb_number' => '123 456',
+            'account_number' => '1234 5678',
+        ]);
+    }
 }
