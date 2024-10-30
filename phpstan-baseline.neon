@@ -4191,11 +4191,6 @@ parameters:
 			path: app/Enablement/Data/IndividualDetailsData.php
 
 		-
-			message: "#^Cannot access property \\$cpdd_status on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Data/IndividualDetailsData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Enablement/Data/IndividualDetailsData.php

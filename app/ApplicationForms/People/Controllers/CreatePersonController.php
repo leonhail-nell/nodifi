@@ -38,6 +38,13 @@ class CreatePersonController
             ])
         );
 
+        throw_if(
+            $application->isCommercial(),
+            ValidationException::withMessages([
+                'person' => 'An application for business purposes can only have a single applicant.',
+            ])
+        );
+
         $person = $savePerson(
             application: $application,
             personData: UpdatePersonData::fromCreatePersonRequest($request),

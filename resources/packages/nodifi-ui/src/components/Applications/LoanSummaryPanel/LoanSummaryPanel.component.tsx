@@ -17,7 +17,7 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, fundingInsurance, bidS
   const lenderLogo = useMemo(() => LenderLogosFromSlug[lenderDetails?.lender?.slug ?? ''], [lenderDetails]);
 
   return (
-    <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50], maxWidth: 350 })}>
+    <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50], maxWidth: 350, minWidth: 300 })}>
       <Stack spacing={2}>
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
           <Typography variant={'h5'}>Primary Lender</Typography>

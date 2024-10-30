@@ -24,7 +24,6 @@ class IndividualDetailsData extends Data
         public ?IndividualDetailsStatus $creditGuideStatus,
         public IndividualDetailsStatus $factFindStatus,
         public ?IndividualDetailsStatus $bidStatus,
-        public ?IndividualDetailsStatus $cpddStatus,
     ) {}
 
     public static function fromPerson(Person $person, Part $part): self
@@ -39,7 +38,6 @@ class IndividualDetailsData extends Data
             creditGuideStatus: $person->credit_guide_and_quote_status,
             factFindStatus: $person->fact_find_status,
             bidStatus: $person->application->bid_status,
-            cpddStatus: $person->application->cpdd_status,
         );
     }
 }

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
-use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\PrivacyDisclosure;
 use Laravel\Passport\Passport;
 use Symfony\Component\HttpFoundation\Response;
@@ -110,96 +109,6 @@ it('displays the correct status when the privacy disclosure and credit guide has
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
                 ->privacyStatementStatus->toBe('Void');
-        });
-});
-
-it('shows cpdd and hides bid if the application is non bid', function () {
-    $actor = $this->resolveActor('user');
-    $actor->userSetting->update([
-        'bid' => 0,
-    ]);
-
-    $application = Application::factory()->consumerIndividual()->withBid()->create([
-        'owner_user_id' => $actor->id,
-    ]);
-
-    Passport::actingAs($this->resolveActor('admin'));
-    getJson(route('api.v2.applications.enablement.individual-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertStatus(Response::HTTP_OK)
-        ->tap(function ($response) {
-            $jsonResponse = $response->json();
-
-            expect($jsonResponse[0])
-                ->bidStatus->toBe(null)
-                ->cpddStatus->toBe('Not Sent');
-        });
-});
-
-it('shows bid and hides cpdd if the application is bid', function () {
-    $actor = $this->resolveActor('user');
-    $actor->userSetting->update([
-        'bid' => 1,
-    ]);
-
-    $application = Application::factory()->consumerIndividual()->withBid()->create([
-        'owner_user_id' => $actor->id,
-    ]);
-
-    Passport::actingAs($this->resolveActor('admin'));
-    getJson(route('api.v2.applications.enablement.individual-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertStatus(Response::HTTP_OK)
-        ->tap(function ($response) {
-            $jsonResponse = $response->json();
-
-            expect($jsonResponse[0])
-                ->bidStatus->toBe('Not Sent')
-                ->cpddStatus->toBe(null);
-        });
-});
-
-it('displays the correct status when cpdd has been sent', function () {
-    $application = Application::factory()->consumerIndividual()
-        ->has(CreditProposalDisclosure::factory()->current())
-        ->create();
-
-    $application->creditProposalDisclosure?->update([
-        'sent_at' => '2023-08-07 16:40:00',
-    ]);
-
-    Passport::actingAs($this->resolveActor('admin'));
-    getJson(route('api.v2.applications.enablement.individual-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertStatus(Response::HTTP_OK)
-        ->tap(function ($response) {
-            $jsonResponse = $response->json();
-            expect($jsonResponse[0])
-                ->cpddStatus->toBe('Sent');
-        });
-});
-
-it('displays the correct status when cpdd has been void', function () {
-    $application = Application::factory()->consumerIndividual()
-        ->has(CreditProposalDisclosure::factory()->current())
-        ->create();
-
-    $application->creditProposalDisclosure?->update([
-        'status' => 'Void',
-    ]);
-
-    Passport::actingAs($this->resolveActor('admin'));
-    getJson(route('api.v2.applications.enablement.individual-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertStatus(Response::HTTP_OK)
-        ->tap(function ($response) {
-            $jsonResponse = $response->json();
-            expect($jsonResponse[0])
-                ->cpddStatus->toBe('Void');
         });
 });
 

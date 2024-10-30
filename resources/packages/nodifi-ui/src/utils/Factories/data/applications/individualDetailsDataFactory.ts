@@ -14,7 +14,6 @@ class Factory extends BaseFactory<App.Enablement.Data.IndividualDetailsData> {
       creditGuideStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
       factFindStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
       bidStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
-      cpddStatus: faker.helpers.arrayElement(Object.values(EnablementEnumsIndividualDetailsStatus)),
     };
   }
 }

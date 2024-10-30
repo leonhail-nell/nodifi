@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\Data\Responses\PersonData;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
@@ -150,6 +151,29 @@ it('doesnt allow more than two people', function () {
         ->assertValidationFields('person');
 
     expect($this->application->people)->toHaveCount(2);
+});
+
+it('doesnt allow adding a person when application is for business purposes', function () {
+    $this->application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $this->application->loan->update([
+        'finance_for_business_purposes' => YesNo::Yes->value,
+    ]);
+
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::applicant()->value,
+        ]
+    )
+        ->assertBadRequest()
+        ->assertValidationFields('person');
+
+    expect($this->application->people)->toHaveCount(1);
 });
 
 it('adds an existing person', function () {

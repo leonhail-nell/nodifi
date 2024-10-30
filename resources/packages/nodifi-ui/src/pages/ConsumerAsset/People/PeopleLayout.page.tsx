@@ -1,5 +1,5 @@
 import { PageContainer, PageHeader, PageTitle } from '@/components';
-import { useApplicants } from '@/hooks';
+import { useApplicants, useApplication } from '@/hooks';
 import { Add } from '@mui/icons-material';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -9,8 +9,12 @@ export const PeopleLayout = () => {
   const { application, person } = useParams();
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
   const { data: applicants, isSuccess, isFetching } = useApplicants(application);
+  const { data: applicationData } = useApplication(application);
 
-  const canAddApplicant = useMemo(() => applicants && applicants?.length < 2, [applicants]);
+  const canAddApplicant = useMemo(
+    () => applicants && applicants?.length < 2 && !applicationData?.isCommercial,
+    [applicants, applicationData?.isCommercial]
+  );
 
   const checkApplicantExists = useCallback(
     (person: string | false) => {

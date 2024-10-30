@@ -50,7 +50,6 @@ use Illuminate\Support\Str;
  * @property-read \App\User|null $loan_writer
  * @property-read string|null $sms_sender
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $cpdd_status
  * @property-read \App\Nodifi\Enum\ApplicantType|null $applicant_type
  * @property-read \Carbon\CarbonInterface|null $actual_early_payout_date
  * @property-read \App\Nodifi\Money\Money $purchase_deposit_trade_in_amount
@@ -1505,18 +1504,6 @@ class Application extends Model
                 }
 
                 return null;
-            }
-        );
-    }
-
-    protected function cpddStatus(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => match (true) {
-                $this->requiresBid() => null,
-                $this->creditProposalDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
-                $this->creditProposalDisclosure?->isSent() => IndividualDetailsStatus::Sent,
-                default => IndividualDetailsStatus::NotSent
             }
         );
     }
