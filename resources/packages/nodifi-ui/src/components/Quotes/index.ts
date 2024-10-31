@@ -1,7 +1,6 @@
 export * from './ApplicantSituationForm';
 export * from './ApplicantSituationFormCommercial';
 export * from './ApplicationQuote';
-export * from './ApplicationQuoteMenu.component';
 export * from './AssetInformationForm';
 export * from './DeleteQuoteDialog.component';
 export * from './EditQuoteTemplate';

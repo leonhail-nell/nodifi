@@ -1,10 +1,10 @@
-import { ApplicationQuoteMenu, DeleteDialog, StyledTableRow } from '@/components';
-import { Modal } from '@/constants';
+import { ActionsMenu, DeleteDialog, StyledTableRow } from '@/components';
+import { Modal, MuiColours } from '@/constants';
 import { useApplicationQuotes, useDeleteApplicationQuote, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { Add } from '@mui/icons-material';
+import { Add, Delete, Edit } from '@mui/icons-material';
 import { Box, Button, Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const Quotes = () => {
@@ -43,7 +43,13 @@ export const Quotes = () => {
         applicationQuote,
       },
       {
-        onSuccess: closeDeleteModal,
+        onSuccess: () => {
+          closeDeleteModal();
+          addNotification({
+            severity: 'success',
+            description: 'Quote deleted successfully.',
+          });
+        },
         onError: () => {
           closeDeleteModal();
           addNotification({
@@ -61,6 +67,45 @@ export const Quotes = () => {
     },
     [navigate]
   );
+
+  const QuoteRow = memo(({ row }: { row: App.Enablement.Quotes.Data.Responses.ApplicationQuoteIndexData }) => {
+    const { id, name, lender, productType, loanAmount, balloon, term, createdAt } = row;
+
+    const quoteActions = useMemo(() => {
+      return [
+        {
+          icon: Edit,
+          title: 'Edit',
+          onClick: () => handleEditQuote(applicationQuote),
+        },
+        {
+          icon: Delete,
+          title: 'Delete',
+          color: MuiColours.Error,
+          onClick: () => handleDeleteModal(id),
+        },
+      ];
+    }, [id]);
+
+    return (
+      <StyledTableRow key={id} noHover onClick={() => handleEditQuote(id)}>
+        <TableCell>{name}</TableCell>
+        <TableCell>{lender}</TableCell>
+        <TableCell>{productType}</TableCell>
+        <TableCell>{loanAmount.currency}</TableCell>
+        <TableCell>{balloon.currency}</TableCell>
+        <TableCell>{term}</TableCell>
+        <TableCell>
+          <Typography color="text.secondary" variant="small">
+            {createdAt}
+          </Typography>
+        </TableCell>
+        <TableCell size={'small'} width={60}>
+          <ActionsMenu actions={quoteActions} />
+        </TableCell>
+      </StyledTableRow>
+    );
+  });
 
   return (
     <Stack spacing={2} marginY={2}>
@@ -88,22 +133,7 @@ export const Quotes = () => {
             {isSuccess &&
               application &&
               applicationQuotes.map((applicationQuote) => (
-                <StyledTableRow key={applicationQuote.id} noHover onClick={() => handleEditQuote(applicationQuote.id)}>
-                  <TableCell>{applicationQuote.name}</TableCell>
-                  <TableCell>{applicationQuote.lender}</TableCell>
-                  <TableCell>{applicationQuote.productType}</TableCell>
-                  <TableCell>{applicationQuote.loanAmount.currency}</TableCell>
-                  <TableCell>{applicationQuote.balloon.currency}</TableCell>
-                  <TableCell>{applicationQuote.term}</TableCell>
-                  <TableCell>
-                    <Typography color="text.secondary" variant="small">
-                      {applicationQuote.createdAt}
-                    </Typography>
-                  </TableCell>
-                  <TableCell sx={{ textAlign: 'right' }}>
-                    <ApplicationQuoteMenu onDelete={handleDeleteModal} applicationQuote={applicationQuote.id} />
-                  </TableCell>
-                </StyledTableRow>
+                <QuoteRow key={applicationQuote.id} row={applicationQuote} />
               ))}
           </TableBody>
         </Table>

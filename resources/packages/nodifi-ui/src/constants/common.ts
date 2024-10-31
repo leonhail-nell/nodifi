@@ -8,6 +8,20 @@ export const LoadingStatus = {
   Error: 'error',
 } as const;
 
+export const MuiColours = {
+  Inherit: 'inherit',
+  Action: 'action',
+  Disabled: 'disabled',
+  Primary: 'primary',
+  Secondary: 'secondary',
+  Error: 'error',
+  Info: 'info',
+  Success: 'success',
+  Warning: 'warning',
+} as const;
+export type KeyOfMuiColours = keyof typeof MuiColours;
+export type TypeOfMuiColours = (typeof MuiColours)[KeyOfMuiColours];
+
 export const DEFAULT_INDEX = 0;
 
 export const MAX_CURRENCY_VALUE = 9_999_999_999;

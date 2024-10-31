@@ -1,3 +1,4 @@
+import { TypeOfMuiColours } from '@/constants';
 import { MoreVert, SvgIconComponent } from '@mui/icons-material';
 import {
   Box,
@@ -9,11 +10,13 @@ import {
   MenuItem,
   MenuList,
   SvgIconProps,
+  Typography,
 } from '@mui/material';
 import { MouseEvent, memo, useCallback, useState } from 'react';
 
 export interface ActionsProps {
   title: string;
+  color?: TypeOfMuiColours;
   icon?: SvgIconComponent;
   onClick: () => void;
 }
@@ -70,14 +73,16 @@ export const ActionsMenu = memo(({ actions, size = 'small', ...rest }: ActionsMe
           }}
         >
           <MenuList>
-            {actions.map((action) => (
-              <MenuItem key={action.title} onClick={(e) => handleClickAction(action, e)}>
+            {actions.map((action, index) => (
+              <MenuItem key={`action-menu-item-${index}`} onClick={(e) => handleClickAction(action, e)}>
                 {action.icon && (
                   <ListItemIcon>
-                    <action.icon />
+                    <action.icon color={action.color} />
                   </ListItemIcon>
                 )}
-                <ListItemText>{action.title}</ListItemText>
+                <ListItemText>
+                  <Typography color={action.color}>{action.title}</Typography>
+                </ListItemText>
               </MenuItem>
             ))}
           </MenuList>
