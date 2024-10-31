@@ -7,7 +7,6 @@ namespace App\ApplicationForms\Data\Models;
 use App\ApplicationForms\PreferencesAndPriorities\Requests\UpdatePreferencesAndPrioritiesRequest;
 use App\Data\Data;
 use App\Enablement\Http\Requests\Bid\UpdateBidDetailsRequest;
-use App\Enablement\Quotes\Enums\ClientRecommendationReason;
 use App\Enablement\Quotes\Http\Requests\SaveBidPreferenceRequest;
 use App\Enablement\Quotes\Http\Requests\SaveBidSecondaryPreferenceRequest;
 use App\Enums\ConsumerAsset\CustomerPriority;
@@ -63,7 +62,6 @@ class UpdateBidData extends Data
             'recommendation_circumstances' => $request->input('customerPersonalCircumstances'),
             'recommendation_other' => $request->input('otherRationaleOrComments'),
             'tmd_client_fit' => YesNo::fromBooleanValue($request->boolean('meetsTargetMarketDetermination'))?->value,
-            'tmd_client_recommendation_reason' => $request->enum('recommendationReason', ClientRecommendationReason::class)?->value,
             'tmd_client_recommendation_reason_other' => $request->boolean('meetsTargetMarketDetermination')
                 ? null
                 : $request->input('whyCustomerDoesNotMeetTargetMarket'),

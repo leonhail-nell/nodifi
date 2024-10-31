@@ -1,4 +1,3 @@
-import { EnablementQuotesEnumsClientRecommendationReason } from '@/types/enums';
 import { t } from 'i18next';
 import { z } from 'zod';
 
@@ -10,7 +9,6 @@ export const bidPreferenceSchema = z
     customerPersonalCircumstances: z.string().min(1, t('string.required', { ns: 'fields' })),
     otherRationaleOrComments: z.string().min(1, t('string.required', { ns: 'fields' })),
     meetsTargetMarketDetermination: z.boolean(),
-    recommendationReason: z.nativeEnum(EnablementQuotesEnumsClientRecommendationReason),
     whyCustomerDoesNotMeetTargetMarket: z.string().optional(),
   })
   .superRefine((data, ctx) => {

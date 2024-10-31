@@ -42,7 +42,6 @@ it('saves a primary bid preference lender comparison', function () {
             'customerPersonalCircumstances' => 'circumstances value',
             'otherRationaleOrComments' => 'comments value',
             'meetsTargetMarketDetermination' => true,
-            'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
             'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
         ]
     )
@@ -57,7 +56,6 @@ it('saves a primary bid preference lender comparison', function () {
         ->recommendation_circumstances->toBe('circumstances value')
         ->recommendation_other->toBe('comments value')
         ->tmd_client_fit->toBe(YesNo::Yes->value)
-        ->tmd_client_recommendation_reason->toBe(ClientRecommendationReason::ClientRequested->value)
         ->tmd_client_recommendation_reason_other->toBeNull();
     expect($application->refresh()->bid->bidLenders)
         ->toHaveCount(1);
@@ -89,7 +87,6 @@ it('saves a primary bid preference when the tmd fit is no', function () {
             'customerPersonalCircumstances' => 'circumstances value',
             'otherRationaleOrComments' => 'comments value',
             'meetsTargetMarketDetermination' => false,
-            'recommendationReason' => ClientRecommendationReason::Other->value,
             'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
         ]
     )
@@ -99,7 +96,6 @@ it('saves a primary bid preference when the tmd fit is no', function () {
 
     expect($application->refresh()->bid)
         ->tmd_client_fit->toBe(YesNo::No->value)
-        ->tmd_client_recommendation_reason->toBe(ClientRecommendationReason::Other->value)
         ->tmd_client_recommendation_reason_other->toBe('recommendation reason');
     expect($application->refresh()->bid->bidLenders)
         ->toHaveCount(1);
@@ -171,7 +167,6 @@ it('fails if the application is closed', function () {
             'customerPersonalCircumstances' => 'circumstances value',
             'otherRationaleOrComments' => 'comments value',
             'meetsTargetMarketDetermination' => true,
-            'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
         ]
     )
         ->assertBadRequest()
@@ -210,7 +205,6 @@ it('fails with an invalid payload', function (array $payload, array $expectedFie
             'customerPersonalCircumstances' => 1234,
             'otherRationaleOrComments' => 1234,
             'meetsTargetMarketDetermination' => 'Maybe',
-            'recommendationReason' => 'foobar',
         ],
         [
             'lender',
@@ -220,7 +214,6 @@ it('fails with an invalid payload', function (array $payload, array $expectedFie
             'customerPersonalCircumstances',
             'otherRationaleOrComments',
             'meetsTargetMarketDetermination',
-            'recommendationReason',
         ],
     ],
     'missing whyCustomerDoesNotMeetTargetMarket fields' => [

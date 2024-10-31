@@ -16,7 +16,7 @@ import {
   bidSecondaryPreferenceSchema,
   cpddPreferenceSchema,
 } from '@/schemas';
-import { EnablementQuotesEnumsClientRecommendationReason, TypeOfEnumsLenderSlug } from '@/types/enums';
+import { TypeOfEnumsLenderSlug } from '@/types/enums';
 import { getServerError } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
@@ -70,7 +70,6 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
       customerPersonalCircumstances: '',
       otherRationaleOrComments: '',
       meetsTargetMarketDetermination: false,
-      recommendationReason: EnablementQuotesEnumsClientRecommendationReason.ClientRequested,
       whyCustomerDoesNotMeetTargetMarket: '',
     },
   });

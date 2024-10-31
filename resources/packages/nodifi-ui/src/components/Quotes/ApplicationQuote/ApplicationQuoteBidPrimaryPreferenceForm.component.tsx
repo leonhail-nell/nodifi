@@ -1,10 +1,8 @@
 import { FieldWrapper, ToggleButtonField } from '@/components';
 import { BidPreferenceSchemaType } from '@/schemas';
-import { EnablementQuotesEnumsClientRecommendationReason } from '@/types/enums';
 import { InfoOutlined } from '@mui/icons-material';
-import { Autocomplete, Box, Grid, Stack, TextField, ToggleButton, Typography } from '@mui/material';
-import { t } from 'i18next';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Box, Grid, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { useFormContext } from 'react-hook-form';
 
 export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
   const {
@@ -94,32 +92,6 @@ export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
             />
           </Grid>
         </Grid>
-
-        <FieldWrapper
-          fieldId={'recommendationReason'}
-          label="Why have you recommended this product to the client?"
-          error={!!errors.recommendationReason}
-          errorMessage={errors.recommendationReason?.message}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'recommendationReason'}
-              render={({ field: { ref, value, onChange, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  onChange={(_, option) => onChange(option)}
-                  disableClearable
-                  value={value}
-                  getOptionLabel={(option) => t(option, { ns: 'recommendationReason' })}
-                  isOptionEqualToValue={(option, value) => option === value}
-                  options={Object.values(EnablementQuotesEnumsClientRecommendationReason)}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                  {...field}
-                />
-              )}
-            />
-          )}
-        />
       </Box>
 
       {!meetsTargetMarketDetermination && (
