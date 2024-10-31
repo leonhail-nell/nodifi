@@ -203,6 +203,36 @@ export const EditLenderComparison = () => {
     );
   }, [editQuote, quote, navigate, addNotification, formState, quoteName]);
 
+  const handleDrawerSave = useCallback(() => {
+    if (!quote?.id) {
+      addNotification({
+        severity: 'error',
+        description: 'Failed to save lender comparison.',
+      });
+
+      return;
+    }
+
+    setError('');
+
+    editQuote(
+      {
+        ...transformQuoteForMutation({
+          ...(formState || quote),
+          id: quote.id,
+        }),
+        name: quoteName,
+      },
+      {
+        onError: () =>
+          addNotification({
+            title: 'Failed to save loan calculator',
+            severity: 'error',
+          }),
+      }
+    );
+  }, [addNotification, editQuote, formState, quote, quoteName]);
+
   const handleGeneratePdf: GenerateQuotePdfDrawerProps['onSave'] = useCallback(
     async (lenders: string[], _name, quoteId, data) => {
       if (data && quoteId) {
@@ -373,9 +403,10 @@ export const EditLenderComparison = () => {
         preferenceFor={
           application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
         }
+        onSave={handleDrawerSave}
       />
 
-      <ApplicationQuoteUpdateLoanDetailsDrawer lender={lender} />
+      <ApplicationQuoteUpdateLoanDetailsDrawer lender={lender} onSave={handleDrawerSave} />
     </PageContainer>
   );
 };
