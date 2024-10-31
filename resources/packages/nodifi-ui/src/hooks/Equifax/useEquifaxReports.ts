@@ -13,7 +13,7 @@ export const useEquifaxReports = (query: EquifaxReportHistoryQuery) => {
   const queryClient = useQueryClient();
 
   return useQuery<EquifaxReportResponse>({
-    queryKey: ['useEquifaxReports'],
+    queryKey: ['useEquifaxReports', query],
     queryFn: () => client.get('equifax', query),
     refetchInterval: 20000,
     onSuccess: () => {

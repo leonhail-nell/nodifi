@@ -5,11 +5,10 @@ import {
   EQUIFAX_FILTER_REPORT_DEFAULT_VALUE,
   EQUIFAX_FILTER_USER_DEFAULT_VALUE,
   EquifaxReportTypeRouteMap,
-  LoadingStatus,
   Modal,
 } from '@/constants';
 import { useEquifaxReports, useModal } from '@/hooks';
-import { EquifaxFilters, EquifaxReportHistoryQuery, EquifaxReportHistoryResponseMeta } from '@/types';
+import { EquifaxFilters, EquifaxReportHistoryQuery } from '@/types';
 import { EquifaxEnumsReportType, EquifaxEnumsStatus, TypeOfEquifaxEnumsStatus } from '@/types/enums';
 import { isKeywordPresent } from '@/utils';
 import { FileOpenOutlined, FilterList, Sync } from '@mui/icons-material';
@@ -30,32 +29,27 @@ import {
   Typography,
 } from '@mui/material';
 import { compareDesc, format, parseISO } from 'date-fns';
-import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export const EquifaxReportIndex = () => {
-  const [reports, setReports] = useState<App.Equifax.Data.EquifaxReportData[]>([]);
+  const [reportHistoryQuery, setReportHistoryQuery] = useState<EquifaxReportHistoryQuery>({
+    per_page: EQUIFAX_DEFAULT_ROWS_PER_PAGE,
+  });
+
+  const { data, isFetched } = useEquifaxReports(reportHistoryQuery);
+  const navigate = useNavigate();
+  const [open] = useModal(Modal.EquifaxReportFilterPopover);
+
   const [anchorEl, setAnchorEl] = useState<HTMLElement>();
   const [searchTerm, setSearchTerm] = useState('');
+  const [page, setPage] = useState(0);
   const [filters, setFilters] = useState<EquifaxFilters>({
     reportType: EQUIFAX_FILTER_REPORT_DEFAULT_VALUE,
     user: EQUIFAX_FILTER_USER_DEFAULT_VALUE,
     dateFrom: undefined,
     dateTo: undefined,
   });
-  const [reportHistoryQuery, setReportHistoryQuery] = useState<EquifaxReportHistoryQuery>({
-    per_page: EQUIFAX_DEFAULT_ROWS_PER_PAGE,
-  });
-  const [tableMeta, setTableMeta] = useState<EquifaxReportHistoryResponseMeta>();
-  const [page, setPage] = useState(0);
-  const { data, refetch: refetchEquifaxData, status, isFetched } = useEquifaxReports(reportHistoryQuery);
-  const navigate = useNavigate();
-
-  const [open] = useModal(Modal.EquifaxReportFilterPopover);
-
-  const handleChange = useCallback((text: string) => {
-    setSearchTerm(text);
-  }, []);
 
   const handleShowFilter = useCallback(
     (e: MouseEvent<HTMLElement>) => {
@@ -104,46 +98,39 @@ export const EquifaxReportIndex = () => {
     []
   );
 
-  const filtered = useMemo(() => {
+  const filteredData = useMemo(() => {
     const keyword = searchTerm.toLocaleLowerCase().trim();
-    return reports.filter((d: App.Equifax.Data.EquifaxReportData) => isKeywordPresent(keyword, d.description));
-  }, [reports, searchTerm]);
+    return (
+      data?.data
+        .filter((d: App.Equifax.Data.EquifaxReportData) => isKeywordPresent(keyword, d.description))
+        .sort((a, b) => compareDesc(parseISO(a.createdAt), parseISO(b.createdAt))) ?? []
+    );
+  }, [data, searchTerm]);
 
-  const filterCount = useMemo(() => {
+  const activeFilterCount = useMemo(() => {
     return Object.values(filters).filter((value) => {
       if (value === EQUIFAX_FILTER_REPORT_DEFAULT_VALUE || value === EQUIFAX_FILTER_USER_DEFAULT_VALUE) return false;
       return !!value;
     }).length;
   }, [filters]);
 
-  useEffect(() => {
-    refetchEquifaxData();
-  }, [reportHistoryQuery, refetchEquifaxData]);
-
-  useEffect(() => {
-    if (status === LoadingStatus.Success) {
-      setReports(data?.data.sort((a, b) => compareDesc(parseISO(a.createdAt), parseISO(b.createdAt))) ?? []);
-      setTableMeta(data?.meta);
-    }
-  }, [data, status, setReports]);
-
   return (
     <Stack>
       <SearchField
-        onSearch={handleChange}
+        onSearch={(text) => setSearchTerm(text)}
         endInputAdornment={
           <Stack direction="row" spacing={2} alignItems={'center'} justifyContent="space-between">
             <Box>
               <Typography variant="small" sx={(theme) => ({ color: theme.palette.grey[500] })} noWrap>
-                {filtered.length}
-                {filtered.length === 1 ? ' Result' : ' Results'}
+                {filteredData.length}
+                {filteredData.length === 1 ? ' Result' : ' Results'}
               </Typography>
             </Box>
             <Button variant="text" color="inherit" onClick={handleShowFilter}>
               <Stack direction="row" spacing={1} alignItems="center">
                 <FilterList fontSize="small" />
                 <Typography>
-                  {filterCount} {filterCount === 1 ? ' Active Filter' : ' Active Filters'}
+                  {activeFilterCount} {activeFilterCount === 1 ? ' Active Filter' : ' Active Filters'}
                 </Typography>
               </Stack>
             </Button>
@@ -163,7 +150,7 @@ export const EquifaxReportIndex = () => {
           </TableHead>
           <TableBody>
             {isFetched ? (
-              filtered.map((report) => (
+              filteredData.map((report) => (
                 <TableRow key={report.id}>
                   <TableCell onClick={() => handleRowClick(report)}>
                     <Typography>{report.reportType}</Typography>
@@ -224,7 +211,7 @@ export const EquifaxReportIndex = () => {
       </TableContainer>
       {isFetched && (
         <TablePagination
-          count={tableMeta?.total ?? -1}
+          count={data?.meta?.total ?? -1}
           page={page}
           component="div"
           onPageChange={handleChangePage}
@@ -233,10 +220,10 @@ export const EquifaxReportIndex = () => {
           slotProps={{
             actions: {
               nextButton: {
-                disabled: !tableMeta?.next_page_url,
+                disabled: !data?.meta?.next_page_url,
               },
               previousButton: {
-                disabled: !tableMeta?.prev_page_url,
+                disabled: !data?.meta?.prev_page_url,
               },
             },
           }}
