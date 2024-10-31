@@ -15,6 +15,7 @@ use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
+use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class);
 
@@ -220,6 +221,33 @@ it('fails if the request has a bad payload', function () {
     expect($application->refresh()->creditProposalDisclosures)->toHaveCount(0);
 });
 
+it('throws an exception for CPDD preference if the lender is not provided for lender comparison quote', function () {
+    withoutExceptionHandling();
+
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->lenderComparison())
+        ->create();
+
+    $actor->userSetting->update([
+        'bid' => 0,
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.cpdd-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => null,
+            'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+        ]
+    );
+})->throws(RuntimeException::class);
+
 it('sets the loan actuals based on lender comparison data', function () {
     $application = Application::factory()
         ->withLoan()
@@ -299,7 +327,108 @@ it('sets the loan actuals based on loan calculator data', function () {
     expect($application->loan->refresh())
         ->actual_lender_id->toBe($lender->id)
         ->actual_required_loan_amount->toBeNull()
-        ->other_lender_name->toBe('')
+        ->other_lender_name->toBeNull()
+        ->actual_term_months->toBe(60)
+        ->actual_balloon->toBe(10000.0)
+        ->actual_customer_rate->toBe(9.71)
+        ->actual_base_rate->toBe(8.54)
+        ->actual_broker_commission_inc_gst->toBe(2200.0)
+        ->actual_payment_frequency->toBe((string) Frequency::monthly())
+        ->actual_monthly_payments->toBe(1241.71)
+        ->actual_account_fee->toBe(0.00)
+        ->actual_broker_fee->toBeNull()
+        ->actual_bank_fees->toBeNull()
+        ->actual_risk_fee->toBeNull()
+        ->actual_ppsr_fee->toBeNull()
+        ->actual_other_bank_fees->toBeNull()
+        ->actual_payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->origination_fee_financed->toBeTrue()
+        ->bank_fees_financed->toBeTrue()
+        ->risk_fee_financed->toBeTrue()
+        ->ppsr_fee_financed->toBeTrue()
+        ->other_bank_fees_financed->toBeTrue();
+})->group('Calculators', 'AmortisationCalculator');
+
+it('handles a null lender when setting the loan actuals based on loan calculator data', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->loanCalculator())
+        ->create();
+
+    $actor->userSetting->update([
+        'bid' => 0,
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.cpdd-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => null,
+            'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+        ]
+    )->assertNoContent();
+
+    expect($application->loan->refresh())
+        ->actual_lender_id->toBeNull()
+        ->actual_required_loan_amount->toBeNull()
+        ->other_lender_name->toBeNull()
+        ->actual_term_months->toBe(60)
+        ->actual_balloon->toBe(10000.0)
+        ->actual_customer_rate->toBe(9.71)
+        ->actual_base_rate->toBe(8.54)
+        ->actual_broker_commission_inc_gst->toBe(2200.0)
+        ->actual_payment_frequency->toBe((string) Frequency::monthly())
+        ->actual_monthly_payments->toBe(1241.71)
+        ->actual_account_fee->toBe(0.00)
+        ->actual_broker_fee->toBeNull()
+        ->actual_bank_fees->toBeNull()
+        ->actual_risk_fee->toBeNull()
+        ->actual_ppsr_fee->toBeNull()
+        ->actual_other_bank_fees->toBeNull()
+        ->actual_payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->origination_fee_financed->toBeTrue()
+        ->bank_fees_financed->toBeTrue()
+        ->risk_fee_financed->toBeTrue()
+        ->ppsr_fee_financed->toBeTrue()
+        ->other_bank_fees_financed->toBeTrue();
+})->group('Calculators', 'AmortisationCalculator');
+
+it('handles other lender when setting the loan actuals based on loan calculator data', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->loanCalculator())
+        ->create();
+
+    $lender = Lender::where('slug', LenderSlug::Other->value)->firstOrFail();
+
+    $actor->userSetting->update([
+        'bid' => 0,
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.cpdd-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => LenderSlug::Other,
+            'otherLenderName' => 'Other Lender',
+            'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+        ]
+    )->assertNoContent();
+
+    expect($application->loan->refresh())
+        ->actual_lender_id->toBe($lender->id)
+        ->actual_required_loan_amount->toBeNull()
+        ->other_lender_name->toBe('Other Lender')
         ->actual_term_months->toBe(60)
         ->actual_balloon->toBe(10000.0)
         ->actual_customer_rate->toBe(9.71)

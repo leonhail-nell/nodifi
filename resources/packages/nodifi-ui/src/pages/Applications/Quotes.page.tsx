@@ -55,6 +55,13 @@ export const Quotes = () => {
     );
   }, [application, applicationQuote, deleteApplicationQuote, addNotification, closeDeleteModal]);
 
+  const handleEditQuote = useCallback(
+    (applicationQuote: string) => {
+      navigate(`./${applicationQuote}`);
+    },
+    [navigate]
+  );
+
   return (
     <Stack spacing={2} marginY={2}>
       <Box display="flex" justifyContent="end" bgcolor={(theme) => theme.palette.grey[50]} padding={2}>
@@ -67,6 +74,7 @@ export const Quotes = () => {
           <TableHead>
             <StyledTableRow noCursor noHover>
               <TableCell>Name</TableCell>
+              <TableCell>Lender</TableCell>
               <TableCell>Product Type</TableCell>
               <TableCell>Loan Amount</TableCell>
               <TableCell>Balloon</TableCell>
@@ -80,8 +88,9 @@ export const Quotes = () => {
             {isSuccess &&
               application &&
               applicationQuotes.map((applicationQuote) => (
-                <StyledTableRow key={applicationQuote.id} noCursor noHover>
+                <StyledTableRow key={applicationQuote.id} noHover onClick={() => handleEditQuote(applicationQuote.id)}>
                   <TableCell>{applicationQuote.name}</TableCell>
+                  <TableCell>{applicationQuote.lender}</TableCell>
                   <TableCell>{applicationQuote.productType}</TableCell>
                   <TableCell>{applicationQuote.loanAmount.currency}</TableCell>
                   <TableCell>{applicationQuote.balloon.currency}</TableCell>

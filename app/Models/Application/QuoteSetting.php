@@ -291,6 +291,14 @@ class QuoteSetting extends Model implements DetailsQuote
         };
     }
 
+    /**
+     * We are return an empty string as a lender comparison is not specific to a single lender.
+     */
+    public function lenderName(): string
+    {
+        return '';
+    }
+
     protected function calculateBrokeragePercentage(): float
     {
         return (float) (bcmul(bcdiv((string) $this->vehicle_purchase_price, '100'), (string) $this->brokerage_amount));

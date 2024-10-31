@@ -32,4 +32,9 @@ class NullQuoteDetails implements DetailsQuote
     {
         return null;
     }
+
+    public function lenderName(): string
+    {
+        return '';
+    }
 }

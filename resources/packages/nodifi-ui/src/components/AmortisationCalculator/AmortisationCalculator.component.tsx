@@ -20,13 +20,13 @@ import {
   Modal,
   TypeOfAmortisationCalculatorType,
 } from '@/constants';
-import { StructuredPaymentPeriodsRequest, useModal } from '@/hooks';
+import { StructuredPaymentPeriodsRequest, useLenders, useModal } from '@/hooks';
 import {
   AmortisationCalculatorFormSchemaType,
   StructuredPaymentsFormSchemaType,
   structuredPaymentsFormSchema,
 } from '@/schemas';
-import { EnumsFinancialMethod } from '@/types/enums';
+import { EnumsFinancialMethod, EnumsLenderSlug } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AddOutlined, CalendarMonth, DeleteOutlined, Notes, Tune } from '@mui/icons-material';
@@ -64,7 +64,7 @@ type AmortisationCalculatorProps = {
   results?: App.Calculators.StructuredPayments.Data.Output;
   structuredPaymentPeriods?: App.Calculators.StructuredPayments.Data.Responses.Period[];
   onSetStructuredPayments: (data?: StructuredPaymentPeriodsRequest) => void;
-  showNotesTab?: boolean;
+  isQuoteCalculator?: boolean;
 } & UseFormReturn<AmortisationCalculatorFormSchemaType>;
 
 export const AmortisationCalculator = ({
@@ -81,11 +81,11 @@ export const AmortisationCalculator = ({
   isFetching,
   isError,
   structuredPaymentPeriods = [],
-  showNotesTab = false,
+  isQuoteCalculator = false,
 }: AmortisationCalculatorProps) => {
   const [open, close, isOpen] = useModal(Modal.AmortisationCalculatorRepaymentRounding);
-
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule' | 'notes'>('configuration');
+  const { data: lenders } = useLenders({ includeOther: true });
 
   const {
     control: structuredPaymentsControl,
@@ -117,6 +117,15 @@ export const AmortisationCalculator = ({
     'paymentFrequency',
     'brokerage.amount',
   ]);
+
+  const handleLenderChange = useCallback(
+    (slug: string) => {
+      if (slug !== EnumsLenderSlug.Other) {
+        setValue('otherLenderName', '');
+      }
+    },
+    [setValue]
+  );
 
   const handleChangeType = useCallback(
     (type: TypeOfAmortisationCalculatorType) => {
@@ -344,7 +353,7 @@ export const AmortisationCalculator = ({
             iconPosition={'start'}
             value={'repayment-schedule'}
           />
-          {showNotesTab && <Tab label={'Notes'} icon={<Notes />} iconPosition={'start'} value={'notes'} />}
+          {isQuoteCalculator && <Tab label={'Notes'} icon={<Notes />} iconPosition={'start'} value={'notes'} />}
         </Tabs>
       </Stack>
 
@@ -372,7 +381,15 @@ export const AmortisationCalculator = ({
             </Grid>
 
             <Grid xs={12} md={9}>
-              <AmortisationCalculatorProduct control={control} onChangeType={handleChangeType} />
+              <AmortisationCalculatorProduct
+                control={control}
+                lenders={lenders}
+                onLenderChange={handleLenderChange}
+                onChangeType={handleChangeType}
+                register={register}
+                watch={watch}
+                showLenderDropdown={isQuoteCalculator}
+              />
             </Grid>
           </Grid>
 
@@ -696,7 +713,7 @@ export const AmortisationCalculator = ({
         </Stack>
       )}
 
-      {showNotesTab && tab === 'notes' && (
+      {isQuoteCalculator && tab === 'notes' && (
         <Box marginTop={2}>
           <LayoutGrid breakPoints={{ xs: 4 }} sx={{ width: '100%' }}>
             <Typography variant="h4" component={'label'} htmlFor={'notes'}>

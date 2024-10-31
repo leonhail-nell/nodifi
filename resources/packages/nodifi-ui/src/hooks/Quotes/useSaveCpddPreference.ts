@@ -7,7 +7,8 @@ type SaveCpddPreferenceRequest = {
   application: string;
   applicationQuote: string;
   data: CpddPreferenceSchemaType & {
-    lender: TypeOfEnumsLenderSlug;
+    lender: TypeOfEnumsLenderSlug | null;
+    otherLenderName?: string;
   };
 };
 
@@ -19,7 +20,7 @@ export const useSaveCpddPreference = () => {
     mutationFn: ({ application, applicationQuote, data }: SaveCpddPreferenceRequest) =>
       client.post(`applications/${application}/enablement/quotes/${applicationQuote}/cpdd-preference`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
   });
 };

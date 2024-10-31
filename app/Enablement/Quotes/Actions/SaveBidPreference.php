@@ -24,7 +24,8 @@ class SaveBidPreference
 
     public function __invoke(
         ApplicationQuote $applicationQuote,
-        Lender $lender,
+        ?Lender $lender,
+        ?string $otherLenderName,
         BidLenderType $type,
         UpdateBidData $bidData,
     ): Bid {
@@ -44,18 +45,23 @@ class SaveBidPreference
             new RuntimeException(sprintf('Failed to find or create BID data for application quote `%s`', $applicationQuote->id)),
         );
 
+        throw_if(
+            filled($applicationQuote->lenderComparison) && is_null($lender),
+            new RuntimeException(sprintf('A lender is required for lender comparison application quote `%s`', $applicationQuote->id)),
+        );
+
         $bid->update($bidData->toArray());
 
         if ($type === BidLenderType::Primary) {
             // Save the primary lender preference actuals on the loan.
-            $this->savePrimaryPreferenceToLoan($loan, $applicationQuote, $lender);
+            $this->savePrimaryPreferenceToLoan($loan, $applicationQuote, $lender, $otherLenderName);
         }
 
         if ($type === BidLenderType::Alternative) {
             // When we are saving the secondary lender preference, we save it in the
             // `bid_lenders` table as we have nowhere else in our data model to
             // store the actual loan values for a non-primary preference.
-            $this->saveSecondaryPreferenceToBid($bidLender, $applicationQuote, $lender);
+            $this->saveSecondaryPreferenceToBid($bidLender, $applicationQuote, $lender, $otherLenderName);
         }
 
         return $bid->refresh();
@@ -64,11 +70,12 @@ class SaveBidPreference
     private function savePrimaryPreferenceToLoan(
         Loan $loan,
         ApplicationQuote $applicationQuote,
-        Lender $lender,
+        ?Lender $lender,
+        ?string $otherLenderName,
     ): void {
         if (filled($applicationQuote->lenderComparison)) {
             $loan->forceFill([
-                'actual_lender_id' => $lender->id,
+                'actual_lender_id' => $lender?->id,
                 'other_lender_name' => '',
                 ...UpdateLoanData::fromQuoteSettingActuals(
                     quoteSetting: $applicationQuote->lenderComparison,
@@ -79,8 +86,8 @@ class SaveBidPreference
 
         if (filled($applicationQuote->loanCalculator)) {
             $loan->forceFill([
-                'actual_lender_id' => $lender->id,
-                'other_lender_name' => '',
+                'actual_lender_id' => $lender?->id,
+                'other_lender_name' => $otherLenderName,
                 ...UpdateLoanData::fromLoanCalculatorActuals(
                     input: $input = $applicationQuote->loanCalculator->input->toInput(),
                     output: $this->calculate->__invoke($input),
@@ -92,12 +99,13 @@ class SaveBidPreference
     private function saveSecondaryPreferenceToBid(
         BidLender $bidLender,
         ApplicationQuote $applicationQuote,
-        Lender $lender,
+        ?Lender $lender,
+        ?string $otherLenderName,
     ): void {
         if (filled($applicationQuote->lenderComparison)) {
             $bidLender->update([
                 'lender_type' => BidLenderType::Alternative->value,
-                'lender_name' => $lender->name,
+                'lender_name' => $lender?->name,
                 ...UpdateBidLenderData::fromQuoteSetting(
                     quoteSetting: $applicationQuote->lenderComparison,
                     lender: $lender,
@@ -108,7 +116,7 @@ class SaveBidPreference
         if (filled($applicationQuote->loanCalculator)) {
             $bidLender->update([
                 'lender_type' => BidLenderType::Alternative->value,
-                'lender_name' => $lender->name,
+                'lender_name' => $otherLenderName ?: $lender?->name,
                 ...UpdateBidLenderData::fromAmortisationCalculator(
                     input: $input = $applicationQuote->loanCalculator->input->toInput(),
                     output: $this->calculate->__invoke($input),

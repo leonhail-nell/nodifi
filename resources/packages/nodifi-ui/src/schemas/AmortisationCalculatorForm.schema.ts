@@ -6,6 +6,8 @@ import { z } from 'zod';
 export const amortisationCalculatorFormSchema = z
   .object({
     name: z.string(),
+    lender: z.string().nullable(),
+    otherLenderName: z.string(),
     type: z.nativeEnum(AmortisationCalculatorType),
     estimatedSettlementDate: z.date().transform(dateInUtc),
     purchaseAmountExGst: z.string(),

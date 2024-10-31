@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\LenderSlug;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Lender;
@@ -195,9 +196,12 @@ it('sets the loan actuals based on selected lender comparison data', function ()
 
 it('sets the loan actuals based on loan calculator data', function () {
     $application = Application::factory()
-        ->commercialTrustCompanyTrustee()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'actual_required_loan_amount' => 30499.0,
+        ])
         ->owned($actor = $this->resolveActor('user'))
-        ->has(ApplicationQuote::factory()->lenderComparison())
+        ->has(ApplicationQuote::factory()->loanCalculator())
         ->create([
             'owner_user_id' => $actor->id,
         ]);
@@ -213,6 +217,7 @@ it('sets the loan actuals based on loan calculator data', function () {
         ]),
         data: [
             'lender' => LenderSlug::Plenti,
+            'otherLenderName' => '',
         ]
     )->assertNoContent();
 
@@ -220,23 +225,67 @@ it('sets the loan actuals based on loan calculator data', function () {
         ->actual_lender_id->toBe($lender->id)
         ->actual_required_loan_amount->toBe(30499.0)
         ->other_lender_name->toBe('')
-        ->actual_term_months->toBe(72)
-        ->actual_balloon->toBe(0.0)
-        ->actual_customer_rate->toBe(9.69)
-        ->actual_base_rate->toBe(7.69)
-        ->actual_broker_commission_inc_gst->toBe(1524.95)
+        ->actual_term_months->toBe(60)
+        ->actual_balloon->toBe(10000.0)
+        ->actual_customer_rate->toBe(9.71)
+        ->actual_base_rate->toBe(8.54)
+        ->actual_broker_commission_inc_gst->toBe(2200.0)
         ->actual_payment_frequency->toBe((string) Frequency::monthly())
-        ->actual_monthly_payments->toBe(570.16)
-        ->actual_account_fee->toBe(9.9)
-        ->actual_broker_fee->toBe(0.0)
-        ->actual_bank_fees->toBe(499.0)
-        ->actual_risk_fee->toBe(499.0)
-        ->actual_ppsr_fee->toBe(0.0)
-        ->actual_other_bank_fees->toBe(0.0)
+        ->actual_monthly_payments->toBe(1241.71)
+        ->actual_account_fee->toBe(0.0)
+        ->actual_broker_fee->toBeNull()
         ->actual_payment_terms->toBe((string) PaymentTerm::inArrears())
         ->origination_fee_financed->toBeTrue()
         ->bank_fees_financed->toBeTrue()
-        ->risk_fee_financed->toBeFalse()
-        ->ppsr_fee_financed->toBeFalse()
-        ->other_bank_fees_financed->toBeFalse();
+        ->risk_fee_financed->toBeTrue()
+        ->ppsr_fee_financed->toBeTrue()
+        ->other_bank_fees_financed->toBeTrue();
+})->group('Calculators', 'AmortisationCalculator');
+
+it('handles when other lender name is provided', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'actual_required_loan_amount' => 30499.0,
+        ])
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->loanCalculator())
+        ->create([
+            'owner_user_id' => $actor->id,
+        ]);
+
+    $lender = Lender::where('slug', LenderSlug::Other->value)->firstOrFail();
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.loan-details.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => LenderSlug::Other,
+            'otherLenderName' => 'Other Lender',
+        ]
+    )->assertNoContent();
+
+    expect($application->loan->refresh())
+        ->actual_lender_id->toBe($lender->id)
+        ->actual_required_loan_amount->toBe(30499.0)
+        ->other_lender_name->toBe('Other Lender')
+        ->actual_term_months->toBe(60)
+        ->actual_balloon->toBe(10000.0)
+        ->actual_customer_rate->toBe(9.71)
+        ->actual_base_rate->toBe(8.54)
+        ->actual_broker_commission_inc_gst->toBe(2200.0)
+        ->actual_payment_frequency->toBe((string) Frequency::monthly())
+        ->actual_monthly_payments->toBe(1241.71)
+        ->actual_account_fee->toBe(0.0)
+        ->actual_broker_fee->toBeNull()
+        ->actual_payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->origination_fee_financed->toBeTrue()
+        ->bank_fees_financed->toBeTrue()
+        ->risk_fee_financed->toBeTrue()
+        ->ppsr_fee_financed->toBeTrue()
+        ->other_bank_fees_financed->toBeTrue();
 })->group('Calculators', 'AmortisationCalculator');

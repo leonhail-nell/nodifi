@@ -14,8 +14,13 @@ class SaveBidSecondaryPreferenceRequest extends FormRequest
     {
         return [
             'lender' => [
-                'required',
+                'nullable',
                 Rule::enum(LenderSlug::class),
+            ],
+            'otherLenderName' => [
+                'nullable',
+                'string',
+                'max:255',
             ],
             'recommendationReason' => [
                 'required',

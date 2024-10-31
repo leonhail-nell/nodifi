@@ -26,7 +26,9 @@ export const useStoreAmortisationCalculator = () => {
       ),
     onMutate: async (data) => {
       if (data.calculator) {
-        queryClient.resetQueries({ queryKey: ['useApplicationQuotes'] });
+        queryClient.invalidateQueries({
+          queryKey: ['applications', data.application, 'enablement', 'quotes'],
+        });
       }
 
       await queryClient.cancelQueries({
@@ -41,7 +43,12 @@ export const useStoreAmortisationCalculator = () => {
 
       queryClient.setQueryData(['useGetAmortisationCalculator', data.application, data.calculator], {
         ...cacheData,
-        input: data.input,
+        input: {
+          ...data.input,
+          lender: {
+            slug: data.input.lender ?? null,
+          },
+        },
       });
 
       return { previous: cacheData, new: data };

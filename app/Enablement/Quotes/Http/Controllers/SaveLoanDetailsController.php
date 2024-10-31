@@ -36,6 +36,7 @@ class SaveLoanDetailsController
         $saveLoanDetails(
             applicationQuote: $applicationQuote,
             lender: Lender::where('slug', $request->input('lender'))->first(),
+            otherLenderName: $request->input('otherLenderName'),
         );
 
         return response()->noContent();

@@ -15,6 +15,7 @@ final class ApplicationQuoteIndexData extends Data
     public function __construct(
         public readonly string $id,
         public readonly string $name,
+        public readonly ?string $lender,
         public readonly string $productType,
         public readonly Money $loanAmount,
         public readonly Money $balloon,
@@ -27,6 +28,7 @@ final class ApplicationQuoteIndexData extends Data
         return new self(
             id: $applicationQuote->id,
             name: $applicationQuote->details->quoteName(),
+            lender: $applicationQuote->details->lenderName(),
             productType: $applicationQuote->details->productType(),
             loanAmount: Money::make($applicationQuote->details->loanAmount()),
             balloon: Money::make($applicationQuote->details->balloonAmount()),

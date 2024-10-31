@@ -7,7 +7,7 @@ type SaveBidSecondaryPreferenceRequest = {
   application: string;
   applicationQuote: string;
   data: BidSecondaryPreferenceSchemaType & {
-    lender: TypeOfEnumsLenderSlug;
+    lender: TypeOfEnumsLenderSlug | null;
   };
 };
 
@@ -19,7 +19,7 @@ export const useSaveBidSecondaryPreference = () => {
     mutationFn: ({ application, applicationQuote, data }: SaveBidSecondaryPreferenceRequest) =>
       client.post(`applications/${application}/enablement/quotes/${applicationQuote}/bid-secondary-preference`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
   });
 };

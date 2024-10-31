@@ -221,3 +221,86 @@ it('sets the secondary bid lender actuals based on loan calculator data', functi
         ->total_commission->toBe('2000.00')
         ->monthly_payment->toBe('1241.71');
 });
+
+it('handles a null lender for secondary bid submission', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->loanCalculator())
+        ->create();
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.bid-secondary-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => null,
+            'recommendationReason' => 'I do not want a lender but I want to save this preference for some reason.',
+        ]
+    )
+        ->assertNoContent();
+
+    expect($application->refresh()->bid->bidLenders->first())
+        ->lender_type->toBe(BidLenderType::Alternative->value)
+        ->lender_name->toBeNull()
+        ->loan_term->toBe('60')
+        ->balloon_amount->toBe('10000.00')
+        ->required_loan_amount->toBe('67000.00')
+        ->total_loan_amount->toBe('67000.00')
+        ->origination_fee->toBe('2000.00')
+        ->establishment_fee->toBe('0.00')
+        ->risk_fee->toBeNull()
+        ->ppsr_fee->toBeNull()
+        ->monthly_account_fee->toBe('0.00')
+        ->payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->base_rate->toBe('8.54')
+        ->customer_rate->toBe('9.71')
+        ->brokerage_commission->toBe('2000.00')
+        ->total_commission->toBe('2000.00')
+        ->monthly_payment->toBe('1241.71');
+});
+
+it('handles a other lender name for secondary bid submission', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->loanCalculator())
+        ->create();
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.bid-secondary-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => LenderSlug::Other,
+            'otherLenderName' => 'Some other lender',
+            'recommendationReason' => 'I do not want a lender but I want to save this preference for some reason.',
+        ]
+    )
+        ->assertNoContent();
+
+    expect($application->refresh()->bid->bidLenders->first())
+        ->lender_type->toBe(BidLenderType::Alternative->value)
+        ->lender_name->toBe('Some other lender')
+        ->loan_term->toBe('60')
+        ->balloon_amount->toBe('10000.00')
+        ->required_loan_amount->toBe('67000.00')
+        ->total_loan_amount->toBe('67000.00')
+        ->origination_fee->toBe('2000.00')
+        ->establishment_fee->toBe('0.00')
+        ->risk_fee->toBeNull()
+        ->ppsr_fee->toBeNull()
+        ->monthly_account_fee->toBe('0.00')
+        ->payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->base_rate->toBe('8.54')
+        ->customer_rate->toBe('9.71')
+        ->brokerage_commission->toBe('2000.00')
+        ->total_commission->toBe('2000.00')
+        ->monthly_payment->toBe('1241.71');
+});

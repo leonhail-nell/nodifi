@@ -19,6 +19,7 @@ class SaveLoanDetails
     public function __invoke(
         ApplicationQuote $applicationQuote,
         ?Lender $lender,
+        ?string $otherLenderName,
     ): null {
         $application = $applicationQuote->application;
         $loan = $application?->loan;
@@ -31,7 +32,7 @@ class SaveLoanDetails
         if (filled($applicationQuote->lenderComparison) && $lender) {
             $loan->forceFill([
                 'actual_lender_id' => $lender->id,
-                'other_lender_name' => '',
+                'other_lender_name' => $otherLenderName ?: '',
                 ...UpdateLoanData::fromQuoteSettingActuals(
                     quoteSetting: $applicationQuote->lenderComparison,
                     lender: $lender
@@ -42,7 +43,7 @@ class SaveLoanDetails
         if (filled($applicationQuote->loanCalculator)) {
             $loan->forceFill([
                 'actual_lender_id' => $lender?->id,
-                'other_lender_name' => '',
+                'other_lender_name' => $otherLenderName ?: '',
                 ...UpdateLoanData::fromLoanCalculatorActuals(
                     input: $input = $applicationQuote->loanCalculator->input->toInput(),
                     output: $this->calculate->__invoke($input),

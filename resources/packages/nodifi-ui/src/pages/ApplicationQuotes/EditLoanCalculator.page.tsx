@@ -29,7 +29,6 @@ import {
   CalculatorsEnumsCalculatorType,
   EnablementEnumsComplianceDocumentType,
   EnumsFinancialMethod,
-  EnumsLenderSlug,
   NodifiEnumApplicantType,
   TypeOfEnumsLenderSlug,
 } from '@/types/enums';
@@ -48,7 +47,7 @@ export const EditLoanCalculator = () => {
     useErrorBoundary: true,
   });
   const [formData, setFormData] = useState<AmortisationCalculatorFormSchemaType>();
-  const [lender, setLender] = useState<TypeOfEnumsLenderSlug>(EnumsLenderSlug.Other);
+  const [lender, setLender] = useState<TypeOfEnumsLenderSlug | null>(null);
   const [preferenceType, setPreferenceType] = useState<ApplicationQuotePreferenceType>('primary');
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
   const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
@@ -71,6 +70,8 @@ export const EditLoanCalculator = () => {
     mode: 'onBlur',
     defaultValues: {
       name: 'Loan Calculator',
+      lender: null,
+      otherLenderName: '',
       type: AmortisationCalculatorType.ChattelMortgageSSA,
       estimatedSettlementDate: new Date(),
       purchaseAmount: '',
@@ -108,7 +109,7 @@ export const EditLoanCalculator = () => {
     },
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),
   });
-  const { handleSubmit, reset, setValue, getValues } = methods;
+  const { handleSubmit, reset, setValue, getValues, watch } = methods;
 
   const handleCalculate = useCallback(() => {
     handleSubmit(
@@ -159,11 +160,37 @@ export const EditLoanCalculator = () => {
     );
   }, [addNotification, applicationId, applicationQuote, getValues, storeAmortisationCalculator, navigate]);
 
+  const handleDrawerSave = useCallback(() => {
+    if (!applicationId) {
+      addNotification({
+        title: 'Application context is missing',
+        severity: 'error',
+      });
+
+      return;
+    }
+
+    storeAmortisationCalculator(
+      {
+        application: applicationId,
+        calculator: applicationQuote?.loanCalculator?.id,
+        type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
+        input: getValues(),
+      },
+      {
+        onError: () =>
+          addNotification({
+            title: 'Failed to save loan calculator',
+            severity: 'error',
+          }),
+      }
+    );
+  }, [addNotification, applicationId, applicationQuote, getValues, storeAmortisationCalculator]);
+
   const handleSetRegularRepayment = useCallback(
     (regularRepayment: string) => {
       setValue('regularRepaymentAdjustment', regularRepayment);
 
-      // Comment out until integration has been completed we don't want to overwrite the app loan calculator
       handleSubmit(
         (data) => {
           setFormData(data);
@@ -198,46 +225,43 @@ export const EditLoanCalculator = () => {
     );
   }, [addNotification, applicationId, applicationQuote, downloadCsv]);
 
-  const handleSetPrimaryPreference = useCallback(() => {
+  const watchLender = watch('lender');
+  const otherLenderName = watch('otherLenderName');
+
+  const handleModalOpen = useCallback(() => {
     if (application?.applicantType === NodifiEnumApplicantType.Business) {
       openUpdateLoanDetailsDrawer();
 
       return;
     }
 
-    if (application?.loan?.lender?.slug && isLender(application?.loan?.lender?.slug)) {
-      setLender(application?.loan?.lender?.slug);
-      setPreferenceType('primary');
-      openPreferencesModal();
+    openPreferencesModal();
+    handleCloseMenu();
+  }, [application?.applicantType, handleCloseMenu, openPreferencesModal, openUpdateLoanDetailsDrawer]);
+
+  const handleSetPrimaryPreference = useCallback(() => {
+    setPreferenceType('primary');
+    if (watchLender && isLender(watchLender)) {
+      setLender(watchLender);
+      handleModalOpen();
       return;
     }
 
-    addNotification({
-      severity: 'error',
-      description: 'A lender must be set on the loan before setting a preference.',
-    });
-  }, [
-    application?.applicantType,
-    application?.loan?.lender?.slug,
-    addNotification,
-    openUpdateLoanDetailsDrawer,
-    openPreferencesModal,
-  ]);
+    setLender(null);
+    handleModalOpen();
+  }, [watchLender, handleModalOpen]);
 
   const handleSetSecondaryPreference = useCallback(() => {
-    if (application?.loan?.lender?.slug && isLender(application?.loan?.lender?.slug)) {
-      setLender(application?.loan?.lender?.slug);
-      setPreferenceType('secondary');
-      openPreferencesModal();
-      handleCloseMenu();
+    setPreferenceType('secondary');
+    if (watchLender && isLender(watchLender)) {
+      setLender(watchLender);
+      handleModalOpen();
       return;
     }
 
-    addNotification({
-      severity: 'error',
-      description: 'A lender must be set on the loan before setting a secondary preference.',
-    });
-  }, [application?.loan?.lender?.slug, addNotification, openPreferencesModal, handleCloseMenu]);
+    setLender(null);
+    handleModalOpen();
+  }, [watchLender, handleModalOpen]);
 
   const results = calculatedResults || storedCalculator?.results;
 
@@ -280,7 +304,7 @@ export const EditLoanCalculator = () => {
             structuredPaymentPeriods={structuredPaymentPeriods}
             isFetching={isFetching}
             isError={isError}
-            showNotesTab
+            isQuoteCalculator
             {...methods}
           />
         </PageContent>
@@ -321,9 +345,14 @@ export const EditLoanCalculator = () => {
         preferenceFor={
           application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
         }
+        onSave={handleDrawerSave}
       />
 
-      <ApplicationQuoteUpdateLoanDetailsDrawer />
+      <ApplicationQuoteUpdateLoanDetailsDrawer
+        lender={lender}
+        otherLenderName={otherLenderName}
+        onSave={handleDrawerSave}
+      />
     </>
   );
 };

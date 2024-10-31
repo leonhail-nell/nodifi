@@ -9,7 +9,9 @@ use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
 use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Data\LenderData;
 use App\Enablement\Quotes\Contracts\DetailsQuote;
+use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -48,14 +50,25 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
         public array $structuredPayments,
         public string $regularRepaymentAdjustment,
         public string $notes,
+        public ?LenderData $lender = null,
+        public ?string $otherLenderName = null,
     ) {}
 
     public static function fromArray(array $input): static
     {
         $estimatedSettlementDate = $input['estimatedSettlementDate'] ?? Date::today();
+        $lenderSlug = match (true) {
+            array_key_exists('lender', $input) && ! is_array($input['lender']) => $input['lender'],
+            array_key_exists('lender', $input) && array_key_exists('slug', $input['lender']) => $input['lender']['slug'],
+            default => null,
+        };
 
         return new self(
             name: $input['name'] ?? '',
+            lender: filled($lenderSlug)
+                ? LenderData::tryFrom(Lender::where('slug', $lenderSlug)->first())
+                : null,
+            otherLenderName: $input['otherLenderName'] ?? '',
             type: AmortisationCalculatorType::from($input['type'] ?? ''),
             estimatedSettlementDate: rescue(
                 callback: fn () => Date::createFromFormat('d/m/Y', $estimatedSettlementDate),
@@ -112,6 +125,11 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
     public function loanTerm(): ?int
     {
         return filled($term = $this->term) ? (int) $this->term : null;
+    }
+
+    public function lenderName(): ?string
+    {
+        return filled($this->otherLenderName) ? $this->otherLenderName : $this->lender?->name;
     }
 
     public function toInput(): Input

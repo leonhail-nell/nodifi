@@ -94,8 +94,14 @@ class UpdateLoanData extends Data
         ]);
     }
 
-    public static function fromQuoteSettingActuals(QuoteSetting $quoteSetting, Lender $lender): self
+    public static function fromQuoteSettingActuals(QuoteSetting $quoteSetting, ?Lender $lender): self
     {
+        if (is_null($lender)) {
+            Log::warning('No lender provided, cannot complete quote calculation.');
+
+            return self::defaultOptional();
+        }
+
         $result = ResultData::fromQuoteSetting($quoteSetting)
             ->first(fn (ResultData $result) => $result->lenderSlug === $lender->slug);
 

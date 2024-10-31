@@ -7,7 +7,15 @@ import { Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 
-export const ApplicationQuoteUpdateLoanDetailsDrawer = ({ lender }: { lender?: TypeOfEnumsLenderSlug }) => {
+export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
+  lender,
+  otherLenderName,
+  onSave,
+}: {
+  lender: TypeOfEnumsLenderSlug | null;
+  otherLenderName?: string;
+  onSave?: () => void;
+}) => {
   const { application, quote } = useParams();
   const { mutate: saveLoanDetails, isLoading } = useSaveLoanDetails();
   const [, close, isOpen] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
@@ -30,16 +38,10 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({ lender }: { lender?: T
       return;
     }
 
-    if (!lender) {
-      addNotification({
-        title: 'Lender is required',
-        severity: 'error',
-      });
-      return;
-    }
+    onSave?.();
 
     saveLoanDetails(
-      { application, applicationQuote: quote, lender },
+      { application, applicationQuote: quote, lender, otherLenderName },
       {
         onSuccess: () => {
           addNotification({
@@ -57,7 +59,7 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({ lender }: { lender?: T
     );
 
     close();
-  }, [addNotification, application, close, lender, quote, saveLoanDetails]);
+  }, [addNotification, application, close, lender, onSave, otherLenderName, quote, saveLoanDetails]);
 
   return (
     <BaseDrawer

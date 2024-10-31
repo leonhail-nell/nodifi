@@ -65,7 +65,7 @@ export const EditLenderComparison = () => {
     isFetching: isLoadingStatelessQuote,
     error: statelessQuoteError,
   } = useRunQuote(formState);
-  const [lender, setLender] = useState<TypeOfEnumsLenderSlug>();
+  const [lender, setLender] = useState<TypeOfEnumsLenderSlug | null>(null);
   const [openUpdateLoanDetailsDrawer] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
 
   useEffect(() => {

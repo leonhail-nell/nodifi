@@ -30,14 +30,16 @@ type ApplicationQuotePreferenceFor = 'bid' | 'cpdd';
 
 interface ApplicationQuoteSetPreferencesDrawerProps {
   preferenceFor: ApplicationQuotePreferenceFor;
-  lender?: TypeOfEnumsLenderSlug;
+  lender: TypeOfEnumsLenderSlug | null;
   preferenceType?: ApplicationQuotePreferenceType;
+  onSave?: () => void;
 }
 
 export const ApplicationQuoteSetPreferencesDrawer = ({
   preferenceType,
   lender,
   preferenceFor,
+  onSave,
 }: ApplicationQuoteSetPreferencesDrawerProps) => {
   const { application, quote: applicationQuote } = useParams();
   const { addNotification } = useNotifications();
@@ -75,7 +77,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   });
   const handleSubmitBidPreference = bidPreferenceMethods.handleSubmit(
     (data) => {
-      if (!(application && applicationQuote && lender)) {
+      if (!(application && applicationQuote)) {
         addNotification({
           severity: 'error',
           description: 'Failed to save primary preference as no application or quote is in context.',
@@ -83,6 +85,8 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
 
         return;
       }
+
+      onSave?.();
 
       saveBidPreference(
         {
@@ -120,7 +124,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   });
   const handleSubmitBidSecondaryPreference = bidSecondaryPreferenceMethods.handleSubmit(
     (data) => {
-      if (!(application && applicationQuote && lender)) {
+      if (!(application && applicationQuote)) {
         addNotification({
           severity: 'error',
           description: 'Failed to save secondary preference as no application or quote is in context.',
@@ -128,6 +132,8 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
 
         return;
       }
+
+      onSave?.();
 
       saveBidSecondaryPreference(
         {
@@ -165,7 +171,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   });
   const handleSubmitCpddPreference = cpddPreferenceMethods.handleSubmit(
     (data) => {
-      if (!(application && applicationQuote && lender)) {
+      if (!(application && applicationQuote)) {
         addNotification({
           severity: 'error',
           description: 'Failed to save preference as no application or quote is in context.',
@@ -173,6 +179,8 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
 
         return;
       }
+
+      onSave?.();
 
       saveCpddPreference(
         {

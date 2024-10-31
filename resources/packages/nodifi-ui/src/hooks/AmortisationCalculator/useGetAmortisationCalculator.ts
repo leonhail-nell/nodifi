@@ -10,6 +10,8 @@ const transformRequest = ({
 } => {
   return {
     ...input,
+    lender: input.lender?.slug ?? null,
+    otherLenderName: input.otherLenderName ?? '',
     results: output,
     estimatedSettlementDate: new Date(input.estimatedSettlementDate),
   };

@@ -7,7 +7,7 @@ type SaveBidPreferenceRequest = {
   application: string;
   applicationQuote: string;
   data: BidPreferenceSchemaType & {
-    lender: TypeOfEnumsLenderSlug;
+    lender: TypeOfEnumsLenderSlug | null;
   };
 };
 
@@ -19,7 +19,7 @@ export const useSaveBidPreference = () => {
     mutationFn: ({ application, applicationQuote, data }: SaveBidPreferenceRequest) =>
       client.post(`applications/${application}/enablement/quotes/${applicationQuote}/bid-preference`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },
   });
 };

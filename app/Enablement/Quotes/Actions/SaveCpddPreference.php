@@ -20,7 +20,8 @@ class SaveCpddPreference
 
     public function __invoke(
         ApplicationQuote $applicationQuote,
-        Lender $lender,
+        ?Lender $lender,
+        ?string $otherLenderName,
         UpdateCreditProposalDisclosureData $cpddData,
     ): CreditProposalDisclosure {
         $application = $applicationQuote->application;
@@ -32,15 +33,23 @@ class SaveCpddPreference
             new RuntimeException(sprintf('Failed to find or create CPDD data for application quote `%s`', $applicationQuote->id)),
         );
 
-        $cpdd->lender()->associate($lender);
+        throw_if(
+            filled($applicationQuote->lenderComparison) && is_null($lender),
+            new RuntimeException(sprintf('A lender is required for lender comparison application quote `%s`', $applicationQuote->id)),
+        );
+
+        if (filled($lender)) {
+            $cpdd->lender()->associate($lender);
+        }
+
         $cpdd->update([
-            'lender_name' => $lender->name,
+            'lender_name' => $lender?->name,
             ...$cpddData->toArray(),
         ]);
 
         if (filled($applicationQuote->lenderComparison)) {
             $loan->forceFill([
-                'actual_lender_id' => $lender->id,
+                'actual_lender_id' => $lender?->id,
                 'other_lender_name' => '',
                 ...UpdateLoanData::fromQuoteSettingActuals(
                     quoteSetting: $applicationQuote->lenderComparison,
@@ -51,8 +60,8 @@ class SaveCpddPreference
 
         if (filled($applicationQuote->loanCalculator)) {
             $loan->forceFill([
-                'actual_lender_id' => $lender->id,
-                'other_lender_name' => '',
+                'actual_lender_id' => $lender?->id,
+                'other_lender_name' => $otherLenderName,
                 ...UpdateLoanData::fromLoanCalculatorActuals(
                     input: $input = $applicationQuote->loanCalculator->input->toInput(),
                     output: $this->calculate->__invoke($input),

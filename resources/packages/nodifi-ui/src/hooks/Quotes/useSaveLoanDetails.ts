@@ -5,7 +5,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 type SaveLoanDetailsRequest = {
   application: string;
   applicationQuote: string;
-  lender: TypeOfEnumsLenderSlug;
+  lender: TypeOfEnumsLenderSlug | null;
+  otherLenderName?: string;
 };
 
 export const useSaveLoanDetails = () => {
@@ -13,8 +14,11 @@ export const useSaveLoanDetails = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ application, applicationQuote, lender }: SaveLoanDetailsRequest) =>
-      client.post(`applications/${application}/enablement/quotes/${applicationQuote}/loan-details`, { lender }),
+    mutationFn: ({ application, applicationQuote, lender, otherLenderName = '' }: SaveLoanDetailsRequest) =>
+      client.post(`applications/${application}/enablement/quotes/${applicationQuote}/loan-details`, {
+        lender,
+        otherLenderName,
+      }),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application] });
     },

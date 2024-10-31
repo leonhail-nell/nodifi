@@ -40,8 +40,14 @@ final class UpdateBidLenderData extends Data
         public Optional|float|null $monthly_payment,
     ) {}
 
-    public static function fromQuoteSetting(QuoteSetting $quoteSetting, Lender $lender): static
+    public static function fromQuoteSetting(QuoteSetting $quoteSetting, ?Lender $lender): static
     {
+        if (is_null($lender)) {
+            Log::warning('No lender provided, cannot complete quote calculation.');
+
+            return self::defaultOptional();
+        }
+
         $result = ResultData::fromQuoteSetting($quoteSetting)
             ->first(fn (ResultData $result) => $result->lenderSlug === $lender->slug);
 
