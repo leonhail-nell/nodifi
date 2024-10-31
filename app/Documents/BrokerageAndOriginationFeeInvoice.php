@@ -16,6 +16,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Money\Money;
+use Brick\Math\RoundingMode;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Storage;
 
@@ -66,8 +67,8 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'invoiceDate' => $this->invoiceDate->format('d/m/Y'),
             'referenceNumber' => $this->invoiceReference,
             'lineItemDescription' => $this->lineItemDescription,
-            'totalExGst' => $this->priceIncGst->dividedBy(11)->multipliedBy(10)->toDollars(),
-            'totalGst' => $this->priceIncGst->dividedBy(11)->toDollars(),
+            'totalExGst' => $this->totalExGst(),
+            'totalGst' => $this->totalGst(),
             'total' => $this->priceIncGst->toDollars(),
             'accountName' => $this->application->group?->account_name,
             'accountBsb' => $this->application->group?->bsb_number,
@@ -142,5 +143,25 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
         }
 
         return $this->primaryApplicant?->fullname() ?: '';
+    }
+
+    private function totalExGst(): string
+    {
+        return Money::make(
+            $this->priceIncGst
+                ->getAmount()
+                ->toBigDecimal()
+                ->dividedBy(11, 3, RoundingMode::HALF_UP)->multipliedBy(10)->toFloat()
+        )->toDollars();
+    }
+
+    private function totalGst(): string
+    {
+        return Money::make(
+            $this->priceIncGst
+                ->getAmount()
+                ->toBigDecimal()
+                ->dividedBy(11, 4, RoundingMode::HALF_UP)->toFloat()
+        )->toDollars();
     }
 }

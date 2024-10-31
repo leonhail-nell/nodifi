@@ -330,6 +330,38 @@ it('maps group bank details', function (): void {
         ->accountNumber->toBe('87654321');
 });
 
+it('correctly computes total ex GST', function (
+    float $priceIncGst,
+    string $expectedTotalExGst,
+    string $expectedTotalGst,
+    string $expectedTotal,
+): void {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make($priceIncGst),
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
+        ->totalExGst->toBe($expectedTotalExGst)
+        ->totalGst->toBe($expectedTotalGst)
+        ->total->toBe($expectedTotal);
+})->with([
+    'With decimal values 896.88' => [896.88, '$815.35', '$81.53', '$896.88'],
+    'With whole number 123' => [123, '$111.82', '$11.18', '$123.00'],
+    'With zero 0' => [0, '$0.00', '$0.00', '$0.00'],
+]);
+
 function removeEnvironmentData(array $data)
 {
     unset($data['logoPath']);
