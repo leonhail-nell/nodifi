@@ -2,6 +2,7 @@ import {
   AmortisationCalculator,
   ApplicationQuotePreferenceType,
   ApplicationQuoteSetPreferencesDrawer,
+  ApplicationQuoteUpdateLoanDetailsDrawer,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -29,6 +30,7 @@ import {
   EnablementEnumsComplianceDocumentType,
   EnumsFinancialMethod,
   EnumsLenderSlug,
+  NodifiEnumApplicantType,
   TypeOfEnumsLenderSlug,
 } from '@/types/enums';
 import { isLender } from '@/utils';
@@ -62,6 +64,7 @@ export const EditLoanCalculator = () => {
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [openPreferencesModal] = useModal(Modal.ApplicationQuotePreferencesDrawer);
+  const [openUpdateLoanDetailsDrawer] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
 
   const methods = useForm<AmortisationCalculatorFormSchemaType>({
     resolver: zodResolver(amortisationCalculatorFormSchema),
@@ -196,6 +199,12 @@ export const EditLoanCalculator = () => {
   }, [addNotification, applicationId, applicationQuote, downloadCsv]);
 
   const handleSetPrimaryPreference = useCallback(() => {
+    if (application?.applicantType === NodifiEnumApplicantType.Business) {
+      openUpdateLoanDetailsDrawer();
+
+      return;
+    }
+
     if (application?.loan?.lender?.slug && isLender(application?.loan?.lender?.slug)) {
       setLender(application?.loan?.lender?.slug);
       setPreferenceType('primary');
@@ -207,7 +216,13 @@ export const EditLoanCalculator = () => {
       severity: 'error',
       description: 'A lender must be set on the loan before setting a preference.',
     });
-  }, [setPreferenceType, openPreferencesModal, setLender, addNotification, application]);
+  }, [
+    application?.applicantType,
+    application?.loan?.lender?.slug,
+    addNotification,
+    openUpdateLoanDetailsDrawer,
+    openPreferencesModal,
+  ]);
 
   const handleSetSecondaryPreference = useCallback(() => {
     if (application?.loan?.lender?.slug && isLender(application?.loan?.lender?.slug)) {
@@ -222,7 +237,7 @@ export const EditLoanCalculator = () => {
       severity: 'error',
       description: 'A lender must be set on the loan before setting a secondary preference.',
     });
-  }, [setPreferenceType, openPreferencesModal, handleCloseMenu, setLender, addNotification, application]);
+  }, [application?.loan?.lender?.slug, addNotification, openPreferencesModal, handleCloseMenu]);
 
   const results = calculatedResults || storedCalculator?.results;
 
@@ -307,6 +322,8 @@ export const EditLoanCalculator = () => {
           application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
         }
       />
+
+      <ApplicationQuoteUpdateLoanDetailsDrawer />
     </>
   );
 };

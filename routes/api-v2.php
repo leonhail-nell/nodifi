@@ -393,6 +393,7 @@ Route::middleware([
                     Route::post('/', EnablementQuotes\CreateApplicationQuoteController::class)->name('store');
                     Route::get('{applicationQuote:id}', EnablementQuotes\GetApplicationQuoteController::class)->name('show');
                     Route::delete('{applicationQuote:id}', EnablementQuotes\DeleteApplicationQuoteController::class)->name('destroy');
+                    Route::post('{applicationQuote:id}/loan-details', EnablementQuotes\SaveLoanDetailsController::class)->name('loan-details.store');
                     Route::post('{applicationQuote:id}/bid-preference', EnablementQuotes\SaveBidPreferenceController::class)->name('bid-preference.store');
                     Route::post('{applicationQuote:id}/bid-secondary-preference', EnablementQuotes\SaveBidSecondaryPreferenceController::class)->name('bid-secondary-preference.store');
                     Route::post('{applicationQuote:id}/cpdd-preference', EnablementQuotes\SaveCpddPreferenceController::class)->name('cpdd-preference.store');

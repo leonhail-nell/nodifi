@@ -8,3 +8,4 @@ export * from './useRunQuote';
 export * from './useSaveBidPreference';
 export * from './useSaveBidSecondaryPreference';
 export * from './useSaveCpddPreference';
+export * from './useSaveLoanDetails';

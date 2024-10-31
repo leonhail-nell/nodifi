@@ -1,6 +1,7 @@
 import {
   ApplicationQuotePreferencesAndPriorities,
   ApplicationQuoteSetPreferencesDrawer,
+  ApplicationQuoteUpdateLoanDetailsDrawer,
   DeleteDialog,
   GenerateQuotePdfDrawerProps,
   NavigationBack,
@@ -26,7 +27,7 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
-import { EnablementEnumsComplianceDocumentType, TypeOfEnumsLenderSlug } from '@/types/enums';
+import { EnablementEnumsComplianceDocumentType, NodifiEnumApplicantType, TypeOfEnumsLenderSlug } from '@/types/enums';
 import { getServerError, isLender, transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete, Description, ErrorOutline } from '@mui/icons-material';
@@ -65,6 +66,7 @@ export const EditLenderComparison = () => {
     error: statelessQuoteError,
   } = useRunQuote(formState);
   const [lender, setLender] = useState<TypeOfEnumsLenderSlug>();
+  const [openUpdateLoanDetailsDrawer] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
 
   useEffect(() => {
     setError(getServerError(statelessQuoteError));
@@ -260,9 +262,16 @@ export const EditLenderComparison = () => {
       }
 
       setLender(row.lender);
+
+      if (application?.applicantType === NodifiEnumApplicantType.Business) {
+        openUpdateLoanDetailsDrawer();
+
+        return;
+      }
+
       openPreferencesModal();
     },
-    [addNotification, openPreferencesModal, setLender]
+    [addNotification, application?.applicantType, openPreferencesModal, openUpdateLoanDetailsDrawer]
   );
 
   if (!isSuccess || !isApplicationQuoteSuccess) {
@@ -358,12 +367,15 @@ export const EditLenderComparison = () => {
         onClose={() => closeDeleteModal()}
         onCancel={() => closeDeleteModal()}
       />
+
       <ApplicationQuoteSetPreferencesDrawer
         lender={lender}
         preferenceFor={
           application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
         }
       />
+
+      <ApplicationQuoteUpdateLoanDetailsDrawer lender={lender} />
     </PageContainer>
   );
 };
