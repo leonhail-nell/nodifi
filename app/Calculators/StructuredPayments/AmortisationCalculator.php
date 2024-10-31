@@ -12,7 +12,6 @@ use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
-use Carbon\CarbonPeriod;
 use Illuminate\Support\Collection;
 use MathPHP\Finance;
 
@@ -37,7 +36,8 @@ class AmortisationCalculator
 
     public int $periodCount;
 
-    public CarbonPeriod $periods;
+    /** @var \Illuminate\Support\Collection<int, \Carbon\CarbonInterface> */
+    public Collection $periods;
 
     /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\ScheduledPayment> */
     public Collection $schedule;

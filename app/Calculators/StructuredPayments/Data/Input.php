@@ -333,7 +333,7 @@ final readonly class Input
     private function calculateTerm(): void
     {
         $this->term = Term::fromPeriods(
-            startDate: $this->settlementDate,
+            settlementDate: $this->settlementDate,
             periods: $this->periods,
             frequency: $this->paymentFrequency,
             paymentTerm: $this->paymentTerm,

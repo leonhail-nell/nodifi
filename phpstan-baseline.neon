@@ -2546,31 +2546,6 @@ parameters:
 			path: app/Calculators/StructuredPayments/Amortise.php
 
 		-
-			message: "#^Parameter \\#1 \\$paymentDate of method App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:firstPayment\\(\\) expects Carbon\\\\CarbonInterface, Carbon\\\\CarbonInterface\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Amortise.php
-
-		-
-			message: "#^Parameter \\#1 \\$paymentDate of method App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:lastPayment\\(\\) expects Carbon\\\\CarbonInterface, Carbon\\\\CarbonInterface\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Amortise.php
-
-		-
-			message: "#^Parameter \\#1 \\$paymentDate of method App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:progressPayment\\(\\) expects Carbon\\\\CarbonInterface, Carbon\\\\CarbonInterface\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Amortise.php
-
-		-
-			message: "#^Parameter \\#1 \\$period of method App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:isLastAdvancePayment\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Amortise.php
-
-		-
-			message: "#^Parameter \\#1 \\$period of method App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:isLastArrearsPayment\\(\\) expects int, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Amortise.php
-
-		-
 			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\Amortise\\:\\:\\$runningBalance \\(App\\\\Nodifi\\\\Money\\\\RationalMoney\\) does not accept Brick\\\\Money\\\\RationalMoney\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/Amortise.php
@@ -2641,17 +2616,7 @@ parameters:
 			path: app/Calculators/StructuredPayments/Controllers/DownloadStructuredPaymentsController.php
 
 		-
-			message: "#^Parameter \\#1 \\$value of function collect expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<\\(int\\|string\\), Carbon\\\\CarbonInterface\\|null\\>\\|iterable\\<\\(int\\|string\\), Carbon\\\\CarbonInterface\\|null\\>\\|null, Carbon\\\\CarbonPeriod given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Controllers/GetStructuredPaymentPeriodsController.php
-
-		-
 			message: "#^Parameter \\#1 \\$value of static method Spatie\\\\Enum\\\\Enum\\:\\:from\\(\\) expects int\\|string, Illuminate\\\\Support\\\\Stringable given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Controllers/GetStructuredPaymentPeriodsController.php
-
-		-
-			message: "#^Parameter \\$startDate of static method App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\Term\\:\\:fromPeriods\\(\\) expects Carbon\\\\CarbonInterface, Illuminate\\\\Support\\\\Carbon\\|null given\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/Controllers/GetStructuredPaymentPeriodsController.php
 

@@ -80,8 +80,8 @@ describe('Final payment without structured payments', function () {
 
         expect($calculator->schedule->last())
             ->remainingPrincipal->toEqual(Money::make(0))
-            ->principal->toEqual(Money::make(1_355.02))
-            ->interest->toEqual(Money::make(11.16))
+            ->principal->toEqual(Money::make(1_355.06))
+            ->interest->toEqual(Money::make(11.12))
             ->amount->toEqual(Money::make(1_366.18))
             ->runningBalance->toEqual(Money::make(0));
     });
@@ -138,8 +138,6 @@ describe('Final payment without structured payments', function () {
             )
         );
 
-        expect($calculator->schedule)->toHaveCount(61);
-
         expect($calculator)
             ->schedule->toHaveCount(61)
             ->effectiveRate->toFloat()->toBe(0.0974633)
@@ -152,6 +150,45 @@ describe('Final payment without structured payments', function () {
             ->principal->toEqual(Money::make(9_919.41))
             ->interest->toEqual(Money::make(80.59))
             ->amount->toEqual(Money::make(10_000.00))
+            ->runningBalance->toEqual(Money::make(0));
+    });
+
+    it('handles with balloon in advance for overflow month', function () {
+        test()->travelTo('2024-10-31');
+
+        $calculator = AmortisationCalculator::fromInput(
+            new Input(
+                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                annualInterestRate: 6.9,
+                brokeragePercentage: 0.00,
+                settlementDate: Date::today(),
+                paymentFrequency: PaymentFrequency::Monthly,
+                periods: 60,
+                paymentTerm: PaymentTerm::inAdvance(),
+                balloonMethod: FinancialMethod::Dollar,
+                balloonAmount: Money::make(11_880),
+                brokerageMethod: FinancialMethod::Dollar,
+                brokerageAmount: Money::make(1_584.00),
+                fundingAmount: Money::make(39_600),
+                financedFees: Money::make(531.82),
+                itcApplicable: true,
+            )
+        );
+
+        expect($calculator->schedule)->toHaveCount(61);
+
+        expect($calculator)
+            ->schedule->toHaveCount(61)
+            ->effectiveRate->toFloat()->toBe(0.0830691)
+            ->effectiveRatePerPeriod->toFloat()->toBe(0.0069224265073292)
+            ->standardPayment->toEqual(Money::make(654.71))
+            ->balancedPayment->toEqual(Money::make(654.71));
+
+        expect($calculator->schedule->last())
+            ->remainingPrincipal->toEqual(Money::make(0))
+            ->principal->toEqual(Money::make(11_798.36))
+            ->interest->toEqual(Money::make(81.64))
+            ->amount->toEqual(Money::make(11_880.00))
             ->runningBalance->toEqual(Money::make(0));
     });
 });

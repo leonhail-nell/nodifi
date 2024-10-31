@@ -27,18 +27,18 @@ describe(Term::class, function () {
             ->startDate->toDateString()->toEqual($startDate)
             ->endDate->toDateString()->toEqual($endDate);
     })->with([
-        'Weekly - Advance' => [52, PaymentFrequency::Weekly, '2024-07-25', '2025-07-24', fn () => PaymentTerm::inAdvance()],
-        'Fortnightly - Advance' => [26, PaymentFrequency::Fortnightly, '2024-07-25', '2025-07-24', fn () => PaymentTerm::inAdvance()],
-        'Monthly - Advance' => [12, PaymentFrequency::Monthly, '2024-07-25', '2025-07-25', fn () => PaymentTerm::inAdvance()],
-        'Quarterly - Advance' => [4, PaymentFrequency::Quarterly, '2024-07-25', '2025-07-25', fn () => PaymentTerm::inAdvance()],
-        'Half-Yearly - Advance' => [2, PaymentFrequency::HalfYearly, '2024-07-25', '2025-07-25', fn () => PaymentTerm::inAdvance()],
-        'Annually - Advance' => [1, PaymentFrequency::Annual, '2024-07-25', '2025-07-25', fn () => PaymentTerm::inAdvance()],
+        'Weekly - Advance' => [52, PaymentFrequency::Weekly, '2024-07-25', '2025-07-17', fn () => PaymentTerm::inAdvance()],
+        'Fortnightly - Advance' => [26, PaymentFrequency::Fortnightly, '2024-07-25', '2025-07-10', fn () => PaymentTerm::inAdvance()],
+        'Monthly - Advance' => [12, PaymentFrequency::Monthly, '2024-07-25', '2025-06-25', fn () => PaymentTerm::inAdvance()],
+        'Quarterly - Advance' => [4, PaymentFrequency::Quarterly, '2024-07-25', '2025-04-25', fn () => PaymentTerm::inAdvance()],
+        'Half-Yearly - Advance' => [2, PaymentFrequency::HalfYearly, '2024-07-25', '2025-01-25', fn () => PaymentTerm::inAdvance()],
+        'Annually - Advance' => [1, PaymentFrequency::Annual, '2024-07-25', '2024-07-25', fn () => PaymentTerm::inAdvance()],
 
-        'Weekly - Arrears' => [52, PaymentFrequency::Weekly, '2024-08-01', '2025-07-31', fn () => PaymentTerm::inArrears()],
-        'Fortnightly - Arrears' => [26, PaymentFrequency::Fortnightly, '2024-08-08', '2025-08-07', fn () => PaymentTerm::inArrears()],
-        'Monthly - Arrears' => [12, PaymentFrequency::Monthly, '2024-08-25', '2025-08-25', fn () => PaymentTerm::inArrears()],
-        'Quarterly - Arrears' => [4, PaymentFrequency::Quarterly, '2024-10-25', '2025-10-25', fn () => PaymentTerm::inArrears()],
-        'Half-Yearly - Arrears' => [2, PaymentFrequency::HalfYearly, '2025-01-25', '2026-01-25', fn () => PaymentTerm::inArrears()],
-        'Annually - Arrears' => [1, PaymentFrequency::Annual, '2025-07-25', '2026-07-25', fn () => PaymentTerm::inArrears()],
+        'Weekly - Arrears' => [52, PaymentFrequency::Weekly, '2024-08-01', '2025-07-24', fn () => PaymentTerm::inArrears()],
+        'Fortnightly - Arrears' => [26, PaymentFrequency::Fortnightly, '2024-08-08', '2025-07-24', fn () => PaymentTerm::inArrears()],
+        'Monthly - Arrears' => [12, PaymentFrequency::Monthly, '2024-08-25', '2025-07-25', fn () => PaymentTerm::inArrears()],
+        'Quarterly - Arrears' => [4, PaymentFrequency::Quarterly, '2024-10-25', '2025-07-25', fn () => PaymentTerm::inArrears()],
+        'Half-Yearly - Arrears' => [2, PaymentFrequency::HalfYearly, '2025-01-25', '2025-07-25', fn () => PaymentTerm::inArrears()],
+        'Annually - Arrears' => [1, PaymentFrequency::Annual, '2025-07-25', '2025-07-25', fn () => PaymentTerm::inArrears()],
     ]);
 });

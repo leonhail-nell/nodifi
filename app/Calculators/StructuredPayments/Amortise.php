@@ -187,7 +187,7 @@ abstract class Amortise
             return $period === $this->calculator->periodCount;
         }
 
-        return $this->currentPeriod === ($this->calculator->periodCount + 1);
+        return $this->currentPeriod === $this->calculator->periodCount;
     }
 
     protected function principalPaid(): Money

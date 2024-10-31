@@ -103,4 +103,17 @@ abstract class AmortiseWithAdditionalPayments extends Amortise
     {
         return $this->additionalPayments->firstWhere('period', $this->currentPeriod);
     }
+
+    protected function isLastAdvancePayment(int $period): bool
+    {
+        if (! $this->paymentTerm->isInAdvance()) {
+            return false;
+        }
+
+        if ($this->balloon->amount->isPositive()) {
+            return $period === $this->calculator->periodCount;
+        }
+
+        return $period === ($this->calculator->periodCount + 1);
+    }
 }

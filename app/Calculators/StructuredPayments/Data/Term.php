@@ -7,42 +7,70 @@ namespace App\Calculators\StructuredPayments\Data;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use Carbon\CarbonInterface;
-use Carbon\CarbonPeriod;
+use Illuminate\Support\Collection;
 
 final readonly class Term
 {
+    public CarbonInterface $endDate;
+
+    public CarbonInterface $startDate;
+
     public function __construct(
-        public CarbonInterface $startDate,
-        public CarbonInterface $endDate,
+        public int $periods,
+        public CarbonInterface $settlementDate,
         public PaymentFrequency $frequency,
         public PaymentTerm $paymentTerm,
         public bool $isInclusive = false,
-    ) {}
+    ) {
+        $this->startDate = $this->paymentTerm->isInArrears()
+            ? $this->addPeriod($settlementDate)
+            : $settlementDate;
+        $this->endDate = $this->periods()->last() ?: $this->startDate;
+    }
 
     public static function fromPeriods(
-        CarbonInterface $startDate,
+        CarbonInterface $settlementDate,
         int $periods,
         PaymentFrequency $frequency,
         PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
         bool $isInclusive = false,
     ): static {
-        if ($paymentTerm->isInArrears()) {
-            $startDate = $startDate->add($frequency->interval());
-        }
-
         return new self(
-            startDate: $startDate,
-            endDate: $startDate->add($frequency->unit($periods)),
+            periods: $periods,
+            settlementDate: $settlementDate,
             frequency: $frequency,
             paymentTerm: $paymentTerm,
             isInclusive: $isInclusive,
         );
     }
 
-    public function periods(): CarbonPeriod
+    /**
+     * @return \Illuminate\Support\Collection<int, \Carbon\CarbonInterface>
+     */
+    public function periods(): Collection
     {
-        return CarbonPeriod::start(date: $this->startDate, inclusive: true)
-            ->end(date: $this->endDate, inclusive: $this->isInclusive)
-            ->interval($this->frequency->interval());
+        return once(fn () => tap(collect(), function (Collection $periods) {
+            $period = $this->startDate;
+            $count = $this->isInclusive ? $this->periods + 1 : $this->periods;
+
+            for ($i = 1; $i <= $count; $i++) {
+                $periods->push($period);
+
+                $period = $this->addPeriod($period);
+            }
+        }));
+    }
+
+    private function addPeriod(CarbonInterface $period): CarbonInterface
+    {
+        return match ($this->frequency) {
+            PaymentFrequency::Weekly => $period->addRealWeek(),
+            PaymentFrequency::Monthly => $period->addMonthNoOverflow(),
+            PaymentFrequency::Fortnightly => $period->addRealWeeks(2),
+            PaymentFrequency::Quarterly => $period->addQuarterNoOverflow(),
+            PaymentFrequency::HalfYearly => $period->addMonthsNoOverflow(6),
+            PaymentFrequency::Annual => $period->addYearNoOverflow(),
+            PaymentFrequency::Structured => $period->addMonthsNoOverflow(),
+        };
     }
 }

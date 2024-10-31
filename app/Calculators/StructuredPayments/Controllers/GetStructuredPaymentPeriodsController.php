@@ -16,6 +16,7 @@ use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 
 class GetStructuredPaymentPeriodsController extends Controller
 {
@@ -27,7 +28,7 @@ class GetStructuredPaymentPeriodsController extends Controller
         GetStructuredPaymentPeriodsRequest $request,
     ) {
         return collect(Term::fromPeriods(
-            startDate: $request->date('estimatedSettlementDate'),
+            settlementDate: $request->date('estimatedSettlementDate') ?: Date::today(),
             periods: $request->integer('term'),
             frequency: PaymentFrequency::Monthly,
             paymentTerm: PaymentTerm::from($request->string('paymentTerms')),
