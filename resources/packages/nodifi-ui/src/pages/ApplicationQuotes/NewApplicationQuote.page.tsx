@@ -9,10 +9,11 @@ import {
   UnorderedList,
   UnorderedListItem,
 } from '@/components';
-import { useCreateApplicationQuote } from '@/hooks';
+import { useApplication, useCreateApplicationQuote } from '@/hooks';
 import { useNotifications } from '@/providers';
 import {
   EnablementQuotesEnumsApplicationQuoteType,
+  NodifiEnumValuesApplicationType,
   TypeOfEnablementQuotesEnumsApplicationQuoteType,
 } from '@/types/enums';
 import { Calculate, Compare } from '@mui/icons-material';
@@ -21,13 +22,12 @@ import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const NewApplicationQuote = () => {
-  const navigate = useNavigate();
-
   const { application } = useParams();
-
+  const { data: applicationData } = useApplication(application);
   const { mutate: createApplicationQuote, isLoading } = useCreateApplicationQuote();
-
   const { addNotification } = useNotifications();
+
+  const navigate = useNavigate();
 
   const handleCreateApplicationQuote = useCallback(
     (type: TypeOfEnablementQuotesEnumsApplicationQuoteType) => {
@@ -43,9 +43,7 @@ export const NewApplicationQuote = () => {
       createApplicationQuote(
         {
           application,
-          data: {
-            type,
-          },
+          data: { type },
         },
         {
           onSuccess: (applicationQuote) => navigate(`../${applicationQuote.id}`),
@@ -61,41 +59,41 @@ export const NewApplicationQuote = () => {
   );
 
   return (
-    <>
-      <PageContainer size={'sm'} disableGutters={false}>
-        <PageHeader>
-          <NavigationBack to=".." />
+    <PageContainer size={'sm'} disableGutters={false}>
+      <PageHeader>
+        <NavigationBack to="../" />
 
-          <PageTitle title="Add Quote"></PageTitle>
-        </PageHeader>
+        <PageTitle title="Add Quote"></PageTitle>
+      </PageHeader>
 
-        <PageContent>
-          <Stack spacing={2}>
-            <NavigationCard
-              sx={{ position: 'relative' }}
-              onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LoanCalculator)}
-              type="vertical"
-              title={'Loan Calculator'}
-              description={
-                <>
-                  <PageLoader isLoading={isLoading} />
-                  <Typography>
-                    Enter specific loan details for a lender. Supports the following types of product:
-                  </Typography>
-                  <UnorderedList>
-                    <UnorderedListItem>Chattel Mortgage / SSA</UnorderedListItem>
-                    <UnorderedListItem>Consumer Loan</UnorderedListItem>
-                    <UnorderedListItem>Personal Loan</UnorderedListItem>
-                    <UnorderedListItem>Lease / Novated Lease</UnorderedListItem>
-                    <UnorderedListItem>Rental / Operating Lease</UnorderedListItem>
-                    <UnorderedListItem>Insurance Premium Funding</UnorderedListItem>
-                  </UnorderedList>
-                </>
-              }
-              variant="outlined"
-              icon={Calculate}
-            />
+      <PageContent>
+        <Stack spacing={2}>
+          <NavigationCard
+            sx={{ position: 'relative' }}
+            onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LoanCalculator)}
+            type="vertical"
+            title={'Loan Calculator'}
+            description={
+              <>
+                <PageLoader isLoading={isLoading} />
+                <Typography>
+                  Enter specific loan details for a lender. Supports the following types of product:
+                </Typography>
+                <UnorderedList>
+                  <UnorderedListItem>Chattel Mortgage / SSA</UnorderedListItem>
+                  <UnorderedListItem>Consumer Loan</UnorderedListItem>
+                  <UnorderedListItem>Personal Loan</UnorderedListItem>
+                  <UnorderedListItem>Lease / Novated Lease</UnorderedListItem>
+                  <UnorderedListItem>Rental / Operating Lease</UnorderedListItem>
+                  <UnorderedListItem>Insurance Premium Funding</UnorderedListItem>
+                </UnorderedList>
+              </>
+            }
+            variant="outlined"
+            icon={Calculate}
+          />
 
+          {applicationData?.applicationType !== NodifiEnumValuesApplicationType.CommercialCompany && (
             <NavigationCard
               sx={{ position: 'relative' }}
               onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LenderComparison)}
@@ -117,9 +115,9 @@ export const NewApplicationQuote = () => {
               variant="outlined"
               icon={Compare}
             />
-          </Stack>
-        </PageContent>
-      </PageContainer>
-    </>
+          )}
+        </Stack>
+      </PageContent>
+    </PageContainer>
   );
 };
