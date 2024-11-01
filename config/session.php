@@ -195,5 +195,20 @@ return [
     |
     */
 
-    'same_site' => 'none',
+    'same_site' => env('SESSION_SAME_SITE', 'none'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Partitioned Session Cookie
+    |--------------------------------------------------------------------------
+    |
+    | By setting this option to true, session cookies will partitioned third-party
+    | cookies which are tied to the top-level site where it's initially set and
+    | cannot be accessed from elsewhere. This way cookies set by a third-party
+    | service can only be read within the same embedded context of the top-level
+    | site where they were initially set.
+    |
+    | https://developer.mozilla.org/en-US/docs/Web/Privacy/Privacy_sandbox/Partitioned_cookies
+    */
+    'partitioned' => env('SESSION_PARTITIONED', false),
 ];
