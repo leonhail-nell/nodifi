@@ -13,7 +13,7 @@ import { useApplication, useCreateApplicationQuote } from '@/hooks';
 import { useNotifications } from '@/providers';
 import {
   EnablementQuotesEnumsApplicationQuoteType,
-  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesAppLoanType,
   TypeOfEnablementQuotesEnumsApplicationQuoteType,
 } from '@/types/enums';
 import { Calculate, Compare } from '@mui/icons-material';
@@ -93,7 +93,7 @@ export const NewApplicationQuote = () => {
             icon={Calculate}
           />
 
-          {applicationData?.applicationType !== NodifiEnumValuesApplicationType.CommercialCompany && (
+          {applicationData?.type !== NodifiEnumValuesAppLoanType.BusinessFunding && (
             <NavigationCard
               sx={{ position: 'relative' }}
               onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LenderComparison)}

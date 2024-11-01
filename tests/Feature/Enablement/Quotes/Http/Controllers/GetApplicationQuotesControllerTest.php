@@ -7,6 +7,7 @@ use App\Enums\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Calculator;
+use App\Nodifi\Enum\Values\LoanType;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -98,14 +99,20 @@ it('will filter out lender comparison quotes for business applications', functio
     Date::setTestNow('01-01-2022');
 
     $application = Application::factory()
-        ->commercialTrustCompanyTrustee()
+        ->commercialPaygChattelMortgage()
         ->has(ApplicationQuote::factory()->lenderComparison())
         ->has(ApplicationQuote::factory()->loanCalculator())
         ->create([
             'owner_user_id' => $actor = $this->resolveActor('user'),
         ]);
 
+    $application->loan->update([
+        'loan_type' => LoanType::unsecured()->value,
+    ]);
+
     Passport::actingAs($actor);
+
+    $application->refresh();
 
     getJson(route('api.v2.applications.enablement.quotes.index', [
         'application' => $application->guid,

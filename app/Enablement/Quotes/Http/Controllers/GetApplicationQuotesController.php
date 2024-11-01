@@ -7,7 +7,7 @@ namespace App\Enablement\Quotes\Http\Controllers;
 use App\Enablement\Quotes\Data\Responses\ApplicationQuoteIndexData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Values\AppLoanType;
 use App\OpenApi\Attributes;
 
 final readonly class GetApplicationQuotesController
@@ -22,7 +22,7 @@ final readonly class GetApplicationQuotesController
             ->applicationQuotes
             ->sortByDesc->created_at
             ->reject(
-                fn ($quote) => $quote->application?->applicant_type?->value === ApplicantType::business()->value && $quote->isLenderComparison()
+                fn ($quote) => $quote->application?->appLoanType() === AppLoanType::businessFunding()->value && $quote->isLenderComparison()
             )
             ->map(ApplicationQuoteIndexData::fromApplicationQuote(...))
             ->values();

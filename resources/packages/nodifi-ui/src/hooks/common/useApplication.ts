@@ -8,7 +8,7 @@ export const useApplication = (application?: string, options?: { useErrorBoundar
   return useQuery<
     App.Data.Applications.ApplicationData & {
       loan: App.Data.Applications.LoanData | null;
-      type: Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan'>;
+      type: TypeOfNodifiEnumValuesAppLoanType;
     }
   >({
     queryKey: ['applications', application, 'details'],

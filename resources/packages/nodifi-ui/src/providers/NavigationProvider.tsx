@@ -9,7 +9,7 @@ import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 interface NavigationContextInterface {
   application: App.Data.Applications.ApplicationData & {
     loan: App.Data.Applications.LoanData | null;
-    type: Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan'>;
+    type: TypeOfNodifiEnumValuesAppLoanType;
   };
   node?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
   structure?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
