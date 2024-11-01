@@ -15,7 +15,7 @@ class ApplicationObserver
 {
     public function updated(Application $application): void
     {
-        if ($application->isDirty(['status', 'stage']) && $application->target?->isAssister() !== true) {
+        if ($application->isDirty(['status', 'stage'])) {
             $application->flowStatuses()->completed()->notb2c()->update([
                 'completed' => 0,
             ]);

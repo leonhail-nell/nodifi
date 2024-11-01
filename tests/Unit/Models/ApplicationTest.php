@@ -664,7 +664,6 @@ it('will reset the flow status if stage changed', function (): void {
     $application = Application::factory()
         ->withFlowStatuses()
         ->withLoan()
-        ->targetLender()
         ->create();
 
     $application->flowStatuses->first()->update([
@@ -683,7 +682,6 @@ it('will reset the flow status if status changed', function (): void {
     $application = Application::factory()
         ->withFlowStatuses()
         ->withLoan()
-        ->targetLender()
         ->create();
 
     $application->flowStatuses->first()->update([
@@ -995,7 +993,7 @@ it('has an application type that resolves from the application structure when it
     expect($application->type->value)->toBe((string) ApplicationType::consumerJoint());
 });
 
-it('will reset the flow status if target is not assister', function (
+it('will reset the flow status regardless of target value', function (
     ?string $target,
     int $expected,
 ) {
@@ -1014,9 +1012,9 @@ it('will reset the flow status if target is not assister', function (
         'status' => ApplicationStatus::submitted(),
     ]);
 
-    expect($application->refresh()->flowStatuses->first()->completed)->toBe($expected);
+    expect($application->fresh()->flowStatuses->first()->completed)->toBe($expected);
 })->with([
-    'Assister' => ['Assister', 1],
+    'Assister' => ['Assister', 0],
     'Lender' => ['Lender', 0],
     'Other' => ['Other', 0],
     'Null' => [null, 0],
