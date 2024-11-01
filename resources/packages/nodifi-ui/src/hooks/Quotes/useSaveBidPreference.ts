@@ -8,6 +8,7 @@ type SaveBidPreferenceRequest = {
   applicationQuote: string;
   data: BidPreferenceSchemaType & {
     lender: TypeOfEnumsLenderSlug | null;
+    otherLenderName?: string;
   };
 };
 

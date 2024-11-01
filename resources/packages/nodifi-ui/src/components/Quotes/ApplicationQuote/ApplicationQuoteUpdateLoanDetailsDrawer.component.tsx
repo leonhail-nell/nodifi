@@ -14,7 +14,7 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
 }: {
   lender: TypeOfEnumsLenderSlug | null;
   otherLenderName?: string;
-  onSave?: () => void;
+  onSave?: (onSuccess: () => void) => void;
 }) => {
   const { application, quote } = useParams();
   const { mutate: saveLoanDetails, isLoading } = useSaveLoanDetails();
@@ -38,27 +38,27 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
       return;
     }
 
-    onSave?.();
+    onSave?.(() =>
+      saveLoanDetails(
+        { application, applicationQuote: quote, lender, otherLenderName },
+        {
+          onSuccess: () => {
+            addNotification({
+              title: 'Loan details updated',
+              severity: 'success',
+            });
 
-    saveLoanDetails(
-      { application, applicationQuote: quote, lender, otherLenderName },
-      {
-        onSuccess: () => {
-          addNotification({
-            title: 'Loan details updated',
-            severity: 'success',
-          });
-        },
-        onError: () => {
-          addNotification({
-            title: 'Failed to update loan details',
-            severity: 'error',
-          });
-        },
-      }
+            close();
+          },
+          onError: () => {
+            addNotification({
+              title: 'Failed to update loan details',
+              severity: 'error',
+            });
+          },
+        }
+      )
     );
-
-    close();
   }, [addNotification, application, close, lender, onSave, otherLenderName, quote, saveLoanDetails]);
 
   return (

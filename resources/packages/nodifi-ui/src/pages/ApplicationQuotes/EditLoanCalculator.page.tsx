@@ -160,32 +160,36 @@ export const EditLoanCalculator = () => {
     );
   }, [addNotification, applicationId, applicationQuote, getValues, storeAmortisationCalculator, navigate]);
 
-  const handleDrawerSave = useCallback(() => {
-    if (!applicationId) {
-      addNotification({
-        title: 'Application context is missing',
-        severity: 'error',
-      });
+  const handleDrawerSave = useCallback(
+    (onSuccess?: () => void) => {
+      if (!applicationId) {
+        addNotification({
+          title: 'Application context is missing',
+          severity: 'error',
+        });
 
-      return;
-    }
-
-    storeAmortisationCalculator(
-      {
-        application: applicationId,
-        calculator: applicationQuote?.loanCalculator?.id,
-        type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
-        input: getValues(),
-      },
-      {
-        onError: () =>
-          addNotification({
-            title: 'Failed to save loan calculator',
-            severity: 'error',
-          }),
+        return;
       }
-    );
-  }, [addNotification, applicationId, applicationQuote, getValues, storeAmortisationCalculator]);
+
+      storeAmortisationCalculator(
+        {
+          application: applicationId,
+          calculator: applicationQuote?.loanCalculator?.id,
+          type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
+          input: getValues(),
+        },
+        {
+          onSuccess,
+          onError: () =>
+            addNotification({
+              title: 'Failed to save loan calculator',
+              severity: 'error',
+            }),
+        }
+      );
+    },
+    [addNotification, applicationId, applicationQuote, getValues, storeAmortisationCalculator]
+  );
 
   const handleSetRegularRepayment = useCallback(
     (regularRepayment: string) => {
@@ -341,6 +345,7 @@ export const EditLoanCalculator = () => {
 
       <ApplicationQuoteSetPreferencesDrawer
         lender={lender}
+        otherLenderName={otherLenderName}
         preferenceType={preferenceType}
         preferenceFor={
           application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'

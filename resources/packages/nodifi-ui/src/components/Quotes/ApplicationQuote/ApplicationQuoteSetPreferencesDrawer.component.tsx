@@ -31,13 +31,15 @@ type ApplicationQuotePreferenceFor = 'bid' | 'cpdd';
 interface ApplicationQuoteSetPreferencesDrawerProps {
   preferenceFor: ApplicationQuotePreferenceFor;
   lender: TypeOfEnumsLenderSlug | null;
+  otherLenderName?: string;
   preferenceType?: ApplicationQuotePreferenceType;
-  onSave?: () => void;
+  onSave?: (onSuccess: () => void) => void;
 }
 
 export const ApplicationQuoteSetPreferencesDrawer = ({
   preferenceType,
   lender,
+  otherLenderName,
   preferenceFor,
   onSave,
 }: ApplicationQuoteSetPreferencesDrawerProps) => {
@@ -86,32 +88,33 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
         return;
       }
 
-      onSave?.();
-
-      saveBidPreference(
-        {
-          application,
-          applicationQuote,
-          data: {
-            ...data,
-            lender,
+      onSave?.(() =>
+        saveBidPreference(
+          {
+            application,
+            applicationQuote,
+            data: {
+              ...data,
+              lender,
+              otherLenderName,
+            },
           },
-        },
-        {
-          onSuccess: () => {
-            close();
-            addNotification({
-              severity: 'success',
-              description: 'Primary lender preference saved.',
-            });
-          },
-          onError: (errors) => {
-            addNotification({
-              severity: 'error',
-              description: getServerError(errors),
-            });
-          },
-        }
+          {
+            onSuccess: () => {
+              close();
+              addNotification({
+                severity: 'success',
+                description: 'Primary lender preference saved.',
+              });
+            },
+            onError: (errors) => {
+              addNotification({
+                severity: 'error',
+                description: getServerError(errors),
+              });
+            },
+          }
+        )
       );
     },
     (errors) => console.warn(errors)
@@ -133,32 +136,33 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
         return;
       }
 
-      onSave?.();
-
-      saveBidSecondaryPreference(
-        {
-          application,
-          applicationQuote,
-          data: {
-            ...data,
-            lender,
+      onSave?.(() =>
+        saveBidSecondaryPreference(
+          {
+            application,
+            applicationQuote,
+            data: {
+              ...data,
+              lender,
+              otherLenderName,
+            },
           },
-        },
-        {
-          onSuccess: () => {
-            close();
-            addNotification({
-              severity: 'success',
-              description: 'Secondary lender preference saved.',
-            });
-          },
-          onError: (errors) => {
-            addNotification({
-              severity: 'error',
-              description: getServerError(errors),
-            });
-          },
-        }
+          {
+            onSuccess: () => {
+              close();
+              addNotification({
+                severity: 'success',
+                description: 'Secondary lender preference saved.',
+              });
+            },
+            onError: (errors) => {
+              addNotification({
+                severity: 'error',
+                description: getServerError(errors),
+              });
+            },
+          }
+        )
       );
     },
     (errors) => console.warn(errors)
@@ -170,7 +174,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
     mode: 'onBlur',
   });
   const handleSubmitCpddPreference = cpddPreferenceMethods.handleSubmit(
-    (data) => {
+    async (data) => {
       if (!(application && applicationQuote)) {
         addNotification({
           severity: 'error',
@@ -180,32 +184,33 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
         return;
       }
 
-      onSave?.();
-
-      saveCpddPreference(
-        {
-          application,
-          applicationQuote,
-          data: {
-            ...data,
-            lender,
+      onSave?.(() =>
+        saveCpddPreference(
+          {
+            application,
+            applicationQuote,
+            data: {
+              ...data,
+              lender,
+              otherLenderName,
+            },
           },
-        },
-        {
-          onSuccess: () => {
-            close();
-            addNotification({
-              severity: 'success',
-              description: 'Lender preference saved.',
-            });
-          },
-          onError: (errors) => {
-            addNotification({
-              severity: 'error',
-              description: getServerError(errors),
-            });
-          },
-        }
+          {
+            onSuccess: () => {
+              close();
+              addNotification({
+                severity: 'success',
+                description: 'Lender preference saved.',
+              });
+            },
+            onError: (errors) => {
+              addNotification({
+                severity: 'error',
+                description: getServerError(errors),
+              });
+            },
+          }
+        )
       );
     },
     (errors) => console.warn(errors)

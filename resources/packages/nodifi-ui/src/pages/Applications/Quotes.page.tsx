@@ -76,7 +76,7 @@ export const Quotes = () => {
         {
           icon: Edit,
           title: 'Edit',
-          onClick: () => handleEditQuote(applicationQuote),
+          onClick: () => handleEditQuote(id),
         },
         {
           icon: Delete,
