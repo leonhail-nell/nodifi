@@ -64,7 +64,7 @@ export const AddPrimaryBorrower = () => {
       {
         onSuccess: () => {
           addNotification({ title: 'Primary Borrower saved successfully', severity: 'success' });
-          navigate('../entity-structure');
+          navigate('../');
         },
         onError: () => addNotification({ title: 'Primary Borrower failed to be saved', severity: 'error' }),
       }
