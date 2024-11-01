@@ -3,11 +3,16 @@ import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { QuoteFormSchemaType } from '@/schemas';
 import { Box, Typography } from '@mui/material';
+import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const EditAssetInformationDrawer = ({ onSave }: EditAssetDetailsDrawerProps) => {
   const [, closeEditAssetInformation, editAssetInformationIsOpen] = useModal(Modal.QuoteResultsEditAssetInformation);
   const { getValues } = useFormContext<QuoteFormSchemaType>();
+
+  const handleSave = useCallback(() => {
+    onSave(structuredClone(getValues()));
+  }, [getValues, onSave]);
 
   return (
     <BaseDrawer
@@ -16,9 +21,7 @@ export const EditAssetInformationDrawer = ({ onSave }: EditAssetDetailsDrawerPro
       onClose={closeEditAssetInformation}
       primaryAction={{
         text: 'Save',
-        onClick: () => {
-          onSave(getValues());
-        },
+        onClick: handleSave,
       }}
       secondaryAction={{
         text: 'Cancel',

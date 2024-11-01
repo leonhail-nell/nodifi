@@ -8,6 +8,7 @@ import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { QuoteFormSchemaType } from '@/schemas';
 import { Box, Typography } from '@mui/material';
+import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const EditApplicantSituationDrawer = ({ onSave, isForBusiness = false }: EditApplicantSituationDrawerProps) => {
@@ -16,6 +17,10 @@ export const EditApplicantSituationDrawer = ({ onSave, isForBusiness = false }: 
   );
   const { getValues } = useFormContext<QuoteFormSchemaType>();
 
+  const handleSave = useCallback(() => {
+    onSave(structuredClone(getValues()));
+  }, [getValues, onSave]);
+
   return (
     <BaseDrawer
       title={'Applicant Situation'}
@@ -23,9 +28,7 @@ export const EditApplicantSituationDrawer = ({ onSave, isForBusiness = false }: 
       onClose={closeEditApplicantSituation}
       primaryAction={{
         text: 'Save',
-        onClick: () => {
-          onSave(getValues());
-        },
+        onClick: handleSave,
       }}
       secondaryAction={{
         text: 'Cancel',
