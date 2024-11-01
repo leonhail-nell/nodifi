@@ -38,18 +38,6 @@ resource "kubernetes_namespace" "nodifi-data-nodificrm" {
   }
 }
 
-resource "kubernetes_namespace" "nodifi-data-pentest-2024" {
-  count = var.environment == "stg" ? 1 : 0
-
-  metadata {
-    name = "nodifi-data-pentest-2024"
-
-    labels = {
-      istio-injection = "enabled"
-    }
-  }
-}
-
 resource "kubernetes_namespace" "lightning-platform" {
   count = contains(["stg", "prod"], var.environment) ? 1 : 0
 

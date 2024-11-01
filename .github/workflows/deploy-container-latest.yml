@@ -73,16 +73,6 @@ jobs:
       tag: ${{ needs.generate-release-name.outputs.release }}
     secrets: inherit
 
-  deploy-staging-pentest-2024:
-    uses: ./.github/workflows/reusable-deploy.yml
-    needs:
-      - generate-release-name
-      - build
-    with:
-      environment: 'stg-pentest-2024'
-      tag: ${{ needs.generate-release-name.outputs.release }}
-    secrets: inherit
-
   deploy-production:
     uses: ./.github/workflows/reusable-deploy.yml
     needs:
