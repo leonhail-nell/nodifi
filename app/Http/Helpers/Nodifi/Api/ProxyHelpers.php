@@ -187,7 +187,21 @@ class ProxyHelpers
 
     public static function isNotExclude($column)
     {
-        $exclude = ['id', 'user_id', 'active', 'created_at', 'updated_at', 'owner', 'name', 'quote'];
+        $exclude = [
+            'id',
+            'user_id',
+            'active',
+            'created_at',
+            'updated_at',
+            'owner',
+            'name',
+            'quote',
+            'description',
+            'guid',
+            'quote_type',
+            'product_type',
+            'template',
+        ];
 
         return ! in_array($column, $exclude);
     }

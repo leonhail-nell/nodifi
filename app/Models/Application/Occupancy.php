@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Date;
 
 /**
  * @property-read \Carbon\CarbonInterval $duration
+ * @property-read float $durationInMonths
  */
 class Occupancy extends Model
 {

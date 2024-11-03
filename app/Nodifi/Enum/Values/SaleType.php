@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\Enums\Purchases\VendorType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -29,6 +30,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class SaleType extends Value
 {
+    use TriesFromNull;
+
     public static function fromVendorType(?VendorType $vendorType): ?self
     {
         return match ($vendorType) {

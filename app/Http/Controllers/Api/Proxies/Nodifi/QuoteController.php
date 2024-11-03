@@ -11,6 +11,7 @@ use App\Lenders\Integrations\Plenti\RunQuote as PlentiRunQuote;
 use App\Lenders\Integrations\SocietyOne\RunQuoteFactory;
 use App\Models\Application\LenderQuoteAlgorithm;
 use Exception;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -185,6 +186,18 @@ class QuoteController extends NodifiApiController
                 'loan_product' => Str::replace('Secured', 'Asset', $data),
                 'sub_asset_type' => ($data === AssetType::MotorVehicle->value) ? '' : $data,
                 'brokerage_amount' => $quoteSetting->resolveBrokerageAmount(),
+                'date_of_birth' => filled($data)
+                    ? Date::parse($data)->format('Y-m-d')
+                    : null,
+                'term_current_residential' => filled($data)
+                    ? Date::parse($data)->diffInMonths(Date::now())
+                    : '0',
+                'term_current_employment' => filled($data)
+                    ? Date::parse($data)->diffInDays(Date::now()) * (1 / 30)
+                    : '0',
+                'abn_registered_term' => filled($data)
+                    ? $data
+                    : '0',
                 default => $data,
             })->toArray();
 

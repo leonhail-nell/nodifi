@@ -155,6 +155,7 @@ class PurchaseFactory extends Factory
             'odometer' => 5000,
             'body_type' => 'sedan',
             'purchase_known' => null,
+            'fuel_type' => null,
         ]);
     }
 
