@@ -1,6 +1,6 @@
 import { CreateSms, SmsMessageList, SmsTemplateDrawer } from '@/components';
 import { Modal } from '@/constants';
-import { useGetAvailableRecipients, useModal, usePaginatedSmsList, useSendSms } from '@/hooks';
+import { useGetAvailableRecipients, useGetSmsTemplates, useModal, usePaginatedSmsList, useSendSms } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CreateSmsSchemaType, createSmsSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -17,6 +17,8 @@ export const SmsWidgetPage = () => {
 
   const { data: sms, hasNextPage } = usePaginatedSmsList(application, rowsPerPage, 1, { useErrorBoundary: true });
   const { data: recipients } = useGetAvailableRecipients(application);
+  const { data: templateCategories } = useGetSmsTemplates(application);
+
   const sendSms = useSendSms(rowsPerPage, application);
 
   const methods = useForm<CreateSmsSchemaType>({
@@ -95,7 +97,12 @@ export const SmsWidgetPage = () => {
         />
       </Stack>
 
-      <SmsTemplateDrawer isOpen={isOpen} onClose={close} onTemplateClick={handleTemplateSelection} />
+      <SmsTemplateDrawer
+        isOpen={isOpen}
+        onClose={close}
+        onTemplateClick={handleTemplateSelection}
+        templateCategories={templateCategories}
+      />
     </FormProvider>
   );
 };
