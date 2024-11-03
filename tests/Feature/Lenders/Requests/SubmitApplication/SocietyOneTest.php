@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Lenders\Integrations\SocietyOne\DataTransferObjects\Applicant;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationQuoteRequest;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationRequest as SocietyOneSubmitApplicationRequest;
@@ -101,6 +102,18 @@ it('builds request from application personal with to be paid out liabilities', f
 
         expect($data['debts'])->toHaveCount(1);
     });
+});
+
+it('builds request from application personal without drivers license', function (): void {
+    $application = Application::firstWhere('guid', SocietyOneSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
+
+    $application->primaryApplicant()->update([
+        'drivers_licence_number' => null,
+    ]);
+
+    $data = Applicant::fromModel($application)->toArray();
+
+    expect($data)->driverLicenseNumber->toBeNull();
 });
 
 function societyOneApplicationRequestFromApplication(Application $application)

@@ -68,9 +68,6 @@ class Applicant extends SubmitApplicationRequest
             'lastName' => [
                 'filled',
             ],
-            'driverLicenseNumber' => [
-                'filled',
-            ],
             'email' => [
                 'filled',
                 'email',
