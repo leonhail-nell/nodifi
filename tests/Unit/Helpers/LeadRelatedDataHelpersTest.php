@@ -2,9 +2,13 @@
 
 namespace Tests\Unit\Helpers;
 
+use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\LeadRelatedDataHelpers;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\Lead;
+use App\User;
+use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
 class LeadRelatedDataHelpersTest extends TenantedTestCase
@@ -202,5 +206,63 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         ?string $expected,
     ) {
         $this->assertSame($expected, LeadRelatedDataHelpers::getLocation($attributes));
+    }
+
+    /** @test */
+    public function it_will_set_the_introducer_if_application_belongs_to_manheim(): void
+    {
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $group = Group::factory()->create([
+            'name' => 'Manheim',
+            'slug' => 'manheim',
+        ]);
+
+        $application = Application::factory()->create([
+            'group_id' => $group->id,
+            'owner_user_id' => null,
+        ]);
+
+        User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()
+            ->create([
+                'username' => 'manheim',
+                'default_group_id' => $group->id,
+            ]);
+
+        $this->assertSame([
+            'Introducer__c' => 420,
+            'Referral_Partner__c' => 'Nodifi Partner',
+            'Partner_Group__c' => null,
+            'Nod_Group__c' => '',
+        ], LeadRelatedDataHelpers::setIntroducerAndSupport($application));
+    }
+
+    /** @test */
+    public function it_will_return_an_empty_array_if_guest_user_and_not_manheim(): void
+    {
+        $application = Application::factory()->create([
+            'group_id' => Group::factory()->create()->id,
+            'owner_user_id' => null,
+        ]);
+
+        $this->assertEmpty(LeadRelatedDataHelpers::setIntroducerAndSupport($application));
+    }
+
+    /** @test */
+    public function it_returns_lead_submission_type_if_group_is_manheim(): void
+    {
+        $group = Group::factory()->create([
+            'name' => 'Manheim',
+            'slug' => 'manheim',
+        ]);
+
+        $application = Application::factory()->create([
+            'group_id' => $group->id,
+            'owner_user_id' => null,
+        ]);
+
+        $this->assertSame('Lead', LeadRelatedDataHelpers::setSubmissionType($application));
     }
 }

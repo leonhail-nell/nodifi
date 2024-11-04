@@ -307,4 +307,9 @@ class Group extends Model implements LodataReadonly
 
         return $locality !== '' ? $locality : 'N/A';
     }
+
+    public function isManheim(): bool
+    {
+        return $this->slug === 'manheim';
+    }
 }

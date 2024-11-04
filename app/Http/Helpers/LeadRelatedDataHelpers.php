@@ -5,6 +5,7 @@ namespace App\Http\Helpers;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Form;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
 class LeadRelatedDataHelpers
@@ -21,6 +22,7 @@ class LeadRelatedDataHelpers
         'Fast' => 'LOAN MARKET - FAST',
         'Choice' => 'LOAN MARKET - CHCE',
         'App' => 'LOAN MARKET - APPS',
+        'Nodifi Testing Tenant' => 'NODIFI - NODI',
     ];
 
     public static function getKindName($resource, $kindId)
@@ -639,17 +641,21 @@ class LeadRelatedDataHelpers
             return;
         }
 
-        if ($application->isGuest()) {
+        $group = $application->group;
+
+        if ($application->isGuest() && ! $group->isManheim()) {
             return [];
         }
 
         $eventLogs = $application->eventLogs;
-        $owner = $application->owner()->first()->username;
+        $owner = $application->owner()->first()?->username;
 
-        //* get application group
-        $group = $application->group;
+        if ($application->owner()->doesntExist() && $group->isManheim()) {
+            $owner = $group->groupAppManagers()->first()?->username;
+            $eventLogs = null;
+        }
 
-        $salesforce = new SalesforceDataController();
+        $salesforce = App::make(SalesforceDataController::class);
         $introducer = $salesforce->fetchBrokerContactById($owner);
 
         if (! is_null($group) && $sfObject != 'Case') {
@@ -770,6 +776,7 @@ class LeadRelatedDataHelpers
             ])->isNotEmpty()
             || (bool) ($application->tnf)
             || (bool) ($application->hybrid_tnf)
+            || $application->group->isManheim()
         ) ? 'Lead' : 'Full Application';
     }
 

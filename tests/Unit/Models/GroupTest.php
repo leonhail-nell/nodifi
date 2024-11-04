@@ -188,3 +188,12 @@ it('formats address localities', function (string $expected, ?string $suburb, ?A
     'all null' => ['N/A', null, null, null],
     'missing state' => ['Adelaide 5000', 'Adelaide', null, '5000'],
 ]);
+
+it('identifies if group is manheim', function () {
+    $group = Group::factory()->make([
+        'name' => 'Manheim',
+        'slug' => 'manheim',
+    ]);
+
+    expect($group->isManheim())->toBeTrue();
+});
