@@ -208,7 +208,16 @@ class QuoteController extends NodifiApiController
             ],
         ]);
 
-        $this->nodResponse = $this->nodAPICall();
+        try {
+            $this->nodResponse = $this->nodAPICall();
+        } catch (Exception $exception) {
+            Log::error('An error occured while running a quote setting.', [
+                'quote_setting_id' => $quoteSetting->id,
+                'payload' => $this->post_params,
+            ]);
+
+            throw $exception;
+        }
 
         $results = json_encode($this->nodResponse['data']['attributes']['output']);
 

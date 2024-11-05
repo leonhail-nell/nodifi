@@ -41,6 +41,7 @@ class CreateQuoteSetting
             'term_current_residential' => $request->termCurrentResidential(),
             'employment_type' => $request->employmentStatus()->value,
             'term_current_employment' => $request->termCurrentEmployment(),
+            'term_previous_employment' => '0',
             'credit_history' => $request->creditStatus()->value,
             'property_owner' => YesNo::fromBooleanValue($request->residentialStatus()->isPropertyOwner())->value,
             'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,

@@ -81,6 +81,7 @@ class EditQuote
             'vendor_type' => $saleType?->value,
             'residential_status' => $residentialStatus?->value,
             'term_current_employment' => $termCurrentEmployment,
+            'term_previous_employment' => '0',
             'term_current_residential' => $termCurrentResidential,
             'employment_type' => $employmentType?->value,
             'credit_history' => $creditHistory?->value,

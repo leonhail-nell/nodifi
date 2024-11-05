@@ -6,6 +6,7 @@ namespace App\Actions\Quotes;
 
 use App\Data\Quotes\ResultData;
 use App\Enums\Quote\BrokerageMethod;
+use App\Enums\Quote\ElectricVehicle;
 use App\Enums\YesNo;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Requests\Contracts\CanRunQuotes;
@@ -95,7 +96,7 @@ class RunQuote
             'property_owner' => YesNo::fromBooleanValue($request->propertyOwner())?->value,
             'is_gst_registered' => YesNo::fromBooleanValue($request->isGstRegistered())?->value,
             'asset_broker' => YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
-            'electric_vehicle' => $request->electricVehicle()?->value,
+            'electric_vehicle' => $request->electricVehicle()?->value ?: ElectricVehicle::No->value,
             'use_defaults' => 'No',
         ]);
 

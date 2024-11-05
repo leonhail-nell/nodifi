@@ -31,5 +31,6 @@
     "asset_broker": "No",
     "use_defaults": "No",
     "token": "thisisthetoken",
-    "requested_writing_rate": "0"
+    "requested_writing_rate": "0",
+    "electric_vehicle": "No"
 }

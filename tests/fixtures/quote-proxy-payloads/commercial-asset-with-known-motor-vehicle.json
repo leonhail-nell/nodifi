@@ -33,5 +33,6 @@
     "asset_broker": "No",
     "is_gst_registered": "Yes",
     "use_defaults": "No",
-    "token": "thisisthetoken"
+    "token": "thisisthetoken",
+    "electric_vehicle": "No"
 }
