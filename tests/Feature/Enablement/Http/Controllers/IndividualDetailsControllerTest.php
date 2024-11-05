@@ -164,3 +164,14 @@ it('hides credit guide if the application is commercial', function () {
                 ->creditGuideStatus->toBe(null);
         });
 });
+
+it('returns empty array if no people assigned to application', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    Passport::actingAs($this->resolveActor('admin'));
+    getJson(route('api.v2.applications.enablement.individual-details', [
+        'application' => $application->guid,
+    ]))
+        ->assertStatus(Response::HTTP_OK)
+        ->assertJsonIsArray();
+});

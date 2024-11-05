@@ -15,8 +15,13 @@ class IndividualDetailsController
         return $application
             ->loan
             ?->childParts
-            ->filter->isPeople()->map(fn (Part $part) => IndividualDetailsData::fromPerson($part->child, $part))
+            ->filter
+            ->isPeople()
+            ->map(fn (?Part $part) => $part && $part->child
+                ? IndividualDetailsData::fromPerson($part->child, $part)
+                : null)
+            ->filter()
             ->values()
-            ->toArray();
+            ->toArray() ?? [];
     }
 }
