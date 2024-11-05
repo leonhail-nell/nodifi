@@ -17,7 +17,9 @@ export const useEquifaxReports = (query: EquifaxReportHistoryQuery) => {
     queryFn: () => client.get('equifax', query),
     refetchInterval: 20000,
     onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['equifax'] });
+      queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'score-seeker-report'] });
+      queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'ppsr-details'] });
+      queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'apply-report'] });
     },
   });
 };
