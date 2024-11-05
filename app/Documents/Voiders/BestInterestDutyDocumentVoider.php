@@ -10,7 +10,6 @@ use App\Documents\Exceptions\DocumentVoiderException;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use Illuminate\Support\Collection;
-use RuntimeException;
 
 final readonly class BestInterestDutyDocumentVoider implements CanVoidDocument
 {
@@ -32,8 +31,8 @@ final readonly class BestInterestDutyDocumentVoider implements CanVoidDocument
         }
 
         return collect()
-            ->merge($this->voidReasonsForLoanComparison())
-            ->mergeWhen($this->application->bid->isSent(), [VoidReason::message('The existing bid has been sent and so need to create a new one.')]);
+            ->merge($voidReasons = $this->voidReasonsForLoanComparison())
+            ->mergeWhen($voidReasons->isNotEmpty(), [VoidReason::message('The existing bid has been sent and so need to create a new one.')]);
     }
 
     public function void(): void
@@ -118,10 +117,9 @@ final readonly class BestInterestDutyDocumentVoider implements CanVoidDocument
         $actualLender = $this->application->loan?->actualLender;
         $primaryBidLender = $this->application->bid?->primary_lender;
 
-        throw_if(
-            is_null($loan) || is_null($actualLender) || is_null($primaryBidLender),
-            new RuntimeException('Required data is missing from the application.')
-        );
+        if (is_null($loan) || is_null($actualLender) || is_null($primaryBidLender)) {
+            return collect();
+        }
 
         $reasons = collect();
 

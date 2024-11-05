@@ -25,7 +25,7 @@ describe(BestInterestDutyDocumentVoider::class, function () {
         expect(BestInterestDutyDocumentVoider::forApplication(createApplication())->reasons())->toBeEmpty();
     });
 
-    it('should have a void reason when the document has been sent', function () {
+    it('should not have a void reason when the document has been sent but the loan actuals do not differ', function () {
         $app = createApplication();
 
         $app->bid->update([
@@ -33,8 +33,7 @@ describe(BestInterestDutyDocumentVoider::class, function () {
         ]);
 
         expect(BestInterestDutyDocumentVoider::forApplication($app)->reasons())
-            ->toHaveCount(1)
-            ->first()->__toString()->toBe('The existing bid has been sent and so need to create a new one.');
+            ->toHaveCount(0);
     });
 
     it('should have a void reason when the loan actuals differ', function () {
@@ -144,6 +143,19 @@ describe(BestInterestDutyDocumentVoider::class, function () {
             ->customer_rate->toBe('9.50')
             ->total_commission->toBe('3479.00')
             ->monthly_payment->toBe('6579.00');
+    });
+
+    it('will return no reasons if the BID data is missing', function () {
+        Date::setTestNow('2024-01-01');
+
+        $app = createApplication();
+        $app->bid->primary_lender->delete();
+        $app->bid->update([
+            'document_sent_at' => Date::now(),
+        ]);
+
+        expect(BestInterestDutyDocumentVoider::forApplication($app)->reasons())
+            ->toHaveCount(0);
     });
 });
 
