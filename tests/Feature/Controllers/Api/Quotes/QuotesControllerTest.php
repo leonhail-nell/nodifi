@@ -570,6 +570,30 @@ it('can determine whether the user is asset broker or not', function (
     expect($quote->refresh()->asset_broker)->toBe($expected);
 })->with('assetBrokerProvider');
 
+it('returns a quote without a previous employment term', function () {
+    $this->mockGuzzle([
+        new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+        new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+    ]);
+
+    $user = $this->resolveActor('user');
+
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
+
+    $quote = QuoteSetting::factory()->forJetski()->create([
+        'user_id' => $user->id,
+        'term_current_employment' => null,
+        'term_previous_employment' => null,
+        'template' => 1,
+    ]);
+
+    $this
+        ->getJson(route('api.v2.quotes.show', $quote->id), $this->authenticateAs($user))
+        ->assertOk();
+});
+
 dataset('assetBrokerProvider', function () {
     return [
         'Yes' => [1, 'Yes'],
