@@ -56,6 +56,8 @@ export const AmortisationCalculator = () => {
       payoutAmount: '',
       paymentTerms: 'In Arrears',
       term: '60',
+      lender: null,
+      otherLenderName: '',
       paymentFrequency: 'Monthly',
       wholesaleRate: '6.00',
       fuelEfficient: false,
