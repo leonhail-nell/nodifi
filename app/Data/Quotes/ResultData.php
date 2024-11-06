@@ -77,25 +77,25 @@ class ResultData extends Data implements HasOpenApiSchema
         array $quoteResultLender,
     ): ResultData {
         return new self(
-            $lenderSlug,
-            $lenderQuoteAlgorithmSlug,
-            Arr::get($quoteResultLender, 'name') ?: '',
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.monthly-payment')),
-            Money::make(Arr::get($quoteResultLender, 'variables.monthly-account-fee')),
-            intval(Arr::get($quoteResultLender, 'actual-payment.term-in-months'), 0),
-            (string) (BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.base-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP)),
-            (string) (BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.customer-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP)),
-            static::getComparisonRate($quoteResultLender),
-            Money::make($amountRequired),
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees')),
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.naf')),
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.balloon')),
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst')),
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst'))
+            lenderSlug: $lenderSlug,
+            lenderQuoteAlgorithmSlug: $lenderQuoteAlgorithmSlug,
+            name: Arr::get($quoteResultLender, 'name') ?: '',
+            monthlyPayment: Money::make(Arr::get($quoteResultLender, 'actual-payment.monthly-payment')),
+            monthlyAccountFee: Money::make(Arr::get($quoteResultLender, 'variables.monthly-account-fee')),
+            termInMonths: intval(Arr::get($quoteResultLender, 'actual-payment.term-in-months'), 0),
+            interestRate: (string) (BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.base-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP)),
+            customerRate: (string) (BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.customer-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP)),
+            comparisonRate: static::getComparisonRate($quoteResultLender),
+            loanAmount: Money::make($amountRequired),
+            originationFee: Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
+            bankSetupFee: Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees')),
+            amountFinanced: Money::make(Arr::get($quoteResultLender, 'actual-payment.naf')),
+            balloon: Money::make(Arr::get($quoteResultLender, 'actual-payment.balloon')),
+            commission: Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst')),
+            totalCommission: Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst'))
                 ->add(Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee'))),
-            Money::make(Arr::get($quoteResultLender, 'variables.ppsr')),
-            Money::make(Arr::get($quoteResultLender, 'variables.setup-risk-fee')),
+            ppsrFee: Money::make(Arr::get($quoteResultLender, 'variables.ppsr')),
+            riskFee: Money::make(Arr::get($quoteResultLender, 'variables.setup-risk-fee')),
         );
     }
 

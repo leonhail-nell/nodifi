@@ -288,8 +288,6 @@ it('sets the loan actuals based on lender comparison data', function () {
         ->actual_account_fee->toBe(9.90)
         ->actual_broker_fee->toBe(0.00)
         ->actual_bank_fees->toBe(499.00)
-        ->actual_risk_fee->toBe(499.00)
-        ->actual_ppsr_fee->toBe(0.00)
         ->actual_other_bank_fees->toBe(0.00)
         ->origination_fee_financed->toBe(true)
         ->bank_fees_financed->toBe(true)

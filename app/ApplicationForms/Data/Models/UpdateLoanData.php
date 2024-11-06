@@ -123,8 +123,6 @@ class UpdateLoanData extends Data
             'actual_account_fee' => $result->monthlyAccountFee->toFloat(),
             'actual_broker_fee' => $result->originationFee->toFloat(),
             'actual_bank_fees' => $result->bankSetupFee->toFloat(),
-            'actual_risk_fee' => $result->riskFee->toFloat(),
-            'actual_ppsr_fee' => $result->ppsrFee->toFloat(),
             'actual_other_bank_fees' => 0.00,
 
             // For the results we get back from the quote tool, The broker and
