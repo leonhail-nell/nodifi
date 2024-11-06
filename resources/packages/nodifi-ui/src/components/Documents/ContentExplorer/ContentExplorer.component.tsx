@@ -7,15 +7,6 @@ const StyledContentExplorer = styled(Box)(() => ({
   '& .be-logo': {
     display: 'none',
   },
-  '& .be-breadcrumb-more': {
-    display: 'none',
-  },
-  '& .be-sub-header, & .be-header': {
-    display: 'none',
-  },
-  '& .dropdown-menu-element': {
-    zIndex: 999999,
-  },
 }));
 
 export const ContentExplorer = ({ boxFolderId, boxToken, application }: ContentExplorerProps) => {
