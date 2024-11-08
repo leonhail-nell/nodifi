@@ -203,35 +203,39 @@ export const EditLenderComparison = () => {
     );
   }, [editQuote, quote, navigate, addNotification, formState, quoteName]);
 
-  const handleDrawerSave = useCallback(() => {
-    if (!quote?.id) {
-      addNotification({
-        severity: 'error',
-        description: 'Failed to save lender comparison.',
-      });
+  const handleDrawerSave = useCallback(
+    (onSuccess?: () => void) => {
+      if (!quote?.id) {
+        addNotification({
+          severity: 'error',
+          description: 'Failed to save lender comparison.',
+        });
 
-      return;
-    }
-
-    setError('');
-
-    editQuote(
-      {
-        ...transformQuoteForMutation({
-          ...(formState || quote),
-          id: quote.id,
-        }),
-        name: quoteName,
-      },
-      {
-        onError: () =>
-          addNotification({
-            title: 'Failed to save loan calculator',
-            severity: 'error',
-          }),
+        return;
       }
-    );
-  }, [addNotification, editQuote, formState, quote, quoteName]);
+
+      setError('');
+
+      editQuote(
+        {
+          ...transformQuoteForMutation({
+            ...(formState || quote),
+            id: quote.id,
+          }),
+          name: quoteName,
+        },
+        {
+          onSuccess,
+          onError: () =>
+            addNotification({
+              title: 'Failed to save loan calculator',
+              severity: 'error',
+            }),
+        }
+      );
+    },
+    [addNotification, editQuote, formState, quote, quoteName]
+  );
 
   const handleGeneratePdf: GenerateQuotePdfDrawerProps['onSave'] = useCallback(
     async (lenders: string[], _name, quoteId, data) => {
