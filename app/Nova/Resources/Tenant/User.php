@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Models\Application\Group;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Resource;
 use App\User as UserModel;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
 use Laravel\Nova\Fields\Avatar;
 use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
-use Laravel\Nova\Fields\HasOne;
+use Laravel\Nova\Fields\Hidden;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Password;
 use Laravel\Nova\Fields\Select;
@@ -55,12 +57,25 @@ class User extends Resource
     ];
 
     /**
+     * Sync the group after creating a user.
+     *
+     * @param  \App\User  $model
+     */
+    public static function afterCreate(NovaRequest $request, $model): void
+    {
+        $model->groups()->syncWithoutDetaching($request->group);
+    }
+
+    /**
      * Get the fields displayed by the resource.
      */
     public function fields(NovaRequest $request): array
     {
         return [
             ID::make()->sortable(),
+
+            Hidden::make('Created By', 'created_by_user_id')
+                ->default(fn ($request) => $request->user()?->id),
 
             Boolean::make('Active')
                 ->filterable()
@@ -89,6 +104,7 @@ class User extends Resource
 
             Email::make('Email')
                 ->sortable()
+                ->rules('required', 'email', 'max:255')
                 ->creationRules('unique:users,email')
                 ->updateRules('unique:users,email,{{resourceId}}'),
 
@@ -99,9 +115,25 @@ class User extends Resource
                 ->creationRules('required', Rules\Password::defaults())
                 ->updateRules('nullable', Rules\Password::defaults()),
 
+            Select::make('Group', 'group')
+                ->options(Group::pluck('name', 'id'))
+                ->searchable()
+                ->showOnCreating()
+                ->hideWhenUpdating()
+                ->hideFromDetail()
+                ->hideFromIndex()
+                ->required()
+                ->creationRules('required', Rule::exists('groups', 'id'))
+                ->fillUsing(function ($request, $model) {
+                    /** @var \App\User $model */
+                    $model->forceFill([
+                        'default_group_id' => $request->group,
+                    ])->save();
+                }),
+
             Select::make('Default Group', 'default_group_id')
-                ->nullable()
-                ->options($this->resource?->groups->pluck('name', 'id') ?? []),
+                ->options($this->resource?->groups->pluck('name', 'id') ?? [])
+                ->hideWhenCreating(),
 
             Text::make('MyCRM ID')
                 ->sortable(),
@@ -113,8 +145,6 @@ class User extends Resource
             })
                 ->displayUsing(fn () => '🔗 (external)')
                 ->onlyOnDetail(),
-
-            HasOne::make('User Setting'),
 
             BelongsToMany::make('Roles'),
 
