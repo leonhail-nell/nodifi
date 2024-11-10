@@ -359,7 +359,9 @@ onMounted(async () => {
     :pt="{ footer: { class: '!p-0' } }"
   >
     <template #header>
-      <p class="mr-10 text-2xl font-bold">Send Privacy and Credit Guide & Quote</p>
+      <p class="mr-10 text-2xl font-bold">
+        {{ application.loan?.financeForBusiness ? 'Send Privacy Policy' : 'Send Privacy and Credit Guide & Quote' }}
+      </p>
     </template>
     <div class="flex w-full grow flex-col">
       <div class="my-4">
