@@ -14,6 +14,7 @@ use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Psr\Http\Message\RequestInterface;
@@ -585,6 +586,30 @@ it('returns a quote without a previous employment term', function () {
     $quote = QuoteSetting::factory()->forJetski()->create([
         'user_id' => $user->id,
         'term_current_employment' => null,
+        'term_previous_employment' => null,
+        'template' => 1,
+    ]);
+
+    $this
+        ->getJson(route('api.v2.quotes.show', $quote->id), $this->authenticateAs($user))
+        ->assertOk();
+});
+
+it('returns a quote with less than 3 years employment history', function () {
+    $this->mockGuzzle([
+        new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+        new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+    ]);
+
+    $user = $this->resolveActor('user');
+
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
+
+    $quote = QuoteSetting::factory()->forJetski()->create([
+        'user_id' => $user->id,
+        'term_current_employment' => Date::now()->subMonth()->format('Y-m-d'),
         'term_previous_employment' => null,
         'template' => 1,
     ]);
