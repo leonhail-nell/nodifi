@@ -12,6 +12,7 @@ use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Str;
 
 #[TypeScript]
 class PersonalDetailsData extends Data
@@ -40,8 +41,8 @@ class PersonalDetailsData extends Data
             middleName: $person->middle_name ?: '',
             lastName: $person->last_name ?: '',
             dateOfBirth: $person->date_of_birth,
-            phone: $person->mobile_phone ?: '',
-            otherPhone: $person->other_phone ?: '',
+            phone: Str::of($person->mobile_phone ?: '')->toPhoneNumber()->toString(),
+            otherPhone: Str::of($person->other_phone ?: '')->toPhoneNumber()->toString(),
             email: $person->email ?: '',
             gender: Gender::whenFilled($person->gender),
             maritalStatus: MaritalStatus::whenFilled($person->marital_status),

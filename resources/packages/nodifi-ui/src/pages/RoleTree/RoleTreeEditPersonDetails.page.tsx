@@ -83,9 +83,11 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
   });
+
   const {
     handleSubmit,
     getValues,
+    trigger,
     formState: { isValid, isDirty },
   } = methods;
 
@@ -172,7 +174,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
       <PageContent>
         <PageLoader isLoading={!!person.isFetching} />
 
-        <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleUpdate} />
+        <UnsavedChangesDialog shouldBlock={!isValid} onBlocked={trigger} onNavigate={handleUpdate} />
 
         <FormProvider {...methods}>
           <EditPersonDetails

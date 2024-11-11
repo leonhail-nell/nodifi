@@ -4,15 +4,20 @@ import { useBlocker } from 'react-router-dom';
 
 export interface UnsavedChangesDialogProps {
   onNavigate?: () => void;
+  onBlocked?: () => void;
   shouldBlock: boolean | (() => boolean);
 }
 
-export const UnsavedChangesDialog = ({ onNavigate, shouldBlock }: UnsavedChangesDialogProps) => {
+export const UnsavedChangesDialog = ({ onNavigate, onBlocked, shouldBlock }: UnsavedChangesDialogProps) => {
   const blocker = useBlocker(({ currentLocation, nextLocation }) => {
     const navigateBlocked =
       typeof shouldBlock === 'function'
         ? shouldBlock() && currentLocation.pathname !== nextLocation.pathname
         : shouldBlock && currentLocation.pathname !== nextLocation.pathname;
+
+    if (navigateBlocked) {
+      onBlocked?.();
+    }
 
     if (!navigateBlocked) {
       onNavigate?.();
