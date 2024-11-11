@@ -22,6 +22,8 @@ class LenderSubmissionFields extends DataTransferObject
 
     public Money $establishmentFee;
 
+    public bool $establishmentFeeFinanced;
+
     public float $interestRate;
 
     public Money $monthlyPayments;
@@ -64,6 +66,7 @@ class LenderSubmissionFields extends DataTransferObject
             'brokerCommissionIncGst' => $loan->actual_broker_commission_inc_gst,
             'brokerFee' => $loan->actual_broker_fee,
             'establishmentFee' => $loan->actual_bank_fees,
+            'establishmentFeeFinanced' => $loan->bank_fees_financed,
             'interestRate' => $loan->actual_writing_rate,
             'monthlyPayments' => $loan->actual_monthly_payments,
             'paymentTerms' => $loan->actual_payment_terms ?: PaymentTerm::inArrears(),
@@ -83,6 +86,7 @@ class LenderSubmissionFields extends DataTransferObject
             'brokerCommissionIncGst' => $this->brokerCommissionIncGst->toDecimal(),
             'brokerFee' => $this->brokerFee->toDecimal(),
             'establishmentFee' => $this->establishmentFee->toDecimal(),
+            'establishmentFeeFinanced' => $this->establishmentFeeFinanced,
             'interestRate' => (float) $this->interestRate,
             'monthlyPayments' => $this->monthlyPayments->toDecimal(),
             'paymentFrequency' => (string) $this->paymentFrequency,

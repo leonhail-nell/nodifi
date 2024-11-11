@@ -23,6 +23,7 @@ it('maps financial details', function () {
                 'actual_term_months' => 84,
                 'actual_writing_rate' => 6.99,
                 'actual_bank_fees' => 200,
+                'bank_fees_financed' => false,
             ])
     );
 
@@ -39,6 +40,18 @@ it('maps financial details', function () {
     expect($details->toArray())->toMatchSnapshot();
 });
 
+it('maps financial details for financed establishment fees', function () {
+    $details = FinancialDetails::fromLoan(
+        Loan::factory()
+            ->for(Application::factory()->targetAssister())
+            ->commercialEntity()
+            ->create([
+                'bank_fees_financed' => true,
+            ])
+    );
+    EnumAssertions::assertSameEnum(EstablishmentFeeOccurrence::financed(), $details->establishmentFeeOccurrence);
+});
+
 it('handles lender direct submission', function () {
     $details = FinancialDetails::fromLoan(
         Loan::factory()
@@ -49,6 +62,7 @@ it('handles lender direct submission', function () {
                 'quoted_term_months' => 84,
                 'actual_writing_rate' => 6.99,
                 'quoted_bank_fees' => 200,
+                'bank_fees_financed' => false,
             ])
     );
 

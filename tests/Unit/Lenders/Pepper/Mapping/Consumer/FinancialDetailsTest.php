@@ -23,6 +23,7 @@ it('maps financial details', function () {
                 'actual_term_months' => 84,
                 'actual_writing_rate' => 6.99,
                 'actual_bank_fees' => 200,
+                'bank_fees_financed' => false,
             ])
     );
 

@@ -36,7 +36,7 @@ class FinancialDetails extends DataTransferObject
             'loanTermInMonths' => $parameters['loanTermInMonths'],
             'establishmentFee' => Money::make($parameters['establishmentFee'] ?? 0),
             'paymentFrequency' => Frequency::monthly(),
-            'establishmentFeeOccurrence' => EstablishmentFeeOccurrence::upfront(),
+            'establishmentFeeOccurrence' => $parameters['establishmentFeeOccurrence'],
             'originationFee' => Money::make($parameters['originationFee'] ?? 0),
             'paymentMode' => PaymentMode::arrears(),
             'interestRate' => (float) $parameters['interestRate'],
@@ -49,6 +49,9 @@ class FinancialDetails extends DataTransferObject
             'loanTermInMonths' => $loan->lender_submission_fields->termMonths,
             'originationFee' => $loan->lender_submission_fields->brokerFee,
             'establishmentFee' => $loan->lender_submission_fields->establishmentFee,
+            'establishmentFeeOccurrence' => $loan->lender_submission_fields->establishmentFeeFinanced
+                ? EstablishmentFeeOccurrence::financed()
+                : EstablishmentFeeOccurrence::upfront(),
             'interestRate' => $loan->lender_submission_fields->interestRate,
         ]);
     }
