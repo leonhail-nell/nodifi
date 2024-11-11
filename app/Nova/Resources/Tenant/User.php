@@ -16,6 +16,7 @@ use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
+use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\Hidden;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Password;
@@ -149,6 +150,8 @@ class User extends Resource
             BelongsToMany::make('Roles'),
 
             BelongsToMany::make('Groups')->searchable(),
+
+            HasOne::make('User Setting'),
 
             DateTime::make('Created At')
                 ->readonly()
