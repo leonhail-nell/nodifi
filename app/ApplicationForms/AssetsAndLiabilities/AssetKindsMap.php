@@ -75,6 +75,7 @@ class AssetKindsMap
             Kinds\Asset::agriculturalMachinery(),
             Kinds\Asset::stock(),
             Kinds\Asset::toolsOfTrade(),
+            Kinds\Asset::yellowGoods(),
         ];
     }
 

@@ -449,6 +449,14 @@ it('maps all categories of asset or liability and calculates totals for all cate
 
     FinancialObject::empty()
         ->addAsset(Asset::factory()->create([
+            'kind_id' => (string) Kinds\Asset::yellowGoods(),
+            'asset_value' => 1.00,
+        ]))
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    FinancialObject::empty()
+        ->addAsset(Asset::factory()->create([
             'kind_id' => (string) Kinds\Asset::homeContents(),
             'asset_value' => 1.00,
         ]))
@@ -478,11 +486,11 @@ it('maps all categories of asset or liability and calculates totals for all cate
 
     expect(IndexData::fromApplication($application->refresh()))
         ->household->toBeNull()
-        ->primary->totals->assetValue->toDecimal()->toBe('5.00')
+        ->primary->totals->assetValue->toDecimal()->toBe('6.00')
         ->primary->vehicles->rows->toHaveCount(1)
         ->primary->property->rows->toHaveCount(1)
         ->primary->cashInBank->rows->toHaveCount(1)
-        ->primary->otherInvestments->rows->toHaveCount(1)
+        ->primary->otherInvestments->rows->toHaveCount(2)
         ->primary->homeContents->rows->toHaveCount(1)
         ->primary->cardsAndCredit->rows->toHaveCount(1)
         ->primary->otherLoans->rows->toHaveCount(1)
