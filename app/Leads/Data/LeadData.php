@@ -46,14 +46,14 @@ class LeadData extends Data
                 postcode: $request->input('postcode'),
             ),
             form: $request->enum('form', Form::class) ?? Form::lead(),
-            groupId: $request->user->default_group_id,
+            groupId: (int) $request->user()?->default_group_id,
             utm: new UtmData(
                 content: $request->input('utm_content'),
                 medium: $request->input('utm_medium'),
                 source: $request->input('utm_source'),
                 campaign: $request->input('utm_campaign'),
             ),
-            ownerId: $request->user->id,
+            ownerId: (int) $request->user()?->id,
         );
     }
 

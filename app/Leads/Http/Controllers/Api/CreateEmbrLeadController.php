@@ -7,7 +7,7 @@ namespace App\Leads\Http\Controllers\Api;
 use App\Enums\ClientApi\Scope;
 use App\Http\Controllers\Controller;
 use App\Leads\Actions\CreateLead;
-use App\Leads\Data\Embr\LeadResponse;
+use App\Leads\Data\LeadResponse;
 use App\Leads\Http\Requests\Api\Embr\CreateLeadRequest;
 use App\OpenApi\Attributes\Authentication;
 use App\OpenApi\Attributes\Operation;

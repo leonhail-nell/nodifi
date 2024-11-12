@@ -86,6 +86,7 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Leads\Http\Controllers\Api\CreateEmbrLeadController;
+use App\Leads\Http\Controllers\Api\CreateLeadController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
@@ -122,6 +123,12 @@ Route::middleware([
             Route::get('{group:id}/team-members', TeamMembersController::class)
                 ->name('team-members')
                 ->middleware('client:'.Scope::ReadTeamMembers->value);
+        });
+
+        Route::prefix('leads')->name('leads.')->group(function () {
+            Route::post('/', CreateLeadController::class)
+                ->name('create')
+                ->middleware(['auth:api', 'client:'.Scope::SubmitLeads->value]);
         });
 
         Route::prefix('embr')->name('embr.leads.')->group(function () {

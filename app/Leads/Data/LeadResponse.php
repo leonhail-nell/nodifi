@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Leads\Data\Embr;
+namespace App\Leads\Data;
 
 use App\Data\Data;
-use App\Leads\Data\PersonData;
-use App\Leads\Data\PurchaseData;
 use App\Models\Application\Lead;
 
 class LeadResponse extends Data
