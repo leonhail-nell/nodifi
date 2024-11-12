@@ -7,6 +7,8 @@ use App\MyCRM\Connector\MyCRMConnector;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
 use App\Nodifi\CalculationEngine;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -165,6 +167,11 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('dispatches correct request for a commercial company application', function () {
+        Queue::fake([
+            SyncApplicationToNodifiCrm::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
             CreateEntityAssetFinanceEngagement::class => new MockResponse([
@@ -178,7 +185,7 @@ describe('Create entity applicant engagement', function () {
                 'mycrm_id' => 'partner-reference',
             ])
         )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
-            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+            Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
 
         CreateEngagementForApplication::dispatch($application->lead);
@@ -189,6 +196,11 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('dispatches correct request for a commercial trust application', function () {
+        Queue::fake([
+            SyncApplicationToNodifiCrm::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
             CreateEntityAssetFinanceEngagement::class => new MockResponse([
@@ -202,7 +214,7 @@ describe('Create entity applicant engagement', function () {
                 'mycrm_id' => 'partner-reference',
             ])
         )->withTrustLead()->withTrustApplicant()->create())->group()->associate(
-            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+            Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
 
         CreateEngagementForApplication::dispatch($application->lead);
@@ -213,6 +225,11 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('dispatches correct request for a commercial partnertship application', function () {
+        Queue::fake([
+            SyncApplicationToNodifiCrm::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
             CreateEntityAssetFinanceEngagement::class => new MockResponse([
@@ -226,7 +243,7 @@ describe('Create entity applicant engagement', function () {
                 'mycrm_id' => 'partner-reference',
             ])
         )->withPartnershipLead()->withPartnershipApplicant()->create())->group()->associate(
-            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+            Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
 
         CreateEngagementForApplication::dispatch($application->lead);

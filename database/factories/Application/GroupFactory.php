@@ -71,6 +71,13 @@ class GroupFactory extends Factory
         ]);
     }
 
+    public function mycrm()
+    {
+        return $this->state(fn () => [
+            'crm' => Crm::MyCRM,
+        ]);
+    }
+
     public function canUseEquifax()
     {
         return $this->state(fn () => [

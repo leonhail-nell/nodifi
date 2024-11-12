@@ -143,4 +143,21 @@ describe('Create engagement for application', function () {
 
         expect($application->fresh())->source_external_reference->toBeNull();
     });
+
+    it('does not create an engagement if the broker is not a nodificrm broker', function () {
+        $application = Models\Application::factory()
+            ->withIndividualLead()
+            ->withPrimaryIndividualApplicant()
+            ->create();
+
+        $application->group()->associate(
+            Group::factory()
+                ->mycrm()
+                ->create()
+        )->save();
+
+        CreateEngagementForApplication::dispatch($application->lead);
+
+        Saloon::assertNothingSent();
+    });
 });

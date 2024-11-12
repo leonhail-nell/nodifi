@@ -35,7 +35,11 @@ class CreateEngagementForApplication implements ShouldQueue
 
         $this->application = $this->lead->application;
 
-        if ($this->application->group?->settings?->shouldCreateEngagement !== true) {
+        if (! $this->application->group?->usesNodifiCrm()) {
+            return;
+        }
+
+        if ($this->application->group->settings->shouldCreateEngagement !== true) {
             return;
         }
 

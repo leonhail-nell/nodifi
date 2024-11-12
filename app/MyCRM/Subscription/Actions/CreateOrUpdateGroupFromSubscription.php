@@ -33,7 +33,7 @@ final readonly class CreateOrUpdateGroupFromSubscription
     {
         $group = Group::firstOrNew(['mycrm_id' => $subscription->business->inboundPartnerId]);
 
-        $group->settings->shouldCreateEngagement = true;
+        $group->settings->shouldCreateEngagement = false;
         $group->settings->theme->primaryColour = $subscription->business->brandingColor;
 
         return $group;

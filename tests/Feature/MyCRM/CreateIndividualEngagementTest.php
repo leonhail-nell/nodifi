@@ -5,6 +5,8 @@ use App\Models\Application\Group;
 use App\MyCRM\Connector\MyCRMConnector;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -74,6 +76,11 @@ describe('Create individual applicant engagement', function () {
     });
 
     it('dispatches correct request for an individual application', function () {
+        Queue::fake([
+            SyncApplicationToNodifiCrm::class,
+            SyncTRODataToNodifiCrm::class,
+        ]);
+
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
             CreateIndividualAssetFinanceEngagement::class => new MockResponse([
@@ -87,7 +94,7 @@ describe('Create individual applicant engagement', function () {
                 'mycrm_id' => 'partner-reference',
             ])
         )->withIndividualLead()->create())->group()->associate(
-            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+            Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
 
         CreateEngagementForApplication::dispatch($application->lead);
