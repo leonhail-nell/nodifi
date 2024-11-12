@@ -26,6 +26,16 @@ class SaveCpddPreferenceRequest extends FormRequest
                 'nullable',
                 'string',
             ],
+            'meetsTargetMarketDetermination' => [
+                'nullable',
+                'boolean',
+            ],
+            'whyCustomerDoesNotMeetTargetMarket' => [
+                'nullable',
+                'string',
+                'max:255',
+                'exclude_if:meetsTargetMarketDetermination,true',
+            ],
         ];
     }
 }

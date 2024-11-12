@@ -4081,16 +4081,6 @@ parameters:
 			path: app/Documents/MyCRMCreditGuideAndQuote.php
 
 		-
-			message: "#^Cannot access property \\$referral_fee_estimate on App\\\\Models\\\\Application\\\\CreditProposalDisclosure\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$referral_partner_name on App\\\\Models\\\\Application\\\\CreditProposalDisclosure\\|null\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
 			message: "#^Parameter \\#1 \\$value of static method Illuminate\\\\Support\\\\Str\\:\\:title\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
@@ -4104,16 +4094,6 @@ parameters:
 			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 2
 			path: app/Documents/SalesforceCreditGuideAndQuote.php
-
-		-
-			message: "#^Cannot access property \\$referral_fee_estimate on App\\\\Models\\\\Application\\\\CreditProposalDisclosure\\|null\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$referral_partner_name on App\\\\Models\\\\Application\\\\CreditProposalDisclosure\\|null\\.$#"
-			count: 2
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
 
 		-
 			message: "#^Parameter \\#1 \\$value of static method Illuminate\\\\Support\\\\Str\\:\\:title\\(\\) expects string, string\\|null given\\.$#"

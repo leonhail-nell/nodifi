@@ -96,6 +96,11 @@ describe(GetCpddDetailsController::class, function () {
                     'preferredLender',
                 ],
                 'recommendationReason',
+                'meetsTargetMarket',
+                'whyDoesNotMeetTargetMarket',
+                'payingReferralFees',
+                'referralFeeMethod',
+                'referralFeeEstimate',
                 'documentSent',
             ]);
 

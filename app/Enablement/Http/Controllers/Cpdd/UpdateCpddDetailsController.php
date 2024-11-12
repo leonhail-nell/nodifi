@@ -28,10 +28,20 @@ class UpdateCpddDetailsController
 
         $application->creditProposalDisclosure
             ? $application->creditProposalDisclosure->update([
+                'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
                 'tmd_client_recommendation_reason' => $request->input('recommendationReason'),
+                'tmd_client_recommendation_reason_other' => $request->validated('whyCustomerDoesNotMeetTargetMarket'),
+                'referral_payment' => $request->boolean('payingReferralFees'),
+                'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
+                'referral_fee_method' => $request->validated('referralFeeMethod'),
             ])
             : $application->creditProposalDisclosure()->create([
+                'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
                 'tmd_client_recommendation_reason' => $request->input('recommendationReason'),
+                'tmd_client_recommendation_reason_other' => $request->validated('whyCustomerDoesNotMeetTargetMarket'),
+                'referral_payment' => $request->boolean('payingReferralFees'),
+                'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
+                'referral_fee_method' => $request->validated('referralFeeMethod'),
             ]);
 
         return response()->noContent();

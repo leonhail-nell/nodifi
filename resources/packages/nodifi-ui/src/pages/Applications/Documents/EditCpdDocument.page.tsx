@@ -13,6 +13,7 @@ import { Modal } from '@/constants';
 import { useDownloadCpdd, useGetCpddDetails, useModal, useUpdateCpddDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '@/schemas';
+import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DescriptionOutlined } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
@@ -33,8 +34,22 @@ export const EditCpdDocument = () => {
     resolver: zodResolver(editCpdDocumentSchema),
     defaultValues: {
       recommendationReason: '',
+      meetsTargetMarketDetermination: false,
+      whyCustomerDoesNotMeetTargetMarket: '',
+      payingReferralFees: false,
+      referralFeeMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
+      referralFeeEstimate: '',
     },
-    ...(isSuccess && { values: { recommendationReason: cpddDetails.recommendationReason } }),
+    ...(isSuccess && {
+      values: {
+        recommendationReason: cpddDetails.recommendationReason,
+        meetsTargetMarketDetermination: cpddDetails.meetsTargetMarket,
+        whyCustomerDoesNotMeetTargetMarket: cpddDetails.whyDoesNotMeetTargetMarket,
+        payingReferralFees: cpddDetails.payingReferralFees,
+        referralFeeMethod: cpddDetails.referralFeeMethod,
+        referralFeeEstimate: cpddDetails.referralFeeEstimate,
+      },
+    }),
     mode: 'onBlur',
   });
 

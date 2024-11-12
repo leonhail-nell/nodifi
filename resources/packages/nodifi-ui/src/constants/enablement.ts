@@ -160,3 +160,5 @@ export const PaymentTermOptions = [
     value: NodifiEnumValuesPaymentTerm.InArrears,
   },
 ] as const;
+
+export const TargetMarketDeterminationLink = 'https://nodifi.app.box.com/s/yxwbuombboifh3hc08tvx5lb6br3boc7';

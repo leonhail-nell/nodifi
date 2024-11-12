@@ -10,6 +10,7 @@ use App\Enablement\Http\Requests\Bid\UpdateBidDetailsRequest;
 use App\Enablement\Quotes\Http\Requests\SaveBidPreferenceRequest;
 use App\Enablement\Quotes\Http\Requests\SaveBidSecondaryPreferenceRequest;
 use App\Enums\ConsumerAsset\CustomerPriority;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\YesNo;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Optional;
@@ -31,6 +32,9 @@ class UpdateBidData extends Data
         public Optional|string|null $tmd_client_fit,
         public Optional|string|null $tmd_client_recommendation_reason,
         public Optional|string|null $tmd_client_recommendation_reason_other,
+        public Optional|bool|null $referral_fee_payment,
+        public Optional|float|null $referral_fee_estimate,
+        public Optional|ReferralHubFeeType|null $referral_fee_method,
         public Optional|string|null $alternative_summary,
     ) {}
 
@@ -65,6 +69,9 @@ class UpdateBidData extends Data
             'tmd_client_recommendation_reason_other' => $request->boolean('meetsTargetMarketDetermination')
                 ? null
                 : $request->input('whyCustomerDoesNotMeetTargetMarket'),
+            'referral_fee_payment' => $request->boolean('payingReferralFees'),
+            'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
+            'referral_fee_method' => $request->validated('referralFeeMethod'),
             'alternative_summary' => $request->input('secondaryLenderReason'),
         ]);
     }

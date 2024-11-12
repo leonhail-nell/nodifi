@@ -6,6 +6,7 @@ namespace App\Enablement\Data\Responses;
 
 use App\Data\Data;
 use App\Enums\ConsumerAsset\CustomerPriority;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use DateTimeInterface;
@@ -27,6 +28,9 @@ class BidDetailsData extends Data
         public string $otherRationaleOrComments,
         public ?bool $meetsTargetMarketDetermination,
         public string $whyCustomerDoesNotMeetTargetMarket,
+        public bool $payingReferralFees,
+        public string $referralFeeEstimate,
+        public ReferralHubFeeType $referralFeeMethod,
         public string $secondaryLenderReason,
         public ?DateTimeInterface $documentSentAt,
     ) {}
@@ -52,6 +56,9 @@ class BidDetailsData extends Data
             otherRationaleOrComments: $application->bid->recommendation_other ?? '',
             meetsTargetMarketDetermination: YesNo::tryFromNull($application->bid->tmd_client_fit)?->toBoolean() ?? false,
             whyCustomerDoesNotMeetTargetMarket: $application->bid->tmd_client_recommendation_reason_other ?? '',
+            payingReferralFees: $application->bid->referral_fee_payment ?? false,
+            referralFeeEstimate: $application->bid->referral_fee_estimate ?? '',
+            referralFeeMethod: $application->bid->referral_fee_method ?? ReferralHubFeeType::FlatFee,
             secondaryLenderReason: $application->bid->alternative_summary ?? '',
             documentSentAt: $application->bid->document_sent_at,
         );

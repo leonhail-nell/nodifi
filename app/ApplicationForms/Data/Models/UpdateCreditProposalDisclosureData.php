@@ -24,6 +24,7 @@ class UpdateCreditProposalDisclosureData extends Data
         public Optional|string|null $lender_name,
         public Optional|bool|null $tmd_client_fit,
         public Optional|string|null $tmd_client_recommendation_reason,
+        public Optional|string|null $tmd_client_recommendation_reason_other,
     ) {}
 
     public static function fromUpdatePreferencesAndPrioritiesRequest(
@@ -48,8 +49,9 @@ class UpdateCreditProposalDisclosureData extends Data
     public static function fromSaveCpddPreferenceRequest(SaveCpddPreferenceRequest $request): static
     {
         return static::defaultOptional([
-            'tmd_client_fit' => true,
-            'tmd_client_recommendation_reason' => $request->input('recommendationReason'),
+            'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
+            'tmd_client_recommendation_reason' => $request->input('recommendationReason') ?: '',
+            'tmd_client_recommendation_reason_other' => $request->validated('whyCustomerDoesNotMeetTargetMarket'),
         ]);
     }
 }

@@ -209,7 +209,7 @@ it('fails if the application is closed', function () {
     expect($application->refresh()->bid)->toBeNull();
 });
 
-it('fails with an invalid payload', function (array $payload, array $expectedFields) {
+it('allows an empty payload to be passed', function () {
     $application = Application::factory()
         ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
@@ -223,15 +223,30 @@ it('fails with an invalid payload', function (array $payload, array $expectedFie
             'application' => $application->guid,
             'applicationQuote' => $application->applicationQuotes->first()->id,
         ]),
-        data: $payload
+        data: [
+            'lender' => LenderSlug::Plenti,
+        ]
     )
-        ->assertBadRequest()
-        ->assertValidationFields(...$expectedFields);
+        ->assertNoContent();
 
-    expect($application->refresh()->bid)->toBeNull();
-})->with([
-    'bad fields' => [
-        [
+    expect($application->refresh()->bid)->not->toBeNull();
+});
+
+it('fails with an invalid payload', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->lenderComparison())
+        ->create();
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.bid-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
             'lender' => 'asdf',
             'cost' => 1234,
             'customerStatedPriorities' => 1234,
@@ -240,7 +255,9 @@ it('fails with an invalid payload', function (array $payload, array $expectedFie
             'otherRationaleOrComments' => 1234,
             'meetsTargetMarketDetermination' => 'Maybe',
         ],
-        [
+    )
+        ->assertBadRequest()
+        ->assertValidationFields(
             'lender',
             'cost',
             'customerStatedPriorities',
@@ -248,24 +265,10 @@ it('fails with an invalid payload', function (array $payload, array $expectedFie
             'customerPersonalCircumstances',
             'otherRationaleOrComments',
             'meetsTargetMarketDetermination',
-        ],
-    ],
-    'missing whyCustomerDoesNotMeetTargetMarket fields' => [
-        [
-            'lender' => LenderSlug::Plenti->value,
-            'cost' => 'cost value',
-            'customerStatedPriorities' => 'priorities value',
-            'customerStatedNeedsAndObjectives' => 'objectives value',
-            'customerPersonalCircumstances' => 'circumstances value',
-            'otherRationaleOrComments' => 'comments value',
-            'meetsTargetMarketDetermination' => false,
-            'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
-        ],
-        [
-            'whyCustomerDoesNotMeetTargetMarket',
-        ],
-    ],
-]);
+        );
+
+    expect($application->refresh()->bid)->toBeNull();
+});
 
 it('sets the loan actuals based on selected lender comparison data', function () {
     $application = Application::factory()

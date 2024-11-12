@@ -73,7 +73,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
       customerStatedNeedsAndObjectives: '',
       customerPersonalCircumstances: '',
       otherRationaleOrComments: '',
-      meetsTargetMarketDetermination: false,
+      meetsTargetMarketDetermination: null,
       whyCustomerDoesNotMeetTargetMarket: '',
     },
   });
@@ -124,6 +124,9 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
     resolver: zodResolver(bidSecondaryPreferenceSchema),
     shouldUnregister: true,
     mode: 'onBlur',
+    defaultValues: {
+      recommendationReason: '',
+    },
   });
   const handleSubmitBidSecondaryPreference = bidSecondaryPreferenceMethods.handleSubmit(
     (data) => {
@@ -172,9 +175,14 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
     resolver: zodResolver(cpddPreferenceSchema),
     shouldUnregister: true,
     mode: 'onBlur',
+    defaultValues: {
+      recommendationReason: '',
+      meetsTargetMarketDetermination: null,
+      whyCustomerDoesNotMeetTargetMarket: '',
+    },
   });
   const handleSubmitCpddPreference = cpddPreferenceMethods.handleSubmit(
-    async (data) => {
+    (data) => {
       if (!(application && applicationQuote)) {
         addNotification({
           severity: 'error',

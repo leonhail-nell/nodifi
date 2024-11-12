@@ -16,6 +16,7 @@ import { useGetBidDetails, useModal, useSendBid } from '@/hooks';
 import { useUpdateBidDetails } from '@/hooks/Applications/useUpdateBidDetails';
 import { useNotifications } from '@/providers';
 import { BidDocumentEditorFormSchemaType, bidDocumentEditorFormSchema } from '@/schemas';
+import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DescriptionOutlined, WarningAmber } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
@@ -41,6 +42,9 @@ export const EditBidDocument = () => {
       meetsTargetMarketDetermination: undefined,
       whyCustomerDoesNotMeetTargetMarket: '',
       secondaryLenderReason: '',
+      payingReferralFees: false,
+      referralFeeMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
+      referralFeeEstimate: '',
     },
     ...(isSuccess && {
       values: bidDetails,
@@ -93,8 +97,11 @@ export const EditBidDocument = () => {
       });
     }
 
-    sendBid({ application });
-  }, [addNotification, application, sendBid]);
+    handleSubmit(
+      () => sendBid({ application }),
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [addNotification, application, handleSubmit, sendBid]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>

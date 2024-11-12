@@ -3,10 +3,19 @@
 namespace App\JsonApi\V1\Bids;
 
 use App\JsonApi\V1\BaseSchema;
+use Arr;
 
 class Schema extends BaseSchema
 {
     protected $resourceType = 'bids';
+
+    public function getAttributes($resource)
+    {
+        return Arr::except(parent::getAttributes($resource), [
+            'referral-fee-payment',
+            'referral-fee-method',
+        ]);
+    }
 
     public function getSelfSubLink($resource)
     {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Quotes\Http\Requests;
 
 use App\Enums\LenderSlug;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -23,32 +24,46 @@ class SaveBidPreferenceRequest extends FormRequest
                 'max:255',
             ],
             'cost' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'customerStatedPriorities' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'customerStatedNeedsAndObjectives' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'customerPersonalCircumstances' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'otherRationaleOrComments' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'meetsTargetMarketDetermination' => [
-                'required',
+                'nullable',
                 'boolean',
             ],
             'whyCustomerDoesNotMeetTargetMarket' => [
-                'required_if:meetsTargetMarketDetermination,false',
+                'nullable',
                 'string',
+            ],
+            'payingReferralFees' => [
+                'nullable',
+                'boolean',
+            ],
+            'referralFeeEstimate' => [
+                'nullable',
+                'numeric',
+                'exclude_if:payingReferralFees,false',
+            ],
+            'referralFeeMethod' => [
+                'nullable',
+                Rule::enum(ReferralHubFeeType::class),
+                'exclude_if:payingReferralFees,false',
             ],
         ];
     }

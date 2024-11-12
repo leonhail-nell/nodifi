@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Enums\LenderSlug;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Models\Application as Models;
 use Tests\TenantedTestCase;
 
@@ -138,7 +139,7 @@ it('determines record will be void if credit proposal disclosure changes', funct
             'lender_id' => $application->loan->actual_lender_id,
             'fingerprint' => ($loan = Loan::fromLoan($application->loan))->fingerprint(),
             'tmd_client_fit' => true,
-            'tmd_client_recommendation_reason' => null,
+            'tmd_client_recommendation_reason_other' => null,
             'referral_payment' => true,
             'referral_partner_name' => 'EB Finance',
             'referral_fee_estimate' => 250.00,
@@ -159,7 +160,7 @@ it('determines record will not be void if credit proposal disclosure has no chan
             'lender_id' => $application->loan->actual_lender_id,
             'fingerprint' => ($loan = Loan::fromLoan($application->loan))->fingerprint(),
             'tmd_client_fit' => true,
-            'tmd_client_recommendation_reason' => null,
+            'tmd_client_recommendation_reason_other' => null,
             'referral_payment' => true,
             'referral_partner_name' => 'EB Finance',
             'referral_fee_estimate' => 250.00,
@@ -169,13 +170,52 @@ it('determines record will not be void if credit proposal disclosure has no chan
     $this->assertFalse(
         $disclosure->willBeVoid($application->loan->actualLender, $loan, [
             'tmd_client_fit' => true,
-            'tmd_client_recommendation_reason' => null,
+            'tmd_client_recommendation_reason_other' => null,
             'referral_payment' => true,
             'referral_partner_name' => 'EB Finance',
             'referral_fee_estimate' => 250.00,
         ])
     );
 });
+
+it('handles the rendering for different estimate fee types', function (bool $hasPayment, ?ReferralHubFeeType $method, ?float $estimate, ?string $expected) {
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+
+    $disclosure = $application->creditProposalDisclosures()->save(
+        Models\CreditProposalDisclosure::factory()->current()->make([
+            'lender_id' => $application->loan->actual_lender_id,
+            'fingerprint' => (Loan::fromLoan($application->loan))->fingerprint(),
+            'tmd_client_fit' => true,
+            'tmd_client_recommendation_reason_other' => null,
+            'referral_partner_name' => 'EB Finance',
+            'referral_payment' => $hasPayment,
+            'referral_fee_method' => $method?->value,
+            'referral_fee_estimate' => $estimate,
+        ])
+    );
+
+    expect($disclosure->formatted_referral_fee)->toBe($expected);
+})->with([
+    [
+        'hasPayment' => true,
+        'method' => ReferralHubFeeType::FlatFee,
+        'estimate' => 250.00,
+        'expected' => '$250.00',
+    ],
+    [
+        'hasPayment' => true,
+        'method' => ReferralHubFeeType::Percentage,
+        'estimate' => 25.2,
+        'expected' => '25.20%',
+    ],
+    [
+        'hasPayment' => false,
+        'method' => null,
+        'estimate' => 250.00,
+        'expected' => '$250.00',
+    ],
+]);
 
 dataset('loanChangeProvider', function () {
     return [

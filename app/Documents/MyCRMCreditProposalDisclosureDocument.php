@@ -86,9 +86,7 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
             'creditAvailable' => $amountFinanced->minus($establishmentFee->add($riskFee)->add($ppsrFee))->toDollars(),
 
             'referralPartner' => $this->application->creditProposalDisclosure?->referral_partner_name ?: 'N/A',
-            'feeEstimate' => $this->application->creditProposalDisclosure->referral_partner_name
-                ? Money::make($this->application->creditProposalDisclosure->referral_fee_estimate)->toDollars()
-                : '$0.00',
+            'feeEstimate' => $this->application->creditProposalDisclosure?->formatted_referral_fee ?: Money::make(0)->toDollars(),
         ];
     }
 

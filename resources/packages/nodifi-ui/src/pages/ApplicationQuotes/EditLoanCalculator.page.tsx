@@ -29,7 +29,6 @@ import {
   CalculatorsEnumsCalculatorType,
   EnablementEnumsComplianceDocumentType,
   EnumsFinancialMethod,
-  NodifiEnumApplicantType,
   TypeOfEnumsLenderSlug,
 } from '@/types/enums';
 import { isLender } from '@/utils';
@@ -233,7 +232,7 @@ export const EditLoanCalculator = () => {
   const otherLenderName = watch('otherLenderName');
 
   const handleModalOpen = useCallback(() => {
-    if (application?.applicantType === NodifiEnumApplicantType.Business) {
+    if (application?.isCommercial) {
       openUpdateLoanDetailsDrawer();
 
       return;
@@ -241,7 +240,7 @@ export const EditLoanCalculator = () => {
 
     openPreferencesModal();
     handleCloseMenu();
-  }, [application?.applicantType, handleCloseMenu, openPreferencesModal, openUpdateLoanDetailsDrawer]);
+  }, [application?.isCommercial, handleCloseMenu, openPreferencesModal, openUpdateLoanDetailsDrawer]);
 
   const handleSetPrimaryPreference = useCallback(() => {
     setPreferenceType('primary');

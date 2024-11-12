@@ -1,7 +1,8 @@
 import { FieldWrapper, ToggleButtonField } from '@/components';
+import { TargetMarketDeterminationLink } from '@/constants';
 import { BidPreferenceSchemaType } from '@/schemas';
 import { InfoOutlined } from '@mui/icons-material';
-import { Box, Grid, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { Box, Grid, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
 export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
@@ -75,7 +76,17 @@ export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
         <Grid container spacing={2}>
           <Grid item xs={8}>
             <Typography>
-              Does the client fit the <strong>Target Market Determination</strong> for the product?
+              Does the client fit the
+              <Link
+                href={TargetMarketDeterminationLink}
+                target={'_blank'}
+                rel={'noreferrer'}
+                underline={'none'}
+                color={'inherit'}
+              >
+                <strong> Target Market Determination </strong>
+              </Link>
+              for the product?
             </Typography>
           </Grid>
           <Grid item xs={4}>

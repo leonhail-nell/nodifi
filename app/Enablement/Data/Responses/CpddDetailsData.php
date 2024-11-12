@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Data\Responses;
 
 use App\Data\Data;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Models\Application\Application;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -16,6 +17,11 @@ class CpddDetailsData extends Data
         public ClientPreferencesData $clientPreferences,
         public string $priorities,
         public string $recommendationReason,
+        public bool $meetsTargetMarket,
+        public string $whyDoesNotMeetTargetMarket,
+        public bool $payingReferralFees,
+        public string $referralFeeEstimate,
+        public ReferralHubFeeType $referralFeeMethod,
         public bool $documentSent,
     ) {}
 
@@ -24,8 +30,13 @@ class CpddDetailsData extends Data
         return new self(
             primaryLender: LenderDetailsData::fromLoan($application->loan()->firstOrFail()),
             clientPreferences: ClientPreferencesData::fromLoan($application->loan()->firstOrFail()),
-            priorities: $application->creditProposalDisclosure?->priorities ?? '',
-            recommendationReason: $application->creditProposalDisclosure?->tmd_client_recommendation_reason ?? '',
+            priorities: $application->creditProposalDisclosure->priorities ?? '',
+            recommendationReason: $application->creditProposalDisclosure->tmd_client_recommendation_reason ?? '',
+            meetsTargetMarket: $application->creditProposalDisclosure->tmd_client_fit ?? false,
+            whyDoesNotMeetTargetMarket: $application->creditProposalDisclosure->tmd_client_recommendation_reason_other ?? '',
+            payingReferralFees: $application->creditProposalDisclosure->referral_payment ?? false,
+            referralFeeEstimate: $application->creditProposalDisclosure->referral_fee_estimate ?? '',
+            referralFeeMethod: $application->creditProposalDisclosure->referral_fee_method ?? ReferralHubFeeType::FlatFee,
             documentSent: $application->creditProposalDisclosure?->isSent() ?? false,
         );
     }

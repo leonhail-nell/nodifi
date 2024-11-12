@@ -23,7 +23,7 @@ class SaveBidSecondaryPreferenceRequest extends FormRequest
                 'max:255',
             ],
             'recommendationReason' => [
-                'required',
+                'nullable',
                 'string',
             ],
         ];

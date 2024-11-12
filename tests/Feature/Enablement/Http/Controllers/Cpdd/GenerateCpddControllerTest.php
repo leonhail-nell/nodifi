@@ -89,6 +89,8 @@ describe(GenerateCpddController::class, function () {
             ]),
             [
                 'recommendationReason' => 'A really good reason',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'A really bad reason',
             ]
         )
             ->assertOk()
@@ -97,7 +99,9 @@ describe(GenerateCpddController::class, function () {
 
         assertDatabaseHas('credit_proposal_disclosures', [
             'application_id' => $application->id,
-            'tmd_client_recommendation_reason' => 'A really good reason',
+            'why_this_lender' => 'A really good reason',
+            'tmd_client_fit' => 0,
+            'tmd_client_recommendation_reason_other' => 'A really bad reason',
         ]);
         assertDatabaseCount('credit_proposal_disclosures', 1);
     });

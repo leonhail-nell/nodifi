@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\Bid\UpdateBidDetailsController;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
@@ -103,6 +104,9 @@ describe(UpdateBidDetailsController::class, function () {
                 'otherRationaleOrComments' => 'Some other comments',
                 'meetsTargetMarketDetermination' => false,
                 'whyCustomerDoesNotMeetTargetMarket' => 'Other',
+                'payingReferralFees' => false,
+                'referralFeeMethod' => null,
+                'referralFeeEstimate' => null,
                 'secondaryLenderReason' => 'secondary lender reason',
             ]
         )
@@ -117,8 +121,69 @@ describe(UpdateBidDetailsController::class, function () {
             'recommendation_other' => 'Some other comments',
             'tmd_client_fit' => 'No',
             'tmd_client_recommendation_reason_other' => 'Other',
+            'referral_fee_payment' => 0,
+            'referral_fee_estimate' => null,
+            'referral_fee_method' => null,
             'alternative_summary' => 'secondary lender reason',
         ]);
         assertDatabaseCount('bids', 1);
     });
+
+    it('updates bid referral fee information', function (bool $payFees, ?float $feeAmount, ?string $feeMethod) {
+        Passport::actingAs($actor = $this->resolveActor('user'));
+
+        $actor->userSetting()->update([
+            'bid' => 1,
+        ]);
+
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::No,
+            ])
+            ->consumerIndividual()
+            ->has(Bid::factory())
+            ->owned($actor)
+            ->create();
+
+        Passport::actingAs($actor);
+
+        patchJson(route('api.v2.applications.enablement.bid.update', [
+            'application' => $application->guid,
+        ]),
+            [
+                'cost' => 'A random cost',
+                'customerStatedPriorities' => 'Some priorities',
+                'customerStatedNeedsAndObjectives' => 'Some objectives',
+                'customerPersonalCircumstances' => 'A personal circumstance',
+                'otherRationaleOrComments' => 'Some other comments',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'Other',
+                'payingReferralFees' => $payFees,
+                'referralFeeEstimate' => $feeAmount,
+                'referralFeeMethod' => $feeMethod,
+                'secondaryLenderReason' => 'secondary lender reason',
+            ]
+        )
+            ->assertNoContent();
+
+        assertDatabaseHas('bids', [
+            'application_id' => $application->id,
+            'recommendation_cost' => 'A random cost',
+            'recommendation_priorities' => 'Some priorities',
+            'recommendation_needs_objectives' => 'Some objectives',
+            'recommendation_circumstances' => 'A personal circumstance',
+            'recommendation_other' => 'Some other comments',
+            'tmd_client_fit' => 'No',
+            'tmd_client_recommendation_reason_other' => 'Other',
+            'referral_fee_payment' => $payFees,
+            'referral_fee_estimate' => $feeAmount,
+            'referral_fee_method' => $feeMethod,
+            'alternative_summary' => 'secondary lender reason',
+        ]);
+        assertDatabaseCount('bids', 1);
+    })->with([
+        'Flat Fee' => [true, 100.00, ReferralHubFeeType::FlatFee->value],
+        'Percentage Fee' => [true, 10, ReferralHubFeeType::Percentage->value],
+        'No Fees Set' => [false, null, null],
+    ]);
 });

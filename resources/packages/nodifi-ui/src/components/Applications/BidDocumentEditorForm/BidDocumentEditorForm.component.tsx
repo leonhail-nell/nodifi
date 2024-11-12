@@ -1,8 +1,10 @@
-import { FieldWrapper, ToggleButtonField } from '@/components/Forms';
+import { CurrencyField, FieldWrapper, PercentageField, ToggleButtonField } from '@/components/Forms';
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components/common';
+import { TargetMarketDeterminationLink } from '@/constants';
 import { BidDocumentEditorFormSchemaType } from '@/schemas';
+import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { InfoOutlined } from '@mui/icons-material';
-import { Alert, AlertTitle, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { Alert, AlertTitle, Box, Grid, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
 type BidDocumentEditorFormProps = {
@@ -35,7 +37,11 @@ export const BidDocumentEditorForm = ({
     formState: { errors },
   } = useFormContext<BidDocumentEditorFormSchemaType>();
 
-  const meetsTargetMarketDetermination = watch('meetsTargetMarketDetermination');
+  const [meetsTargetMarketDetermination, payingReferralFees, referralFeeMethod] = watch([
+    'meetsTargetMarketDetermination',
+    'payingReferralFees',
+    'referralFeeMethod',
+  ]);
 
   return (
     <Stack spacing={2}>
@@ -68,6 +74,18 @@ export const BidDocumentEditorForm = ({
           <Typography variant={'h5'}>Primary Lender Recommendation</Typography>
           <Typography>Please provide the rationale for why this is the primary recommendation.</Typography>
         </Stack>
+
+        {!primaryLender?.lender && (
+          <Alert severity="error">
+            <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
+              No primary lender set.
+            </AlertTitle>
+
+            <Typography variant="body2">
+              Please set a lender from either a loan calculator or lender comparison quote.
+            </Typography>
+          </Alert>
+        )}
 
         <LayoutGrid columnSpacing={3} rowSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
           <FieldWrapper
@@ -151,7 +169,17 @@ export const BidDocumentEditorForm = ({
           <LayoutGridItem breakPoints={{ xs: 12 }}>
             <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
               <Typography>
-                Does the client fit the <b>Target Market Determination</b> for the product?
+                Does the client fit the
+                <Link
+                  href={TargetMarketDeterminationLink}
+                  target={'_blank'}
+                  rel={'noreferrer'}
+                  underline={'none'}
+                  color={'inherit'}
+                >
+                  <strong> Target Market Determination </strong>
+                </Link>
+                for the product?
               </Typography>
 
               <Stack width={260}>
@@ -196,30 +224,83 @@ export const BidDocumentEditorForm = ({
               />
             </LayoutGridItem>
           )}
+
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <Stack direction={'row'} spacing={1}>
+              <InfoOutlined fontSize={'small'} />
+
+              <Typography variant={'small'}>
+                <b>Please note:</b> Under broker Design and Distribution Obligations (RG 274) please ensure that you
+                carefully consider your client and the product target market when answering this question. If you
+                indicate that the client does not meet the target marker, we will provide this reporting directly to the
+                lender in line with our distributor obligations under RG 274.
+              </Typography>
+            </Stack>
+          </LayoutGridItem>
+
+          <Typography variant={'h5'}>Referral Fees</Typography>
+
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <Box>
+              <Grid container spacing={2} alignItems={'center'} justifyContent={'space-between'}>
+                <Grid item xs={8}>
+                  <Typography>Will you be paying a referral partner for this deal?</Typography>
+                </Grid>
+                <Grid item xs={4}>
+                  <FieldWrapper
+                    fieldId={'payingReferralFees'}
+                    error={!!errors.payingReferralFees}
+                    errorMessage={errors.payingReferralFees?.message}
+                    renderField={(_, id) => (
+                      <ToggleButtonField id={id} name={'payingReferralFees'} control={control}>
+                        <ToggleButton value={true}>Yes</ToggleButton>
+                        <ToggleButton value={false}>No</ToggleButton>
+                      </ToggleButtonField>
+                    )}
+                  />
+                </Grid>
+              </Grid>
+            </Box>
+          </LayoutGridItem>
+
+          {payingReferralFees && (
+            <FieldWrapper
+              fieldId={'referralFeeMethod'}
+              label={'Referral Fee Method'}
+              error={!!errors.referralFeeMethod}
+              errorMessage={errors.referralFeeMethod?.message}
+              renderField={(_, id) => (
+                <ToggleButtonField id={id} name={'referralFeeMethod'} control={control}>
+                  <ToggleButton value={EnumsReferralHubsReferralHubFeeType.FlatFee}>$</ToggleButton>
+                  <ToggleButton value={EnumsReferralHubsReferralHubFeeType.Percentage}>%</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+          )}
+
+          {payingReferralFees && (
+            <FieldWrapper
+              fieldId={'referralFeeEstimate'}
+              label={'Estimated Amount'}
+              error={!!errors.referralFeeEstimate}
+              errorMessage={errors.referralFeeEstimate?.message}
+              renderField={(error, id) =>
+                referralFeeMethod === EnumsReferralHubsReferralHubFeeType.FlatFee ? (
+                  <CurrencyField
+                    id={id}
+                    control={control}
+                    name={'referralFeeEstimate'}
+                    error={error}
+                    decimalScale={2}
+                    placeholder={'0.00'}
+                  />
+                ) : (
+                  <PercentageField id={id} control={control} name={'referralFeeEstimate'} error={error} />
+                )
+              }
+            />
+          )}
         </LayoutGrid>
-
-        {!primaryLender?.lender && (
-          <Alert severity="error">
-            <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
-              No primary lender set.
-            </AlertTitle>
-
-            <Typography variant="body2">
-              Please set a lender from either a loan calculator or lender comparison quote.
-            </Typography>
-          </Alert>
-        )}
-
-        <Stack direction={'row'} spacing={1}>
-          <InfoOutlined fontSize={'small'} />
-
-          <Typography variant={'small'}>
-            <b>Please note:</b> Under broker Design and Distribution Obligations (RG 274) please ensure that you
-            carefully consider your client and the product target market when answering this question. If you indicate
-            that the client does not meet the target marker, we will provide this reporting directly to the lender in
-            line with our distributor obligations under RG 274.
-          </Typography>
-        </Stack>
       </Stack>
 
       <Stack spacing={1}>
@@ -233,6 +314,18 @@ export const BidDocumentEditorForm = ({
           <Typography variant={'h5'}>Secondary Lender Recommendation</Typography>
           <Typography>Please provide the rationale for why this is the secondary recommendation.</Typography>
         </Stack>
+
+        {!secondaryLender?.lender && (
+          <Alert severity="error">
+            <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
+              No secondary lender set.
+            </AlertTitle>
+
+            <Typography variant="body2">
+              Please set a lender from either a loan calculator or lender comparison quote.
+            </Typography>
+          </Alert>
+        )}
 
         <LayoutGrid breakPoints={{ xs: 12, sm: 6 }}>
           <FieldWrapper
@@ -252,18 +345,6 @@ export const BidDocumentEditorForm = ({
             )}
           />
         </LayoutGrid>
-
-        {!secondaryLender?.lender && (
-          <Alert severity="error">
-            <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
-              No secondary lender set.
-            </AlertTitle>
-
-            <Typography variant="body2">
-              Please set a lender from either a loan calculator or lender comparison quote.
-            </Typography>
-          </Alert>
-        )}
       </Stack>
     </Stack>
   );

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Requests\Bid;
 
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateBidDetailsRequest extends FormRequest
 {
@@ -38,6 +40,20 @@ class UpdateBidDetailsRequest extends FormRequest
             'whyCustomerDoesNotMeetTargetMarket' => [
                 'nullable',
                 'string',
+            ],
+            'payingReferralFees' => [
+                'nullable',
+                'boolean',
+            ],
+            'referralFeeEstimate' => [
+                'nullable',
+                'numeric',
+                'exclude_if:payingReferralFees,false',
+            ],
+            'referralFeeMethod' => [
+                'nullable',
+                Rule::enum(ReferralHubFeeType::class),
+                'exclude_if:payingReferralFees,false',
             ],
             'secondaryLenderReason' => [
                 'nullable',

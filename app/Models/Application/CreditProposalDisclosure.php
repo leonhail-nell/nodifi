@@ -7,7 +7,9 @@ namespace App\Models\Application;
 use App\Documents\DataTransferObjects\Loan;
 use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Enums\CreditProposalDisclosureStatus;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Models\Model;
+use App\Nodifi\Money\Money;
 use App\Observers\Application\CreditProposalDisclosureObserver;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -19,6 +21,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
+ * @property string $formatted_referral_fee
  */
 #[ObservedBy(CreditProposalDisclosureObserver::class)]
 class CreditProposalDisclosure extends Model
@@ -50,12 +53,14 @@ class CreditProposalDisclosure extends Model
         'priorities',
         'tmd_client_fit',
         'tmd_client_recommendation_reason',
+        'tmd_client_recommendation_reason_other',
         'status',
         'lender_id',
         'fingerprint',
         'referral_payment',
         'referral_partner_name',
         'referral_fee_estimate',
+        'referral_fee_method',
     ];
 
     protected $casts = [
@@ -65,7 +70,8 @@ class CreditProposalDisclosure extends Model
         'status' => CreditProposalDisclosureStatus::class,
         'tmd_client_fit' => 'boolean',
         'referral_payment' => 'boolean',
-        'referral_fee_estimate' => 'integer',
+        'referral_fee_estimate' => 'decimal:2',
+        'referral_fee_method' => ReferralHubFeeType::class,
         'client_budgeted_monthly_repayment' => 'string',
         'client_lender_preference' => 'string',
         'why_this_lender' => 'string',
@@ -154,6 +160,18 @@ class CreditProposalDisclosure extends Model
     {
         return Attribute::make(
             get: fn ($value) => Str::title($value),
+        );
+    }
+
+    public function formattedReferralFee(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                $this->referral_fee_method === ReferralHubFeeType::FlatFee => Money::make($this->referral_fee_estimate)->toDollars(),
+                $this->referral_fee_method === ReferralHubFeeType::Percentage => $this->referral_fee_estimate.'%',
+                filled($this->referral_partner_name) => Money::make($this->referral_fee_estimate)->toDollars(),
+                default => Money::make(0)->toDollars(),
+            },
         );
     }
 

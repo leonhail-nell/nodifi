@@ -1,24 +1,13 @@
-import { t } from 'i18next';
 import { z } from 'zod';
 
-export const bidPreferenceSchema = z
-  .object({
-    cost: z.string().min(1, t('string.required', { ns: 'fields' })),
-    customerStatedPriorities: z.string().min(1, t('string.required', { ns: 'fields' })),
-    customerStatedNeedsAndObjectives: z.string().min(1, t('string.required', { ns: 'fields' })),
-    customerPersonalCircumstances: z.string().min(1, t('string.required', { ns: 'fields' })),
-    otherRationaleOrComments: z.string().min(1, t('string.required', { ns: 'fields' })),
-    meetsTargetMarketDetermination: z.boolean(),
-    whyCustomerDoesNotMeetTargetMarket: z.string().optional(),
-  })
-  .superRefine((data, ctx) => {
-    if (!data.meetsTargetMarketDetermination && !data.whyCustomerDoesNotMeetTargetMarket) {
-      ctx.addIssue({
-        code: 'custom',
-        message: t('string.required', { ns: 'fields' }),
-        path: ['whyCustomerDoesNotMeetTargetMarket'],
-      });
-    }
-  });
+export const bidPreferenceSchema = z.object({
+  cost: z.string(),
+  customerStatedPriorities: z.string(),
+  customerStatedNeedsAndObjectives: z.string(),
+  customerPersonalCircumstances: z.string(),
+  otherRationaleOrComments: z.string(),
+  meetsTargetMarketDetermination: z.boolean().nullable(),
+  whyCustomerDoesNotMeetTargetMarket: z.string().optional(),
+});
 
 export type BidPreferenceSchemaType = z.infer<typeof bidPreferenceSchema>;

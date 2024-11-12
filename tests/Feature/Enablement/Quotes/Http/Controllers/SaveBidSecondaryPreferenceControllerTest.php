@@ -136,6 +136,29 @@ it('fails if the request has a bad payload', function () {
     expect($application->refresh()->bid)->toBeNull();
 });
 
+it('allows the recommendationReason to not be set', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->owned($actor = $this->resolveActor('user'))
+        ->has(ApplicationQuote::factory()->lenderComparison())
+        ->create();
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.bid-secondary-preference.store', [
+            'application' => $application->guid,
+            'applicationQuote' => $application->applicationQuotes->first()->id,
+        ]),
+        data: [
+            'lender' => LenderSlug::Plenti,
+        ]
+    )
+        ->assertNoContent();
+
+    expect($application->refresh()->bid)->not->toBeNull();
+});
+
 it('sets the secondary bid lender actuals based on selected lender comparison data', function () {
     $application = Application::factory()
         ->withLoan()

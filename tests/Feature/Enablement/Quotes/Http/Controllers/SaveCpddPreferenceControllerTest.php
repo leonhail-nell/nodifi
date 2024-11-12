@@ -40,6 +40,7 @@ it('it creates cpdd preferences', function () {
         data: [
             'lender' => LenderSlug::Plenti,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )
         ->assertNoContent();
@@ -50,6 +51,7 @@ it('it creates cpdd preferences', function () {
     expect($application->refresh()->creditProposalDisclosure)
         ->tmd_client_fit->toBeTrue()
         ->tmd_client_recommendation_reason->toBe('Plenti is the primary recommendation as they offer no early repayment fees.')
+        ->tmd_client_recommendation_reason_other->toBeNull()
         ->lender_id->toBe($lender->id)
         ->lender_name->toBe($lender->name);
 });
@@ -76,6 +78,7 @@ it('it updates cpdd preferences', function () {
         data: [
             'lender' => LenderSlug::Plenti,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )
         ->assertNoContent();
@@ -86,6 +89,7 @@ it('it updates cpdd preferences', function () {
     expect($application->refresh()->creditProposalDisclosure)
         ->tmd_client_fit->toBeTrue()
         ->tmd_client_recommendation_reason->toBe('Plenti is the primary recommendation as they offer no early repayment fees.')
+        ->tmd_client_recommendation_reason_other->toBeNull()
         ->lender_id->toBe($lender->id)
         ->lender_name->toBe($lender->name);
 });
@@ -112,6 +116,7 @@ it('it creates cpdd preferences when the existing cpdd preferences are voided', 
         data: [
             'lender' => LenderSlug::Plenti,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )
         ->assertNoContent();
@@ -122,6 +127,7 @@ it('it creates cpdd preferences when the existing cpdd preferences are voided', 
     expect($application->refresh()->creditProposalDisclosure)
         ->tmd_client_fit->toBeTrue()
         ->tmd_client_recommendation_reason->toBe('Plenti is the primary recommendation as they offer no early repayment fees.')
+        ->tmd_client_recommendation_reason_other->toBeNull()
         ->lender_id->toBe($lender->id)
         ->lender_name->toBe($lender->name);
 });
@@ -147,6 +153,7 @@ it('fails if the user is a BID broker', function () {
         data: [
             'lender' => LenderSlug::Plenti,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )
         ->assertBadRequest()
@@ -181,6 +188,7 @@ it('fails if the application is closed', function () {
         data: [
             'lender' => LenderSlug::Plenti,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )
         ->assertBadRequest()
@@ -244,6 +252,7 @@ it('throws an exception for CPDD preference if the lender is not provided for le
         data: [
             'lender' => null,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     );
 })->throws(RuntimeException::class);
@@ -271,6 +280,7 @@ it('sets the loan actuals based on lender comparison data', function () {
         data: [
             'lender' => LenderSlug::Plenti,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )->assertNoContent();
 
@@ -319,6 +329,7 @@ it('sets the loan actuals based on loan calculator data', function () {
         data: [
             'lender' => LenderSlug::Plenti,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )->assertNoContent();
 
@@ -368,6 +379,7 @@ it('handles a null lender when setting the loan actuals based on loan calculator
         data: [
             'lender' => null,
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )->assertNoContent();
 
@@ -420,6 +432,7 @@ it('handles other lender when setting the loan actuals based on loan calculator 
             'lender' => LenderSlug::Other,
             'otherLenderName' => 'Other Lender',
             'recommendationReason' => 'Plenti is the primary recommendation as they offer no early repayment fees.',
+            'meetsTargetMarketDetermination' => true,
         ]
     )->assertNoContent();
 

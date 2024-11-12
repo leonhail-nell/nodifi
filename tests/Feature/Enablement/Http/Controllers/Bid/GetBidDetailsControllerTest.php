@@ -130,6 +130,9 @@ describe(GetBidDetailsController::class, function () {
                 'otherRationaleOrComments',
                 'meetsTargetMarketDetermination',
                 'whyCustomerDoesNotMeetTargetMarket',
+                'payingReferralFees',
+                'referralFeeMethod',
+                'referralFeeEstimate',
                 'secondaryLenderReason',
                 'documentSentAt',
             ]);

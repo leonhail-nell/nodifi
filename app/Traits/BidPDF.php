@@ -508,7 +508,7 @@ trait BidPDF
         $return_data['Origination Fee'] = '$ '.number_format($origination_fee, 2);
         $return_data['Brokerage Commission Estimate'] = '$ '.number_format($brokerage_commission, 2);
         $return_data['Partner Name'] = $bid->referral_partner_name;
-        $return_data['Referral Fee Estimate'] = '$ '.number_format($bid->referral_fee_estimate, 2);
+        $return_data['Referral Fee Estimate'] = $bid->formatted_referral_fee;
 
         return $return_data;
     }

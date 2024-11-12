@@ -3,7 +3,9 @@
 namespace App\Models\Application;
 
 use App\Enums\ConsumerAsset\CustomerPriority;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Models\Model;
+use App\Nodifi\Money\Money;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,6 +22,7 @@ use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
  * @property-read string $bid_filename
  * @property-read \App\Models\Application\BidLender|null $primary_lender
  * @property-read \App\Models\Application\BidLender|null $alternative_lender
+ * @property-read string $formatted_referral_fee
  */
 class Bid extends Model
 {
@@ -45,8 +48,10 @@ class Bid extends Model
         'customer_priorities_ratings',
         'customer_priorities',
         'other_priorities',
+        'referral_fee_payment',
         'referral_partner_name',
         'referral_fee_estimate',
+        'referral_fee_method',
         'client_found_asset',
         'asset_preference_type',
         'file_url',
@@ -79,8 +84,10 @@ class Bid extends Model
         'client_settlement' => 'string',
         'customer_priorities_ratings' => 'string',
         'other_priorities' => 'string',
+        'referral_fee_payment' => 'boolean',
         'referral_partner_name' => 'string',
         'referral_fee_estimate' => 'decimal:2',
+        'referral_fee_method' => ReferralHubFeeType::class,
         'client_found_asset' => 'integer',
         'asset_preference_type' => 'string',
         'file_url' => 'string',
@@ -195,6 +202,17 @@ class Bid extends Model
     public function isSent(): bool
     {
         return filled($this->document_sent_at);
+    }
+
+    public function formattedReferralFee(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                $this->referral_fee_method === ReferralHubFeeType::FlatFee => Money::make($this->referral_fee_estimate)->toDollars(),
+                $this->referral_fee_method === ReferralHubFeeType::Percentage => $this->referral_fee_estimate.'%',
+                default => Money::make(0)->toDollars(),
+            },
+        );
     }
 
     protected function customerPriorities(): Attribute
