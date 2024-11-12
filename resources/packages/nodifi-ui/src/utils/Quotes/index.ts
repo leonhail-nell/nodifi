@@ -16,7 +16,7 @@ import {
 } from '@/types/enums';
 import { transformCurrencyToStringNumeric } from '@/utils';
 import { maskitoParseNumber } from '@maskito/kit';
-import { format, isValid } from 'date-fns';
+import { format } from 'date-fns';
 
 export const transformRunQuoteResponse = (
   data: CreateQuoteRequest & { results: App.Data.Quotes.ResultData[] }
@@ -65,7 +65,7 @@ export const transformRunQuoteResponse = (
         description: data.description ?? '',
       },
       applicantSituation: {
-        dateOfBirth: data.dateOfBirth && isValid(data.dateOfBirth) ? new Date(data.dateOfBirth) : undefined,
+        dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : undefined,
         employmentType: (data.employmentStatus ?? '') as TypeOfNodifiEnumValuesEmploymentJobStatus,
         residentialStatus: (data.residentialStatus ?? '') as TypeOfNodifiEnumValuesResidentialSituation,
         hasInvestmentProperty: !!data.propertyOwner,
@@ -149,7 +149,7 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
         description: data.description || '',
       },
       applicantSituation: {
-        dateOfBirth: data.dateOfBirth && isValid(data.dateOfBirth) ? new Date(data.dateOfBirth) : undefined,
+        dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : undefined,
         employmentType: data.employmentType,
         residentialStatus: data.residentialStatus,
         hasInvestmentProperty: !!data.propertyOwner,
@@ -220,10 +220,9 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
               maskitoParseNumber(data.loanRequirements.balloon)
             ),
       termRequested: data.loanRequirements.preferredLoanTerm,
-      dateOfBirth:
-        data.applicantSituation.dateOfBirth && isValid(data.applicantSituation.dateOfBirth)
-          ? format(data.applicantSituation.dateOfBirth, DateFormat.YEAR_MONTH_DAY)
-          : undefined,
+      dateOfBirth: data.applicantSituation.dateOfBirth
+        ? format(data.applicantSituation.dateOfBirth, DateFormat.YEAR_MONTH_DAY)
+        : undefined,
       employmentStatus: data.applicantSituation.employmentType,
       residentialStatus: data.applicantSituation.residentialStatus,
       propertyOwner: data.applicantSituation.hasInvestmentProperty ?? false,

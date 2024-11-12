@@ -1,7 +1,7 @@
 import { ApplicantSituationCardProps, KeyValue } from '@/components';
 import { DateFormat } from '@/constants';
 import { Grid } from '@mui/material';
-import { format, isValid } from 'date-fns';
+import { format } from 'date-fns';
 
 export function ApplicantSituationCard({
   dateOfBirth,
@@ -22,7 +22,7 @@ export function ApplicantSituationCard({
       <Grid item md={6} xs={12}>
         <KeyValue
           keyText={'Date of Birth'}
-          valueText={dateOfBirth && isValid(dateOfBirth) ? format(dateOfBirth, DateFormat.DAY_MONTH_YEAR) : '-'}
+          valueText={dateOfBirth ? format(dateOfBirth, DateFormat.DAY_MONTH_YEAR) : '-'}
         />
       </Grid>
       <Grid item md={6} xs={12}>
