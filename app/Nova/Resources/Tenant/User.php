@@ -133,7 +133,7 @@ class User extends Resource
                 }),
 
             Select::make('Default Group', 'default_group_id')
-                ->options($this->resource?->groups->pluck('name', 'id') ?? [])
+                ->options($this->resource?->groups->pluck('name', 'id') ?? collect())
                 ->hideWhenCreating(),
 
             Text::make('MyCRM ID')

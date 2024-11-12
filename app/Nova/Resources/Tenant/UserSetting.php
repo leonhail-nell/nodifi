@@ -7,6 +7,7 @@ namespace App\Nova\Resources\Tenant;
 use App\Models\Application\UserSetting as UserSettingModel;
 use App\Nova\Resource;
 use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\FormData;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
@@ -55,7 +56,23 @@ class UserSetting extends Resource
             Boolean::make('Enabled', 'b2b')->help('User has access to the platform'),
             Boolean::make('Bid', 'bid')->help('Is the user subject to best interest duty?'),
             Boolean::make('Assister', 'assister')->help('User is an assister'),
-            Number::make('Locked Discount Rate', 'locked_rate')->help('Locked discount rate for user'),
+            Boolean::make('Locked Rate', 'locked_rate')->help('Locked rate for user'),
+
+            Number::make('Locked Discount Rate', 'locked_discount')
+                ->hide()
+                ->resolveUsing(fn () => number_format($this->resource?->getAttribute('locked_discount') ?: 0, 2, '.', ''))
+                ->dependsOn(
+                    ['locked_rate'],
+                    function (Number $field, NovaRequest $request, FormData $formData) {
+                        if ($formData->boolean('locked_rate')) {
+                            $field->show()
+                                ->rules(['required'])
+                                ->min(0)->max(2)->step(0.01);
+                        }
+                    }
+                )
+                ->help('Locked discount rate for user'),
+
             Boolean::make('Submit Own Applications', 'can_submit_app_own')->help('Can this user submit their own applications?'),
             Boolean::make('Submit Others Applications', 'can_submit_app_others')->help('Can this user submit others applications?'),
             Boolean::make('Can access own applications', 'can_select_app_owner_own'),
