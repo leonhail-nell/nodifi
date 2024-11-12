@@ -9,10 +9,13 @@ use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Part;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
+
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
@@ -92,7 +95,7 @@ describe(UpdateBusinessController::class, function () {
             });
 
         expect($this->application->refresh()->businesses->first())
-            ->kind_type->toBe(Kinds\Business::company())
+            ->kind_type->toBe(Kinds\Business::trust())
             ->abn_number->toBe('19619419028')
             ->acn_number->toBe('619419028')
             ->business_legal_name->toBe('Bees Pty Ltd')
@@ -127,12 +130,13 @@ describe(UpdateBusinessController::class, function () {
                 'industry',
                 'address.postcode',
                 'address.state',
+                'entityType',
                 'abnRegistrationDate',
                 'gstRegistrationDate'
             );
     });
 
-    it('cannot update the entity type', function () {
+    it('can update the entity type', function () {
         patchJson(
             uri: route('api.v2.applications.forms.businesses.update', [
                 'application' => $this->application->guid,
@@ -150,6 +154,136 @@ describe(UpdateBusinessController::class, function () {
             ->first()
             ->refresh()
             ->kind_type
-        )->toBe(Kinds\Business::company());
+        )->toBe(Kinds\Business::trust());
+    });
+
+    it('removes the linked parts of the business record if entity type has changed', function () {
+        $business1 = $this->application->primaryBusiness();
+
+        $part1 = $this->application->parts()->save(
+            Part::factory()->individualPriority1()->make()
+        );
+
+        $part1->parent()->associate($this->application->loan);
+        $part1->child()->associate($business1);
+        $part1->save();
+
+        $person1 = $this->application->people()->save(
+            Person::factory()->make()
+        );
+
+        $part2 = $this->application->parts()->save(
+            Part::factory()->director()->make()
+        );
+
+        $part2->parent()->associate($business1);
+        $part2->child()->associate($person1);
+        $part2->save();
+
+        expect(Part::where('parent_partable_id', $business1->id)->count())->toBe(1);
+        expect($business1->kind_id, Kinds\Business::company()->value);
+
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $business1->id,
+            ]),
+            data: [
+                'entityType' => Kinds\Business::partnership()->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect(Part::where('parent_partable_id', $business1->id)->count())->toBe(0);
+        expect($business1->kind_id, Kinds\Business::partnership()->value);
+    });
+
+    it('ensures not to delete the unrelated parts of the business', function () {
+        $business1 = $this->application->primaryBusiness();
+        $part1 = $this->application->parts()->save(
+            Part::factory()->individualPriority1()->make()
+        );
+        $part1->parent()->associate($business1);
+        $part1->child()->associate(Person::factory()->create());
+        $part1->save();
+
+        $part2 = $this->application->parts()->save(
+            Part::factory()->director()->make()
+        );
+        $part2->parent()->associate(Business::factory()->create());
+        $part2->child()->associate(Person::factory()->create());
+        $part2->save();
+
+        expect(Part::where('parent_partable_id', $business1->id)->count())->toBe(1);
+        expect($business1->kind_id, Kinds\Business::company()->value);
+
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $business1->id,
+            ]),
+            data: [
+                'entityType' => Kinds\Business::trust()->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect(Part::where('parent_partable_id', $business1->id)->count())->toBe(0);
+        expect($business1->kind_id, Kinds\Business::trust()->value);
+        expect($this->application->parts->first()->id)->toBe($part2->id);
+    });
+
+    it('can update a business without the entity type', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $this->application->businesses->first()->id,
+            ]),
+            data: [
+                'industry' => AnzsicDescription::Beekeeping->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->application->businesses->first()->refresh()->anzsic_code)->toBe(AnzsicDescription::Beekeeping->toCode());
+    });
+
+    it('cannot update the entity type to null', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $this->application->businesses->first()->id,
+            ]),
+            data: [
+                'entityType' => null,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertBadRequest()
+            ->assertValidationFields('entityType');
+
+        expect($this->application->businesses->first()->refresh()->kind_id)->not->toBeNull();
+    });
+
+    it('does not remove all parts when the entity type is not provided', function () {
+        $this->application = Application::factory()
+            ->commercialEntity()
+            ->owned($this->actor)
+            ->create();
+
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $this->application->businesses->first()->id,
+            ]),
+            data: [],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->application->primaryBusiness())->childParts->toHaveCount(3);
     });
 });

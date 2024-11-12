@@ -55,6 +55,9 @@ class UpdateBusinessData extends Data
             ),
             'website' => $request->optional('website'),
             'notes' => $request->optional('businessNotes'),
+            'kind_id' => $request instanceof UpdateBusinessRequest
+                ? $request->optional('entityType')
+                : Optional::create(),
         ]);
     }
 

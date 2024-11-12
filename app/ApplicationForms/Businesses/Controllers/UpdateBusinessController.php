@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Businesses\Controllers;
 
+use App\ApplicationForms\Actions\DeletePartsForBusiness;
 use App\ApplicationForms\Actions\SaveAddressForBusiness;
 use App\ApplicationForms\Actions\SaveBusinessForApplication;
 use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
@@ -13,6 +14,7 @@ use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -30,7 +32,13 @@ class UpdateBusinessController
         Business $business,
         SaveBusinessForApplication $saveBusiness,
         SaveAddressForBusiness $saveAddress,
+        DeletePartsForBusiness $deleteParts,
     ) {
+        $deleteParts(
+            business: $business,
+            kind: KindsBusiness::tryFrom($request->input('entityType')),
+        );
+
         $saveBusiness(
             business: $business,
             application: $application,
