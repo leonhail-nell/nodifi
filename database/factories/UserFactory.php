@@ -152,7 +152,7 @@ class UserFactory extends Factory
 
     public function referralAgreementExecutor()
     {
-        return $this->afterCreating(function (User $user) {
+        return $this->state(['active' => 1])->afterCreating(function (User $user) {
             $user->userSetting()->update([
                 'can_execute_referral_hub_agreement' => 1,
             ]);

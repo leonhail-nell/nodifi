@@ -463,7 +463,8 @@ class User extends Authenticatable implements LodataReadonly
 
     public function canExecuteReferralHubAgreement(): bool
     {
-        return $this->userSetting?->can_execute_referral_hub_agreement ?: false;
+        return ($this->userSetting?->can_execute_referral_hub_agreement ?: false)
+            && ($this->active ?: false);
     }
 
     public function isTwoFactorEnabled(): bool

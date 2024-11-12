@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Platform;
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
+use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\Group;
@@ -175,6 +176,20 @@ it('correctly returns whether a user has Afx access', function (
     'Group with Nodifi access' => [fn () => Group::factory()->create(['platform' => Platform::Nodifi]), false],
     'Group with Afx access' => [fn () => Group::factory()->create(['platform' => Platform::Afx]), true],
 ]);
+
+it('can be retrieved from an application after being made inactive', function () {
+    $user = User::factory()->inactive()->create();
+
+    $application = Application::factory()->owned($user)->create();
+
+    expect($application->refresh()->owner->id)->toBe($user->id);
+});
+
+it('can be retrieved when inactive', function () {
+    $user = User::factory()->inactive()->create();
+
+    expect(User::find($user->id)?->id)->toBe($user->id);
+});
 
 dataset('usernameDataProvider', function () {
     yield 'All null' => [null, null, null, 'michael.scott'];

@@ -26,7 +26,7 @@ beforeEach(function () {
             'automatically_create_default_agreement' => true,
         ]);
 
-    $this->user = User::factory()->groupAppManager()->withDefaultGroup([
+    $this->user = User::factory()->active()->groupAppManager()->withDefaultGroup([
         'abn' => '55660252451',
         'name' => 'One Ledger Finance Pty Ltd',
         'phone' => '0888888888',

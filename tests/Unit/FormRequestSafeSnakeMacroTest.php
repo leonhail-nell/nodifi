@@ -31,7 +31,6 @@ it('can turn different form request keys into snake case', function () {
     ));
 
     expect($formRequest->safeSnake())
-        ->ray()
         ->toBe([
             'camel_case' => 'value',
             'snake_case' => 'value',
@@ -57,7 +56,6 @@ it('will snake case the keys in the value if it is an array', function () {
     ));
 
     expect($formRequest->safeSnake())
-        ->ray()
         ->toBe(
             [
                 'array' => [

@@ -67,15 +67,39 @@ it('can find all referral agreement executor email addresses', function () {
         ->first()->name->toBe($executor->name);
 });
 
-it('can find all the referral agreement executors', function () {
+it('can find all the active referral agreement executors', function () {
+    $group = Group::factory()->create();
+
+    $executors = User::factory(3)->referralAgreementExecutor()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    $group->users()->saveMany([
+        ...$executors,
+        ...User::factory(3)->create([
+            'default_group_id' => $group->id,
+        ]),
+    ]);
+
+    expect($group->referralAgreementExecutors())
+        ->toHaveCount(3)
+        ->first()->id->toBe($executors->first()->id);
+});
+
+it('will ignore non-active referral agreement executors', function () {
     $group = Group::factory()->create();
 
     $executor = User::factory()->referralAgreementExecutor()->create([
         'default_group_id' => $group->id,
     ]);
 
+    $invalidExecutor = User::factory()->referralAgreementExecutor()->inactive()->create([
+        'default_group_id' => $group->id,
+    ]);
+
     $group->users()->saveMany([
         $executor,
+        $invalidExecutor,
         ...User::factory(3)->create([
             'default_group_id' => $group->id,
         ]),
@@ -134,7 +158,6 @@ it('can find all agreements the group has engaged in.', function () {
     $group = Group::factory()->create();
 
     $executor = User::factory()
-        ->active()
         ->referralAgreementExecutor()
         ->create([
             'default_group_id' => $group->id,
