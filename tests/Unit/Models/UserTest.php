@@ -191,6 +191,39 @@ it('can be retrieved when inactive', function () {
     expect(User::find($user->id)?->id)->toBe($user->id);
 });
 
+it('can update top six lenders', function (): void {
+    $user = User::factory()->create([
+        'top_six_lenders' => [
+            'ANZ',
+            'Latitude',
+            'Metro',
+            'Morris',
+            'Now Finance',
+            'Plenti',
+        ],
+    ]);
+
+    $user->update([
+        'top_six_lenders' => [
+            'Latitude',
+            'ANZ',
+            'Metro',
+            'Now Finance',
+            'Morris',
+            'Plenti',
+        ],
+    ]);
+
+    expect($user->top_six_lenders)->toBe([
+        'Latitude',
+        'ANZ',
+        'Metro',
+        'Now Finance',
+        'Morris',
+        'Plenti',
+    ]);
+});
+
 dataset('usernameDataProvider', function () {
     yield 'All null' => [null, null, null, 'michael.scott'];
 

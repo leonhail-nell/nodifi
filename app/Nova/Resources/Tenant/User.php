@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Models\Application\Group;
+use App\Models\Application\Lender;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Resource;
 use App\User as UserModel;
@@ -23,7 +24,10 @@ use Laravel\Nova\Fields\Password;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
+use Laravel\Nova\Http\Requests\CreateResourceRequest;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Laravel\Nova\Http\Requests\UpdateResourceRequest;
+use Laravel\Nova\Panel;
 
 class User extends Resource
 {
@@ -153,6 +157,17 @@ class User extends Resource
 
             HasOne::make('User Setting'),
 
+            Panel::make('Top Six Lenders', collect(range(0, 5))
+                ->map(function (int $index) {
+                    return Text::make(name: sprintf('Lender %d', $index + 1), resolveCallback: $this->getTopLenderByIndex($index))
+                        ->hideFromIndex()
+                        ->suggestions(Lender::pluck('name')->all())
+                        ->displayUsing($this->getTopLenderByIndex($index))
+                        ->fillUsing($this->storeTopLenderByIndex($index));
+                })
+                ->all(),
+            ),
+
             DateTime::make('Created At')
                 ->readonly()
                 ->onlyOnDetail()
@@ -197,5 +212,21 @@ class User extends Resource
         return [
             new DisableTwoFactor(),
         ];
+    }
+
+    private function getTopLenderByIndex($index): callable
+    {
+        return function (?string $value, UserModel $user, string $attribute) use ($index) {
+            return $user->top_six_lenders[$index] ?? null;
+        };
+    }
+
+    private function storeTopLenderByIndex(int $index): callable
+    {
+        return function (CreateResourceRequest|UpdateResourceRequest $request, UserModel $user, string $attribute, string $requestAttribute) use ($index) {
+            $user->top_six_lenders = collect($user->top_six_lenders)
+                ->put($index, $request->request->get($attribute) ?: '')
+                ->all();
+        };
     }
 }

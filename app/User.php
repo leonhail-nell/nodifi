@@ -76,6 +76,7 @@ class User extends Authenticatable implements LodataReadonly
     public static $excludeFromSchemaAttributes = [
         'password',
         'remember_token',
+        'top_six_lenders',
     ];
 
     // base `route`
@@ -87,7 +88,7 @@ class User extends Authenticatable implements LodataReadonly
      * @var array
      */
     protected $fillable = [
-        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state', 'two_factor_confirmed', 'phone', 'mycrm_id',
+        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state', 'two_factor_confirmed', 'phone', 'mycrm_id', 'top_six_lenders',
     ];
 
     /**
@@ -119,6 +120,7 @@ class User extends Authenticatable implements LodataReadonly
         'remember_token' => 'string',
         'default_group_id' => 'string',
         'mycrm_id' => 'string',
+        'top_six_lenders' => 'array',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
