@@ -91,18 +91,20 @@ export const AbnLookupDrawerTable = ({
                         <Typography>{result.abn}</Typography>
                       </TableCell>
                       <TableCell sx={{ paddingLeft: 0 }}>
-                        <Chip
-                          size="small"
-                          sx={(theme) => ({
-                            backgroundColor:
-                              result.status === 'Cancelled'
-                                ? theme.palette.error.lighter
-                                : theme.palette.primary.lighter,
-                            color:
-                              result.status === 'Cancelled' ? theme.palette.error.main : theme.palette.primary.main,
-                          })}
-                          label={result.status}
-                        />
+                        {result.status && (
+                          <Chip
+                            size="small"
+                            sx={(theme) => ({
+                              backgroundColor:
+                                result.status === 'Cancelled'
+                                  ? theme.palette.error.lighter
+                                  : theme.palette.primary.lighter,
+                              color:
+                                result.status === 'Cancelled' ? theme.palette.error.main : theme.palette.primary.main,
+                            })}
+                            label={result.status}
+                          />
+                        )}
                       </TableCell>
                       <TableCell>{result.name}</TableCell>
                       <TableCell>{result.type}</TableCell>

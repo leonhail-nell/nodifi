@@ -8,98 +8,147 @@ import {
 } from '@/components';
 import { AbnDefaultRowPage, DefaultAbnLookupFilter, Modal } from '@/constants';
 import { useAbnNameSearch, useAbnSearch, useDebounce, useModal } from '@/hooks';
-import { ParseNameSearchResultsInterface, parseAbnNameSearchResults } from '@/utils';
+import { ParseNameSearchResultsInterface, isValidABN, parseAbrResults } from '@/utils';
 import { LoadingButton } from '@mui/lab';
 import { Stack, Typography } from '@mui/material';
 import { ReactElement, useCallback, useMemo, useState } from 'react';
 
-export const AbnLookup = ({
-  onSelect,
-}: {
+type AbnLookupProps = {
   onSelect?: (data: ParseNameSearchResultsInterface) => ParseNameSearchResultsInterface;
-}): ReactElement => {
-  const [searchField, setSearchField] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selected, setSelectedAbn] = useState<ParseNameSearchResultsInterface>();
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(AbnDefaultRowPage);
+};
+
+interface SearchState {
+  field: string;
+  term: string;
+  abnTerm?: string;
+  isSearching: boolean;
+}
+
+interface PaginationState {
+  page: number;
+  rowsPerPage: number;
+}
+
+export const AbnLookup = ({ onSelect }: AbnLookupProps): ReactElement => {
+  const [searchState, setSearchState] = useState<SearchState>({
+    field: '',
+    term: '',
+    abnTerm: undefined,
+    isSearching: false,
+  });
+
+  const [pagination, setPagination] = useState<PaginationState>({
+    page: 0,
+    rowsPerPage: AbnDefaultRowPage,
+  });
+
   const [filters, setFilters] = useState<FilterType>(DefaultAbnLookupFilter);
+  const [selected, setSelected] = useState<ParseNameSearchResultsInterface>();
+
   const debouncedFilters = useDebounce(filters, 600);
+  const [openBusinessDetails] = useModal(Modal.ABNLookupBusinessDetails);
+
   const { data: paginatedResponse, isFetching: nameResultsIsFetching } = useAbnNameSearch(
-    page,
-    rowsPerPage,
-    searchTerm,
+    pagination.page,
+    pagination.rowsPerPage,
+    searchState.term,
     debouncedFilters
   );
-  const { data: businessEntity } = useAbnSearch(selected?.abn);
-  const [open] = useModal(Modal.ABNLookupBusinessDetails);
+
+  const { data: businessEntity, isFetching: businessEntityFetching } = useAbnSearch(searchState.abnTerm);
 
   const businessEntityDetails = useMemo(() => businessEntity?.find(Boolean), [businessEntity]);
 
-  const parsedNameResults = useMemo(
-    (): ParseNameSearchResultsInterface[] | undefined => parseAbnNameSearchResults(paginatedResponse?.data),
-    [paginatedResponse?.data]
+  const abnSearchResponse = useMemo(
+    () => (isValidABN(searchState.field) ? businessEntity : paginatedResponse?.data),
+    [searchState.field, businessEntity, paginatedResponse]
+  );
+
+  const parsedResults = useMemo(() => parseAbrResults(abnSearchResponse), [abnSearchResponse]);
+
+  const totalResults = useMemo(
+    () => (isValidABN(searchState.field) ? businessEntity?.length ?? 0 : paginatedResponse?.meta?.total ?? 0),
+    [searchState.field, businessEntity, paginatedResponse]
   );
 
   const handleSelectTableRow = useCallback(
     (value: string) => {
-      const selected = parsedNameResults?.find((result) => result.abn === value);
-      setSelectedAbn(selected);
+      const selectedResult = parsedResults?.find((result) => result.abn === value);
 
-      if (selected) {
-        onSelect?.(selected);
-      }
-      open();
+      if (!selectedResult) return;
+
+      setSelected(selectedResult);
+      setSearchState((prev) => ({ ...prev, abnTerm: selectedResult.abn }));
+      onSelect?.(selectedResult);
+      openBusinessDetails();
     },
-    [parsedNameResults, open, onSelect]
+    [parsedResults, openBusinessDetails, onSelect]
+  );
+
+  const handleSearch = useCallback(() => {
+    const isAbnNumber = isValidABN(searchState.field);
+
+    setSearchState((prev) => ({
+      ...prev,
+      term: isAbnNumber ? '' : prev.field,
+      abnTerm: isAbnNumber ? prev.field : undefined,
+      isSearching: true,
+    }));
+
+    setPagination((prev) => ({ ...prev, page: 0 }));
+  }, [searchState.field]);
+
+  const handlePagination = useCallback((page: number) => {
+    setPagination((prev) => ({ ...prev, page }));
+  }, []);
+
+  const handleRowsPerPage = useCallback((rowsPerPage: number) => {
+    setPagination((prev) => ({ ...prev, rowsPerPage }));
+  }, []);
+
+  const handleFiltersChange = useCallback((newFilters: FilterType) => {
+    setFilters(newFilters);
+  }, []);
+
+  const handleSearchFieldChange = useCallback((value: string) => {
+    setSearchState((prev) => ({ ...prev, field: value }));
+  }, []);
+
+  const renderSearchAdornment = () => (
+    <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
+      <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
+        <Typography variant="small" noWrap>
+          {totalResults} {totalResults === 1 ? 'Result' : 'Results'}
+        </Typography>
+        <AbnLookupFilters filters={filters} onChange={handleFiltersChange} />
+      </Stack>
+      <LoadingButton
+        data-testid={'search-abn-button'}
+        variant={'light'}
+        onClick={handleSearch}
+        loading={nameResultsIsFetching || businessEntityFetching}
+      >
+        Search
+      </LoadingButton>
+    </Stack>
   );
 
   return (
     <Stack direction={'column'}>
       <Stack direction="column" justifyContent={'space-between'} useFlexGap flexWrap="wrap">
         <SearchField
-          onSearch={(value) => setSearchField(value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              setSearchTerm(searchField);
-              setPage(0);
-            }
-          }}
-          endInputAdornment={
-            <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
-              <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
-                <Typography variant="small" noWrap>
-                  {paginatedResponse?.meta?.total ?? 0} {paginatedResponse?.meta?.total === 1 ? 'Result' : 'Results'}
-                </Typography>
-                <AbnLookupFilters
-                  filters={filters}
-                  onChange={(data) => {
-                    setFilters(data);
-                  }}
-                />
-              </Stack>
-              <LoadingButton
-                data-testid={'search-abn-button'}
-                variant={'light'}
-                onClick={() => {
-                  setSearchTerm(searchField);
-                  setPage(0);
-                }}
-                loading={nameResultsIsFetching}
-              >
-                Search
-              </LoadingButton>
-            </Stack>
-          }
+          onSearch={handleSearchFieldChange}
+          onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+          endInputAdornment={renderSearchAdornment()}
         />
-        {searchTerm ? (
+        {searchState.isSearching ? (
           <AbnLookupTable
-            page={page}
-            total={paginatedResponse?.meta?.total ?? 0}
-            rowsPerPage={rowsPerPage}
-            onPageChange={(page) => setPage(page)}
-            onRowsPerPageChange={(rowsPerPage) => setRowsPerPage(rowsPerPage)}
-            nameResults={parsedNameResults ?? []}
+            page={pagination.page}
+            total={totalResults}
+            rowsPerPage={pagination.rowsPerPage}
+            onPageChange={handlePagination}
+            onRowsPerPageChange={handleRowsPerPage}
+            nameResults={parsedResults ?? []}
             selected={selected?.id}
             onSelect={handleSelectTableRow}
             isLoading={nameResultsIsFetching}

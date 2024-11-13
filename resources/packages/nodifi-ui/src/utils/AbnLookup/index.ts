@@ -5,20 +5,19 @@ import {
   AbnTabItem,
 } from '@/constants';
 import { BusinessEntityData, TypeOfAbnBusinessDetailsKeyName, TypeofAbnTabItem } from '@/types';
-import { type TypeOfEnumsAbrEntityStatus, type TypeOfEnumsAuState } from '@/types/enums';
 import { formatAbnAcn } from '@/utils';
 import { format } from 'date-fns';
 import { isEmpty } from 'lodash';
 
-export * from './parseAbnNameSearchResults';
+export * from './parseAbrResults';
 
 export interface ParseNameSearchResultsInterface {
   id: string;
   name: string;
   abn: string;
   type: string;
-  status: TypeOfEnumsAbrEntityStatus;
-  state: TypeOfEnumsAuState;
+  status: string;
+  state: string;
   postcode: string;
 }
 
