@@ -163,3 +163,21 @@ it('will not store the pdf path if upload is failed', function () {
 
     Storage::directoryMissing('equifax/apply');
 });
+
+it('will set the status to complete if file already exist', function () {
+    Storage::fake();
+    Saloon::fake([
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-previous-enquiry-response'),
+    ]);
+
+    $equifaxReport = EquifaxReport::factory()->create([
+        'equifax_id' => '240326-DB35B-77291',
+        'status' => Status::Running,
+    ]);
+
+    Storage::put('equifax/apply/240326-DB35B-77291.pdf', '');
+    SubmitPreviousEnquiry::dispatch($equifaxReport);
+    Storage::assertExists('equifax/apply/240326-DB35B-77291.pdf');
+
+    expect($equifaxReport->fresh()->status)->toBe(Status::Complete);
+});

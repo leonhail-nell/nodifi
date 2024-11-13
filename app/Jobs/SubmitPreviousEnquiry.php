@@ -63,6 +63,10 @@ class SubmitPreviousEnquiry implements ShouldQueue
 
     public function ensureFilePathExists($fileContents): ?string
     {
+        if (Storage::exists($filePath = "equifax/apply/{$this->equifaxReport->equifax_id}.pdf")) {
+            return $filePath;
+        }
+
         if (empty($fileContents)) {
             return null;
         }
@@ -71,10 +75,8 @@ class SubmitPreviousEnquiry implements ShouldQueue
             Storage::makeDirectory('equifax/apply');
         }
 
-        if (Storage::fileMissing($filePath = "equifax/apply/{$this->equifaxReport->equifax_id}.pdf")) {
-            if (Storage::put($filePath, $fileContents, ['ContentType' => 'application/pdf']) === true) {
-                return $filePath;
-            }
+        if (Storage::put($filePath, $fileContents, ['ContentType' => 'application/pdf']) === true) {
+            return $filePath;
         }
 
         return null;
