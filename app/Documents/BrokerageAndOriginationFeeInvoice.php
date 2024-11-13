@@ -15,14 +15,15 @@ use App\Models\Application\Lender;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Nodifi\Money\Money;
 use Brick\Math\RoundingMode;
 use DateTimeInterface;
-use Illuminate\Support\Facades\Storage;
 
 class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
 {
     use DefaultPdfGenerator;
+    use GeneratesPdfUrl;
 
     private Person|Business|null $primaryApplicant;
 
@@ -60,7 +61,7 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
     {
         return [
             'isDraft' => $this->isDraft,
-            'logoPath' => $this->application->group->settings->theme->logoPath ? Storage::path($this->application->group->settings->theme->logoPath) : resource_path('/img/logos/lmgaf.png'),
+            'logoPath' => $this->application->group->settings->theme->logoPath ? self::fileUrl($this->application->group->settings->theme->logoPath) : resource_path('/img/logos/lmgaf.png'),
             'invoiceToName' => $this->invoiceToName(),
             'invoiceToAddress' => $this->invoiceToAddress(),
             'invoiceToAbn' => $this->invoiceToAbn(),
