@@ -56,7 +56,6 @@ export const AmortisationCalculatorProduct = ({
                           onChange(data?.slug ?? null);
                           onLenderChange?.(data?.slug ?? '');
                         }}
-                        autoSelect={false}
                         getOptionLabel={(option) => option.name}
                         value={lenders?.find((lender) => String(lender.slug) === value) ?? null}
                         isOptionEqualToValue={(option, value) => option.slug === value?.slug}

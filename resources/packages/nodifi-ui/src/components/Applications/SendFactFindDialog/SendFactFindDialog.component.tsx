@@ -176,7 +176,6 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
                   getOptionDisabled={(option) => !option.email}
                   filterSelectedOptions
                   openOnFocus={false}
-                  autoSelect={false}
                 />
               )}
             />

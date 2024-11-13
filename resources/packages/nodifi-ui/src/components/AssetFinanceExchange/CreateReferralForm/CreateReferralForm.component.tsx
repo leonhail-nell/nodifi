@@ -88,7 +88,6 @@ export const CreateReferralForm = () => {
                     getOptionLabel={(option) => option.label}
                     isOptionEqualToValue={(option, value) => option.value === value.value}
                     value={loanPurposeOptions.find((loan) => loan.value === value) ?? null}
-                    autoSelect={false}
                     onChange={(_, selected) => {
                       onChange(selected?.value);
 

@@ -115,7 +115,6 @@ export const EditBidSecondaryLenderDrawer = () => {
                       onChange={(_, data) => {
                         onChange(data?.id?.toString() ?? null);
                       }}
-                      autoSelect={false}
                       getOptionLabel={(option) => option.name}
                       value={lenders?.find((lender) => String(lender.id) === value) ?? null}
                       isOptionEqualToValue={(option, value) => option.id === value?.id}
@@ -142,7 +141,6 @@ export const EditBidSecondaryLenderDrawer = () => {
                       onChange={(_, data) => {
                         onChange(data?.value ?? null);
                       }}
-                      autoSelect={false}
                       value={termOptions.find((o) => o.value === value) ?? null}
                       isOptionEqualToValue={(option, value) => option.value === value?.value}
                       options={termOptions}
@@ -213,7 +211,6 @@ export const EditBidSecondaryLenderDrawer = () => {
                         onChange={(_, data) => {
                           onChange(data?.value ?? null);
                         }}
-                        autoSelect={false}
                         value={PaymentTermOptions?.find((option) => option.value === value) ?? null}
                         isOptionEqualToValue={(option, value) => option.value === value?.value}
                         options={PaymentTermOptions}

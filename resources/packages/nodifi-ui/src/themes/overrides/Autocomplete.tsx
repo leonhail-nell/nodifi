@@ -50,7 +50,6 @@ export const Autocomplete = (theme: Theme) => {
       defaultProps: {
         popupIcon: <ExpandMore sx={{ width: theme.spacing(3) }} />,
         autoHighlight: true,
-        autoSelect: true,
         openOnFocus: true,
       },
     },

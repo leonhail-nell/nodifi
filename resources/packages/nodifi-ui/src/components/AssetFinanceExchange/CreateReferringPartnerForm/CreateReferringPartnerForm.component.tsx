@@ -42,7 +42,6 @@ export const CreateReferringPartnerForm = ({
                   getOptionLabel={(option) => option.name}
                   isOptionEqualToValue={(option, value) => option.id === value.id}
                   value={groupListData.find((hub) => hub.id === value) ?? null}
-                  autoSelect={false}
                   onChange={(_, selected) => {
                     onChange(selected?.id);
                     setValue('createReferringPartnerForm.referredById', '');
@@ -71,7 +70,6 @@ export const CreateReferringPartnerForm = ({
                   getOptionLabel={(option) => `${option.name} - ${option.email}`}
                   isOptionEqualToValue={(option, value) => option.id === value.id}
                   value={referrersList.find((referrer) => referrer.id === value) ?? null}
-                  autoSelect={false}
                   onChange={(_, selected) => onChange(selected?.id)}
                   {...field}
                   renderInput={(params) => <TextField {...params} inputRef={ref} error={error} />}
