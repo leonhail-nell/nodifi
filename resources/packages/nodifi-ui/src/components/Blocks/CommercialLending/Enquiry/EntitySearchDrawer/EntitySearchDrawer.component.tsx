@@ -5,7 +5,7 @@ import { useNotifications } from '@/providers';
 import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 
-export const EntitySearchDrawer = () => {
+export const EntitySearchDrawer = ({ onSuccess }: { onSuccess?: () => void }) => {
   const { application } = useParams();
   const { addNotification } = useNotifications();
   const { data: existingEntities } = useCommercialEntities(application);
@@ -26,22 +26,28 @@ export const EntitySearchDrawer = () => {
           id: selectedEntity.id,
           application,
         },
-        { onSuccess: () => close() }
+        {
+          onSuccess: () => {
+            close();
+            onSuccess?.();
+          },
+        }
       );
     },
-    [addNotification, application, changePrimaryEntity, close]
+    [addNotification, application, changePrimaryEntity, close, onSuccess]
   );
 
   return (
     <BaseDrawer
       data-testid={'entity-search-drawer'}
       open={isOpen}
-      title={'Select Existing Entity'}
+      title={'Change Primary Entity'}
       onClose={() => close()}
       primaryAction={{
         text: 'Cancel',
         buttonProps: {
           variant: 'light',
+          loading: changePrimaryEntity.isLoading,
         },
         onClick: () => close(),
       }}

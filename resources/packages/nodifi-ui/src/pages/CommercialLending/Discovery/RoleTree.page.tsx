@@ -1,8 +1,10 @@
-import { DeleteDialog, EditSpvDialog, PageLoader, RoleTree as RoleTreeBlock } from '@/components';
-import { useDeleteNode, useNode } from '@/hooks';
+import { DeleteDialog, EditSpvDialog, EntitySearchDrawer, PageLoader, RoleTree as RoleTreeBlock } from '@/components';
+import { Modal } from '@/constants';
+import { useDeleteNode, useModal, useNode } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { NodifiEnumKindsPart } from '@/types/enums';
-import { Box, Stack, Typography } from '@mui/material';
+import { Shuffle } from '@mui/icons-material';
+import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
@@ -17,8 +19,9 @@ export const RoleTree = ({ allowDeleteNode = true }: RoleTreeProps) => {
   const notifications = useNotifications();
   const deleteNode = useDeleteNode();
   const navigate = useNavigate();
+  const [open] = useModal(Modal.ExistingEntitiesDrawer);
 
-  const [open, setOpen] = useState(false);
+  const [openEditSpvDialog, setOpenEditSpvDialog] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
 
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
@@ -58,8 +61,8 @@ export const RoleTree = ({ allowDeleteNode = true }: RoleTreeProps) => {
       <EditSpvDialog
         title={'Edit Purpose'}
         purpose={data?.meta.purpose}
-        open={open}
-        onClose={() => setOpen(false)}
+        open={openEditSpvDialog}
+        onClose={() => setOpenEditSpvDialog(false)}
         onDelete={allowDeleteNode ? () => setOpenDeleteDialog(true) : undefined}
       />
       <DeleteDialog
@@ -71,14 +74,23 @@ export const RoleTree = ({ allowDeleteNode = true }: RoleTreeProps) => {
         onCancel={() => setOpenDeleteDialog(false)}
       />
 
-      <Stack textAlign={'center'} mt={5}>
+      <EntitySearchDrawer onSuccess={() => navigate('../../')} />
+
+      <Stack direction={'row'} spacing={1} justifyContent={'center'} alignItems={'center'} mt={5}>
         <Typography
           variant="h6"
-          onClick={() => (isSpv ? setOpen(true) : undefined)}
+          onClick={() => (isSpv ? setOpenEditSpvDialog(true) : undefined)}
           sx={{ cursor: isSpv ? 'pointer' : 'inherit' }}
         >
           {title}
         </Typography>
+        {data?.kind.id === NodifiEnumKindsPart.Applicant && (
+          <Tooltip title={'Change Primary Entity'} placement={'top'}>
+            <IconButton color={'primary'} onClick={() => open()}>
+              <Shuffle fontSize={'small'} />
+            </IconButton>
+          </Tooltip>
+        )}
       </Stack>
 
       <Box

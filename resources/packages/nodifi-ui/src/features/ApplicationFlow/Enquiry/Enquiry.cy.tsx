@@ -148,7 +148,7 @@ describe('Enquiry', () => {
 
       cy.get('[data-testid="page-borrower-button-change"]').should('exist').contains('Change').click();
 
-      cy.get('[data-testid="entity-search-drawer"]').should('exist').contains('Select Existing Entity');
+      cy.get('[data-testid="entity-search-drawer"]').should('exist').contains('Change Primary Entity');
       cy.get('[data-testid="entity-search-drawer"]').find('button').contains('Cancel').click();
 
       cy.get('[data-testid="entity-search-drawer"]').should('not.exist');
