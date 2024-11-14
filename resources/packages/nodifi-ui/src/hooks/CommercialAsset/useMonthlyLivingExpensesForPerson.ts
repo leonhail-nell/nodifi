@@ -1,5 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { MonthlyLivingExpensesOldFormSchemaType } from '@/schemas';
+import { QueryKeys } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
 const transformLivingExpensesResponse = (
@@ -25,12 +26,12 @@ export const useMonthlyLivingExpensesForPerson = (application?: string, person?:
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['applications', application, 'forms', 'people', person, 'expenses', 'living'],
+    queryKey: QueryKeys.applications.forms.people.expensesLiving(application ?? '', person ?? ''),
     queryFn: () =>
       client.get<App.ApplicationForms.Expenses.Data.Responses.LivingExpenseData>(
         `applications/${application}/forms/people/${person}/expenses/living`
       ),
     select: transformLivingExpensesResponse,
-    enabled: !!application,
+    enabled: !!application && !!person,
   });
 };

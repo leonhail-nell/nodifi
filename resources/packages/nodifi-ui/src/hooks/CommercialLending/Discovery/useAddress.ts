@@ -1,5 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { EditAddressDrawerSchemaType } from '@/schemas';
+import { QueryKeys } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (
@@ -48,7 +49,7 @@ export const useAddress = (application?: string, occupancy?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['applications', application, 'forms', 'people', 'addresses', occupancy],
+    queryKey: QueryKeys.applications.forms.people.address(application ?? '', occupancy ?? ''),
     queryFn: (): Promise<App.ApplicationForms.People.Data.Responses.OccupancyData> =>
       client.get(`applications/${application}/forms/people/addresses/${occupancy}`),
     enabled: !!application && !!occupancy,

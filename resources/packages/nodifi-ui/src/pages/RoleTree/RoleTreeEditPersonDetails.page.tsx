@@ -92,6 +92,13 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   } = methods;
 
   const handleDeleteAddress = (occupancy?: string) => {
+    if (!application || !node.data?.entity.id || !occupancy) {
+      return addNotification({
+        title: 'Application, person ID or address ID is missing',
+        severity: 'error',
+      });
+    }
+
     deleteAddress.mutate(
       {
         application,
@@ -123,6 +130,13 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   const handleUpdate = () => {
     if (!isDirty) {
       return;
+    }
+
+    if (!application || !node.data?.entity.id) {
+      return addNotification({
+        title: 'Application or person ID is missing',
+        severity: 'error',
+      });
     }
 
     handleSubmit(

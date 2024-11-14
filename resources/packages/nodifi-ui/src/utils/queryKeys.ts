@@ -1,0 +1,31 @@
+export const QueryKeys = {
+  applications: {
+    index: ['applications'] as const,
+    show: (application: string) => ['applications', application] as const,
+    details: (application: string) => [...QueryKeys.applications.show(application), 'details'] as const,
+    forms: {
+      people: {
+        all: (application: string) => [...QueryKeys.applications.show(application), 'forms', 'people'] as const,
+        index: (application: string) => [...QueryKeys.applications.forms.people.all(application)] as const,
+        applicants: (application: string) =>
+          [...QueryKeys.applications.forms.people.all(application), 'applicants'] as const,
+        orphanedPeople: (application: string) =>
+          [...QueryKeys.applications.forms.people.all(application), 'orphaned-people'] as const,
+        address: (application: string, occupancy: string) =>
+          [...QueryKeys.applications.forms.people.all(application), 'address', occupancy] as const,
+        show: (application: string, person: string) =>
+          [...QueryKeys.applications.forms.people.all(application), person] as const,
+        copyableAddresses: (application: string, person: string) =>
+          [...QueryKeys.applications.forms.people.show(application, person), 'copyable-address'] as const,
+        copyableAddressHistories: (application: string, person: string) =>
+          [...QueryKeys.applications.forms.people.show(application, person), 'copyable-address-histories'] as const,
+        addressesIndex: (application: string, person: string) =>
+          [...QueryKeys.applications.forms.people.show(application, person), 'addresses'] as const,
+        expensesAccommodation: (application: string, person: string) =>
+          [...QueryKeys.applications.forms.people.show(application, person), 'expenses', 'accommodation'] as const,
+        expensesLiving: (application: string, person: string) =>
+          [...QueryKeys.applications.forms.people.show(application, person), 'expenses', 'living'] as const,
+      },
+    },
+  },
+};

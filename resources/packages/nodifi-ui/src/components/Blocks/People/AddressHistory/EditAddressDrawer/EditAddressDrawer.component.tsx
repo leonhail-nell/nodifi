@@ -1,6 +1,7 @@
 import { AddressField, BaseDrawer, CurrencyField, FieldWrapper } from '@/components';
 import { DateFormat, Modal, PeopleFrequencyOptions } from '@/constants';
 import { useAddAddress, useAddress, useModal, useUpdateAddress } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { EditAddressDrawerSchemaType, editAddressDrawerSchema } from '@/schemas';
 import {
   NodifiEnumValuesFinancialInstitution,
@@ -34,6 +35,7 @@ export const EditAddressDrawer = ({
   const updateAddressMutation = useUpdateAddress();
   const addAddressMutation = useAddAddress();
   const address = useAddress(application, addressId);
+  const { addNotification } = useNotifications();
 
   const methods = useForm<EditAddressDrawerSchemaType>({
     resolver: zodResolver(editAddressDrawerSchema),
@@ -117,6 +119,13 @@ export const EditAddressDrawer = ({
   }, [close, reset]);
 
   const handleAddAddress = useCallback(() => {
+    if (!application || !personId) {
+      return addNotification({
+        title: 'Application or person ID is missing',
+        severity: 'error',
+      });
+    }
+
     handleSubmit((data) =>
       addAddressMutation.mutate(
         {
@@ -129,9 +138,16 @@ export const EditAddressDrawer = ({
         }
       )
     )();
-  }, [handleSubmit, addAddressMutation, application, personId, handleSuccessfulMutation]);
+  }, [application, personId, handleSubmit, addNotification, addAddressMutation, handleSuccessfulMutation]);
 
   const handleUpdateAddress = useCallback(() => {
+    if (!application || !personId || !addressId) {
+      return addNotification({
+        title: 'Application, person ID or address ID is missing',
+        severity: 'error',
+      });
+    }
+
     handleSubmit((data) =>
       updateAddressMutation.mutate(
         {
@@ -145,7 +161,15 @@ export const EditAddressDrawer = ({
         }
       )
     )();
-  }, [handleSubmit, updateAddressMutation, application, personId, addressId, handleSuccessfulMutation]);
+  }, [
+    application,
+    personId,
+    addressId,
+    handleSubmit,
+    addNotification,
+    updateAddressMutation,
+    handleSuccessfulMutation,
+  ]);
 
   const handleSave = useCallback(() => {
     if (addAddress) {

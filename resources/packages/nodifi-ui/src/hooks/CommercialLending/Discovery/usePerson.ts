@@ -1,6 +1,7 @@
 import { useHttpClientContext } from '@/providers';
 import { EditPersonDetailsSchemaType } from '@/schemas';
 import { NodifiEnumValuesCreditStatus, NodifiEnumValuesMaritalStatus } from '@/types/enums';
+import { QueryKeys } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (
@@ -88,8 +89,12 @@ const transformResponse = (
 export const usePerson = (application?: string, person?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
+  if (!application || !person) {
+    throw new Error('Application and person are required');
+  }
+
   return useQuery({
-    queryKey: ['applications', application, 'forms', 'people', person],
+    queryKey: QueryKeys.applications.forms.people.show(application, person),
     queryFn: (): Promise<App.ApplicationForms.People.Data.Responses.PersonData> =>
       client.get(`applications/${application}/forms/people/${person}`),
     enabled: !!application && !!person,

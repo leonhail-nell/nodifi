@@ -1,5 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { EditAddressDrawerSchemaType } from '@/schemas';
+import { QueryKeys } from '@/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useAddAddress = () => {
@@ -12,14 +13,13 @@ export const useAddAddress = () => {
       people,
       data,
     }: {
-      application?: string;
-      people?: string;
-      occupancy?: string;
+      application: string;
+      people: string;
       data?: EditAddressDrawerSchemaType;
     }) => client.post(`applications/${application}/forms/people/${people}/addresses`, { ...data }),
     onSuccess: (_, { application, people }) => {
       queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'forms', 'people', people],
+        queryKey: QueryKeys.applications.forms.people.show(application, people),
       });
     },
   });

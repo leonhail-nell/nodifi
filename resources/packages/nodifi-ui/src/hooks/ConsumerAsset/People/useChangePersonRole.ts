@@ -1,4 +1,5 @@
 import { useHttpClientContext } from '@/providers';
+import { QueryKeys } from '@/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type ChangePersonRoleRequest = {
@@ -17,7 +18,7 @@ export const useChangePersonRole = () => {
         partKind,
       }),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'people'] });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
     },
   });
 };

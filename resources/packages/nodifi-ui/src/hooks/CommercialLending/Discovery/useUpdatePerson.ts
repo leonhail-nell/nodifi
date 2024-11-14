@@ -1,5 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { EditPersonDetailsSchemaType } from '@/schemas';
+import { QueryKeys } from '@/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type useUpdatePerson = {
@@ -17,8 +18,8 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
       person,
       data,
     }: {
-      application?: string;
-      person?: string;
+      application: string;
+      person: string;
       data?: EditPersonDetailsSchemaType;
     }) =>
       client.patch<App.ApplicationForms.People.Data.Responses.PersonData, unknown>(
@@ -26,8 +27,8 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
         data
       ),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'people'] });
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'details'] });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.details(application) });
       onSuccess?.();
     },
     onError: () => onError?.(),

@@ -210,6 +210,13 @@ export const PeopleIndex = () => {
       return;
     }
 
+    if (!application || !personId) {
+      return addNotification({
+        title: 'Application, person ID or address ID is missing',
+        severity: 'error',
+      });
+    }
+
     handleSubmit((data) => {
       updatePerson({
         application,
@@ -220,7 +227,7 @@ export const PeopleIndex = () => {
         },
       });
     })();
-  }, [application, getIdInformation, handleSubmit, isDirty, personId, updatePerson]);
+  }, [addNotification, application, getIdInformation, handleSubmit, isDirty, personId, updatePerson]);
 
   const handleChangeToApplicant = useCallback(() => {
     if (application && personId) {

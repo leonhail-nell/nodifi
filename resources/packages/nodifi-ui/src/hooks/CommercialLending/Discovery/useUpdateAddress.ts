@@ -1,11 +1,12 @@
 import { useHttpClientContext } from '@/providers';
 import { EditAddressDrawerSchemaType } from '@/schemas';
+import { QueryKeys } from '@/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type UpdateAddressRequest = {
-  application?: string;
-  people?: string;
-  occupancy?: string;
+  application: string;
+  people: string;
+  occupancy: string;
   data?: EditAddressDrawerSchemaType;
 };
 
@@ -18,7 +19,7 @@ export const useUpdateAddress = () => {
       client.patch(`applications/${application}/forms/people/${people}/addresses/${occupancy}`, data),
     onSuccess: (_, { application, people }) => {
       queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'forms', 'people', people],
+        queryKey: QueryKeys.applications.forms.people.show(application, people),
       });
     },
   });

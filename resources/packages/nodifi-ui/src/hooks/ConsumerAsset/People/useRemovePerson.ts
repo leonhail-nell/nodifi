@@ -1,4 +1,5 @@
 import { useHttpClientContext } from '@/providers';
+import { QueryKeys } from '@/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type RemovePersonRequest = {
@@ -14,8 +15,8 @@ export const useRemovePerson = () => {
     mutationFn: ({ application, person }: RemovePersonRequest) =>
       client.patch(`applications/${application}/forms/people/${person}/remove`),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'people'] });
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'details'] });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.details(application) });
     },
   });
 };
