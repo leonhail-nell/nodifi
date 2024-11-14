@@ -9,6 +9,7 @@ use App\Lenders\Integrations\Westpac\Enum\ApplicantRole;
 use App\Lenders\Integrations\Westpac\Enum\ApplicantType;
 use App\Lenders\Integrations\Westpac\Enum\CompanyType\CompanyTypeName;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\ModelStore;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Tests\Concerns\MatchesSnapshots;
@@ -58,4 +59,17 @@ it('correctly serialises company applicant', function () {
     expect(
         $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
     )->toMatchSnapshot();
+});
+
+it('should not map key contact person as contact name', function () {
+    $business = Business::first();
+
+    $business->application->parts->first->isDirector()->forceFill([
+        'kind_id' => (string) PartKind::keyContact(),
+    ])->save();
+
+    $dto = CompanyApplicantType::fromBusiness($business->refresh());
+
+    expect($dto->contactName)->toBeNull();
+    expect($dto->contactJobPosition)->toBeNull();
 });

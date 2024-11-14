@@ -26,6 +26,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
@@ -1165,6 +1166,62 @@ it('determines we should not update nodificrm when draft', function () {
         ]);
 
     expect($application->shouldUpdateNodifiCrm())->toBeFalse();
+});
+
+it('correctly gets primary person in a commercial application', function (
+    string $applicantType,
+) {
+    $application = Application::factory()->commercialEntity()->create();
+    $application->parts()->delete();
+
+    AddApplicationPart::make($application)
+        ->add($business = $application->businesses->first())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    $person = $application->people()->save(
+        Person::factory()->make()
+    );
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->to($business)
+        ->as(Kinds\Part::{$applicantType}())
+        ->save();
+
+    expect($application->getPrimaryPerson())->id->toBe($person->id);
+})->with([
+    'Director' => ['director'],
+    'Partner' => ['partner'],
+    'Trustee' => ['trustee'],
+]);
+
+it('correctly gets primary person in a consumer application', function () {
+    $application = Application::factory()->consumerIndividualNbs()->create();
+    $application->parts()->delete();
+
+    $person = $application->people()->save(
+        Person::factory()->primaryPerson()->make()
+    );
+
+    AddApplicationPart::make($application)
+        ->add($person)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    $person2 = $application->people()->save(
+        Person::factory()->secondaryPerson()->make()
+    );
+
+    AddApplicationPart::make($application)
+        ->add($person2)
+        ->to($person)
+        ->as(Kinds\Part::nonBorrowingSpouse())
+        ->save();
+
+    expect($application->getPrimaryPerson())->id->toBe($person->id);
 });
 
 /**

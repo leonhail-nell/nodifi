@@ -149,4 +149,16 @@ class Part extends Model
     {
         return $this->kind_type === PartKind::beneficialOwner();
     }
+
+    public function isBusinessPrimaryPerson(): bool
+    {
+        return in_array(
+            $this->kind_type,
+            [
+                PartKind::director(),
+                PartKind::partner(),
+                PartKind::trustee(),
+            ]
+        );
+    }
 }

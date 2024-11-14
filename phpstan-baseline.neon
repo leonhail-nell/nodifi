@@ -15071,28 +15071,8 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/ApplicationType.php
 
 		-
-			message: "#^Cannot access property \\$kind on App\\\\Models\\\\Application\\\\Part\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/CompanyApplicantType.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Kind\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/CompanyApplicantType.php
-
-		-
-			message: "#^Cannot access property \\$parentParts on App\\\\Models\\\\Application\\\\Person\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/CompanyApplicantType.php
-
-		-
 			message: "#^Cannot call method getPrimaryPerson\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 2
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/CompanyApplicantType.php
-
-		-
-			message: "#^Cannot call method name\\(\\) on App\\\\Models\\\\Application\\\\Person\\|null\\.$#"
-			count: 1
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/CompanyApplicantType.php
 
 		-

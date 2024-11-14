@@ -1181,25 +1181,11 @@ class Application extends Model
 
     public function getPrimaryPerson(): ?Person
     {
-        if ($this->primaryApplicantType() != (string) ApplicantType::business()) {
-            $resource = $this->primaryApplicant();
-        } else {
-            // if Commercial, get related people record (Director)
-            $childPartPeople = $this->parts()->where('child_partable_type', 'people')
-                ->whereIn('kind_id', ['3-4', '3-7', '3-13'])
-                ->whereNotNull('child_partable_id')
-                ->first();
-
-            if (! empty($childPartPeople)) {
-                $resource = $this->people()
-                    ->where('id', $childPartPeople->child_partable_id)
-                    ->first();
-            } else {
-                $resource = null;
-            }
+        if ($this->primaryApplicantType() === (string) ApplicantType::business()) {
+            return $this->parts->first(fn ($part) => $part->isPeople() && $part->isBusinessPrimaryPerson())?->child;
         }
 
-        return $resource;
+        return $this->primaryApplicant();
     }
 
     public function getActiveLenderSubmissionFromLender(Lender $lender): ?LenderSubmission
