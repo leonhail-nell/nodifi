@@ -800,6 +800,16 @@ class BaseData
             'config' => 'common/lender-submission-capital-1.json',
         ],
         [
+            'slug' => 'lender-submission-westpac-2',
+            'description' => 'Lender submission flows for Westpac lender',
+            'config' => 'common/lender-submission-westpac-2.json',
+        ],
+        [
+            'slug' => 'lender-submission-capital-2',
+            'description' => 'Lender submission flows for Capital lender',
+            'config' => 'common/lender-submission-capital-2.json',
+        ],
+        [
             'slug' => 'lender-submission-macquarie-2',
             'description' => 'Lender submission flows for Macquarie lender',
             'config' => 'common/lender-submission-macquarie-2.json',

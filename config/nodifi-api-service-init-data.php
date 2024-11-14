@@ -171,11 +171,11 @@ return [
         ],
 
         'lender-submission-westpac' => [
-            'default' => 'lender-submission-westpac-1',
+            'default' => 'lender-submission-westpac-2',
         ],
 
         'lender-submission-capital' => [
-            'default' => 'lender-submission-capital-1',
+            'default' => 'lender-submission-capital-2',
         ],
 
         // ASSISTER FLOW
