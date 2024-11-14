@@ -161,6 +161,8 @@ enum LenderSlug: string
 
     case MoneyMe = 'moneyme';
 
+    case MoneyMeAutopay = 'moneyme-autopay';
+
     case MoneyPlace = 'money-place';
 
     case MoneyTech = 'money-tech';

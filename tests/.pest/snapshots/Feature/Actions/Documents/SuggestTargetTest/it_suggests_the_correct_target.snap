@@ -876,6 +876,18 @@
         "Rebate-moneyme-commercial": "Customer"
     },
     {
+        "Brokerage-moneyme-autopay-consumer": "Customer",
+        "Brokerage-moneyme-autopay-commercial": "Customer"
+    },
+    {
+        "Origination-moneyme-autopay-consumer": "Customer",
+        "Origination-moneyme-autopay-commercial": "Customer"
+    },
+    {
+        "Rebate-moneyme-autopay-consumer": "Customer",
+        "Rebate-moneyme-autopay-commercial": "Customer"
+    },
+    {
         "Brokerage-money-place-consumer": "Customer",
         "Brokerage-money-place-commercial": "Customer"
     },

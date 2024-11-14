@@ -1446,5 +1446,15 @@ class LendersBaseData
             'features' => [],
             'active' => true,
         ],
+        [
+            'name' => 'MoneyMe Autopay',
+            'slug' => Enums\LenderSlug::MoneyMeAutopay->value,
+            'logo' => 'lender-logo-moneyme-autopay',
+            'business_name' => 'Trade Plus 24',
+            'website_url' => 'www.autopay.com.au',
+            'address' => [],
+            'features' => [],
+            'active' => true,
+        ],
     ];
 }
