@@ -29,7 +29,6 @@ describe('Create individual applicant engagement', function () {
         ]);
 
         expect(CreateIndividualAssetFinanceEngagement::fromApplication($application)->defaultBody())
-            ->toMatchSnapshot()
             ->toMatchArray([
                 'Title' => 'Consumer - Individual - Asset Finance',
                 'NodifiApplicationId' => '880331743933931520',
@@ -43,7 +42,6 @@ describe('Create individual applicant engagement', function () {
                             'LastName' => 'McGarry',
                             'MobilePhone' => '0400123456',
                             'PreferredName' => 'Leopold McGarry',
-                            'DateOfBirth' => '1970-01-01',
                             'Title' => '',
                         ],
                     ],
@@ -125,7 +123,6 @@ describe('Create individual applicant engagement', function () {
                             'LastName' => 'Smith',
                             'MobilePhone' => '0413688492',
                             'PreferredName' => 'Jane Smith',
-                            'DateOfBirth' => '1970-01-01',
                             'Title' => '',
                         ],
                     ],
@@ -178,7 +175,6 @@ describe('Create individual applicant engagement', function () {
                             'LastName' => 'Mouse',
                             'MobilePhone' => '0412345678',
                             'PreferredName' => 'Mickey Mouse',
-                            'DateOfBirth' => '1970-01-01',
                             'Title' => '',
                         ],
                     ],

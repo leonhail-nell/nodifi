@@ -18,7 +18,6 @@ class CreateIndividualAssetFinanceEngagement extends CreateAssetFinanceEngagemen
         private string $lastName,
         private string $mobilePhone,
         private string $preferredName,
-        private string $dateOfBirth,
         private string $email,
         private string $gender,
     ) {
@@ -41,7 +40,6 @@ class CreateIndividualAssetFinanceEngagement extends CreateAssetFinanceEngagemen
             lastName: $application->lead->person_1_last_name ?: '',
             mobilePhone: $application->lead->person_1_mobile ?: '',
             preferredName: $application->lead->leadName ?: '',
-            dateOfBirth: '1970-01-01',
             applicantTitle: '',
         );
     }
@@ -65,7 +63,6 @@ class CreateIndividualAssetFinanceEngagement extends CreateAssetFinanceEngagemen
                     'LastName' => $this->lastName,
                     'MobilePhone' => $this->mobilePhone,
                     'PreferredName' => $this->preferredName,
-                    'DateOfBirth' => $this->dateOfBirth,
                     'Title' => $this->applicantTitle,
                 ]],
             ],
