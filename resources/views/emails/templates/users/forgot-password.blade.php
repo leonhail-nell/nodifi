@@ -42,7 +42,7 @@
 		<img src="{{ URL::to("/assets/tenant/$tenantSubDomain/img/logo.png") }}" style="width:200px; margin-bottom: 26px;">
 
 		<h1 style="margin-bottom: 30px;">Reset Your Password </h1>
-		<p>Hello. You are receiving this email because we received a password reset request for your account. The link will expire in 48 hours.</p>
+		<p>Hello. You are receiving this email because we received a password reset request for your account. The link will expire in one hour.</p>
 
 		<div style="margin-bottom: 60px;">
 

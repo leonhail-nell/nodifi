@@ -119,6 +119,7 @@ class InviteApplicantService extends Service
         ], [
             'id' => Str::of($username)->afterLast('.')->toString(),
             'username' => $username,
+            'is_invited_applicant' => true,
         ]);
     }
 

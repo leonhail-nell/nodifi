@@ -9,7 +9,7 @@ export const ForgotPasswordSummary = ({ email }: { email: string }) => {
       <Typography>
         If an account exists for {email} a password reset email will be sent with instructions to reset your password.
       </Typography>
-      <Typography color={'text.secondary'}>Password reset links are valid for 48 hours.</Typography>
+      <Typography color={'text.secondary'}>Password reset links are valid for one hour.</Typography>
       <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
         <Link to={'/login'}>
           <Button variant={'contained'} color={'primary'} onClick={() => navigate('/login')}>

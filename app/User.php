@@ -44,6 +44,7 @@ use Visanduma\NovaTwoFactor\ProtectWith2FA;
 
 /**
  * @property-read string|null $name
+ * @property string|null $password
  */
 #[
     LodataIdentifier('Users'),
@@ -77,6 +78,7 @@ class User extends Authenticatable implements LodataReadonly
         'password',
         'remember_token',
         'top_six_lenders',
+        'is_invited_applicant',
     ];
 
     // base `route`
@@ -88,7 +90,19 @@ class User extends Authenticatable implements LodataReadonly
      * @var array
      */
     protected $fillable = [
-        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state', 'two_factor_confirmed', 'phone', 'mycrm_id', 'top_six_lenders',
+        'active',
+        'username',
+        'email',
+        'password',
+        'first_name',
+        'last_name',
+        'preferred_name',
+        'state',
+        'two_factor_confirmed',
+        'phone',
+        'mycrm_id',
+        'top_six_lenders',
+        'is_invited_applicant',
     ];
 
     /**
@@ -97,7 +111,11 @@ class User extends Authenticatable implements LodataReadonly
      * @var array
      */
     protected $hidden = [
-        'password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes', 'default_group_id',
+        'password',
+        'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
+        'default_group_id',
     ];
 
     /**
@@ -121,6 +139,7 @@ class User extends Authenticatable implements LodataReadonly
         'default_group_id' => 'string',
         'mycrm_id' => 'string',
         'top_six_lenders' => 'array',
+        'is_invited_applicant' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -492,5 +511,10 @@ class User extends Authenticatable implements LodataReadonly
     public function isMyCrmUser(): bool
     {
         return filled($this->mycrm_id);
+    }
+
+    public function isRecentlyInvited(): bool
+    {
+        return is_null($this->password) && $this->is_invited_applicant;
     }
 }

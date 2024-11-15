@@ -7,26 +7,30 @@
 <p>Hello. You have been invited to contribute to your finance application.<p>
 <h3 class="h3">Your Account Details</h3>
 <p>
-	Username: <strong>{{ $body['applicant-details']['username'] }}</strong>
-	<br>
-	Email: <strong>{{ $body['applicant-details']['email'] }}</strong>
+    Username: <strong>{{ $body['applicant-details']['username'] }}</strong>
+    <br>
+    Email: <strong>{{ $body['applicant-details']['email'] }}</strong>
 </p>
 <div class="links">
 	@if(!isset($body['url']))
 
-		<p><b>App GUID: </b> {{ $body['guid'] }} </p>
-		<p><b>Reset Token: </b> {{ $body['token'] }} </p>
+        <p><b>App GUID: </b> {{ $body['guid'] }} </p>
+        <p><b>Reset Token: </b> {{ $body['token'] }} </p>
 
 	@else
-		<p>Please click the button below to get started. The link will expire in 48 hours.</p>
+        @if ($body['is-recently-invited'] ?? false)
+            <p>Please click the button below to get started. The link will expire in 24 hours.</p>
+        @else
+            <p>Please click the button below to get started. The link will expire in one hour.</p>
+        @endif
 
-		<div class="btn-wrapper btn-wrapper-primary">
-			<a href={{ $body['url'] }}>
-				Go to My Application
-			</a>
-		</div>
+        <div class="btn-wrapper btn-wrapper-primary">
+            <a href={{ $body['url'] }}>
+                Go to My Application
+            </a>
+        </div>
 
-	@endif
+    @endif
 
 </div>
 

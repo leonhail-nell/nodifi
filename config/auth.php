@@ -106,6 +106,12 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+        'recently_invited_users' => [
+            'provider' => 'users',
+            'table' => 'password_resets',
+            'expire' => 60 * 24,
+            'throttle' => 60,
+        ],
     ],
 
     /*

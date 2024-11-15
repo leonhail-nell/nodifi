@@ -104,6 +104,7 @@ trait EmailData
             'guid' => $guid,
             'url' => $urlRedirect,
             'tenant' => getCurrentTenant(),
+            'is-recently-invited' => $user->isRecentlyInvited() ?? false,
             'applicant-details' => [
                 'email' => $user->email,
                 'username' => $user->username,

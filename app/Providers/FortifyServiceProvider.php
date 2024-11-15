@@ -58,7 +58,7 @@ class FortifyServiceProvider extends ServiceProvider
                 ->first();
 
             if (
-                $user
+                $user && filled($user->password)
                 && Hash::check($request->password, $user->password)
                 && $this->checkPlatformAccess($user)
             ) {

@@ -71,7 +71,7 @@ class TenantUserHelpers
     {
         $this->user ??= User::firstWhere('email', $email);
 
-        if ($this->user) {
+        if ($this->user && filled($this->user->password)) {
             if (Hash::check($password, $this->user->password)) {
                 $this->isAuthorized = true;
             }

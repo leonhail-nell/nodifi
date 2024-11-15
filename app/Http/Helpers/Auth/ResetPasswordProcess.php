@@ -44,7 +44,7 @@ class ResetPasswordProcess extends Password
             ->first();
 
         return $record &&
-               ! $this->tokenExpired($record['created_at']) &&
+               ! $this->tokenExpired($user, $record['created_at']) &&
                Hash::check($token, $record['token']);
     }
 
@@ -83,10 +83,14 @@ class ResetPasswordProcess extends Password
     /**
      * Determine if the token has expired.
      */
-    protected function tokenExpired(string $createdAt): bool
+    protected function tokenExpired(User $user, string $createdAt): bool
     {
+        $expire = $user->isRecentlyInvited()
+            ? Config::get('auth.passwords.recently_invited_users.expire')
+            : Config::get('auth.passwords.users.expire');
+
         return Date::parse($createdAt)
-            ->addSeconds(Config::get('auth.passwords.users.expire') * 60)
+            ->addMinutes($expire)
             ->isPast();
     }
 
