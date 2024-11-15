@@ -49,6 +49,7 @@ abstract class TenantedTestCase extends TestCase
         $this->mockForrest(binding: 'forrest');
         $this->mockForrest(binding: 'forrest.levin');
         $this->mockForrest(binding: 'forrest.nodificrm');
+        $this->mockForrest(binding: 'forrest.psp');
 
         $this->beforeInitialisingUniversalTenant();
 

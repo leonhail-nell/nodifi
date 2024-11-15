@@ -123,6 +123,18 @@ class ReferralHub extends Model
         });
     }
 
+    public function usesNodifiCRM(): bool
+    {
+        return ! $this->trigger_assister_submission
+            && ($this->group?->usesNodifiCrm() ?? false);
+    }
+
+    public function usesPsp(): bool
+    {
+        return ! $this->trigger_assister_submission
+            && ($this->group?->usesPsp() ?? false);
+    }
+
     protected function logoPath(): Attribute
     {
         return Attribute::make(

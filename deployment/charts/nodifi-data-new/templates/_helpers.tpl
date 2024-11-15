@@ -50,6 +50,18 @@ app.kubernetes.io/part-of: {{ .Chart.Name }}
 {{- end }}
 
 {{/*
+Common labels for `queue-worker-psp`
+*/}}
+{{- define "queue-worker-psp.labels" -}}
+helm.sh/chart: {{ .Chart.Name }}
+{{ include "queue-worker-psp.selectorLabels" . | trim }}
+app.kubernetes.io/version: {{ .Values.tag | squote }}
+app.kubernetes.io/component: queue
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+app.kubernetes.io/part-of: {{ .Chart.Name }}
+{{- end }}
+
+{{/*
 Selector labels for `schedule-worker`
 */}}
 {{- define "schedule-worker.selectorLabels" -}}
@@ -83,6 +95,14 @@ Selector labels for `queue-worker-nodificrm`
 {{- define "queue-worker-nodificrm.selectorLabels" -}}
 app.kubernetes.io/name: queue-worker-nodificrm
 app.kubernetes.io/instance: queue-worker-nodificrm
+{{- end }}
+
+{{/*
+Selector labels for `queue-worker-psp`
+*/}}
+{{- define "queue-worker-psp.selectorLabels" -}}
+app.kubernetes.io/name: queue-worker-psp
+app.kubernetes.io/instance: queue-worker-psp
 {{- end }}
 
 {{/*

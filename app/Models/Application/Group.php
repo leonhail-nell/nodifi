@@ -249,6 +249,11 @@ class Group extends Model implements LodataReadonly
         return $this->crm === Crm::NodifiCRM;
     }
 
+    public function usesPsp(): bool
+    {
+        return $this->crm === Crm::PSP;
+    }
+
     public function logoPath(): string
     {
         return $this->settings?->theme?->logoPath

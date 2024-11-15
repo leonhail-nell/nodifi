@@ -45,6 +45,23 @@ return [
         'privateKey' => '',
     ],
 
+    'psp_credentials' => [
+        //Required:
+        'consumerKey' => env('SALESFORCE_PSP_API_CLIENT_ID'),
+        'consumerSecret' => env('SALESFORCE_PSP_API_CLIENT_SECRET'),
+        'callbackURI' => env('SALESFORCE_PSP_CALLBACK_URL'),
+        'loginURL' => env('SALESFORCE_PSP_URL'),
+
+        // Only required for UserPassword authentication:
+        'username' => env('SALESFORCE_PSP_USERNAME'),
+        // Security token might need to be amended to password unless IP Address is whitelisted
+        'password' => env('SALESFORCE_PSP_PASSWORD'),
+        // Only required for OAuthJWT authentication:
+        'privateKey' => '',
+
+        'default_owner_id' => env('SALESFORCE_PSP_DEFAULT_OWNER_ID'),
+    ],
+
     /*
      * These are optional authentication parameters that can be specified for the WebServer flow.
      * https://help.salesforce.com/apex/HTViewHelpDoc?id=remoteaccess_oauth_web_server_flow.htm&language=en_US

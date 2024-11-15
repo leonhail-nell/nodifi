@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue-worker-psp
+  {{- if .Values.review.enabled | default false }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  {{- end }}
+  labels:
+    {{- include "queue-worker-psp.labels" . | trim | nindent 4 }}
+spec:
+  {{- if kindIs "int64" .Values.nodifi.pspQueueWorkers }}
+  replicas: {{ .Values.nodifi.queueWorkers }}
+  {{- else }}
+  replicas: 1
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "queue-worker-psp.selectorLabels" . | trim | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{ include "queue-worker-psp.labels" . | trim | nindent 8 }}
+      annotations:
+        ad.datadoghq.com/istio-init.exclude: "true"
+        ad.datadoghq.com/istio-proxy.exclude: "true"
+        proxy.istio.io/config: |
+          terminationDrainDuration: 30s
+    spec:
+      imagePullSecrets:
+        - name: "ghcr"
+      containers:
+        - name: queue-worker-psp
+          image: "ghcr.io/positivegroup/{{ .Chart.Name }}:{{ .Values.tag }}"
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: {{ .Values.nodifi.memoryRequest }}
+            limits:
+              memory: {{ .Values.nodifi.memoryLimit }}
+          command: [ "/bin/bash", "-c" ]
+          args:
+            - "sleep 10 && php artisan queue:work database --queue=psp --tries=3 --max-time=3600 --max-jobs=100 -vvv"
+          volumeMounts:
+            - name: secrets
+              mountPath: "/var/run/secrets/nodifi"
+              readOnly: true
+          envFrom:
+            - secretRef:
+                name: {{ .Chart.Name }}
+          env:
+          {{- if .Values.review.enabled }}
+            - name: DB_HOST
+              value: mysql
+            - name: CENTRAL_DB_HOST
+              value: mysql
+            - name: MAIL_HOST
+              value: mailpit
+            - name: MAIL_PORT
+              value: "1025"
+            - name: CENTRAL_DOMAIN
+              value: {{ .Values.review.centralDomain | default "dev.nodifi.cloud" }}
+            - name: REVIEW_TENANT_NAME
+              value: {{ .Values.release }}
+            - name: REVIEW_TENANT_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
+            - name: REVIEW_AFX_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.review.afxDomain | default "dev.assetfinance.exchange" }}
+            - name: APP_NODIFI_CLOUD_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
+          {{- end }}
+            - name: DD_AGENT_HOST
+              value: {{ .Values.nodifi.datadog.agentHost | default "datadog-agent.datadog.svc.cluster.local" }}
+            - name: DD_SERVICE
+              value: {{ .Values.nodifi.datadog.service | default "laravel-queue" }}
+            - name: DD_VERSION
+              value: '{{ .Values.nodifi.datadog.version | default "latest" }}'
+            - name: DD_TRACE_CLI_ENABLED
+              value: "1"
+            - name: DD_TRACE_REMOVE_ROOT_SPAN_LARAVEL_QUEUE
+              value: "true"
+            - name: DD_TRACE_REMOVE_AUTOINSTRUMENTATION_ORPHANS
+              value: "true"
+            - name: DD_TRACE_SAMPLING_RULES
+              value: '[{"service": "pdo", "sample_rate": 0}]'
+            - name: DD_TRACE_128_BIT_TRACEID_LOGGING_ENABLED
+              value: "1"
+      volumes:
+        - name: secrets
+          secret:
+            secretName: {{ .Chart.Name }}
+            items:
+              - key: WESTPAC_API_CERT_VALUE
+                path: westpac_api_cert.pem
+              - key: BOX_PRIVATE_KEY_VALUE
+                path: box_private_key.pem

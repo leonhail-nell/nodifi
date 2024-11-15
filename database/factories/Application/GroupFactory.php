@@ -57,6 +57,13 @@ class GroupFactory extends Factory
         ]);
     }
 
+    public function withGroupAppManager()
+    {
+        return $this->afterCreating(fn (Group $group) => $group->users()->save(
+            User::factory()->groupAppManager()->create(['default_group_id' => $group->id])
+        ));
+    }
+
     public function withReferralAgreementExecutor()
     {
         return $this->afterCreating(fn (Group $group) => $group->users()->save(
@@ -75,6 +82,13 @@ class GroupFactory extends Factory
     {
         return $this->state(fn () => [
             'crm' => Crm::MyCRM,
+        ]);
+    }
+
+    public function psp()
+    {
+        return $this->state(fn () => [
+            'crm' => Crm::PSP,
         ]);
     }
 

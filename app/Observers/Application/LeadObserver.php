@@ -10,13 +10,14 @@ use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Services\LeadExpandService;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
+use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 
 class LeadObserver
 {
     public function created(Lead $lead): void
     {
         CreateEngagementForApplication::dispatch($lead)->afterCommit();
-        PushLeadToNodifiCrm::dispatch($lead)->afterCommit();
+        $this->routeLeadToCrm($lead);
     }
 
     public function saving(Lead $lead): void
@@ -44,5 +45,14 @@ class LeadObserver
                 CalculationEngine::calculateValuesInApplication($lead->application),
             );
         }
+    }
+
+    private function routeLeadToCrm(Lead $lead): void
+    {
+        match (true) {
+            $lead->application?->group?->usesNodifiCrm() => PushLeadToNodifiCrm::dispatch($lead)->afterCommit(),
+            $lead->application?->group?->usesPsp() => PushLeadToPSP::dispatch($lead)->afterCommit(),
+            default => null,
+        };
     }
 }

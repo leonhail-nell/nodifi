@@ -24,6 +24,7 @@ nodifi:
   replicas: 1
   queueWorkers: 1
   nodificrmQueueWorkers: 1
+  pspQueueWorkers: 1
   scheduleWorkers: 1
 
   tenants:

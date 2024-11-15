@@ -8,6 +8,8 @@ use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
+use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
+use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PSPSyncIntroducer;
 use App\ReferralHubs\Mail\NewReferralAgreementAcceptedMailable;
 use App\User;
 use Illuminate\Mail\Mailables\Address as MailAddress;
@@ -67,6 +69,8 @@ class ExecuteReferralHubAgreement
 
             $this->sendHubAgreementAcceptedEmail($referralHub, $user, $firstTimeAgreement);
 
+            $this->syncIntroducer($user, $referralHub);
+
             return $referralHubAgreement;
         }
 
@@ -76,6 +80,8 @@ class ExecuteReferralHubAgreement
         ]);
 
         $this->sendHubAgreementAcceptedEmail($referralHub, $user);
+
+        $this->syncIntroducer($user, $referralHub);
 
         return $referralHubAgreement;
     }
@@ -96,5 +102,18 @@ class ExecuteReferralHubAgreement
             fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
                 ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor))
         );
+    }
+
+    private function syncIntroducer(User $executedBy, ReferralHub $referralHub): void
+    {
+        $owner = $referralHub->group?->groupAppManagers()->first();
+
+        match (true) {
+            $referralHub->usesPsp() => PSPSyncIntroducer::dispatch($executedBy),
+            filled($owner) && $referralHub->usesNodifiCRM() => NodifiCRMSyncIntroducer::dispatch($executedBy, $owner),
+            default => Log::info('Hub does not need to sync introducer accounts', [
+                'referral_hub' => $referralHub->name,
+            ]),
+        };
     }
 }

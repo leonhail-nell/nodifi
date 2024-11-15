@@ -13,4 +13,6 @@ enum Crm: string
     case MyCRM = 'mycrm';
 
     case NodifiCRM = 'nodificrm';
+
+    case PSP = 'psp';
 }

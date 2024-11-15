@@ -2,18 +2,22 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
 use App\Exceptions\UserException;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\Models\Application\ReferralHubFee;
+use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
+use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PSPSyncIntroducer;
 use App\ReferralHubs\Actions\Agreement\ExecuteReferralHubAgreement;
 use App\ReferralHubs\Mail\NewReferralAgreementAcceptedMailable;
 use App\User;
 use Carbon\CarbonInterface;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Queue;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -34,7 +38,9 @@ beforeEach(function () {
     $this->hub = ReferralHub::factory()
         ->has(ReferralHubFee::factory()->businessFunding()->percentage(), 'fees')
         ->has(ReferralHubFee::factory()->commercialAsset()->flatFee(), 'fees')
-        ->open()->create([
+        ->for(Group::factory()->mycrm()->withGroupAppManager()->create())
+        ->open()
+        ->create([
             'enterprise_ids' => ['loanmarket'],
         ]);
 
@@ -345,5 +351,53 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->executed_at->toBeInstanceOf(CarbonInterface::class);
 
         Mail::assertQueuedCount(0);
+    });
+
+    it('will trigger a PSP introducer sync when hub group uses PSP CRM', function () {
+        Queue::fake();
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        $this->hub->group->forceFill([
+            'crm' => Crm::PSP->value,
+        ]);
+        $this->hub->group->save();
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Queue::assertPushed(PspSyncIntroducer::class, function (PspSyncIntroducer $job) {
+            return $job->introducer->is($this->user);
+        });
+    });
+
+    it('will trigger a NodifiCRM introducer sync when hub group uses NodifiCRM', function () {
+        Queue::fake();
+
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        $this->hub->group->forceFill([
+            'crm' => Crm::NodifiCRM->value,
+        ]);
+        $this->hub->group->save();
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Queue::assertPushed(NodifiCRMSyncIntroducer::class, function (NodifiCRMSyncIntroducer $job) {
+            return $job->introducer->is($this->user) && $job->owner->is($this->hub->group->groupAppManagers()->first());
+        });
     });
 });

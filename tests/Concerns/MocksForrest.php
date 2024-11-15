@@ -31,6 +31,11 @@ trait MocksForrest
         $this->mockForrest($callback);
     }
 
+    public function mockPsp(callable $callback): void
+    {
+        $this->mockForrest($callback, 'forrest.psp');
+    }
+
     public function mockLevin(callable $callback): void
     {
         $this->mockForrest($callback, 'forrest.levin');
