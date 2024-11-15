@@ -71,7 +71,7 @@ class Group extends Resource
                 ->displayUsing(fn () => '🔗 (external)')
                 ->onlyOnDetail(),
 
-            Text::make('Name')
+            Text::make('SMS Sender Name', 'sms_from_name')
                 ->sortable(),
 
             Select::make('Enterprise', 'enterprise_id')
