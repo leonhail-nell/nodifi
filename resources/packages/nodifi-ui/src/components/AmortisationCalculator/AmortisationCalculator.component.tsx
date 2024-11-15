@@ -251,11 +251,13 @@ export const AmortisationCalculator = ({
     const formWatch = watch(
       (
         {
+          type: calculatorType,
           paymentFrequency,
           estimatedSettlementDate,
           term,
           purchaseAmount,
           cashDeposit,
+          purchaseAmountExGst,
           tradeInAmount,
           payoutAmount,
           balloon,
@@ -310,6 +312,22 @@ export const AmortisationCalculator = ({
             name === 'gstFreeAmount')
         ) {
           setValue('brokerage.percentage', ((Number(brokerage?.amount || 0) / amount) * 100).toFixed(2));
+        }
+
+        if (calculatorType === AmortisationCalculatorType.RentalOperatingLease && name === 'purchaseAmountExGst') {
+          if (purchaseAmountExGst === '') {
+            setValue('purchaseAmount', '');
+          } else {
+            setValue('purchaseAmount', (Number(purchaseAmountExGst || 0) * 1.1).toFixed(2));
+          }
+        }
+
+        if (calculatorType === AmortisationCalculatorType.RentalOperatingLease && name === 'purchaseAmount') {
+          if (purchaseAmount === '') {
+            setValue('purchaseAmountExGst', '');
+          } else {
+            setValue('purchaseAmountExGst', ((Number(purchaseAmount || 0) / 11) * 10).toFixed(2));
+          }
         }
 
         if (name === 'paymentFrequency') {
