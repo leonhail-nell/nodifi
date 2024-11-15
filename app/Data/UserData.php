@@ -20,6 +20,7 @@ class UserData extends Data
         public ?string $lastName,
         public string $username,
         public string $email,
+        public string $phone,
         #[DataCollectionOf(GroupData::class)]
         public DataCollection $groups,
         public UserSettingData $userSettings,
@@ -39,10 +40,11 @@ class UserData extends Data
             $user->last_name,
             $user->username,
             $user->email,
+            $user->phone ?? '',
             $groups,
             UserSettingData::from($user->userSetting),
             $user->defaultGroup ? GroupData::from($user->defaultGroup) : null,
-            UserFeatureData::fromUser($user)
+            UserFeatureData::fromUser($user),
         );
     }
 }

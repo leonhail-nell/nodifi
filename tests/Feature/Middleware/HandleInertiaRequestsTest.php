@@ -58,6 +58,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                             ->where('lastName', null)
                             ->where('username', 'testing.admin')
                             ->where('email', 'testing.admin@nodifi.com.au')
+                            ->where('phone', '')
                             ->where('groups.0.id', '1')
                             ->where('defaultGroup.id', '1')
                             ->has('features')
@@ -154,6 +155,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                             ->where('lastName', null)
                             ->where('username', null)
                             ->where('email', null)
+                            ->where('phone', null)
                             ->where('groups', [])
                             ->has('features')
                             ->where('defaultGroup', [

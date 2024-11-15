@@ -4,6 +4,7 @@ export * from './ApplicationErrorBoundary';
 export * from './BaseDialog';
 export * from './BaseDrawer';
 export * from './BugFeedbackButton';
+export * from './BugFeedbackDialog';
 export * from './Buttons';
 export * from './CalculatorTableContainer';
 export * from './DeleteDialog';

@@ -1,18 +1,19 @@
-import { BugFeedbackButton, NavigationItem } from '@/components';
+import { BugFeedbackButton, BugFeedbackDialog, NavigationItem, Node } from '@/components';
 import {
   ApplicationCategory,
   ApplicationNavigationItems,
   ConsolidatedGroupNavigationItems,
   ExitApplicationTo,
+  Modal,
   NodeNavigationItems,
 } from '@/constants';
+import { useModal } from '@/hooks';
 import { useNavigationContext } from '@/providers';
 import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 import { ensurePersonOrBusinessKindId } from '@/utils';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { Link, NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
-import { Node } from '../Node/Node.component';
 
 const ConsolidatedGroupList = () => {
   const { application } = useNavigationContext();
@@ -36,6 +37,7 @@ const ConsolidatedGroupList = () => {
 
 const ApplicationList = () => {
   const { application } = useNavigationContext();
+  const [open] = useModal(Modal.BugFeedbackDialog);
 
   if (!application || !application.applicationType) return null;
 
@@ -46,15 +48,12 @@ const ApplicationList = () => {
           {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
         </NavLink>
       ))}
-      {application.applicationType === NodifiEnumValuesApplicationType.CommercialLending && (
-        <Stack spacing={1}>
-          <Typography variant={'body2'}>Pilot</Typography>
-          <BugFeedbackButton
-            featureRequestUrl={'https://mycrm.canny.io/commercial-credit-papers'}
-            bugReportUrl={'https://forms.clickup.com/36826178/f/133v22-198496/2DSKWXORBFP636S0AY'}
-          />
-        </Stack>
-      )}
+      <Stack spacing={1}>
+        <Typography variant={'body2'}>Pilot</Typography>
+        <BugFeedbackButton onClick={open} />
+
+        <BugFeedbackDialog />
+      </Stack>
     </List>
   );
 };

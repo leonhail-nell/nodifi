@@ -12,6 +12,7 @@ class Factory extends BaseFactory<{ user: App.Data.UserData; tenant: App.Data.Te
         username: faker.internet.userName(),
         email: faker.internet.email(),
         groups: GroupDataFactory.createMany(2),
+        phone: faker.phone.number(),
         userSettings: UserSettingDataFactory.create(),
         defaultGroup: GroupDataFactory.create(),
         features: {

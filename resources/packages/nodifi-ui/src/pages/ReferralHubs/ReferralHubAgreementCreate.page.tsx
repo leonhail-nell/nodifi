@@ -198,9 +198,9 @@ export const ReferralHubAgreementCreate = () => {
       <ErrorDialog
         open={isErrorOpen}
         onClose={closeError}
-        title={'Can not send agreement'}
+        title={'Agreement Not Sent'}
         description={
-          'No principal partners exist to send this agreement to. Please ensure you have a principal setup prior to sending an agreement.'
+          'There are no users within your organisation who have permission to sign off on referral agreements. Please contact support to get this error resolved.'
         }
       />
     </PageContainer>

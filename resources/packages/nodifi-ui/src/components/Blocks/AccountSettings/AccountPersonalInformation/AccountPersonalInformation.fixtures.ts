@@ -5,6 +5,7 @@ export const AccountPersonalInformationData = {
   lastName: 'Dev',
   username: 'Developer',
   email: 'Dev@developer.com',
+  phone: '0400000000',
   groups: [
     {
       id: 'bcbc1208-8daa-4ec5-babd-d7d2b3b77af9',

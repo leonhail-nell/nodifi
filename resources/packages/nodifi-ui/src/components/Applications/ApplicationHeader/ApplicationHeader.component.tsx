@@ -7,6 +7,7 @@ import {
   SendFactFindDialog,
   SendPrivacyPolicyAndCreditGuideDialog,
 } from '@/components';
+import { BugFeedbackDialog } from '@/components/common/BugFeedbackDialog/BugFeedbackDialog.component';
 import { Modal } from '@/constants';
 import {
   useApplication,
@@ -18,7 +19,7 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EnablementEnumsComplianceDocumentType, NodifiEnumValuesApplicationStatus } from '@/types/enums';
-import { ArrowDropDown, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
+import { ArrowDropDown, BugReportOutlined, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
 import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -41,6 +42,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
   const [openFactFind] = useModal(Modal.SendFactFindDialog);
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
+  const [openBugFeedbackDialog] = useModal(Modal.BugFeedbackDialog);
 
   const handleOpenMenu = useCallback((e: MouseEvent<HTMLElement>) => {
     e.stopPropagation();
@@ -106,6 +108,14 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       handleClose(e);
     },
     [openChangeApplicationType, handleClose]
+  );
+
+  const handleOpenBugFeedbackDialog = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openBugFeedbackDialog();
+      handleClose(e);
+    },
+    [openBugFeedbackDialog, handleClose]
   );
 
   const handleSendFactFind = useCallback(
@@ -245,8 +255,25 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             </ListItemIcon>
             <ListItemText>Change Application Type</ListItemText>
           </MenuItem>
+          <MenuItem onClick={handleOpenBugFeedbackDialog}>
+            <ListItemIcon>
+              <BugReportOutlined color={'info'} />
+            </ListItemIcon>
+            <ListItemText
+              sx={{
+                '& .MuiListItemText-primary': {
+                  color: (theme) => theme.palette.info.main,
+                },
+              }}
+            >
+              Bugs and Feedback
+            </ListItemText>
+          </MenuItem>
         </Menu>
       </Stack>
+
+      <BugFeedbackDialog />
+
       <ChangeApplicationTypeDialog open={isChangeApplicationTypeOpen} />
       <ChangeApplicationStatusDialog />
       <SendFactFindDialog application={application} />

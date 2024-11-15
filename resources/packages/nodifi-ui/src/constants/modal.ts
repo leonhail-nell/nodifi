@@ -47,4 +47,5 @@ export const Modal = {
   SendBIDOrCPDDocumentDrawer: 'send-bid-or-cpd-document-drawer',
   EditBidSecondaryLenderDrawer: 'edit-bid-secondary-lender-drawer',
   QuoteUpdateLoanDetailsDrawer: 'quote-update-loan-drawer',
+  BugFeedbackDialog: 'bug-feedback-dialog',
 } as const;
