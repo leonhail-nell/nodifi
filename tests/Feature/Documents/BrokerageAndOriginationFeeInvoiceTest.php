@@ -226,8 +226,8 @@ it('correctly sets client address', function (
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))->clientAddress->toBe($expectedClientAddress);
 })->with([
-    'Primary Applicant - Business' => [fn () => test()->seedScenario(CompanyWithPrivateMotorVehicleSale::class), '262 Marion Road, Netley, South Australia, 5037'],
-    'Primary Applicant - Person' => [fn () => test()->seedScenario(SoleTraderWithDealerMotorVehicleSale::class), '262 Marion Road, Netley, South Australia, Australia, 5000'],
+    'Primary Applicant - Business' => [fn () => test()->seedScenario(CompanyWithPrivateMotorVehicleSale::class), '2/262 Marion Road, Netley, South Australia, 5037'],
+    'Primary Applicant - Person' => [fn () => test()->seedScenario(SoleTraderWithDealerMotorVehicleSale::class), '1A/262 Marion Road, Netley, South Australia, Australia, 5000'],
 ]);
 
 it('maps loan details', function (): void {

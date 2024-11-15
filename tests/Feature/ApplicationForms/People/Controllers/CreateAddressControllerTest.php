@@ -235,6 +235,55 @@ describe('the create address for application form endpoint', function () {
             });
     });
 
+    it('creates an address and returns with a correct unit number', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+                'startDate' => '2020-06-24',
+                'endDate' => '2022-06-24',
+                'address' => [
+                    'streetNumber' => 'Unit 6/69',
+                    'streetName' => 'Bosanquet',
+                    'streetType' => 'Street',
+                    'suburb' => 'Prospect',
+                    'postcode' => '5082',
+                    'state' => State::southAustralia()->value,
+                    'country' => Country::australia()->value,
+                ],
+                'assetDetails' => [
+                    'assetValue' => '124.455',
+                ],
+                'expenseDetails' => [
+                    'paymentAmount' => '125.465',
+                    'paymentFrequency' => Frequency::weekly()->value,
+                ],
+                'liabilityDetails' => [
+                    'financialInstitution' => FinancialInstitution::AMS()->value,
+                    'otherInstitution' => 'Foobar',
+                    'amountOwing' => '126.45',
+                    'amountFinanced' => '800.01',
+                ],
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response->json('address'))
+                    ->streetNumber->toBe('Unit 6/69')
+                    ->streetName->toBe('Bosanquet')
+                    ->streetType->toBe('Street')
+                    ->suburb->toBe('Prospect')
+                    ->postcode->toBe('5082')
+                    ->state->toBe('South Australia')
+                    ->fullAddress->toBe('Unit 6/69 Bosanquet Street, Prospect, South Australia, Australia, 5082');
+            });
+    });
+
     it('does not set end dates on current addresses', function () {
         postJson(
             uri: route('api.v2.applications.forms.people.addresses.store', [

@@ -1,7 +1,7 @@
 {
     "isDraft": false,
     "invoiceToName": "John Smiths Construction",
-    "invoiceToAddress": "262 Marion Road, Netley, South Australia, 5037",
+    "invoiceToAddress": "2\/262 Marion Road, Netley, South Australia, 5037",
     "invoiceToAbn": "19619419028",
     "invoiceDate": "15\/06\/2017",
     "referenceNumber": "#CUS-123",
@@ -17,7 +17,7 @@
     "businessAddress1": null,
     "businessAddress2": "N\/A",
     "clientName": "John Smiths Construction",
-    "clientAddress": "262 Marion Road, Netley, South Australia, 5037",
+    "clientAddress": "2\/262 Marion Road, Netley, South Australia, 5037",
     "financeType": null,
     "loanTerm": 60,
     "lenderReference": null,

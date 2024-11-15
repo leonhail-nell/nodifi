@@ -21,6 +21,7 @@ use Illuminate\Support\Stringable;
 /**
  * @property \App\DataTransferObjects\Lender\Address $lender
  * @property string|null $street_number
+ * @property-read string|null $street_number_raw
  * @property string|null $unit_number
  */
 class Address extends Model
@@ -208,6 +209,19 @@ class Address extends Model
             get: fn (?string $value) => Str::contains($value ?: '', '/')
                 ? Str::of($value)->split('/[\s\/]+/')->last()
                 : $value,
+        );
+    }
+
+    /**
+     * In the `street_number` accessor, we are stripping out any Unit types and numbers. The issue with this is
+     * that the frontend assumes that this will include the unit type and number.
+     *
+     * This accessor exists to provide access to the underlying data in the database column.
+     */
+    protected function streetNumberRaw(): Attribute
+    {
+        return Attribute::make(
+            get: fn (?string $value) => (string) ($this->attributes['street_number'] ?? null),
         );
     }
 

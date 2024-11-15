@@ -31,7 +31,7 @@ class AddressData extends Data
     {
         return new static(
             id: $address->id,
-            streetNumber: $address->street_number ?: '',
+            streetNumber: $address->street_number_raw ?: '',
             streetName: $address->street_name ?: '',
             streetType: $address->street_type ?: '',
             suburb: $address->suburb ?: '',

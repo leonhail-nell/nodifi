@@ -24,7 +24,7 @@ class FullAddress extends Data implements Stringable
     public static function fromAddressModel(Models\Address $address)
     {
         return new static(
-            streetNumber: $address->street_number,
+            streetNumber: $address->street_number_raw,
             streetName: $address->street_name,
             streetType: $address->street_type,
             suburb: $address->suburb,
