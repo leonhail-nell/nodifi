@@ -158,6 +158,7 @@ export const PeopleIndex = () => {
   const {
     handleSubmit,
     getValues,
+    trigger,
     formState: { isDirty, isValid },
   } = methods;
 
@@ -287,7 +288,7 @@ export const PeopleIndex = () => {
   return (
     <>
       <PageContent isLoading={person.isLoading}>
-        <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleUpdate} />
+        <UnsavedChangesDialog shouldBlock={!isValid} onBlocked={trigger} onNavigate={handleUpdate} />
 
         <FormProvider {...methods}>
           <Stack spacing={1}>
