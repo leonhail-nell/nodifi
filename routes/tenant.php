@@ -55,7 +55,6 @@ use App\Http\Controllers\Pages\ServicingCalculatorController;
 use App\Http\Controllers\Pages\Settings\GroupLogoController;
 use App\Http\Controllers\Pages\Settings\GroupPageController;
 use App\Http\Controllers\Pages\Settings\GroupThemeController;
-use App\Http\Controllers\Pages\Settings\GroupTopSixLendersController;
 use App\Http\Controllers\Pages\Settings\GroupWidgetController;
 use App\Http\Controllers\Pages\Settings\TwoFactorPageController;
 use App\Http\Controllers\Pages\Settings\UserDefaultGroupController;
@@ -215,7 +214,6 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
                 Route::post('/settings/user/verify-two-factor', [TwoFactorPageController::class, 'verify'])->middleware(['auth', 'password.confirm'])->name('user.verify-two-factor');
                 Route::delete('/settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->middleware(['auth', 'password.confirm'])->name('user.two-factor-authentication.delete');
                 Route::put('settings/group/{group}/widget', [GroupWidgetController::class, 'update'])->name('group.widget.update');
-                Route::put('settings/group/{group}/top-lenders', GroupTopSixLendersController::class)->name('group.top-six-lenders.update');
                 Route::post('/settings/group/{group}/logo', [GroupLogoController::class, 'store'])->name('group.logo.store');
                 Route::delete('/settings/group/{group}/logo', [GroupLogoController::class, 'delete'])->name('group.logo.destroy');
                 Route::put('/settings/group/{group}/theme', [GroupThemeController::class, 'update'])->name('group.theme.update');

@@ -77,7 +77,6 @@ class User extends Authenticatable implements LodataReadonly
     public static $excludeFromSchemaAttributes = [
         'password',
         'remember_token',
-        'top_six_lenders',
         'is_invited_applicant',
     ];
 
@@ -101,7 +100,6 @@ class User extends Authenticatable implements LodataReadonly
         'two_factor_confirmed',
         'phone',
         'mycrm_id',
-        'top_six_lenders',
         'is_invited_applicant',
     ];
 
@@ -138,7 +136,6 @@ class User extends Authenticatable implements LodataReadonly
         'remember_token' => 'string',
         'default_group_id' => 'string',
         'mycrm_id' => 'string',
-        'top_six_lenders' => 'array',
         'is_invited_applicant' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

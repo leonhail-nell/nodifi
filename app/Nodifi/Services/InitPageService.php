@@ -113,7 +113,6 @@ class InitPageService extends Service
                     'contractor_abn',
                     'broker_manager',
                     'birthday',
-                    'top_six_lenders',
                     'is_invited_applicant',
                 ],
             ],

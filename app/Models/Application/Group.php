@@ -310,7 +310,7 @@ class Group extends Model implements LodataReadonly
             ->squish()
             ->value();
 
-        return $locality !== '' ? $locality : 'N/A';
+        return $locality !== '' ? $locality : '';
     }
 
     public function isManheim(): bool

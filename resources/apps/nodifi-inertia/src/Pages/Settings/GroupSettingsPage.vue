@@ -8,8 +8,7 @@ import { validHex } from '@/Rules/validHex';
 import { isLogo } from '@/Services/logo';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import useVuelidate from '@vuelidate/core';
-import { between, helpers, minLength, required } from '@vuelidate/validators';
-import { sortBy } from 'lodash';
+import { between, helpers, required } from '@vuelidate/validators';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import ColorPicker from 'primevue/colorpicker';
@@ -17,7 +16,6 @@ import Dropdown from 'primevue/dropdown';
 import FileUpload, { type FileUploadUploaderEvent } from 'primevue/fileupload';
 import InputMask from 'primevue/inputmask';
 import InputNumber from 'primevue/inputnumber';
-import MultiSelect from 'primevue/multiselect';
 import Textarea from 'primevue/textarea';
 import { useToast } from 'primevue/usetoast';
 import { onBeforeMount, ref } from 'vue';
@@ -39,7 +37,6 @@ const embed = useEmbed();
 
 onBeforeMount(() => {
   setColours(props.group);
-  topSixLendersForm.lenders = props.group.topSixLenders ?? [];
   widgetForm.origination_fee = props.group.widget?.originationFee ?? null;
   widgetForm.customer_discount_rate = props.group.widget?.customerDiscountRate ?? null;
   widgetForm.target = props.group.widget?.target ?? 'Submit as Tick n Flick';
@@ -50,30 +47,6 @@ function onSelectGroup() {
   if (selectedGroup.value && selectedGroup.value.id !== props.group.id) {
     router.visit(route('inertia.settings.group', selectedGroup.value.id));
   }
-}
-
-const topSixLendersRules = {
-  lenders: {
-    required: helpers.withMessage('Please select top six lenders', required),
-    minLength: helpers.withMessage('Please select top six lenders', minLength(6)),
-  },
-};
-
-const topSixLendersForm = useForm<{ lenders: App.Data.LenderData[] | [] }>({
-  lenders: [],
-});
-
-const vTopSixLendersForm = useVuelidate(topSixLendersRules, topSixLendersForm);
-
-async function onSaveLenders() {
-  if (!(await vTopSixLendersForm.value.$validate())) {
-    return;
-  }
-  topSixLendersForm.put(route('inertia.settings.group.top-six-lenders.update', selectedGroup.value.id), {
-    preserveScroll: true,
-    onStart: () => (isLoading.value = true),
-    onSuccess: () => (isLoading.value = false),
-  });
 }
 
 const themeFormRules = {
@@ -304,53 +277,6 @@ function onBack() {
             @update:model-value="onSelectGroup"
             v-if="embed !== NodifiIntegrations.mycrm"
           />
-        </div>
-      </div>
-
-      <!-- TOP SIX LENDERS -->
-      <div
-        class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8"
-        v-if="embed !== NodifiIntegrations.mycrm"
-      >
-        <div>
-          <h2 class="text-base font-semibold leading-7 text-black">Top Six Lenders</h2>
-          <p class="mt-1 text-sm leading-6 text-gray-400">
-            Pick your top six lenders to be displayed on compliance documents.
-          </p>
-        </div>
-
-        <div class="md:col-span-2">
-          <MultiSelect
-            filter
-            v-model="topSixLendersForm.lenders"
-            display="chip"
-            :options="sortBy(lenders, ['name'])"
-            option-label="name"
-            placeholder="Select Lender"
-            :max-selected-labels="6"
-            :selection-limit="6"
-            :show-toggle-all="false"
-            class="w-full"
-            :class="[vTopSixLendersForm.lenders.$errors[0]?.$message && 'p-invalid']"
-          />
-          <small class="p-error mt-2" id="preferred-lenders-error">{{
-            vTopSixLendersForm.lenders.$errors[0]?.$message || '&nbsp;'
-          }}</small>
-        </div>
-
-        <div class="col-span-full">
-          <div class="col-span-3 flex flex-row-reverse">
-            <div class="flex gap-x-4">
-              <Button
-                :disabled="isLoading"
-                class="!ml-auto"
-                outline
-                plain
-                label="Save Lenders"
-                @click="onSaveLenders"
-              />
-            </div>
-          </div>
         </div>
       </div>
 

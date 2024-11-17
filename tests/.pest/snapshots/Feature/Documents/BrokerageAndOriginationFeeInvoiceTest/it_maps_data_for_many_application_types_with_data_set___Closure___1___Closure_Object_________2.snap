@@ -15,7 +15,7 @@
     "businessName": "Nodifi",
     "businessAbn": "ABN: ",
     "businessAddress1": null,
-    "businessAddress2": "N\/A",
+    "businessAddress2": "",
     "clientName": "John Smiths Construction",
     "clientAddress": "2\/262 Marion Road, Netley, South Australia, 5037",
     "financeType": null,

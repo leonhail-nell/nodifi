@@ -5728,11 +5728,6 @@ parameters:
 		-
 			message: "#^Method Illuminate\\\\Http\\\\RedirectResponse\\:\\:withNotification\\(\\) invoked with 3 parameters, 1 required\\.$#"
 			count: 1
-			path: app/Http/Controllers/Pages/Settings/GroupTopSixLendersController.php
-
-		-
-			message: "#^Method Illuminate\\\\Http\\\\RedirectResponse\\:\\:withNotification\\(\\) invoked with 3 parameters, 1 required\\.$#"
-			count: 1
 			path: app/Http/Controllers/Pages/Settings/GroupWidgetController.php
 
 		-

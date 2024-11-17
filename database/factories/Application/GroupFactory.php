@@ -150,4 +150,20 @@ class GroupFactory extends Factory
             'account_number' => '1234 5678',
         ]);
     }
+
+    public function withTopSixLenders(): GroupFactory
+    {
+        return $this->afterCreating(function (Group $group) {
+            $group->settings->lenders->topSix = [
+                'Commonwealth Bank',
+                'ANZ Australia',
+                'Macquarie',
+                'National Australia Bank',
+                'Beyond Bank',
+                'BankWest',
+            ];
+
+            $group->save();
+        });
+    }
 }

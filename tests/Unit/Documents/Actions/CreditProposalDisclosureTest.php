@@ -106,7 +106,7 @@ it('gets data from mycrm and generates a credit proposal disclosure document', f
         ->partnerName->toBe('Nodifi')
         ->partnerCrn->toBe('N/A')
         ->partnerAddressLine1->toBe('N/A')
-        ->partnerAddressLine2->toBe('N/A')
+        ->partnerAddressLine2->toBe('')
         ->partnerAbn->toBe('N/A')
         ->partnerPhone->toBe('N/A')
         ->creditRepName->toBe('Some Credit Rep')

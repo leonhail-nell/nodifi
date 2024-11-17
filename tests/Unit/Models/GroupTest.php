@@ -208,7 +208,7 @@ it('formats address localities', function (string $expected, ?string $suburb, ?A
     ])->formatAddressLocality())->toBe($expected);
 })->with([
     'all fields' => ['Adelaide SA 5000', 'Adelaide', AuState::SA, '5000'],
-    'all null' => ['N/A', null, null, null],
+    'all null' => ['', null, null, null],
     'missing state' => ['Adelaide 5000', 'Adelaide', null, '5000'],
 ]);
 

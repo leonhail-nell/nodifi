@@ -30,13 +30,14 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
 
     public function data(): array
     {
-        /** @var Group $licensee */
-        $licensee = $this->application->group;
-        $licenseeLenders = $this->topLenders->licenseeInfo->topLenderList;
+        /** @var Group $creditRep */
+        $creditRep = $this->application->group;
 
-        /** @var User $creditRep */
-        $creditRep = $this->application->loan_writer;
-        $creditRepLenders = $this->topLenders->brokerInfo->topLenderList;
+        /** @var User $creditRepEmployee */
+        $creditRepEmployee = $this->application->loan_writer;
+
+        $licenseeLenders = $this->topLenders->licenseeInfo->topLenderList;
+        $creditRepLenders = $creditRep->settings->lenders->topSix;
 
         return [
             'logoPath' => $this->application->group->settings->theme->logoPath
@@ -53,29 +54,29 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
             'licenseeAcl' => $this->creditLicense->creditLicenseNumber,
             'licenseePhone' => $this->creditLicense->phone,
             'licenseeAddress' => $this->creditLicense->address,
-            'licenseeLender1' => $licenseeLenders[0]?->lenderName ?? 'N/A',
-            'licenseeLender2' => $licenseeLenders[1]?->lenderName ?? 'N/A',
-            'licenseeLender3' => $licenseeLenders[2]?->lenderName ?? 'N/A',
-            'licenseeLender4' => $licenseeLenders[3]?->lenderName ?? 'N/A',
-            'licenseeLender5' => $licenseeLenders[4]?->lenderName ?? 'N/A',
-            'licenseeLender6' => $licenseeLenders[5]?->lenderName ?? 'N/A',
-            'creditRepName' => $licensee->name,
-            'creditRepAbn' => $licensee->abn ?: 'N/A',
-            'creditRepCrn' => $this->creditLicense->orgCreditRepresentativeNumber ?: 'N/A',
-            'creditRepPhone' => $licensee->phone ?: 'N/A',
-            'creditRepAddressLine1' => $licensee->address ?: 'N/A',
-            'creditRepAddressLine2' => $licensee->formatAddressLocality(),
-            'creditRepEmployeeName' => $creditRep->name ?: 'N/A',
-            'creditRepEmployeeAbn' => $creditRep->contractor_abn ?: 'N/A',
-            'creditRepEmployeeCrn' => $this->creditLicense->creditRepresentativeNumber ?: 'N/A',
-            'creditRepEmployeePhone' => $creditRep->phone ?: 'N/A',
-            'creditRepEmployeeEmail' => $creditRep->email,
-            'creditRepLender1' => $creditRepLenders[0]?->lenderName ?? 'N/A',
-            'creditRepLender2' => $creditRepLenders[1]?->lenderName ?? 'N/A',
-            'creditRepLender3' => $creditRepLenders[2]?->lenderName ?? 'N/A',
-            'creditRepLender4' => $creditRepLenders[3]?->lenderName ?? 'N/A',
-            'creditRepLender5' => $creditRepLenders[4]?->lenderName ?? 'N/A',
-            'creditRepLender6' => $creditRepLenders[5]?->lenderName ?? 'N/A',
+            'licenseeLender1' => $licenseeLenders[0]?->lenderName ?? null,
+            'licenseeLender2' => $licenseeLenders[1]?->lenderName ?? null,
+            'licenseeLender3' => $licenseeLenders[2]?->lenderName ?? null,
+            'licenseeLender4' => $licenseeLenders[3]?->lenderName ?? null,
+            'licenseeLender5' => $licenseeLenders[4]?->lenderName ?? null,
+            'licenseeLender6' => $licenseeLenders[5]?->lenderName ?? null,
+            'creditRepName' => $creditRep->name,
+            'creditRepAbn' => $creditRep->abn,
+            'creditRepCrn' => $this->creditLicense->orgCreditRepresentativeNumber,
+            'creditRepPhone' => $creditRep->phone,
+            'creditRepAddressLine1' => $creditRep->address,
+            'creditRepAddressLine2' => $creditRep->formatAddressLocality(),
+            'creditRepEmployeeName' => $creditRepEmployee->name,
+            'creditRepEmployeeAbn' => $creditRepEmployee->contractor_abn,
+            'creditRepEmployeeCrn' => $this->creditLicense->creditRepresentativeNumber,
+            'creditRepEmployeePhone' => $creditRepEmployee->phone,
+            'creditRepEmployeeEmail' => $creditRepEmployee->email,
+            'creditRepLender1' => $creditRepLenders[0] ?? null,
+            'creditRepLender2' => $creditRepLenders[1] ?? null,
+            'creditRepLender3' => $creditRepLenders[2] ?? null,
+            'creditRepLender4' => $creditRepLenders[3] ?? null,
+            'creditRepLender5' => $creditRepLenders[4] ?? null,
+            'creditRepLender6' => $creditRepLenders[5] ?? null,
         ];
     }
 
@@ -89,6 +90,16 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
         throw_unless(
             $this->application->loan_writer,
             DocumentGenerationFailed::missingData(static::class, 'Application is missing owner')
+        );
+
+        throw_unless(
+            $this->application->group->settings->lenders->topSix,
+            DocumentGenerationFailed::missingData(static::class, 'Loan writer of application is missing top 6 lenders')
+        );
+
+        throw_unless(
+            count(array_filter($this->application->group->settings->lenders->topSix)) === 6,
+            DocumentGenerationFailed::missingData(static::class, 'Loan writer requires exactly 6 top lenders')
         );
     }
 }
