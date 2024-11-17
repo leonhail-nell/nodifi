@@ -89,3 +89,55 @@ it('requires a valid guest token in order to create a guest application', functi
         ])
         ->assertUnauthorized();
 });
+
+it('cannot access guest apps that are older than seven days', function () {
+    $this->travelTo('2024-01-01 00:00:00');
+
+    $application = Application::factory()->guest()->create();
+    $ownedApplication = Application::factory()->owned($user = $this->resolveActor('user'))->create();
+
+    $this->travelTo('2024-01-07 23:59:59');
+
+    $this
+        ->withResourceType('applications')
+        ->doRead($application->id, [
+            'key' => [
+                'guid' => $application->guid,
+            ],
+        ], $this->authenticateAsGuest())
+        ->assertFetchedOne($application);
+
+    $this->travelTo('2024-01-08 00:00:01');
+
+    $this
+        ->withResourceType('applications')
+        ->doRead($application->id, [
+            'key' => [
+                'guid' => $application->guid,
+            ],
+        ], $this->authenticateAsGuest())
+        ->assertForbidden();
+
+    $this
+        ->withResourceType('applications')
+        ->doRead($application->id, [
+            'key' => [
+                'guid' => $application->guid,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
+
+    $this
+        ->withResourceType('applications')
+        ->doRead($ownedApplication->id, [
+            'key' => [
+                'guid' => $ownedApplication->guid,
+            ],
+        ], $this->authenticateAs($user))
+        ->assertOk();
+
+    $this
+        ->withResourceType('applications')
+        ->doRead($ownedApplication->id, $this->authenticateAs($user))
+        ->assertOk();
+});

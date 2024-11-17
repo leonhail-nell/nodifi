@@ -8,6 +8,7 @@ use App\Permission;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Date;
 use Symfony\Component\HttpFoundation\Response;
 
 class GuestAppValidation
@@ -180,6 +181,10 @@ class GuestAppValidation
 
             if (count($guids) === 1 && ! in_array($app->guid, $guids)) {
                 abort(403, 'Key is incorrect for this/related application.');
+            }
+
+            if (Date::now()->subDays(7)->isAfter($app->created_at)) {
+                abort(403, 'Cannot access application as it is more than one week old. Please create a new one or re-request access.');
             }
         }
     }
