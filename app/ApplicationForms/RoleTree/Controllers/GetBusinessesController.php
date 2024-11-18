@@ -29,6 +29,7 @@ class GetBusinessesController
         return BusinessEntityData::collection(
             $application
                 ->businesses
+                ->reject(fn ($business) => is_null($business->kind_id))
                 ->reject->detectCyclicDependency($parent)
                 ->values()
         );

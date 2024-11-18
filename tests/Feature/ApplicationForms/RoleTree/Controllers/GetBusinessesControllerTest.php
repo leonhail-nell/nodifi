@@ -109,4 +109,34 @@ describe(GetBusinessesController::class, function () {
                 expect($response->json())->toHaveCount(2);
             });
     });
+
+    it('does not return businesses with no kindId', function () {
+        $part = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->primaryCompanyBusiness()->create())
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        $this->application->businesses()->save(
+            Business::factory()->make([
+                'kind_id' => null,
+            ])
+        );
+
+        $this->application->businesses()->save(
+            Business::factory()->trust()->make()
+        );
+
+        getJson(
+            uri: route('api.v2.applications.forms.role-tree.businesses', [
+                'parentPartId' => $part->id,
+                'application' => $this->application->guid,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())->toHaveCount(1);
+            });
+    });
 });
