@@ -34,6 +34,7 @@ class LixiTraveler
     {
         $this->famResources = collect();
         $this->referralHub = null;
+        $this->referralType = Form::myCrmTickFlick();
     }
 
     public function setApplication(Application $application): self

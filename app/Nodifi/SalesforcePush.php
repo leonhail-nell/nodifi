@@ -86,6 +86,11 @@ abstract class SalesforcePush
 
     public function createLeadToSalesforce($leadDataJSON, $leadData)
     {
+        Log::info('Creating LEVIN Lead Data', [
+            'leadDataJson' => $leadDataJSON,
+            'applicationGuid' => $this->application?->guid ?? 'Unknown',
+        ]);
+
         if (blank(data_get($leadDataJSON, 'LastName')) &&
             blank((data_get($leadDataJSON, 'MobilePhone')) ||
             blank(data_get($leadDataJSON, 'Email')))
@@ -143,6 +148,11 @@ abstract class SalesforcePush
 
     public function updateLeadToSalesforce($leadDataJSON, $leadData)
     {
+        Log::info('Updating LEVIN Lead Data', [
+            'leadDataJson' => $leadDataJSON,
+            'applicationGuid' => $this->application?->guid ?? 'Unknown',
+        ]);
+
         $opportunityID = $this->salesforce->fetchConvertedOpportunityId(data_get($leadData, 'Id'));
 
         if (! blank($opportunityID)) {

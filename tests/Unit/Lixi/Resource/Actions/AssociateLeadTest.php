@@ -85,7 +85,7 @@ it('handles each of the loan types when submitting', function (?string $setLoanV
 
     $associateLead = new AssociateLead(Request::create('', 'POST', [
         'referralHubId' => $hub->id,
-        'referralTypeId' => 1,
+        'referralTypeId' => null,
         'loans' => [
             'loanType' => $setLoanValue,
         ],
@@ -93,6 +93,7 @@ it('handles each of the loan types when submitting', function (?string $setLoanV
     $associateLead($traveller, fn () => null);
 
     expect($traveller->getApplication()->lead)
+        ->form->toBe(Form::myCrmTickFlick())
         ->loan_type->toBe($loanType)
         ->finance_for_business_purposes->toBe($businessPurposes->value);
 

@@ -40,12 +40,12 @@ class TransformLixi
     public function __construct(
         LixiPackage $package,
         ?ReferralHub $referralHub = null,
-        Form $referralType = new Form('Tick n Flick'),
+        ?Form $referralType = null,
     ) {
         $this->traveler = LixiTraveler::make()
             ->setLixiPackage($package)
             ->setReferralHub($referralHub)
-            ->setReferralType($referralType);
+            ->setReferralType($referralType ?? Form::myCrmTickFlick());
     }
 
     public function toNodifi(): Application
