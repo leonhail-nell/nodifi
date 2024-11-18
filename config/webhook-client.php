@@ -3,9 +3,12 @@
 use App\Box\Jobs\ProcessBoxSignWebhook;
 use App\Leads\Webhooks\BrokerWebsiteGravityFormWebhook;
 use App\Leads\Webhooks\UnbounceWebhook;
+use App\PositiveSalaryPackaging\Webhooks\Jobs\PspWebhook;
+use App\PositiveSalaryPackaging\Webhooks\Profile\PspProfile;
 use App\Webhooks\SignatureValidators\BoxSignatureValidator;
 use App\Webhooks\SignatureValidators\SecretSignatureValidator;
 use Spatie\WebhookClient\Models\WebhookCall;
+use Spatie\WebhookClient\SignatureValidator\DefaultSignatureValidator;
 use Spatie\WebhookClient\WebhookProfile\ProcessEverythingWebhookProfile;
 use Spatie\WebhookClient\WebhookResponse\DefaultRespondsTo;
 
@@ -43,6 +46,17 @@ return [
             'webhook_model' => WebhookCall::class,
             'store_headers' => ['*'],
             'process_webhook_job' => UnbounceWebhook::class,
+        ],
+        [
+            'name' => 'applications.psp',
+            'signature_header_name' => 'Signature',
+            'signing_secret' => env('PSP_WEBHOOK_SECRET'),
+            'signature_validator' => DefaultSignatureValidator::class,
+            'webhook_profile' => PspProfile::class,
+            'webhook_response' => DefaultRespondsTo::class,
+            'webhook_model' => WebhookCall::class,
+            'store_headers' => ['*'],
+            'process_webhook_job' => PspWebhook::class,
         ],
     ],
     'delete_after_days' => null,
