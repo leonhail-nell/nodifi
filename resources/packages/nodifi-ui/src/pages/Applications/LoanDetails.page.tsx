@@ -7,12 +7,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export const LoanDetails = () => {
   const { application } = useParams();
-  const { isFetching } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { isLoading } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
   const navigate = useNavigate();
 
   const [open] = useModal(Modal.EditLoanDetailsDrawer);
 
-  if (isFetching) {
+  if (isLoading) {
     return <PageLoader isLoading />;
   }
 
