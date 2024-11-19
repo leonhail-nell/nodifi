@@ -10,6 +10,6 @@ class DocumentDataViaMyCRM
 {
     public function resolve(?User $user): bool
     {
-        return config('features.document_data_via_mycrm.enabled') || ($user && $user->isTesting());
+        return $user?->userSetting?->can_use_document_data_via_mycrm || config('features.document_data_via_mycrm.enabled');
     }
 }

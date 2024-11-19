@@ -7,13 +7,14 @@ namespace Tests\Unit\Documents;
 use App\Data\Groups\GroupSettingsData;
 use App\Documents\Actions\CreditGuideAndQuote;
 use App\Documents\Exceptions\DocumentGenerationFailed;
+use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\MyCRM\Requests\GetTopLendersRequest;
 use App\User;
-use Config;
 use Illuminate\Support\Facades\Date;
+use Laravel\Pennant\Feature;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
@@ -70,7 +71,7 @@ it('maps an introducer that is an employee of a credit licensee', function () {
 });
 
 it('gets data from mycrm and generates a credit guide and quote', function () {
-    Config::set('features.document_data_via_mycrm.enabled', true);
+    Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
@@ -107,7 +108,7 @@ it('gets data from mycrm and generates a credit guide and quote', function () {
 });
 
 it('throws if top six lenders not set on user', function () {
-    Config::set('features.document_data_via_mycrm.enabled', true);
+    Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
@@ -140,7 +141,7 @@ it('throws if top six lenders not set on user', function () {
 })->expectException(DocumentGenerationFailed::class);
 
 it('throws if not all top six lenders are set', function () {
-    Config::set('features.document_data_via_mycrm.enabled', true);
+    Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),

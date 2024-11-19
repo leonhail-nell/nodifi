@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Tests\Unit\Documents;
 
 use App\Documents\Actions\PrivacyForApplicant;
+use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\MyCRM\Requests\GetTopLendersRequest;
 use App\User;
-use Config;
+use Laravel\Pennant\Feature;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
@@ -94,7 +95,7 @@ it('maps an introducer that is an employee of a credit license', function () {
 });
 
 it('gets data from mycrm to generate a privacy disclosure', function () {
-    Config::set('features.document_data_via_mycrm.enabled', true);
+    Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),

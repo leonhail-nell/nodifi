@@ -134,6 +134,7 @@ class InitPageService extends Service
                     'can_execute_referral_hub_agreement',
                     'introducer',
                     'introducer_support',
+                    'can_use_document_data_via_mycrm',
                 ],
             ],
             [

@@ -32,6 +32,7 @@ class UserSettingFactory extends Factory
             'can_select_app_commercial_asset' => $this->faker->randomElement([0, 1]),
             'can_select_app_commercial_funding' => $this->faker->randomElement([0, 1]),
             'can_select_app_inspector' => $this->faker->randomElement([0, 1, null]),
+            'can_use_document_data_via_mycrm' => false,
             'asset_broker' => $this->faker->randomElement([0, 1]),
         ];
     }

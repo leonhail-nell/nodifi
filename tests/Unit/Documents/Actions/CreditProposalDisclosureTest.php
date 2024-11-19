@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Documents;
 
 use App\Enums\LenderSlug;
+use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Lender;
@@ -13,8 +14,8 @@ use App\Models\Application\Person;
 use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\MyCRM\Requests\GetTopLendersRequest;
 use App\User;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
+use Laravel\Pennant\Feature;
 use RuntimeException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -29,7 +30,7 @@ beforeEach(function () {
 });
 
 it('throws if mycrm_id is missing for the owner of the application', function () {
-    Config::set('features.document_data_via_mycrm.enabled', true);
+    Feature::define(DocumentDataViaMyCRM::class, true);
 
     $application = Application::factory()->create([
         'owner_user_id' => User::factory()->create(),
@@ -44,7 +45,7 @@ it('throws if mycrm_id is missing for the owner of the application', function ()
 })->throws(RuntimeException::class);
 
 it('gets data from mycrm and generates a credit proposal disclosure document', function () {
-    Config::set('features.document_data_via_mycrm.enabled', true);
+    Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),

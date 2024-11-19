@@ -15,6 +15,7 @@ class Schema extends BaseSchema
         return Arr::except(parent::getAttributes($resource), [
             'can-use-application-forms',
             'can-execute-referral-hub-agreement',
+            'can-use-document-data-via-mycrm',
         ]);
     }
 

@@ -56,6 +56,7 @@ class UserSetting extends Model
         'can_select_credit_papers',
         'can_use_application_forms',
         'can_execute_referral_hub_agreement',
+        'can_use_document_data_via_mycrm',
         'asset_broker',
         'restrict_to_lightning_lenders',
         'introducer',
@@ -95,6 +96,7 @@ class UserSetting extends Model
         'can_select_credit_papers' => 'integer',
         'can_use_application_forms' => 'boolean',
         'can_execute_referral_hub_agreement' => 'boolean',
+        'can_use_document_data_via_mycrm' => 'boolean',
         'asset_broker' => 'integer',
         'restrict_to_lightning_lenders' => 'array',
     ];
