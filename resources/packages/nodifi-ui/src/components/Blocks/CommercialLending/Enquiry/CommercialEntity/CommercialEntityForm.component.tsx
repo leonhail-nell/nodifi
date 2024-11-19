@@ -2,10 +2,9 @@ import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField } f
 import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
 import { CommercialEntitySchemaType } from '@/schemas';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
-import { SearchOutlined } from '@mui/icons-material';
-import { Autocomplete, Button, Stack, TextField } from '@mui/material';
+import { SearchOutlined, WarningAmber } from '@mui/icons-material';
+import { Alert, AlertTitle, Autocomplete, Button, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
-import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 type CommercialEntityForm = {
@@ -15,19 +14,16 @@ type CommercialEntityForm = {
 
 export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntityForm) => {
   const {
-    formState: { errors },
+    formState: { errors, dirtyFields },
     control,
     watch,
     register,
   } = useFormContext<CommercialEntitySchemaType>();
 
   const entityType = watch('entityType');
-
   const id = watch('id');
 
   const typeOptions = isTrust ? trustEntityTypeOptions : entityTypeOptions;
-
-  const canUpdateEntityType = useMemo(() => id.length === 0, [id]);
 
   return (
     <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12 }}>
@@ -44,10 +40,7 @@ export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntit
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'entityType'}
-                  onChange={(_, data) => {
-                    onChange(data?.value);
-                  }}
-                  disabled={!canUpdateEntityType}
+                  onChange={(_, data) => onChange(data?.value)}
                   value={typeOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.label === value.label}
                   options={typeOptions}
@@ -59,7 +52,18 @@ export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntit
         />
       </LayoutGridItem>
 
-      <LayoutGridItem breakPoints={{ xs: 0, sm: 6 }} />
+      {dirtyFields.entityType && id ? (
+        <LayoutGridItem breakPoints={{ xs: 12 }} marginBottom={1}>
+          <Alert severity={'warning'} icon={<WarningAmber fontSize={'small'} />}>
+            <AlertTitle sx={{ fontSize: 14 }} color={'inherit'}>
+              Changing the entity type will remove all direct relationships from this entity. These relationships can be
+              re-created using the "Select Existing" option
+            </AlertTitle>
+          </Alert>
+        </LayoutGridItem>
+      ) : (
+        <LayoutGridItem breakPoints={{ xs: 0, sm: 6 }} />
+      )}
 
       <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
         <FieldWrapper
