@@ -5,7 +5,7 @@ import { format } from 'date-fns';
 
 type DownloadBrokerageAndOriginationFeeInvoiceRequest = {
   applicationGuid?: string;
-  invoiceType: string;
+  invoiceType: string | null;
   lenderSlug: string;
   invoiceTo: string;
   invoiceDate: Date | null;

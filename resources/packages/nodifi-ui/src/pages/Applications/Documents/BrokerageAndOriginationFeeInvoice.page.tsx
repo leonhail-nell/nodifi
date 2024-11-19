@@ -6,10 +6,15 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  PayeeDetailsForm,
 } from '@/components';
-import { useDownloadBrokerageAndOriginationFeeInvoice } from '@/hooks';
+import { useCurrentUser, useDownloadBrokerageAndOriginationFeeInvoice } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { BrokerageAndOriginationInvoiceIndexSchemaType, brokerageAndOriginationInvoiceIndexSchema } from '@/schemas';
+import { BrokerageAndOriginationInvoiceSchemaType, brokerageAndOriginationInvoiceSchema } from '@/schemas';
+import {
+  EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
+  EnumsDocumentsBrokerageAndOriginationInvoiceType,
+} from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography } from '@mui/material';
 import { format } from 'date-fns';
@@ -18,25 +23,49 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
 export const BrokerageAndOriginationFeeInvoiceIndex = () => {
+  const { data: currentUser, isSuccess } = useCurrentUser();
   const { application } = useParams();
   const { mutate: downloadBrokerage, isLoading: downloadBrokerageIsLoading } =
     useDownloadBrokerageAndOriginationFeeInvoice();
   const { addNotification } = useNotifications();
 
-  const methods = useForm<BrokerageAndOriginationInvoiceIndexSchemaType>({
-    resolver: zodResolver(brokerageAndOriginationInvoiceIndexSchema),
+  const methods = useForm<BrokerageAndOriginationInvoiceSchemaType>({
+    resolver: zodResolver(brokerageAndOriginationInvoiceSchema),
     defaultValues: {
       brokerageAndOriginationFeeInvoiceForm: {
-        invoiceType: undefined,
+        invoiceType: null,
         lenderSlug: '',
-        invoiceTo: undefined,
+        invoiceTo: EnumsDocumentsBrokerageAndOriginationInvoiceTarget.Customer,
         invoiceDate: null,
         invoiceReference: '',
         lineItemDescription: '',
         priceIncGst: '',
       },
+      payeeDetailsForm: {
+        accountName: '',
+        accountBsb: '',
+        accountNumber: '',
+      },
     },
     mode: 'onBlur',
+    ...(isSuccess && {
+      values: {
+        brokerageAndOriginationFeeInvoiceForm: {
+          invoiceType: null,
+          lenderSlug: '',
+          invoiceTo: EnumsDocumentsBrokerageAndOriginationInvoiceTarget.Customer,
+          invoiceDate: null,
+          invoiceReference: '',
+          lineItemDescription: '',
+          priceIncGst: '',
+        },
+        payeeDetailsForm: {
+          accountName: currentUser.user.defaultGroup?.accountName ?? '',
+          accountBsb: currentUser.user.defaultGroup?.bsbNumber ?? '',
+          accountNumber: currentUser.user.defaultGroup?.accountNumber ?? '',
+        },
+      },
+    }),
   });
 
   const { handleSubmit } = methods;
@@ -63,7 +92,9 @@ export const BrokerageAndOriginationFeeInvoiceIndex = () => {
       (data) => {
         const params: Record<string, string> = {
           applicationGuid: application ?? '',
-          invoiceType: data.brokerageAndOriginationFeeInvoiceForm.invoiceType,
+          invoiceType:
+            data.brokerageAndOriginationFeeInvoiceForm.invoiceType ??
+            EnumsDocumentsBrokerageAndOriginationInvoiceType.Brokerage,
           lenderSlug: data.brokerageAndOriginationFeeInvoiceForm.lenderSlug,
           invoiceTo: data.brokerageAndOriginationFeeInvoiceForm.invoiceTo,
           invoiceDate: data.brokerageAndOriginationFeeInvoiceForm?.invoiceDate
@@ -72,6 +103,7 @@ export const BrokerageAndOriginationFeeInvoiceIndex = () => {
           invoiceReference: data.brokerageAndOriginationFeeInvoiceForm.invoiceReference,
           lineItemDescription: data.brokerageAndOriginationFeeInvoiceForm.lineItemDescription,
           priceIncGst: data.brokerageAndOriginationFeeInvoiceForm.priceIncGst,
+          ...data.payeeDetailsForm,
         };
 
         const queryString = new URLSearchParams(params).toString();
@@ -96,6 +128,7 @@ export const BrokerageAndOriginationFeeInvoiceIndex = () => {
       <PageContent>
         <FormProvider {...methods}>
           <BrokerageAndOriginationFeeInvoiceForm application={application ?? ''} />
+          <PayeeDetailsForm />
         </FormProvider>
       </PageContent>
 

@@ -42,7 +42,7 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
     cy.get('#brokerageAndOriginationFeeInvoicePrice').should('have.value', '');
 
     // Set invoice type and check autocomplete fields.
-    cy.contains('Suggested from setup:').should('exist');
+    cy.contains('Suggested from setup:').should('not.exist');
     cy.contains('Origination').click();
     cy.contains('Suggested from setup:').should('exist');
 

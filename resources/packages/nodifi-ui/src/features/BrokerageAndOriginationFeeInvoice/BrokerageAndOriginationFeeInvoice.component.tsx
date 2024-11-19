@@ -9,10 +9,7 @@ import {
 } from '@/components';
 import { useCurrentUser } from '@/hooks';
 import { BrokerageAndOriginationInvoiceSchemaType, brokerageAndOriginationInvoiceSchema } from '@/schemas';
-import {
-  EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
-  EnumsDocumentsBrokerageAndOriginationInvoiceType,
-} from '@/types/enums';
+import { EnumsDocumentsBrokerageAndOriginationInvoiceTarget } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { maskitoParseNumber } from '@maskito/kit';
 import { Typography } from '@mui/material';
@@ -34,7 +31,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
     resolver: zodResolver(brokerageAndOriginationInvoiceSchema),
     defaultValues: {
       brokerageAndOriginationFeeInvoiceForm: {
-        invoiceType: undefined,
+        invoiceType: null,
         lenderSlug: '',
         invoiceTo: EnumsDocumentsBrokerageAndOriginationInvoiceTarget.Customer,
         invoiceDate: null,
@@ -53,7 +50,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
       ? {
           values: {
             brokerageAndOriginationFeeInvoiceForm: {
-              invoiceType: EnumsDocumentsBrokerageAndOriginationInvoiceType.Brokerage,
+              invoiceType: null,
               lenderSlug: '',
               invoiceTo: EnumsDocumentsBrokerageAndOriginationInvoiceTarget.Customer,
               invoiceDate: null,

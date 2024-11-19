@@ -19,7 +19,6 @@ export * from './BidPreference.schema';
 export * from './BidSecondaryPreference.schema';
 export * from './BrokerageAndOriginationInvoice.schema';
 export * from './BrokerageAndOriginationInvoiceForm.schema';
-export * from './BrokerageAndOriginationInvoiceIndex.schema';
 export * from './ChangeApplicationStatus.schema';
 export * from './ChangeApplicationType.schema';
 export * from './ChangePassword.schema';

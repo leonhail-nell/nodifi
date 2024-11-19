@@ -54,6 +54,9 @@ it('maps data for many application types', function (
         invoiceReference: '#REF-123',
         lineItemDescription: 'Brokerage Fee - Customer Invoice',
         priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     $brokerageForLenderDocument = new BrokerageAndOriginationFeeInvoice(
@@ -65,6 +68,9 @@ it('maps data for many application types', function (
         invoiceReference: '#WES-123',
         lineItemDescription: 'Brokerage Fee - Lender Invoice',
         priceIncGst: Money::make(12.89),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     $originationForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
@@ -76,6 +82,9 @@ it('maps data for many application types', function (
         invoiceReference: '#CUS-123',
         lineItemDescription: 'Origination Fee - Customer Invoice',
         priceIncGst: Money::make(22.22),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     $originationForLenderDocument = new BrokerageAndOriginationFeeInvoice(
@@ -87,6 +96,9 @@ it('maps data for many application types', function (
         invoiceReference: '#LEN-123',
         lineItemDescription: 'Origination Fee - Lender Invoice',
         priceIncGst: Money::make(110.00),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     $this->assertInstanceOf(BrokerageAndOriginationFeeInvoice::class, $brokerageForCustomerDocument);
@@ -117,6 +129,9 @@ it('handles null applicant', function () {
         invoiceReference: '#NULL-FOO',
         lineItemDescription: 'Beep Boop',
         priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     $this->assertInstanceOf(BrokerageAndOriginationFeeInvoice::class, $document);
@@ -139,6 +154,9 @@ it('creates drafts', function () {
         lineItemDescription: '',
         priceIncGst: Money::make(123.45),
         isDraft: true,
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678',
     );
 
     $this->assertInstanceOf(BrokerageAndOriginationFeeInvoice::class, $document);
@@ -160,6 +178,9 @@ it('maps broker group details', function (): void {
         invoiceReference: '#REF-123',
         lineItemDescription: 'Brokerage Fee - Customer Invoice',
         priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
@@ -193,6 +214,9 @@ it('correctly sets client name', function (
         invoiceReference: '#REF-123',
         lineItemDescription: 'Brokerage Fee - Customer Invoice',
         priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))->clientName->toBe($expectedClientName);
@@ -222,6 +246,9 @@ it('correctly sets client address', function (
         invoiceReference: '#REF-123',
         lineItemDescription: 'Brokerage Fee - Customer Invoice',
         priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))->clientAddress->toBe($expectedClientAddress);
@@ -251,6 +278,9 @@ it('maps loan details', function (): void {
         invoiceReference: '#REF-123',
         lineItemDescription: 'Brokerage Fee - Customer Invoice',
         priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
@@ -297,6 +327,9 @@ it('correctly maps finance type', function (): void {
         invoiceReference: '#REF-123',
         lineItemDescription: 'Brokerage Fee - Customer Invoice',
         priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
@@ -322,12 +355,41 @@ it('maps group bank details', function (): void {
         invoiceReference: '#REF-123',
         lineItemDescription: 'Brokerage Fee - Customer Invoice',
         priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
         ->accountName->toBe('Security Viancs Bank')
         ->accountBsb->toBe('123456')
         ->accountNumber->toBe('87654321');
+});
+
+it('sets user input bank details when its not available in group', function (): void {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+
+    $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
+    $application->save();
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'USER INPUT OF THE TESTY TEST',
+        accountBsb: '032999',
+        accountNumber: '999994'
+    );
+
+    expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
+        ->accountName->toBe('USER INPUT OF THE TESTY TEST')
+        ->accountBsb->toBe('032999')
+        ->accountNumber->toBe('999994');
 });
 
 it('correctly computes total ex GST', function (
@@ -350,6 +412,9 @@ it('correctly computes total ex GST', function (
         invoiceReference: '#REF-123',
         lineItemDescription: 'Brokerage Fee - Customer Invoice',
         priceIncGst: Money::make($priceIncGst),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))

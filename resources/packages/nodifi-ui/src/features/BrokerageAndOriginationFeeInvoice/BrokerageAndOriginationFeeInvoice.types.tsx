@@ -6,7 +6,7 @@ import {
 export type BrokerageAndOriginationInvoiceDownloadType = 'Preview' | 'Download';
 
 export interface BrokerageAndOriginationFeeInvoicePayload {
-  invoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType;
+  invoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType | null;
   lenderSlug: string;
   invoiceTo: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget;
   invoiceDate: Date | null;
