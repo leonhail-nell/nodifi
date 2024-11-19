@@ -229,7 +229,7 @@ export const QuoteWizardPage = () => {
 
     if (quoteSetting) {
       await generateQuotePdf.mutateAsync({ id: quoteSetting.id, lenders });
-      navigate(`../quotes/${quoteSetting.id}`);
+      navigate(`../${quoteSetting.id}`);
     }
   };
 
@@ -244,7 +244,7 @@ export const QuoteWizardPage = () => {
     async (quote: QuoteFormSchemaType) => {
       const quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(quote));
 
-      navigate(`../quotes/${quoteSetting.id}`);
+      navigate(`../${quoteSetting.id}`);
     },
     [createQuote, navigate]
   );
