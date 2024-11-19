@@ -38,10 +38,9 @@ export const ScrollToSectionSidebar = ({
       <Stack width={'100%'}>{node}</Stack>
 
       {sections.map((section) => (
-        <Stack width={'100%'} justifyContent={'start'}>
+        <Stack width={'100%'} justifyContent={'start'} key={section.id}>
           <StyledButton
             variant={'text'}
-            key={section.id}
             onClick={() => handleScrollToSection(section.id)}
             active={currentSection === section.id}
             fullWidth

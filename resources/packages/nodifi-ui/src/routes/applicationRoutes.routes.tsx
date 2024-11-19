@@ -11,6 +11,7 @@ import {
   EditCpdDocument,
   EditSecurity,
   Entities,
+  EntitiesLayout,
   GenerateDocument,
   IndividualNode,
   LoanDetails,
@@ -90,15 +91,21 @@ export const applicationRoutes = (): RouteObject[] => [
             element: <EntitiesLoader />,
             children: [
               {
-                index: true,
-                element: <Entities />,
-              },
-              {
-                path: ':node',
+                path: ':structure',
+                element: <EntitiesLayout />,
                 children: [
                   {
-                    path: 'details',
-                    element: <IndividualNode />,
+                    index: true,
+                    element: <Entities />,
+                  },
+                  {
+                    path: ':node',
+                    children: [
+                      {
+                        path: 'details',
+                        element: <IndividualNode />,
+                      },
+                    ],
                   },
                 ],
               },

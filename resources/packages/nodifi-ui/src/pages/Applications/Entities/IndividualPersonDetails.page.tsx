@@ -21,7 +21,7 @@ import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.RoleTree.Data.Responses.NodeData }) => {
-  const { application } = useParams();
+  const { application, structure } = useParams();
   const { data: applicationData } = useApplication(application);
   const { data: individualPersonData, isLoading } = useGetIndividualPersonDetails(application, node?.entity.id, {
     useErrorBoundary: true,
@@ -30,21 +30,21 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
 
   const handleDetailsEdit = useCallback(() => {
     return navigate(
-      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/details`
+      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/details`
     );
-  }, [applicationData?.applicationType, navigate, node.id]);
+  }, [applicationData?.applicationType, navigate, structure, node.id]);
 
   const handleGeneralExpensesEdit = useCallback(() => {
     return navigate(
-      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/expenses`
+      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/expenses`
     );
-  }, [applicationData?.applicationType, navigate, node.id]);
+  }, [applicationData?.applicationType, navigate, structure, node.id]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
     return navigate(
-      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/assets-and-liabilities`
+      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
     );
-  }, [applicationData?.applicationType, navigate, node.id]);
+  }, [applicationData?.applicationType, navigate, structure, node.id]);
 
   const sections = useMemo(() => {
     return [

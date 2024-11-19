@@ -21,7 +21,7 @@ export const IndividualBusinessDetails = ({
 }: {
   node: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
 }) => {
-  const { application } = useParams();
+  const { application, structure } = useParams();
   const { data: applicationData } = useApplication(application);
   const { data: individualBusinessData, isLoading } = useGetIndividualBusinessDetails(application, node.entity.id, {
     useErrorBoundary: true,
@@ -30,21 +30,21 @@ export const IndividualBusinessDetails = ({
 
   const handleDetailsEdit = useCallback(() => {
     return navigate(
-      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/details`
+      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/details`
     );
-  }, [applicationData?.applicationType, navigate, node.id]);
+  }, [applicationData?.applicationType, navigate, structure, node.id]);
 
   const handleFinancialsEdit = useCallback(() => {
     return navigate(
-      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/income`
+      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/income`
     );
-  }, [navigate, applicationData?.applicationType, node.id]);
+  }, [navigate, applicationData?.applicationType, structure, node.id]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
     return navigate(
-      `../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/${node.id}/assets-and-liabilities`
+      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
     );
-  }, [navigate, applicationData?.applicationType, node.id]);
+  }, [navigate, applicationData?.applicationType, structure, node.id]);
 
   const sections = useMemo(() => {
     return [

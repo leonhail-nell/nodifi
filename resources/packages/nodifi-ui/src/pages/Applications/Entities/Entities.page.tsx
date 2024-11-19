@@ -1,20 +1,28 @@
 import { PageLoader, RoleTree } from '@/components';
-import { useReadOnlyRoleTree } from '@/hooks';
-import { useParams } from 'react-router-dom';
+import { useNode } from '@/hooks';
+import { Dispatch, SetStateAction, useEffect } from 'react';
+import { useOutletContext, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
+import 'reactflow/dist/style.css';
 
 export const Entities = () => {
-  const { application } = useParams();
-  const { data: roleTree, isLoading } = useReadOnlyRoleTree(application);
+  const { application, structure } = useParams();
 
-  if (isLoading) {
-    return <PageLoader isLoading />;
+  const [setSelected] = useOutletContext<[Dispatch<SetStateAction<string>>]>();
+  const { data } = useNode(application, structure, { useErrorBoundary: true });
+
+  useEffect(() => {
+    setSelected(structure || '');
+  }, [setSelected, structure]);
+
+  if (!data) {
+    return <PageLoader isLoading={true} />;
   }
 
   // Note: ReactFlowProvider needs to be a parent of RoleTree as per: https://reactflow.dev/learn/troubleshooting#001
   return (
     <ReactFlowProvider>
-      <RoleTree data={roleTree} type={'readOnlyNode'} />
+      <RoleTree data={data} type={'readOnlyNode'} />
     </ReactFlowProvider>
   );
 };
