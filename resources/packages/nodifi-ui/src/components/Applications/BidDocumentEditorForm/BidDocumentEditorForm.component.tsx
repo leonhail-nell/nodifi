@@ -37,8 +37,9 @@ export const BidDocumentEditorForm = ({
     formState: { errors },
   } = useFormContext<BidDocumentEditorFormSchemaType>();
 
-  const [meetsTargetMarketDetermination, payingReferralFees, referralFeeMethod] = watch([
+  const [meetsTargetMarketDetermination, hasChangingCircumstances, payingReferralFees, referralFeeMethod] = watch([
     'meetsTargetMarketDetermination',
+    'hasChangingCircumstances',
     'payingReferralFees',
     'referralFeeMethod',
   ]);
@@ -237,6 +238,56 @@ export const BidDocumentEditorForm = ({
               </Typography>
             </Stack>
           </LayoutGridItem>
+
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+              <Typography>
+                Does any party to this application expect any changes to their financial circumstances in the
+                foreseeable future that may affect their ability to repay this loan?
+              </Typography>
+
+              <Stack width={260}>
+                <FieldWrapper
+                  fieldId="hasChangingCircumstances"
+                  error={!!errors?.hasChangingCircumstances}
+                  errorMessage={errors?.hasChangingCircumstances?.message}
+                  renderField={(_, id) => (
+                    <ToggleButtonField
+                      clearable
+                      control={control}
+                      name={'hasChangingCircumstances'}
+                      id={id}
+                      disabled={bidSent}
+                    >
+                      <ToggleButton value={true}>Yes</ToggleButton>
+                      <ToggleButton value={false}>No</ToggleButton>
+                    </ToggleButtonField>
+                  )}
+                />
+              </Stack>
+            </Stack>
+          </LayoutGridItem>
+
+          {hasChangingCircumstances === true && (
+            <LayoutGridItem breakPoints={{ xs: 12 }}>
+              <FieldWrapper
+                fieldId={'changingCircumstancesDetails'}
+                label={'Please outline how the financial circumstances might change.'}
+                error={!!errors?.changingCircumstancesDetails}
+                errorMessage={errors?.changingCircumstancesDetails?.message}
+                renderField={(error, id) => (
+                  <TextField
+                    id={id}
+                    rows={4}
+                    multiline
+                    disabled={bidSent}
+                    {...register('changingCircumstancesDetails', { shouldUnregister: true })}
+                    error={error}
+                  />
+                )}
+              />
+            </LayoutGridItem>
+          )}
 
           <Typography variant={'h5'}>Referral Fees</Typography>
 

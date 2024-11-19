@@ -45,6 +45,8 @@ export const EditBidDocument = () => {
       payingReferralFees: false,
       referralFeeMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
       referralFeeEstimate: '',
+      hasChangingCircumstances: undefined,
+      changingCircumstancesDetails: undefined,
     },
     ...(isSuccess && {
       values: bidDetails,

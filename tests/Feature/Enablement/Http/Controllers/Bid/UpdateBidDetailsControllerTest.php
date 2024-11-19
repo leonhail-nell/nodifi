@@ -108,6 +108,8 @@ describe(UpdateBidDetailsController::class, function () {
                 'referralFeeMethod' => null,
                 'referralFeeEstimate' => null,
                 'secondaryLenderReason' => 'secondary lender reason',
+                'hasChangingCircumstances' => true,
+                'changingCircumstancesDetails' => 'Changing job.',
             ]
         )
             ->assertNoContent();
@@ -125,6 +127,8 @@ describe(UpdateBidDetailsController::class, function () {
             'referral_fee_estimate' => null,
             'referral_fee_method' => null,
             'alternative_summary' => 'secondary lender reason',
+            'has_changing_circumstances' => true,
+            'changing_circumstances_details' => 'Changing job.',
         ]);
         assertDatabaseCount('bids', 1);
     });
@@ -179,6 +183,8 @@ describe(UpdateBidDetailsController::class, function () {
             'referral_fee_estimate' => $feeAmount,
             'referral_fee_method' => $feeMethod,
             'alternative_summary' => 'secondary lender reason',
+            'has_changing_circumstances' => null,
+            'changing_circumstances_details' => null,
         ]);
         assertDatabaseCount('bids', 1);
     })->with([

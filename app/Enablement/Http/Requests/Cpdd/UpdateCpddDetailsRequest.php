@@ -45,6 +45,15 @@ class UpdateCpddDetailsRequest extends FormRequest implements HasOpenApiSchema
                 'numeric',
                 'exclude_if:payingReferralFees,false',
             ],
+            'hasChangingCircumstances' => [
+                'nullable',
+                'boolean',
+            ],
+            'changingCircumstancesDetails' => [
+                'nullable',
+                'string',
+                'exclude_if:hasChangingCircumstances,false',
+            ],
         ];
     }
 }

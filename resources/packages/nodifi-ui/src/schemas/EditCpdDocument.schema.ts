@@ -10,8 +10,26 @@ export const editCpdDocumentSchema = z
     payingReferralFees: z.boolean().nullable(),
     referralFeeMethod: z.nativeEnum(EnumsReferralHubsReferralHubFeeType),
     referralFeeEstimate: z.string().optional(),
+    hasChangingCircumstances: z.boolean().nullable(),
+    changingCircumstancesDetails: z.string().optional(),
   })
   .superRefine((data, ctx) => {
+    if (data.hasChangingCircumstances === null) {
+      ctx.addIssue({
+        code: 'custom',
+        message: t('string.required', { ns: 'fields' }),
+        path: ['hasChangingCircumstances'],
+      });
+    }
+
+    if (data.hasChangingCircumstances && !data.changingCircumstancesDetails) {
+      ctx.addIssue({
+        code: 'custom',
+        message: t('string.required', { ns: 'fields' }),
+        path: ['changingCircumstancesDetails'],
+      });
+    }
+
     if (!data.meetsTargetMarketDetermination && !data.whyCustomerDoesNotMeetTargetMarket) {
       ctx.addIssue({
         code: 'custom',

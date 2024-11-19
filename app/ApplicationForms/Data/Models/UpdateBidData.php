@@ -32,6 +32,8 @@ class UpdateBidData extends Data
         public Optional|string|null $tmd_client_fit,
         public Optional|string|null $tmd_client_recommendation_reason,
         public Optional|string|null $tmd_client_recommendation_reason_other,
+        public Optional|bool|null $has_changing_circumstances,
+        public Optional|string|null $changing_circumstances_details,
         public Optional|bool|null $referral_fee_payment,
         public Optional|float|null $referral_fee_estimate,
         public Optional|ReferralHubFeeType|null $referral_fee_method,
@@ -57,7 +59,7 @@ class UpdateBidData extends Data
         ]);
     }
 
-    public static function fromSaveBidPreferenceRequest(SaveBidPreferenceRequest|UpdateBidDetailsRequest $request): static
+    public static function fromSaveBidPreferenceRequest(SaveBidPreferenceRequest $request): static
     {
         return static::defaultOptional([
             'recommendation_cost' => $request->input('cost'),
@@ -73,6 +75,27 @@ class UpdateBidData extends Data
             'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
             'referral_fee_method' => $request->validated('referralFeeMethod'),
             'alternative_summary' => $request->input('secondaryLenderReason'),
+        ]);
+    }
+
+    public static function fromUpdateBidDetailsRequest(UpdateBidDetailsRequest $request): static
+    {
+        return static::defaultOptional([
+            'recommendation_cost' => $request->input('cost'),
+            'recommendation_priorities' => $request->input('customerStatedPriorities'),
+            'recommendation_needs_objectives' => $request->input('customerStatedNeedsAndObjectives'),
+            'recommendation_circumstances' => $request->input('customerPersonalCircumstances'),
+            'recommendation_other' => $request->input('otherRationaleOrComments'),
+            'tmd_client_fit' => YesNo::fromBooleanValue($request->boolean('meetsTargetMarketDetermination'))?->value,
+            'tmd_client_recommendation_reason_other' => $request->boolean('meetsTargetMarketDetermination')
+                ? null
+                : $request->input('whyCustomerDoesNotMeetTargetMarket'),
+            'referral_fee_payment' => $request->boolean('payingReferralFees'),
+            'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
+            'referral_fee_method' => $request->validated('referralFeeMethod'),
+            'alternative_summary' => $request->input('secondaryLenderReason'),
+            'has_changing_circumstances' => $request->input('hasChangingCircumstances'),
+            'changing_circumstances_details' => $request->input('changingCircumstancesDetails'),
         ]);
     }
 

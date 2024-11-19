@@ -26,7 +26,7 @@ class UpdateBidDetailsController
             message: 'Application does not require a bid document.'
         );
 
-        $data = UpdateBidData::fromSaveBidPreferenceRequest($request)->toArray();
+        $data = UpdateBidData::fromUpdateBidDetailsRequest($request)->toArray();
 
         $application->bid
             ? $application->bid()->update($data)

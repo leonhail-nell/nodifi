@@ -76,6 +76,8 @@ describe(UpdateCpddDetailsController::class, function () {
                 'payingReferralFees' => true,
                 'referralFeeEstimate' => 100,
                 'referralFeeMethod' => ReferralHubFeeType::FlatFee,
+                'hasChangingCircumstances' => true,
+                'changingCircumstancesDetails' => 'I lost my job :(',
             ]
         )
             ->assertNoContent();
@@ -88,6 +90,8 @@ describe(UpdateCpddDetailsController::class, function () {
             'referral_payment' => 1,
             'referral_fee_estimate' => 100.00,
             'referral_fee_method' => ReferralHubFeeType::FlatFee,
+            'has_changing_circumstances' => true,
+            'changing_circumstances_details' => 'I lost my job :(',
         ]);
         assertDatabaseCount('credit_proposal_disclosures', 1);
     });
@@ -139,6 +143,8 @@ describe(UpdateCpddDetailsController::class, function () {
             'referral_payment' => 1,
             'referral_fee_estimate' => 100.00,
             'referral_fee_method' => ReferralHubFeeType::Percentage,
+            'has_changing_circumstances' => null,
+            'changing_circumstances_details' => null,
         ]);
         assertDatabaseCount('credit_proposal_disclosures', 1);
     });

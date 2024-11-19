@@ -61,6 +61,8 @@ class CreditProposalDisclosure extends Model
         'referral_partner_name',
         'referral_fee_estimate',
         'referral_fee_method',
+        'has_changing_circumstances',
+        'changing_circumstances_details',
     ];
 
     protected $casts = [
@@ -82,6 +84,8 @@ class CreditProposalDisclosure extends Model
         'needs_objectives' => 'string',
         'sent_at' => 'datetime',
         'lender_name' => 'string',
+        'has_changing_circumstances' => 'bool',
+        'changing_circumstances_details' => 'string',
     ];
 
     public function application(): BelongsTo

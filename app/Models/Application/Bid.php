@@ -32,6 +32,11 @@ class Bid extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'bid_id';
 
+    public static $excludeFromSchemaAttributes = [
+        'has_changing_circumstances',
+        'changing_circumstances_details',
+    ];
+
     protected $fillable = [
         'guid',
         'recommendation_cost',
@@ -58,6 +63,8 @@ class Bid extends Model
         'tmd_client_fit',
         'tmd_client_recommendation_reason',
         'tmd_client_recommendation_reason_other',
+        'has_changing_circumstances',
+        'changing_circumstances_details',
         'document_id',
         'document_sent_at',
     ];
@@ -96,6 +103,8 @@ class Bid extends Model
         'tmd_client_recommendation_reason_other' => 'string',
         'document_id' => 'string',
         'document_sent_at' => 'datetime',
+        'has_changing_circumstances' => 'boolean',
+        'changing_circumstances_details' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

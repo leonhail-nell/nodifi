@@ -15,8 +15,26 @@ export const bidDocumentEditorFormSchema = z
     referralFeeEstimate: z.string().optional(),
     referralFeeMethod: z.nativeEnum(EnumsReferralHubsReferralHubFeeType),
     secondaryLenderReason: z.string().min(1, t('string.required', { ns: 'fields' })),
+    hasChangingCircumstances: z.boolean().nullable(),
+    changingCircumstancesDetails: z.string().optional(),
   })
   .superRefine((data, ctx) => {
+    if (data.hasChangingCircumstances === null) {
+      ctx.addIssue({
+        code: 'custom',
+        message: t('string.required', { ns: 'fields' }),
+        path: ['hasChangingCircumstances'],
+      });
+    }
+
+    if (data.hasChangingCircumstances && !data.changingCircumstancesDetails) {
+      ctx.addIssue({
+        code: 'custom',
+        message: t('string.required', { ns: 'fields' }),
+        path: ['changingCircumstancesDetails'],
+      });
+    }
+
     if (!data.meetsTargetMarketDetermination && !data.whyCustomerDoesNotMeetTargetMarket) {
       ctx.addIssue({
         code: 'custom',

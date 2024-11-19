@@ -59,6 +59,15 @@ class UpdateBidDetailsRequest extends FormRequest
                 'nullable',
                 'string',
             ],
+            'hasChangingCircumstances' => [
+                'nullable',
+                'boolean',
+            ],
+            'changingCircumstancesDetails' => [
+                'nullable',
+                'string',
+                'exclude_if:hasChangingCircumstances,false',
+            ],
         ];
     }
 }

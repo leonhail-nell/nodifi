@@ -34,6 +34,8 @@ class UpdateCpddDetailsController
                 'referral_payment' => $request->boolean('payingReferralFees'),
                 'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
                 'referral_fee_method' => $request->validated('referralFeeMethod'),
+                'has_changing_circumstances' => $request->input('hasChangingCircumstances'),
+                'changing_circumstances_details' => $request->input('changingCircumstancesDetails'),
             ])
             : $application->creditProposalDisclosure()->create([
                 'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
@@ -42,6 +44,8 @@ class UpdateCpddDetailsController
                 'referral_payment' => $request->boolean('payingReferralFees'),
                 'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
                 'referral_fee_method' => $request->validated('referralFeeMethod'),
+                'has_changing_circumstances' => $request->input('hasChangingCircumstances'),
+                'changing_circumstances_details' => $request->input('changingCircumstancesDetails'),
             ]);
 
         return response()->noContent();

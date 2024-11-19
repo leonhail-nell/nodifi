@@ -32,8 +32,9 @@ export const CpdDocumentEditorForm = ({
     watch,
   } = useFormContext<EditCpdDocumentSchemaType>();
 
-  const [meetsTargetMarketDetermination, payingReferralFees, referralFeeMethod] = watch([
+  const [meetsTargetMarketDetermination, hasChangingCircumstances, payingReferralFees, referralFeeMethod] = watch([
     'meetsTargetMarketDetermination',
+    'hasChangingCircumstances',
     'payingReferralFees',
     'referralFeeMethod',
   ]);
@@ -152,6 +153,52 @@ export const CpdDocumentEditorForm = ({
               </Typography>
             </Stack>
           </LayoutGridItem>
+
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <Box>
+              <Grid container spacing={2} alignItems={'center'} justifyContent={'space-between'}>
+                <Grid item xs={8}>
+                  <Typography>
+                    Does any party to this application expect any changes to their financial circumstances in the
+                    foreseeable future that may affect their ability to repay this loan?
+                  </Typography>
+                </Grid>
+                <Grid item xs={4}>
+                  <FieldWrapper
+                    fieldId="hasChangingCircumstances"
+                    error={!!errors?.hasChangingCircumstances}
+                    errorMessage={errors?.hasChangingCircumstances?.message}
+                    renderField={(_, id) => (
+                      <ToggleButtonField clearable control={control} name={'hasChangingCircumstances'} id={id}>
+                        <ToggleButton value={true}>Yes</ToggleButton>
+                        <ToggleButton value={false}>No</ToggleButton>
+                      </ToggleButtonField>
+                    )}
+                  />
+                </Grid>
+              </Grid>
+            </Box>
+          </LayoutGridItem>
+
+          {hasChangingCircumstances === true && (
+            <LayoutGridItem breakPoints={{ xs: 12 }}>
+              <FieldWrapper
+                fieldId={'changingCircumstancesDetails'}
+                label={'Please outline how the financial circumstances might change.'}
+                error={!!errors?.changingCircumstancesDetails}
+                errorMessage={errors?.changingCircumstancesDetails?.message}
+                renderField={(error, id) => (
+                  <TextField
+                    id={id}
+                    rows={4}
+                    multiline
+                    {...register('changingCircumstancesDetails', { shouldUnregister: true })}
+                    error={error}
+                  />
+                )}
+              />
+            </LayoutGridItem>
+          )}
 
           <Typography variant={'h5'}>Referral Fees</Typography>
 

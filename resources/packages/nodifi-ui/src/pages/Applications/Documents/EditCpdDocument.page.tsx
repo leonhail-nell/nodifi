@@ -39,6 +39,8 @@ export const EditCpdDocument = () => {
       payingReferralFees: false,
       referralFeeMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
       referralFeeEstimate: '',
+      hasChangingCircumstances: undefined,
+      changingCircumstancesDetails: undefined,
     },
     ...(isSuccess && {
       values: {
@@ -48,6 +50,8 @@ export const EditCpdDocument = () => {
         payingReferralFees: cpddDetails.payingReferralFees,
         referralFeeMethod: cpddDetails.referralFeeMethod,
         referralFeeEstimate: cpddDetails.referralFeeEstimate,
+        hasChangingCircumstances: cpddDetails.hasChangingCircumstances,
+        changingCircumstancesDetails: cpddDetails.changingCircumstancesDetails,
       },
     }),
     mode: 'onBlur',

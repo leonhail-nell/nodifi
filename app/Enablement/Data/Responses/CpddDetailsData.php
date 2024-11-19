@@ -23,6 +23,8 @@ class CpddDetailsData extends Data
         public string $referralFeeEstimate,
         public ReferralHubFeeType $referralFeeMethod,
         public bool $documentSent,
+        public ?bool $hasChangingCircumstances,
+        public string $changingCircumstancesDetails,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -38,6 +40,8 @@ class CpddDetailsData extends Data
             referralFeeEstimate: $application->creditProposalDisclosure->referral_fee_estimate ?? '',
             referralFeeMethod: $application->creditProposalDisclosure->referral_fee_method ?? ReferralHubFeeType::FlatFee,
             documentSent: $application->creditProposalDisclosure?->isSent() ?? false,
+            hasChangingCircumstances: $application->creditProposalDisclosure?->has_changing_circumstances,
+            changingCircumstancesDetails: $application->creditProposalDisclosure?->changing_circumstances_details ?: '',
         );
     }
 }
