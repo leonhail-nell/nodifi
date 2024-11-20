@@ -17,6 +17,7 @@ class PspWebhook extends ProcessWebhookJob
         $application?->update([
             'status' => $this->webhookCall->payload['status'],
             'stage' => $this->webhookCall->payload['stage'],
+            'closed_date' => $this->webhookCall->payload['closeDate'] ?? null,
         ]);
 
         Log::info('PSP Webhook Processed', ['payload' => $this->webhookCall->payload]);
