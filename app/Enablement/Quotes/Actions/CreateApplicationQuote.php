@@ -9,10 +9,12 @@ use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Enablement\Quotes\Enums\ApplicationQuoteType;
+use App\Enablement\Quotes\Exceptions\QuoteException;
 use App\Enums\QuoteType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\QuoteSetting;
+use App\Nodifi\Enum\Values\AppLoanType;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -42,6 +44,11 @@ final readonly class CreateApplicationQuote
 
     private function createLenderComparison(Application $application): ApplicationQuote
     {
+        throw_if(
+            $application->appLoanType() === AppLoanType::personalLoan()->value,
+            QuoteException::unableToCreateLenderComparisonForUnsecuredLoan()
+        );
+
         $lenderComparison = QuoteSetting::forceCreate([
             'user_id' => $application->owner_user_id,
             'quote_type' => QuoteType::Application,

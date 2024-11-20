@@ -93,29 +93,30 @@ export const NewApplicationQuote = () => {
             icon={Calculate}
           />
 
-          {applicationData?.type !== NodifiEnumValuesAppLoanType.BusinessFunding && (
-            <NavigationCard
-              sx={{ position: 'relative' }}
-              onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LenderComparison)}
-              type="vertical"
-              title={'Lender Comparison'}
-              description={
-                <>
-                  <PageLoader isLoading={isLoading} />
-                  <Typography>
-                    Quickly compare offerings from multiple lenders. Supports the following types of product:
-                  </Typography>
-                  <UnorderedList>
-                    <UnorderedListItem>Consumer Secured Loan</UnorderedListItem>
-                    <UnorderedListItem>Consumer Unsecured Loan</UnorderedListItem>
-                    <UnorderedListItem>Commercial Secured Loan</UnorderedListItem>
-                  </UnorderedList>
-                </>
-              }
-              variant="outlined"
-              icon={Compare}
-            />
-          )}
+          {applicationData?.type !== NodifiEnumValuesAppLoanType.BusinessFunding &&
+            applicationData?.type !== NodifiEnumValuesAppLoanType.PersonalLoan && (
+              <NavigationCard
+                sx={{ position: 'relative' }}
+                onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LenderComparison)}
+                type="vertical"
+                title={'Lender Comparison'}
+                description={
+                  <>
+                    <PageLoader isLoading={isLoading} />
+                    <Typography>
+                      Quickly compare offerings from multiple lenders. Supports the following types of product:
+                    </Typography>
+                    <UnorderedList>
+                      <UnorderedListItem>Consumer Secured Loan</UnorderedListItem>
+                      <UnorderedListItem>Consumer Unsecured Loan</UnorderedListItem>
+                      <UnorderedListItem>Commercial Secured Loan</UnorderedListItem>
+                    </UnorderedList>
+                  </>
+                }
+                variant="outlined"
+                icon={Compare}
+              />
+            )}
         </Stack>
       </PageContent>
     </PageContainer>

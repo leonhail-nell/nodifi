@@ -259,7 +259,9 @@ it('throws an exception for CPDD preference if the lender is not provided for le
 
 it('sets the loan actuals based on lender comparison data', function () {
     $application = Application::factory()
-        ->withLoan()
+        ->withLoan([
+            'actual_required_loan_amount' => 30499.0,
+        ])
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->lenderComparison())
         ->create();
@@ -301,9 +303,9 @@ it('sets the loan actuals based on lender comparison data', function () {
         ->actual_other_bank_fees->toBe(0.00)
         ->origination_fee_financed->toBe(true)
         ->bank_fees_financed->toBe(true)
-        ->risk_fee_financed->toBe(false)
-        ->ppsr_fee_financed->toBe(false)
-        ->other_bank_fees_financed->toBe(false);
+        ->risk_fee_financed->toBe(true)
+        ->ppsr_fee_financed->toBe(true)
+        ->other_bank_fees_financed->toBe(true);
 });
 
 it('sets the loan actuals based on loan calculator data', function () {

@@ -7,6 +7,7 @@ namespace App\Enablement\Quotes\Http\Controllers;
 use App\Enablement\Quotes\Data\Responses\ApplicationQuoteIndexData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
+use App\Models\Application\ApplicationQuote;
 use App\Nodifi\Enum\Values\AppLoanType;
 use App\OpenApi\Attributes;
 
@@ -21,10 +22,14 @@ final readonly class GetApplicationQuotesController
         return $application
             ->applicationQuotes
             ->sortByDesc->created_at
-            ->reject(
-                fn ($quote) => $quote->application?->appLoanType() === AppLoanType::businessFunding()->value && $quote->isLenderComparison()
-            )
+            ->reject($this->shouldRemoveQuote(...))
             ->map(ApplicationQuoteIndexData::fromApplicationQuote(...))
             ->values();
+    }
+
+    private function shouldRemoveQuote(ApplicationQuote $quote): bool
+    {
+        return ($quote->application?->appLoanType() === AppLoanType::businessFunding()->value && $quote->isLenderComparison())
+            || ($quote->application?->appLoanType() === AppLoanType::personalLoan()->value && $quote->isLenderComparison());
     }
 }

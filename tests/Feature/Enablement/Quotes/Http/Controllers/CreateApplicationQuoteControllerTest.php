@@ -73,3 +73,23 @@ it('validates the type', function () {
 
     expect($application->applicationQuotes)->toBeEmpty();
 });
+
+it('fails when attempting to create a loan comparison for a personal loan application', function () {
+    $application = Application::factory()->withLoanSelectedLenderPlentiPersonal()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.enablement.quotes.store', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => ApplicationQuoteType::LenderComparison->value,
+        ]
+    )
+        ->assertBadRequest();
+
+    expect($application->applicationQuotes)->toBeEmpty();
+});

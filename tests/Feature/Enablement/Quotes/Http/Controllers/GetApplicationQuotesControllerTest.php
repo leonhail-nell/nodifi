@@ -133,3 +133,38 @@ it('will filter out lender comparison quotes for business applications', functio
             ],
         ]);
 });
+
+it('will filter out lender comparison quotes for personal loan applications', function () {
+    Date::setTestNow('01-01-2022');
+
+    $application = Application::factory()
+        ->withLoanSelectedLenderPlentiPersonal()
+        ->has(ApplicationQuote::factory()->lenderComparison())
+        ->has(ApplicationQuote::factory()->loanCalculator())
+        ->create([
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ]);
+
+    Passport::actingAs($actor);
+
+    $application->refresh();
+
+    getJson(route('api.v2.applications.enablement.quotes.index', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            [
+                'name' => 'Amortisation Calculator',
+                'productType' => AmortisationCalculatorType::ChattelMortgageSSA->toLabel(),
+                'loanAmount' => [
+                    'value' => '65000.00',
+                ],
+                'balloon' => [
+                    'value' => '10000.00',
+                ],
+                'term' => '60 Months',
+                'createdAt' => '01/01/2022',
+            ],
+        ]);
+});

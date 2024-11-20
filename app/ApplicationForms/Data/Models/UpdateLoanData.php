@@ -112,7 +112,6 @@ class UpdateLoanData extends Data
         }
 
         return static::defaultOptional([
-            'actual_required_loan_amount' => $result->amountFinanced->toFloat(),
             'actual_term_months' => LoanTerm::tryFrom($result->termInMonths)?->value,
             'actual_balloon' => $result->balloon->toFloat(),
             'actual_customer_rate' => (float) $result->customerRate,
@@ -124,15 +123,11 @@ class UpdateLoanData extends Data
             'actual_broker_fee' => $result->originationFee->toFloat(),
             'actual_bank_fees' => $result->bankSetupFee->toFloat(),
             'actual_other_bank_fees' => 0.00,
-
-            // For the results we get back from the quote tool, The broker and
-            // bank fees are included in the amount financed, and the other
-            // fees are variables on the amount financed.
             'origination_fee_financed' => true,
             'bank_fees_financed' => true,
-            'risk_fee_financed' => false,
-            'ppsr_fee_financed' => false,
-            'other_bank_fees_financed' => false,
+            'risk_fee_financed' => true,
+            'ppsr_fee_financed' => true,
+            'other_bank_fees_financed' => true,
         ]);
     }
 }

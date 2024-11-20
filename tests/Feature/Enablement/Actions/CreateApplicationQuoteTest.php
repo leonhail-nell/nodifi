@@ -7,6 +7,7 @@ namespace Tests\Feature\Enablement\Actions;
 use App\Calculators\Enums\CalculatorType;
 use App\Enablement\Quotes\Actions\CreateApplicationQuote;
 use App\Enablement\Quotes\Enums\ApplicationQuoteType;
+use App\Enablement\Quotes\Exceptions\QuoteException;
 use App\Enums\ProductType;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeOtherEquipment;
@@ -201,6 +202,16 @@ it('creates a consumer lender comparison', function () {
 
     expect($applicationQuote->lenderComparison->loan_product)->toBe(LoanProduct::consumerAsset()->value);
 });
+
+it('throws when attempting to create a lender comparison for a personal loan application', function () {
+    app(CreateApplicationQuote::class)->__invoke(
+        application: Application::factory()
+            ->owned()
+            ->withLoanSelectedLenderPlentiPersonal()
+            ->create(),
+        type: ApplicationQuoteType::LenderComparison
+    );
+})->throws(QuoteException::class);
 
 it('correctly maps a quote setting from a commercial application', function (Application $application) {
     Date::setTestNow('2024-10-31 00:00:00');
