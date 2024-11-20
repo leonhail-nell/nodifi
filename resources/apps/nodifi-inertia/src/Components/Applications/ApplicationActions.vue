@@ -35,6 +35,7 @@ const props = defineProps<{
 
 const DEFAULT_INDEX = 0;
 const SUCCESS_STATUS = 200;
+const CREATED_STATUS = 201;
 const VALID_CREDIT_LICENSE = 'Valid credit license details';
 
 const statusMap = ref();
@@ -179,7 +180,7 @@ async function handlePrivacySubmit() {
     phone: selectedPersonData?.value?.mobileNumber,
   });
 
-  const privacySent = privacy?.status === SUCCESS_STATUS;
+  const privacySent = privacy?.status === SUCCESS_STATUS || privacy?.status === CREATED_STATUS;
 
   toast.add({
     severity: privacySent ? 'success' : 'error',
