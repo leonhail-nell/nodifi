@@ -73,10 +73,10 @@ export const BrokerageAndOriginationFeeInvoiceIndex = () => {
   const handleDownload = useCallback(async () => {
     handleSubmit(
       (formData) => {
-        const { brokerageAndOriginationFeeInvoiceForm: data } = formData;
+        const { brokerageAndOriginationFeeInvoiceForm, payeeDetailsForm } = formData;
 
         downloadBrokerage(
-          { applicationGuid: application, ...data },
+          { applicationGuid: application, ...brokerageAndOriginationFeeInvoiceForm, ...payeeDetailsForm },
           {
             onError: () =>
               addNotification({ title: 'Failed to download Brokerage and Origination Fee Invoice', severity: 'error' }),
