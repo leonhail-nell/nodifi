@@ -20,7 +20,7 @@ uses(
     TenantedTestCase::class,
 );
 
-it('it processes an fails an unbounce webhook when nested data_json', function () {
+it('it processes an unbounce webhook when nested data_json', function () {
     config()->set('webhook-client.configs.2.signing_secret', 'thisisasecret');
 
     $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 953510603014479872])->create();
@@ -82,6 +82,46 @@ it('processes a gravity form webhoook', function () {
         'person_1_mobile' => '0422111333',
         'purchase_1_purchase_price' => '50000.00',
         'finance_for_business_purposes' => 'No',
+        'notes' => 'These are some notes.',
+    ]);
+
+    assertDatabaseHas('applications', [
+        'owner_user_id' => $user->id,
+        'group_id' => '12345',
+        'status' => 'Draft',
+        'stage' => 'Active',
+    ]);
+});
+
+it('processes a gravity form webhook without a postcode', function () {
+    config()->set('webhook-client.configs.1.signing_secret', 'thisisasecret');
+
+    $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 12345])->create();
+
+    $data = [
+        'first_name' => 'Test',
+        'last_name' => 'Test',
+        'email' => 'test@test.com',
+        'phone' => '0422111333',
+        'amount' => '50000',
+        'postcode' => null,
+        'group_id' => '12345',
+        'user_id' => (string) $user->id,
+        'business_purposes' => true,
+        'notes' => 'These are some notes.',
+    ];
+
+    $this
+        ->post(route('webhook-client-leads.gravity-forms-broker-websites'), $data, ['x-api-key' => 'thisisasecret'])
+        ->assertSuccessful();
+
+    assertDatabaseHas('leads', [
+        'person_1_first_name' => 'Test',
+        'person_1_last_name' => 'Test',
+        'person_1_email' => 'test@test.com',
+        'person_1_mobile' => '0422111333',
+        'purchase_1_purchase_price' => '50000.00',
+        'finance_for_business_purposes' => 'Yes',
         'notes' => 'These are some notes.',
     ]);
 

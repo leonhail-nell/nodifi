@@ -38,7 +38,7 @@ class GravityLeadProfile implements WebhookProfile
                 new MobilePhone(),
             ],
             'postcode' => [
-                'required',
+                'nullable',
                 'numeric',
                 'digits:4',
             ],

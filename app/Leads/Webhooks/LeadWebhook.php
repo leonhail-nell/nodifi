@@ -38,7 +38,7 @@ class LeadWebhook extends ProcessWebhookJob
                 amount: Money::make($data['amount']),
             ),
             address: new AddressData(
-                postcode: $data['postcode'] ?? AuState::tryFrom($data['state'])?->toPostcode() ?: null,
+                postcode: $this->getPostcode($data ?? []),
             ),
             form: Form::fromWebhookName($this->webhookCall->name),
             groupId: (int) $data['group_id'],
@@ -46,5 +46,14 @@ class LeadWebhook extends ProcessWebhookJob
             notes: $data['notes'] ?? '',
             ownerId: filled($data['user_id'] ?? null) ? (int) $data['user_id'] : null,
         ));
+    }
+
+    private function getPostcode(array $data): ?string
+    {
+        return match (true) {
+            array_key_exists('postcode', $data) => $data['postcode'],
+            array_key_exists('state', $data) => AuState::tryFrom($data['state'])?->toPostcode() ?: null,
+            default => null,
+        };
     }
 }
