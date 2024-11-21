@@ -156,6 +156,8 @@ class InitPageService extends Service
                     'account_name',
                     'bsb_number',
                     'account_number',
+                    'service_plan_code',
+                    'service_plan_name',
                 ],
             ],
             [
@@ -176,6 +178,8 @@ class InitPageService extends Service
                     'account_name',
                     'bsb_number',
                     'account_number',
+                    'service_plan_code',
+                    'service_plan_name',
                 ],
             ],
             [
@@ -185,6 +189,8 @@ class InitPageService extends Service
                 'excludes' => [
                     'created_at',
                     'updated_at',
+                    'service_plan_code',
+                    'service_plan_name',
                 ],
             ],
         ];

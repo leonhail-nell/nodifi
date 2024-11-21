@@ -23,7 +23,9 @@
           "loanMarket": false,
           "enterpriseId": null,
           "phone": "0888888888",
-          "email": "aXXe@oXXXXXXXXXXXX.Xu"
+          "email": "aXXe@oXXXXXXXXXXXX.Xu",
+          "servicePlanCode": "MEMB.001",
+          "servicePlanName": "Member"
         },
         "user": {
           "firstName": "Anne",

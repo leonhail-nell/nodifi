@@ -16,6 +16,8 @@ class Schema extends BaseSchema
             'sms-from-name',
             'enterprise-id',
             'platform',
+            'service-plan-code',
+            'service-plan-name',
         ]);
     }
 

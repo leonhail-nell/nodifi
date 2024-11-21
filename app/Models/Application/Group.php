@@ -79,6 +79,8 @@ class Group extends Model implements LodataReadonly
         'account_name',
         'bsb_number',
         'account_number',
+        'service_plan_code',
+        'service_plan_name',
     ];
 
     protected $hidden = [

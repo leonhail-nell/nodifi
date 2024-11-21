@@ -22,11 +22,10 @@ final readonly class Business
         public ?int $enterpriseId = null,
         public ?string $phone = null,
         public ?string $email = null,
+        public ?string $servicePlanCode = null,
+        public ?string $servicePlanName = null,
     ) {}
 
-    /**
-     * @param  array<string, string|int|bool>  $business
-     */
     public static function fromArray(array $business): Business
     {
         return new self(
@@ -45,6 +44,8 @@ final readonly class Business
             enterpriseId: $business['enterpriseId'],
             phone: $business['phone'] ?? null,
             email: $business['email'] ?? null,
+            servicePlanCode: $business['servicePlanCode'] ?? null,
+            servicePlanName: $business['servicePlanName'] ?? null
         );
     }
 }

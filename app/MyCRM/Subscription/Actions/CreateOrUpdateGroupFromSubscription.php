@@ -14,6 +14,10 @@ use Illuminate\Http\UploadedFile;
 
 final readonly class CreateOrUpdateGroupFromSubscription
 {
+    const array SHOULD_CREATE_ENGAGEMENT = ['SPCB.001', 'SPCP.001', 'FSST.01'];
+
+    const array USES_NODIFICRM = ['SPCB.001', 'SPCP.001', 'FSST.01'];
+
     public function __construct(private UpdateGroupLogo $updateGroupLogo) {}
 
     public function __invoke(Subscription $subscription): void
@@ -33,7 +37,7 @@ final readonly class CreateOrUpdateGroupFromSubscription
     {
         $group = Group::firstOrNew(['mycrm_id' => $subscription->business->inboundPartnerId]);
 
-        $group->settings->shouldCreateEngagement = false;
+        $group->settings->shouldCreateEngagement = in_array($subscription->business->servicePlanCode, self::SHOULD_CREATE_ENGAGEMENT, true);
         $group->settings->theme->primaryColour = $subscription->business->brandingColor;
 
         return $group;
@@ -55,11 +59,13 @@ final readonly class CreateOrUpdateGroupFromSubscription
             'suburb' => $subscription->address->suburb,
             'state' => AuState::fromName($subscription->address->state),
             'postcode' => $subscription->address->postCode,
+            'service_plan_name' => $subscription->business->servicePlanName,
+            'service_plan_code' => $subscription->business->servicePlanCode,
         ]);
 
         if ($group->wasRecentlyCreated) {
             $group->fill([
-                'crm' => Crm::MyCRM,
+                'crm' => in_array($subscription->business->servicePlanCode, self::USES_NODIFICRM, true) ? Crm::NodifiCRM : Crm::MyCRM,
             ]);
         }
     }
