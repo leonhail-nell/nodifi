@@ -19,6 +19,8 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
+    Person::factory()->create();
+
     $this->application = Application::factory()->withLoan()->create([
         'owner_user_id' => $this->actor->id,
     ]);

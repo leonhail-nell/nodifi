@@ -17,7 +17,7 @@ class AddIndividualEntityToRoleTreeController extends RoleTreeController
     {
         $part = AddApplicationPart::make($application)
             ->add($this->savePersonFromRequest(
-                person: $request->selectExisting ? Person::findOrFail($request->personId)->first() : null,
+                person: $request->selectExisting ? Person::where('id', $request->personId)->firstOrFail() : null,
                 application: $application,
                 request: $request,
             ))
