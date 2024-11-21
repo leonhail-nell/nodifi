@@ -1,12 +1,13 @@
 import { useBusiness, useFinancialAnalysis, useNode, useRoleTree } from '@/hooks';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { Stack, Tab, Tabs } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Outlet, useParams } from 'react-router-dom';
 
 export const FinancialAnalysisLayout = () => {
   const [currentTab, setCurrentTab] = useState<string | false>(false);
+  const ref = useRef<HTMLDivElement>(null);
   const { application, node: nodeId } = useParams();
   const { data: roleTree } = useRoleTree(application);
   const node = useNode(application, nodeId);
@@ -86,8 +87,16 @@ export const FinancialAnalysisLayout = () => {
     []
   );
 
+  const handleChangeTab = useCallback(
+    (value: string) => {
+      ref.current?.scrollIntoView({ behavior: 'smooth' });
+      setCurrentTab(value);
+    },
+    [setCurrentTab, ref]
+  );
+
   return (
-    <Stack height={'auto'}>
+    <Stack height={'auto'} ref={ref}>
       <Stack
         direction="row"
         justifyContent="space-between"
@@ -100,13 +109,12 @@ export const FinancialAnalysisLayout = () => {
           zIndex: 20,
         }}
       >
-        <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
+        <Tabs value={currentTab} onChange={(_, value) => handleChangeTab(value)}>
           {tabs.map((tab) => (
             <Tab key={tab.value} label={tab.label} component={Link} to={tab.to} value={tab.value} />
           ))}
         </Tabs>
       </Stack>
-
       <FormProvider {...methods}>
         <Outlet context={[setCurrentTab]} />
       </FormProvider>
