@@ -200,5 +200,15 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'capital',
             'lender_submission_connector_type_id' => 15,
         ],
+        [
+            'slug' => 'nod-asset-autopay-commercial',
+            'lender_slug' => 'moneyme-autopay',
+            'lender_submission_connector_type_id' => null,
+        ],
+        [
+            'slug' => 'nod-asset-autopay-consumer',
+            'lender_slug' => 'moneyme-autopay',
+            'lender_submission_connector_type_id' => null,
+        ],
     ];
 }
