@@ -17,9 +17,8 @@ export const useDiscoveryLayoutRoute = () => {
   const isFinancialDataRoute = useMatch(
     '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/financial-data'
   );
-
   const isConsolidatedGroupRoute = useMatch(
-    '/v2/applications/:application/commercial-lending/discovery/role-tree/consolidated-group/*'
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/consolidated-group/:subpath/*'
   );
 
   const isRoute =
