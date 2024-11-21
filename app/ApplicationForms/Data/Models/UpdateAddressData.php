@@ -12,6 +12,7 @@ use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
+use App\ApplicationForms\RoleTree\Requests\AddIndividualEntityToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Data\Data;
@@ -54,6 +55,7 @@ class UpdateAddressData extends Data
 
     public static function fromPersonalDetailsRequest(
         AddPersonToRoleTreeRequest
+        |AddIndividualEntityToRoleTreeRequest
         |UpdateKeyContactRequest $request,
     ): self {
         return new static(

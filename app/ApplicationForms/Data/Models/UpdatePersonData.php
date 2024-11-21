@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Data\Models;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
 use App\ApplicationForms\People\Requests\UpdatePersonRequest;
+use App\ApplicationForms\RoleTree\Requests\AddIndividualEntityToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
 use App\Data\Data;
 use App\Enums\Applications\BankruptcyClaimed;
@@ -174,8 +175,11 @@ class UpdatePersonData extends Data
         ]);
     }
 
-    public static function fromCreatePersonRequest(CreatePersonRequest|AddPersonToRoleTreeRequest $request): self
-    {
+    public static function fromCreatePersonRequest(
+        CreatePersonRequest
+        |AddPersonToRoleTreeRequest
+        |AddIndividualEntityToRoleTreeRequest $request,
+    ): self {
         return static::defaultOptional([
             'first_name' => $request->optional('personalDetails.firstName'),
             'middle_name' => $request->optional('personalDetails.middleName'),

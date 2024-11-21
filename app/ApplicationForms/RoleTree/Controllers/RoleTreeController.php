@@ -14,6 +14,7 @@ use App\ApplicationForms\Data\Models\UpdateBusinessData;
 use App\ApplicationForms\Data\Models\UpdateOccupancyData;
 use App\ApplicationForms\Data\Models\UpdatePersonData;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
+use App\ApplicationForms\RoleTree\Requests\AddIndividualEntityToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Models\Application\Application;
@@ -33,7 +34,7 @@ abstract class RoleTreeController
 
     protected function savePersonFromRequest(
         Application $application,
-        AddPersonToRoleTreeRequest $request,
+        AddPersonToRoleTreeRequest|AddIndividualEntityToRoleTreeRequest $request,
         ?Person $person = null,
     ): Person {
         $person = $this->savePerson->__invoke(
