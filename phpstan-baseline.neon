@@ -1581,11 +1581,6 @@ parameters:
 			path: app/ApplicationForms/People/Controllers/GetApplicantsController.php
 
 		-
-			message: "#^Cannot access property \\$people on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/ApplicationForms/People/Controllers/RemovePersonController.php
-
-		-
 			message: "#^Parameter \\$content of function response expects array\\|Illuminate\\\\Contracts\\\\View\\\\View\\|string\\|null, App\\\\ApplicationForms\\\\People\\\\Data\\\\Responses\\\\OccupancyData given\\.$#"
 			count: 1
 			path: app/ApplicationForms/People/Controllers/UpdateAddressController.php

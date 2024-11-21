@@ -1,12 +1,15 @@
 import { PageLoader } from '@/components';
-import { useApplicants } from '@/hooks';
+import { useApplicants, useAssetsAndLiabilities } from '@/hooks';
 import { Navigate, useParams } from 'react-router-dom';
 
 export const AssetsAndLiabilitiesLoader = () => {
   const { application } = useParams();
   const { data: applicants, isFetching, isError } = useApplicants(application);
+  const { isFetching: isFetchingAssetsAndLiabilities } = useAssetsAndLiabilities(application, {
+    useErrorBoundary: true,
+  });
 
-  if (isFetching) {
+  if (isFetching || isFetchingAssetsAndLiabilities) {
     return <PageLoader isLoading />;
   }
 

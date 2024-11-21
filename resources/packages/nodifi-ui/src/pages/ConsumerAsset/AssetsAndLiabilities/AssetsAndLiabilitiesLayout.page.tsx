@@ -38,14 +38,14 @@ export const AssetsAndLiabilitiesLayout = () => {
   }, [currentTab, navigate]);
 
   useEffect(() => {
-    if (isSuccess && !person) {
+    if (isSuccess && !person && people.length > 1) {
       return setCurrentTab('household');
     }
 
     if (person) {
       setCurrentTab(person);
     }
-  }, [isSuccess, person]);
+  }, [isSuccess, people?.length, person]);
 
   if (isFetching) {
     <PageLoader isLoading />;
@@ -68,7 +68,7 @@ export const AssetsAndLiabilitiesLayout = () => {
           }}
         >
           <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
-            {people && people?.length > 1 && (
+            {isSuccess && people && people?.length > 1 && (
               <Tab
                 key={'household'}
                 label={
