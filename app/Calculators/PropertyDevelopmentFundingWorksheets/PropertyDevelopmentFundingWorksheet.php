@@ -143,7 +143,7 @@ class PropertyDevelopmentFundingWorksheet
             sellingCosts: $sellingCosts,
             netRealisationAmount: $netRealisationAmount,
             totalDebt: $totalDebt,
-            breakevenSalePrice: $totalDebt->dividedBy($propertiesTotal->totalProperties),
+            breakevenSalePrice: $propertiesTotal->totalProperties ? $totalDebt->dividedBy($propertiesTotal->totalProperties) : Money::make(0),
             debtCover: $totalPresales->percentageOf($totalDebt)->toFloat(),
             totalDevelopmentCostsExcluding: $totalDevelopmentCostsExcluding,
             projectProfit: $projectProfit,

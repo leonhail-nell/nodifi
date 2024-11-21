@@ -36,15 +36,15 @@ class PropertyDevelopmentFundingWorksheetRequest extends FormRequest implements 
                 'integer',
             ],
             'properties.*.typeOfProperty' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'properties.*.units' => [
-                'required',
+                'nullable',
                 'numeric',
             ],
             'properties.*.unitValue' => [
-                'required',
+                'nullable',
                 'numeric',
             ],
             'developmentCosts.gst.contributions' => [

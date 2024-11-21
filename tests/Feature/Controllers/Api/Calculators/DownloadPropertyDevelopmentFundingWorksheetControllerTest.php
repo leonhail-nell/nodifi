@@ -126,7 +126,6 @@ it('validates input data', function () {
             'description' => 'I have all the properties',
             'properties' => [
                 [
-                    'index' => 0,
                     'units' => 3,
                     'unitValue' => '450000',
                 ],

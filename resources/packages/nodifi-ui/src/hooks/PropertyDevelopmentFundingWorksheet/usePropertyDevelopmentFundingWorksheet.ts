@@ -15,12 +15,10 @@ import { useQuery } from '@tanstack/react-query';
 export const mapWithIndexAndFilterInvalidRows = (
   properties?: PropertyDevelopmentFundingWorksheetSchemaType['properties']
 ) =>
-  properties
-    ?.map((item, index) => ({
-      ...item,
-      index: index,
-    }))
-    ?.filter((item) => item.typeOfProperty && item.unitValue && item.units) ?? [];
+  properties?.map((item, index) => ({
+    ...item,
+    index: index,
+  })) ?? [];
 
 export const usePropertyDevelopmentFundingWorksheet = (data?: {
   input: PropertyDevelopmentFundingWorksheetSchemaType;
@@ -28,7 +26,7 @@ export const usePropertyDevelopmentFundingWorksheet = (data?: {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Calculators.PropertyDevelopmentFundingWorksheets.Data.Output>({
-    queryKey: ['calculators', 'property-development-funding-worksheet'],
+    queryKey: ['calculators', 'property-development-funding-worksheet', data],
     queryFn: () => {
       return client.post('calculators/property-development-funding-worksheet', {
         ...data?.input,

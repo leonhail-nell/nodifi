@@ -180,7 +180,7 @@ export const PropertiesTable = ({ propertyTotal }: PropertiesTableProps) => {
               </TableCell>
               <TableCell size={'small'} />
               <TableCell size={'small'} align={'right'}>
-                {propertyTotal?.grossRealisableValue?.currency ?? formatCurrency(0, 0)}
+                {propertyTotal?.grossRealisableValue?.currency ?? formatCurrency(0.0, 0)}
               </TableCell>
               <TableCell />
             </TableRow>

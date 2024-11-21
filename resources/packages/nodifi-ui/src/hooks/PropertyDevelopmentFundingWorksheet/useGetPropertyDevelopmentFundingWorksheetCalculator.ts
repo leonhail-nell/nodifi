@@ -23,7 +23,7 @@ export const transformPropertyDevelopmentFundingWorksheetCalculator = (
       properties: data.input.properties
         ? data.input.properties.map((property) => ({
             ...property,
-            unitValue: property.unitValue.value,
+            unitValue: property?.unitValue?.value ?? null,
           }))
         : [],
       developmentCosts: {

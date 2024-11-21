@@ -20,7 +20,7 @@ class IndividualCostTotal extends Data
     {
         return new static(
             bankFunding: Money::make($cost->totalCost->minus($cost->contributions)),
-            perUnit: $cost->totalCost->dividedBy($propertiesTotal),
+            perUnit: $propertiesTotal ? $cost->totalCost->dividedBy($propertiesTotal) : Money::make(0),
         );
     }
 }

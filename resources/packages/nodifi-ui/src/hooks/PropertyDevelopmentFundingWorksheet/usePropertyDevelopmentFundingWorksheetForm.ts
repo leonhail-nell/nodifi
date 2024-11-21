@@ -128,7 +128,6 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
             input: {
               ...data?.input,
               selectedBusiness: data?.parties.at(0) || undefined,
-              properties: [...data.input.properties, { typeOfProperty: '', units: '', unitValue: '' }],
             },
           },
         }

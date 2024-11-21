@@ -5,11 +5,12 @@ import {
   ProfitCalculationSummary,
   PropertiesTable,
 } from '@/components';
-import { useDebounce, useGetCalculatorApplicants, usePropertyDevelopmentFundingWorksheet } from '@/hooks';
+import { useGetCalculatorApplicants, usePropertyDevelopmentFundingWorksheet } from '@/hooks';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Stack } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { debounce } from 'lodash';
+import { useCallback, useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -21,19 +22,22 @@ export const PropertyDevelopmentFundingWorksheetForm = () => {
     CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet
   );
 
-  const debouncedFormState = useDebounce(formState, 100);
   const { watch, handleSubmit } = useFormContext<{ input: PropertyDevelopmentFundingWorksheetSchemaType }>();
-  const { data } = usePropertyDevelopmentFundingWorksheet(debouncedFormState);
+  const { data } = usePropertyDevelopmentFundingWorksheet(formState);
+
+  const handleSubmitForm = useCallback(() => {
+    handleSubmit((values) => {
+      setFormState(values);
+    })();
+  }, [handleSubmit]);
 
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit((values) => {
-        setFormState(values);
-      })();
+      debounce(() => handleSubmitForm(), 100)();
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit]);
+  }, [watch, handleSubmitForm]);
 
   return (
     <>

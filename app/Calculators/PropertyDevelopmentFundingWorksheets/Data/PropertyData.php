@@ -13,8 +13,8 @@ class PropertyData extends Data
 {
     public function __construct(
         public int $index,
-        public string $typeOfProperty,
-        public string $units,
-        public Money $unitValue,
+        public ?string $typeOfProperty,
+        public ?string $units,
+        public ?Money $unitValue,
     ) {}
 }

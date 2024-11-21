@@ -15,12 +15,12 @@ export const propertyDevelopmentFundingWorksheetFormSchema = z.object({
   properties: z
     .array(
       z.object({
-        typeOfProperty: z.string(),
-        units: z.string().transform(removeNonNumeric),
-        unitValue: z.string().transform(removeNonNumeric),
+        typeOfProperty: z.string().or(z.null()),
+        units: z.string().transform(removeNonNumeric).or(z.null()),
+        unitValue: z.string().transform(removeNonNumeric).or(z.null()),
       })
     )
-    .min(2),
+    .min(1),
   developmentCosts: z.object({
     acquisition: z.object({
       landValuation: individualCost,

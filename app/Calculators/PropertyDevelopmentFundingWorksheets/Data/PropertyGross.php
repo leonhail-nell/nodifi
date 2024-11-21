@@ -19,7 +19,7 @@ class PropertyGross extends Data
     public static function fromPropertyData(PropertyData $property): self
     {
         return new static(
-            grossValue: $property->unitValue->toRational()->multipliedBy($property->units)->toMoney(),
+            grossValue: $property->unitValue ? $property->unitValue->toRational()->multipliedBy($property->units ?: 0)->toMoney() : Money::make(0),
             index: $property->index,
         );
     }

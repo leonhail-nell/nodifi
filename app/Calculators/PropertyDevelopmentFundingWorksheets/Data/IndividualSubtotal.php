@@ -28,7 +28,7 @@ class IndividualSubtotal extends Data
             totalCost: $grossTotal = Money::make(0)->add(...$costs->map->totalCost),
             contributions: $grossContributions = Money::make(0)->add(...$costs->map->contributions),
             bankFunding: $grossTotal->minus($grossContributions),
-            perUnit: $grossTotal->dividedBy($propertiesTotal),
+            perUnit: $propertiesTotal ? $grossTotal->dividedBy($propertiesTotal) : Money::make(0),
         );
     }
 }
