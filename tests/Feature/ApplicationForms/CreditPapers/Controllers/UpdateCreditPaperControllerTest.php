@@ -334,7 +334,7 @@ describe(UpdateCreditPaperController::class, function () {
                 ],
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'businessBackground',
                 'businessDetails',

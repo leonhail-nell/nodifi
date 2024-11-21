@@ -83,8 +83,8 @@ describe(AnnualiseFinancialPeriodController::class, function () {
         Passport::actingAs($this->resolveActor('user'));
 
         postJson(route('api.v2.calculators.annualise-financial-period'), $payload)
-            ->assertBadRequest()
-            ->tap(fn (TestResponse $response) => expect($response->json('fields'))->toMatchArray($fields));
+            ->assertUnprocessable()
+            ->tap(fn (TestResponse $response) => expect(array_keys($response->json('errors')))->toMatchArray($fields));
     })->with([
         'Bad data type' => [
             [

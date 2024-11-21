@@ -382,7 +382,7 @@ describe(CreateScenarioEntityController::class, function () {
                 ],
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('facilities');
 
         expect(CommercialScenarioEntity::count())->toBe(2);
@@ -414,7 +414,7 @@ describe(CreateScenarioEntityController::class, function () {
                 ],
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'facilities.0.key',
                 'facilities.0.product',
@@ -438,7 +438,7 @@ describe(CreateScenarioEntityController::class, function () {
                 'businessId' => Business::factory()->create()->id,
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('businessId');
 
         expect(CommercialScenarioEntity::count())->toBe(2);
@@ -454,7 +454,7 @@ describe(CreateScenarioEntityController::class, function () {
                 'businessId' => $this->scenario->commercialScenarioEntities->first()->business->id,
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('businessId');
 
         expect(CommercialScenarioEntity::count())->toBe(2);
@@ -470,7 +470,7 @@ describe(CreateScenarioEntityController::class, function () {
                 'businessId' => '1234',
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('businessId');
 
         expect(CommercialScenarioEntity::count())->toBe(2);
@@ -484,7 +484,7 @@ describe(CreateScenarioEntityController::class, function () {
             ]),
             data: []
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('businessId');
 
         expect(CommercialScenarioEntity::count())->toBe(2);

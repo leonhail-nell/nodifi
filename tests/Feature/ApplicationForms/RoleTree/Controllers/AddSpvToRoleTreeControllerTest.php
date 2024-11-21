@@ -198,7 +198,7 @@ describe(AddSpvToRoleTreeController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'businessId',
                 'kindId',

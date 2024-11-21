@@ -104,7 +104,7 @@ describe(CopyAddressController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest();
+            ->assertUnprocessable();
 
         expect($this->person->occupancies)
             ->toHaveCount(0);
@@ -125,7 +125,7 @@ describe(CopyAddressController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest();
+            ->assertUnprocessable();
 
         expect($this->person->occupancies)
             ->toHaveCount(0);
@@ -144,7 +144,7 @@ describe(CopyAddressController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest();
+            ->assertUnprocessable();
 
         expect($this->person->occupancies)
             ->toHaveCount(0);
@@ -169,7 +169,7 @@ describe(CopyAddressController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'type',
                 'situation',

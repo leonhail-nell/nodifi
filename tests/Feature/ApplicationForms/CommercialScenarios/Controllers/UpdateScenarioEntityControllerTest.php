@@ -300,7 +300,7 @@ describe(UpdateScenarioController::class, function () {
                 ],
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('facilities');
 
         patchJson(
@@ -318,7 +318,7 @@ describe(UpdateScenarioController::class, function () {
                 ],
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('facilities');
     });
 

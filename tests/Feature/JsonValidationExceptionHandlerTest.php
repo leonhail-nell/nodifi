@@ -22,13 +22,6 @@ it('returns erroneous fields in response payload', function () {
 
     $this
         ->postJson('test-json-validation-message')
-        ->assertStatus(400)
-        ->assertJsonStructure([
-            'status',
-            'message',
-            'fields',
-        ])
-        ->assertJsonPath('status', 'error')
-        ->assertJsonPath('message.0', 'Haydn said that I said that we should not couple messages to tests.')
-        ->assertJsonPath('fields.0', 'first');
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('first');
 });

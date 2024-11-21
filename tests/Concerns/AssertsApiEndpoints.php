@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Concerns;
 
 use App\User;
+use Illuminate\Http\Response;
 
 trait AssertsApiEndpoints
 {
@@ -31,7 +32,7 @@ trait AssertsApiEndpoints
     ) {
         $this
             ->json($method, $route, $payload, $this->authenticateAs($userToAuthenticate))
-            ->assertBadRequest()
-            ->tap(fn ($response) => $this->assertEqualsCanonicalizing($errorFields, $response->json()['fields']));
+            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ->assertValidationFields(...$errorFields);
     }
 }

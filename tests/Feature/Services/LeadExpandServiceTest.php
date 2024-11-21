@@ -81,7 +81,7 @@ it('should validate lead required fields', function (string $databaseField, stri
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertStatus(Response::HTTP_BAD_REQUEST)
         ->assertJsonFragment([
-            'message' => "Expansion failed. Lead data insufficient. (Missing required field: {$payloadField})",
+            'detail' => "Expansion failed. Lead data insufficient. (Missing required field: {$payloadField})",
         ]);
 })->with('leadRequiredFieldsProvider');
 
@@ -476,7 +476,7 @@ test('should not allow non lead type', function ($resourceType) {
             ],
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertJsonFragment([
-            'message' => "Resource type {$resourceType} is not supported by this endpoint.",
+            'detail' => "Resource type {$resourceType} is not supported by this endpoint.",
         ]);
 })->with('resourceTypeProvider');
 

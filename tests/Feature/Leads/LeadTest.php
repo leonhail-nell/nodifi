@@ -188,7 +188,7 @@ it('will not queue the webhook job if request is invalid', function () {
         data: $data,
         headers: ['x-api-key' => 'thisisasecret'],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('first_name');
 
     Bus::assertNotDispatched(LeadWebhook::class);

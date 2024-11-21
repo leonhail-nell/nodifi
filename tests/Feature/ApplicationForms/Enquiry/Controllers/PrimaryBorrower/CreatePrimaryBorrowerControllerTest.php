@@ -61,7 +61,7 @@ describe('the update primary borrower controller endpoint', function () {
             ],
             $this->authenticateAsActor()
         )
-            ->assertBadRequest();
+            ->assertUnprocessable();
     });
 
     it('creates a primary business record with only some fields provided', function () {

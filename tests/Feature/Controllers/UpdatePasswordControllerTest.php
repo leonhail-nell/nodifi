@@ -46,8 +46,8 @@ describe(PasswordController::class, function () {
             ],
             headers: $this->authenticateAs($this->user),
         )
-            ->assertJsonPath('status', 'error')
-            ->assertJsonPath('message.0', 'The password field is required.');
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'The password field is required.');
     });
 
     it('throws an error if current password is invalid', function () {
@@ -60,8 +60,11 @@ describe(PasswordController::class, function () {
             ],
             headers: $this->authenticateAs($this->user),
         )
-            ->assertJsonPath('status', 'error')
-            ->assertJsonPath('message.0', 'The provided password does not match your current password.');
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'current_password',
+                'password',
+            ]);
     });
 
     it('throws an error if new password is invalid', function () {
@@ -74,8 +77,8 @@ describe(PasswordController::class, function () {
             ],
             headers: $this->authenticateAs($this->user),
         )
-            ->assertJsonPath('status', 'error')
-            ->assertJsonPath('message.0', 'The password must be at least 12 characters.');
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('password');
     });
 
     it('throws an error if new password and confirmed password does not match', function () {
@@ -88,7 +91,7 @@ describe(PasswordController::class, function () {
             ],
             headers: $this->authenticateAs($this->user),
         )
-            ->assertJsonPath('status', 'error')
-            ->assertJsonPath('message.0', 'The password confirmation does not match.');
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'The password confirmation does not match.');
     });
 });

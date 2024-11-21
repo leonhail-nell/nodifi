@@ -130,7 +130,7 @@ class GroupAppSupportTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doDelete($application->id)
-            ->assertStatus(400);
+            ->assertBadRequest();
 
         $this->assertDatabaseHas(Application::class, [
             'id' => $application->id,
@@ -198,7 +198,7 @@ class GroupAppSupportTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id)
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */
@@ -268,7 +268,7 @@ class GroupAppSupportTest extends TenantedTestCase
                 'applicationId' => $application->id,
                 'personId' => $person->id,
             ]))
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */
@@ -302,7 +302,7 @@ class GroupAppSupportTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doDelete($application->id)
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */

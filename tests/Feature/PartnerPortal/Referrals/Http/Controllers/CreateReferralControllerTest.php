@@ -282,7 +282,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'loanAmount',
             );
@@ -306,7 +306,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'hasClientsConsent',
             );
@@ -318,7 +318,7 @@ describe(CreateReferralController::class, function () {
             [],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'referralHubId',
                 'loanAmount',
@@ -337,7 +337,7 @@ describe(CreateReferralController::class, function () {
             ['isForBusiness' => false, 'loanPurpose' => Purchase::motorVehicle()->value, 'isNovatedLease' => true],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'referralHubId',
                 'loanAmount',
@@ -368,7 +368,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'isNovatedLease',
             );
@@ -392,7 +392,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'isNovatedLease',
             );
@@ -413,7 +413,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'referralHubId',
                 'loanPurpose',
@@ -437,7 +437,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'referralType',
             );
@@ -502,7 +502,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('groupId', 'referredById');
     });
 
@@ -534,7 +534,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'groupId'
             );
@@ -660,7 +660,7 @@ describe(CreateReferralController::class, function () {
                 'referredById' => $referrer->id,
             ],
             $this->authenticateAs($this->actor)
-        )->assertBadRequest()
+        )->assertUnprocessable()
             ->assertValidationFields(
                 'groupId',
                 'referredById',

@@ -67,7 +67,7 @@ it('validates bas input data', function () {
                 ],
             ],
         ]
-    )->assertBadRequest()
+    )->assertUnprocessable()
         ->assertValidationFields(
             'fiscalQuarters.0.endDate',
             'fiscalQuarters.0.totalSalesExGst',

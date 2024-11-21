@@ -167,7 +167,7 @@ it('validates an asset', function () {
             ],
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'kind',
             'assignedToKind',

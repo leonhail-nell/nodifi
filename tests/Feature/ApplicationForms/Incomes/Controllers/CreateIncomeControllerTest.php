@@ -515,7 +515,7 @@ it('validates for a full and present payload', function () {
         ]),
         data: []
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'kind',
             'situation',

@@ -292,9 +292,9 @@ it('throws error if required fields are missing and report method is personal de
 
     $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
         $this->authenticateAs($this->user)
-    )->assertStatus(400);
+    )->assertUnprocessable();
 
-    expect($response->json('fields'))->toMatchArray([
+    expect(array_keys($response->json('errors')))->toMatchArray([
         'familyName',
         'firstGivenName',
         'currentAddress',
@@ -332,10 +332,10 @@ it('requires file number if report method is file number', function () {
     $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
         $this->authenticateAs($this->user)
     )
-        ->assertStatus(400)
-        ->assertJsonPath('status', 'error')
-        ->assertJsonPath('message.0', 'The file number field is required.')
-        ->assertJsonPath('fields.0', 'fileNumber');
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors([
+            'fileNumber',
+        ]);
 
     Bus::assertNotDispatched(SubmitEquifaxApply::class);
 });

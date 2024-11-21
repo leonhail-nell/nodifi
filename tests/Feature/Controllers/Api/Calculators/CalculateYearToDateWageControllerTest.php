@@ -34,7 +34,7 @@ describe(CalculateYearToDateWageController::class, function () {
                 'income' => null,
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'frequency',
                 'type',
@@ -56,7 +56,7 @@ describe(CalculateYearToDateWageController::class, function () {
                 'income' => 12345,
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'frequency',
                 'paid_to_date',

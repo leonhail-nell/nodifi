@@ -47,7 +47,7 @@ class AppServiceProvider extends ServiceProvider
 
             TestResponse::macro('assertValidationFields', function (string ...$fields) {
                 /** @var \Illuminate\Testing\TestResponse $this */
-                TestCase::assertEqualsCanonicalizing($fields, $this->json()['fields']);
+                TestCase::assertEqualsCanonicalizing($fields, array_keys($this->json()['errors']));
             });
         }
 

@@ -79,7 +79,7 @@ it('validates the payload', function () {
             'partKind' => Kinds\Part::specialPurposeVehicle()->value,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('partKind');
 
     patchJson(
@@ -89,7 +89,7 @@ it('validates the payload', function () {
         ]),
         data: []
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('partKind');
 });
 
@@ -109,7 +109,7 @@ it('fails when removing the only applicant', function () {
             'partKind' => Kinds\Part::nonBorrowingSpouse()->value,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('person');
 
     expect($person->refresh()->parentParts)

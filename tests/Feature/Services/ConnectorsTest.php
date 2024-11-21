@@ -429,13 +429,7 @@ class ConnectorsTest extends TenantedTestCase
                 'settings' => $settings,
                 'users' => [static::ACTOR_ID],
             ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', ['settings'])
-            ->assertJsonStructure([
-                'status',
-                'message',
-                'fields',
-            ]);
+            ->assertJsonValidationErrors('settings');
     }
 
     /**
@@ -486,13 +480,7 @@ class ConnectorsTest extends TenantedTestCase
 
         $this
             ->postJson(route('connectors.store'), $request, $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', $errorKeys)
-            ->assertJsonStructure([
-                'status',
-                'message',
-                'fields',
-            ]);
+            ->assertJsonValidationErrors($errorKeys);
     }
 
     /** @test */
@@ -521,13 +509,7 @@ class ConnectorsTest extends TenantedTestCase
                 ],
                 'users' => [static::ACTOR_ID],
             ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', ['connector-type'])
-            ->assertJsonStructure([
-                'status',
-                'message',
-                'fields',
-            ]);
+            ->assertJsonValidationErrors('connector-type');
     }
 
     /**
@@ -685,13 +667,7 @@ class ConnectorsTest extends TenantedTestCase
             ->patchJson(route('connectors.update', Connector::first()->id), [
                 'settings' => $updatedSettings,
             ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', ['settings'])
-            ->assertJsonStructure([
-                'status',
-                'message',
-                'fields',
-            ]);
+            ->assertJsonValidationErrors('settings');
 
         $this->assertEquals(1, Connector::count());
         $this->assertConnector(
@@ -766,13 +742,7 @@ class ConnectorsTest extends TenantedTestCase
             ->patchJson(route('connectors.update', Connector::first()->id), [
                 'settings' => $updatedSettings,
             ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', $errorKeys)
-            ->assertJsonStructure([
-                'status',
-                'message' => [],
-                'fields' => [],
-            ]);
+            ->assertJsonValidationErrors($errorKeys);
 
         // Asserts the connector did not update.
         $this->assertDatabaseCount(Connector::class, 1);
@@ -908,13 +878,7 @@ class ConnectorsTest extends TenantedTestCase
     {
         $this
             ->getJson(route('connectors.index', $request), $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', $errorKeys)
-            ->assertJsonStructure([
-                'status',
-                'message' => [],
-                'fields' => [],
-            ]);
+            ->assertJsonValidationErrors($errorKeys);
     }
 
     /**

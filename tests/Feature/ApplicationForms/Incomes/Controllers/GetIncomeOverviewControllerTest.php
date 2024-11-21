@@ -155,7 +155,7 @@ it('fails when an invalid person is supplied', function () {
         'application' => $application->guid,
         'person' => $person->id,
     ]))
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('person');
 });
 

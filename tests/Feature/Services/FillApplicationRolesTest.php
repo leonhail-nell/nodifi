@@ -178,8 +178,7 @@ it('fails with invalid request', function ($request, $invalidFields) {
             $request,
             $this->authenticateAsActor()
         )
-        ->assertStatus(Response::HTTP_BAD_REQUEST)
-        ->assertJsonPath('fields', $invalidFields);
+        ->assertJsonValidationErrors($invalidFields);
 })->with('itFailsWithInvalidRequestDataProvider');
 
 it('fails when unauthenticated', function () {

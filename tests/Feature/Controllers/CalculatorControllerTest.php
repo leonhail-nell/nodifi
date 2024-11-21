@@ -213,8 +213,8 @@ describe('Create application calculators', function () {
                 Models\Calculator::factory()->create()->id,
             ],
         ])
-            ->assertBadRequest()
-            ->assertJsonFragment(['fields' => ['aggregateChildren.0']]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('aggregateChildren.0');
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
     });
@@ -368,8 +368,8 @@ describe('Create application calculators', function () {
                 ],
             ],
         ])
-            ->assertBadRequest()
-            ->assertJsonFragment(['fields' => ['parties.0.id']]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('parties.0.id');
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
     });
@@ -428,8 +428,8 @@ describe('Create application calculators', function () {
                 ],
             ],
         ])
-            ->assertBadRequest()
-            ->assertJsonFragment(['fields' => ['parties.0.id']]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('parties.0.id');
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
     });
@@ -885,10 +885,8 @@ describe('Update application calculators', function () {
                 ],
             ],
         ])
-            ->assertBadRequest()
-            ->assertJsonFragment([
-                'fields' => ['parties.0.id'],
-            ]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('parties.0.id');
 
         Event::assertNotDispatched(ApplicationCalculatorWasUpdated::class);
     });
@@ -967,10 +965,8 @@ describe('Update application calculators', function () {
                 ],
             ],
         ])
-            ->assertBadRequest()
-            ->assertJsonFragment([
-                'fields' => ['parties.0.id'],
-            ]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('parties.0.id');
 
         Event::assertNotDispatched(ApplicationCalculatorWasUpdated::class);
     });
@@ -1091,8 +1087,8 @@ describe('Update application calculators', function () {
                 Models\Business::factory()->create()->id,
             ],
         ])
-            ->assertBadRequest()
-            ->assertJsonFragment(['fields' => ['aggregateChildren.0']]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('aggregateChildren.0');
 
         Event::assertNotDispatched(ApplicationCalculatorWasUpdated::class);
     });
@@ -1121,8 +1117,8 @@ describe('Update application calculators', function () {
                 'some' => 'data',
             ],
         ])
-            ->assertBadRequest()
-            ->assertJsonFragment(['fields' => ['calculator']]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('calculator');
 
         Event::assertNotDispatched(ApplicationCalculatorWasUpdated::class);
     });
@@ -1244,7 +1240,7 @@ describe('Update application calculators', function () {
                 ],
             ],
         ])
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'parties.0.kind.id',
             );
@@ -1703,7 +1699,7 @@ describe('Delete application calculators', function () {
             'application' => $calculator->application,
             'calculator' => $calculator,
         ]))
-            ->assertBadRequest()
-            ->assertJsonFragment(['fields' => ['calculator']]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('calculator');
     });
 });

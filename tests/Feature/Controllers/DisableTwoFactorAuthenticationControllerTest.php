@@ -44,8 +44,8 @@ it('will not allow invalid password', function () {
     deleteJson(route('api.v2.users.two-factor.disable'), [
         'password' => 'invalid_password',
     ])
-        ->assertBadRequest()
-        ->assertJsonPath('message.0', 'The provided password is incorrect.');
+        ->assertUnprocessable()
+        ->assertJsonPath('message', 'The provided password is incorrect.');
 
     expect($this->user->two_factor_confirmed)->toBeTrue();
 });

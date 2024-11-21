@@ -262,7 +262,7 @@ describe(UpdateLoanDetailsController::class, function () {
                 ],
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertBadRequest()
+        )->assertUnprocessable()
             ->assertValidationFields(
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
@@ -307,7 +307,7 @@ describe(UpdateLoanDetailsController::class, function () {
                 ],
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertBadRequest()
+        )->assertUnprocessable()
             ->assertValidationFields(
                 'balloon',
                 'brokerage',
@@ -340,7 +340,7 @@ describe(UpdateLoanDetailsController::class, function () {
             ),
             data: [],
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertBadRequest()
+        )->assertUnprocessable()
             ->assertValidationFields(
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
@@ -365,7 +365,7 @@ describe(UpdateLoanDetailsController::class, function () {
             ),
             data: [],
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertBadRequest()
+        )->assertUnprocessable()
             ->assertValidationFields(
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',

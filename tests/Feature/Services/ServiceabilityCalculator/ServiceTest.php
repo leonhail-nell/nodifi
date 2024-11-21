@@ -25,16 +25,16 @@ class ServiceTest extends TenantedTestCase
 
     public static function numberOfApplicantsProvider(): iterable
     {
-        yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
+        yield 'Missing' => [null, Response::HTTP_UNPROCESSABLE_ENTITY];
 
         yield 'One' => [1, Response::HTTP_OK];
 
-        yield 'Three' => [3, Response::HTTP_BAD_REQUEST];
+        yield 'Three' => [3, Response::HTTP_UNPROCESSABLE_ENTITY];
     }
 
     public static function dependantCountProvider(): iterable
     {
-        yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
+        yield 'Missing' => [null, Response::HTTP_UNPROCESSABLE_ENTITY];
 
         yield 'One' => [1, Response::HTTP_OK];
 
@@ -52,23 +52,23 @@ class ServiceTest extends TenantedTestCase
 
         yield 'Eight' => [8, Response::HTTP_OK];
 
-        yield 'Nine' => [9, Response::HTTP_BAD_REQUEST];
+        yield 'Nine' => [9, Response::HTTP_UNPROCESSABLE_ENTITY];
     }
 
     public static function relationshipStatusProvider(): iterable
     {
-        yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
+        yield 'Missing' => [null, Response::HTTP_UNPROCESSABLE_ENTITY];
 
         yield 'Partnered' => ['Partnered', Response::HTTP_OK];
 
         yield 'Single' => ['Single', Response::HTTP_OK];
 
-        yield 'Spaghetti' => ['Spaghetti', Response::HTTP_BAD_REQUEST];
+        yield 'Spaghetti' => ['Spaghetti', Response::HTTP_UNPROCESSABLE_ENTITY];
     }
 
     public static function residentialStatusProvider(): iterable
     {
-        yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
+        yield 'Missing' => [null, Response::HTTP_UNPROCESSABLE_ENTITY];
 
         yield 'Boarder' => ['Boarder', Response::HTTP_OK];
 
@@ -84,12 +84,12 @@ class ServiceTest extends TenantedTestCase
 
         yield 'Renter - Private' => ['Renter - Private', Response::HTTP_OK];
 
-        yield 'The Streets' => ['The Streets', Response::HTTP_BAD_REQUEST];
+        yield 'The Streets' => ['The Streets', Response::HTTP_UNPROCESSABLE_ENTITY];
     }
 
     public static function stateProvider(): iterable
     {
-        yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
+        yield 'Missing' => [null, Response::HTTP_UNPROCESSABLE_ENTITY];
 
         yield 'ACT' => ['ACT', Response::HTTP_OK];
 
@@ -107,7 +107,7 @@ class ServiceTest extends TenantedTestCase
 
         yield 'WA' => ['WA', Response::HTTP_OK];
 
-        yield 'Hutt River' => ['Hutt River', Response::HTTP_BAD_REQUEST];
+        yield 'Hutt River' => ['Hutt River', Response::HTTP_UNPROCESSABLE_ENTITY];
     }
 
     /** @test */
@@ -136,8 +136,7 @@ class ServiceTest extends TenantedTestCase
                 'net_monthly_total_income_secondary_applicant' => 'string',
                 'net_monthly_total_income_non_borrowing_spouse' => 'string',
             ]), $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', [
+            ->assertJsonValidationErrors([
                 'new_commitment_monthly_payment',
                 'accommodation_expense',
                 'credit_card_limit',
@@ -162,8 +161,7 @@ class ServiceTest extends TenantedTestCase
                 'general_living_declared' => -1,
                 'net_monthly_total_income_non_borrowing_spouse' => -1,
             ]), $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', [
+            ->assertJsonValidationErrors([
                 'new_commitment_monthly_payment',
                 'accommodation_expense',
                 'credit_card_limit',
@@ -203,8 +201,8 @@ class ServiceTest extends TenantedTestCase
             ]), $this->authenticateAsActor())
             ->assertStatus($status);
 
-        if ($status === Response::HTTP_BAD_REQUEST) {
-            $response->assertJsonPath('fields', [
+        if ($status === Response::HTTP_UNPROCESSABLE_ENTITY) {
+            $response->assertJsonValidationErrors([
                 'applicants',
             ]);
         }
@@ -217,8 +215,7 @@ class ServiceTest extends TenantedTestCase
             ->postJson(route('run-serviceability-calculator'), $this->serviceabilityInput([
                 'applicants' => 2,
             ]), $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', [
+            ->assertJsonValidationErrors([
                 'net_monthly_total_income_secondary_applicant',
             ]);
     }
@@ -231,8 +228,7 @@ class ServiceTest extends TenantedTestCase
                 'applicants' => 2,
                 'net_monthly_total_income_secondary_applicant' => -1,
             ]), $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST)
-            ->assertJsonPath('fields', [
+            ->assertJsonValidationErrors([
                 'net_monthly_total_income_secondary_applicant',
             ]);
     }
@@ -250,8 +246,8 @@ class ServiceTest extends TenantedTestCase
             ]), $this->authenticateAsActor())
             ->assertStatus($status);
 
-        if ($status === Response::HTTP_BAD_REQUEST) {
-            $response->assertJsonPath('fields', [
+        if ($status === Response::HTTP_UNPROCESSABLE_ENTITY) {
+            $response->assertJsonValidationErrors([
                 'dependant_count',
             ]);
         }
@@ -270,8 +266,8 @@ class ServiceTest extends TenantedTestCase
             ]), $this->authenticateAsActor())
             ->assertStatus($status);
 
-        if ($status === Response::HTTP_BAD_REQUEST) {
-            $response->assertJsonPath('fields', [
+        if ($status === Response::HTTP_UNPROCESSABLE_ENTITY) {
+            $response->assertJsonValidationErrors([
                 'relationship_status',
             ]);
         }
@@ -290,8 +286,8 @@ class ServiceTest extends TenantedTestCase
             ]), $this->authenticateAsActor())
             ->assertStatus($status);
 
-        if ($status === Response::HTTP_BAD_REQUEST) {
-            $response->assertJsonPath('fields', [
+        if ($status === Response::HTTP_UNPROCESSABLE_ENTITY) {
+            $response->assertJsonValidationErrors([
                 'residential_status',
             ]);
         }
@@ -310,8 +306,8 @@ class ServiceTest extends TenantedTestCase
             ]), $this->authenticateAsActor())
             ->assertStatus($status);
 
-        if ($status === Response::HTTP_BAD_REQUEST) {
-            $response->assertJsonPath('fields', [
+        if ($status === Response::HTTP_UNPROCESSABLE_ENTITY) {
+            $response->assertJsonValidationErrors([
                 'state',
             ]);
         }

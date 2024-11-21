@@ -153,7 +153,7 @@ describe(UpdateScenarioController::class, function () {
                 'description' => 'Lorem ipsum dolor sit amet,',
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'name',
             );

@@ -199,7 +199,7 @@ describe(PspWebhook::class, function () {
             data: $data,
             headers: ['Signature' => $secret],
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('status', 'stage');
 
         expect(WebhookCall::count())->toEqual(0);
@@ -219,7 +219,7 @@ describe(PspWebhook::class, function () {
             data: $data,
             headers: ['Signature' => $secret],
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('applicationGuid');
 
         expect(WebhookCall::count())->toEqual(0);

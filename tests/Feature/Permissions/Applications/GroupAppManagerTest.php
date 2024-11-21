@@ -199,7 +199,7 @@ class GroupAppManagerTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id)
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */
@@ -269,7 +269,7 @@ class GroupAppManagerTest extends TenantedTestCase
                 'applicationId' => $application->id,
                 'personId' => $person->id,
             ]))
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */
@@ -303,7 +303,7 @@ class GroupAppManagerTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doDelete($application->id)
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */

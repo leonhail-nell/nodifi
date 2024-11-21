@@ -121,7 +121,7 @@ it('requires kindId', function () {
             'country' => Country::afghanistan()->value,
         ],
     ])
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('kindId');
 });
 
@@ -180,6 +180,6 @@ it('requires relationship when kindId is business', function () {
             'country' => Country::afghanistan()->value,
         ],
     ])
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('relationship');
 });

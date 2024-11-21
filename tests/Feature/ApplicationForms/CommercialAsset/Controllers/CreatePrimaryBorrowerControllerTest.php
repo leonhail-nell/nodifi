@@ -88,7 +88,7 @@ describe(CreatePrimaryBorrowerController::class, function () {
                 'entityType' => Kinds\Business::company(),
             ]
         )
-            ->assertBadRequest();
+            ->assertUnprocessable();
     });
 
     it('creates primary borrower using existing business', function () {

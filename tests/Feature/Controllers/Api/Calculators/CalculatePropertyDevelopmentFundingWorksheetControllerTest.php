@@ -137,7 +137,7 @@ describe('Calculate Property Development Funding Worksheet Endpoint', function (
                 'totalPresales' => 'asdasdas',
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'developmentCosts.capitalisedInterest.contributions',
                 'developmentCosts.capitalisedInterest.totalCost',

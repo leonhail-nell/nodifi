@@ -42,6 +42,6 @@ final class UserTest extends IncludeRelatedResource
             ->doRead($application->getKey(), [
                 'include' => $relationshipName,
             ])
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 }

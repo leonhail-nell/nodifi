@@ -52,6 +52,6 @@ class SimpleKycTreeReportTest extends TenantedTestCase
     {
         $this
             ->getJson(URL::signedRoute('kyc.reports.tree.show', KycLookup::factory()->inProgress()->create()))
-            ->assertBadRequest();
+            ->assertUnprocessable();
     }
 }

@@ -155,9 +155,9 @@ it('requires fields if search method is serial number', function () {
             'validateVIN' => '',
         ]))->all(),
         headers: $this->authenticateAs($this->user)
-    )->assertStatus(400);
+    )->assertUnprocessable();
 
-    expect($response->json('fields'))->toMatchArray([
+    expect(array_keys($response->json('errors')))->toMatchArray([
         'validateVIN',
         'numberType',
         'collateralClass',

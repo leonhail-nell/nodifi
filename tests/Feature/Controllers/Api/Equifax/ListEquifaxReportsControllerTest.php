@@ -359,9 +359,9 @@ it('validates absurd combination of date from and date to', function () {
         'dateFrom' => Date::now()->subDays(2)->format('Y-m-d'),
         'dateTo' => Date::now()->subDays(3)->format('Y-m-d'),
     ]))
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->tap(function (TestResponse $response) {
-            expect($response->json('fields'))->toContain('dateFrom', 'dateTo');
+            expect(array_keys($response->json('errors')))->toContain('dateFrom', 'dateTo');
         });
 });
 
@@ -375,9 +375,9 @@ it('cannot accept future dates', function () {
         'dateFrom' => Date::now()->addDays(2)->format('Y-m-d'),
         'dateTo' => Date::now()->addDays(3)->format('Y-m-d'),
     ]))
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->tap(function (TestResponse $response) {
-            expect($response->json('fields'))->toContain('dateFrom', 'dateTo');
+            expect(array_keys($response->json('errors')))->toContain('dateFrom', 'dateTo');
         });
 });
 
@@ -392,9 +392,9 @@ it('disallows searching for users in another group', function () {
     getJson(route('api.v2.equifax-reports.index', [
         'user' => $otherUser->id,
     ]))
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->tap(function (TestResponse $response) {
-            expect($response->json('fields'))->toContain('user');
+            expect(array_keys($response->json('errors')))->toContain('user');
         });
 });
 
@@ -407,8 +407,8 @@ it('disallows searching for invalid report type', function () {
     getJson(route('api.v2.equifax-reports.index', [
         'reportType' => 'something made up',
     ]))
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->tap(function (TestResponse $response) {
-            expect($response->json('fields'))->toContain('reportType');
+            expect(array_keys($response->json('errors')))->toContain('reportType');
         });
 });

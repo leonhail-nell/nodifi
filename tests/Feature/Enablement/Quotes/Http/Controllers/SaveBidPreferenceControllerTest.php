@@ -135,7 +135,7 @@ it('fails if the user is not BID', function () {
             'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('user');
 
     expect($application->refresh()->bid)->toBeNull();
@@ -203,7 +203,7 @@ it('fails if the application is closed', function () {
             'meetsTargetMarketDetermination' => true,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('application');
 
     expect($application->refresh()->bid)->toBeNull();
@@ -256,7 +256,7 @@ it('fails with an invalid payload', function () {
             'meetsTargetMarketDetermination' => 'Maybe',
         ],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'lender',
             'cost',

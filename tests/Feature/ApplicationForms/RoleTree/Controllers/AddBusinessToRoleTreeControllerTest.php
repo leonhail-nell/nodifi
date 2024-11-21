@@ -246,7 +246,7 @@ describe(AddBusinessToRoleTreeController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('businessId');
 
         Event::assertNotDispatched(BusinessAddedToRoleTree::class);
@@ -273,7 +273,7 @@ describe(AddBusinessToRoleTreeController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('businessId');
 
         Event::assertNotDispatched(BusinessAddedToRoleTree::class);
@@ -343,7 +343,7 @@ describe(AddBusinessToRoleTreeController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'abnRegistrationDate',
                 'gstRegistrationDate'

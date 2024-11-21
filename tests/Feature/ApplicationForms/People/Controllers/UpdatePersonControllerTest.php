@@ -301,14 +301,7 @@ describe('the update person controller endpoint', function () {
                 ],
             ],
         ], $this->authenticateAsActor())
-            ->assertBadRequest()
-            ->assertJson([
-                'status' => 'error',
-                'message' => ['The dependants.age of dependants.age must be a number.'],
-                'fields' => [
-                    'dependants.ageOfDependants.age',
-                ],
-            ]);
+            ->assertJsonValidationErrors('dependants.ageOfDependants.age');
     });
 
     it('returns 400 and validation array when ageOfDependants not array', function () {
@@ -335,14 +328,7 @@ describe('the update person controller endpoint', function () {
                 'ageOfDependants' => 'a',
             ],
         ], $this->authenticateAsActor())
-            ->assertBadRequest()
-            ->assertJson([
-                'status' => 'error',
-                'message' => ['The dependants.age of dependants must be an array.'],
-                'fields' => [
-                    'dependants.ageOfDependants',
-                ],
-            ]);
+            ->assertJsonValidationErrors('dependants.ageOfDependants');
     });
 
     it('updates income fields with no income present', function () {

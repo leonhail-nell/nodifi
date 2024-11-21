@@ -72,7 +72,7 @@ it('fails if the user is not BID', function () {
             'recommendationReason' => 'Plenti is a great alternative as they also offer no early repayment fee.',
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('user');
 
     expect($application->refresh()->bid)->toBeNull();
@@ -102,7 +102,7 @@ it('fails if the application is closed', function () {
             'recommendationReason' => 'Plenti is a great alternative as they also offer no early repayment fee.',
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('application');
 
     expect($application->refresh()->bid)->toBeNull();
@@ -127,7 +127,7 @@ it('fails if the request has a bad payload', function () {
             'recommendationReason' => 1234,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'lender',
             'recommendationReason'

@@ -78,7 +78,7 @@ describe(UpdateOwnedReferralHubController::class, function () {
             ],
             headers: $this->authenticateAs($actor),
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('description');
     });
 });

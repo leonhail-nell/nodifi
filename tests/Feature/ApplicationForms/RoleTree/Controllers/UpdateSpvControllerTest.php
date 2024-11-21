@@ -84,7 +84,7 @@ describe(UpdateSpvController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('node');
 
         expect(Part::find($this->spv->id)->metadata->purpose)->toBe('');

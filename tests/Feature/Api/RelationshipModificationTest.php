@@ -69,9 +69,8 @@ class RelationshipModificationTest extends TenantedTestCase
             ->doCreate($this->payload('create-application', [
                 'group' => Group::factory()->canOwnApplications()->create()->getKey(),
             ]))
-            ->assertStatus(422)
-            ->assertJsonFragment([
-                'message' => "Applications must have at least 1 and no more than 1 {$resource}(s)",
+            ->assertError(Response::HTTP_UNPROCESSABLE_ENTITY, [
+                'detail' => "Applications must have at least 1 and no more than 1 {$resource}(s)",
             ]);
     }
 
@@ -106,9 +105,8 @@ class RelationshipModificationTest extends TenantedTestCase
                     ],
                 ],
             ]))
-            ->assertStatus(422)
-            ->assertJsonFragment([
-                'message' => "Applications must have at least 1 and no more than 1 {$resource}(s)",
+            ->assertError(Response::HTTP_UNPROCESSABLE_ENTITY, [
+                'detail' => "Applications must have at least 1 and no more than 1 {$resource}(s)",
             ]);
     }
 

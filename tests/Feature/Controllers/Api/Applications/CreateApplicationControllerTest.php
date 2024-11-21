@@ -41,7 +41,7 @@ describe(CreateApplicationController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'owner_user_id',
                 'group_id',

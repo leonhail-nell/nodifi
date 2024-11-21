@@ -142,11 +142,8 @@ it('can request a forgot password flow with a path and query string', function (
 it('requires an email address', function (): void {
     $this
         ->postJson('api/v1/password/forgot-password', [], $this->authenticateAsGuest())
-        ->assertStatus(400)
-        ->assertJsonStructure([
-            'status',
-            'message',
-        ]);
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('data.attributes.email');
 });
 
 it('requires a valid email address', function (): void {
@@ -156,11 +153,8 @@ it('requires a valid email address', function (): void {
                 'email' => 'notanemail',
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400)
-        ->assertJsonStructure([
-            'status',
-            'message',
-        ]);
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('data.attributes.email');
 });
 
 it('requires a valid email address for the current tenant', function (): void {
@@ -170,11 +164,8 @@ it('requires a valid email address for the current tenant', function (): void {
                 'email' => 'michael.dyrynda@nodifi.com.au',
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400)
-        ->assertJsonStructure([
-            'status',
-            'message',
-        ]);
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('data.attributes.email');
 });
 
 it('requires an active email address for the current tenant', function (): void {
@@ -188,11 +179,8 @@ it('requires an active email address for the current tenant', function (): void 
                 'email' => 'michael.dyrynda@nodifi.com.au',
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400)
-        ->assertJsonStructure([
-            'status',
-            'message',
-        ]);
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('data.attributes.email');
 });
 
 it('disallows poisoning of the reset url', function (): void {
@@ -212,7 +200,7 @@ it('disallows poisoning of the reset url', function (): void {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertUnprocessable();
 
     $this
         ->postJson('api/v1/password/forgot-password', [

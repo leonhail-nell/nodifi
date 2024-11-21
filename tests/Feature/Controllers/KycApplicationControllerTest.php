@@ -231,8 +231,7 @@ class KycApplicationControllerTest extends TenantedTestCase
             ->postJson(route('kyc.lookups.applications.store', $kycLookup), [
                 'group' => $group->id,
             ])
-            ->assertBadRequest()
-            ->assertJsonPath('fields.0', 'group');
+            ->assertJsonValidationErrors('group');
 
         $this->assertDatabaseCount(Application::class, 0);
         $this->assertDatabaseCount(Loan::class, 0);
@@ -277,8 +276,7 @@ class KycApplicationControllerTest extends TenantedTestCase
 
         $this
             ->postJson(route('kyc.lookups.applications.store', $kycLookup))
-            ->assertBadRequest()
-            ->assertJsonPath('fields.0', 'lookup');
+            ->assertJsonValidationErrors('lookup');
 
         $this->assertDatabaseEmpty(Application::class);
     }

@@ -112,8 +112,8 @@ describe('Passport two factor authentication', function () {
         ]))->save();
 
         requestToken()
-            ->assertBadRequest()
-            ->assertJsonPath('message.0', __('auth.mycrm_login_required'))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', __('auth.mycrm_login_required'))
             ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
     });
 
@@ -130,8 +130,8 @@ describe('Passport two factor authentication', function () {
         ]))->save();
 
         requestToken()
-            ->assertBadRequest()
-            ->assertJsonPath('message.0', __('auth.afx_login_required'))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', __('auth.afx_login_required'))
             ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
     });
 
@@ -234,8 +234,8 @@ describe('Passport two factor authentication', function () {
         confirm2fa($user);
 
         requestToken()
-            ->assertBadRequest()
-            ->assertJsonPath('message.0', __('auth.two_factor_code_required'))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', __('auth.two_factor_code_required'))
             ->assertValidationFields(TokenObserver::TWO_FACTOR_ERROR_FIELD);
     });
 
@@ -254,8 +254,8 @@ describe('Passport two factor authentication', function () {
         });
 
         requestToken(code: 'foo')
-            ->assertBadRequest()
-            ->assertJsonPath('message.0', __('auth.two_factor_code_invalid'))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', __('auth.two_factor_code_invalid'))
             ->assertValidationFields(TokenObserver::TWO_FACTOR_ERROR_FIELD);
     });
 
@@ -296,8 +296,8 @@ describe('Passport two factor authentication', function () {
         });
 
         requestToken(code: 'foo')
-            ->assertBadRequest()
-            ->assertJsonPath('message.0', __('auth.two_factor_code_invalid'))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', __('auth.two_factor_code_invalid'))
             ->assertValidationFields(TokenObserver::TWO_FACTOR_ERROR_FIELD);
     });
 
@@ -338,8 +338,8 @@ describe('Passport two factor authentication', function () {
         });
 
         requestToken(code: 'foo', client: createClient('not-nodifi-cloud'))
-            ->assertBadRequest()
-            ->assertJsonPath('message.0', __('auth.two_factor_code_invalid'))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', __('auth.two_factor_code_invalid'))
             ->assertValidationFields(TokenObserver::TWO_FACTOR_ERROR_FIELD);
     });
 
@@ -425,8 +425,8 @@ describe('Passport two factor authentication', function () {
         });
 
         requestToken(code: 'foo')
-            ->assertBadRequest()
-            ->assertJsonPath('message.0', __('auth.two_factor_code_invalid'))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', __('auth.two_factor_code_invalid'))
             ->assertValidationFields(TokenObserver::TWO_FACTOR_ERROR_FIELD);
     });
 
@@ -482,7 +482,7 @@ describe('Passport two factor authentication', function () {
             ]);
 
         requestToken()
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
     });
 
@@ -513,7 +513,7 @@ describe('Passport two factor authentication', function () {
             'platform' => Platform::Afx->value,
         ]);
         requestRefreshedToken($refreshToken, $client)
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
     });
 
@@ -530,7 +530,7 @@ describe('Passport two factor authentication', function () {
             ]);
 
         requestToken()
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(TokenObserver::TWO_FACTOR_USER_ERROR_FIELD);
     });
 

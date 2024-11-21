@@ -150,7 +150,7 @@ it('validates the assigning of people', function (
             'people' => $updated,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(...$errors);
 
     expect($this->expense->people->map->id->toArray())->toEqualCanonicalizing($initial);
@@ -202,7 +202,7 @@ it('validates the payload', function () {
             'paymentFrequency' => 'baz',
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'kind',
             'paymentAmount',
@@ -224,7 +224,7 @@ it('fails if the expense is not a valid kind', function () {
             'kind' => Kinds\Expense::boarder()->value,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'expense'
         );

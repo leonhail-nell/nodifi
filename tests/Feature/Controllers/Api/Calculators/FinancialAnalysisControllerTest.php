@@ -54,7 +54,7 @@ describe('Show Financial Analysis', function () {
         getJson(route('api.v2.applications.forms.discovery.financial-analysis.show', [
             'application' => $calculator->application,
             'calculator' => $calculator,
-        ]))->assertBadRequest();
+        ]))->assertUnprocessable();
     });
 
     it('shows financial analysis', function () {
@@ -193,7 +193,7 @@ describe('Update Financial Analysis', function () {
         patchJson(route('api.v2.applications.forms.discovery.financial-analysis.update', [
             'application' => $calculator->application,
             'calculator' => $calculator,
-        ]))->assertBadRequest();
+        ]))->assertUnprocessable();
     });
 
     it('can update a financial analysis record', function () {

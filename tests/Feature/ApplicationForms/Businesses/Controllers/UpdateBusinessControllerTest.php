@@ -125,7 +125,7 @@ describe(UpdateBusinessController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'industry',
                 'address.postcode',
@@ -262,7 +262,7 @@ describe(UpdateBusinessController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('entityType');
 
         expect($this->application->businesses->first()->refresh()->kind_id)->not->toBeNull();

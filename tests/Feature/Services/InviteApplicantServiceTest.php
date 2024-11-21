@@ -288,7 +288,7 @@ it('requires an application to send an invite', function () {
         ->assertJson([
             'fields' => ['application'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     Event::assertNotDispatched(TriggeredService::class);
     Event::assertNotDispatched(Invited::class);
@@ -315,7 +315,7 @@ it('requires an email to send an invite', function () {
         ->assertJson([
             'fields' => ['email-template'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     Event::assertNotDispatched(TriggeredService::class);
     Event::assertNotDispatched(Invited::class);
@@ -368,7 +368,7 @@ it('requires a valid application', function () {
         ->assertJson([
             'fields' => ['application'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     Event::assertNotDispatched(TriggeredService::class);
     Event::assertNotDispatched(Invited::class);
@@ -437,7 +437,7 @@ it('disallows poisoning of the redirect url', function () {
         ->assertJson([
             'fields' => ['redirect-url'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     Mail::assertNotSent(SendMail::class, fn (SendMail $mail) => $mail->hasTo('michael.dyrynda@nodifi.test'));
 
@@ -495,7 +495,7 @@ it('requires sms or email template defined', function () {
         ->assertJson([
             'fields' => ['email-template', 'sms-template'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     Event::assertNotDispatched(TriggeredService::class);
     Event::assertNotDispatched(Invited::class);
@@ -523,7 +523,7 @@ it('requires mobile phone if sms template has value', function () {
         ->assertJson([
             'fields' => ['mobile-phone'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     Event::assertNotDispatched(TriggeredService::class);
     Event::assertNotDispatched(Invited::class);
@@ -550,7 +550,7 @@ it('requires email if email template has value', function () {
         ->assertJson([
             'fields' => ['email'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     Event::assertNotDispatched(TriggeredService::class);
     Event::assertNotDispatched(Invited::class);
@@ -749,7 +749,7 @@ it('disallows sending sms without mobile phone', function () {
         ->assertJson([
             'fields' => ['mobile-phone'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     Event::assertNotDispatched(
         TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.invite'
@@ -811,7 +811,7 @@ it('disallows a poisoning of redirect url when sending an sms', function () {
         ->assertJson([
             'fields' => ['redirect-url'],
         ])
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     SmsSender::assertNothingSent();
     Mail::assertNotSent(SendMail::class);

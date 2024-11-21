@@ -146,7 +146,7 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
             ]),
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('node');
 
         expect(Part::find($applicantPart->id))->not->toBeNull();

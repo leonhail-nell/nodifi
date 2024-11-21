@@ -423,8 +423,7 @@ class RunQuoteControllerTest extends WidgetController
                 $this->user->id
             ),
         ])
-            ->assertBadRequest()
-            ->tap(fn ($response) => $this->assertEqualsCanonicalizing($errorFields, $response->json()['fields']));
+            ->assertJsonValidationErrors($errorFields);
     }
 
     /**

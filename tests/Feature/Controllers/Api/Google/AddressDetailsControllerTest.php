@@ -66,7 +66,7 @@ it('can handle an invalid place id if provided by the client and returns a statu
     $this->getJson(
         route('api.v2.address-search.address-details', ['placeId' => 'incorrect_place_id']),
         $this->authenticateAsActor()
-    )->assertStatus(400);
+    )->assertBadRequest();
 });
 
 it('can handle an invalid token request if API_KEY not supplied', function () {

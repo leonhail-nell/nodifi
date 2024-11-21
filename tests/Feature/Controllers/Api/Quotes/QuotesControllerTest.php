@@ -463,8 +463,8 @@ it('validates updating a quote', function ($payload, $fields) {
         $payload(),
         $this->authenticateAs($user)
     )
-        ->assertBadRequest()
-        ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, $response->json()['fields']));
+        ->assertUnprocessable()
+        ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, array_keys($response->json()['errors'])));
 })->with('modifyQuotesProvider');
 
 it('validates the creation of a quote', function ($payload, $fields) {
@@ -473,8 +473,8 @@ it('validates the creation of a quote', function ($payload, $fields) {
         $payload(),
         $this->authenticateAs($this->resolveActor('admin'))
     )
-        ->assertBadRequest()
-        ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, $response->json()['fields']));
+        ->assertUnprocessable()
+        ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, array_keys($response->json()['errors'])));
 })->with('modifyQuotesProvider');
 
 dataset('modifyQuotesProvider', function () {

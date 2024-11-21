@@ -51,7 +51,7 @@ it('doesnt remove the person if it is the only applicant', function () {
         'application' => $application->guid,
         'person' => $person->id,
     ]))
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('person');
 
     expect($application->refresh()->people)
@@ -70,7 +70,7 @@ it('doesnt remove the person if it is the only person', function () {
         'application' => $application->guid,
         'person' => $person->id,
     ]))
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('person');
 
     expect($application->refresh()->people)

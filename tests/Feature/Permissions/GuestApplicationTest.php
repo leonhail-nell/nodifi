@@ -246,7 +246,7 @@ class GuestApplicationTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doRead($application->id, [], $this->authenticateAs($actor))
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */
@@ -283,7 +283,7 @@ class GuestApplicationTest extends TenantedTestCase
                 'applicationId' => $application->id,
                 'personId' => $person->id,
             ]), [], $this->authenticateAs($actor))
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */
@@ -298,7 +298,7 @@ class GuestApplicationTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doDelete($application->id, [], $this->authenticateAs($actor))
-            ->assertStatus(400);
+            ->assertBadRequest();
     }
 
     /** @test */

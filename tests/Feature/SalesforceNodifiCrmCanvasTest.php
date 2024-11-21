@@ -158,7 +158,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->postJson(route('salesforce.canvas', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('url');
     }
 

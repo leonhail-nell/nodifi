@@ -40,7 +40,7 @@ describe(CalculateStatementOfPositionController::class, function () {
                 ],
             ]
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'property.0.asset.description',
                 'property.0.liability.description',

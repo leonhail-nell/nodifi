@@ -214,5 +214,5 @@ it('validates input data', function () {
             'sellingPercentage' => 10.2,
             'totalPresales' => '400000',
         ])
-        ->assertBadRequest();
+        ->assertUnprocessable();
 });

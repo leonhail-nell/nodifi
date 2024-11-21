@@ -109,8 +109,8 @@ describe(CalculateFinancialScorecardController::class, function () {
         Passport::actingAs(test()->resolveActor('user'));
 
         postJson(route('api.v2.calculators.financial-scorecard'), $payload)
-            ->assertBadRequest()
-            ->tap(fn (TestResponse $response) => expect($response->json('fields'))->toMatchArray($fields));
+            ->assertUnprocessable()
+            ->tap(fn (TestResponse $response) => expect(array_keys($response->json('errors')))->toMatchArray($fields));
     })->with([
         'Bad year' => [
             [

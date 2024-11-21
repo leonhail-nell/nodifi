@@ -6,7 +6,6 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\User;
 use Illuminate\Support\Facades\Cache;
-use Symfony\Component\HttpFoundation\Response;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -193,8 +192,7 @@ it('validates transfer application', function ($applicationGuid, $ownerId, $grou
             'owner-id' => $ownerId,
             'group-id' => $groupId,
         ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(Response::HTTP_BAD_REQUEST)
-        ->assertJsonPath('fields', $invalidFields);
+        ->assertJsonValidationErrors($invalidFields);
 })->with('itValidatesTransferApplicationProvider');
 
 it('validates applicable groups', function ($ownerId, array $invalidFields) {
@@ -205,8 +203,7 @@ it('validates applicable groups', function ($ownerId, array $invalidFields) {
             ]),
             $this->authenticateAs($this->resolveActor('admin'))
         )
-        ->assertStatus(Response::HTTP_BAD_REQUEST)
-        ->assertJsonPath('fields', $invalidFields);
+        ->assertJsonValidationErrors($invalidFields);
 })->with('itValidatesApplicableGroupsProvider');
 
 it('authenticates', function (string $routeMethod, string $routeName) {

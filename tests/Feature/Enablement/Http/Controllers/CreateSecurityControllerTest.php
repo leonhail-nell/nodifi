@@ -175,7 +175,7 @@ describe(CreateSecurityController::class, function () {
                 ],
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertBadRequest()
+        )->assertUnprocessable()
             ->assertValidationFields(
                 'priceDetails.purchasePrice',
                 'priceDetails.cashDeposit',

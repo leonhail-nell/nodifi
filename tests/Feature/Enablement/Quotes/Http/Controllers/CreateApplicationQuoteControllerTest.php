@@ -68,7 +68,7 @@ it('validates the type', function () {
             'type' => 'cvffefe',
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('type');
 
     expect($application->applicationQuotes)->toBeEmpty();
@@ -89,7 +89,7 @@ it('fails when attempting to create a loan comparison for a personal loan applic
             'type' => ApplicationQuoteType::LenderComparison->value,
         ]
     )
-        ->assertBadRequest();
+        ->assertUnprocessable();
 
     expect($application->applicationQuotes)->toBeEmpty();
 });

@@ -75,7 +75,7 @@ it('validates the payload', function () {
             'stage' => 'Not A Stage',
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'status',
             'stage'

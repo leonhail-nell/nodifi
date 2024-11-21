@@ -63,7 +63,7 @@ test('an applicant must provide their password', function () {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertUnprocessable();
 
     // Ensure that the reset token is removed on successful reset
     $this->assertDatabaseMissing('password_resets', [
@@ -100,7 +100,7 @@ test('an applicant must confirm their password', function () {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertUnprocessable();
 
     // Ensure that the reset token is removed on successful reset
     expect($repository->exists($user, $token))->toBeTrue();
@@ -128,7 +128,7 @@ it('requires a valid password reset token', function () {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     expect($user->fresh()->password)->toBe($user->password);
 });
@@ -154,7 +154,7 @@ it('requires a password reset token', function () {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertUnprocessable();
 
     expect($user->fresh()->password)->toBe($user->password);
 });
@@ -181,7 +181,7 @@ it('requires a non empty password reset token', function (?string $token) {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertUnprocessable();
 
     expect($user->fresh()->password)->toBe($user->password);
 })->with('resetTokenProvider');
@@ -257,7 +257,7 @@ it('requires an active user to reset password', function () {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     // Ensure that the reset token is removed on successful reset
     $this->assertDatabaseMissing('password_resets', [
@@ -277,7 +277,7 @@ it('requires a user that exists', function () {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     // Ensure that the reset token is removed on successful reset
     $this->assertDatabaseMissing('password_resets', [
@@ -297,7 +297,7 @@ it('requires a valid email address', function () {
                 ],
             ],
         ], $this->authenticateAsGuest())
-        ->assertStatus(400);
+        ->assertUnprocessable();
 
     // Ensure that the reset token is removed on successful reset
     $this->assertDatabaseMissing('password_resets', [

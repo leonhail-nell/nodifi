@@ -71,7 +71,7 @@ it('wont create lead without all required information', function () {
             'email' => 'aceventura@petdetective.test',
         ],
         headers: $this->authenticateAsGuest(null, Scope::SubmitLeads)
-    )->assertBadRequest();
+    )->assertUnprocessable();
 
     assertDatabaseEmpty(Lead::class);
 });

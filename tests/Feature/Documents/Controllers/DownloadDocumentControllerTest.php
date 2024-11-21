@@ -39,7 +39,7 @@ describe(DownloadDocumentController::class, function () {
             'accountBsb' => '1235',
             'accountNumber' => '2323223',
         ]))
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'applicationGuid',
             );
@@ -63,7 +63,7 @@ describe(DownloadDocumentController::class, function () {
             'accountBsb' => '1235',
             'accountNumber' => '2323223',
         ]))
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'invoiceType',
                 'lenderSlug',

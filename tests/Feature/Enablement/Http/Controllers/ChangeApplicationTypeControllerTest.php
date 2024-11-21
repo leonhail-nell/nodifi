@@ -75,7 +75,7 @@ it('requires a valid applicant type', function () {
             'loanType' => LoanType::unsecured(),
         ],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('type');
 });
 
@@ -95,7 +95,7 @@ it('requires for business use for individual applications', function () {
             'loanType' => LoanType::unsecured(),
         ],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('isForBusinessUse');
 });
 
@@ -195,7 +195,7 @@ it('requires loan type', function () {
             'isForBusinessUse' => true,
         ],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('loanType');
 });
 
@@ -216,7 +216,7 @@ it('requires a valid loan type', function () {
             'loanType' => null,
         ],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('loanType');
 });
 
@@ -268,7 +268,7 @@ it('requires secondary applicant role', function () {
             'secondaryPerson' => $secondary->id,
         ],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('secondaryPersonRole');
 });
 
@@ -345,7 +345,7 @@ it('requires valid primary person', function () {
             'primaryPerson' => 'Hoo ha!',
         ],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('primaryPerson');
 });
 

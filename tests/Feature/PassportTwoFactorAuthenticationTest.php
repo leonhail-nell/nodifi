@@ -103,7 +103,7 @@ it('requests a 2FA code if 2FA is set up and no code is provided', function () {
         'password' => 'secret',
         'grant_type' => 'password',
     ])
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('code');
 });
 
@@ -136,7 +136,7 @@ it('fails if 2FA is set up and an invalid code is provided', function () {
         'code' => 'I will fail',
         'grant_type' => 'password',
     ])
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('code');
 });
 

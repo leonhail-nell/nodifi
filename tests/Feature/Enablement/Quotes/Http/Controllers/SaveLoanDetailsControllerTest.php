@@ -68,7 +68,7 @@ it('fails if the application requires BID', function () {
             'lender' => LenderSlug::Plenti,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('application');
 });
 
@@ -94,7 +94,7 @@ it('fails if the application requires cpdd', function () {
             'lender' => LenderSlug::Plenti,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('application');
 });
 
@@ -121,7 +121,7 @@ it('fails if the application is closed', function () {
             'lender' => LenderSlug::Plenti,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('application');
 });
 
@@ -143,7 +143,7 @@ it('fails with an invalid payload', function () {
             'lender' => 'invalid',
         ],
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('lender');
 });
 

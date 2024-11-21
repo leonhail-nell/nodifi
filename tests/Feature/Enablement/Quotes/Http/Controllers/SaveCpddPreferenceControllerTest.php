@@ -156,7 +156,7 @@ it('fails if the user is a BID broker', function () {
             'meetsTargetMarketDetermination' => true,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('user');
 
     expect($application->refresh()->creditProposalDisclosures)->toHaveCount(0);
@@ -191,7 +191,7 @@ it('fails if the application is closed', function () {
             'meetsTargetMarketDetermination' => true,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('application');
 
     expect($application->refresh()->creditProposalDisclosures)->toHaveCount(0);
@@ -220,7 +220,7 @@ it('fails if the request has a bad payload', function () {
             'recommendationReason' => 1234,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'lender',
             'recommendationReason'

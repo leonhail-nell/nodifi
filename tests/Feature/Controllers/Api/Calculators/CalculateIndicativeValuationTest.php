@@ -70,8 +70,8 @@ describe(CalculateIndicativeValuation::class, function () {
                 ],
             ],
         ])
-            ->assertBadRequest()
-            ->assertJsonFragment(['fields' => ['calculator']]);
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('calculator');
     });
 
     it('calculates indicative valuation', function () {

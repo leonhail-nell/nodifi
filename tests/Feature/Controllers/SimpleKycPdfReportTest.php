@@ -54,6 +54,6 @@ class SimpleKycPdfReportTest extends TenantedTestCase
     {
         $this
             ->getJson(URL::signedRoute('kyc.reports.pdf.show', KycLookup::factory()->inProgress()->create()))
-            ->assertBadRequest();
+            ->assertUnprocessable();
     }
 }

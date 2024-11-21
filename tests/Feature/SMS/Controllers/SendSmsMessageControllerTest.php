@@ -106,7 +106,7 @@ describe(SendSmsMessageController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('recipientId', 'mobileNumber');
     });
 
@@ -125,7 +125,7 @@ describe(SendSmsMessageController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('recipientId');
     });
 

@@ -153,7 +153,7 @@ describe(AddPersonToRoleTreeController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('personId');
     });
 
@@ -179,7 +179,7 @@ describe(AddPersonToRoleTreeController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('personId');
     });
 

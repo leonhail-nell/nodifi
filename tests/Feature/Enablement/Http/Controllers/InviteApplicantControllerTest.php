@@ -38,7 +38,7 @@ describe(InviteApplicantController::class, function () {
         ]), [
             'email' => 'word',
         ])
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields('email');
     });
 

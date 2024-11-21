@@ -85,7 +85,7 @@ describe(SendBidController::class, function () {
         postJson(route('api.v2.applications.enablement.bid.send', [
             'application' => $application->guid,
         ]))
-            ->assertBadRequest();
+            ->assertUnprocessable();
     });
 
     it('returns bad request if no alternative bid lender exists on application', function () {
@@ -115,6 +115,6 @@ describe(SendBidController::class, function () {
         postJson(route('api.v2.applications.enablement.bid.send', [
             'application' => $application->guid,
         ]))
-            ->assertBadRequest();
+            ->assertUnprocessable();
     });
 });

@@ -194,7 +194,7 @@ it('validates the payload', function () {
             'otherGeneralLiving' => 'not-a-number',
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'ownerOccupiedPropertyMaintenance',
             'ownerOccupiedCouncilRates',

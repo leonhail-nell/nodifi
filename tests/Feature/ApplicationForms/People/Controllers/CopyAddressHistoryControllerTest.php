@@ -102,7 +102,7 @@ describe(CopyAddressHistoryController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'personId'
             );
@@ -121,7 +121,7 @@ describe(CopyAddressHistoryController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'personId'
             );
@@ -142,7 +142,7 @@ describe(CopyAddressHistoryController::class, function () {
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'person'
             );

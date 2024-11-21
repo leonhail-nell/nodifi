@@ -65,7 +65,7 @@ describe('Calculate BAS Endpoint', function () {
                     ],
                 ],
             ])
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'fiscalQuarters.0.endDate',
                 'fiscalQuarters.0.totalSalesExGst',

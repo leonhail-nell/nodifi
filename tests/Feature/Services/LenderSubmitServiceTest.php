@@ -222,7 +222,7 @@ it('cannot submit lender application when selected lender is active in lender su
                 'application' => $application->guid,
             ],
         ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(400);
+        ->assertBadRequest();
 
     $this->assertTrue(
         $application->getActiveLenderSubmissionFromLender($lender)->is($existingLenderSubmission)

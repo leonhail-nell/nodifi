@@ -139,7 +139,7 @@ it('validates the payload', function ($payload, $errors) {
         ]),
         data: $payload()
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(...$errors);
 
     expect($application->liabilities->count())->toBe(0);

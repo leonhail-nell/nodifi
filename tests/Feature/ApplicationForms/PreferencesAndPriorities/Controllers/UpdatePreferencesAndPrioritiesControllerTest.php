@@ -850,7 +850,7 @@ it('validates the fields for bid', function () {
             ],
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'preferences.preferredLoanAmount',
             'preferences.preferredBalloon',
@@ -875,7 +875,7 @@ it('explodes when a loan is not on the application', function () {
         ]),
         data: []
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'application'
         );

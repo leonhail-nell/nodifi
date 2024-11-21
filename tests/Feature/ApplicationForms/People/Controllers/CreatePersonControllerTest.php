@@ -123,7 +123,7 @@ it('validates the payload', function () {
             ],
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields(
             'partKind',
             'personalDetails.firstName',
@@ -147,7 +147,7 @@ it('doesnt allow more than two people', function () {
             'partKind' => Part::applicant()->value,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('person');
 
     expect($this->application->people)->toHaveCount(2);
@@ -170,7 +170,7 @@ it('doesnt allow adding a person when application is for business purposes', fun
             'partKind' => Part::applicant()->value,
         ]
     )
-        ->assertBadRequest()
+        ->assertUnprocessable()
         ->assertValidationFields('person');
 
     expect($this->application->people)->toHaveCount(1);

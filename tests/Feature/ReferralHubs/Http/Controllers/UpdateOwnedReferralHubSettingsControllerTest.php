@@ -125,13 +125,8 @@ describe(UpdateOwnedReferralHubSettingsController::class, function () {
                 ]],
             headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
         )
-            ->assertBadRequest()
-            ->assertJsonStructure([
-                'status',
-                'message',
-            ])
-            ->assertJsonPath('message.0', 'The rates.0.fees.0.amount field is required.')
-            ->assertJsonPath('fields.0', 'rates.0.fees.0.amount');
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('rates.0.fees.0.amount');
     });
 
     it('will require the missing fields if fee type is flat fee', function () {
@@ -147,15 +142,11 @@ describe(UpdateOwnedReferralHubSettingsController::class, function () {
                 ]],
             headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
         )
-            ->assertBadRequest()
-            ->assertJsonStructure([
-                'status',
-                'message',
-            ])
-            ->assertValidationFields(
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
                 'rates.0.fees.0.feePaid',
-                'rates.0.fees.0.minimumNaf'
-            );
+                'rates.0.fees.0.minimumNaf',
+            ]);
     });
 
     it('should not update the available field if not given', function () {

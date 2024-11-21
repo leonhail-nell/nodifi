@@ -109,7 +109,7 @@ describe(UpdateOwnedReferralHubAgreementController::class, function () {
             ],
             headers: $this->authenticateAs($this->hubAppManager),
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'rates.0.fees.0.amount',
             );
@@ -131,7 +131,7 @@ describe(UpdateOwnedReferralHubAgreementController::class, function () {
             ],
             headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
         )
-            ->assertBadRequest()
+            ->assertUnprocessable()
             ->assertValidationFields(
                 'rates.0.fees.0.feePaid',
                 'rates.0.fees.0.minimumNaf'
