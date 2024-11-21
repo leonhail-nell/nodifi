@@ -3,6 +3,7 @@
 namespace App\Nodifi\Enum\Values;
 
 use App\Enums\LeadSource;
+use InvalidArgumentException;
 
 /**
  * @method static self startQuote()
@@ -53,6 +54,15 @@ use App\Enums\LeadSource;
  */
 class Form extends Value
 {
+    public static function fromWebhookName(string $name): self
+    {
+        return match (strtolower($name)) {
+            'leads.gravity-forms-broker-websites' => self::brokerWebsite(),
+            'leads.unbounce' => self::unbounce(),
+            default => throw new InvalidArgumentException("Unable to parse `{$name}` into a form name"),
+        };
+    }
+
     public function toLeadSource(): LeadSource
     {
         return match ($this) {

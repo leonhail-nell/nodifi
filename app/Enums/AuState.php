@@ -81,4 +81,18 @@ enum AuState: string
             self::WA => State::westernAustralia(),
         };
     }
+
+    public function toPostcode(): string
+    {
+        return match ($this) {
+            self::ACT => '2600',
+            self::NSW => '2000',
+            self::NT => '0800',
+            self::QLD => '4000',
+            self::SA => '5000',
+            self::TAS => '7000',
+            self::VIC => '3000',
+            self::WA => '6000',
+        };
+    }
 }

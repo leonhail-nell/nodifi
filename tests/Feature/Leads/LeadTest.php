@@ -5,18 +5,22 @@ declare(strict_types=1);
 namespace Tests\Feature\Leads;
 
 use App\Enums\YesNo;
+use App\Leads\Webhooks\LeadWebhook;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use App\User;
+use Illuminate\Support\Facades\Bus;
+use Spatie\WebhookClient\Models\WebhookCall;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\postJson;
 
 uses(
     TenantedTestCase::class,
 );
 
-it('it processes an unbounce webhook', function () {
+it('it processes an fails an unbounce webhook when nested data_json', function () {
     config()->set('webhook-client.configs.2.signing_secret', 'thisisasecret');
 
     $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 953510603014479872])->create();
@@ -27,8 +31,11 @@ it('it processes an unbounce webhook', function () {
 
     parse_str($fixture, $data);
 
-    $this
-        ->post(route('webhook-client-leads.unbounce'), $data, ['x-api-key' => 'thisisasecret'])
+    postJson(
+        uri: route('webhook-client-leads.unbounce'),
+        data: $data,
+        headers: ['x-api-key' => 'thisisasecret'],
+    )
         ->assertSuccessful();
 
     expect($lead = Lead::first())
@@ -84,4 +91,66 @@ it('processes a gravity form webhoook', function () {
         'status' => 'Draft',
         'stage' => 'Active',
     ]);
+});
+
+it('handles request without data_json key', function () {
+    config()->set('webhook-client.configs.2.signing_secret', 'thisisasecret');
+
+    $user = User::factory()->groupAppManager()->withDefaultGroup(['id' => 953510603014479872])->create();
+
+    $fixture = <<<'EOF'
+    page_url=http://apply.onlineloans.com.au/manheim-ef/&page_name=OL x Manheim – Equipment Finance Lead (Basic) – Aug 24&page_id=0ff306df-ff4a-4bd2-8d4a-d61a5c075e30&variant=a
+    &amount=35000&business_purposes=1&email=timothy.moncur%40test.com&first_name=Timothy&group_id=953510603014479872&last_name=Moncur&phone=0422111333&state=QLD
+    &data.xml=<?xml version="1.0" encoding="UTF-8"?><form_data><time_submitted>04:40 AM UTC</time_submitted><page_uuid>0ff306df-ff4a-4bd2-8d4a-d61a5c075e30</page_uuid><group_id>953510603014479872</group_id><email>sam@samgreenwood.me</email><page_name>OL x Manheim – Equipment Finance Lead (Basic) – Aug 24</page_name><date_submitted>2024-09-10</date_submitted><last_name>Greenwood</last_name><first_name>Sam</first_name><amount>50000</amount><phone>0423350768</phone><state>SA</state><business_purposes>1</business_purposes><ip_address>138.217.241.242</ip_address><page_url>http://apply.onlineloans.com.au/manheim-ef/</page_url><variant>a</variant></form_data>`;
+    EOF;
+
+    parse_str($fixture, $data);
+
+    postJson(
+        uri: route('webhook-client-leads.unbounce'),
+        data: $data,
+        headers: ['x-api-key' => 'thisisasecret'],
+    )
+        ->assertSuccessful();
+
+    expect($lead = Lead::first())
+        ->not()->toBeNull()
+        ->application_id->not()->toBeNull()
+        ->person_1_first_name->toBe('Timothy')
+        ->person_1_last_name->toBe('Moncur')
+        ->person_1_mobile->toBe('0422111333')
+        ->person_1_email->toBe('timothy.moncur@test.com')
+        ->form->toBe(Form::unbounce())
+        ->finance_for_business_purposes->toBe(YesNo::Yes->value);
+
+    expect($lead->application)
+        ->owner_user_id->toBe($user->id)
+        ->group_id->toBe('953510603014479872');
+});
+
+it('will not queue the webhook job if request is invalid', function () {
+    Bus::fake();
+
+    config()->set('webhook-client.configs.2.signing_secret', 'thisisasecret');
+
+    User::factory()->groupAppManager()->withDefaultGroup(['id' => 953510603014479872])->create();
+
+    $fixture = <<<'EOF'
+    page_url=http://apply.onlineloans.com.au/manheim-ef/&page_name=OL x Manheim – Equipment Finance Lead (Basic) – Aug 24&page_id=0ff306df-ff4a-4bd2-8d4a-d61a5c075e30&variant=a
+    &amount=35000&business_purposes=1&email=timothy.moncur%40test.com&group_id=953510603014479872&last_name=Moncur&phone=0422111333&state=QLD
+    &data.xml=<?xml version="1.0" encoding="UTF-8"?><form_data><time_submitted>04:40 AM UTC</time_submitted><page_uuid>0ff306df-ff4a-4bd2-8d4a-d61a5c075e30</page_uuid><group_id>953510603014479872</group_id><email>sam@samgreenwood.me</email><page_name>OL x Manheim – Equipment Finance Lead (Basic) – Aug 24</page_name><date_submitted>2024-09-10</date_submitted><last_name>Greenwood</last_name><first_name>Sam</first_name><amount>50000</amount><phone>0423350768</phone><state>SA</state><business_purposes>1</business_purposes><ip_address>138.217.241.242</ip_address><page_url>http://apply.onlineloans.com.au/manheim-ef/</page_url><variant>a</variant></form_data>`;
+    EOF;
+
+    parse_str($fixture, $data);
+
+    postJson(
+        uri: route('webhook-client-leads.unbounce'),
+        data: $data,
+        headers: ['x-api-key' => 'thisisasecret'],
+    )
+        ->assertBadRequest()
+        ->assertValidationFields('first_name');
+
+    Bus::assertNotDispatched(LeadWebhook::class);
+    expect(WebhookCall::count())->toEqual(0);
 });

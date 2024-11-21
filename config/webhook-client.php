@@ -1,8 +1,9 @@
 <?php
 
 use App\Box\Jobs\ProcessBoxSignWebhook;
-use App\Leads\Webhooks\BrokerWebsiteGravityFormWebhook;
-use App\Leads\Webhooks\UnbounceWebhook;
+use App\Leads\Webhooks\LeadWebhook;
+use App\Leads\Webhooks\Profile\GravityLeadProfile;
+use App\Leads\Webhooks\Profile\UnbounceLeadProfile;
 use App\PositiveSalaryPackaging\Webhooks\Jobs\PspWebhook;
 use App\PositiveSalaryPackaging\Webhooks\Profile\PspProfile;
 use App\Webhooks\SignatureValidators\BoxSignatureValidator;
@@ -30,22 +31,22 @@ return [
             'signing_secret' => env('BROKER_WEBSITE_WEBHOOK_SECRET'),
             'signature_header_name' => 'x-api-key',
             'signature_validator' => SecretSignatureValidator::class,
-            'webhook_profile' => ProcessEverythingWebhookProfile::class,
+            'webhook_profile' => GravityLeadProfile::class,
             'webhook_response' => DefaultRespondsTo::class,
             'webhook_model' => WebhookCall::class,
             'store_headers' => ['*'],
-            'process_webhook_job' => BrokerWebsiteGravityFormWebhook::class,
+            'process_webhook_job' => LeadWebhook::class,
         ],
         [
             'name' => 'leads.unbounce',
             'signing_secret' => env('UNBOUNCE_WEBHOOK_SECRET'),
             'signature_header_name' => 'x-api-key',
             'signature_validator' => SecretSignatureValidator::class,
-            'webhook_profile' => ProcessEverythingWebhookProfile::class,
+            'webhook_profile' => UnbounceLeadProfile::class,
             'webhook_response' => DefaultRespondsTo::class,
             'webhook_model' => WebhookCall::class,
             'store_headers' => ['*'],
-            'process_webhook_job' => UnbounceWebhook::class,
+            'process_webhook_job' => LeadWebhook::class,
         ],
         [
             'name' => 'applications.psp',
