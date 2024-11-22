@@ -42,7 +42,7 @@ class RemovePersonFromLoan
 
         $secondaryApplicant = $partTree
             ->applicants(Person::class)
-            ->filter(fn (Person $person) => $person->isSecondaryApplicant())
+            ->filter(fn (Person $person) => $person->isNonPrimaryApplicant())
             ->first();
 
         $partTree

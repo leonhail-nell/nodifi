@@ -4,9 +4,9 @@ import { Navigate, useParams } from 'react-router-dom';
 
 export const PeopleLoader = () => {
   const { application } = useParams();
-  const { data: applicants, isLoading, isSuccess } = useApplicants(application, { useErrorBoundary: true });
+  const { data: applicants, isFetching, isSuccess } = useApplicants(application, { useErrorBoundary: true });
 
-  if (isLoading) {
+  if (isFetching) {
     return <PageLoader isLoading={true} />;
   }
 
