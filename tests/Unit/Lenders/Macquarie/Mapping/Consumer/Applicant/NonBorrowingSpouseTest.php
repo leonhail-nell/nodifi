@@ -15,7 +15,7 @@ it('correctly maps nbs application', function () {
         'application_type' => (string) ApplicationType::consumerIndividualNonBorrowingSpouse(),
     ])->save();
 
-    $this->application->people->filter->isSecondaryApplicant()->first()->delete();
+    $this->application->people->filter->isNonPrimaryApplicant()->first()->delete();
 
     $nbsApplicants = collect($this->application->people()->get())->map(function ($person) {
         return IndividualApplicant::fromPerson($person)->toArray();
@@ -25,7 +25,7 @@ it('correctly maps nbs application', function () {
 });
 
 it('returns financial income only if non primary applicant', function () {
-    collect($this->application->people->reject->isSecondaryApplicant())->map(function ($person) {
+    collect($this->application->people->reject->isNonPrimaryApplicant())->map(function ($person) {
         $applicant = IndividualApplicant::fromPerson($person)->toArray();
 
         if ($person->isNonBorrower()) {
@@ -45,7 +45,7 @@ it('returns financial income only if non primary applicant', function () {
 });
 
 it('returns correct individual applicant type', function () {
-    collect($this->application->people->reject->isSecondaryApplicant())->map(function ($person) {
+    collect($this->application->people->reject->isNonPrimaryApplicant())->map(function ($person) {
         $applicant = IndividualApplicant::fromPerson($person)->toArray();
 
         if ($person->isNonBorrower()) {

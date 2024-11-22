@@ -16,7 +16,7 @@ uses(TenantedTestCase::class)
 it('creates and returns the correct total income data', function () {
     $application = Application::factory()->consumerJoint()->create();
     $primaryApplicant = $application->people->filter(fn ($person) => $person->isPrimaryApplicant())->first();
-    $secondaryApplicant = $application->people->filter(fn ($person) => $person->isSecondaryApplicant())->first();
+    $secondaryApplicant = $application->people->filter(fn ($person) => $person->isNonPrimaryApplicant())->first();
 
     $primaryApplicantTest = TotalIncomesData::fromPerson($primaryApplicant);
     $secondaryApplicantTest = TotalIncomesData::fromPerson($secondaryApplicant);
@@ -43,7 +43,7 @@ it('creates and returns the correct total income data', function () {
 it('creates and returns the correct total income data with split income', function () {
     $application = Application::factory()->consumerJoint()->create();
     $primaryApplicant = $application->people->filter(fn ($person) => $person->isPrimaryApplicant())->first();
-    $secondaryApplicant = $application->people->filter(fn ($person) => $person->isSecondaryApplicant())->first();
+    $secondaryApplicant = $application->people->filter(fn ($person) => $person->isNonPrimaryApplicant())->first();
 
     $rentalIncome = $application->incomes()->save(
         Income::factory()->consumerIndividual()->make(

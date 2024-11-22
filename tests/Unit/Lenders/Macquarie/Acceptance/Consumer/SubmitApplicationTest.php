@@ -157,7 +157,7 @@ it('submits nbs consumer application with other asset', function () {
 
     $this->application->purchases()->delete();
 
-    foreach ($this->application->people->reject->isSecondaryApplicant() as $people) {
+    foreach ($this->application->people->reject->isNonPrimaryApplicant() as $people) {
         $people->occupancies->first->isCurrent()->update([
             'residential_situation' => 'Renter - Agent',
             'residential_category' => 'Renting',

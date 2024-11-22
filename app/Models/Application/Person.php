@@ -677,14 +677,6 @@ class Person extends Model implements FamResource, Nameable
         return $this->parentParts->contains('kind_id', Kinds\Part::partner()) ?: false;
     }
 
-    public function isSecondaryApplicant(): bool
-    {
-        return $this->parentParts->filter(function (Part $part) {
-            return $part->kind_id === (string) Kinds\Part::applicant()
-                && $part->priority === 2;
-        })->isNotEmpty();
-    }
-
     public function isOrphan(): bool
     {
         return $this->parentParts->isEmpty();

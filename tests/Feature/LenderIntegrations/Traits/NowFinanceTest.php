@@ -636,7 +636,7 @@ it('correctly returns combined additional loan amount for both applicant if Join
     // $application = Application::firstWhere('guid', NowFinanceSeeder::APPLICATION_UNSECURED_NOW_FINANCE);
     $application = Application::factory()->consumerJoint()->create();
     $primaryApplicant = $application->people->filter(fn ($person) => $person->isPrimaryApplicant())->first();
-    $secondaryApplicant = $application->people->filter(fn ($person) => $person->isSecondaryApplicant())->first();
+    $secondaryApplicant = $application->people->filter(fn ($person) => $person->isNonPrimaryApplicant())->first();
 
     $currentOccupancy = $primaryApplicant->occupancies()->save(
         Occupancy::factory()->ownerOccupied()->current()->create([
