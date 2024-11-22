@@ -82,6 +82,23 @@ describe(GetCpddDetailsController::class, function () {
                     'totalCommission',
                     'lenderNotes',
                 ],
+                'fundingInsurance' => [
+                    'establishmentFee',
+                    'establishmentFeeFinanced',
+                    'ppsrFee',
+                    'ppsrFeeFinanced',
+                    'riskFee',
+                    'riskFeeFinanced',
+                    'originationFee',
+                    'originationFeeFinanced',
+                    'otherBankFees',
+                    'otherBankFeesFinanced',
+                    'lenderRebate',
+                    'totalBankFees',
+                    'totalFinancedFees',
+                    'totalUpfrontFees',
+                    'nafBeforeInsurance',
+                ],
                 'clientPreferences' => [
                     'loanAmount' => [
                         'value',

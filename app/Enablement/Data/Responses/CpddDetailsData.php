@@ -14,6 +14,7 @@ class CpddDetailsData extends Data
 {
     public function __construct(
         public LenderDetailsData $primaryLender,
+        public FundingInsuranceData $fundingInsurance,
         public ClientPreferencesData $clientPreferences,
         public string $priorities,
         public string $recommendationReason,
@@ -31,6 +32,7 @@ class CpddDetailsData extends Data
     {
         return new self(
             primaryLender: LenderDetailsData::fromLoan($application->loan()->firstOrFail()),
+            fundingInsurance: FundingInsuranceData::fromLoan($application->loan()->firstOrFail()),
             clientPreferences: ClientPreferencesData::fromLoan($application->loan()->firstOrFail()),
             priorities: $application->creditProposalDisclosure->priorities ?? '',
             recommendationReason: $application->creditProposalDisclosure->tmd_client_recommendation_reason ?? '',

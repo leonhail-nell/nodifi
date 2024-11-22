@@ -112,7 +112,11 @@ export const EditCpdDocument = () => {
 
       <PageContent isLoading={isLoading}>
         <Stack direction={'row'} height={'auto'} spacing={2}>
-          <LoanSummaryPanel lenderDetails={cpddDetails?.primaryLender} onEdit={open} />
+          <LoanSummaryPanel
+            lenderDetails={cpddDetails?.primaryLender}
+            fundingInsurance={cpddDetails?.fundingInsurance}
+            onEdit={open}
+          />
 
           <Stack width={'100%'}>
             <StyledCard sx={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
