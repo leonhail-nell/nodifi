@@ -21,7 +21,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const AddEmployment = () => {
   const { application, person } = useParams();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
-  const { mutate: createIncome } = useCreateIncome();
+  const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
@@ -187,8 +187,15 @@ export const AddEmployment = () => {
 
         {!!kind && (
           <PageActions
-            primaryAction={{ text: 'Save', onClick: handleSave }}
-            secondaryAction={{ text: 'Cancel', onClick: () => navigate('../..') }}
+            primaryAction={{
+              text: 'Save',
+              onClick: handleSave,
+              buttonProps: { loading: createIncomeIsLoading },
+            }}
+            secondaryAction={{
+              text: 'Cancel',
+              onClick: () => navigate('../..'),
+            }}
           />
         )}
       </PageContainer>

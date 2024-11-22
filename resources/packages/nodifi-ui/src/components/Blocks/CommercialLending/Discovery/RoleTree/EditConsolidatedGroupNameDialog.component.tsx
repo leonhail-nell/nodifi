@@ -24,14 +24,14 @@ export const EditConsolidatedGroupNameDialog = ({
       name,
     },
   });
-  const updateRoleTree = useUpdateRoleTree();
+  const { mutate: updateRoleTree, isLoading: updateRoleTreeIsLoading } = useUpdateRoleTree();
   const { application } = useParams();
   const notifications = useNotifications();
   const revalidator = useRevalidator();
 
   const handleSave = () => {
     handleSubmit((data) => {
-      updateRoleTree.mutate(
+      updateRoleTree(
         { application, consolidatedGroupName: data.name },
         {
           onSuccess: () => {
@@ -59,6 +59,7 @@ export const EditConsolidatedGroupNameDialog = ({
         onClick: handleSave,
         buttonProps: {
           variant: 'text',
+          loading: updateRoleTreeIsLoading,
         },
       }}
       secondaryAction={{

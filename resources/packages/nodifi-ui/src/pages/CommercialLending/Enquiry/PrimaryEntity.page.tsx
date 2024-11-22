@@ -22,8 +22,8 @@ export const PrimaryEntity = () => {
   const { addNotification } = useNotifications();
 
   const { data: primaryEntity, isLoading } = usePrimaryEntity(application, id, { useErrorBoundary: true });
-  const addPrimaryEntity = useAddPrimaryEntity();
-  const editPrimaryEntity = useEditPrimaryEntity();
+  const { mutate: addPrimaryEntity, isLoading: addPrimaryEntityIsLoading } = useAddPrimaryEntity();
+  const { mutate: editPrimaryEntity, isLoading: editPrimaryEntityIsLoading } = useEditPrimaryEntity();
   const isExisting = !!id;
   const handleBack = useCallback(
     () => navigate(isExisting ? '../../../../enquiry' : '../../../enquiry', { relative: 'path' }),
@@ -75,9 +75,9 @@ export const PrimaryEntity = () => {
 
     methods.handleSubmit((data: CommercialEntitySchemaType) => {
       if (isExisting) {
-        editPrimaryEntity.mutate({ application, business: id, data });
+        editPrimaryEntity({ application, business: id, data });
       } else {
-        addPrimaryEntity.mutate({ application, ...data });
+        addPrimaryEntity({ application, ...data });
       }
       handleBack();
     })();
@@ -104,6 +104,9 @@ export const PrimaryEntity = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: isExisting ? editPrimaryEntityIsLoading : addPrimaryEntityIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

@@ -32,8 +32,8 @@ export const EditAddressDrawer = ({
 }: EditAddressDrawerProps) => {
   const [, close, isOpen] = useModal(addAddress ? Modal.PeopleAddAddress : Modal.PeopleEditAddress);
   const { application } = useParams();
-  const updateAddressMutation = useUpdateAddress();
-  const addAddressMutation = useAddAddress();
+  const { mutate: updateAddressMutation, isLoading: updateAddressIsLoading } = useUpdateAddress();
+  const { mutate: addAddressMutation, isLoading: addAddressIsLoading } = useAddAddress();
   const address = useAddress(application, addressId);
   const { addNotification } = useNotifications();
 
@@ -127,7 +127,7 @@ export const EditAddressDrawer = ({
     }
 
     handleSubmit((data) =>
-      addAddressMutation.mutate(
+      addAddressMutation(
         {
           application,
           people: personId,
@@ -149,7 +149,7 @@ export const EditAddressDrawer = ({
     }
 
     handleSubmit((data) =>
-      updateAddressMutation.mutate(
+      updateAddressMutation(
         {
           application,
           people: personId,
@@ -200,6 +200,9 @@ export const EditAddressDrawer = ({
       primaryAction={{
         text: 'Save',
         onClick: handleSave,
+        buttonProps: {
+          loading: addAddress ? addAddressIsLoading : updateAddressIsLoading,
+        },
       }}
       secondaryAction={{
         text: 'Cancel',

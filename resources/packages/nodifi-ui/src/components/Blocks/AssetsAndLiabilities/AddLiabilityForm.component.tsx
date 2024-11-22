@@ -20,7 +20,7 @@ export const AddLiabilityForm = ({
 }: AddLiabilityFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
-  const { mutate: addLiability } = useCreateLiability();
+  const { mutate: addLiability, isLoading: addLiabilityIsLoading } = useCreateLiability();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesLiabilityFormSchemaType>({
@@ -72,6 +72,9 @@ export const AddLiabilityForm = ({
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: addLiabilityIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

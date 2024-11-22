@@ -24,7 +24,7 @@ export const EditEmployment = () => {
   const { application, person, income: incomeId } = useParams();
   const { data: income, isSuccess, isFetching } = useIncome(application, person, incomeId, { useErrorBoundary: true });
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
-  const { mutate: updateIncome } = useUpdateIncome();
+  const { mutate: updateIncome, isLoading: updateIncomeIsLoading } = useUpdateIncome();
   const { mutate: deleteIncome } = useDeleteIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
@@ -207,8 +207,15 @@ export const EditEmployment = () => {
         />
 
         <PageActions
-          primaryAction={{ text: 'Save', onClick: handleSave }}
-          secondaryAction={{ text: 'Cancel', onClick: () => navigate('../..') }}
+          primaryAction={{
+            text: 'Save',
+            onClick: handleSave,
+            buttonProps: { loading: updateIncomeIsLoading },
+          }}
+          secondaryAction={{
+            text: 'Cancel',
+            onClick: () => navigate('../..'),
+          }}
           tertiaryAction={{
             text: 'Delete',
             buttonProps: { variant: 'text', color: 'error', startIcon: <DeleteOutlined /> },

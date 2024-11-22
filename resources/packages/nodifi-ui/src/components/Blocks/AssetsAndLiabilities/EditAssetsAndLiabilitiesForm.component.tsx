@@ -27,10 +27,10 @@ export const EditAssetAndLiabilitiesForm = ({
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { data, isSuccess } = useAssetWithLiability(application, asset, { useErrorBoundary: true });
-  const { mutate: updateAsset } = useUpdateAssetWithLiability();
+  const { mutate: updateAsset, isLoading: updateAssetIsLoading } = useUpdateAssetWithLiability();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteAsset } = useDeleteAsset();
+  const { mutate: deleteAsset, isLoading: deleteAssetIsLoading } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),
@@ -125,6 +125,7 @@ export const EditAssetAndLiabilitiesForm = ({
         title={'Delete Asset?'}
         description="Are you sure you want to delete this asset from the application?"
         onDelete={handleDelete}
+        isLoading={deleteAssetIsLoading}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -133,6 +134,9 @@ export const EditAssetAndLiabilitiesForm = ({
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: updateAssetIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

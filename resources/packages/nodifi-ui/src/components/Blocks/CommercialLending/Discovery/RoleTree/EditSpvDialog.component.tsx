@@ -23,14 +23,14 @@ export const EditSpvDialog = ({ title, purpose, actions, onClose, onDelete, ...r
       purpose,
     },
   });
-  const updateSpv = useUpdateSpv();
+  const { mutate: updateSpv, isLoading: updateSpvIsLoading } = useUpdateSpv();
   const { application, structure } = useParams();
   const notifications = useNotifications();
   const revalidator = useRevalidator();
 
   const handleSave = () => {
     handleSubmit((data) => {
-      updateSpv.mutate(
+      updateSpv(
         { application, spv: structure, purpose: data.purpose },
         {
           onSuccess: () => {
@@ -58,6 +58,7 @@ export const EditSpvDialog = ({ title, purpose, actions, onClose, onDelete, ...r
         onClick: handleSave,
         buttonProps: {
           variant: 'text',
+          loading: updateSpvIsLoading,
         },
       }}
       secondaryAction={{

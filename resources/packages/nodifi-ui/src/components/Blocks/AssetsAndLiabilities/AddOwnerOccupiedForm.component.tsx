@@ -26,7 +26,8 @@ export const AddOwnerOccupiedForm = ({
 }: AddOwnerOccupiedFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
-  const { mutate: createOwnerOccupiedProperty } = useCreateOwnerOccupiedProperty();
+  const { mutate: createOwnerOccupiedProperty, isLoading: createOwnerOccupiedPropertyIsLoading } =
+    useCreateOwnerOccupiedProperty();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>({
@@ -101,6 +102,9 @@ export const AddOwnerOccupiedForm = ({
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: createOwnerOccupiedPropertyIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

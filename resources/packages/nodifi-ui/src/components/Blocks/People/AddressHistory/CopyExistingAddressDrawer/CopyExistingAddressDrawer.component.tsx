@@ -19,7 +19,7 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
   const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.PeopleCopyExistingAddress);
   const addresses = useCopyableAddresses(application, personId);
-  const copyExistingAddress = useCopyExistingAddress();
+  const { mutate: copyExistingAddress, isLoading: copyExistingAddressIsLoading } = useCopyExistingAddress();
   const { addNotification } = useNotifications();
   const methods = useForm<CopyExistingAddressDrawerSchemaType>({
     resolver: zodResolver(copyExistingAddressDrawerSchema),
@@ -47,7 +47,7 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
 
   const handleCopyExistingAddress = useCallback(() => {
     handleSubmit((data) =>
-      copyExistingAddress.mutate(
+      copyExistingAddress(
         {
           application,
           people: personId,
@@ -82,6 +82,9 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
       primaryAction={{
         text: 'Save',
         onClick: handleSave,
+        buttonProps: {
+          loading: copyExistingAddressIsLoading,
+        },
       }}
       secondaryAction={{
         text: 'Cancel',

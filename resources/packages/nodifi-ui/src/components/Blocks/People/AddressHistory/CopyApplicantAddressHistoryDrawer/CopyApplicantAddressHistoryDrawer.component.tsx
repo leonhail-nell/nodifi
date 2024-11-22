@@ -10,7 +10,7 @@ interface CopyApplicantAddressHistoryDrawerProps {
 }
 
 export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAddressHistoryDrawerProps) => {
-  const copyAddressHistory = useCopyAddressHistory();
+  const { mutate: copyAddressHistory, isLoading: copyAddressHistoryIsLoading } = useCopyAddressHistory();
   const { application } = useParams();
   const people = useCopyableAddressHistories(application, personId);
   const [, close, isOpen] = useModal(Modal.PeopleCopyApplicantAddressHistory);
@@ -19,7 +19,7 @@ export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAdd
   const handleCopyAddressHistory = useCallback(() => {
     if (!selected) return;
 
-    copyAddressHistory.mutate(
+    copyAddressHistory(
       {
         application,
         people: personId,
@@ -47,6 +47,9 @@ export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAdd
       primaryAction={{
         text: 'Save',
         onClick: handleSave,
+        buttonProps: {
+          loading: copyAddressHistoryIsLoading,
+        },
       }}
       secondaryAction={{
         text: 'Cancel',

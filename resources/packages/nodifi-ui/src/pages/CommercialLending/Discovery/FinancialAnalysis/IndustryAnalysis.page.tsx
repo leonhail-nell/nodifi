@@ -8,7 +8,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
 
 export const IndustryAnalysis = () => {
-  const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
+  const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
   const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
@@ -107,6 +107,9 @@ export const IndustryAnalysis = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: updateFinancialAnalysisIsLoading,
+          },
         }}
       />
     </PageContainer>

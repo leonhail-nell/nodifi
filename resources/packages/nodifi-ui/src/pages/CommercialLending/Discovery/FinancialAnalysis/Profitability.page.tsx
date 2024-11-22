@@ -120,7 +120,7 @@ export const Profitability = () => {
   const business = useBusiness(application, node.data?.entity.id);
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { control, watch, handleSubmit } = useFormContext<EditFinancialAnalysisSchemaType>();
-  const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
+  const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
   const calculator = useMemo(
     () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
     [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
@@ -259,6 +259,9 @@ export const Profitability = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: updateFinancialAnalysisIsLoading,
+          },
         }}
       />
     </PageContainer>

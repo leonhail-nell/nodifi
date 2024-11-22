@@ -22,10 +22,11 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { data, isSuccess } = useOwnerOccupiedProperty(application, asset, { useErrorBoundary: true });
-  const { mutate: updateOwnerOccupiedProperty } = useUpdateOwnerOccupiedProperty();
+  const { mutate: updateOwnerOccupiedProperty, isLoading: updateOwnerOccupiedPropertyIsLoading } =
+    useUpdateOwnerOccupiedProperty();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteAsset } = useDeleteAsset();
+  const { mutate: deleteAsset, isLoading: deleteAssetIsLoading } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema),
@@ -101,6 +102,7 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
         title={'Delete Asset?'}
         description="Are you sure you want to delete this asset from the application?"
         onDelete={handleDelete}
+        isLoading={deleteAssetIsLoading}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -109,6 +111,9 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: updateOwnerOccupiedPropertyIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

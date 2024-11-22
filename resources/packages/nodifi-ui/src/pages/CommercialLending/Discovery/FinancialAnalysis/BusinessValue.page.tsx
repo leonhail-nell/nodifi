@@ -147,7 +147,7 @@ export const BusinessValueTable = ({
 };
 
 export const BusinessValue = () => {
-  const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
+  const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
   const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
@@ -265,6 +265,9 @@ export const BusinessValue = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: updateFinancialAnalysisIsLoading,
+          },
         }}
       />
     </PageContainer>

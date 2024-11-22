@@ -22,10 +22,11 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { data, isSuccess } = useInvestmentProperty(application, asset, { useErrorBoundary: true });
-  const { mutate: updateInvestmentProperty } = useUpdateInvestmentProperty();
+  const { mutate: updateInvestmentProperty, isLoading: updateInvestmentPropertyIsLoading } =
+    useUpdateInvestmentProperty();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteAsset } = useDeleteAsset();
+  const { mutate: deleteAsset, isLoading: deleteAssetIsLoading } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesPropertyInvestmentFormSchema),
@@ -102,6 +103,7 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
         title={'Delete Asset?'}
         description="Are you sure you want to delete this asset from the application?"
         onDelete={handleDelete}
+        isLoading={deleteAssetIsLoading}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -110,6 +112,9 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: updateInvestmentPropertyIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

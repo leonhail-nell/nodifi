@@ -147,7 +147,7 @@ export const EditSecurity = () => {
           text: 'Save',
           onClick: handleSave,
           buttonProps: {
-            disabled: !!isUpdatingSecurity,
+            loading: isUpdatingSecurity,
           },
         }}
         secondaryAction={{ text: 'Cancel', onClick: () => navigate('../') }}

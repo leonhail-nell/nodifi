@@ -41,7 +41,8 @@ export const EditAccommodationExpensesDrawer = ({
       paymentFrequency: expense?.frequency ?? null,
     },
   });
-  const { mutate: editAccommodationExpenses } = useEditAccommodationExpenses();
+  const { mutate: editAccommodationExpenses, isLoading: editAccommodationExpensesIsLoading } =
+    useEditAccommodationExpenses();
 
   const showAssignTo = useMemo(() => applicants && applicants.length > 1, [applicants]);
 
@@ -79,6 +80,9 @@ export const EditAccommodationExpensesDrawer = ({
       primaryAction={{
         text: 'Save',
         onClick: handleSave,
+        buttonProps: {
+          loading: editAccommodationExpensesIsLoading,
+        },
       }}
       secondaryAction={{
         text: 'Cancel',

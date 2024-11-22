@@ -68,7 +68,7 @@ export const EditKeyContact = () => {
 
   const fullName = keyContact?.fullName ?? watch('personalDetails.firstName');
 
-  const editKeyContact = useEditKeyContact();
+  const { mutate: editKeyContact, isLoading: editKeyContactIsLoading } = useEditKeyContact();
   const deleteKeyContact = useDeleteKeyContact();
 
   const handleBack = useCallback(() => navigate('../../../../enquiry', { relative: 'path' }), [navigate]);
@@ -101,7 +101,7 @@ export const EditKeyContact = () => {
     }
 
     handleSubmit((data: AddPersonSchemaType) => {
-      editKeyContact.mutate(
+      editKeyContact(
         { application, ...data },
         {
           onSuccess: () => {
@@ -143,6 +143,9 @@ export const EditKeyContact = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleUpdate,
+          buttonProps: {
+            loading: editKeyContactIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

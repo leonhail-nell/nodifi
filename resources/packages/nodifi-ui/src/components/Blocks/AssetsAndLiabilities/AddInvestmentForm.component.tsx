@@ -26,7 +26,8 @@ export const AddInvestmentForm = ({
 }: AddInvestmentFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
-  const { mutate: createInvestmentProperty } = useCreateInvestmentProperty();
+  const { mutate: createInvestmentProperty, isLoading: createInvestmentPropertyIsLoading } =
+    useCreateInvestmentProperty();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>({
@@ -99,6 +100,9 @@ export const AddInvestmentForm = ({
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: createInvestmentPropertyIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

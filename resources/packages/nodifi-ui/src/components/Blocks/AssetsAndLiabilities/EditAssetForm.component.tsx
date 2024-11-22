@@ -20,10 +20,10 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
   const navigate = useNavigate();
   const { application, asset } = useParams();
   const { data, isSuccess } = useAsset(application, asset, { useErrorBoundary: true });
-  const { mutate: updateAsset } = useUpdateAsset();
+  const { mutate: updateAsset, isLoading: updateAssetIsLoading } = useUpdateAsset();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
-  const { mutate: deleteAsset } = useDeleteAsset();
+  const { mutate: deleteAsset, isLoading: deleteAssetIsLoading } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetFormSchema),
@@ -84,6 +84,7 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
         title={'Delete Asset?'}
         description="Are you sure you want to delete this asset from the application?"
         onDelete={handleDelete}
+        isLoading={deleteAssetIsLoading}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -92,6 +93,9 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: updateAssetIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

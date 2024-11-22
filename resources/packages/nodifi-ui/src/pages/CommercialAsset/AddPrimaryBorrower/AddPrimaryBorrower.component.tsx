@@ -9,7 +9,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 export const AddPrimaryBorrower = () => {
   const { application } = useParams();
-  const { mutate: addPrimaryBorrower } = useAddPrimaryBorrower();
+  const { mutate: addPrimaryBorrower, isLoading: addPrimaryBorrowerIsLoading } = useAddPrimaryBorrower();
   const { data: primaryBorrower, isFetching, isSuccess } = useGetPrimaryBorrower(application);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
@@ -131,6 +131,9 @@ export const AddPrimaryBorrower = () => {
         primaryAction={{
           text: 'Save',
           onClick: handleAdd,
+          buttonProps: {
+            loading: addPrimaryBorrowerIsLoading,
+          },
         }}
       />
     </PageContainer>

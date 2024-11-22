@@ -14,7 +14,7 @@ type AddAssetFormProps = { kind: string } & ComponentMapperFormProps;
 export const AddAssetForm = ({ kind, applicants, assignedToKind, backButtonProps, assignedTo }: AddAssetFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
-  const { mutate: createAsset } = useCreateAsset();
+  const { mutate: createAsset, isLoading: createAssetIsLoading } = useCreateAsset();
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
@@ -63,6 +63,9 @@ export const AddAssetForm = ({ kind, applicants, assignedToKind, backButtonProps
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: createAssetIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

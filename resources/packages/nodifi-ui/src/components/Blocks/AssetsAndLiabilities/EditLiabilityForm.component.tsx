@@ -20,8 +20,8 @@ type EditLiabilityFormProps = {
 export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLiabilityFormProps) => {
   const { application, asset: liability } = useParams();
   const { data, isSuccess } = useLiability(application, liability, { useErrorBoundary: true });
-  const { mutate: updateLiability } = useUpdateLiability();
-  const { mutate: deleteLiability } = useDeleteLiability();
+  const { mutate: updateLiability, isLoading: updateLiabilityIsLoading } = useUpdateLiability();
+  const { mutate: deleteLiability, isLoading: deleteLiabilityIsLoading } = useDeleteLiability();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const { addNotification } = useNotifications();
@@ -84,6 +84,7 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
         title={'Delete Liability?'}
         description="Are you sure you want to delete this liability from the application?"
         onDelete={handleDelete}
+        isLoading={deleteLiabilityIsLoading}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
       />
@@ -92,6 +93,9 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
         primaryAction={{
           text: 'Save',
           onClick: handleSave,
+          buttonProps: {
+            loading: updateLiabilityIsLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',

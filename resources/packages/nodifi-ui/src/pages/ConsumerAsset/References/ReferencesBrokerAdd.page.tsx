@@ -23,7 +23,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const ReferencesBrokerAdd = () => {
   const [referenceType, setReferenceType] = useState<NodifiEnumKindsReferenceType>();
   const { application } = useParams();
-  const { mutate: addReference } = useAddReference();
+  const { mutate: addReference, isLoading: addReferenceIsLoading } = useAddReference();
   const { addNotification } = useNotifications();
 
   const navigate = useNavigate();
@@ -109,8 +109,17 @@ export const ReferencesBrokerAdd = () => {
 
       {referenceType && (
         <PageActions
-          primaryAction={{ text: 'Save', onClick: handleSave }}
-          secondaryAction={{ text: 'Cancel', onClick: () => navigate(`../`) }}
+          primaryAction={{
+            text: 'Save',
+            onClick: handleSave,
+            buttonProps: {
+              loading: addReferenceIsLoading,
+            },
+          }}
+          secondaryAction={{
+            text: 'Cancel',
+            onClick: () => navigate(`../`),
+          }}
         />
       )}
     </PageContainer>

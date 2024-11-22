@@ -26,7 +26,7 @@ export const ReferencesBrokerEdit = () => {
   const navigate = useNavigate();
   const { mutate: deleteReference } = useDeleteReference();
   const { addNotification } = useNotifications();
-  const { mutate: updateReference } = useUpdateReference();
+  const { mutate: updateReference, isLoading: updateReferenceIsLoading } = useUpdateReference();
 
   const methods = useForm<ReferenceEditorSchemaType>({
     resolver: zodResolver(referenceEditorFormSchema),
@@ -125,8 +125,17 @@ export const ReferencesBrokerEdit = () => {
         </PageContent>
 
         <PageActions
-          primaryAction={{ text: 'Save', onClick: handleSave }}
-          secondaryAction={{ text: 'Cancel', onClick: () => navigate('../') }}
+          primaryAction={{
+            text: 'Save',
+            onClick: handleSave,
+            buttonProps: {
+              loading: updateReferenceIsLoading,
+            },
+          }}
+          secondaryAction={{
+            text: 'Cancel',
+            onClick: () => navigate('../'),
+          }}
           tertiaryAction={{
             text: 'Delete',
             onClick: open,

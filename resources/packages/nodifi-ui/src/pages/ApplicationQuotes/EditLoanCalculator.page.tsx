@@ -49,7 +49,8 @@ export const EditLoanCalculator = () => {
   const [lender, setLender] = useState<TypeOfEnumsLenderSlug | null>(null);
   const [preferenceType, setPreferenceType] = useState<ApplicationQuotePreferenceType>('primary');
   const [structuredPayments, setStructuredPayments] = useState<StructuredPaymentPeriodsRequest>();
-  const { mutate: storeAmortisationCalculator } = useStoreAmortisationCalculator();
+  const { mutate: storeAmortisationCalculator, isLoading: storeAmortisationCalculatorIsLoading } =
+    useStoreAmortisationCalculator();
   const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(formData);
   const { mutate: downloadCsv, isLoading: downloadCsvIsLoading } = useDownloadAmortisationCalculator();
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
@@ -316,6 +317,9 @@ export const EditLoanCalculator = () => {
           primaryAction={{
             text: 'Save',
             onClick: handleSave,
+            buttonProps: {
+              loading: storeAmortisationCalculatorIsLoading,
+            },
           }}
           secondaryAction={{
             text: 'Cancel',

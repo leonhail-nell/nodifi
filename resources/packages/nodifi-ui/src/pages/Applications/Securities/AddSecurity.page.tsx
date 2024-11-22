@@ -151,7 +151,7 @@ export const AddSecurity = () => {
               text: 'Save',
               onClick: handleSave,
               buttonProps: {
-                disabled: !!isAddingSecurity,
+                loading: isAddingSecurity,
               },
             }}
             secondaryAction={{ text: 'Cancel', onClick: () => navigate('../') }}
