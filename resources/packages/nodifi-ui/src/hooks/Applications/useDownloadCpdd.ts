@@ -26,10 +26,6 @@ export const useDownloadCpdd = () => {
       const url = window.URL.createObjectURL(new Blob([data], { type: 'application/pdf' }));
 
       window.open(url, '_tab');
-
-      setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-      }, 1000);
     },
   });
 };
