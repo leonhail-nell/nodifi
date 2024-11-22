@@ -194,14 +194,6 @@
             {
                 "employer": {
                     "ABN": "89105230019",
-                    "address": {
-                        "addressLine1": "6 Halton Place",
-                        "countryCode": "AUS",
-                        "format": "Non Standard",
-                        "postcode": "6021",
-                        "state": "WA",
-                        "suburb": "Balcatta"
-                    },
                     "contactName": "Abbigail Casper",
                     "industry": "ACCOMMODATION AND FOOD SERVICES",
                     "name": "Acme Company",
@@ -236,14 +228,6 @@
             {
                 "employer": {
                     "ABN": "85661663681",
-                    "address": {
-                        "addressLine1": "6 Halton Place",
-                        "countryCode": "AUS",
-                        "format": "Non Standard",
-                        "postcode": "6021",
-                        "state": "WA",
-                        "suburb": "Balcatta"
-                    },
                     "contactName": "Abbigail Casper",
                     "industry": "ACCOMMODATION AND FOOD SERVICES",
                     "name": "Acme Company",

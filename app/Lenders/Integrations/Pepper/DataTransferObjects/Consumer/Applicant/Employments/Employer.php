@@ -38,7 +38,9 @@ final class Employer extends DataTransferObject
     public static function fromModel(Income $income): self
     {
         return new self([
-            'address' => $income->address ? Address::fromModel($income->address) : null,
+            'address' => filled($income->address) && $income->isCurrent()
+                 ? Address::fromModel($income->address)
+                 : null,
             'contactName' => $income->employment_contact_person,
             'name' => $income->entityName(),
             'industry' => $income->lender_pepper_industry,
