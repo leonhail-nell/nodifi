@@ -1,6 +1,8 @@
 import { NavigationBack, PageContainer, PageContent } from '@/components';
 import { isApplicationError } from '@/utils';
 import { Stack, Typography } from '@mui/material';
+import { isAxiosError } from 'axios';
+import { t } from 'i18next';
 import { useCallback } from 'react';
 import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
 
@@ -17,6 +19,10 @@ export const ApplicationErrorBoundary = () => {
       return error.status;
     }
 
+    if (isAxiosError(error)) {
+      return error.response?.status;
+    }
+
     return;
   }, []);
 
@@ -26,16 +32,11 @@ export const ApplicationErrorBoundary = () => {
     }
 
     if (isRouteErrorResponse(error)) {
-      switch (error.status) {
-        case 401:
-          return "You're not authorized to view this page!";
-        case 503:
-          return 'Looks like our API is down! Please try again later.';
-        case 418:
-          return "I'm a teapot!";
-        default:
-          return "This page doesn't exist.";
-      }
+      return t([`http:error.${error.status}`, 'http:error.unspecific']);
+    }
+
+    if (isAxiosError(error)) {
+      return t([`http:error.${error.response?.status}`, 'http:error.unspecific']);
     }
 
     return "This page doesn't exist.";

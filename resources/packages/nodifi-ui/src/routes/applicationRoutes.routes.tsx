@@ -1,4 +1,4 @@
-import { ErrorBoundary } from '@/components';
+import { ApplicationErrorBoundary } from '@/components';
 import {
   AddSecurity,
   AmortisationCalculator,
@@ -35,7 +35,7 @@ import { RouteObject } from 'react-router-dom';
 export const applicationRoutes = (): RouteObject[] => [
   {
     path: `v2/applications/:application`,
-    errorElement: <ErrorBoundary />,
+    errorElement: <ApplicationErrorBoundary />,
     children: [
       {
         element: <NavigationProvider />,

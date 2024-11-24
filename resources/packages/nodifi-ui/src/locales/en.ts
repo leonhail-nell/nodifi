@@ -17,6 +17,28 @@ import translation from 'zod-i18n-map/locales/en/zod.json';
 
 export default {
   zod: translation,
+  http: {
+    error: {
+      unspecific: 'An error occurred',
+      '400': 'Bad Request',
+      '401': 'Unauthorized',
+      '403': 'Forbidden',
+      '404': 'Not Found',
+      '405': 'Method Not Allowed',
+      '406': 'Not Acceptable',
+      '408': 'Request Timeout',
+      '409': 'Conflict',
+      '410': 'Gone',
+      '418': "I'm a teapot",
+      '422': 'Unprocessable Entity',
+      '429': 'Too Many Requests',
+      '500': 'Internal Server Error',
+      '501': 'Not Implemented',
+      '502': 'Bad Gateway',
+      '503': 'Service Unavailable',
+      '504': 'Gateway Timeout',
+    },
+  },
   kinds: {
     [NodifiEnumKindsExpense.LivingWithParents]: 'Living With Parents',
     [NodifiEnumKindsExpense.EmployerProvided]: 'Employer Provided',
