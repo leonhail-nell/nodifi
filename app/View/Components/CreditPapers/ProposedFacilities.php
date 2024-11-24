@@ -8,6 +8,7 @@ use App\ApplicationForms\CommercialScenarios\Actions\CalculateDebtServicingRatio
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Calculator;
 use App\Models\Application\CreditPaper;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\View\Components\CreditPapers\Concerns\InteractsWithCreditPaperReports;
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -23,13 +24,21 @@ class ProposedFacilities extends Component
 
     public function render(): View|Closure|string
     {
-        if (! $this->shouldDisplayProposedFacilities($this->creditPaper)) {
+        $scenario = $this->displayableScenario($this->creditPaper);
+
+        if (
+            (! $this->shouldDisplayProposedFacilities($this->creditPaper))
+            || is_null($scenario)
+            || is_null($this->creditPaper->application)
+        ) {
             return '';
         }
 
-        $scenario = $this->displayableScenario($this->creditPaper);
+        $selectedBusinesses = $scenario->businesses->isNotEmpty()
+            ? $scenario->businesses
+            : PartTree::make($this->creditPaper->application)->businesses()->pluck('id');
 
-        $scorecards = $scenario->debt_service_method === DebtServicingMethod::ConsolidatedGroup
+        $scorecards = $scenario->debt_servicing_method === DebtServicingMethod::ConsolidatedGroup
             ? Calculator::financialScorecards()
                 ->forApplication($this->creditPaper->application)
                 ->forConsolidatedGroup()
@@ -38,7 +47,7 @@ class ProposedFacilities extends Component
                 ->get()
             : Calculator::financialScorecards()
                 ->forApplication($this->creditPaper->application)
-                ->forBusinesses(...$scenario->businesses)
+                ->forBusinesses(...$selectedBusinesses)
                 ->get()
                 ->filter->isForBusiness();
 

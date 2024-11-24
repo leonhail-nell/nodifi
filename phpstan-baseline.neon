@@ -40296,11 +40296,6 @@ parameters:
 			path: app/View/Components/CreditPapers/ProposedFacilities.php
 
 		-
-			message: "#^Cannot access property \\$businesses on App\\\\Models\\\\Application\\\\CommercialScenario\\|null\\.$#"
-			count: 1
-			path: app/View/Components/CreditPapers/ProposedFacilities.php
-
-		-
 			message: "#^Cannot access property \\$calculators on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/View/Components/CreditPapers/ProposedFacilities.php
@@ -40311,37 +40306,12 @@ parameters:
 			path: app/View/Components/CreditPapers/ProposedFacilities.php
 
 		-
-			message: "#^Cannot access property \\$debt_service_method on App\\\\Models\\\\Application\\\\CommercialScenario\\|null\\.$#"
-			count: 1
-			path: app/View/Components/CreditPapers/ProposedFacilities.php
-
-		-
 			message: "#^Cannot access property \\$loan on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/View/Components/CreditPapers/ProposedFacilities.php
 
 		-
 			message: "#^Cannot access property \\$people on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/View/Components/CreditPapers/ProposedFacilities.php
-
-		-
-			message: "#^Cannot access property \\$proposed_credit_conditions on App\\\\Models\\\\Application\\\\CommercialScenario\\|null\\.$#"
-			count: 1
-			path: app/View/Components/CreditPapers/ProposedFacilities.php
-
-		-
-			message: "#^Cannot access property \\$proposed_pricing on App\\\\Models\\\\Application\\\\CommercialScenario\\|null\\.$#"
-			count: 1
-			path: app/View/Components/CreditPapers/ProposedFacilities.php
-
-		-
-			message: "#^Cannot access property \\$recommendations on App\\\\Models\\\\Application\\\\CommercialScenario\\|null\\.$#"
-			count: 1
-			path: app/View/Components/CreditPapers/ProposedFacilities.php
-
-		-
-			message: "#^Cannot access property \\$security_comments on App\\\\Models\\\\Application\\\\CommercialScenario\\|null\\.$#"
 			count: 1
 			path: app/View/Components/CreditPapers/ProposedFacilities.php
 
@@ -40357,11 +40327,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$application of method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\Models\\\\Application\\\\Calculator\\>\\:\\:forApplication\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 3
-			path: app/View/Components/CreditPapers/ProposedFacilities.php
-
-		-
-			message: "#^Parameter \\$scenario of method App\\\\ApplicationForms\\\\CommercialScenarios\\\\Actions\\\\CalculateDebtServicingRatios\\:\\:__invoke\\(\\) expects App\\\\Models\\\\Application\\\\CommercialScenario, App\\\\Models\\\\Application\\\\CommercialScenario\\|null given\\.$#"
 			count: 1
 			path: app/View/Components/CreditPapers/ProposedFacilities.php
 
