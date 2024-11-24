@@ -82,6 +82,22 @@ it('handles inactive local user', function (): void {
         ->assertRedirectContains(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
 });
 
+it('handles inactive/non-provisioned local user when authenticating from MyCRM embedded', function (): void {
+    $user = User::factory()->inactive()->create();
+
+    /** @var \Mockery\MockInterface $socialiteUser */
+    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+
+    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+
+    redirect()->setIntendedUrl(route('inertia.home', 'embed=mycrm'));
+
+    $this
+        ->get(route('sso-callback', 'okta'))
+        ->assertUnauthorized();
+});
+
 it('should fire access token created event when logging in with okta', function (): void {
     Event::fake();
 

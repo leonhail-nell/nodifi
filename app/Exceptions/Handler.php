@@ -37,7 +37,8 @@ class Handler extends ExceptionHandler
             Log::info('Rendering Inertia error.');
 
             return InertiaError::make(
-                parent::render($request, $exception)
+                parent::render($request, $exception),
+                $exception
             )->toResponse($request);
         }
 

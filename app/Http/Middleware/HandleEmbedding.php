@@ -15,11 +15,11 @@ use Symfony\Component\HttpFoundation\Response;
 
 class HandleEmbedding
 {
-    private const EMBED_KEY = 'embed';
+    public const EMBED_KEY = 'embed';
 
-    private const MYCRM_EMBED_VALUE = 'mycrm';
+    public const MYCRM_EMBED_VALUE = 'mycrm';
 
-    private const SSO_PROVIDER = 'okta';
+    public const SSO_PROVIDER = 'okta';
 
     public function __construct(
         private Tenancy $tenancy,

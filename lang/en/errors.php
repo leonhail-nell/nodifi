@@ -2,6 +2,7 @@
 
 return [
     'title' => [
+        '400' => '400: Bad Request.',
         '401' => '401: Unauthorized.',
         '403' => '403: Forbidden.',
         '404' => '404: Not found.',
@@ -9,7 +10,7 @@ return [
         '429' => '429: Too many requests.',
         '500' => '500: Internal server error.',
         '503' => '503: Service unavailable.',
-        'default' => 'Sorry, and error occured.',
+        'default' => 'Sorry, an error occurred.',
     ],
     'message' => [
         '401' => 'You do not have access to the requested resource.',

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Exceptions\MyCRMUserException;
+use App\Http\Middleware\HandleEmbedding;
 use App\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
@@ -143,10 +145,13 @@ class ProviderLoginController
 
     private function loginFailed()
     {
-        if (redirect()->getIntendedUrl()) {
-            throw new HttpException(Response::HTTP_UNAUTHORIZED);
-        }
+        $intendedUrl = redirect()->getIntendedUrl();
+        $isMyCRMEmbedded = filled($intendedUrl) && str_contains($intendedUrl, needle: HandleEmbedding::EMBED_KEY.'='.HandleEmbedding::MYCRM_EMBED_VALUE);
 
-        return redirect()->away(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
+        return match (true) {
+            $isMyCRMEmbedded => throw MyCRMUserException::userNotProvisioned(),
+            filled($intendedUrl) => throw new HttpException(Response::HTTP_UNAUTHORIZED),
+            default => redirect()->away(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']))
+        };
     }
 }
