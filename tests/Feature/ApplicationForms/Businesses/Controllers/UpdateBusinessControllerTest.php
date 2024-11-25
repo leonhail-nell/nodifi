@@ -13,6 +13,7 @@ use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 
@@ -285,5 +286,55 @@ describe(UpdateBusinessController::class, function () {
             ->assertOk();
 
         expect($this->application->primaryBusiness())->childParts->toHaveCount(3);
+    });
+
+    it('updates the loan kind when the primary business kind is updated', function () {
+        $this->application = Application::factory()
+            ->commercialEntity()
+            ->owned($this->actor)
+            ->create();
+
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $this->application->businesses->first()->id,
+            ]),
+            data: [
+                'entityType' => Kinds\Business::trust()->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->application->businesses->first()->refresh()->kind_id)->toBe(Kinds\Business::trust()->value);
+        expect($this->application->loan->kind_id)->toBe(Kinds\Loan::trust()->value);
+    });
+
+    it('does not update the loan kind when a non-primary business kind is updated', function () {
+        $this->application = Application::factory()
+            ->commercialEntity()
+            ->owned($this->actor)
+            ->create();
+
+        AddApplicationPart::make($this->application)
+            ->add($business = Business::factory()->create())
+            ->to($this->application->businesses->first())
+            ->as(Kinds\Part::beneficialOwner())
+            ->save();
+
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $business,
+            ]),
+            data: [
+                'entityType' => Kinds\Business::trust()->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($business->refresh()->kind_id)->toBe(Kinds\Business::trust()->value);
+        expect($this->application->loan->kind_id)->toBe(Kinds\Loan::company()->value);
     });
 });

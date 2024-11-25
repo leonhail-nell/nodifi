@@ -21,6 +21,12 @@ class SaveBusinessForApplication
 
         $business->application()->associate($application);
 
+        if ($business->isPrimaryBusiness() && $business->kind_type) {
+            $application->loan?->forceFill([
+                'kind_id' => (string) $business->kind_type->toLoanKind(),
+            ])->save();
+        }
+
         return tap($business)->save();
     }
 }
