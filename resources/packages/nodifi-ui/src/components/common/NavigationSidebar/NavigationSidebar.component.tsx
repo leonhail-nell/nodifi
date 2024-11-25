@@ -71,6 +71,7 @@ const NodeList = ({ applicationType, nodeId, entityParentKindId, structureId }: 
       switch (applicationType) {
         case NodifiEnumValuesApplicationType.CommercialCompany:
         case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
+        case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
         case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
         case NodifiEnumValuesApplicationType.CommercialPartnership:
           return `commercial-asset/entity-structure/role-tree/${structureId}/${nodeId}/${route}`;
