@@ -1,7 +1,6 @@
 import { ApplicationHeader, IndividualDetails, PageContainer, PageHeader, PageLoader } from '@/components';
 import { enablementPages } from '@/constants';
 import { useApplication, useRouteMatch } from '@/hooks';
-import { getApplicationType } from '@/utils';
 import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { ReactElement, useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';
@@ -21,7 +20,7 @@ export const ApplicationLayout = (): ReactElement => {
     <PageContainer disableGutters={false}>
       <PageHeader>
         <ApplicationHeader application={application} />
-        <IndividualDetails application={application} applicationType={applicationData?.applicationType} />
+        <IndividualDetails application={application} applicantType={applicationData?.applicantType} />
       </PageHeader>
 
       <Stack
@@ -37,8 +36,7 @@ export const ApplicationLayout = (): ReactElement => {
           {enablementPages
             .filter(
               (page) =>
-                applicationData?.applicationType &&
-                page.applicationType.includes(getApplicationType(applicationData?.applicationType))
+                applicationData?.applicationType && page.applicationType.includes(applicationData?.applicantType)
             )
             .map((page) => (
               <Tab

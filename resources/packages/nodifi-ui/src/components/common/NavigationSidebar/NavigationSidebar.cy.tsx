@@ -1,5 +1,5 @@
 import { BaseProvider, NavigationProvider } from '@/providers';
-import { NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
+import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
 import { ApplicationDataFactory, LoanDataFactory, UserListDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
@@ -8,6 +8,8 @@ const fixture = {
   commercialLendingApplication: {
     ...ApplicationDataFactory.create({
       applicationType: NodifiEnumValuesApplicationType.CommercialLending,
+      applicantType: NodifiEnumApplicantType.Business,
+      isCommercial: true,
     }),
     loan: LoanDataFactory.create({
       loanType: NodifiEnumValuesLoanType.Unknown,
@@ -16,6 +18,8 @@ const fixture = {
   consumerAssetApplication: {
     ...ApplicationDataFactory.create({
       applicationType: NodifiEnumValuesApplicationType.ConsumerIndividual,
+      applicantType: NodifiEnumApplicantType.Person,
+      isCommercial: false,
     }),
     loan: LoanDataFactory.create({
       loanType: NodifiEnumValuesLoanType.AssetFinance,
@@ -24,6 +28,8 @@ const fixture = {
   commercialAssetApplication: {
     ...ApplicationDataFactory.create({
       applicationType: NodifiEnumValuesApplicationType.CommercialCompany,
+      applicantType: NodifiEnumApplicantType.Business,
+      isCommercial: true,
     }),
     loan: LoanDataFactory.create({
       loanType: NodifiEnumValuesLoanType.Unsecured,
@@ -81,13 +87,13 @@ describe('Navigation Sidebar renders', () => {
   const WrappedComponentConsumer = ({ guid }: { guid: string }) => {
     const routes = [
       {
-        path: `/:application/consumer-asset/preferences-and-priorities`,
+        path: `/:application/individual/preferences-and-priorities`,
         element: <NavigationProvider />,
       },
     ];
 
     const router = createMemoryRouter(routes, {
-      initialEntries: [`/${guid}/consumer-asset/preferences-and-priorities`],
+      initialEntries: [`/${guid}/individual/preferences-and-priorities`],
     });
 
     return (
@@ -112,12 +118,12 @@ describe('Navigation Sidebar renders', () => {
   const WrappedComponentCommercialAsset = ({ guid }: { guid: string }) => {
     const routes = [
       {
-        path: `/:application/commercial-asset/entity-structure`,
+        path: `/:application/business/entity-structure`,
         element: <NavigationProvider />,
       },
     ];
 
-    const router = createMemoryRouter(routes, { initialEntries: [`/${guid}/commercial-asset/entity-structure`] });
+    const router = createMemoryRouter(routes, { initialEntries: [`/${guid}/business/entity-structure`] });
 
     return (
       <BaseProvider apiUrl={'http://localhost/'} token={''}>

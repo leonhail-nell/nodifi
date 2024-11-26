@@ -13,12 +13,12 @@ import {
   ScrollToSectionSidebar,
   SectionHeader,
 } from '@/components';
-import { ApplicationTypePathname } from '@/constants';
 import { useApplication, useGetIndividualPersonDetails } from '@/hooks';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { ApplicationPath } from '../ApplicationDetails.page';
 
 export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.RoleTree.Data.Responses.NodeData }) => {
   const { application, structure } = useParams();
@@ -30,21 +30,21 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
 
   const handleDetailsEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/details`
+      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/details`
     );
-  }, [applicationData?.applicationType, navigate, structure, node.id]);
+  }, [applicationData, navigate, structure, node.id]);
 
   const handleGeneralExpensesEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/expenses`
+      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/expenses`
     );
-  }, [applicationData?.applicationType, navigate, structure, node.id]);
+  }, [applicationData, navigate, structure, node.id]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
+      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
     );
-  }, [applicationData?.applicationType, navigate, structure, node.id]);
+  }, [applicationData, navigate, structure, node.id]);
 
   const sections = useMemo(() => {
     return [

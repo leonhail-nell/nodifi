@@ -19,18 +19,18 @@ import {
   ReferencesBrokerEdit,
   ReferencesBrokerIndex,
 } from '@/pages';
-import { AssetsAndLiabilitiesLoader, ConsumerAssetLoader, IncomeLoader, PeopleLoader } from '@/routes';
+import { AssetsAndLiabilitiesLoader, IncomeLoader, IndividualApplicationLoader, PeopleLoader } from '@/routes';
 import { RouteObject } from 'react-router-dom';
 
-export const consumerApplicationRoutes = (): RouteObject[] => {
+export const individualApplicationRoutes = (): RouteObject[] => {
   return [
     {
-      path: 'consumer-asset',
+      path: 'individual',
       errorElement: <ApplicationErrorBoundary />,
       children: [
         {
           index: true,
-          element: <ConsumerAssetLoader />,
+          element: <IndividualApplicationLoader />,
         },
         {
           path: 'preferences-and-priorities',

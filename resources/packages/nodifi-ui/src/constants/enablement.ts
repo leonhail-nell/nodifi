@@ -1,11 +1,13 @@
 import {
   EnablementEnumsIndividualDetailsStatus,
+  NodifiEnumApplicantType,
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesPaymentTerm,
   NodifiEnumValuesSaleType,
   TypeOfEnablementEnumsIndividualDetailsStatus,
+  TypeOfNodifiEnumApplicantType,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@/types/enums';
 import {
@@ -19,7 +21,6 @@ import {
   Wallet,
 } from '@mui/icons-material';
 import { ChipProps } from '@mui/material';
-import { ApplicationType } from './common';
 
 export const IndividualDetailsStatusVariant: Record<
   TypeOfEnablementEnumsIndividualDetailsStatus,
@@ -85,49 +86,49 @@ export const enablementPages: {
   label: string;
   route: string;
   icon: SvgIconComponent;
-  applicationType: Array<keyof typeof ApplicationType>;
+  applicationType: Array<TypeOfNodifiEnumApplicantType | null | undefined>;
 }[] = [
   {
     label: 'Loan Details',
     route: 'loan-details',
     icon: Notes,
-    applicationType: [ApplicationType.individual, ApplicationType.business],
+    applicationType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
   },
   {
     label: 'Entities',
     route: 'entities',
     icon: LanOutlined,
-    applicationType: [ApplicationType.business],
+    applicationType: [NodifiEnumApplicantType.Business],
   },
   {
     label: 'Securities',
     route: 'securities',
     icon: Wallet,
-    applicationType: [ApplicationType.individual, ApplicationType.business],
+    applicationType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
   },
   {
     label: 'Servicing',
     route: 'servicing',
     icon: CalculateOutlined,
-    applicationType: [ApplicationType.individual],
+    applicationType: [NodifiEnumApplicantType.Person],
   },
   {
     label: 'Application',
     route: 'application',
     icon: DescriptionOutlined,
-    applicationType: [ApplicationType.individual],
+    applicationType: [NodifiEnumApplicantType.Person],
   },
   {
     label: 'Documents',
     route: 'documents',
     icon: FolderOpenOutlined,
-    applicationType: [ApplicationType.individual, ApplicationType.business],
+    applicationType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
   },
   {
     label: 'Quotes',
     route: 'quotes',
     icon: RequestQuoteOutlined,
-    applicationType: [ApplicationType.individual, ApplicationType.business],
+    applicationType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
   },
 ];
 

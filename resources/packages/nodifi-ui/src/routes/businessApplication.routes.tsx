@@ -71,10 +71,10 @@ const CommercialAssetIncomeIndex = ({ nextButtonProps, backButtonProps }: Commer
   );
 };
 
-export const commercialAssetRoutes = (): RouteObject[] => {
+export const businessApplicationRoutes = (): RouteObject[] => {
   return [
     {
-      path: 'commercial-asset',
+      path: 'business',
       errorElement: <ApplicationErrorBoundary />,
       children: [
         {

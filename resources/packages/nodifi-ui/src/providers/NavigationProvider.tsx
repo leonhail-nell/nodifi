@@ -1,6 +1,6 @@
 import { NavigationSidebar } from '@/components';
-import { ApplicationTypePathname } from '@/constants';
 import { useApplication, useNode } from '@/hooks';
+import { ApplicationPath } from '@/pages';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { createContext, useContext } from 'react';
@@ -48,17 +48,12 @@ export const NavigationProvider = () => {
     );
   }
 
-  if (!application.applicationType) {
-    throw new Error('Application type is required.');
+  if (!application.applicantType) {
+    throw new Error('Applicant Type is required.');
   }
 
-  if (!pathname.includes(ApplicationTypePathname(application.applicationType))) {
-    return (
-      <Navigate
-        to={`/v2/applications/${applicationGuid}/${ApplicationTypePathname(application.applicationType)}`}
-        replace
-      />
-    );
+  if (!pathname.includes(ApplicationPath(application))) {
+    return <Navigate to={`/v2/applications/${applicationGuid}/${ApplicationPath(application)}`} replace />;
   }
 
   return (

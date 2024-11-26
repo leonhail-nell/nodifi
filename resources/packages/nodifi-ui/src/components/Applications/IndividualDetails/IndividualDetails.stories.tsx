@@ -1,5 +1,4 @@
 import { PageContainer } from '@/components';
-import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { ApplicationDataFactory, IndividualDetailsDataFactory } from '@/utils/Factories';
 import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
@@ -41,6 +40,6 @@ export default meta;
 export const Default: Story = {
   args: {
     application: ApplicationData.guid,
-    applicationType: NodifiEnumValuesApplicationType.ConsumerIndividual,
+    applicantType: ApplicationData.applicantType,
   },
 };

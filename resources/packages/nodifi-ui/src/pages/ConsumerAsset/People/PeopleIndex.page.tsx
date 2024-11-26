@@ -16,6 +16,7 @@ import { IdInformationDefaultValues, Modal } from '@/constants';
 import {
   useApplicants,
   useApplication,
+  useApplicationType,
   useChangePersonRole,
   useDeleteAddress,
   useModal,
@@ -26,7 +27,7 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema, idInformationSchema } from '@/schemas';
-import { NodifiEnumKindsPart, NodifiEnumValuesApplicationType } from '@/types/enums';
+import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { RemoveCircleOutline, ShuffleOutlined } from '@mui/icons-material';
 import { Box, Button, Stack } from '@mui/material';
@@ -94,6 +95,7 @@ export const PeopleIndex = () => {
   const [editAddressId, setEditAddressId] = useState<string>();
   const { application, person: personId } = useParams();
   const { data: applicationData } = useApplication(application);
+  const { isIndividualForBusiness } = useApplicationType(applicationData);
   const person = usePerson(application, personId, { useErrorBoundary: true });
   const addresses = usePersonAddresses(application, personId);
   const { mutate: updatePerson } = useUpdatePerson({
@@ -341,8 +343,7 @@ export const PeopleIndex = () => {
           onClick: () => navigate('../../income'),
         }}
         tertiaryAction={
-          applicationData?.applicationType === NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage ||
-          applicationData?.applicationType === NodifiEnumValuesApplicationType.CommercialSoleTrader
+          isIndividualForBusiness
             ? undefined
             : {
                 text: 'Back',

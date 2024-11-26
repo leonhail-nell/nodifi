@@ -10,7 +10,11 @@ describe('References', () => {
     cy.mockEndpoint([
       http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {
         return HttpResponse.json(
-          ApplicationDataFactory.create({ applicationType: NodifiEnumValuesApplicationType.ConsumerIndividual })
+          ApplicationDataFactory.create({
+            applicationType: NodifiEnumValuesApplicationType.ConsumerIndividual,
+            applicantType: 'people',
+            isCommercial: false,
+          })
         );
       }),
       http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770/forms/references', () => {
@@ -21,7 +25,7 @@ describe('References', () => {
 
   beforeEach(() => {
     const router = createMemoryRouter(applicationRoutes(), {
-      initialEntries: ['/v2/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770/consumer-asset/references'],
+      initialEntries: ['/v2/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770/individual/references'],
     });
 
     cy.mount(

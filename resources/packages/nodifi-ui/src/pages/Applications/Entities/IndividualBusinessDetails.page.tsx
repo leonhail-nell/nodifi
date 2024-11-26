@@ -10,11 +10,11 @@ import {
   ScrollToSectionSidebar,
   SectionHeader,
 } from '@/components';
-import { ApplicationTypePathname } from '@/constants';
 import { useApplication, useGetIndividualBusinessDetails } from '@/hooks';
 import { Stack } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { ApplicationPath } from '../ApplicationDetails.page';
 
 export const IndividualBusinessDetails = ({
   node,
@@ -30,21 +30,21 @@ export const IndividualBusinessDetails = ({
 
   const handleDetailsEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/details`
+      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/details`
     );
-  }, [applicationData?.applicationType, navigate, structure, node.id]);
+  }, [navigate, applicationData, structure, node.id]);
 
   const handleFinancialsEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/income`
+      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/income`
     );
-  }, [navigate, applicationData?.applicationType, structure, node.id]);
+  }, [navigate, applicationData, structure, node.id]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationTypePathname(applicationData?.applicationType)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
+      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
     );
-  }, [navigate, applicationData?.applicationType, structure, node.id]);
+  }, [navigate, applicationData, structure, node.id]);
 
   const sections = useMemo(() => {
     return [

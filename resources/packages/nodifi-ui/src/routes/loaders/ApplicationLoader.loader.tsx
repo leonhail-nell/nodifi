@@ -1,34 +1,32 @@
 import { PageLoader } from '@/components';
-import { useApplication } from '@/hooks';
-import { NodifiEnumValuesApplicationType } from '@/types/enums';
+import { useApplication, useApplicationType } from '@/hooks';
 import { Navigate, useParams } from 'react-router-dom';
 
 export const ApplicationLoader = () => {
-  const { application: guid } = useParams();
-  const { data: application, isSuccess } = useApplication(guid, {
-    useErrorBoundary: true,
-  });
+  const { application: applicationGuid } = useParams();
+  const { data: applicationData, isLoading } = useApplication(applicationGuid);
+  const { isIndividualForBusiness, isIndividualNotForBusiness, isBusiness, isCommercialLending } =
+    useApplicationType(applicationData);
 
-  if (!isSuccess) {
+  if (isLoading) {
     return <PageLoader isLoading />;
   }
 
-  switch (application?.applicationType) {
-    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
-    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
-      return <Navigate to={'./consumer-asset/people'} />;
-    case NodifiEnumValuesApplicationType.CommercialCompany:
-    case NodifiEnumValuesApplicationType.CommercialPartnership:
-    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
-      return <Navigate to={'./commercial-asset'} />;
-    case NodifiEnumValuesApplicationType.ConsumerJoint:
-    case NodifiEnumValuesApplicationType.ConsumerIndividual:
-    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
-      return <Navigate to={'./consumer-asset'} />;
-    case NodifiEnumValuesApplicationType.CommercialLending:
-      return <Navigate to={'./commercial-lending/enquiry'} />;
-    default:
-      throw new Error('Unsupported application type.');
+  if (isIndividualForBusiness) {
+    return <Navigate to={'./individual/people'} />;
   }
+
+  if (isIndividualNotForBusiness) {
+    return <Navigate to={'./individual'} />;
+  }
+
+  if (isBusiness) {
+    return <Navigate to={'./business'} />;
+  }
+
+  if (isCommercialLending) {
+    return <Navigate to={'./commercial-lending/enquiry'} />;
+  }
+
+  throw new Error('Unsupported application type.');
 };

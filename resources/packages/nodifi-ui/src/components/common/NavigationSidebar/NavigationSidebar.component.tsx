@@ -9,7 +9,11 @@ import {
 } from '@/constants';
 import { useModal } from '@/hooks';
 import { useNavigationContext } from '@/providers';
-import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
+import {
+  NodifiEnumValuesApplicationType,
+  TypeOfNodifiEnumApplicantType,
+  TypeOfNodifiEnumValuesApplicationType,
+} from '@/types/enums';
 import { ensurePersonOrBusinessKindId } from '@/utils';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -43,11 +47,13 @@ const ApplicationList = () => {
 
   return (
     <List>
-      {ApplicationNavigationItems(application.applicationType).map((item, index) => (
-        <NavLink key={index} to={item.route} relative="path">
-          {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
-        </NavLink>
-      ))}
+      {ApplicationNavigationItems(application.applicantType, application.isCommercial, application.applicationType).map(
+        (item, index) => (
+          <NavLink key={index} to={item.route} relative="path">
+            {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
+          </NavLink>
+        )
+      )}
       <Stack spacing={1}>
         <Typography variant={'body2'}>Pilot</Typography>
         <BugFeedbackButton onClick={open} />
@@ -59,27 +65,21 @@ const ApplicationList = () => {
 };
 
 type NodeListProps = {
+  applicantType?: TypeOfNodifiEnumApplicantType | null;
   applicationType?: TypeOfNodifiEnumValuesApplicationType | null;
   nodeId: string;
   entityParentKindId: string;
   structureId?: string;
 };
 
-const NodeList = ({ applicationType, nodeId, entityParentKindId, structureId }: NodeListProps) => {
+const NodeList = ({ applicantType, applicationType, nodeId, entityParentKindId, structureId }: NodeListProps) => {
   const createPath = useCallback(
     (route: string) => {
-      switch (applicationType) {
-        case NodifiEnumValuesApplicationType.CommercialCompany:
-        case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-        case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
-        case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
-        case NodifiEnumValuesApplicationType.CommercialPartnership:
-          return `commercial-asset/entity-structure/role-tree/${structureId}/${nodeId}/${route}`;
-        case NodifiEnumValuesApplicationType.CommercialLending:
-          return `commercial-lending/discovery/role-tree/${structureId}/${nodeId}/${route}`;
-        default:
-          throw new Error('Invalid application type - Cannot create paths');
+      if (applicationType === NodifiEnumValuesApplicationType.CommercialLending) {
+        return `commercial-lending/discovery/role-tree/${structureId}/${nodeId}/${route}`;
       }
+
+      return `business/entity-structure/role-tree/${structureId}/${nodeId}/${route}`;
     },
     [applicationType, nodeId, structureId]
   );
@@ -90,11 +90,13 @@ const NodeList = ({ applicationType, nodeId, entityParentKindId, structureId }: 
 
   return (
     <List>
-      {NodeNavigationItems(applicationType, ensurePersonOrBusinessKindId(entityParentKindId)).map((item, index) => (
-        <NavLink key={index} to={createPath(item.route)}>
-          {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
-        </NavLink>
-      ))}
+      {NodeNavigationItems(applicationType, ensurePersonOrBusinessKindId(entityParentKindId), applicantType).map(
+        (item, index) => (
+          <NavLink key={index} to={createPath(item.route)}>
+            {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
+          </NavLink>
+        )
+      )}
     </List>
   );
 };
@@ -127,7 +129,7 @@ export const NavigationSidebar = () => {
     >
       <Stack>
         <Typography variant="h6" color={(theme) => theme.palette.text.secondary}>
-          {ApplicationCategory(application?.applicationType)}
+          {ApplicationCategory(application.applicantType, application?.applicationType)}
         </Typography>
 
         <Typography variant="h3">Application</Typography>
@@ -194,6 +196,7 @@ export const NavigationSidebar = () => {
           {nodeNavigation ? (
             <NodeList
               applicationType={application?.applicationType}
+              applicantType={application?.applicantType}
               nodeId={node.id}
               structureId={structure?.id}
               entityParentKindId={node.entity.parentKind.id}

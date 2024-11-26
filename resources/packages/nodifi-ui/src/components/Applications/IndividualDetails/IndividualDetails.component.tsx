@@ -1,19 +1,19 @@
-import { ApplicationType, IndividualDetailsStatusVariant } from '@/constants';
+import { IndividualDetailsStatusVariant } from '@/constants';
 import { useIndividualDetails } from '@/hooks';
-import { TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
-import { formatPhoneWithPattern, getApplicationType } from '@/utils';
+import { NodifiEnumApplicantType, TypeOfNodifiEnumApplicantType } from '@/types/enums';
+import { formatPhoneWithPattern } from '@/utils';
 import { MailOutline, Phone } from '@mui/icons-material';
 import { Chip, Divider, Stack, Typography } from '@mui/material';
 
 export interface IndividualDetailsProps {
   application?: string;
-  applicationType?: TypeOfNodifiEnumValuesApplicationType | null;
+  applicantType?: TypeOfNodifiEnumApplicantType | null;
 }
 
-export const IndividualDetails = ({ application, applicationType }: IndividualDetailsProps) => {
-  const { data: applicantsData } = useIndividualDetails(application, applicationType);
+export const IndividualDetails = ({ application, applicantType }: IndividualDetailsProps) => {
+  const { data: applicantsData } = useIndividualDetails(application, applicantType === NodifiEnumApplicantType.Person);
 
-  if (getApplicationType(applicationType) === ApplicationType.business) {
+  if (applicantType === NodifiEnumApplicantType.Business) {
     return <></>;
   }
 

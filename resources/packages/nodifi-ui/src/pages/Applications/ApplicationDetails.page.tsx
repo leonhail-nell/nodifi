@@ -12,12 +12,23 @@ import {
   ScrollToSectionSidebar,
   SectionHeader,
 } from '@/components';
-import { ApplicationTypePathname } from '@/constants';
 import { useApplication, useApplicationDetails } from '@/hooks';
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import {
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesIncomeSituation,
+} from '@/types/enums';
 import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+
+export const ApplicationPath = (application?: App.Data.Applications.ApplicationData) => {
+  if (application?.applicationType === NodifiEnumValuesApplicationType.CommercialLending) {
+    return 'commercial-lending';
+  }
+
+  return application?.applicantType === NodifiEnumApplicantType.Person ? 'individual' : 'business';
+};
 
 export const ApplicationDetails = () => {
   const { application } = useParams();
@@ -27,22 +38,22 @@ export const ApplicationDetails = () => {
 
   const handlePersonEdit = useCallback(
     (id: string) => {
-      return navigate(`../${ApplicationTypePathname(applicationData?.applicationType)}/people/${id}`);
+      return navigate(`../${ApplicationPath(applicationData)}/people/${id}`);
     },
-    [applicationData?.applicationType, navigate]
+    [applicationData, navigate]
   );
 
   const handleExpensesEdit = useCallback(() => {
-    return navigate(`../${ApplicationTypePathname(applicationData?.applicationType)}/expenses`);
-  }, [applicationData?.applicationType, navigate]);
+    return navigate(`../${ApplicationPath(applicationData)}/expenses`);
+  }, [applicationData, navigate]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
-    return navigate(`../${ApplicationTypePathname(applicationData?.applicationType)}/assets-and-liabilities`);
-  }, [applicationData?.applicationType, navigate]);
+    return navigate(`../${ApplicationPath(applicationData)}/assets-and-liabilities`);
+  }, [applicationData, navigate]);
 
-  const handleReferenecesEdit = useCallback(() => {
-    return navigate(`../${ApplicationTypePathname(applicationData?.applicationType)}/references`);
-  }, [applicationData?.applicationType, navigate]);
+  const handleReferencesEdit = useCallback(() => {
+    return navigate(`../${ApplicationPath(applicationData)}/references`);
+  }, [applicationData, navigate]);
 
   const sections = useMemo(() => {
     return [
@@ -130,7 +141,7 @@ export const ApplicationDetails = () => {
               </Stack>
 
               <Stack spacing={2} ref={(el) => (refs['references'] = el)}>
-                <SectionHeader title={'References'} onEdit={handleReferenecesEdit} />
+                <SectionHeader title={'References'} onEdit={handleReferencesEdit} />
 
                 {applicationDetailsData?.references && (
                   <ReferencesTable references={applicationDetailsData?.references} readOnly />

@@ -1,7 +1,10 @@
 import { ListItemType } from '@/components';
 import {
+  NodifiEnumApplicantType,
   NodifiEnumKindsBusiness,
   NodifiEnumValuesApplicationType,
+  TypeOfEnumsKind,
+  TypeOfNodifiEnumApplicantType,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@/types/enums';
 import {
@@ -19,54 +22,45 @@ import {
   ReceiptOutlined,
 } from '@mui/icons-material';
 
-export const ApplicationCategory = (type?: TypeOfNodifiEnumValuesApplicationType | null): string => {
-  switch (type) {
-    case NodifiEnumValuesApplicationType.CommercialCompany:
-    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-    case NodifiEnumValuesApplicationType.CommercialPartnership:
-    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
-      return 'Business';
-    case NodifiEnumValuesApplicationType.CommercialLending:
-      return 'Commercial';
-    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
-    case NodifiEnumValuesApplicationType.ConsumerIndividual:
-    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
-    case NodifiEnumValuesApplicationType.ConsumerJoint:
-    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
-      return 'Individual';
-    default:
-      return '';
+export const ApplicationCategory = (
+  applicantType?: TypeOfNodifiEnumApplicantType | null,
+  type?: TypeOfNodifiEnumValuesApplicationType | null
+): string => {
+  if (type === NodifiEnumValuesApplicationType.CommercialLending) {
+    return 'Commercial';
   }
+
+  return applicantType === NodifiEnumApplicantType.Business ? 'Business' : 'Individual';
 };
 
-export const ConsumerNavigationItems = [
+export const IndividualNavigationItems = [
   {
-    route: 'consumer-asset/preferences-and-priorities',
+    route: 'individual/preferences-and-priorities',
     title: 'Preferences & Priorities',
     icon: BalanceOutlined,
   },
   {
-    route: 'consumer-asset/people',
+    route: 'individual/people',
     title: 'People',
     icon: PeopleOutline,
   },
   {
-    route: 'consumer-asset/income',
+    route: 'individual/income',
     title: 'Income',
     icon: AttachMoneyOutlined,
   },
   {
-    route: 'consumer-asset/assets-and-liabilities',
+    route: 'individual/assets-and-liabilities',
     title: 'Assets & Liabilities',
     icon: HouseOutlined,
   },
   {
-    route: 'consumer-asset/expenses',
+    route: 'individual/expenses',
     title: 'Expenses',
     icon: ReceiptOutlined,
   },
   {
-    route: 'consumer-asset/references',
+    route: 'individual/references',
     title: 'References',
     icon: FactCheckOutlined,
   },
@@ -113,20 +107,20 @@ export const ConsolidatedGroupNavigationItems = [
   },
 ];
 
-export const CommercialAssetNavigationItems = [
+export const BusinessNavigationItems = [
   {
-    route: 'commercial-asset/entity-structure',
+    route: 'business/entity-structure',
     title: 'Entity Structure',
     icon: BusinessOutlined,
   },
   {
-    route: 'commercial-asset/references',
+    route: 'business/references',
     title: 'References',
     icon: AttachMoneyOutlined,
   },
 ];
 
-export const CommercialAssetEntityNavigationItems = [
+export const BusinessEntityNavigationItems = [
   {
     route: 'details',
     title: 'Details',
@@ -175,67 +169,54 @@ export const CommercialLendingNodePeopleNavigationItems = [
   },
 ];
 
-export const ApplicationNavigationItems = (type: TypeOfNodifiEnumValuesApplicationType): ListItemType[] => {
-  switch (type) {
-    case NodifiEnumValuesApplicationType.CommercialCompany:
-    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-    case NodifiEnumValuesApplicationType.CommercialPartnership:
-    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
-      return CommercialAssetNavigationItems;
-    case NodifiEnumValuesApplicationType.CommercialLending:
-      return CommercialLendingNavigationItems;
-    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
-    case NodifiEnumValuesApplicationType.ConsumerIndividual:
-    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
-    case NodifiEnumValuesApplicationType.ConsumerJoint:
-    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
-    default:
-      return NodifiEnumValuesApplicationType.CommercialSoleTrader === type ||
-        NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage === type
-        ? ConsumerNavigationItems.filter((item) => !['consumer-asset/preferences-and-priorities'].includes(item.route))
-        : ConsumerNavigationItems;
+export const ApplicationNavigationItems = (
+  applicantType: TypeOfNodifiEnumApplicantType | null,
+  isCommercial: boolean,
+  type: TypeOfNodifiEnumValuesApplicationType
+): ListItemType[] => {
+  if (type === NodifiEnumValuesApplicationType.CommercialLending) {
+    return CommercialLendingNavigationItems;
   }
+
+  if (applicantType === NodifiEnumApplicantType.Person && isCommercial === false) {
+    return IndividualNavigationItems;
+  }
+
+  if (applicantType === NodifiEnumApplicantType.Person && isCommercial === true) {
+    return IndividualNavigationItems.filter((item) => !['individual/preferences-and-priorities'].includes(item.route));
+  }
+
+  if (applicantType === NodifiEnumApplicantType.Business) {
+    return BusinessNavigationItems;
+  }
+
+  throw new Error('Invalid application type');
 };
 
 export const NodeNavigationItems = (
   type: TypeOfNodifiEnumValuesApplicationType,
-  entityParentKindId: '4-1' | '5-1'
+  entityParentKindId: Extract<TypeOfEnumsKind, '4-1' | '5-1'>,
+  applicantType?: TypeOfNodifiEnumApplicantType | null
 ): ListItemType[] => {
-  switch (type) {
-    case NodifiEnumValuesApplicationType.CommercialCompany:
-    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-    case NodifiEnumValuesApplicationType.CommercialPartnership:
-    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
-      return entityParentKindId === NodifiEnumKindsBusiness.Business
-        ? CommercialAssetEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
-        : CommercialAssetEntityNavigationItems;
-    case NodifiEnumValuesApplicationType.CommercialLending:
-      return entityParentKindId === NodifiEnumKindsBusiness.Business
-        ? CommercialLendingNodeBusinessNavigationItems
-        : CommercialLendingNodePeopleNavigationItems;
-    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
-    case NodifiEnumValuesApplicationType.ConsumerIndividual:
-    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
-    case NodifiEnumValuesApplicationType.ConsumerJoint:
-    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
-    default:
-      return [];
+  if (applicantType === NodifiEnumApplicantType.Business) {
+    return entityParentKindId === NodifiEnumKindsBusiness.Business
+      ? BusinessEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
+      : BusinessEntityNavigationItems;
   }
+
+  if (type === NodifiEnumValuesApplicationType.CommercialLending) {
+    return entityParentKindId === NodifiEnumKindsBusiness.Business
+      ? CommercialLendingNodeBusinessNavigationItems
+      : CommercialLendingNodePeopleNavigationItems;
+  }
+
+  return [];
 };
 
 export const ExitApplicationTo = (guid: string, type?: TypeOfNodifiEnumValuesApplicationType | null) => {
   switch (type) {
     case NodifiEnumValuesApplicationType.CommercialLending:
       return '/credit-paper';
-    case NodifiEnumValuesApplicationType.CommercialCompany:
-    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
-    case NodifiEnumValuesApplicationType.CommercialPartnership:
-    case NodifiEnumValuesApplicationType.ConsumerIndividual:
-    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
-    case NodifiEnumValuesApplicationType.ConsumerJoint:
-    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
-    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
     default:
       return `/v2/applications/${guid}/loan-details`;
   }

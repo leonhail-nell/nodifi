@@ -1,6 +1,6 @@
 import { BaseProvider } from '@/providers';
 import { applicationRoutes } from '@/routes';
-import { NodifiEnumValuesApplicationType } from '@/types/enums';
+import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType } from '@/types/enums';
 import { ApplicationDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
@@ -12,6 +12,8 @@ describe('Preferences and Priorities', () => {
         return HttpResponse.json(
           ApplicationDataFactory.create({
             applicationType: NodifiEnumValuesApplicationType.ConsumerIndividual,
+            applicantType: NodifiEnumApplicantType.Person,
+            isCommercial: false,
           })
         );
       }),
@@ -20,9 +22,7 @@ describe('Preferences and Priorities', () => {
 
   beforeEach(() => {
     const router = createMemoryRouter(applicationRoutes(), {
-      initialEntries: [
-        '/v2/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/consumer-asset/preferences-and-priorities',
-      ],
+      initialEntries: ['/v2/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/individual/preferences-and-priorities'],
     });
 
     cy.mount(
