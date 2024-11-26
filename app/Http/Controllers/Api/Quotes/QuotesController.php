@@ -140,6 +140,7 @@ class QuotesController extends Controller
             preferredRate: $request->preferredRate,
             assetBroker: YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
             nvic: $request->nvic,
+            tradeInValue: $request->tradeInValue
         );
 
         $proxy->runQuoteSetting($newQuoteSetting);

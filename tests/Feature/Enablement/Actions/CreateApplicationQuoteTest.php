@@ -22,6 +22,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Purchase;
 use App\Models\Application\QuoteSetting;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
@@ -239,6 +240,46 @@ it('correctly maps a quote setting from a commercial application', function (App
 
     expect($actualPayload)->toEqual($expectedPayload);
 })->with('applications');
+
+it('creates an application quote from multiple securities', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->consumerIndividual()->owned()->create();
+    $application->purchases()->delete();
+
+    $application->purchases()->saveMany([
+        Purchase::factory()->create([
+            'kind_id' => Kinds\Purchase::boatTrailered(),
+            'purchase_price' => 100.0,
+            'cash_deposit' => 20.0,
+            'trade_in_amount' => 30.0,
+            'payout_amount' => 40.0,
+        ]),
+        Purchase::factory()->create([
+            'kind_id' => Kinds\Purchase::lightTrailer(),
+            'purchase_price' => 100.0,
+            'cash_deposit' => 20.0,
+            'trade_in_amount' => 30.0,
+            'payout_amount' => 40.0,
+        ]),
+    ]);
+
+    // Run the observers to recalculate everything because that's where
+    // the calculations are.
+    $application->purchases->first()->save();
+
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application,
+        type: ApplicationQuoteType::LenderComparison
+    );
+
+    expect($applicationQuote->lenderComparison)
+        ->amount_required->toBe(180.0)
+        ->vehicle_purchase_price->toBe(200.0)
+        ->deposit->toBe(40.0)
+        ->trade_in_amount->toBeNull()
+        ->trade_value->toBe(60.0)
+        ->payout_amount->toBe(80.0);
+});
 
 dataset('applications', [
     'Commercial Business' => function () {
