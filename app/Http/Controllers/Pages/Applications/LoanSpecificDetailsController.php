@@ -21,7 +21,10 @@ class LoanSpecificDetailsController extends Controller
 
         $loanSpecificDetails($application, $request);
 
-        return back()->withNotification(
+        return to_route(
+            'inertia.applications.loan-details',
+            ['application' => $application->guid]
+        )->withNotification(
             NotificationType::Success,
             sprintf('Application "%s" Updated.', $application->applicationName()),
             'You have been redirected to the new application.'
