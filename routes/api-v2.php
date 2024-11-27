@@ -1,5 +1,6 @@
 <?php
 
+use App\AccountSettings\Group\Http\Controllers as Group;
 use App\AccountSettings\Integrations\Http\Controllers as Integrations;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
@@ -575,6 +576,10 @@ Route::middleware([
                 Route::get('{connectorType:id}', Integrations\GetIntegrationController::class)->name('show');
                 Route::patch('{connectorType:id}', Integrations\SaveIntegrationController::class)->name('update');
                 Route::delete('{connectorType:id}', Integrations\DeleteIntegrationController::class)->name('destroy');
+            });
+
+            Route::prefix('group')->name('group.')->group(function () {
+                Route::put('/', Group\UpdateTopSixLendersController::class)->name('update');
             });
         });
 
