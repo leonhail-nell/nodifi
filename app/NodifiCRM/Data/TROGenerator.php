@@ -8,6 +8,7 @@ use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
@@ -55,6 +56,9 @@ class TROGenerator
             'CalculatorModel_Next_12m_Payments__c' => $amortisationReport?->nextTwelveMonthsPayments->toFloat() ?: '0.00',
             'CalculatorModel_Remaining_Loan_Balance__c' => $amortisationReport?->remainingBalance->toFloat() ?: '0.00',
             'CalculatorModel_Structured_Payments__c' => $this->structuredLoanPayments($amortisationReport),
+            'Calculator_Brokerage_Dollar__c' => $amortisationCalculator?->input->brokerage->amount,
+            'Calculator_Brokerage_Percentage__c' => $amortisationCalculator?->input->brokerage->percentage,
+            'Calculator_Product_Type__c' => $amortisationCalculator?->input->type->toLabel(),
             'Closed_Date__c' => $application->closed_date?->format('Y-m-d'),
             'COG_Record_ID__c' => $application->source_external_reference ?: '',
             'Customer_Rate__c' => $application->loan?->actual_customer_rate,
@@ -100,6 +104,7 @@ class TROGenerator
             'Trade_In_Sum__c' => (float) $application->purchases->sum->trade_in_amount,
             'Trade_Payout_Sum__c' => (float) $application->purchases->sum->payout_amount,
             'Payment_Terms__c' => $application->loan?->actual_payment_terms,
+            'Sale_Type__c' => SaleType::tryFromNull($application->loan?->sale_type)?->label,
         ];
     }
 
