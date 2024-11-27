@@ -198,16 +198,16 @@ export const NodeNavigationItems = (
   entityParentKindId: Extract<TypeOfEnumsKind, '4-1' | '5-1'>,
   applicantType?: TypeOfNodifiEnumApplicantType | null
 ): ListItemType[] => {
-  if (applicantType === NodifiEnumApplicantType.Business) {
-    return entityParentKindId === NodifiEnumKindsBusiness.Business
-      ? BusinessEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
-      : BusinessEntityNavigationItems;
-  }
-
   if (type === NodifiEnumValuesApplicationType.CommercialLending) {
     return entityParentKindId === NodifiEnumKindsBusiness.Business
       ? CommercialLendingNodeBusinessNavigationItems
       : CommercialLendingNodePeopleNavigationItems;
+  }
+
+  if (applicantType === NodifiEnumApplicantType.Business) {
+    return entityParentKindId === NodifiEnumKindsBusiness.Business
+      ? BusinessEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
+      : BusinessEntityNavigationItems;
   }
 
   return [];
