@@ -34,6 +34,10 @@ class CreatePrimaryBorrowerRequest extends FormRequest implements HasOpenApiSche
                     Rule::exists(Business::class, 'id'),
                 ]),
             ],
+            'kindId' => [
+                'nullable',
+                new AcceptedEnum(Kinds\Business::class),
+            ],
         ];
     }
 }

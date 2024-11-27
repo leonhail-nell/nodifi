@@ -41,7 +41,7 @@ class CreateOrUpdatePrimaryBorrower
 
         $business ??= Business::create();
         $business->update([
-            'kind_id' => (string) Kinds\Business::company(),
+            'kind_id' => $request->input('kindId') ?? Kinds\Business::company()->value,
             ...UpdateBusinessData::from($request)->toArray(),
         ]);
 

@@ -194,6 +194,32 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
         expect($business->refresh()->isPrimaryBusiness())->toBeTrue();
     });
 
+    it('adds primary borrower as a trust if kindId specified', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        $application->businesses()->save(
+            Business::factory()->withAddress()->create(),
+        );
+
+        $application->businesses()->save(
+            $business = Business::factory()->create()
+        );
+
+        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+            'entityType' => BusinessKind::company()->value,
+            'kindId' => Kinds\Business::trust()->value,
+        ]);
+
+        $this->action->__invoke(
+            $request,
+            $application,
+            $business,
+        );
+
+        expect($business->refresh()->isPrimaryBusiness())->toBeTrue();
+        expect($business->refresh()->kind_id)->toBe(Kinds\Business::trust()->value);
+    });
+
     it('sets the loan kind when creating the primary borrower', function (
         Kinds\Business $businessKind,
         Kinds\Loan $expectedLoanKind,
