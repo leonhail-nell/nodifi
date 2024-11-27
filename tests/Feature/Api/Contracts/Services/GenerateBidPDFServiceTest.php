@@ -33,6 +33,10 @@ class GenerateBidPDFServiceTest extends TenantedTestCase
             'username' => 'testing.bidbroker.065099',
         ]));
 
+        $user->userSetting->update([
+            'can_use_document_data_via_mycrm' => false,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->consumerIndividual()->create([
             'owner_user_id' => $user->id,

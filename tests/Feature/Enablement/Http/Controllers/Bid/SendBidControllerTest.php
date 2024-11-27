@@ -41,6 +41,10 @@ describe(SendBidController::class, function () {
             ->owned($actor = $this->resolveActor('user'))
             ->create();
 
+        $application->loan_writer->userSetting->update([
+            'can_use_document_data_via_mycrm' => false,
+        ]);
+
         $bid = $application->bid()->save(
             Bid::factory()->make()->forceFill([
                 'application_id' => $application->id,

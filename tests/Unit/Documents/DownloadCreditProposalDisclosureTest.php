@@ -36,6 +36,10 @@ it('can download a credit proposal disclosure', function () {
         'username' => 'LMAF.070572',
     ]);
 
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
+
     $application->loan->forceFill([
         'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
     ])->save();

@@ -64,6 +64,7 @@ describe(GenerateCpddController::class, function () {
 
         $actor->userSetting()->update([
             'bid' => 0,
+            'can_use_document_data_via_mycrm' => false,
         ]);
 
         $application = Application::factory()

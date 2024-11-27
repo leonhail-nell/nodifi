@@ -36,9 +36,14 @@ beforeEach(function () {
 it('maps partner that is a credit licensee', function () {
     $this->mockPartnerLookup('partner_credit_rep', 'PLAN.070543', 'a4F9p00000b7kqQEAQ', 'a489p0000006G8XAAU');
 
+    /** @var \App\Models\Application\Application $application */
     $application = User::factory()->create(['username' => 'PLAN.070543'])->ownedApplications()->save(
         Application::factory()->consumerIndividual()->create()
     );
+
+    $application->loan_writer->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
 
     $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
@@ -60,6 +65,10 @@ it('maps an introducer that is a credit rep of a license', function () {
     $user = User::factory()->create(['username' => 'PLAN.070541']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
+    $application->loan_writer->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
+
     $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
     unset($privacy['logoPath']);
@@ -79,6 +88,10 @@ it('maps an introducer that is an employee of a credit license', function () {
 
     $user = User::factory()->create(['username' => 'PLAN.070545']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
+
+    $application->loan_writer->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
 
     $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 

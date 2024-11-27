@@ -20,7 +20,7 @@ class CreditProposalDisclosure
 {
     public function __invoke(CPD $cpd): CreditProposalDisclosureDocument
     {
-        return Feature::active(DocumentDataViaMyCRM::class)
+        return Feature::for($cpd->application?->loan_writer)->active(DocumentDataViaMyCRM::class)
             ? $this->createWithDataFromMyCRM($cpd)
             : $this->createWithDataFromSalesforce($cpd);
     }

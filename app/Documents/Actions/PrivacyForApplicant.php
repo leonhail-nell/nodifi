@@ -16,7 +16,7 @@ class PrivacyForApplicant
 {
     public function __invoke(Person $person): PrivacyDisclosure
     {
-        return Feature::active(DocumentDataViaMyCRM::class)
+        return Feature::for($person->application?->loan_writer)->active(DocumentDataViaMyCRM::class)
             ? $this->createWithDataFromNodifi($person)
             : $this->createWithDataFromSalesforce($person);
     }

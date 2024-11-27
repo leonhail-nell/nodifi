@@ -24,7 +24,7 @@ class ValidCreditLicenseController extends Controller
         ValidateCreditLicenceDataInSalesforce $validateSf,
     ) {
         try {
-            Feature::active(DocumentDataViaMyCRM::class)
+            Feature::for($application->loan_writer)->active(DocumentDataViaMyCRM::class)
                 ? $this->validateDataInMyCRM($application)
                 : $this->validateDataInSalesforce($application, $validateSf);
 

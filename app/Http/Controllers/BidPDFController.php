@@ -107,7 +107,7 @@ class BidPDFController extends Controller
 
     private static function getFromExternal(string $data, Application $application): array
     {
-        return Feature::active(DocumentDataViaMyCRM::class)
+        return Feature::for($application->loan_writer)->active(DocumentDataViaMyCRM::class)
             ? self::getFromNodifi($data, $application)
             : self::getFromSalesforce($data, $application);
     }

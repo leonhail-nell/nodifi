@@ -39,6 +39,10 @@ it('can run the bid pdf service', function () {
         'owner_user_id' => $user->id,
     ]);
 
+    $user->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
+
     $bid = $application->bid()->save(
         Bid::factory()->make()->forceFill([
             'application_id' => $application->id,
@@ -80,6 +84,10 @@ it('should dispatch application bid to google sheet job', function () {
     Passport::actingAs($user = User::factory()->active()->create([
         'username' => 'testing.bidbroker.065099',
     ]));
+
+    $user->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
 
     /** @var \App\Models\Application\Application $application */
     $application = Application::factory()->consumerIndividual()->create([

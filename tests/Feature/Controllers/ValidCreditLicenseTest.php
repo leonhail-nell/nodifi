@@ -114,6 +114,10 @@ function createPerson(string $username = 'PLAN.070543')
         'mycrm_id' => '1234567890',
     ]);
 
+    $user->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
+
     /** @var \App\Models\Application\Person */
     $person = Person::factory()->for(Application::factory(['owner_user_id' => $user->id]))->create();
 

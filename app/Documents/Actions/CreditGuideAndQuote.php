@@ -23,7 +23,7 @@ class CreditGuideAndQuote
             new RuntimeException("Application {$person->application?->guid} has loan writer.")
         );
 
-        return Feature::active(DocumentDataViaMyCRM::class)
+        return Feature::for($person->application->loan_writer)->active(DocumentDataViaMyCRM::class)
             ? $this->createWithDataFromMyCRM($person)
             : $this->createWithDataFromSalesforce($person);
     }

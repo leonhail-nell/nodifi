@@ -36,8 +36,13 @@ it('can generate a credit proposal disclosure for a person', function () {
             'lender_name' => null,
         ])->current())
         ->create();
+
     $application->owner->update([
         'username' => 'LMAF.070572',
+    ]);
+
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
     ]);
 
     Passport::actingAs($this->resolveActor('admin'));
@@ -70,6 +75,10 @@ it('ensures user has access to generate disclosure', function (string $user, int
         ->create();
     $application->owner->update([
         'username' => 'LMAF.070572',
+    ]);
+
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
     ]);
 
     Passport::actingAs($this->resolveActor($user));
@@ -106,6 +115,10 @@ it('allows group app manager with access', function () {
         'username' => 'LMAF.070572',
     ]);
 
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
+
     $this
         ->postJson(route('applications.credit-proposal-disclosures.generate', [
             $application,
@@ -128,6 +141,10 @@ it('disallows regular group user', function () {
         ]);
     $application->owner->update([
         'username' => 'LMAF.070572',
+    ]);
+
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
     ]);
 
     $this
@@ -155,6 +172,10 @@ it('allows application owner to update credit proposal disclosure', function () 
         ]);
     $application->owner->update([
         'username' => 'LMAF.070572',
+    ]);
+
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
     ]);
 
     $this
@@ -185,6 +206,10 @@ it('allows application user to update credit proposal disclosure', function () {
         'username' => 'LMAF.070572',
     ]);
 
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
+
     $this
         ->postJson(route('applications.credit-proposal-disclosures.generate', [
             $application,
@@ -203,6 +228,10 @@ test('a user cannot update credit proposal disclosure for another application', 
         ->has(Models\Loan::factory()->pepper())
         ->owned()
         ->create();
+
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
+    ]);
 
     $this
         ->postJson(route('applications.credit-proposal-disclosures.generate', [
@@ -232,6 +261,10 @@ it('does not duplicate a current credit disclosure', function () {
         ->create();
     $application->owner->update([
         'username' => 'LMAF.070572',
+    ]);
+
+    $application->owner->userSetting->update([
+        'can_use_document_data_via_mycrm' => false,
     ]);
 
     Passport::actingAs($application->owner);
