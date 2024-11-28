@@ -98,4 +98,4 @@ describe(UpdateTopSixLendersController::class, function () {
                 'CBA',
             ]);
     });
-})->only();
+});
