@@ -11,6 +11,8 @@ use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 class LoanSpecificDetailsData
 {
@@ -29,7 +31,7 @@ class LoanSpecificDetailsData
         public PaymentTerm $paymentTerms,
         public ?Money $monthlyAccountKeepingFee,
         public ?Money $monthlyRepayment,
-        public string $lenderNotes,
+        public HtmlString $lenderNotes,
     ) {}
 
     public static function fromLoan(?Loan $loan): self
@@ -51,7 +53,7 @@ class LoanSpecificDetailsData
             paymentTerms: PaymentTerm::tryFrom($loan->actual_payment_terms) ?: PaymentTerm::inArrears(),
             monthlyAccountKeepingFee: Money::makeWhen($loan->actual_account_fee),
             monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),
-            lenderNotes: $loan->submission_comments ?: '',
+            lenderNotes: Str::of($loan->submission_comments ?: '')->toHtmlString(),
         );
     }
 

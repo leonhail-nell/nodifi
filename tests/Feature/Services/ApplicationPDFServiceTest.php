@@ -23,6 +23,7 @@ use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Traits\AppPDF;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\HtmlString;
 use Tests\TenantedTestCase;
 
 uses(
@@ -244,7 +245,8 @@ describe(AppPDF::class, function () {
             ->paymentTerms->toBe('In Arrears')
             ->monthlyAccountKeepingFee->toBe('$45,000.00')
             ->monthlyRepayment->toBe('$12,345.00')
-            ->lenderNotes->toBe('This is a lorem ipsum generated text for sample application submission.');
+            ->lenderNotes->toBeInstanceOf(HtmlString::class)
+            ->lenderNotes->toHtml()->toBe('This is a lorem ipsum generated text for sample application submission.');
     });
 
     it('correctly display funding requirements', function () {
