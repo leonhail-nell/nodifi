@@ -22,7 +22,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function handle(Client $salesforce): void
     {
-        if ($this->lead->form === Form::nodifiCRM()) {
+        if ($this->preventLeadCreation($this->lead->form)) {
             return;
         }
 
@@ -127,6 +127,16 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             filled($notes) && filled($purchaseKind) => sprintf('%s \n\nLoan Purpose: %s', $notes, $purchaseKind->label),
             is_null($notes) && filled($purchaseKind) => sprintf('Loan Purpose: %s', $purchaseKind->label),
             default => $notes,
+        };
+    }
+
+    private function preventLeadCreation(?Form $leadForm): bool
+    {
+        return match (true) {
+            $leadForm?->isAfxCoPilot() => true,
+            $leadForm?->isMyCrmCoPilot() => true,
+            $leadForm?->isNodifiCrm() => true,
+            default => false,
         };
     }
 }

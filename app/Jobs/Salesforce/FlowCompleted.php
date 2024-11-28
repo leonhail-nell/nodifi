@@ -8,6 +8,7 @@ use App\Http\Helpers\DataHelpers;
 use App\Jobs\Concerns\TagsJobs;
 use App\Nodifi\SalesforcePush;
 use App\Nodifi\Services\MappingService;
+use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\Traits\EmailData;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -30,6 +31,13 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
     {
         try {
             event(new AppSubmitted($this->application, $this->auth, ['ip' => $this->ip, 'flow' => $this->flow, 'client' => $this->client]));
+
+            if (filled($this->application?->referredTo) && $this->application->referredTo->usesNodifiCRM() && ! $this->application->referredTo->trigger_assister_submission) {
+                Log::info('Referred hub is not an assister submission, skipping LEVIN push and instead send to NodifiCRM');
+                PushApplicationToNodifiCrm::dispatch($this->application);
+
+                return;
+            }
 
             App::make(MappingService::class, [
                 'data' => [$this->application,  (Str::contains($this->flow->slug, 'flow-')) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],

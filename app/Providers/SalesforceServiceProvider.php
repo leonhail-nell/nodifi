@@ -7,7 +7,9 @@ use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Subscription\Actions\SendSubscriptionToLevin;
 use App\Nodifi\Salesforce\Salesforce;
 use App\NodifiCRM\Data\TROGenerator;
+use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncApplicationEntities;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
@@ -60,6 +62,7 @@ class SalesforceServiceProvider extends ServiceProvider
     {
         foreach ([
             SyncApplicationToNodifiCrm::class => 'forrest.nodificrm',
+            PushApplicationToNodifiCrm::class => 'forrest.nodificrm',
             PushLeadToNodifiCrm::class => 'forrest.nodificrm',
             CreateEngagementForApplication::class => 'forrest.levin',
             PushLeadToPSP::class => 'forrest.psp',
@@ -69,6 +72,7 @@ class SalesforceServiceProvider extends ServiceProvider
             SyncTRODataToNodifiCrm::class => 'forrest.nodificrm',
             TROGenerator::class => 'forrest.nodificrm',
             SyncApplicationsToNodifiCRM::class => 'forrest.nodificrm',
+            SyncApplicationEntities::class => 'forrest.nodificrm',
         ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)

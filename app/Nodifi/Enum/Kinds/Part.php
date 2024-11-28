@@ -62,4 +62,17 @@ class Part extends Kind
             'specialPurposeVehicle' => '3-15',
         ];
     }
+
+    public function toNodifiCrmRole(): ?string
+    {
+        return match (true) {
+            self::isApplicant() => 'Applicant',
+            self::isBeneficialOwner() => 'Beneficial Owner',
+            self::isDirector() => 'Director',
+            self::isGuarantor() => 'Guarantor',
+            self::isPartner() => 'Partner',
+            self::isTrustee() => 'Trustee',
+            default => null,
+        };
+    }
 }

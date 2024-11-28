@@ -266,6 +266,15 @@ return [
 
     'salesforce_nodificrm' => [
         'canvas_secret' => env('SALESFORCE_NODIFICRM_CANVAS_SECRET'),
+
+        'record_types' => [
+            'finance_opportunity' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_OPPORTUNITY', '01292000000HGhzAAG'),
+            'account' => [
+                'individual' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_ACCOUNT_INDIVIDUAL', '01292000000HGhtAAG'),
+                'organisation' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_ACCOUNT_ORGANISATION', '01292000000HGhuAAG'),
+            ],
+            'contact' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_CONTACT', '01292000000HGhvAAG'),
+        ],
     ],
 
     'smsmagic' => [

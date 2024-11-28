@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Models\Application\Application as ApplicationModel;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -63,6 +64,8 @@ class Application extends Resource
             Text::make('GUID')->readonly()->filterable(),
             BelongsTo::make('Owner', 'owner', User::class)->filterable(),
             BelongsTo::make('Group', 'group', Group::class)->filterable(),
+            BelongsTo::make('Referred To', 'referredTo', ReferralHub::class)->readonly()->filterable(),
+            BelongsTo::make('Referred By', 'referredBy', User::class)->readonly()->filterable(),
             Select::make('Status')->options(ApplicationStatus::toArray())->readonly()->filterable(),
             Select::make('Stage')->options(ApplicationStage::toArray())->readonly()->filterable(),
             Select::make('Target')->options(ApplicationTarget::toArray())->readonly()->filterable(),
