@@ -11,7 +11,9 @@ use App\Models\Application\Purchase;
 use App\Nodifi\CalculationEngine;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class MyCrmApplicationController
 {
@@ -27,16 +29,16 @@ class MyCrmApplicationController
     {
         $application->load(['purchases.kind.parent', 'loan', 'creditOfficer', 'purchases']);
 
-        abort_if(
+        throw_if(
             is_null($application->loan),
-            Response::HTTP_INTERNAL_SERVER_ERROR,
-            'Application integrity check failed (Missing Loan)'
+            ValidationException::withMessages([
+                'application' => 'Application integrity check failed (Missing Loan)',
+            ]),
         );
 
-        abort_unless(
+        Gate::allowIf(
             $application->accessible('read', $request->user()),
-            Response::HTTP_FORBIDDEN,
-            'You do not have permission to access this resource.'
+            'You do not have permission to access this resource.',
         );
 
         return ApplicationResource::make($application);
@@ -46,10 +48,9 @@ class MyCrmApplicationController
     // for the asset deal by the end of T2 (Febuary 2024), this is a temporary endpoint to allow them to keep our record up to date
     public function update(UpdateApplicationRequest $request, Application $application)
     {
-        abort_unless(
+        Gate::allowIf(
             $application->accessible('update', $request->user()),
-            Response::HTTP_FORBIDDEN,
-            'You do not have permission to update this resource.'
+            'You do not have permission to access this resource.',
         );
 
         $application->load(['loan', 'purchases']);

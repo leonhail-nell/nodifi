@@ -174,13 +174,25 @@ class ApplicationTransformTest extends TenantedTestCase
     /** @test */
     public function it_needs_permissions_to_read_application(): void
     {
-        $application = Application::factory()->owned()->create();
+        $application = Application::factory()->owned()->withLoan()->create();
 
-        $this->actingAs($this->resolveActor('user'));
+        Passport::actingAs($this->resolveActor('user'));
 
         $this
             ->getJson(route('mycrm.application', $application))
-            ->assertUnauthorized();
+            ->assertForbidden();
+    }
+
+    /** @test */
+    public function it_needs_permissions_to_update_application(): void
+    {
+        $application = Application::factory()->owned()->withLoan()->create();
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        $this
+            ->putJson(route('mycrm.application.update', $application))
+            ->assertForbidden();
     }
 
     /**
@@ -208,7 +220,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $this
             ->getJson(route('mycrm.application', $application))
-            ->assertStatus(500);
+            ->assertJsonValidationErrors('application');
     }
 
     /** @test */
