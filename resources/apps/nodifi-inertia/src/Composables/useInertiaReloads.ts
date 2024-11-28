@@ -14,14 +14,8 @@ export function useInertiaReloads<T extends Record<string, string | number | und
   const params = ref(useUrlSearchParams('history'));
 
   const parseParams = (): void => {
-    // Type issue, for more information - https://github.com/vuejs/core/issues/6766
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
     currentData.value = { ...defaultData };
     toPairs(params.value).forEach(([key, value]) => {
-      // Type issue, for more information - https://github.com/vuejs/core/issues/6766
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
       currentData.value[key] = value;
     });
   };
@@ -49,6 +43,9 @@ export function useInertiaReloads<T extends Record<string, string | number | und
 
   return {
     reload,
+    // Type issue, for more information - https://github.com/vuejs/core/issues/6766
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     data: currentData,
   };
 }

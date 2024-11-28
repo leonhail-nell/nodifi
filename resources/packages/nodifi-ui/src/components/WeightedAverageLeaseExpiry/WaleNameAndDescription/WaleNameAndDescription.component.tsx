@@ -46,7 +46,7 @@ export const WaleNameAndDescription = ({ existingBusinesses }: WaleNameAndDescri
                   }}
                   getOptionKey={(option) => option.id}
                   renderOption={(props, option) => (
-                    <ExistingBusinessOption key={option.id} {...props} option={option} />
+                    <ExistingBusinessOption {...props} key={option.id} option={option} />
                   )}
                   options={existingBusinesses}
                   {...field}

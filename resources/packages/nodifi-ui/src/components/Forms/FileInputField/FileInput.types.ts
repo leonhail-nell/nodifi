@@ -1,6 +1,6 @@
 import { InputBaseComponentProps } from '@mui/material';
 
-export type FileInputProps = InputBaseComponentProps & {
+export interface FileInputProps extends InputBaseComponentProps {
   text: string | { filename: string; extension: string };
   isPlaceholder: boolean;
-};
+}

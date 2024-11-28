@@ -50,7 +50,7 @@ export const ApplicantAndDescription = ({ availableApplicants }: ApplicantAndDes
                   }}
                   getOptionKey={(option) => option.id}
                   renderOption={(props, option) => (
-                    <ExistingApplicantOption key={option.id} {...props} option={option} />
+                    <ExistingApplicantOption {...props} key={option.id} option={option} />
                   )}
                   options={availableApplicants}
                   {...field}

@@ -67,7 +67,7 @@ export const AbnLookup = ({ onSelect }: AbnLookupProps): ReactElement => {
   const parsedResults = useMemo(() => parseAbrResults(abnSearchResponse), [abnSearchResponse]);
 
   const totalResults = useMemo(
-    () => (isValidABN(searchState.field) ? businessEntity?.length ?? 0 : paginatedResponse?.meta?.total ?? 0),
+    () => (isValidABN(searchState.field) ? (businessEntity?.length ?? 0) : (paginatedResponse?.meta?.total ?? 0)),
     [searchState.field, businessEntity, paginatedResponse]
   );
 

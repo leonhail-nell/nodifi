@@ -37,7 +37,7 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
 
 <template>
   <DataTable
-    v-model:expandedRows="expandedRows"
+    v-model:expanded-rows="expandedRows"
     :value="parseAssetsData(person).filter((data) => data.items.length > 0)"
     data-key="id"
   >

@@ -54,7 +54,7 @@ export const AddressAutocomplete = ({ addressUpdate, currentSelection }: Address
       includeInputInList
       filterSelectedOptions
       openOnFocus={false}
-      options={currentSelection ? [currentSelection, ...(predictions ?? [])] : predictions ?? []}
+      options={currentSelection ? [currentSelection, ...(predictions ?? [])] : (predictions ?? [])}
       noOptionsText={'No address found'}
       onChange={(_event, newValue: App.Google.Data.SimpleAddress | null) => handleChange(_event, newValue)}
       onInputChange={(_event, newInputValue) => setInputValue(newInputValue)}

@@ -67,7 +67,7 @@ export const AddAssetsAndLiabilities = ({
         case true:
           return name ?? 'Business';
         default:
-          return household ? 'Household' : name ?? 'Applicant';
+          return household ? 'Household' : (name ?? 'Applicant');
       }
     }
 

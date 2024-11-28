@@ -103,7 +103,7 @@ export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsConta
               value={
                 value === 'other'
                   ? { id: 'other', name: null, mobilePhone: formatMobile(getValues('mobileNumber')) }
-                  : recipients.find((o) => o.id === value) ?? null
+                  : (recipients.find((o) => o.id === value) ?? null)
               }
               options={recipients ?? []}
               isOptionEqualToValue={(option, value) => option.id === value.id}

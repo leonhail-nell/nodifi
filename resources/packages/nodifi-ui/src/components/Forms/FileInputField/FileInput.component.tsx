@@ -13,28 +13,26 @@ const StyleBox = styled(Box)(() => ({
   alignItems: 'center',
 }));
 
-export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
-  ({ text, ...restInputProps }: FileInputProps, ref) => {
-    const id = useId();
+export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(({ text, ...rest }, ref) => {
+  const id = useId();
 
-    return (
-      <label htmlFor={id} style={{ flexGrow: 1, position: 'relative' }}>
-        <input {...restInputProps} ref={ref} id={id} style={{ visibility: 'hidden' }} />
-        {text ? (
-          <StyleBox>
-            {typeof text === 'string' ? (
-              <Stack direction={'row'} paddingX={3}>
-                <Typography color={'text.secondary'}>{text}</Typography>
-              </Stack>
-            ) : (
-              <Stack direction={'row'} paddingX={3}>
-                <Typography>{text.filename}</Typography>
-                <Typography>.{text.extension}</Typography>
-              </Stack>
-            )}
-          </StyleBox>
-        ) : null}
-      </label>
-    );
-  }
-);
+  return (
+    <label htmlFor={id} style={{ flexGrow: 1, position: 'relative' }}>
+      <input {...rest} ref={ref} id={id} style={{ visibility: 'hidden' }} />
+      {text ? (
+        <StyleBox>
+          {typeof text === 'string' ? (
+            <Stack direction={'row'} paddingX={3}>
+              <Typography color={'text.secondary'}>{text}</Typography>
+            </Stack>
+          ) : (
+            <Stack direction={'row'} paddingX={3}>
+              <Typography>{text.filename}</Typography>
+              <Typography>.{text.extension}</Typography>
+            </Stack>
+          )}
+        </StyleBox>
+      ) : null}
+    </label>
+  );
+});

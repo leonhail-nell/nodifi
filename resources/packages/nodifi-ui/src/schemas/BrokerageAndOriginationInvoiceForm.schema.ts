@@ -9,8 +9,8 @@ import z from 'zod';
 export const brokerageAndOriginationInvoiceFormSchema = z.object({
   invoiceType: z
     .nativeEnum(EnumsDocumentsBrokerageAndOriginationInvoiceType)
-    .nullable()
-    .refine((val) => val !== null, { message: t('common.required', { ns: 'fields', field: 'Invoice Type' }) }),
+    .refine((val) => val !== null, { message: t('common.required', { ns: 'fields', field: 'Invoice Type' }) })
+    .nullable(),
   lenderSlug: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Lender' }) }),
   invoiceTo: z.nativeEnum(EnumsDocumentsBrokerageAndOriginationInvoiceTarget),
   invoiceDate: z.date({ required_error: t('common.required', { ns: 'fields', field: 'Date' }) }).transform(dateInUtc),

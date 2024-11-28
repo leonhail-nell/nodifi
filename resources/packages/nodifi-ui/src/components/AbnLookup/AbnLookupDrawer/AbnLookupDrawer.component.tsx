@@ -57,7 +57,7 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
   const parsedResults = useMemo(() => parseAbrResults(abnSearchResponse), [abnSearchResponse]);
 
   const totalResults = useMemo(
-    () => (isValidABN(searchState.field) ? businessEntity?.length ?? 0 : paginatedResponse?.meta?.total ?? 0),
+    () => (isValidABN(searchState.field) ? (businessEntity?.length ?? 0) : (paginatedResponse?.meta?.total ?? 0)),
     [searchState.field, businessEntity, paginatedResponse]
   );
 

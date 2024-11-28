@@ -69,7 +69,7 @@ function securityDescription(data: App.Data.Applications.PurchaseData) {
 
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
-    <DataTable v-model:expandedRows="expandedRows" :value="purchases" data-key="id">
+    <DataTable v-model:expanded-rows="expandedRows" :value="purchases" data-key="id">
       <template #empty>
         <div class="flex justify-center">
           <Chip label="No purchases found" />

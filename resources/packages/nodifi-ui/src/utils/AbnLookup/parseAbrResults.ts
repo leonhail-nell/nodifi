@@ -8,7 +8,7 @@ export const parseAbrResults = (
     const abn = result.ABN.at(0)?.identifierValue ?? '';
     const status =
       'entityStatus' in result
-        ? result.entityStatus.at(0)?.entityStatusCode ?? ''
+        ? (result.entityStatus.at(0)?.entityStatusCode ?? '')
         : isIdentifierSummary(result.ABN.at(0))
           ? result?.ABN?.at(0)?.identifierStatus
           : '';

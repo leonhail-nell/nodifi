@@ -35,7 +35,7 @@ const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
 </script>
 
 <template>
-  <DataTable v-model:expandedRows="expandedRows" :value="items" data-key="id">
+  <DataTable v-model:expanded-rows="expandedRows" :value="items" data-key="id">
     <template #empty>
       <div class="flex justify-center">
         <Chip label="No employment history found" />
