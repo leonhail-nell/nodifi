@@ -35676,11 +35676,6 @@ parameters:
 			path: app/Nodifi/MakeFile/pdf/ApplicationPdf.php
 
 		-
-			message: "#^Access to an undefined property object\\:\\:\\$child\\.$#"
-			count: 3
-			path: app/Nodifi/MakeFile/pdf/ApplicationPdf.php
-
-		-
 			message: "#^Access to an undefined property object\\:\\:\\$first_name\\.$#"
 			count: 1
 			path: app/Nodifi/MakeFile/pdf/ApplicationPdf.php
@@ -35693,11 +35688,6 @@ parameters:
 		-
 			message: "#^Access to an undefined property object\\:\\:\\$net_monthly_amount\\.$#"
 			count: 1
-			path: app/Nodifi/MakeFile/pdf/ApplicationPdf.php
-
-		-
-			message: "#^Access to an undefined property object\\:\\:\\$parent\\.$#"
-			count: 3
 			path: app/Nodifi/MakeFile/pdf/ApplicationPdf.php
 
 		-
@@ -35751,11 +35741,6 @@ parameters:
 			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
 
 		-
-			message: "#^Access to an undefined property object\\:\\:\\$child\\.$#"
-			count: 3
-			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
-
-		-
 			message: "#^Access to an undefined property object\\:\\:\\$first_name\\.$#"
 			count: 1
 			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
@@ -35768,11 +35753,6 @@ parameters:
 		-
 			message: "#^Access to an undefined property object\\:\\:\\$net_monthly_amount\\.$#"
 			count: 1
-			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
-
-		-
-			message: "#^Access to an undefined property object\\:\\:\\$parent\\.$#"
-			count: 3
 			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
 
 		-

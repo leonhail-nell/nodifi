@@ -6,6 +6,7 @@ use App\Http\Helpers\CommonHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 use Schema;
@@ -55,6 +56,10 @@ trait AppPDF
     public static function getIncomes($role, $roleName, $fields)
     {
         $incomesArr = null;
+
+        if (blank($role->incomes)) {
+            return $incomesArr;
+        }
 
         foreach ($role->incomes as $key => $income) {
             // * always check if object has related kind
@@ -434,25 +439,39 @@ trait AppPDF
     public static function getChildrenPartHierarchy($parts, $mostParentName)
     {
         $childArr = [];
+        $specialPurposeVehicle = null;
 
         foreach ($parts as $key => $part) {
-            if (! empty($part->kind)) {
-                $partKind = Helpers::getKindName('Part', $part->kind->id);
+            if ($part->kind()->doesntExist()) {
+                break;
+            }
+            $partKind = Helpers::getKindName('Part', $part->kind->id);
 
-                if ($part->parent->type == 'businesses' || $part->parent->type == 'people') {
-                    [$childKind, $childName] = self::getPartNameAndKind($part->child);
+            if ($partKind === PartKind::specialPurposeVehicle()->label) {
+                $specialPurposeVehicle = $part->child->id;
+            }
 
-                    [$parentKind, $parentName] = self::getPartNameAndKind($part->parent);
+            if ($part->parent instanceof Business || $part->parent instanceof Person) {
+                [$childKind, $childName] = self::getPartNameAndKind($part->child);
 
-                    if ($parentName == $mostParentName) {
-                        $childArr[$childName]['Row'] = [
-                            'Id' => $part->child->id,
-                            'Part' => $partKind.' - '.$childName,
-                            'Resource' => $childKind,
+                [$parentKind, $parentName] = self::getPartNameAndKind($part->parent);
+
+                if ($parentName == $mostParentName) {
+                    $childArr[$childName]['Row'] = [
+                        'Id' => $part->child->id,
+                        'Part' => $partKind.' - '.$childName,
+                        'Resource' => $childKind,
+                    ];
+                    krsort($childArr[$childName]);
+                } else {
+                    if ($part->parent->id !== $specialPurposeVehicle) {
+                        $childArr[$parentName]['Row'] = [
+                            'Id' => $part->parent->id,
+                            'Part' => $parts->where('child_partable_id', $part->parent->id)
+                                ->first()?->kind_type?->label.' - '.$parentName,
+                            'Resource' => $parentKind,
                         ];
-                        krsort($childArr[$childName]);
-                    } else {
-                        $childArr[$parentName]['Children'][$partKind.' - '.$childName][] = [
+                        $childArr[$parentName]['Children'][$childName][] = [
                             'Row' => [
                                 'Id' => $part->child->id,
                                 'Part' => $partKind.' - '.$childName,

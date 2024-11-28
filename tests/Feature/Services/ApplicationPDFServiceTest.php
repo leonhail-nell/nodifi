@@ -8,14 +8,19 @@ use App\Data\ApplicationPDF\LoanSpecificDetailsData;
 use App\Enums\LenderSlug;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Expense;
 use App\Models\Application\Lender;
+use App\Models\Application\Loan;
+use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
+use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Traits\AppPDF;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
@@ -370,5 +375,157 @@ describe(AppPDF::class, function () {
             ->{'Registered Business Name'}->toBe($business->registered_business_name)
             ->{'Nature of Business'}->toBe($business->nature_of_business)
             ->{'Business Address'}->toBe($address->fullAddress());
+    });
+
+    it('correctly display the business structure of multiple businesses under loans parent part', function () {
+        $application = Application::factory()->commercialPartnership()->create();
+        $business = $application->primaryBusiness();
+        $director = $application->people->first();
+
+        $business3 = $application->businesses()->save(
+            Business::factory()->commercialCompany()->make()
+        );
+
+        AddApplicationPart::make($application)
+            ->add($business3)
+            ->toLoan()
+            ->as(PartKind::specialPurposeVehicle())
+            ->save();
+
+        $person2 = $application->people()->save(
+            Person::factory()->make()
+        );
+
+        AddApplicationPart::make($application)
+            ->add($person2)
+            ->to($business3)
+            ->as(PartKind::director())
+            ->save();
+
+        expect(self::getBusinessStructure($application->parts))->toMatchArray([
+            "Applicant - {$business->display_name}" => [
+                'Row' => [
+                    'Id' => $business->id,
+                    'Part' => "Applicant - {$business->display_name}",
+                    'Resource' => 'Company',
+                ],
+                'Children' => [[
+                    $director->display_name => [
+                        'Row' => [
+                            'Id' => $director->id,
+                            'Part' => "Director - {$director->display_name}",
+                            'Resource' => 'Individual',
+                        ]]]]],
+        ]);
+    });
+
+    it('handles application without income', function () {
+        $application = Application::factory()->withBusinesses()->create();
+
+        expect(self::getIncomes($application->businesses->first(), 'Business Test', []))->toBeNull();
+    });
+
+    it('correctly display the business structure of single business under loans parent part', function () {
+        $application = Application::factory()->withBusinesses()->create();
+        $loan = $application->loan()->save(
+            Loan::factory()->company()->make()
+        );
+
+        $business = $application->businesses()->save(
+            Business::factory()->primaryCompanyBusiness()->make()
+        );
+
+        AddApplicationPart::make($application)
+            ->add($business)
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        $person = $application->people()->save(
+            Person::factory()->make()
+        );
+
+        AddApplicationPart::make($application)
+            ->add($person)
+            ->to($business)
+            ->as(PartKind::director())
+            ->save();
+
+        expect(self::getBusinessStructure($application->parts))->toMatchArray([
+            "Applicant - {$business->display_name}" => [
+                'Row' => [
+                    'Id' => $business->id,
+                    'Part' => "Applicant - {$business->display_name}",
+                    'Resource' => 'Company',
+                ],
+                'Children' => [[
+                    $person->display_name => [
+                        'Row' => [
+                            'Id' => $person->id,
+                            'Part' => "Director - {$person->display_name}",
+                            'Resource' => 'Individual',
+                        ]]]]],
+        ]);
+    });
+
+    it('omits special purpose vehicle part in business structure', function () {
+        $application = Application::factory()->withBusinesses()->create();
+        $loan = $application->loan()->save(
+            Loan::factory()->company()->make()
+        );
+
+        $business = $application->businesses()->save(
+            Business::factory()->primaryCompanyBusiness()->make()
+        );
+
+        AddApplicationPart::make($application)
+            ->add($business)
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        $business2 = $application->businesses()->save(
+            Business::factory()->commercialCompany()->make()
+        );
+
+        AddApplicationPart::make($application)
+            ->add($business2)
+            ->toLoan()
+            ->as(PartKind::specialPurposeVehicle())
+            ->save();
+
+        $person = $application->people()->save(
+            Person::factory()->make()
+        );
+
+        AddApplicationPart::make($application)
+            ->add($person)
+            ->to($business)
+            ->as(PartKind::director())
+            ->save();
+
+        AddApplicationPart::make($application)
+            ->add($person)
+            ->to($business2)
+            ->as(PartKind::director())
+            ->save();
+
+        expect(self::getBusinessStructure($application->parts))->toMatchArray([
+            "Applicant - {$business->display_name}" => [
+                'Row' => [
+                    'Id' => $business->id,
+                    'Part' => "Applicant - {$business->display_name}",
+                    'Resource' => 'Company',
+                ],
+                'Children' => [[
+                    $person->display_name => [
+                        'Row' => [
+                            'Id' => $person->id,
+                            'Part' => "Director - {$person->display_name}",
+                            'Resource' => 'Individual',
+                        ],
+                    ],
+                ]]],
+        ]);
     });
 });
