@@ -33,6 +33,12 @@ nodifi:
   memoryRequest: 128Mi
   memoryLimit: 1024Mi
 
+  # Security Header options
+  headers:
+    xFrameOptions:
+      enabled: false
+      directive: DENY
+
   secrets:
     vault: 'Web - Development'
     items:

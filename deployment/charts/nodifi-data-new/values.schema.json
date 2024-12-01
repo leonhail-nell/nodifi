@@ -74,6 +74,28 @@
           "type": "string",
           "default": "1024Mi"
         },
+        "headers": {
+          "description": "Configuration options relating to security HTTP headers",
+          "type": "object",
+          "properties": {
+            "xFrameOptions": {
+              "description": "X-Frame-Options header control",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "description": "Turn this header on or off",
+                  "type": "boolean",
+                  "default": false
+                },
+                "directive": {
+                  "description": "Which X-Frame-Options directive to use",
+                  "type": "string",
+                  "enum": ["DENY", "SAMEORIGIN"]
+                }
+              }
+            }
+          }
+        },
         "secrets": {
           "description": "Config relating to secret management",
           "type": "object",

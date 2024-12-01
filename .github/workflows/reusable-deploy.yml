@@ -55,4 +55,5 @@ jobs:
             --set-string nodifi.memoryRequest=${{ vars.NODIFI_MEMORY_REQUEST }} \
             --set-string nodifi.memoryLimit=${{ vars.NODIFI_MEMORY_LIMIT }} \
             --set nodifi.tenants="${{ vars.NODIFI_TENANTS }}" \
-            --set mailpit.enabled="${{ vars.MAILPIT_ENABLED }}"
+            --set mailpit.enabled="${{ vars.MAILPIT_ENABLED }}" \
+            --set nodifi.headers.xFrameOptions.enabled="${{ vars.NODIFI_HEADERS_X_FRAME_OPTIONS_ENABLED }}"

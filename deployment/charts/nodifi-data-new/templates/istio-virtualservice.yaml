@@ -58,6 +58,21 @@ spec:
             host: browser-intake-datadoghq.com
             port:
               number: 443
+    {{- if .Values.nodifi.headers.xFrameOptions.enabled | default false}}
+    - name: {{ .Chart.Name }}-x-frame-options
+      match:
+        - uri:
+            prefix: '/'
+      route:
+      - destination:
+          host: {{ .Chart.Name }}
+          port:
+            number: 80
+      headers:
+        response:
+          set:
+            'X-Frame-Options': '{{- .Values.nodifi.headers.xFrameOptions.directive }}'
+    {{- end }}
     - name: {{ .Chart.Name }}
       route:
       - destination:
