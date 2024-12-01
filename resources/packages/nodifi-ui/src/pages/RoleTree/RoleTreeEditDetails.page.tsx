@@ -13,7 +13,7 @@ export const RoleTreeEditDetails = () => {
   }
 
   return node?.entity.kind.id === NodifiEnumKindsPerson.Individual ? (
-    <RoleTreeEditPersonDetailsPage nextButtonProps={{ to: '../..', label: 'Save' }} />
+    <RoleTreeEditPersonDetailsPage nextButtonProps={{ to: '../income', label: 'Save' }} />
   ) : (
     <RoleTreeEditBusinessDetails nextButtonProps={{ to: '../financial-data' }} />
   );

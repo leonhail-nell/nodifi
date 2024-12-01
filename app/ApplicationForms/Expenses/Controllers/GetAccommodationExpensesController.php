@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Expenses\Controllers;
 
-use App\ApplicationForms\Expenses\Concerns\FiltersExpenses;
 use App\ApplicationForms\Expenses\Data\Responses\ExpenseData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
@@ -14,8 +13,6 @@ use App\OpenApi\Attributes\Tag;
 
 class GetAccommodationExpensesController
 {
-    use FiltersExpenses;
-
     #[Operation('Get Accommodation Expenses')]
     #[Tag(ApiGroup::ApplicationFormsExpenses->value)]
     #[Response(ExpenseData::class, isCollection: true)]
@@ -24,7 +21,7 @@ class GetAccommodationExpensesController
     ) {
         return ExpenseData::collection($application
             ->expenses
-            ->filter(fn ($expense) => $this->isAccommodationExpense($expense))
+            ->filter->isAccommodationExpense()
             ->values()
         );
     }

@@ -4,7 +4,6 @@ export const useDiscoveryLayoutRoute = () => {
   const isNodeDetailsRoute = useMatch(
     '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/details'
   );
-
   const isCreateBusinessRoute = useMatch(
     '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/business/create'
   );
@@ -20,6 +19,15 @@ export const useDiscoveryLayoutRoute = () => {
   const isConsolidatedGroupRoute = useMatch(
     '/v2/applications/:application/commercial-lending/discovery/role-tree/consolidated-group/:subpath/*'
   );
+  const isIncomeRoute = useMatch(
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/income/*'
+  );
+  const isAssetsAndLiabilitiesRoute = useMatch(
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/assets-and-liabilities/*'
+  );
+  const isExpensesRoute = useMatch(
+    '/v2/applications/:application/commercial-lending/discovery/role-tree/:structure/:node/expenses/*'
+  );
 
   const isRoute =
     isNodeDetailsRoute ||
@@ -27,7 +35,10 @@ export const useDiscoveryLayoutRoute = () => {
     isCreatePersonRoute ||
     isFinancialAnalysisRoute ||
     isFinancialDataRoute ||
-    isConsolidatedGroupRoute;
+    isConsolidatedGroupRoute ||
+    isIncomeRoute ||
+    isAssetsAndLiabilitiesRoute ||
+    isExpensesRoute;
 
   return { isRoute };
 };

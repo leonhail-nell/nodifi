@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Enablement\Data\Responses\Expenses;
 
-use App\ApplicationForms\Expenses\Concerns\FiltersExpenses;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -16,8 +15,6 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 class GeneralExpenseData extends Data
 {
-    use FiltersExpenses;
-
     #[Computed]
     public Money $totalExpenses;
 
@@ -42,7 +39,7 @@ class GeneralExpenseData extends Data
     public static function fromPerson(Person $person): self
     {
         $livingExpense = $person->expenses->first->isLivingExpenses();
-        $accommodationExpenses = $person->expenses->filter(fn ($expense) => self::isAccommodationExpense($expense));
+        $accommodationExpenses = $person->expenses->filter(fn ($expense) => $expense->isAccommodationExpense());
 
         /**
          * @var Collection<string, \App\Nodifi\Money\Money> $livingExpenses
@@ -65,7 +62,7 @@ class GeneralExpenseData extends Data
     public static function fromApplication(Application $application): self
     {
         $livingExpense = $application->expenses->first->isLivingExpense();
-        $accommodationExpenses = $application->expenses->filter(fn ($expense) => self::isAccommodationExpense($expense));
+        $accommodationExpenses = $application->expenses->filter(fn ($expense) => $expense->isAccommodationExpense());
 
         /**
          * @var Collection<string, \App\Nodifi\Money\Money> $livingExpenses

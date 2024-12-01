@@ -81,11 +81,6 @@
                 <x-credit-papers.financial-scorecard :scorecard="$scorecard->input" />
             @endif
 
-            {{-- TODO: This data does not yet exist on the Financial Scorecard data model. --}}
-            {{-- @if ($details->annalisedDataComments) --}}
-            {{--     @include ('pdf.credit-paper.annualised-data-comments') --}}
-            {{-- @endif --}}
-
             @if ($details->financialAnalysis && $analysis = $scorecard->analysis)
                 <x-credit-papers.financial-analysis :financialAnalysis="$scorecard->analysis" />
             @endif

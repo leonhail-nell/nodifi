@@ -4,8 +4,10 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Expense as LenderExpense;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Concerns\InteractsWithKinds;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
@@ -28,6 +30,7 @@ class Expense extends Model
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
+    use InteractsWithKinds;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'expense_id';
@@ -311,6 +314,20 @@ class Expense extends Model
     public function isLivingExpense(): bool
     {
         return $this->kind_id === ExpenseEnum::livingExpenses()->value;
+    }
+
+    public function isAccommodationExpense(): bool
+    {
+        // This represents expenses that are *solely* for accommodation. i.e.
+        // They do not exist to pay a liability, as is the case with
+        // payments like property mortgages.
+        return in_array($this->kind_id, [
+            Kinds\Expense::boarder()->value,
+            Kinds\Expense::employerProvided()->value,
+            Kinds\Expense::livingWithParents()->value,
+            Kinds\Expense::renterAgent()->value,
+            Kinds\Expense::renterPrivate()->value,
+        ]);
     }
 
     public function doesntHaveLiability(): bool

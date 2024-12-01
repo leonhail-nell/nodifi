@@ -6,7 +6,6 @@ namespace App\ApplicationForms\Expenses\Controllers;
 
 use App\ApplicationForms\Data\Models\UpdateExpenseData;
 use App\ApplicationForms\Data\Models\UpdateOccupancyData;
-use App\ApplicationForms\Expenses\Concerns\FiltersExpenses;
 use App\ApplicationForms\Expenses\Data\Responses\ExpenseData;
 use App\ApplicationForms\Expenses\Requests\UpdateAccommodationExpenseRequest;
 use App\Enums\ApiGroup;
@@ -20,8 +19,6 @@ use Illuminate\Validation\ValidationException;
 
 class UpdateAccommodationExpenseController
 {
-    use FiltersExpenses;
-
     #[Operation('Update Accommodation Expense')]
     #[Tag(ApiGroup::ApplicationFormsExpenses->value)]
     #[Request(UpdateAccommodationExpenseRequest::class)]
@@ -32,7 +29,7 @@ class UpdateAccommodationExpenseController
         Expense $expense,
     ) {
         throw_unless(
-            is_null($expense->kind_id) || $this->isAccommodationExpense($expense),
+            is_null($expense->kind_id) || $expense->isAccommodationExpense(),
             ValidationException::withMessages([
                 'expense' => 'Cannot update expense of this kind.',
             ])

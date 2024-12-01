@@ -81,6 +81,7 @@ export const creditPaperWizardSchema = z.object({
         creditInformation: z.boolean(),
         addressHistory: z.boolean(),
         assetsAndLiabilities: z.boolean(),
+        incomes: z.boolean(),
         generalExpenses: z.boolean(),
       })
     ),

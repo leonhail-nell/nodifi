@@ -19,16 +19,13 @@ import { memo, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 type EditAssetsAndLiabilitiesProps = {
-  commercialAsset?: boolean;
+  isCommercial?: boolean;
   backButtonProps: {
     to: string;
   };
 };
 
-export const EditAssetsAndLiabilities = ({
-  commercialAsset = false,
-  backButtonProps,
-}: EditAssetsAndLiabilitiesProps) => {
+export const EditAssetsAndLiabilities = ({ isCommercial = false, backButtonProps }: EditAssetsAndLiabilitiesProps) => {
   const { application, kind, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
   const { data: dataApplicants, isSuccess } = useApplicants(application);
@@ -48,12 +45,12 @@ export const EditAssetsAndLiabilities = ({
   }
 
   const applicants = useMemo(() => {
-    if (commercialAsset && node) {
+    if (isCommercial && node) {
       return [node];
     }
 
     return dataApplicants ?? [];
-  }, [commercialAsset, dataApplicants, node]);
+  }, [isCommercial, dataApplicants, node]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

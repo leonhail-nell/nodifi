@@ -174,6 +174,29 @@ it('can retrieve casted living expense information', function () {
         ->first()->monthly_amount->toFloat()->toBe(118.94);
 });
 
+it('can filter accommodation expenses', function () {
+    collect(KindsExpense::toValues())
+        ->each(fn ($kind) => Expense::factory()->create([
+            'kind_id' => $kind,
+        ]));
+
+    expect(Expense::all()->filter->isAccommodationExpense()->pluck('kind_id')->all())->toEqualCanonicalizing([
+        KindsExpense::boarder(),
+        KindsExpense::employerProvided(),
+        KindsExpense::livingWithParents(),
+        KindsExpense::renterAgent(),
+        KindsExpense::renterPrivate(),
+    ]);
+});
+
+it('can filter living expenses', function () {
+    $expense = Expense::factory()->withLivingExpenses()->create();
+    $livingExpense = $expense->livingExpenses->first();
+
+    expect($expense->livingExpenses->first->isType($livingExpense->type)->id)
+        ->toBe($livingExpense->id);
+});
+
 dataset('livingExpensesProvider', function () {
     return [
         'Living Expenses' => [fn () => KindsExpense::livingExpenses(), true],

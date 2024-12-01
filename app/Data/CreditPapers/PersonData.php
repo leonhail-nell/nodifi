@@ -16,6 +16,7 @@ class PersonData extends Data
         public bool $creditInformation = true,
         public bool $addressHistory = true,
         public bool $assetsAndLiabilities = true,
+        public bool $incomes = true,
         public bool $generalExpenses = true,
     ) {}
 

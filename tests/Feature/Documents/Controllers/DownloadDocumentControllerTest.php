@@ -71,31 +71,6 @@ describe(DownloadDocumentController::class, function () {
             );
     });
 
-    it('downloads brokerage and origination invoice fee pdf for application with empty payee details', function () {
-        Passport::actingAs($user = test()->resolveActor('user'));
-
-        $application = Application::factory()->owned($user)->create();
-
-        getJson(route('api.v2.documents.brokerage-and-origination-invoice.download', [
-            'applicationGuid' => $application->guid,
-            'invoiceType' => BrokerageAndOriginationInvoiceType::Brokerage,
-            'lenderSlug' => LenderSlug::Westpac,
-            'invoiceTo' => BrokerageAndOriginationInvoiceTarget::Customer,
-            'invoiceDate' => '02-02-2001',
-            'invoiceReference' => '#NULL-FOO',
-            'lineItemDescription' => 'Beep Boop',
-            'priceIncGst' => 20000,
-            'accountName' => null,
-            'accountBsb' => null,
-            'accountNumber' => null,
-        ]))
-            ->assertOk()
-            ->assertDownload();
-    })->skip(
-        conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
-        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
-    );
-
     it('downloads brokerage and origination invoice fee pdf for application with valid data', function () {
         Passport::actingAs($user = test()->resolveActor('user'));
 

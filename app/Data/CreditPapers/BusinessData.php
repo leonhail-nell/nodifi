@@ -25,6 +25,8 @@ class BusinessData extends Data
 
     public function shouldDisplayBusiness(): bool
     {
-        return $this->details || $this->financialScorecard || $this->financialAnalysis;
+        return $this->details
+            || $this->financialScorecard
+            || $this->financialAnalysis;
     }
 }

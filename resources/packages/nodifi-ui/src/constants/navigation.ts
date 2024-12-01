@@ -167,6 +167,21 @@ export const CommercialLendingNodePeopleNavigationItems = [
     title: 'Details',
     icon: BusinessOutlined,
   },
+  {
+    route: 'income',
+    title: 'Income',
+    icon: AttachMoneyOutlined,
+  },
+  {
+    route: 'assets-and-liabilities',
+    title: 'Assets & Liabilities',
+    icon: HouseOutlined,
+  },
+  {
+    route: 'expenses',
+    title: 'Expenses',
+    icon: ReceiptOutlined,
+  },
 ];
 
 export const ApplicationNavigationItems = (

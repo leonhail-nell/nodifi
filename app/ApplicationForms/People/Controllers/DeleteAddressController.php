@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\People\Controllers;
 
-use App\ApplicationForms\Expenses\Concerns\FiltersExpenses;
 use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
@@ -18,8 +17,6 @@ use Illuminate\Http\Response as HttpResponse;
 
 class DeleteAddressController extends Controller
 {
-    use FiltersExpenses;
-
     #[Operation('Delete Address')]
     #[Tag(ApiGroup::ApplicationFormsPeople->value)]
     #[Response(status: HttpResponse::HTTP_NO_CONTENT)]
@@ -39,7 +36,7 @@ class DeleteAddressController extends Controller
             $occupancy->address
         )
             ->get()
-            ->filter($this->isAccommodationExpense(...))
+            ->filter->isAccommodationExpense()
             ->each->delete();
     }
 }

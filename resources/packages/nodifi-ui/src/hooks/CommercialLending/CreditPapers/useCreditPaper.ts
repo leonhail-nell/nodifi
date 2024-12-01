@@ -53,6 +53,7 @@ const transformResponse = (
         creditInformation: personDetails.creditInformation,
         addressHistory: personDetails.addressHistory,
         assetsAndLiabilities: personDetails.assetsAndLiabilities,
+        incomes: personDetails.incomes,
         generalExpenses: personDetails.generalExpenses,
       })),
     },

@@ -102,6 +102,7 @@ const transformRequest = (data: CreditPaperWizardSchemaType): UpdateCreditPaperR
         creditInformation: person.creditInformation,
         addressHistory: person.addressHistory,
         assetsAndLiabilities: person.assetsAndLiabilities,
+        incomes: person.incomes,
         generalExpenses: person.generalExpenses,
       })),
       businessFeasibilities: data.annexures.businessFeasibilities.map((business) => ({

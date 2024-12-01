@@ -1,12 +1,4 @@
-import {
-  ApplicationErrorBoundary,
-  ErrorBoundary,
-  PageContainer,
-  PageHeader,
-  PageLoader,
-  PageTitle,
-} from '@/components';
-import { useNode } from '@/hooks';
+import { ApplicationErrorBoundary, ErrorBoundary } from '@/components';
 import {
   AddAssetsAndLiabilities,
   AddEmployment,
@@ -15,13 +7,12 @@ import {
   AddSpv,
   AssetsAndLiabilitiesOverview,
   CommercialAssetExpensesIndex,
+  CommercialAssetIncomesIndex,
   EditAssetsAndLiabilities,
-  EditBusinessIncome,
   EditEmployment,
   EditIncome,
   EntityStructureEditDetails,
   EntityStructureRoleTreeLayout,
-  IncomeIndex,
   ReferencesBrokerAdd,
   ReferencesBrokerEdit,
   ReferencesBrokerIndex,
@@ -29,47 +20,8 @@ import {
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
 } from '@/pages';
-import { EntityStructureLoader, NodeLoader } from '@/routes';
-import { NodifiEnumKindsPerson } from '@/types/enums';
-import { Stack } from '@mui/material';
-import { Navigate, RouteObject, useParams } from 'react-router-dom';
-const IncomeLoader = () => {
-  const { application, node: nodeId } = useParams();
-  const node = useNode(application, nodeId, { useErrorBoundary: true });
-
-  if (node.isFetching) return <PageLoader isLoading />;
-
-  return node.data?.entity.kind.id === NodifiEnumKindsPerson.Individual ? (
-    <Navigate to={`./${node.data.entity.id}`} />
-  ) : (
-    <EditBusinessIncome />
-  );
-};
-
-type CommercialAssetIncomeIndexProps = {
-  backButtonProps: {
-    to: string;
-    label?: string;
-  };
-  nextButtonProps: {
-    to: string;
-    label?: string;
-  };
-};
-
-const CommercialAssetIncomeIndex = ({ nextButtonProps, backButtonProps }: CommercialAssetIncomeIndexProps) => {
-  return (
-    <PageContainer size={'lg'} disableGutters={false}>
-      <PageHeader paddingX={{ xs: 2, sm: 0 }}>
-        <PageTitle title="Income" />
-      </PageHeader>
-
-      <Stack height={'auto'} flexGrow={1} spacing={3}>
-        <IncomeIndex nextButtonProps={nextButtonProps} backButtonProps={backButtonProps} />
-      </Stack>
-    </PageContainer>
-  );
-};
+import { BusinessIncomeLoader, EntityStructureLoader, NodeLoader } from '@/routes';
+import { Navigate, RouteObject } from 'react-router-dom';
 
 export const businessApplicationRoutes = (): RouteObject[] => {
   return [
@@ -135,7 +87,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                           children: [
                             {
                               index: true,
-                              element: <IncomeLoader />,
+                              element: <BusinessIncomeLoader />,
                             },
                             {
                               path: ':person',
@@ -143,7 +95,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                                 {
                                   index: true,
                                   element: (
-                                    <CommercialAssetIncomeIndex
+                                    <CommercialAssetIncomesIndex
                                       nextButtonProps={{ to: '../../assets-and-liabilities' }}
                                       backButtonProps={{ to: '../../details' }}
                                     />
@@ -196,9 +148,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                               children: [
                                 {
                                   path: 'create',
-                                  element: (
-                                    <AddAssetsAndLiabilities commercialAsset backButtonProps={{ to: '../../' }} />
-                                  ),
+                                  element: <AddAssetsAndLiabilities isCommercial backButtonProps={{ to: '../../' }} />,
                                 },
                                 {
                                   path: ':asset',
@@ -210,7 +160,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                                           path: 'edit',
                                           element: (
                                             <EditAssetsAndLiabilities
-                                              commercialAsset
+                                              isCommercial
                                               backButtonProps={{ to: '../../../../' }}
                                             />
                                           ),

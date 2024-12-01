@@ -1,8 +1,17 @@
 import { ConsolidatedGroupOverview, ErrorBoundary } from '@/components';
 import {
+  AddAssetsAndLiabilities,
+  AddEmployment,
+  AddIncome,
   AddSpv,
+  AssetsAndLiabilitiesOverview,
   BusinessValue,
   CashFlow,
+  CommercialAssetExpensesIndex,
+  CommercialAssetIncomesIndex,
+  EditAssetsAndLiabilities,
+  EditEmployment,
+  EditIncome,
   FinancialAnalysisLayout,
   FinancialData,
   FundingAndDebtServicing,
@@ -16,7 +25,7 @@ import {
   RoleTreeEditDetails,
   RoleTreeLayout,
 } from '@/pages';
-import { DiscoveryLoader, NodeLoader } from '@/routes';
+import { BusinessIncomeLoader, DiscoveryLoader, NodeLoader } from '@/routes';
 import { Navigate, RouteObject } from 'react-router-dom';
 
 export const discoveryRoutes = (): RouteObject[] => {
@@ -95,6 +104,108 @@ export const discoveryRoutes = (): RouteObject[] => {
                         {
                           path: 'observations',
                           element: <Observations />,
+                        },
+                      ],
+                    },
+                    {
+                      path: 'income',
+                      children: [
+                        {
+                          index: true,
+                          element: <BusinessIncomeLoader />,
+                        },
+                        {
+                          path: ':person',
+                          children: [
+                            {
+                              index: true,
+                              element: (
+                                <CommercialAssetIncomesIndex
+                                  nextButtonProps={{ to: '../../assets-and-liabilities' }}
+                                  backButtonProps={{ to: '../../details' }}
+                                />
+                              ),
+                            },
+                            {
+                              path: 'create',
+                              children: [
+                                {
+                                  index: true,
+                                  element: <AddIncome />,
+                                },
+                              ],
+                            },
+                            {
+                              path: 'employment',
+                              children: [
+                                {
+                                  path: 'create',
+                                  element: <AddEmployment />,
+                                },
+                                {
+                                  path: ':income',
+                                  element: <EditEmployment />,
+                                },
+                              ],
+                            },
+                            {
+                              path: ':income',
+                              children: [
+                                {
+                                  index: true,
+                                  element: <EditIncome />,
+                                },
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                    {
+                      path: 'assets-and-liabilities',
+                      children: [
+                        {
+                          index: true,
+                          element: <AssetsAndLiabilitiesOverview />,
+                        },
+                        {
+                          path: ':node',
+                          children: [
+                            {
+                              path: 'create',
+                              element: <AddAssetsAndLiabilities isCommercial backButtonProps={{ to: '../../' }} />,
+                            },
+                            {
+                              path: ':asset',
+                              children: [
+                                {
+                                  path: ':kind',
+                                  children: [
+                                    {
+                                      path: 'edit',
+                                      element: (
+                                        <EditAssetsAndLiabilities
+                                          isCommercial
+                                          backButtonProps={{ to: '../../../../' }}
+                                        />
+                                      ),
+                                    },
+                                  ],
+                                },
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                    {
+                      path: 'expenses',
+                      children: [
+                        {
+                          index: true,
+                          element: (
+                            <CommercialAssetExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />
+                          ),
                         },
                       ],
                     },

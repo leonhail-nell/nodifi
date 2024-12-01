@@ -112,6 +112,7 @@ describe(UpdateCreditPaperController::class, function () {
                             'creditInformation' => true,
                             'addressHistory' => true,
                             'assetsAndLiabilities' => true,
+                            'incomes' => true,
                             'generalExpenses' => true,
                         ],
                         [
@@ -121,6 +122,7 @@ describe(UpdateCreditPaperController::class, function () {
                             'creditInformation' => true,
                             'addressHistory' => true,
                             'assetsAndLiabilities' => true,
+                            'incomes' => true,
                             'generalExpenses' => true,
                         ],
                         [
@@ -130,6 +132,7 @@ describe(UpdateCreditPaperController::class, function () {
                             'creditInformation' => true,
                             'addressHistory' => true,
                             'assetsAndLiabilities' => true,
+                            'incomes' => true,
                             'generalExpenses' => true,
                         ],
                         [
@@ -139,6 +142,7 @@ describe(UpdateCreditPaperController::class, function () {
                             'creditInformation' => true,
                             'addressHistory' => true,
                             'assetsAndLiabilities' => true,
+                            'incomes' => true,
                             'generalExpenses' => true,
                         ],
                     ],
@@ -245,6 +249,7 @@ describe(UpdateCreditPaperController::class, function () {
                                 'creditInformation' => true,
                                 'addressHistory' => true,
                                 'assetsAndLiabilities' => true,
+                                'incomes' => true,
                                 'generalExpenses' => true,
                             ],
                             [
@@ -255,6 +260,7 @@ describe(UpdateCreditPaperController::class, function () {
                                 'creditInformation' => true,
                                 'addressHistory' => true,
                                 'assetsAndLiabilities' => true,
+                                'incomes' => true,
                                 'generalExpenses' => true,
                             ],
                             [
@@ -265,6 +271,7 @@ describe(UpdateCreditPaperController::class, function () {
                                 'creditInformation' => true,
                                 'addressHistory' => true,
                                 'assetsAndLiabilities' => true,
+                                'incomes' => true,
                                 'generalExpenses' => true,
                             ],
                             [
@@ -275,6 +282,7 @@ describe(UpdateCreditPaperController::class, function () {
                                 'creditInformation' => true,
                                 'addressHistory' => true,
                                 'assetsAndLiabilities' => true,
+                                'incomes' => true,
                                 'generalExpenses' => true,
                             ],
                         ],

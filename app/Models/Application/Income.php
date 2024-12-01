@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Income as LenderIncome;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Concerns\InteractsWithKinds;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
@@ -38,6 +39,7 @@ class Income extends Model
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
+    use InteractsWithKinds;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'income_id';

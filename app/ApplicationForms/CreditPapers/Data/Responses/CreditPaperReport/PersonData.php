@@ -20,6 +20,7 @@ class PersonData extends Data
         public bool $creditInformation,
         public bool $addressHistory,
         public bool $assetsAndLiabilities,
+        public bool $incomes,
         public bool $generalExpenses,
     ) {}
 
@@ -35,6 +36,7 @@ class PersonData extends Data
             creditInformation: $personData->creditInformation,
             addressHistory: $personData->addressHistory,
             assetsAndLiabilities: $personData->assetsAndLiabilities,
+            incomes: $personData->incomes,
             generalExpenses: $personData->generalExpenses,
         );
     }

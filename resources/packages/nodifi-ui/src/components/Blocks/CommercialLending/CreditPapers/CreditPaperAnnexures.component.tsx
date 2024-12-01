@@ -151,7 +151,12 @@ export const CreditPaperAnnexures = () => {
             />
 
             <FormControlLabel
-              label={'General Expenses'}
+              label={'Incomes'}
+              control={<CheckboxField control={control} name={`annexures.peopleDetails.${index}.incomes`} />}
+            />
+
+            <FormControlLabel
+              label={'Expenses'}
               control={<CheckboxField control={control} name={`annexures.peopleDetails.${index}.generalExpenses`} />}
             />
           </Stack>

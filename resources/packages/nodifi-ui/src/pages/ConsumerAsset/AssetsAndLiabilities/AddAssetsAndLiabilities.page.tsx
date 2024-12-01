@@ -25,7 +25,7 @@ import { useParams } from 'react-router-dom';
 
 type AddAssetsAndLiabilitiesProps = {
   household?: boolean;
-  commercialAsset?: boolean;
+  isCommercial?: boolean;
   backButtonProps: {
     to: string;
   };
@@ -33,7 +33,7 @@ type AddAssetsAndLiabilitiesProps = {
 
 export const AddAssetsAndLiabilities = ({
   backButtonProps,
-  commercialAsset = false,
+  isCommercial = false,
   household = false,
 }: AddAssetsAndLiabilitiesProps) => {
   const { application, node: nodeId, person } = useParams();
@@ -63,7 +63,7 @@ export const AddAssetsAndLiabilities = ({
 
   const subTitle = useMemo(() => {
     if (showSelector) {
-      switch (commercialAsset) {
+      switch (isCommercial) {
         case true:
           return name ?? 'Business';
         default:
@@ -72,30 +72,30 @@ export const AddAssetsAndLiabilities = ({
     }
 
     return currentValue?.value.subtitle;
-  }, [commercialAsset, currentValue?.value.subtitle, household, name, showSelector]);
+  }, [isCommercial, currentValue?.value.subtitle, household, name, showSelector]);
 
   const applicants = useMemo(() => {
-    if (commercialAsset && node) {
+    if (isCommercial && node) {
       return [node];
     }
 
     return dataApplicants ?? [];
-  }, [commercialAsset, dataApplicants, node]);
+  }, [isCommercial, dataApplicants, node]);
 
   // If the application is commercial asset we expect the assignedTo kinds to be either people or businesses
   // If the application is consumer asset we expect the assignedTo kinds to always be people
   const assignedToKind = useMemo(() => {
-    if (!commercialAsset) {
+    if (!isCommercial) {
       return NodifiEnumKindsPerson.Person;
     }
 
     return node?.entity.parentKind.id === NodifiEnumKindsBusiness.Business
       ? NodifiEnumKindsBusiness.Business
       : NodifiEnumKindsPerson.Person;
-  }, [commercialAsset, node]);
+  }, [isCommercial, node]);
 
   const assignedTo = useMemo(() => {
-    if (commercialAsset && node?.entity.id) {
+    if (isCommercial && node?.entity.id) {
       return [node.entity.id];
     }
 
@@ -104,7 +104,7 @@ export const AddAssetsAndLiabilities = ({
     }
 
     return [];
-  }, [applicants, commercialAsset, household, node?.entity.id, person]);
+  }, [applicants, isCommercial, household, node?.entity.id, person]);
 
   return (
     <PageContainer size={showSelector ? 'xs' : 'lg'} disableGutters={false}>

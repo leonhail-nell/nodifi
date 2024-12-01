@@ -29,7 +29,7 @@ class BusinessData extends Data
             name: $business->display_name,
             details: $businessData->details,
             financialScorecard: $businessData->financialScorecard,
-            financialAnalysis: $businessData->financialAnalysis
+            financialAnalysis: $businessData->financialAnalysis,
         );
     }
 }

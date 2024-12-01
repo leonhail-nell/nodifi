@@ -41,6 +41,11 @@ class LivingExpense extends Model
         return $this->belongsTo(Expense::class);
     }
 
+    public function isType(LivingExpenseType ...$types): bool
+    {
+        return in_array($this->type, $types);
+    }
+
     protected function frequency(): Attribute
     {
         return Attribute::make(
