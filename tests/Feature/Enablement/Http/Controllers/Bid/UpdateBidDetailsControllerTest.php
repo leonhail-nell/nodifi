@@ -105,6 +105,7 @@ describe(UpdateBidDetailsController::class, function () {
                 'meetsTargetMarketDetermination' => false,
                 'whyCustomerDoesNotMeetTargetMarket' => 'Other',
                 'payingReferralFees' => false,
+                'referralPartnerName' => null,
                 'referralFeeMethod' => null,
                 'referralFeeEstimate' => null,
                 'secondaryLenderReason' => 'secondary lender reason',
@@ -124,6 +125,7 @@ describe(UpdateBidDetailsController::class, function () {
             'tmd_client_fit' => 'No',
             'tmd_client_recommendation_reason_other' => 'Other',
             'referral_fee_payment' => 0,
+            'referral_partner_name' => null,
             'referral_fee_estimate' => null,
             'referral_fee_method' => null,
             'alternative_summary' => 'secondary lender reason',
@@ -133,7 +135,7 @@ describe(UpdateBidDetailsController::class, function () {
         assertDatabaseCount('bids', 1);
     });
 
-    it('updates bid referral fee information', function (bool $payFees, ?float $feeAmount, ?string $feeMethod) {
+    it('updates bid referral fee information', function (bool $payFees, ?float $feeAmount, ?string $feeMethod, ?string $partnerName) {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
         $actor->userSetting()->update([
@@ -163,6 +165,7 @@ describe(UpdateBidDetailsController::class, function () {
                 'meetsTargetMarketDetermination' => false,
                 'whyCustomerDoesNotMeetTargetMarket' => 'Other',
                 'payingReferralFees' => $payFees,
+                'referralPartnerName' => $partnerName,
                 'referralFeeEstimate' => $feeAmount,
                 'referralFeeMethod' => $feeMethod,
                 'secondaryLenderReason' => 'secondary lender reason',
@@ -180,6 +183,7 @@ describe(UpdateBidDetailsController::class, function () {
             'tmd_client_fit' => 'No',
             'tmd_client_recommendation_reason_other' => 'Other',
             'referral_fee_payment' => $payFees,
+            'referral_partner_name' => $partnerName,
             'referral_fee_estimate' => $feeAmount,
             'referral_fee_method' => $feeMethod,
             'alternative_summary' => 'secondary lender reason',
@@ -188,8 +192,8 @@ describe(UpdateBidDetailsController::class, function () {
         ]);
         assertDatabaseCount('bids', 1);
     })->with([
-        'Flat Fee' => [true, 100.00, ReferralHubFeeType::FlatFee->value],
-        'Percentage Fee' => [true, 10, ReferralHubFeeType::Percentage->value],
-        'No Fees Set' => [false, null, null],
+        'Flat Fee' => [true, 100.00, ReferralHubFeeType::FlatFee->value, 'Test Partner'],
+        'Percentage Fee' => [true, 10, ReferralHubFeeType::Percentage->value, 'Test Partner'],
+        'No Fees Set' => [false, null, null, null],
     ]);
 });

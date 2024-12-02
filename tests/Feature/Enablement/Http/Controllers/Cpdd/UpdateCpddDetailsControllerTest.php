@@ -74,6 +74,7 @@ describe(UpdateCpddDetailsController::class, function () {
                 'meetsTargetMarketDetermination' => false,
                 'whyCustomerDoesNotMeetTargetMarket' => 'Is a dodgy customer',
                 'payingReferralFees' => true,
+                'referralPartnerName' => 'Example Partner',
                 'referralFeeEstimate' => 100,
                 'referralFeeMethod' => ReferralHubFeeType::FlatFee,
                 'hasChangingCircumstances' => true,
@@ -88,6 +89,7 @@ describe(UpdateCpddDetailsController::class, function () {
             'tmd_client_recommendation_reason' => 'A really good reason',
             'tmd_client_recommendation_reason_other' => 'Is a dodgy customer',
             'referral_payment' => 1,
+            'referral_partner_name' => 'Example Partner',
             'referral_fee_estimate' => 100.00,
             'referral_fee_method' => ReferralHubFeeType::FlatFee,
             'has_changing_circumstances' => true,
@@ -129,6 +131,7 @@ describe(UpdateCpddDetailsController::class, function () {
                 'meetsTargetMarketDetermination' => true,
                 'whyCustomerDoesNotMeetTargetMarket' => 'this should not be set',
                 'payingReferralFees' => true,
+                'referralPartnerName' => 'Example Partner',
                 'referralFeeEstimate' => 100,
                 'referralFeeMethod' => ReferralHubFeeType::Percentage,
             ]
@@ -142,6 +145,7 @@ describe(UpdateCpddDetailsController::class, function () {
             'tmd_client_recommendation_reason_other' => null,
             'referral_payment' => 1,
             'referral_fee_estimate' => 100.00,
+            'referral_partner_name' => 'Example Partner',
             'referral_fee_method' => ReferralHubFeeType::Percentage,
             'has_changing_circumstances' => null,
             'changing_circumstances_details' => null,
@@ -149,7 +153,7 @@ describe(UpdateCpddDetailsController::class, function () {
         assertDatabaseCount('credit_proposal_disclosures', 1);
     });
 
-    it('updates cpdd referral fee information', function (bool $payFees, ?float $feeAmount, ?string $feeMethod) {
+    it('updates cpdd referral fee information', function (bool $payFees, ?float $feeAmount, ?string $feeMethod, ?string $partnerName) {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
         $actor->userSetting()->update([
@@ -182,6 +186,7 @@ describe(UpdateCpddDetailsController::class, function () {
                 'meetsTargetMarketDetermination' => true,
                 'whyCustomerDoesNotMeetTargetMarket' => null,
                 'payingReferralFees' => $payFees,
+                'referralPartnerName' => $partnerName,
                 'referralFeeEstimate' => $feeAmount ?? 100,
                 'referralFeeMethod' => $feeMethod ?? ReferralHubFeeType::FlatFee,
             ]
@@ -194,13 +199,14 @@ describe(UpdateCpddDetailsController::class, function () {
             'tmd_client_recommendation_reason' => 'A really good reason',
             'tmd_client_recommendation_reason_other' => null,
             'referral_payment' => $payFees,
+            'referral_partner_name' => $partnerName,
             'referral_fee_estimate' => $feeAmount,
             'referral_fee_method' => $feeMethod,
         ]);
         assertDatabaseCount('credit_proposal_disclosures', 1);
     })->with([
-        'Flat Fee' => [true, 100.00, ReferralHubFeeType::FlatFee->value],
-        'Percentage Fee' => [true, 100.00, ReferralHubFeeType::Percentage->value],
-        'No Fees Set' => [false, null, null],
+        'Flat Fee' => [true, 100.00, ReferralHubFeeType::FlatFee->value, 'Example Partner'],
+        'Percentage Fee' => [true, 100.00, ReferralHubFeeType::Percentage->value, 'Example Partner'],
+        'No Fees Set' => [false, null, null, null],
     ]);
 });

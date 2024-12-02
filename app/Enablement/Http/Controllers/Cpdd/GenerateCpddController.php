@@ -32,6 +32,7 @@ class GenerateCpddController
                 'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
                 'tmd_client_recommendation_reason_other' => $request->validated('whyCustomerDoesNotMeetTargetMarket'),
                 'referral_payment' => $request->boolean('payingReferralFees'),
+                'referral_partner_name' => $request->validated('referralPartnerName'),
                 'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
                 'referral_fee_method' => $request->validated('referralFeeMethod'),
             ]

@@ -43,6 +43,7 @@ export const EditBidDocument = () => {
       whyCustomerDoesNotMeetTargetMarket: '',
       secondaryLenderReason: '',
       payingReferralFees: false,
+      referralPartnerName: '',
       referralFeeMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
       referralFeeEstimate: '',
       hasChangingCircumstances: undefined,

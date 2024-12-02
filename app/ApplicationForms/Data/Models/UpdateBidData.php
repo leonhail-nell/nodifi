@@ -35,6 +35,7 @@ class UpdateBidData extends Data
         public Optional|bool|null $has_changing_circumstances,
         public Optional|string|null $changing_circumstances_details,
         public Optional|bool|null $referral_fee_payment,
+        public Optional|string|null $referral_partner_name,
         public Optional|float|null $referral_fee_estimate,
         public Optional|ReferralHubFeeType|null $referral_fee_method,
         public Optional|string|null $alternative_summary,
@@ -72,6 +73,7 @@ class UpdateBidData extends Data
                 ? null
                 : $request->input('whyCustomerDoesNotMeetTargetMarket'),
             'referral_fee_payment' => $request->boolean('payingReferralFees'),
+            'referral_partner_name' => $request->validated('referralPartnerName'),
             'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
             'referral_fee_method' => $request->validated('referralFeeMethod'),
             'alternative_summary' => $request->input('secondaryLenderReason'),
@@ -91,6 +93,7 @@ class UpdateBidData extends Data
                 ? null
                 : $request->input('whyCustomerDoesNotMeetTargetMarket'),
             'referral_fee_payment' => $request->boolean('payingReferralFees'),
+            'referral_partner_name' => $request->validated('referralPartnerName'),
             'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
             'referral_fee_method' => $request->validated('referralFeeMethod'),
             'alternative_summary' => $request->input('secondaryLenderReason'),

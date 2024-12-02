@@ -12,6 +12,7 @@ export const bidDocumentEditorFormSchema = z
     meetsTargetMarketDetermination: z.boolean().nullable(),
     whyCustomerDoesNotMeetTargetMarket: z.string().optional(),
     payingReferralFees: z.boolean(),
+    referralPartnerName: z.string().optional(),
     referralFeeEstimate: z.string().optional(),
     referralFeeMethod: z.nativeEnum(EnumsReferralHubsReferralHubFeeType),
     secondaryLenderReason: z.string().min(1, t('string.required', { ns: 'fields' })),
@@ -48,6 +49,14 @@ export const bidDocumentEditorFormSchema = z
         code: 'custom',
         message: t('string.required', { ns: 'fields' }),
         path: ['referralFeeEstimate'],
+      });
+    }
+
+    if (data.payingReferralFees && !data.referralPartnerName) {
+      ctx.addIssue({
+        code: 'custom',
+        message: t('string.required', { ns: 'fields' }),
+        path: ['referralPartnerName'],
       });
     }
   });

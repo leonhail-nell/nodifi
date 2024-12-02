@@ -9,6 +9,7 @@ export const editCpdDocumentSchema = z
     whyCustomerDoesNotMeetTargetMarket: z.string().optional(),
     payingReferralFees: z.boolean().nullable(),
     referralFeeMethod: z.nativeEnum(EnumsReferralHubsReferralHubFeeType),
+    referralPartnerName: z.string().optional(),
     referralFeeEstimate: z.string().optional(),
     hasChangingCircumstances: z.boolean().nullable(),
     changingCircumstancesDetails: z.string().optional(),
@@ -43,6 +44,14 @@ export const editCpdDocumentSchema = z
         code: 'custom',
         message: t('string.required', { ns: 'fields' }),
         path: ['referralFeeEstimate'],
+      });
+    }
+
+    if (data.payingReferralFees && !data.referralPartnerName) {
+      ctx.addIssue({
+        code: 'custom',
+        message: t('string.required', { ns: 'fields' }),
+        path: ['referralPartnerName'],
       });
     }
   });

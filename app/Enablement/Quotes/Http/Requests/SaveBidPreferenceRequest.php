@@ -55,6 +55,11 @@ class SaveBidPreferenceRequest extends FormRequest
                 'nullable',
                 'boolean',
             ],
+            'referralPartnerName' => [
+                'nullable',
+                'string',
+                'exclude_if:payingReferralFees,false',
+            ],
             'referralFeeEstimate' => [
                 'nullable',
                 'numeric',

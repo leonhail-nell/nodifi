@@ -35,6 +35,11 @@ class UpdateCpddDetailsRequest extends FormRequest implements HasOpenApiSchema
                 'nullable',
                 'boolean',
             ],
+            'referralPartnerName' => [
+                'nullable',
+                'string',
+                'exclude_if:payingReferralFees,false',
+            ],
             'referralFeeMethod' => [
                 'nullable',
                 Rule::enum(ReferralHubFeeType::class),

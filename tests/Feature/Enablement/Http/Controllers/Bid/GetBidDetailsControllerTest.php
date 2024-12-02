@@ -131,6 +131,7 @@ describe(GetBidDetailsController::class, function () {
                 'meetsTargetMarketDetermination',
                 'whyCustomerDoesNotMeetTargetMarket',
                 'payingReferralFees',
+                'referralPartnerName',
                 'referralFeeMethod',
                 'referralFeeEstimate',
                 'secondaryLenderReason',

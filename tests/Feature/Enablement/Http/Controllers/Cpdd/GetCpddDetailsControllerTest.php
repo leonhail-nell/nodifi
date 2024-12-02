@@ -116,6 +116,7 @@ describe(GetCpddDetailsController::class, function () {
                 'meetsTargetMarket',
                 'whyDoesNotMeetTargetMarket',
                 'payingReferralFees',
+                'referralPartnerName',
                 'referralFeeMethod',
                 'referralFeeEstimate',
                 'documentSent',

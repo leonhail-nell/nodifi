@@ -315,6 +315,18 @@ export const BidDocumentEditorForm = ({
           </LayoutGridItem>
 
           {payingReferralFees && (
+            <LayoutGridItem breakPoints={{ xs: 12 }}>
+              <FieldWrapper
+                fieldId={'referralPartnerName'}
+                label={'Referral Partner Name'}
+                error={!!errors.referralPartnerName}
+                errorMessage={errors.referralPartnerName?.message}
+                renderField={(error) => <TextField {...register(`referralPartnerName`)} error={error} />}
+              />
+            </LayoutGridItem>
+          )}
+
+          {payingReferralFees && (
             <FieldWrapper
               fieldId={'referralFeeMethod'}
               label={'Referral Fee Method'}
