@@ -175,6 +175,7 @@ export const EquifaxReportTypeRouteMap: EquifaxReportTypeRouteMapType = {
   [EquifaxEnumsReportType.PpsrSearch]: 'ppsr',
   [EquifaxEnumsReportType.CompanyFileComprehensive]: 'comprehensive',
   [EquifaxEnumsReportType.CompanyFileCurrent]: 'current',
+  [EquifaxEnumsReportType.CompanyBeneficialOwnership]: 'company-beneficial-ownership',
 };
 
 export const EquifaxPPSRSearchMethodOptions = [

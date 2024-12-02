@@ -45,6 +45,7 @@ use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageControlle
 use App\Enablement\Http\Controllers as Enablement;
 use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
 use App\Enums\ClientApi\Scope;
+use App\Equifax\Controllers\BeneficialOwnerController;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
 use App\Equifax\Controllers\EquifaxApplyController;
@@ -472,6 +473,7 @@ Route::middleware([
                 Route::post('score-seeker', ScoreSeekerController::class)->name('score-seeker')->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
                 Route::post('apply', EquifaxApplyController::class)->name('apply');
                 Route::post('ppsr', PpsrController::class)->name('ppsr');
+                Route::post('beneficial-owner', BeneficialOwnerController::class)->name('beneficial-owner');
             });
 
             Route::prefix('group')->group(function () {

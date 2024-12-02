@@ -25,6 +25,8 @@ enum ReportType: string
 
     case CompanyFileComprehensive = 'Company File Comprehensive';
 
+    case CompanyBeneficialOwnership = 'Company Beneficial Ownership';
+
     public static function fromPermissionType(PermissionType $permissionType): self
     {
         return match ($permissionType) {
@@ -41,7 +43,17 @@ enum ReportType: string
             self::PpsrSearch => Product::PPSRSearch,
             self::CompanyFileCurrent => Product::CompanyFileCurrent,
             self::CompanyFileComprehensive => Product::CompanyFileComprehensive,
+            self::CompanyBeneficialOwnership => Product::CompanyBeneficialOwnership,
             default => Product::ScoreSeeker,
+        };
+    }
+
+    public function toFolderName(): string
+    {
+        return match ($this) {
+            self::PpsrSearch => 'ppsr',
+            self::CompanyBeneficialOwnership => 'cbo',
+            default => 'apply',
         };
     }
 }

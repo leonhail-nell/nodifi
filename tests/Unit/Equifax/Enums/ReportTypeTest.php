@@ -30,3 +30,15 @@ it('identifies report type of equifax apply', function (
     [PermissionType::Consumer, ReportType::Apply],
     [PermissionType::Commercial, ReportType::CommercialApply],
 ]);
+
+it('identifies folder name correctly', function (
+    ReportType $reportType,
+    $expected,
+) {
+    expect($reportType)->toFolderName()->toBe($expected);
+})->with([
+    [ReportType::Apply, 'apply'],
+    [ReportType::CompanyBeneficialOwnership, 'cbo'],
+    [ReportType::PpsrSearch, 'ppsr'],
+    [ReportType::CommercialApply, 'apply'],
+]);

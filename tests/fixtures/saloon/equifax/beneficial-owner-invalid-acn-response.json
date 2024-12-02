@@ -1,0 +1,9 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Date": "Thu, 28 Nov 2024 01:36:54 GMT",
+        "Content-Type": "application\/soap+xml",
+        "Content-Length": "1081"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http:\/\/www.w3.org\/2003\/05\/soap-envelope\" xmlns:wsa=\"http:\/\/www.w3.org\/2005\/08\/addressing\" xmlns:xsi=\"http:\/\/www.w3.org\/2001\/XMLSchema-instance\"><soapenv:Header><wsa:MessageID>241128-137E9-91079<\/wsa:MessageID><wsa:RelatesTo\/><wsa:To>http:\/\/www.w3.org\/2005\/08\/addressing\/anonymous<\/wsa:To><wsa:From><wsa:Address>https:\/\/ctaau.vedaxml.com\/cta\/sys2\/company-beneficial-ownership-v1-2<\/wsa:Address><\/wsa:From><wsa:Action>http:\/\/vedaxml.com\/company-beneficial-ownership\/EnquiryRequestResult<\/wsa:Action><\/soapenv:Header><soapenv:Body><cbo:response xmlns:abr=\"http:\/\/vedaxml.com\/vxml2\/abr\/abr-data-v1.xsd\" xmlns:asic=\"http:\/\/vedaxml.com\/vxml2\/asic\/asic-extract-v2.xsd\" xmlns:cbo=\"http:\/\/vedaxml.com\/vxml2\/company-beneficial-ownership-v1-0.xsd\" response-type=\"error\" version=\"1.2\"><cbo:error><cbo:fault-code>CBOX007<\/cbo:fault-code><cbo:fault-string>The ACN provided is not a valid ACN.<\/cbo:fault-string><cbo:fault-actor\/><cbo:detail\/><\/cbo:error><\/cbo:response><\/soapenv:Body><\/soapenv:Envelope>\n"
+}

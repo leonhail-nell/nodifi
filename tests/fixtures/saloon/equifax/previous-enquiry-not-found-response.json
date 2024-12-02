@@ -1,0 +1,10 @@
+{
+    "statusCode": 500,
+    "headers": {
+        "Date": "Fri, 29 Nov 2024 07:55:35 GMT",
+        "Content-Type": "text\/xml;charset=UTF-8",
+        "Content-Length": "1175",
+        "Connection": "close"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http:\/\/schemas.xmlsoap.org\/soap\/envelope\/\" xmlns:ns2=\"http:\/\/vedaxml.com\/vxml2\/idmatrix-v3-0.xsd\" xmlns:vh=\"http:\/\/vedaxml.com\/soap\/header\/v-header-v1-8.xsd\" xmlns:wsa=\"http:\/\/www.w3.org\/2005\/08\/addressing\" xmlns:xsi=\"http:\/\/www.w3.org\/2001\/XMLSchema-instance\"><soapenv:Header><wsa:MessageID>241129-C5A46-A8002<\/wsa:MessageID><wsa:RelatesTo\/><wsa:To>http:\/\/www.w3.org\/2005\/08\/addressing\/anonymous<\/wsa:To><wsa:From><wsa:Address>https:\/\/ctaau.vedaxml.com\/cta\/sys2\/previous-enquiry-v1<\/wsa:Address><\/wsa:From><wsa:Action>http:\/\/vedaxml.com\/previousEnquiry\/ServiceResult<\/wsa:Action><\/soapenv:Header><soapenv:Body xmlns:soapenc=\"http:\/\/schemas.xmlsoap.org\/soap\/encoding\/\" xmlns:xsd=\"http:\/\/www.w3.org\/2001\/XMLSchema\"><soapenv:Fault><faultcode>http:\/\/esb-cta:8080\/services\/xmlchannel\/document\/retrieval\/v1<\/faultcode><faultstring>030003: The requested document was not found. Please check your enquiry-id and try again. [241129-AN0TQ-000PB]<\/faultstring><\/soapenv:Fault><\/soapenv:Body><\/soapenv:Envelope>\n"
+}

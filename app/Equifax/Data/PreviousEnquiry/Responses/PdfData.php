@@ -8,6 +8,7 @@ use App\Data\Data;
 use App\Equifax\Exceptions\EquifaxClientException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Spatie\ArrayToXml\ArrayToXml;
 
 class PdfData extends Data
@@ -46,7 +47,7 @@ class PdfData extends Data
             );
 
             throw_if(
-                str_contains($result['soapenv:Fault']['faultstring'], '010031'),
+                Str::contains($result['soapenv:Fault']['faultstring'], ['010031', '030003']),
                 EquifaxClientException::notFound($result, Response::HTTP_NOT_FOUND, $xml)
             );
         }

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Jobs\SubmitPreviousEnquiry;
@@ -10,6 +11,7 @@ use App\Models\Application\EquifaxReport;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Saloon\Http\Faking\MockResponse;
+
 use Saloon\Laravel\Facades\Saloon;
 
 use Tests\TenantedTestCase;
@@ -181,3 +183,28 @@ it('will set the status to complete if file already exist', function () {
 
     expect($equifaxReport->fresh()->status)->toBe(Status::Complete);
 });
+
+it('stores pdf in the correct file path', function (
+    ReportType $reportType,
+    string $equifaxId,
+    string $expectedFilePath,
+) {
+    Storage::fake();
+    Saloon::fake([
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-previous-enquiry-response'),
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/beneficial-owner-pdf'),
+    ]);
+
+    $equifaxReport = EquifaxReport::factory()->create([
+        'equifax_id' => $equifaxId,
+        'report_type' => $reportType,
+    ]);
+
+    SubmitPreviousEnquiry::dispatch($equifaxReport);
+
+    expect($equifaxReport->fresh())->pdf_path->toBe($expectedFilePath);
+    Storage::assertExists($expectedFilePath);
+})->with([
+    [ReportType::Apply, '240326-DB35B-77291', 'equifax/apply/240326-DB35B-77291.pdf'],
+    [ReportType::CompanyBeneficialOwnership, '241127-AN0TB-000FM', 'equifax/cbo/241127-AN0TB-000FM.pdf'],
+]);

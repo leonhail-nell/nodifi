@@ -19,7 +19,7 @@ it('returns list of equifax products', function () {
         ->assertOk()
         ->tap(function ($response) {
             expect($data = $response->json())
-                ->toHaveCount(6)
+                ->toHaveCount(7)
                 ->toMatchSnapshot()
                 ->and($data)
                 ->{0}->title->toBe(Product::ScoreSeeker->value)

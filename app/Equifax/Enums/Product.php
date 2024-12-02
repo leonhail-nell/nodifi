@@ -20,6 +20,8 @@ enum Product: string
 
     case PPSRSearch = 'PPSR Search';
 
+    case CompanyBeneficialOwnership = 'Company Beneficial Ownership';
+
     public function description(): string
     {
         return match ($this) {
@@ -29,6 +31,7 @@ enum Product: string
             self::CompanyFileCurrent => 'Retrieve detailed company details to understand a company you are working with.',
             self::CompanyFileComprehensive => "Company File (Current) plus previous places of business and previous key people's details.",
             self::PPSRSearch => 'Retrieve information from the Personal Property Securities Register.',
+            self::CompanyBeneficialOwnership => 'Identify individuals and people with a > 25% ownership in a company.',
         };
     }
 
@@ -41,6 +44,7 @@ enum Product: string
             self::CompanyFileCurrent => Money::make(21.99),
             self::CompanyFileComprehensive => Money::make(33.99),
             self::PPSRSearch => Money::make(9.99),
+            self::CompanyBeneficialOwnership => Money::make(999.99),
         };
     }
 }

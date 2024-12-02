@@ -6,6 +6,7 @@ namespace App\Equifax\Data\Responses;
 
 use App\Equifax\Data\EquifaxResponseData;
 use App\Equifax\Enums\ScoreSeekerError;
+use App\Equifax\Exceptions\BeneficialOwnerException;
 use App\Equifax\Exceptions\EquifaxClientException;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Http\Response;
@@ -42,6 +43,11 @@ class FailedEquifaxData extends EquifaxResponseData
                 EquifaxClientException::notFound($result, Response::HTTP_NOT_FOUND, $equifax->response)->getMessage(),
                 Response::HTTP_NOT_FOUND,
             ],
+            Arr::exists($result['soapenv:Fault']['soapenv:Detail'] ?? [], 'l7:policyResult') => [
+                ScoreSeekerError::Unauthorized,
+                BeneficialOwnerException::unauthorized($result, Response::HTTP_UNAUTHORIZED, $equifax->response)->getMessage(),
+                Response::HTTP_UNAUTHORIZED,
+            ],
             Arr::exists($result, 'soapenv:Fault') => [
                 ScoreSeekerError::InvalidRequest,
                 EquifaxClientException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
@@ -55,6 +61,11 @@ class FailedEquifaxData extends EquifaxResponseData
             Arr::exists($result['vs:response']['vs:product-data'] ?? [], 'vs:file-ban-report') => [
                 ScoreSeekerError::BannedFile,
                 EquifaxClientException::bannedFile($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
+                Response::HTTP_BAD_REQUEST,
+            ],
+            Arr::exists($result['cbo:response'] ?? [], 'cbo:error') => [
+                ScoreSeekerError::InvalidRequest,
+                BeneficialOwnerException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
                 Response::HTTP_BAD_REQUEST,
             ],
             default => [

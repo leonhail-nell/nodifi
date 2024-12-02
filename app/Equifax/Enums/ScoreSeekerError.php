@@ -13,4 +13,6 @@ enum ScoreSeekerError: string
     case UnsupportedScorecard = 'Unsupported Scorecard';
 
     case BannedFile = 'Banned File';
+
+    case Unauthorized = 'Unauthorized Request';
 }
