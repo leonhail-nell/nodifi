@@ -134,7 +134,6 @@ jobs:
           yarn generate
           yarn workspace nodifi-ui build
           yarn workspace nodifi-ui build-federation
-          yarn workspace nodifi-ui build-storybook
           yarn workspace nodifi-ui build-files
           yarn workspace nodifi-inertia widget:build
           yarn workspace nodifi-inertia build
@@ -145,6 +144,7 @@ jobs:
           VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}
           VITE_DATADOG_PROXY_URL: ${{ vars.DATADOG_PROXY_URL }}
           NODE_OPTIONS: "--max-old-space-size=6096"
+          NODE_ENV: "development"
       - run: |
           npx datadog-ci sourcemaps upload ./public/build --service=inertia-frontend --release-version=${{ needs.generate-release-name.outputs.release }} --minified-path-prefix=/build/
         env:

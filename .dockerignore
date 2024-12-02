@@ -16,6 +16,8 @@ public/nodifi-modules
 public/storybook
 public/widget
 public/build
+public/**/*.js.map
+public/**/*.css.map
 storage/oauth-private.key
 storage/oauth-public.key
 resources/apps/nodifi-inertia/routes.json

@@ -9,7 +9,7 @@ export default defineConfig({
   envDir: '../../../',
   build: {
     outDir: '../../../public/widget',
-    sourcemap: true,
+    sourcemap: process.env.NODE_ENV === 'development',
     emptyOutDir: true,
     copyPublicDir: false,
     assetsInlineLimit: 12288, // 12KB

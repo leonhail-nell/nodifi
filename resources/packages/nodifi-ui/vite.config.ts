@@ -20,7 +20,7 @@ export default defineConfig({
     target: 'esnext',
     outDir: 'build',
     emptyOutDir: false,
-    sourcemap: true,
+    sourcemap: process.env.NODE_ENV === 'development',
     lib: {
       entry: 'src/index.ts',
       formats: ['es'],

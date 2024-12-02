@@ -45,7 +45,6 @@ RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
     yarn pdf && \
     yarn workspace nodifi-ui build && \
     yarn workspace nodifi-ui build-federation && \
-    yarn workspace nodifi-ui build-storybook && \
     yarn workspace nodifi-ui build-files && \
     yarn workspace nodifi-inertia widget:build && \
     yarn workspace nodifi-inertia build && \
@@ -102,4 +101,3 @@ COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-
 COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-ui/modules /var/www/html/public/nodifi-modules
 COPY --chown=www-data:www-data --from=node_build /app/public/build /var/www/html/public/build
 COPY --chown=www-data:www-data --from=node_build /app/public/widget /var/www/html/public/widget
-COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-ui/storybook-static /var/www/html/public/storybook

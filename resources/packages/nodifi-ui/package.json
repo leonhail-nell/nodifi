@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "vite build",
     "build-federation": "vite build --config=vite.federation.config.ts",
-    "build-files": "cp -r ./modules/ ../../../public/nodifi-modules && cp -r ./storybook-static/ ../../../public/storybook",
+    "build-files": "cp -r ./modules/ ../../../public/nodifi-modules",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",

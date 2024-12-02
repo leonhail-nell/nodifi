@@ -39,7 +39,7 @@ export default defineConfig(({ mode }) => {
     ],
     build: {
       target: 'esnext',
-      sourcemap: true,
+      sourcemap: env.NODE_ENV === 'development',
       outDir: '../../../public/build',
       rollupOptions: {
         input: resolve(__dirname, 'src/app.ts'),

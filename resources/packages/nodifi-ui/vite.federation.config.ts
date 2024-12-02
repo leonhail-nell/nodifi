@@ -31,7 +31,7 @@ export default defineConfig({
     },
     target: 'esnext',
     outDir: 'modules',
-    sourcemap: true,
+    sourcemap: process.env.NODE_ENV === 'development',
     emptyOutDir: true,
   },
   resolve: {
