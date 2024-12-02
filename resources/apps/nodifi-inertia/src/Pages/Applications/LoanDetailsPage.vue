@@ -163,7 +163,7 @@ const LoanAmount = computed(() => ({
     <ReactWrapper
       :component="IndividualDetails"
       :class="{
-        'mb-6 min-h-[26px]': !!application.applicationType
+        'mb-6 table min-h-10': !!application.applicationType
           ? EnablementIndividualApplicationType.includes(application.applicationType)
           : false,
       }"
@@ -171,7 +171,7 @@ const LoanAmount = computed(() => ({
       :full-page="false"
       :data="{
         application: application.guid,
-        applicationType: application.applicationType,
+        applicantType: application.applicantType,
       }"
     />
 

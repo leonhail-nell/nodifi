@@ -55,7 +55,7 @@ function securityDescription(data: App.Data.Applications.PurchaseData) {
     <ReactWrapper
       :component="IndividualDetails"
       :class="{
-        'mb-6 min-h-[26px]': !!application.applicationType
+        'mb-6 table min-h-10': !!application.applicationType
           ? EnablementIndividualApplicationType.includes(application.applicationType)
           : false,
       }"
@@ -63,7 +63,7 @@ function securityDescription(data: App.Data.Applications.PurchaseData) {
       :full-page="false"
       :data="{
         application: application.guid,
-        applicationType: application.applicationType,
+        applicantType: application.applicantType,
       }"
     />
 
