@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Models\Application\Application as ApplicationModel;
-use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
