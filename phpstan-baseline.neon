@@ -1326,11 +1326,6 @@ parameters:
 			path: app/ApplicationForms/Enquiry/Data/Responses/KeyContactData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$current_address\\.$#"
-			count: 1
-			path: app/ApplicationForms/Enquiry/Data/Responses/PersonalDetailsData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/Enquiry/Data/Responses/PersonalDetailsData.php
@@ -3491,11 +3486,6 @@ parameters:
 			path: app/Data/CreditPapers/TextData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$current_address\\.$#"
-			count: 1
-			path: app/Data/Document/CustomerData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 2
 			path: app/Data/Employer.php
@@ -3914,11 +3904,6 @@ parameters:
 			message: "#^Parameter \\$application of class App\\\\Documents\\\\PrivacyDisclosure constructor expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Business\\|App\\\\Models\\\\Application\\\\Person\\:\\:\\$current_address\\.$#"
-			count: 1
-			path: app/Documents/BrokerageAndOriginationFeeInvoice.php
 
 		-
 			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"

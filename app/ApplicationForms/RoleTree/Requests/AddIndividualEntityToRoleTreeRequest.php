@@ -32,4 +32,14 @@ class AddIndividualEntityToRoleTreeRequest extends FormRequest
             ],
         ];
     }
+
+    public function hasAddress(): bool
+    {
+        return $this->filled('personalDetails.address.streetNumber')
+            || $this->filled('personalDetails.address.streetName')
+            || $this->filled('personalDetails.address.streetType')
+            || $this->filled('personalDetails.address.suburb')
+            || $this->filled('personalDetails.address.postcode')
+            || $this->filled('personalDetails.address.state');
+    }
 }

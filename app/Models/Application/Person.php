@@ -49,6 +49,7 @@ use Illuminate\Support\Str;
  * @property-read string $name
  * @property-read \Carbon\CarbonInterval $total_employment_history
  * @property-read \Carbon\CarbonInterval $total_occupancy_duration
+ * @property-read \App\Models\Application\Address|null $current_address
  * @property-read \App\Models\Application\Employment|null $current_employment
  * @property-read \Illuminate\Support\Collection<\App\Models\Application\Income> $secondary_incomes
  * @property-read \App\Nodifi\Money\Money $total_monthly_income

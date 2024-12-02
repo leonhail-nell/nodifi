@@ -43,19 +43,21 @@ abstract class RoleTreeController
             $person
         );
 
-        $occupancy = $this->saveOccupancy->__invoke(
-            occupancy: $person->occupancies->first->isCurrent(),
-            application: $application,
-            person: $person,
-            occupancyData: UpdateOccupancyData::defaultOptional([
-                'occupancy_situation' => OccupancySituation::current(),
-            ])
-        );
+        if (filled($person->current_address) || $request->hasAddress()) {
+            $occupancy = $this->saveOccupancy->__invoke(
+                occupancy: $person->occupancies->first->isCurrent(),
+                application: $application,
+                person: $person,
+                occupancyData: UpdateOccupancyData::defaultOptional([
+                    'occupancy_situation' => OccupancySituation::current(),
+                ])
+            );
 
-        $this->saveAddressForOccupancy->__invoke(
-            $occupancy,
-            UpdateAddressData::from($request),
-        );
+            $this->saveAddressForOccupancy->__invoke(
+                $occupancy,
+                UpdateAddressData::from($request),
+            );
+        }
 
         return $person;
     }

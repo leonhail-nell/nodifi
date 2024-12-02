@@ -72,6 +72,11 @@ describe(AddPersonToRoleTreeController::class, function () {
                 'partKindId' => Kinds\Part::director(),
                 'personalDetails' => [
                     'firstName' => 'Happy',
+                    'address' => [
+                        'streetNumber' => '123',
+                        'streetName' => 'Fake',
+                        'streetType' => 'Street',
+                    ],
                 ],
             ],
             headers: $this->authenticateAsActor()
@@ -86,7 +91,9 @@ describe(AddPersonToRoleTreeController::class, function () {
         expect($applicant->childParts[0]->child)
             ->kind_type->toBe(Kinds\Person::individual())
             ->first_name->toBe('Happy')
-            ->last_name->toBeNull;
+            ->last_name->toBeNull
+            ->current_occupancy->isCurrent()->toBeTrue()
+            ->current_occupancy->address->fullAddress()->toBe('123 Fake Street');
     });
 
     it('adds an existing person to the role tree', function () {
@@ -227,5 +234,38 @@ describe(AddPersonToRoleTreeController::class, function () {
             ->id->toBe($occupancy->id)
             ->address->id->toBe($address->id)
             ->address->street_name->toBe('Super Duper');
+    });
+
+    it('does not create an address if one is not provided', function () {
+        $applicantPart = AddApplicationPart::make($this->application)
+            ->add($applicant = Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::applicant())
+            ->save();
+
+        postJson(
+            uri: route('api.v2.applications.forms.role-tree.nodes.store-person', [
+                'application' => $this->application->guid,
+                'part' => $applicantPart->id,
+            ]),
+            data: [
+                'selectExisting' => false,
+                'kindId' => Kinds\Person::individual(),
+                'partKindId' => Kinds\Part::director(),
+                'personalDetails' => [
+                    'firstName' => 'Happy',
+                    'address' => [
+                        'streetNumber' => '',
+                        'streetName' => '',
+                        'streetType' => '',
+                    ],
+                ],
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated();
+
+        $person = $applicant->childParts->first()->child;
+        expect($person->occupancies)->toBeEmpty();
     });
 });
