@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\MyCRM\RequestHeader;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Models\Application\Group;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanProduct;
@@ -10,6 +12,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Enum\ReferralType as EnumReferralType;
 use App\Nodifi\Lixi\Enum\SupportedTransactionType;
 use App\Rules\ValidLixiPackage;
+use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -112,5 +115,32 @@ class LixiTransactionRequest extends FormRequest
             'loans.type.in' => 'Supported loan types are: '.implode(', ', LoanType::toArray()),
             'loans.product.in' => 'Supported loan products are: '.implode(', ', LoanProduct::toArray()),
         ];
+    }
+
+    protected function prepareForValidation()
+    {
+        if (filled($userId = $this->header(RequestHeader::MyCrmUserIdentifier->value))) {
+            $this->merge([
+                'users' => [
+                    'id' => User::active()->where('mycrm_id', $userId)->value('id'),
+                ],
+            ]);
+        }
+
+        if (filled($groupId = $this->header(RequestHeader::MyCrmOrgIdentifier->value))) {
+            $this->merge([
+                'groups' => [
+                    'id' => Group::where('mycrm_id', $groupId)->value('id'),
+                ],
+            ]);
+        }
+
+        if (filled($applicationType = $this->header(RequestHeader::NodifiApplicationType->value))) {
+            $this->merge([
+                'loans' => [
+                    'application_type' => $applicationType,
+                ],
+            ]);
+        }
     }
 }

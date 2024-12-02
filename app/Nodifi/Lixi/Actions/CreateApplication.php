@@ -20,6 +20,7 @@ class CreateApplication extends LixiAction
             $application->target = $this->applicationTarget();
             $application->hybrid_tnf = $this->notHybridTnf();
             $application->tnf = $this->isTickNFlick();
+            $application->type = $this->request->input('loans.application_type');
 
             if ($referralHub = $this->getReferralHub()) {
                 throw_if(

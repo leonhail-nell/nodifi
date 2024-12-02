@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\MyCRM\RequestHeader;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Events\Lead\Created;
 use App\Events\Services\TriggeredService;
@@ -29,6 +30,8 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseCount;
+use function Pest\Laravel\assertDatabaseEmpty;
+use function Pest\Laravel\assertDatabaseHas;
 
 uses(
     TenantedTestCase::class,
@@ -1110,6 +1113,156 @@ it('allows valid referral types', function (ReferralHubLoanType $type) {
     'Novated Lease' => [ReferralHubLoanType::NovatedLease],
     'Personal Loan' => [ReferralHubLoanType::PersonalLoan],
 ]);
+
+it('supports passing mycrm user id via header', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+        'mycrm_id' => 91827,
+    ]);
+
+    $group = $user->groups()->create([
+        'name' => 'MyCrm Test Group',
+        'can_own_applications' => true,
+    ]);
+
+    $this->postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'groups' => [
+                'id' => $group->id,
+            ],
+        ],
+        headers: [
+            RequestHeader::MyCrmUserIdentifier->value => $user->mycrm_id,
+        ])->assertCreated();
+
+    assertDatabaseHas(Application::class, [
+        'owner_user_id' => $user->id,
+        'group_id' => $group->id,
+    ]);
+});
+
+it('handles invalid mycrm user id passed via header', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+        'mycrm_id' => 91827,
+    ]);
+
+    $group = $user->groups()->create([
+        'name' => 'MyCrm Test Group',
+        'can_own_applications' => true,
+    ]);
+
+    $this->postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'groups' => [
+                'id' => $group->id,
+            ],
+        ],
+        headers: [
+            RequestHeader::MyCrmUserIdentifier->value => 123,
+        ])->assertJsonValidationErrors('users.id');
+
+    assertDatabaseEmpty(Application::class);
+});
+
+it('supports passing mycrm org id via header', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]);
+
+    $group = $user->groups()->create([
+        'name' => 'MyCrm Test Group',
+        'can_own_applications' => true,
+        'mycrm_id' => 74892,
+    ]);
+
+    $this->postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'users' => [
+                'id' => $user->id,
+            ],
+        ],
+        headers: [
+            RequestHeader::MyCrmOrgIdentifier->value => $group->mycrm_id,
+        ])->assertCreated();
+
+    assertDatabaseHas(Application::class, [
+        'owner_user_id' => $user->id,
+        'group_id' => $group->id,
+    ]);
+});
+
+it('handles invalid mycrm group id passed via header', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]);
+
+    $user->groups()->create([
+        'name' => 'MyCrm Test Group',
+        'can_own_applications' => true,
+        'mycrm_id' => 23820,
+    ]);
+
+    $this->postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'users' => [
+                'id' => $user->id,
+            ],
+        ],
+        headers: [
+            RequestHeader::MyCrmOrgIdentifier->value => 123,
+        ])->assertJsonValidationErrors('groups.id');
+
+    assertDatabaseEmpty(Application::class);
+});
+
+it('supports passing application type via header', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+        'mycrm_id' => 32208,
+    ]);
+
+    $group = $user->groups()->create([
+        'name' => 'MyCrm Test Group',
+        'can_own_applications' => true,
+        'mycrm_id' => 23820,
+    ]);
+
+    $this->postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+        ],
+        headers: [
+            RequestHeader::MyCrmOrgIdentifier->value => $group->mycrm_id,
+            RequestHeader::MyCrmUserIdentifier->value => $user->mycrm_id,
+            RequestHeader::NodifiApplicationType->value => ApplicationType::commercialCompany()->value,
+        ])->assertCreated();
+
+    assertDatabaseHas(Application::class, [
+        'owner_user_id' => $user->id,
+        'group_id' => $group->id,
+        'type' => ApplicationType::commercialCompany()->value,
+    ]);
+});
 
 dataset('missingPersonApplicantLeadDetailsProvider', function () {
     yield 'No person applicant' => [
