@@ -2,6 +2,7 @@ export * from './AdditionalPackageRow.component';
 export * from './BaseSalaryWageDetailsRow.component';
 export * from './BusinessDetailsRow.component';
 export * from './BusinessIncomeSituationRow.component';
+export * from './ContactInformationRow.component';
 export * from './IncomeAmountAndPeriodRow.component';
 export * from './IncomeSituationRow.component';
 export * from './IncomeTableDetails.component';

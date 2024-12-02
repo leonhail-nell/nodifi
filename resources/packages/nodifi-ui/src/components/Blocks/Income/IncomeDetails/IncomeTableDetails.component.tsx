@@ -3,6 +3,7 @@ import {
   BaseSalaryWageDetailsRow,
   BusinessDetailsRow,
   BusinessIncomeSituationRow,
+  ContactInformationRow,
   IncomeAmountAndPeriodRow,
   IncomeSituationRow,
   OnProbationRow,
@@ -113,13 +114,20 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment, NodifiEnumKindsIncome.SelfEmployed], kind) &&
         situation === NodifiEnumValuesIncomeSituation.Current && (
-          <BaseSalaryWageDetailsRow
-            kind={kind}
-            netStandardPay={row.monthlyAmount?.currency}
-            incomePeriod={row.period}
-            grossAnnualIncome={row.grossAnnualIncome?.currency}
-            netMonthlyAmount={row.monthlyAmount?.currency}
-          />
+          <>
+            <ContactInformationRow
+              contactName={row?.contactPersonName}
+              contactMobile={row?.contactPersonMobile}
+              contactLandline={row?.contactPersonLandline}
+            />
+            <BaseSalaryWageDetailsRow
+              kind={kind}
+              netStandardPay={row.monthlyAmount?.currency}
+              incomePeriod={row.period}
+              grossAnnualIncome={row.grossAnnualIncome?.currency}
+              netMonthlyAmount={row.monthlyAmount?.currency}
+            />
+          </>
         )}
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) &&
