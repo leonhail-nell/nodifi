@@ -1,7 +1,7 @@
 import { PageLoader } from '@/components';
 import { useEntitiesLayoutRoute, useRoleTree } from '@/hooks';
 import { NodifiEnumKindsPart } from '@/types/enums';
-import { Autocomplete, Box, ListItem, Stack, TextField } from '@mui/material';
+import { Autocomplete, ListItem, Stack, TextField } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { Outlet, useNavigate, useParams } from 'react-router-dom';
 
@@ -26,7 +26,7 @@ export const EntitiesLayout = () => {
   }
 
   return (
-    <Stack height={'100%'}>
+    <>
       {hasMultipleStructures && (
         <Stack mt={4} direction="row" justifyContent="flex-end">
           <Autocomplete
@@ -47,18 +47,8 @@ export const EntitiesLayout = () => {
           />
         </Stack>
       )}
-      <Box
-        sx={{
-          padding: 0,
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}
-      >
-        <Outlet context={[setSelected, roleTree]} />
-      </Box>
-    </Stack>
+
+      <Outlet context={[setSelected, roleTree]} />
+    </>
   );
 };

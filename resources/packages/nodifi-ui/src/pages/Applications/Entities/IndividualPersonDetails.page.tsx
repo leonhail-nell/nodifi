@@ -92,7 +92,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
               />
             </Stack>
 
-            <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'hidden' }}>
+            <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'auto' }}>
               <Stack spacing={2} ref={(el) => (refs['details'] = el)}>
                 <SectionHeader title={'Details'} onEdit={handleDetailsEdit} />
 
