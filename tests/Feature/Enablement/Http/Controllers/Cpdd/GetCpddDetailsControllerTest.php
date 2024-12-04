@@ -10,6 +10,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Lender;
+use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -161,6 +162,36 @@ describe(GetCpddDetailsController::class, function () {
             'application_id' => $application->id,
             'status' => CreditProposalDisclosureStatus::Current->name,
         ]);
+        assertDatabaseCount('credit_proposal_disclosures', 1);
+    });
+
+    it('should not default paying referral fees and target market when created', function () {
+        $actor = $this->resolveActor('user');
+
+        $actor->userSetting()->update([
+            'bid' => 0,
+        ]);
+
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::No,
+            ])
+            ->consumerIndividual()
+            ->owned($this->resolveActor('user'))
+            ->create();
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.cpdd.index', [
+            'application' => $application->guid,
+        ]))
+            ->ray()
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->meetsTargetMarket->toBeNull()
+                ->payingReferralFees->toBeNull()
+            );
+
         assertDatabaseCount('credit_proposal_disclosures', 1);
     });
 });

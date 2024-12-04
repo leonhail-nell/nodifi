@@ -11,6 +11,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
 use App\Models\Application\Lender;
+use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -190,5 +191,32 @@ describe(GetBidDetailsController::class, function () {
             'bid_id' => $bid->id,
         ]);
         assertDatabaseCount('bids', 1);
+    });
+
+    it('should not default paying referral fees and target market when created', function () {
+        $actor = $this->resolveActor('user');
+
+        $actor->userSetting()->update([
+            'bid' => 1,
+        ]);
+
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::No,
+            ])
+            ->consumerIndividual()
+            ->owned($this->resolveActor('user'))
+            ->create();
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.bid.index', [
+            'application' => $application->guid,
+        ]))
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->meetsTargetMarket->toBeNull()
+                ->payingReferralFees->toBeNull()
+            );
     });
 });

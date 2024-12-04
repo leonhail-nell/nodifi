@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Enums\AuState;
 use App\Models\Application\Group;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Resource;
@@ -98,6 +99,10 @@ class User extends Resource
 
             Text::make('Last name', 'last_name')
                 ->sortable(),
+
+            Select::make('State')
+                ->filterable()
+                ->options(array_flip(AuState::options())),
 
             Text::make('Phone', 'phone')->onlyOnForms(),
 

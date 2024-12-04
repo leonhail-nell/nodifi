@@ -1,4 +1,5 @@
 import { KeyValue, LayoutGrid } from '@/components';
+import { formatPhoneWithPattern } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 
 export type ContactInformationRowProps = {
@@ -14,8 +15,8 @@ export const ContactInformationRow = ({ contactName, contactMobile, contactLandl
 
       <LayoutGrid columnSpacing={2} rowSpacing={1} breakPoints={{ sm: 4, md: 2 }}>
         <KeyValue keyText={'Name'} valueText={contactName} />
-        <KeyValue keyText={'Landline'} valueText={contactLandline} />
-        <KeyValue keyText={'Direct Mobile'} valueText={contactMobile} />
+        <KeyValue keyText={'Landline'} valueText={formatPhoneWithPattern(contactLandline)} />
+        <KeyValue keyText={'Direct Mobile'} valueText={formatPhoneWithPattern(contactMobile)} />
       </LayoutGrid>
     </Stack>
   );

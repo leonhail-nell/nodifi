@@ -42,7 +42,7 @@ export const EditBidDocument = () => {
       meetsTargetMarketDetermination: undefined,
       whyCustomerDoesNotMeetTargetMarket: '',
       secondaryLenderReason: '',
-      payingReferralFees: false,
+      payingReferralFees: undefined,
       referralPartnerName: '',
       referralFeeMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
       referralFeeEstimate: '',

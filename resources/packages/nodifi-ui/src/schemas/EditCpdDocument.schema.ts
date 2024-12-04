@@ -23,6 +23,22 @@ export const editCpdDocumentSchema = z
       });
     }
 
+    if (data.meetsTargetMarketDetermination === null) {
+      ctx.addIssue({
+        code: 'custom',
+        message: t('string.required', { ns: 'fields' }),
+        path: ['meetsTargetMarketDetermination'],
+      });
+    }
+
+    if (data.payingReferralFees === null) {
+      ctx.addIssue({
+        code: 'custom',
+        message: t('string.required', { ns: 'fields' }),
+        path: ['payingReferralFees'],
+      });
+    }
+
     if (data.hasChangingCircumstances && !data.changingCircumstancesDetails) {
       ctx.addIssue({
         code: 'custom',

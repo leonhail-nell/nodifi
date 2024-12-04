@@ -34,9 +34,9 @@ export const EditCpdDocument = () => {
     resolver: zodResolver(editCpdDocumentSchema),
     defaultValues: {
       recommendationReason: '',
-      meetsTargetMarketDetermination: false,
+      meetsTargetMarketDetermination: undefined,
       whyCustomerDoesNotMeetTargetMarket: '',
-      payingReferralFees: false,
+      payingReferralFees: undefined,
       referralPartnerName: '',
       referralFeeMethod: EnumsReferralHubsReferralHubFeeType.FlatFee,
       referralFeeEstimate: '',

@@ -1,6 +1,6 @@
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 import { NodifiEnumKindsIncome } from '@/types/enums';
-import { itemExists } from '@/utils';
+import { formatAbn, itemExists } from '@/utils';
 
 type BusinessDetailsRowProps = {
   kind: string;
@@ -23,7 +23,7 @@ export const BusinessDetailsRow = ({ kind, businessName, employerName, abn, addr
       </LayoutGridItem>
 
       <LayoutGridItem breakPoints={{ sm: 2, md: 2 }}>
-        <KeyValue keyText={'ABN'} valueText={abn} />
+        <KeyValue keyText={'ABN'} valueText={formatAbn(abn ?? '')} />
       </LayoutGridItem>
 
       <LayoutGridItem breakPoints={{ sm: 7, md: 6 }}>
