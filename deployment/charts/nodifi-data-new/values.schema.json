@@ -93,6 +93,22 @@
                   "enum": ["DENY", "SAMEORIGIN"]
                 }
               }
+            },
+            "hsts": {
+              "description": "Strict Transport Security (HSTS) header control",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "description": "Turn this header on or off",
+                  "type": "boolean",
+                  "default": false
+                },
+                "maxAge": {
+                  "description": "How long the browser should enforce this policy",
+                  "type": "integer",
+                  "default": 0
+                }
+              }
             }
           }
         },

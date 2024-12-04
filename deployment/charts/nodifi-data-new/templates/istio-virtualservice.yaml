@@ -73,6 +73,21 @@ spec:
           set:
             'X-Frame-Options': '{{- .Values.nodifi.headers.xFrameOptions.directive }}'
     {{- end }}
+    {{- if .Values.nodifi.headers.hsts.enabled | default false}}
+    - name: {{ .Chart.Name }}-strict-transport-security
+      match:
+        - uri:
+            prefix: '/'
+      route:
+        - destination:
+            host: {{ .Chart.Name }}
+            port:
+              number: 80
+      headers:
+        response:
+          set:
+            'Strict-Transport-Security': 'max-age={{ .Values.nodifi.headers.hsts.maxAge }}; includeSubDomains;'
+    {{- end }}
     - name: {{ .Chart.Name }}
       route:
       - destination:

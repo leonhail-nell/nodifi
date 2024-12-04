@@ -39,6 +39,10 @@ nodifi:
       enabled: false
       directive: DENY
 
+    hsts:
+      enabled: false
+      maxAge: 0
+
   secrets:
     vault: 'Web - Development'
     items:
