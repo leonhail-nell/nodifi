@@ -1,4 +1,5 @@
 import { TextEditorActionButtons, useTextEditorFieldContext } from '@/components';
+import { typography } from '@/themes';
 import { Box, SxProps, Theme, styled } from '@mui/material';
 import { EditorContent } from '@tiptap/react';
 import { ForwardedRef, useCallback } from 'react';
@@ -43,9 +44,28 @@ const TextEditorContainer = styled(Box, {
       },
     },
   },
+  '.tiptap': {
+    p: {
+      margin: '14px 0',
+    },
+    ul: {
+      'padding-inline-start': '20px',
+      'list-style': 'revert',
+    },
+    ol: {
+      'padding-inline-start': '20px',
+      'list-style': 'revert',
+    },
+    h1: typography.h1,
+    h2: typography.h2,
+    h3: typography.h3,
+    h4: typography.h4,
+    h5: typography.h5,
+    h6: typography.h6,
+  },
 }));
 
-interface TextEditorFieldContentProps {
+export interface TextEditorFieldContentProps {
   innerRef: ForwardedRef<HTMLDivElement | null>;
   error?: boolean;
 }
