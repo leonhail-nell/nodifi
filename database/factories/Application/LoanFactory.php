@@ -572,4 +572,12 @@ class LoanFactory extends Factory
             'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
         ]);
     }
+
+    public function otherLender()
+    {
+        return $this->state([
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Other)->value('id'),
+            'other_lender_name' => 'Bank of High Charity',
+        ]);
+    }
 }

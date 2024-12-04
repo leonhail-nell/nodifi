@@ -1224,6 +1224,60 @@ it('correctly gets primary person in a consumer application', function () {
     expect($application->getPrimaryPerson())->id->toBe($person->id);
 });
 
+it('calculates the purchase deposit', function () {
+    $applicationWithPurchases = Application::factory()->create();
+    $applicationWithoutPurchases = Application::factory()->create();
+
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'cash_deposit' => 100.1,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'cash_deposit' => 200.2,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'cash_deposit' => 300.3,
+    ]));
+
+    expect($applicationWithPurchases->purchase_deposit->toFloat())->toBe(600.6);
+    expect($applicationWithoutPurchases->purchase_deposit->toFloat())->toBe(0.0);
+});
+
+it('calculates the purchase trade in amount', function () {
+    $applicationWithPurchases = Application::factory()->create();
+    $applicationWithoutPurchases = Application::factory()->create();
+
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'trade_in_amount' => 100.1,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'trade_in_amount' => 200.2,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'trade_in_amount' => 300.3,
+    ]));
+
+    expect($applicationWithPurchases->purchase_trade_in_amount->toFloat())->toBe(600.6);
+    expect($applicationWithoutPurchases->purchase_trade_in_amount->toFloat())->toBe(0.0);
+});
+
+it('calculates the purchase payout amount', function () {
+    $applicationWithPurchases = Application::factory()->create();
+    $applicationWithoutPurchases = Application::factory()->create();
+
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'payout_amount' => 100.1,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'payout_amount' => 200.2,
+    ]));
+    $applicationWithPurchases->purchases()->save(Purchase::factory()->create([
+        'payout_amount' => 300.3,
+    ]));
+
+    expect($applicationWithPurchases->purchase_payout_amount->toFloat())->toBe(600.6);
+    expect($applicationWithoutPurchases->purchase_payout_amount->toFloat())->toBe(0.0);
+});
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used

@@ -14,6 +14,8 @@ use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Observers\Application\LoanObserver;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Exception;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -30,6 +32,8 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $total_bank_fees
  * @property-read \App\Nodifi\Money\Money $total_financed_fees
  * @property-read \App\Nodifi\Money\Money $total_upfront_fees
+ * @property-read string $lender_name
+ * @property-read \Brick\Math\BigDecimal $brokerage_net_percentage
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
@@ -525,6 +529,36 @@ class Loan extends Model
                 $this->update([
                     'actual_total_amount_financed' => $actualNaf,
                 ]);
+            }
+        );
+    }
+
+    protected function lenderName(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => is_null($this->actualLender) || $this->actualLender->isOtherLender()
+                ? ($this->other_lender_name ?: '')
+                : ($this->actualLender->name ?: ''),
+        );
+    }
+
+    protected function brokerageNetPercentage(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                if (
+                    is_null($this->actual_required_loan_amount)
+                    || Money::make($this->actual_required_loan_amount)->isZero()
+                ) {
+                    return BigDecimal::zero()->toScale(2);
+                }
+
+                return Money::make($this->actual_broker_commission_inc_gst)
+                    ->toRational()
+                    ->dividedBy($this->actual_required_loan_amount)
+                    ->multipliedBy(100)
+                    ->getAmount()
+                    ->toScale(2, RoundingMode::HALF_UP);
             }
         );
     }

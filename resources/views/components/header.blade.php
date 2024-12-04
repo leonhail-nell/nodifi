@@ -1,0 +1,13 @@
+<!-- START header -->
+<div class="row">
+    <div class="col-6" style="height: 45px;">
+        @if ($logo)
+            <img class="width-auto" style="height: 45px;" src="{{ $logo }}" />
+        @endif
+    </div>
+
+    <div class="col-6">
+        <h1 class="text-right strong mb-0 mt-2 one-line">{{ $title }}</h1>
+    </div>
+</div>
+<!-- END header -->

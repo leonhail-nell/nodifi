@@ -55,6 +55,9 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $purchase_deposit_trade_in_amount
  * @property-read \App\Nodifi\Money\Money $purchase_payment_payout_amount
  * @property-read \App\Nodifi\Money\Money $purchase_price
+ * @property-read \App\Nodifi\Money\Money $purchase_deposit
+ * @property-read \App\Nodifi\Money\Money $purchase_trade_in_amount
+ * @property-read \App\Nodifi\Money\Money $purchase_payout_amount
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -1514,6 +1517,27 @@ class Application extends Model
     {
         return new Attribute(
             get: fn () => Money::make($this->purchases->sum->purchase_price ?: $this->loan?->sum_purchase_price)
+        );
+    }
+
+    protected function purchaseDeposit(): Attribute
+    {
+        return new Attribute(
+            get: fn () => Money::make($this->purchases->sum->cash_deposit)
+        );
+    }
+
+    protected function purchaseTradeInAmount(): Attribute
+    {
+        return new Attribute(
+            get: fn () => Money::make($this->purchases->sum->trade_in_amount)
+        );
+    }
+
+    protected function purchasePayoutAmount(): Attribute
+    {
+        return new Attribute(
+            get: fn () => Money::make($this->purchases->sum->payout_amount)
         );
     }
 

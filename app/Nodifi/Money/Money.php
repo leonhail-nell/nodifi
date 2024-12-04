@@ -190,4 +190,24 @@ class Money extends AbstractMoney implements HasOpenApiSchema
             default => new RuntimeException("Cannot normalise unsupported frequency `{$new}`.")
         });
     }
+
+    /**
+     * Adds GST to the value.
+     */
+    public function addGst(): Money
+    {
+        return $this->multipliedBy(1.1);
+    }
+
+    /**
+     * Removes GST from the value.
+     */
+    public function removeGst(): Money
+    {
+        return $this
+            ->toRational()
+            ->dividedBy(11)
+            ->multipliedBy(10)
+            ->toMoney();
+    }
 }

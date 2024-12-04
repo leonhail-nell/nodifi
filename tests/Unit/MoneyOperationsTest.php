@@ -226,4 +226,18 @@ describe('Money Operations', function () {
                 ->toBe(0.0);
         });
     });
+
+    it('can add and remove GST to a value', function () {
+        $value = Money::make(100);
+
+        expect($value->addGst()->toFloat())->toBe(110.0);
+        expect($value->removeGst()->toFloat())->toBe(90.91);
+    });
+
+    it('can add and remove GST from zero.', function () {
+        $zero = Money::make(0);
+
+        expect($zero->addGst()->toFloat())->toBe(0.0);
+        expect($zero->removeGst()->toFloat())->toBe(0.0);
+    });
 });

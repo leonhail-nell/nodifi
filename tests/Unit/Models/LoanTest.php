@@ -381,6 +381,48 @@ it('sets actual lender to selected lender quote algorithm when actual lender quo
     $this->assertTrue($loan->fresh()->actualLender->is(Lender::firstWhere('slug', 'test-lender')));
 });
 
+it('returns the actual lender name', function () {
+    $loan = Loan::factory()->capital()->create([
+        'other_lender_name' => 'foo',
+    ]);
+
+    expect($loan->lender_name)->toBe('Capital');
+});
+
+it('falls back to the other lender name if the lender is other', function () {
+    $loan = Loan::factory()->otherLender()->create([
+        'other_lender_name' => 'foo',
+    ]);
+
+    expect($loan->lender_name)->toBe('foo');
+});
+
+it('falls back to the other lender name if there is no actual lender', function () {
+    $loan = Loan::factory()->create([
+        'other_lender_name' => 'foo',
+    ]);
+
+    expect($loan->lender_name)->toBe('foo');
+});
+
+it('calculates the brokerage net percentage of the loan amount', function () {
+    $loan = Loan::factory()->create([
+        'actual_required_loan_amount' => 10000.0,
+        'actual_broker_commission_inc_gst' => 100.0,
+    ]);
+
+    expect($loan->brokerage_net_percentage->__toString())->toBe('1.00');
+});
+
+it('does not implode the universe when it divides by zero for the brokerage net percentage', function () {
+    $loan = Loan::factory()->create([
+        'actual_required_loan_amount' => 0.0,
+        'actual_broker_commission_inc_gst' => 100.0,
+    ]);
+
+    expect($loan->brokerage_net_percentage->__toString())->toBe('0.00');
+});
+
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];
 
