@@ -1,11 +1,12 @@
 import { BaseDialog, FieldWrapper } from '@/components';
-import { Modal } from '@/constants';
+import { HTTP_STATUS, Modal } from '@/constants';
 import { useGetPrivacyAndCreditGuideRecipients, useModal, useSendPrivacyAndCreditGuide } from '@/hooks';
+import { useValidatePrivacyAndCreditGuide } from '@/hooks/Applications/useValidatePrivacyAndCreditGuide';
 import { useNotifications } from '@/providers';
 import { formatPhoneWithPattern } from '@/utils';
-import { Alert, MenuItem, Select, Typography } from '@mui/material';
+import { Alert, CircularProgress, List, ListItem, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { startCase } from 'lodash';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 export const SendPrivacyPolicyAndCreditGuideDialog = ({
   application,
@@ -16,12 +17,20 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
 }) => {
   const [, close, isOpen] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
   const [selectedPerson, setSelectedPerson] = useState<string | null>(null);
-  const [hasError, setHasError] = useState<boolean>(false);
   const { data: recipients } = useGetPrivacyAndCreditGuideRecipients(application);
+  const {
+    error: validatePrivacyAndCreditGuideErrorData,
+    isError: validatePrivacyAndCreditGuideError,
+    isLoading: validatePrivacyAndCreditGuideIsLoading,
+    isFetching: validatePrivacyAndCreditGuideIsFetching,
+  } = useValidatePrivacyAndCreditGuide(application, selectedPerson);
   const { addNotification } = useNotifications();
 
-  const { mutate: sendPrivacyAndCreditGuide, isLoading: isSendingPrivacyAndCreditGuide } =
-    useSendPrivacyAndCreditGuide();
+  const {
+    mutate: sendPrivacyAndCreditGuide,
+    isLoading: isSendingPrivacyAndCreditGuide,
+    isError: sendPrivacyAndCreditGuideError,
+  } = useSendPrivacyAndCreditGuide();
 
   const handleSendPrivacyAndCreditGuide = useCallback(async () => {
     sendPrivacyAndCreditGuide(
@@ -41,7 +50,12 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
           close();
         },
         onError: () => {
-          setHasError(true);
+          addNotification({
+            title: isCommercial ? 'Failed to send privacy policy.' : 'Failed to send privacy policy and credit guide.',
+            severity: 'error',
+          });
+          setSelectedPerson(null);
+          close();
         },
       }
     );
@@ -76,9 +90,27 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
     []
   );
 
-  const isSendButtonDisabled = useCallback(() => {
-    return hasError || !selectedPerson || isSendingPrivacyAndCreditGuide;
-  }, [hasError, isSendingPrivacyAndCreditGuide, selectedPerson]);
+  const isSendButtonDisabled = useMemo(() => {
+    return (
+      validatePrivacyAndCreditGuideError ||
+      !selectedPerson ||
+      isSendingPrivacyAndCreditGuide ||
+      validatePrivacyAndCreditGuideIsLoading ||
+      validatePrivacyAndCreditGuideIsFetching
+    );
+  }, [
+    validatePrivacyAndCreditGuideError,
+    isSendingPrivacyAndCreditGuide,
+    selectedPerson,
+    validatePrivacyAndCreditGuideIsLoading,
+    validatePrivacyAndCreditGuideIsFetching,
+  ]);
+
+  const errors = useMemo(() => {
+    return Object.entries(validatePrivacyAndCreditGuideErrorData?.response?.data.errors || {}).map(([field]) =>
+      startCase(field)
+    );
+  }, [validatePrivacyAndCreditGuideErrorData?.response?.data.errors]);
 
   return (
     <BaseDialog
@@ -92,7 +124,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
         buttonProps: {
           variant: 'text',
           color: 'primary',
-          disabled: isSendButtonDisabled(),
+          disabled: isSendButtonDisabled,
           loading: isSendingPrivacyAndCreditGuide,
         },
       }}
@@ -115,7 +147,6 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
           <Select
             onChange={(e) => {
               setSelectedPerson(e.target.value);
-              setHasError(false);
             }}
             value={selectedPerson || ''}
           >
@@ -128,10 +159,58 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
         )}
       />
 
-      {hasError && (
+      {validatePrivacyAndCreditGuideIsFetching && (
+        <Alert
+          severity={'info'}
+          iconMapping={{
+            info: <CircularProgress size={16} />,
+          }}
+          sx={{
+            '& .MuiAlert-icon': {
+              'align-items': 'center',
+            },
+          }}
+        >
+          Validating data required for document
+        </Alert>
+      )}
+
+      {validatePrivacyAndCreditGuideError && (
+        <>
+          <Alert severity={'error'}>
+            <Stack spacing={1}>
+              <Typography variant={'body2'}>Failed to validate document.</Typography>
+
+              {validatePrivacyAndCreditGuideErrorData.status === HTTP_STATUS.UNPROCESSABLE_ENTITY &&
+              errors.length > 0 ? (
+                <Typography variant={'body2'} fontWeight={400}>
+                  The following data is missing, please contact your broker support manager for assistance.
+                </Typography>
+              ) : (
+                <Typography variant={'body2'} fontWeight={400}>
+                  Please contact your broker support manager for assistance.
+                </Typography>
+              )}
+            </Stack>
+
+            {validatePrivacyAndCreditGuideErrorData.status === HTTP_STATUS.UNPROCESSABLE_ENTITY &&
+              errors.length > 0 && (
+                <List dense>
+                  {errors.map((field) => (
+                    <ListItem key={field} sx={{ fontWeight: 400 }}>
+                      {field}
+                    </ListItem>
+                  ))}
+                </List>
+              )}
+          </Alert>
+        </>
+      )}
+
+      {sendPrivacyAndCreditGuideError && (
         <Alert severity={'error'}>
-          <Typography variant={'body2'}>
-            Error. {isCommercial ? 'Failed to send privacy policy.' : 'Failed to send privacy policy and credit guide.'}
+          <Typography variant={'body2'} fontWeight={400}>
+            Failed to send document.
           </Typography>
         </Alert>
       )}

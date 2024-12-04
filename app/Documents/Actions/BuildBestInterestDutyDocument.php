@@ -41,6 +41,15 @@ final readonly class BuildBestInterestDutyDocument
             ->map(fn (Person $person) => $person->first_name)
             ->join(' and ');
 
+        throw_unless(
+            filled($creditLicense->name) &&
+            filled($creditLicense->address) &&
+            filled($creditLicense->businessNumber) &&
+            filled($creditLicense->email) &&
+            filled($creditLicense->creditLicenseNumber),
+            new RuntimeException('Credit License data is incomplete')
+        );
+
         return new BestInterestDutyDocument(
             bidFilename: $bidFilename,
             yourBroker: new YourBroker(

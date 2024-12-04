@@ -358,6 +358,8 @@ Route::middleware([
                 Route::get('application-details', Enablement\GetApplicationDetailsController::class)->name('application-details');
                 Route::get('application-type', Enablement\GetApplicationTypeController::class)->name('application-type');
                 Route::get('privacy-recipients', Enablement\GetPrivacyPolicyRecipientsController::class)->name('privacy-recipients');
+                Route::get('privacy-credit-guide/{person:id}/validate', Enablement\ValidatePrivacyAndCreditGuideController::class)->name('privacy-credit-guide.validate');
+
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
                 Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');
                 Route::get('individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');

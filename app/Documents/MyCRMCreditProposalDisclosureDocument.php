@@ -49,11 +49,11 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
         return [
             'currentDate' => Date::now()->format('Y-m-d'),
 
-            'licenseeName' => $this->creditLicense->name,
-            'licenseeAbn' => $this->creditLicense->businessNumber,
-            'licenseeAcl' => $this->creditLicense->creditLicenseNumber,
-            'licenseePhone' => $this->creditLicense->phone,
-            'licenseeAddress' => $this->creditLicense->address,
+            'licenseeName' => $this->creditLicense->name ?? '',
+            'licenseeAbn' => $this->creditLicense->businessNumber ?? '',
+            'licenseeAcl' => $this->creditLicense->creditLicenseNumber ?? '',
+            'licenseePhone' => $this->creditLicense->phone ?? '',
+            'licenseeAddress' => $this->creditLicense->address ?? '',
 
             'partnerName' => $partner->name,
             'partnerCrn' => $this->creditLicense->orgCreditRepresentativeNumber ?: 'N/A',
