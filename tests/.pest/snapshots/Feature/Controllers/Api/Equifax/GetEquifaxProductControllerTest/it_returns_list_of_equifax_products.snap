@@ -51,8 +51,8 @@
         "title": "Company Beneficial Ownership",
         "description": "Identify individuals and people with a > 25% ownership in a company.",
         "price": {
-            "value": "999.99",
-            "currency": "$999.99"
+            "value": "42.00",
+            "currency": "$42.00"
         }
     }
 ]

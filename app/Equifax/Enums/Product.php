@@ -44,7 +44,7 @@ enum Product: string
             self::CompanyFileCurrent => Money::make(21.99),
             self::CompanyFileComprehensive => Money::make(33.99),
             self::PPSRSearch => Money::make(9.99),
-            self::CompanyBeneficialOwnership => Money::make(999.99),
+            self::CompanyBeneficialOwnership => Money::make(42.00),
         };
     }
 }

@@ -23,7 +23,8 @@ class BeneficialOwnerData extends EquifaxResponseData
 
         return new self(
             equifaxId: Arr::get($result, 'cbo:response.cbo:enquiry-id'),
-            companyName: Arr::get($result, 'cbo:response.cbo:company-file.cbo:australian-business-registry-summary.abr:legal-name'),
+            companyName: Arr::get($result, 'cbo:response.cbo:company-file.cbo:australian-business-registry-summary.abr:legal-name') ?:
+                Arr::get($result, 'cbo:response.cbo:company-file.cbo:asic-organisation-extract.asic:company-details.asic:organisation-name'),
         );
     }
 

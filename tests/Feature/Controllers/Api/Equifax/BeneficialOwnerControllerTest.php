@@ -49,7 +49,7 @@ it('dispatches the submit beneficial owner job', function () {
 
     expect($body = $response->json())
         ->id->not->toBeNull()
-        ->description->toBe('ACN: 000425865')
+        ->description->toBe('ACN: 000 425 865')
         ->reportType->toBe(ReportType::CompanyBeneficialOwnership->value)
         ->status->toBe(Status::Pending->value)
         ->success->toBeNull()
@@ -72,3 +72,26 @@ it('validates acn in the request', function () {
 
     Bus::assertNotDispatched(SubmitBeneficialOwner::class);
 });
+
+it('formats description correctly', function (
+    string $acn,
+    string $expected,
+) {
+    Bus::fake(SubmitBeneficialOwner::class);
+
+    $response = postJson(route('api.v2.equifax-reports.beneficial-owner'), [
+        'acn' => $acn,
+    ], $this->authenticateAs($this->user)
+    )->assertCreated();
+
+    expect($body = $response->json())
+        ->id->not->toBeNull()
+        ->description->toBe("ACN: {$expected}");
+
+    Bus::assertDispatched(function (SubmitBeneficialOwner $job) use ($body) {
+        return $job->report->id === $body['id'];
+    });
+})->with([
+    ['000425865', '000 425 865'],
+    ['000425 865', '000 425 865'],
+]);

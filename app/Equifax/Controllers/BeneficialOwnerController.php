@@ -16,6 +16,7 @@ use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
+use App\Values\Acn;
 use RuntimeException;
 
 class BeneficialOwnerController extends Controller
@@ -33,7 +34,7 @@ class BeneficialOwnerController extends Controller
             'report_type' => $report = ReportType::CompanyBeneficialOwnership,
             'price' => $report->toProduct()->price(),
             'form_request' => $request->validated(),
-            'description' => 'ACN: '.$request->input('acn'),
+            'description' => 'ACN: '.Acn::make($request->input('acn'))->toString(true),
         ]);
 
         if (blank($equifaxReport)) {
