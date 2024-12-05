@@ -87,5 +87,11 @@ return [
                 'fee_paid' => 550,
             ],
         ],
+        'commercial_asset_copilot' => [
+            [
+                'amount' => 50,
+                'maximum' => null,
+            ],
+        ],
     ],
 ];

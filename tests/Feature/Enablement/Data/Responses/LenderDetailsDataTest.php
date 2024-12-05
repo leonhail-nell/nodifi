@@ -6,10 +6,11 @@ use App\Data\LenderData;
 use App\Enablement\Data\Responses\LenderDetailsData;
 use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
-use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
+use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -19,15 +20,15 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)
     ->group('Enablement');
 
-it('returns lender details data correctly with the correct loan type', function (string $financeForBusinessPurpose, string $loanProduct, string $loanType) {
+it('returns lender details data correctly with the correct loan type for Consumer Asset', function () {
     $loan = Loan::factory()
         ->for(Application::factory())
         ->create([
             'actual_required_loan_amount' => 9000,
             'actual_monthly_payments' => 9000,
             'actual_lender_reference' => 'A-01234567',
-            'finance_for_business_purposes' => $financeForBusinessPurpose,
-            'loan_type' => $loanProduct,
+            'finance_for_business_purposes' => YesNo::No->value,
+            'loan_type' => LoanType::assetFinance()->value,
             'personal_loan_reason' => PersonalLoanReason::repairs()->value,
             'actual_term_months' => LoanTerm::TERM_48_MONTHS->value,
             'actual_balloon' => 1000,
@@ -51,8 +52,8 @@ it('returns lender details data correctly with the correct loan type', function 
         ->totalAmountFinanced->toDecimal()->toBe('9200.00')
         ->monthlyRepayment->toDecimal()->toBe('9000.00')
         ->loanReference->toBe('A-01234567')
-        ->loanType->value->toBe($loanType)
-        ->loanProduct->value->toBe($loanProduct)
+        ->loanType->value->toBe(AppLoanType::consumerAsset()->value)
+        ->loanProduct->value->toBe(LoanType::assetFinance()->value)
         ->loanTerm->toBe(LoanTerm::TERM_48_MONTHS)
         ->loanRate->toBe(500.0)
         ->baseRate->toBe(500.0)
@@ -61,13 +62,139 @@ it('returns lender details data correctly with the correct loan type', function 
         ->paymentTerms->toBe($loan->isSecured() ? PaymentTerm::inArrears() : null)
         ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
         ->totalCommission->toDecimal()->toBe('1100.00');
-})->with([
-    'Novated Lease' => ['No', 'Novated Lease', ReferralHubLoanType::NovatedLease->value],
-    'Consumer Asset' => ['No', 'Asset Finance', ReferralHubLoanType::ConsumerAsset->value],
-    'Personal Loan' => ['No', 'Unsecured', ReferralHubLoanType::PersonalLoan->value],
-    'Commercial Asset' => ['Yes', 'Asset Finance', ReferralHubLoanType::CommercialAsset->value],
-    'Business Funding' => ['Yes', 'Unsecured', ReferralHubLoanType::BusinessFunding->value],
-]);
+});
+
+it('returns lender details data correctly with the correct loan type for Personal Loan', function () {
+    $loan = Loan::factory()
+        ->for(Application::factory())
+        ->create([
+            'actual_required_loan_amount' => 9000,
+            'actual_monthly_payments' => 9000,
+            'actual_lender_reference' => 'A-01234567',
+            'finance_for_business_purposes' => YesNo::No->value,
+            'loan_type' => LoanType::unsecured()->value,
+            'personal_loan_reason' => PersonalLoanReason::repairs()->value,
+            'actual_term_months' => LoanTerm::TERM_48_MONTHS->value,
+            'actual_balloon' => 1000,
+            'actual_customer_rate' => 500,
+            'actual_base_rate' => 500,
+            'actual_broker_commission_inc_gst' => 900,
+            'actual_payment_frequency' => Frequency::monthly()->value,
+            'actual_payment_terms' => PaymentTerm::inArrears()->value,
+            'actual_account_fee' => 1200,
+            'actual_broker_fee' => 200,
+        ]);
+
+    $loan->actualLender()->associate(
+        Lender::firstWhere('slug', LenderSlug::Westpac->value)
+    );
+
+    expect(LenderDetailsData::from($loan))
+        ->toBeInstanceOf(LenderDetailsData::class)
+        ->lender->toBeInstanceOf(LenderData::class)
+        ->requiredAmount->toDecimal()->toBe('9000.00')
+        ->totalAmountFinanced->toDecimal()->toBe('9200.00')
+        ->monthlyRepayment->toDecimal()->toBe('9000.00')
+        ->loanReference->toBe('A-01234567')
+        ->loanType->value->toBe(AppLoanType::personalLoan()->value)
+        ->loanProduct->value->toBe(LoanType::unsecured()->value)
+        ->loanTerm->toBe(LoanTerm::TERM_48_MONTHS)
+        ->loanRate->toBe(500.0)
+        ->baseRate->toBe(500.0)
+        ->brokerageIncGst->toDecimal()->toBe('900.00')
+        ->paymentFrequency->toBe(Frequency::monthly())
+        ->paymentTerms->toBe($loan->isSecured() ? PaymentTerm::inArrears() : null)
+        ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
+        ->totalCommission->toDecimal()->toBe('1100.00');
+});
+
+it('returns lender details data correctly with the correct loan type for Commercial Asset', function () {
+    $loan = Loan::factory()
+        ->for(Application::factory())
+        ->create([
+            'actual_required_loan_amount' => 9000,
+            'actual_monthly_payments' => 9000,
+            'actual_lender_reference' => 'A-01234567',
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'loan_type' => LoanType::assetFinance()->value,
+            'personal_loan_reason' => PersonalLoanReason::repairs()->value,
+            'actual_term_months' => LoanTerm::TERM_48_MONTHS->value,
+            'actual_balloon' => 1000,
+            'actual_customer_rate' => 500,
+            'actual_base_rate' => 500,
+            'actual_broker_commission_inc_gst' => 900,
+            'actual_payment_frequency' => Frequency::monthly()->value,
+            'actual_payment_terms' => PaymentTerm::inArrears()->value,
+            'actual_account_fee' => 1200,
+            'actual_broker_fee' => 200,
+        ]);
+
+    $loan->actualLender()->associate(
+        Lender::firstWhere('slug', LenderSlug::Westpac->value)
+    );
+
+    expect(LenderDetailsData::from($loan))
+        ->toBeInstanceOf(LenderDetailsData::class)
+        ->lender->toBeInstanceOf(LenderData::class)
+        ->requiredAmount->toDecimal()->toBe('9000.00')
+        ->totalAmountFinanced->toDecimal()->toBe('9200.00')
+        ->monthlyRepayment->toDecimal()->toBe('9000.00')
+        ->loanReference->toBe('A-01234567')
+        ->loanType->value->toBe(AppLoanType::commercialAsset()->value)
+        ->loanProduct->value->toBe(LoanType::assetFinance()->value)
+        ->loanTerm->toBe(LoanTerm::TERM_48_MONTHS)
+        ->loanRate->toBe(500.0)
+        ->baseRate->toBe(500.0)
+        ->brokerageIncGst->toDecimal()->toBe('900.00')
+        ->paymentFrequency->toBe(Frequency::monthly())
+        ->paymentTerms->toBe($loan->isSecured() ? PaymentTerm::inArrears() : null)
+        ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
+        ->totalCommission->toDecimal()->toBe('1100.00');
+});
+
+it('returns lender details data correctly with the correct loan type for Business Funding', function () {
+    $loan = Loan::factory()
+        ->for(Application::factory())
+        ->create([
+            'actual_required_loan_amount' => 9000,
+            'actual_monthly_payments' => 9000,
+            'actual_lender_reference' => 'A-01234567',
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'loan_type' => LoanType::unsecured()->value,
+            'personal_loan_reason' => PersonalLoanReason::repairs()->value,
+            'actual_term_months' => LoanTerm::TERM_48_MONTHS->value,
+            'actual_balloon' => 1000,
+            'actual_customer_rate' => 500,
+            'actual_base_rate' => 500,
+            'actual_broker_commission_inc_gst' => 900,
+            'actual_payment_frequency' => Frequency::monthly()->value,
+            'actual_payment_terms' => PaymentTerm::inArrears()->value,
+            'actual_account_fee' => 1200,
+            'actual_broker_fee' => 200,
+        ]);
+
+    $loan->actualLender()->associate(
+        Lender::firstWhere('slug', LenderSlug::Westpac->value)
+    );
+
+    expect(LenderDetailsData::from($loan))
+        ->toBeInstanceOf(LenderDetailsData::class)
+        ->lender->toBeInstanceOf(LenderData::class)
+        ->requiredAmount->toDecimal()->toBe('9000.00')
+        ->totalAmountFinanced->toDecimal()->toBe('9200.00')
+        ->monthlyRepayment->toDecimal()->toBe('9000.00')
+        ->loanReference->toBe('A-01234567')
+        ->loanType->value->toBe(AppLoanType::businessFunding()->value)
+        ->loanProduct->value->toBe(LoanType::unsecured()->value)
+        ->loanTerm->toBe(LoanTerm::TERM_48_MONTHS)
+        ->loanRate->toBe(500.0)
+        ->baseRate->toBe(500.0)
+        ->brokerageIncGst->toDecimal()->toBe('900.00')
+        ->paymentFrequency->toBe(Frequency::monthly())
+        ->paymentTerms->toBe($loan->isSecured() ? PaymentTerm::inArrears() : null)
+        ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
+        ->totalCommission->toDecimal()->toBe('1100.00');
+});
 
 it('returns lender details data correctly when for a personal loan', function () {
     $loan = Loan::factory()
@@ -102,7 +229,7 @@ it('returns lender details data correctly when for a personal loan', function ()
         ->monthlyRepayment->toDecimal()->toBe('9000.00')
         ->loanReference->toBe('A-01234567')
         ->personalLoanReason->toBe(PersonalLoanReason::repairs())
-        ->loanType->toBe(ReferralHubLoanType::PersonalLoan)
+        ->loanType->toBe(AppLoanType::personalLoan())
         ->loanProduct->toBe(LoanType::unsecured())
         ->loanTerm->toBe(LoanTerm::TERM_48_MONTHS)
         ->loanRate->toBe(500.0)

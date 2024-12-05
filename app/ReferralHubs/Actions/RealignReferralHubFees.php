@@ -17,13 +17,18 @@ class RealignReferralHubFees
          * @var \Illuminate\Support\Collection<array-key, \App\Enums\ReferralHubs\ReferralHubLoanType> $nonExistingFees
          */
         $nonExistingFees = $loanTypes?->diff($referralHub->fees->pluck('loan_type.value'))->map(ReferralHubLoanType::from(...)) ?: $referralHub->loan_types;
-
         $nonExistingFees->each(fn ($loanType) => $referralHub->fees()->create([
             'loan_type' => $loanType,
             'referral_hub_id' => $referralHub->id,
             'fee_type' => ReferralHubFeeType::FlatFee,
-            'flat_fees' => $loanType->getDefaultFlatFees(),
-            'percentage_fees' => null,
+            'flat_fees' => match ($loanType) {
+                ReferralHubLoanType::CommercialAssetCopilot => null,
+                default => $loanType->getDefaultFlatFees(),
+            },
+            'percentage_fees' => match ($loanType) {
+                ReferralHubLoanType::CommercialAssetCopilot => $loanType->getDefaultPercentageFees(),
+                default => null,
+            },
         ]));
 
         if (filled($loanTypes)) {

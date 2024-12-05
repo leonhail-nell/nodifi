@@ -6,9 +6,9 @@ namespace App\Enablement\Data\Responses;
 
 use App\Data\LenderData;
 use App\Enums\LoanTerm;
-use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Enums\YesNo;
 use App\Models\Application\Loan;
+use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -29,7 +29,7 @@ class LenderDetailsData extends Data
         public ?string $loanReference,
         public bool $financeForBusinessPurpose,
         public ?LoanType $loanProduct,
-        public ?ReferralHubLoanType $loanType,
+        public ?AppLoanType $loanType,
         public ?LoanTerm $loanTerm,
         public ?PersonalLoanReason $personalLoanReason,
         public ?Money $balloon,
@@ -54,7 +54,7 @@ class LenderDetailsData extends Data
             loanReference: $loan->actual_lender_reference,
             financeForBusinessPurpose: $isCommercial = YesNo::tryFromNull($loan->finance_for_business_purposes)?->toBoolean() ?: false,
             loanProduct: LoanType::tryFrom($loan->loan_type),
-            loanType: $loan->getReferralHubLoanType(),
+            loanType: $loan->getAppLoanType(),
             personalLoanReason: ! $isCommercial && $loan->isUnsecured()
                 ? PersonalLoanReason::tryFromNull($loan->personal_loan_reason)
                 : null,

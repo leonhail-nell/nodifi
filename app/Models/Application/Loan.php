@@ -3,11 +3,11 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
-use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Enums\YesNo;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
+use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -439,16 +439,15 @@ class Loan extends Model
             ->isNotEmpty();
     }
 
-    public function getReferralHubLoanType(): ReferralHubLoanType
+    public function getAppLoanType(): AppLoanType
     {
         $isForBusiness = YesNo::tryFrom($this->finance_for_business_purposes)?->toBoolean() ?: false;
 
         return match (true) {
-            $this->loan_type === LoanType::novatedLease()->value => ReferralHubLoanType::NovatedLease,
-            $this->isUnsecured() && $isForBusiness => ReferralHubLoanType::BusinessFunding,
-            $this->isUnsecured() && ! $isForBusiness => ReferralHubLoanType::PersonalLoan,
-            $isForBusiness => ReferralHubLoanType::CommercialAsset,
-            default => ReferralHubLoanType::ConsumerAsset,
+            $this->isUnsecured() && $isForBusiness => AppLoanType::businessFunding(),
+            $this->isUnsecured() && ! $isForBusiness => AppLoanType::personalLoan(),
+            $isForBusiness => AppLoanType::commercialAsset(),
+            default => AppLoanType::consumerAsset(),
         };
     }
 

@@ -7,6 +7,7 @@ namespace App\Enums\ReferralHubs;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
+use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\From;
 use ArchTech\Enums\Options;
@@ -33,11 +34,14 @@ enum ReferralHubLoanType: string
 
     case PersonalLoan = 'Personal Loan';
 
+    case CommercialAssetCopilot = 'Commercial Asset - Copilot';
+
     public function isFinanceForBusiness(): bool
     {
         return match ($this) {
             self::BusinessFunding => true,
             self::CommercialAsset => true,
+            self::CommercialAssetCopilot => true,
             default => false
         };
     }
@@ -46,6 +50,7 @@ enum ReferralHubLoanType: string
     {
         return match ($this) {
             self::CommercialAsset => LoanType::assetFinance(),
+            self::CommercialAssetCopilot => LoanType::assetFinance(),
             self::ConsumerAsset => LoanType::assetFinance(),
             self::NovatedLease => LoanType::novatedLease(),
             default => LoanType::unsecured()
@@ -83,6 +88,21 @@ enum ReferralHubLoanType: string
                 maximumNaf: Money::makeWhen($fee['maximum_naf']),
                 feePaid: Money::make($fee['fee_paid']),
             )),
+            default => collect(),
+        };
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\ReferralHubs\Data\ReferralFees\PercentageFeeData> $fees
+     */
+    public function getDefaultPercentageFees(): Collection
+    {
+        return match ($this) {
+            self::CommercialAssetCopilot => collect(config('referral-hubs.default_fees.commercial_asset_copilot', []))->map(fn (array $fee) => new PercentageFeeData(
+                amount: $fee['amount'],
+                maximum: Money::makeWhen($fee['maximum']),
+            )),
+            default => collect(),
         };
     }
 }

@@ -33,7 +33,7 @@ class ApplicationForBusinessSummary extends Component
             'lender' => $loan->lender_name ?? '-',
             'loanReference' => $loan->actual_lender_reference ?? '-',
             'financeForBusinessPurposes' => $loan->finance_for_business_purposes ?? '-',
-            'loanType' => $loan?->getReferralHubLoanType()->value ?? '-',
+            'loanType' => $loan?->getAppLoanType()->value ?? '-',
             'loanTerm' => LoanTerm::tryFromNull($loan?->actual_term_months)
                 ? LoanTerm::tryFromNull($loan?->actual_term_months)->value.' Months'
                 : '-',
