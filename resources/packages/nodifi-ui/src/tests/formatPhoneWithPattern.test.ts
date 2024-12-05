@@ -20,5 +20,8 @@ describe('formatPhoneWithPattern function', () => {
     expect(formatPhoneWithPattern('6111')).toBe('+611 1');
     expect(formatPhoneWithPattern('0123333234')).toBe('01 2333 3234');
     expect(formatPhoneWithPattern('61311223334')).toBe('+613 1122 3334');
+    expect(formatPhoneWithPattern('1300123123')).toBe('1300 123 123');
+    expect(formatPhoneWithPattern('1800123123')).toBe('1800 123 123');
+    expect(formatPhoneWithPattern('131112')).toBe('13 11 12');
   });
 });

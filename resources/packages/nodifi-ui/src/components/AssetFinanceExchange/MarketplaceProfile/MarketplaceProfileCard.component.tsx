@@ -1,5 +1,6 @@
 import { LayoutGrid, Logo, StyledCard } from '@/components';
 import { MarketplaceEditProfileSchemaType } from '@/schemas';
+import { formatPhoneWithPattern } from '@/utils';
 import { MailOutline, Phone } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
 
@@ -42,7 +43,7 @@ export const MarketplaceProfileCard = ({
           <Stack direction={'row'} spacing={2} alignItems={'center'}>
             <Phone fontSize={'small'} />
             <Typography variant={'small'} color={'text.primary'}>
-              {profile.contactPhone}
+              {formatPhoneWithPattern(profile.contactPhone)}
             </Typography>
           </Stack>
         )}

@@ -127,7 +127,7 @@ export const AddSecurity = () => {
   }, [addNotification, addSecurity, application, navigate, handleSubmit]);
 
   return (
-    <PageContainer size={parentKindId ? 'xl' : 'sm'}>
+    <PageContainer disableGutters={false} size={parentKindId ? 'xl' : 'sm'}>
       <PageHeader>
         <NavigationBack label="Securities" to={'../'} />
 
