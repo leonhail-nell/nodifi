@@ -20,5 +20,9 @@
         <x-applications.application-for-business-summary :application="$application" />
 
         <x-applications.lender-notes :application="$application" />
+
+        <div class="page-break"></div>
+
+        <x-applications.securities :application="$application" />
     </body>
 </html>

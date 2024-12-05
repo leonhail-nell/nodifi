@@ -198,6 +198,7 @@ jobs:
         run: |
           sudo systemctl start mysql.service
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.DB_DATABASE}}' -h 127.0.0.1
+          mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'set global max_connections = 1000;' -h 127.0.0.1
       - name: Test with phpunit
         env:
           APP_ENV: testing
