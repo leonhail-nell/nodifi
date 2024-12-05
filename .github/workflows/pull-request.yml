@@ -18,7 +18,7 @@ jobs:
       backend-files: ${{ steps.backend-files.outputs.any_changed }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Get Changed Frontend Files
@@ -36,7 +36,12 @@ jobs:
     needs: ["changed-files"]
     if: needs.changed-files.outputs.backend-files == 'true'
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v3
+        id: cache-sf-security
+        with:
+          path: ~/.symfony/cache
+          key: sf-security
       - uses: symfonycorp/security-checker-action@v4
         with:
           lock: composer.lock
@@ -50,7 +55,7 @@ jobs:
     if: needs.changed-files.outputs.backend-files == 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -88,7 +93,7 @@ jobs:
     if: needs.changed-files.outputs.backend-files == 'true'
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -126,7 +131,7 @@ jobs:
     if: needs.changed-files.outputs.backend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -153,15 +158,7 @@ jobs:
       fail-fast: false
       matrix:
         php-versions: ["8.3"]
-        test-group:
-          - "--parallel tests/Unit -v"
-          - "--parallel tests/Feature --group FAM,Slow --exclude-group Central,Lenders"
-          - "--parallel tests/Feature --group Lixi,Serviceability"
-          - "--parallel tests/Feature --group Lenders"
-          - "--parallel tests/Feature --exclude-group Central,FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel,Browser,SalesforceUltimo"
-          - "--parallel --group Central"
-          - "tests/Feature --group ExcludeParallel"
-    runs-on: ubuntu-latest-8-cores
+    runs-on: ubuntu-latest-16-cores
     needs: ["changed-files"]
     env:
       DB_DATABASE: test_central
@@ -172,13 +169,13 @@ jobs:
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       # Docs: https://github.com/shivammathur/setup-php
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-versions }}
-          extensions: :php-psr
+          coverage: pcov
       - name: Get composer cache directory
         id: composer-cache
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
@@ -200,7 +197,7 @@ jobs:
       - name: Start MySQL
         run: |
           sudo systemctl start mysql.service
-          mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.DB_DATABASE}}'
+          mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.DB_DATABASE}}' -h 127.0.0.1
       - name: Test with phpunit
         env:
           APP_ENV: testing
@@ -274,11 +271,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
-          vendor/bin/pest ${{ matrix.test-group }} -c phpunit.parallel.xml -v
+          composer ptest
   typecheck:
     runs-on: ubuntu-latest-4-cores
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -322,7 +319,7 @@ jobs:
     needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -369,7 +366,7 @@ jobs:
     needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true'
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v3
         with:
           node-version: 18
@@ -391,7 +388,7 @@ jobs:
     needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true' && github.event.pull_request.draft == false
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -501,7 +498,7 @@ jobs:
       GOOGLE_MAPS_API_KEY: ${{secrets.GOOGLE_MAPS_API_KEY}}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -571,7 +568,7 @@ jobs:
   docker-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: hadolint/hadolint-action@v3.1.0
         with:
           ignore: DL3008,SC2086
@@ -579,7 +576,7 @@ jobs:
   helm-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Set up Helm
         uses: azure/setup-helm@v4
       - name: Lint
