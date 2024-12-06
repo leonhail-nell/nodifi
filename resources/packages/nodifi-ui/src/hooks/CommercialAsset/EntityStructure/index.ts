@@ -1,3 +1,4 @@
+export * from './useAddIndividualSpv';
 export * from './useCreateOrUpdateBusinessIncome';
 export * from './useEntityStructureBusinessIncome';
 export * from './useEntityStructureLayoutRoute';

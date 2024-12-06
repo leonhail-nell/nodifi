@@ -73,7 +73,7 @@ export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
         },
       },
       {
-        onSuccess: (data) => navigate(`../role-tree/${data.id}`),
+        onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
         onError: () => {
           notifications.addNotification({
             description: 'Something went wrong. Please try again',
@@ -96,7 +96,7 @@ export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
         },
       },
       {
-        onSuccess: (data) => navigate(`../role-tree/${data.id}`),
+        onSuccess: (data) => navigate(`../../role-tree/${data.id}`, { relative: 'path' }),
         onError: () => {
           notifications.addNotification({
             description: 'Something went wrong. Please try again',
@@ -124,7 +124,7 @@ export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
           <NavigationBack label={backButtonProps?.label ?? 'Back'} />
         </Link>
 
-        <PageTitle title={'Add Additional Entity'} />
+        <PageTitle title={'Add Entity'} />
       </PageHeader>
 
       <PageContent paddingX={2}>
@@ -143,7 +143,7 @@ export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(`../`),
+          onClick: () => navigate(backButtonProps?.to ?? `../`),
         }}
       />
     </PageContainer>

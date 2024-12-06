@@ -11,8 +11,10 @@ import {
   EditAssetsAndLiabilities,
   EditEmployment,
   EditIncome,
+  EntityStructureAddIndividualSpv,
   EntityStructureEditDetails,
   EntityStructureRoleTreeLayout,
+  EntityStructureSelectEntity,
   ReferencesBrokerAdd,
   ReferencesBrokerEdit,
   ReferencesBrokerIndex,
@@ -195,8 +197,21 @@ export const businessApplicationRoutes = (): RouteObject[] => {
               ],
             },
             {
-              path: 'spv/create',
-              element: <AddSpv backButtonProps={{ label: 'Entity Structure' }} />,
+              path: 'create',
+              children: [
+                {
+                  index: true,
+                  element: <EntityStructureSelectEntity backButtonProps={{ to: '../', label: 'Entity Structure' }} />,
+                },
+                {
+                  path: 'business',
+                  element: <AddSpv backButtonProps={{ label: 'Add Entity' }} />,
+                },
+                {
+                  path: 'individual',
+                  element: <EntityStructureAddIndividualSpv backButtonProps={{ label: 'Add Entity' }} />,
+                },
+              ],
             },
             {
               path: 'add-primary-borrower',

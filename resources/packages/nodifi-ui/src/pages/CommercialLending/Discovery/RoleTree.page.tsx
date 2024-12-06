@@ -3,9 +3,10 @@ import { Modal } from '@/constants';
 import { useDeleteNode, useModal, useNode } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { NodifiEnumKindsPart } from '@/types/enums';
+import { getNodeTitle } from '@/utils';
 import { Shuffle } from '@mui/icons-material';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
-import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
@@ -27,10 +28,7 @@ export const RoleTree = ({ allowDeleteNode = true }: RoleTreeProps) => {
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { data } = useNode(application, structure, { useErrorBoundary: true });
 
-  const title =
-    data?.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle
-      ? data.meta.purpose || 'Special Purpose Vehicle'
-      : 'Primary Entity';
+  const title = useMemo(() => (data ? getNodeTitle(data) : ''), [data]);
 
   const isSpv = data?.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle;
 

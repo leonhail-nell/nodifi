@@ -348,8 +348,7 @@ Route::middleware([
 
                     Route::post('/spv', RoleTree\AddSpvToRoleTreeController::class)->name('spvs.store');
                     Route::patch('/spv/{part:id}', RoleTree\UpdateSpvController::class)->name('spvs.update');
-
-                    Route::post('/individual-additional-entity', RoleTree\AddIndividualEntityToRoleTreeController::class)->name('individual-additional-entity.store');
+                    Route::post('/individual-spv', RoleTree\AddIndividualEntityToRoleTreeController::class)->name('individual-spv.store');
 
                     Route::get('{part:id}', RoleTree\GetNodeController::class)->name('show');
                     Route::post('{part:id}/add-person', RoleTree\AddPersonToRoleTreeController::class)->name('nodes.store-person');

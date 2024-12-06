@@ -303,6 +303,93 @@ export const structure2: App.ApplicationForms.RoleTree.Data.Responses.NodeData =
   },
 };
 
+export const businessSpvWithPurpose: App.ApplicationForms.RoleTree.Data.Responses.NodeData = {
+  id: '161600741522255872',
+  kind: {
+    id: '3-15',
+    name: 'Special Purpose Vehicle',
+  },
+  entity: {
+    id: '161600741518061568',
+    kind: {
+      id: '5-4',
+      name: 'Trust',
+    },
+    parentKind: {
+      id: '5-1',
+      name: 'Business',
+    },
+    name: 'Evans Pacocha',
+    abn: '85661663681',
+    acn: '001000004',
+  },
+  children: [],
+  meta: {
+    purpose: 'Business SPV Purpose',
+    consolidatedGroupName: '',
+  },
+};
+
+export const individualSpv: App.ApplicationForms.RoleTree.Data.Responses.NodeData = {
+  id: '985670825644261376',
+  kind: {
+    id: '3-15',
+    name: 'Special Purpose Vehicle',
+  },
+  entity: {
+    id: '985670825182887936',
+    kind: {
+      id: '4-2',
+      name: 'Individual',
+    },
+    parentKind: {
+      id: '4-1',
+      name: 'Person',
+    },
+    name: 'James Dean',
+    phone: '',
+    email: '',
+    privacyStatus: 'Not Signed',
+    factFindStatus: 'Not Sent',
+  },
+  children: [],
+  meta: {
+    purpose: '',
+    consolidatedGroupName: '',
+    applicationType: 'Commercial - Partnership',
+  },
+};
+
+export const individualSpvWithPurpose: App.ApplicationForms.RoleTree.Data.Responses.NodeData = {
+  id: '985670825644261376',
+  kind: {
+    id: '3-15',
+    name: 'Special Purpose Vehicle',
+  },
+  entity: {
+    id: '985670825182887936',
+    kind: {
+      id: '4-2',
+      name: 'Individual',
+    },
+    parentKind: {
+      id: '4-1',
+      name: 'Person',
+    },
+    name: 'James Dean',
+    phone: '',
+    email: '',
+    privacyStatus: 'Not Signed',
+    factFindStatus: 'Not Sent',
+  },
+  children: [],
+  meta: {
+    purpose: 'Individual SPV Purpose',
+    consolidatedGroupName: '',
+    applicationType: 'Commercial - Partnership',
+  },
+};
+
 export const roleTree: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData = {
   hasConsolidatedGroup: true,
   consolidatedGroupName: '',

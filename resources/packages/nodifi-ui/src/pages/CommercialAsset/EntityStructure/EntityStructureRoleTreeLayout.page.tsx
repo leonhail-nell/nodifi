@@ -47,7 +47,7 @@ export const EntityStructureRoleTreeLayout = () => {
 
           <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
             <Link
-              to={`../spv/create`}
+              to={`../create`}
               relative="path"
               state={
                 {

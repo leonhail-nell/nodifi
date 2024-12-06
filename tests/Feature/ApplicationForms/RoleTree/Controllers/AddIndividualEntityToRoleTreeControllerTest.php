@@ -34,7 +34,7 @@ describe(AddIndividualEntityToRoleTreeController::class, function () {
             ->save();
 
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.individual-additional-entity.store', [
+            uri: route('api.v2.applications.forms.role-tree.individual-spv.store', [
                 'application' => $this->application,
             ]),
             data: [
@@ -48,7 +48,7 @@ describe(AddIndividualEntityToRoleTreeController::class, function () {
 
     it('adds an individual as a new entity', function () {
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.individual-additional-entity.store', [
+            uri: route('api.v2.applications.forms.role-tree.individual-spv.store', [
                 'application' => $this->application->guid,
             ]),
             data: [
@@ -109,7 +109,7 @@ describe(AddIndividualEntityToRoleTreeController::class, function () {
         $this->application->people()->save($person = Person::factory()->withCurrentOccupancy()->create());
 
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.individual-additional-entity.store', [
+            uri: route('api.v2.applications.forms.role-tree.individual-spv.store', [
                 'application' => $this->application->guid,
             ]),
             data: [
@@ -152,7 +152,7 @@ describe(AddIndividualEntityToRoleTreeController::class, function () {
         $this->application->people()->save($person = Person::factory()->withCurrentOccupancy()->create());
 
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.individual-additional-entity.store', [
+            uri: route('api.v2.applications.forms.role-tree.individual-spv.store', [
                 'application' => $this->application->guid,
             ]),
             data: [
@@ -172,7 +172,7 @@ describe(AddIndividualEntityToRoleTreeController::class, function () {
 
     it('fails with validation errors', function () {
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.individual-additional-entity.store', [
+            uri: route('api.v2.applications.forms.role-tree.individual-spv.store', [
                 'application' => $this->application->guid,
             ]),
             data: [

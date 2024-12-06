@@ -1,5 +1,5 @@
 import { NodeData } from '@/types';
-import { NodifiEnumKindsPart, NodifiEnumValuesApplicationType } from '@/types/enums';
+import { NodifiEnumKindsPart, NodifiEnumKindsPerson, NodifiEnumValuesApplicationType } from '@/types/enums';
 import dagre from 'dagre';
 import { Edge, Node, Position } from 'reactflow';
 import 'reactflow/dist/style.css';
@@ -128,4 +128,15 @@ export function createNodeEdges(structure: App.ApplicationForms.RoleTree.Data.Re
   }
 
   return edges;
+}
+
+export function getNodeTitle(structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) {
+  if (structure.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle) {
+    return (
+      structure.meta.purpose ||
+      (structure.entity.kind.id === NodifiEnumKindsPerson.Individual ? 'Individual' : 'Special Purpose Vehicle')
+    );
+  }
+
+  return 'Primary Entity';
 }

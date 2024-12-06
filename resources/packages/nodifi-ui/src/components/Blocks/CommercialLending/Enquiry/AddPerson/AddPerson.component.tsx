@@ -8,6 +8,7 @@ import { useFormContext } from 'react-hook-form';
 export interface PersonAddProps {
   showRoleField?: boolean;
   existingPeople?: App.ApplicationForms.Data.Responses.PersonData[];
+  isSpv?: boolean;
 }
 
 const ExistingContactOption = memo(({ option }: { option: App.ApplicationForms.Data.Responses.PersonData }) => {
@@ -23,7 +24,7 @@ const ExistingContactOption = memo(({ option }: { option: App.ApplicationForms.D
   );
 });
 
-export const AddPerson = ({ showRoleField = false, existingPeople = [] }: PersonAddProps) => {
+export const AddPerson = ({ showRoleField = false, existingPeople = [], isSpv = false }: PersonAddProps) => {
   const {
     formState: { errors },
     control,
@@ -36,6 +37,18 @@ export const AddPerson = ({ showRoleField = false, existingPeople = [] }: Person
 
   return (
     <LayoutGrid rowSpacing={1} breakPoints={{ xs: 12 }}>
+      {isSpv && (
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
+          <FieldWrapper
+            fieldId={'purpose'}
+            label={'What is the purpose of this entity?'}
+            error={!!errors.selectExisting}
+            errorMessage={errors.selectExisting?.message}
+            renderField={() => <TextField {...register('purpose')} />}
+          />
+        </LayoutGridItem>
+      )}
+
       <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <FieldWrapper
           fieldId={'selectExisting'}

@@ -107,6 +107,31 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
             ->and(Business::find($spv->id))->not->toBeNull();
     });
 
+    it('deletes an individual entity from the role tree and do not trigger removal event', function () {
+        Event::fake(SpvRemovedFromRoleTree::class);
+
+        $part = AddApplicationPart::make($this->application)
+            ->add($spv = Person::factory()->create())
+            ->toLoan()
+            ->as(Kinds\Part::specialPurposeVehicle())
+            ->save();
+
+        deleteJson(
+            uri: route('api.v2.applications.forms.role-tree.nodes.destroy', [
+                'application' => $this->application->guid,
+                'part' => $part->id,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertNoContent();
+
+        Event::assertNotDispatched(SpvRemovedFromRoleTree::class);
+
+        expect(Part::find($part->id))->toBeNull()
+            ->and($this->application->refresh()->loan)->not->toBeNull()
+            ->and(Person::find($spv->id))->not->toBeNull();
+    });
+
     it('does not delete a part that is not in the role tree', function () {
         AddApplicationPart::make($otherApplication = Application::factory()->withLoan()->create())
             ->add($applicant = Business::factory()->trust()->create())

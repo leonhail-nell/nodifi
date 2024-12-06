@@ -8,6 +8,7 @@ use App\ApplicationForms\RoleTree\Events\SpvRemovedFromRoleTree;
 use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\OpenApi\Attributes\Operation;
@@ -32,7 +33,7 @@ class RemoveNodeFromRoleTreeController extends Controller
             ])
         );
 
-        SpvRemovedFromRoleTree::dispatchIf($part->isSpecialPurposeVehicle(), $application, $part->child);
+        SpvRemovedFromRoleTree::dispatchIf($part->isSpecialPurposeVehicle() && $part->child instanceof Business, $application, $part->child);
 
         PartTree::make($application)->remove($part);
 

@@ -8,6 +8,7 @@ export const addPersonSchema = z
     personId: z.string(),
     role: z.string(),
     personalDetails: personalDetailsFormSchema,
+    purpose: z.string().optional(),
   })
   .superRefine(({ selectExisting, personId }, ctx) => {
     if (selectExisting && personId === '') {
