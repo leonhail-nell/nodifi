@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\Data\Models\UpdateAddressData;
-use App\ApplicationForms\Data\Responses\AddressData;
+use App\ApplicationForms\Data\Models\UpdateSecurityData;
 
+use App\ApplicationForms\Data\Responses\AddressData;
 use App\Enablement\Actions\SaveSecurity;
 use App\Enablement\Data\Responses\SecurityFormAdditionalData;
 use App\Enablement\Data\Responses\SecurityFormData;
 use App\Enablement\Data\Responses\SecurityFormPriceData;
 use App\Enablement\Data\Responses\SecurityFormPurchaseData;
 use App\Enablement\Data\Responses\SecurityFormVendorData;
-use App\Enablement\Data\SaveSecurityData;
 use App\Enablement\Http\Requests\SaveSecurityRequest;
 use App\Enums\AuState;
 use App\Enums\Purchases\VendorType;
@@ -49,7 +49,6 @@ beforeEach(function () {
             'type' => VendorType::Dealer->value,
             'business' => 'Car Dealer',
             'name' => 'vero',
-            'contactName' => 'Julian Reyes',
             'phone' => '0419845874',
             'email' => 'vendor@test.com',
             'address' => [
@@ -107,7 +106,7 @@ beforeEach(function () {
         country: 'Australia',
     );
 
-    $this->securityData = SaveSecurityData::fromSaveSecurityRequest(
+    $this->securityData = UpdateSecurityData::fromSaveSecurityRequest(
         $this->securityRequest
     );
 });
@@ -174,7 +173,6 @@ describe(SaveSecurity::class, function () {
             ->type->toBe(VendorType::Dealer)
             ->business->toBe('Car Dealer')
             ->name->toBe('vero')
-            ->contactName->toBe('Julian Reyes')
             ->phone->toBe('0419845874')
             ->email->toBe('vendor@test.com')
             ->address->toBeInstanceOf(AddressData::class)

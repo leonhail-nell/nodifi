@@ -17,7 +17,6 @@ const transformRequest = (data: SecuritiesEditFormSchemaType) => {
       type: data.vendorDetails.vendorType,
       business: data.vendorDetails.vendorBusiness,
       name: data.vendorDetails.name,
-      contactName: '',
       phone: data.vendorDetails.phone,
       email: data.vendorDetails.email,
       address: data.vendorDetails.vendorAddress,

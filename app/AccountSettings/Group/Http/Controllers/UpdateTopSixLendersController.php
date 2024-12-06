@@ -1,7 +1,5 @@
 <?php
 
-// BOOP
-
 declare(strict_types=1);
 
 namespace App\AccountSettings\Group\Http\Controllers;

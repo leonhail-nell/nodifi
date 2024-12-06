@@ -51,11 +51,6 @@ class SaveSecurityRequest extends FormRequest implements HasOpenApiSchema
                 'string',
                 'max:255',
             ],
-            'vendorDetails.contactName' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
             'vendorDetails.phone' => [
                 'nullable',
                 new AustralianPhone(),

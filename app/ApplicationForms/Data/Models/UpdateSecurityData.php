@@ -2,70 +2,70 @@
 
 declare(strict_types=1);
 
-namespace App\Enablement\Data;
+namespace App\ApplicationForms\Data\Models;
 
 use App\Enablement\Http\Requests\SaveSecurityRequest;
 use App\Enums\AuState;
 use App\Enums\Purchases\VendorType;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
+use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class SaveSecurityData extends Data
+class UpdateSecurityData extends Data
 {
     public function __construct(
-        public ?string $kind_id,
-        public bool $vendor_known,
-        public ?string $vendor_name,
-        public ?string $vendor_type,
-        public ?string $vendor_business,
-        public string $vendor_contact_name,
-        public ?string $vendor_phone,
-        public ?string $vendor_email,
-        public ?string $condition,
-        public ?string $nvic,
-        public ?string $year_of_manufacture,
-        public ?string $make,
-        public ?string $model,
-        public ?string $variant,
-        public ?float $purchase_price,
-        public ?float $cash_deposit,
-        public ?float $trade_in_amount,
-        public ?string $trade_in_description,
-        public ?float $payout_amount,
-        public ?string $payout_to,
-        public ?string $vin,
-        public ?string $serial_number,
-        public ?string $hin,
-        public ?string $engine_number,
-        public ?string $registration_number,
-        public ?State $registration_state,
-        public ?DateTimeInterface $build_date,
-        public ?DateTimeInterface $compliance_date,
-        public ?string $colour,
-        public ?BodyType $body_type,
-        public ?Transmission $transmission,
-        public ?string $odometer,
-        public ?string $hours,
-        public ?FuelType $fuel_type,
+        public Optional|string $kind_id,
+        public Optional|bool $vendor_known,
+        public Optional|string|null $vendor_name,
+        public Optional|string|null $vendor_type,
+        public Optional|string|null $vendor_business,
+        public Optional|string|null $vendor_phone,
+        public Optional|string|null $vendor_email,
+        public Optional|string|null $condition,
+        public Optional|string|null $nvic,
+        public Optional|string|null $year_of_manufacture,
+        public Optional|string|null $make,
+        public Optional|string|null $model,
+        public Optional|string|null $variant,
+        public Optional|float|null $purchase_price,
+        public Optional|float|null $cash_deposit,
+        public Optional|float|null $trade_in_amount,
+        public Optional|string|null $trade_in_description,
+        public Optional|float|null $payout_amount,
+        public Optional|string|null $payout_to,
+        public Optional|string|null $vin,
+        public Optional|string|null $serial_number,
+        public Optional|string|null $hin,
+        public Optional|string|null $engine_number,
+        public Optional|string|null $registration_number,
+        public Optional|State|null $registration_state,
+        public Optional|DateTimeInterface|null $build_date,
+        public Optional|DateTimeInterface|null $compliance_date,
+        public Optional|string|null $colour,
+        public Optional|BodyType|null $body_type,
+        public Optional|Transmission|null $transmission,
+        public Optional|string|null $odometer,
+        public Optional|string|null $hours,
+        public Optional|FuelType|null $fuel_type,
     ) {}
 
     public static function fromSaveSecurityRequest(SaveSecurityRequest $request): self
     {
         return new self(
-            kind_id: $request->kindId,
+            kind_id: $request->kindId ?: Purchase::otherNotListed()->value,
             vendor_known: $request->boolean('vendorDetails.isVendorFound'),
             vendor_name: $request->input('vendorDetails.name'),
             vendor_type: VendorType::tryFromNull($request->input('vendorDetails.type'))?->value,
             vendor_business: $request->input('vendorDetails.business'),
-            vendor_contact_name: $request->input('vendorDetails.contactName') ?: '',
             vendor_phone: $request->input('vendorDetails.phone'),
             vendor_email: $request->input('vendorDetails.email'),
             condition: $request->input('securityDetails.condition'),

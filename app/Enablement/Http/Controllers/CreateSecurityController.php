@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Controllers;
 
 use App\ApplicationForms\Data\Models\UpdateAddressData;
+use App\ApplicationForms\Data\Models\UpdateSecurityData;
 use App\Enablement\Actions\SaveSecurity;
 use App\Enablement\Data\Responses\SecurityFormData;
-use App\Enablement\Data\SaveSecurityData;
 use App\Enablement\Http\Requests\SaveSecurityRequest;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
@@ -25,7 +25,7 @@ class CreateSecurityController
     ): ?SecurityFormData {
         $purchase = $saveSecurity(
             application: $application,
-            securityData: SaveSecurityData::fromSaveSecurityRequest($request),
+            securityData: UpdateSecurityData::fromSaveSecurityRequest($request),
             addressData: UpdateAddressData::fromUpdateAddressRequest($request->merge($request->input('vendorDetails') ?? [])),
         );
 

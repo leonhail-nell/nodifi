@@ -85,7 +85,6 @@ it('returns the correct data in the correct format', function () {
                 'type' => VendorType::Dealer->value,
                 'business' => 'This is a business',
                 'name' => 'Foo Used Cars',
-                'contactName' => 'Mr. Foo',
                 'phone' => '0400 000 000',
                 'email' => 'foo@cars.com',
                 'address' => [
@@ -174,7 +173,6 @@ it('returns the correct data for null values', function () {
                 'type' => null,
                 'business' => '',
                 'name' => '',
-                'contactName' => '',
                 'phone' => '',
                 'email' => '',
                 'address' => null,

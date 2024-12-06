@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Actions;
 
 use App\ApplicationForms\Data\Models\UpdateAddressData;
-use App\Enablement\Data\SaveSecurityData;
+use App\ApplicationForms\Data\Models\UpdateSecurityData;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use Illuminate\Support\Arr;
@@ -18,7 +18,7 @@ class SaveSecurity
 
     public function __invoke(
         Application $application,
-        SaveSecurityData $securityData,
+        UpdateSecurityData $securityData,
         UpdateAddressData $addressData,
         ?Purchase $purchase = null,
     ): Purchase {
