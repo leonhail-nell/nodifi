@@ -11,7 +11,7 @@ import {
   SearchField,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useDeleteCalculator, useFeasibility, useModal } from '@/hooks';
+import { useDeleteCalculator, useModal, usePaginatedBusinessesCalculator, usePaginatedPeopleCalculator } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Add, FilterList } from '@mui/icons-material';
@@ -23,7 +23,9 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableContainer,
   TableHead,
+  TablePagination,
   TableRow,
   Tabs,
   Typography,
@@ -43,7 +45,25 @@ const FeasibilityTabs = {
 
 export const FeasibilityIndex = (): ReactElement => {
   const { application } = useParams();
-  const { data: feasibility } = useFeasibility(application);
+  const [businessPage, setBusinessPage] = useState(1);
+  const [businessRowsPerPage, setBusinessRowsPerPage] = useState(25);
+  const {
+    data: businesses,
+    total: totalBusiness,
+    perPage: businessPerPage,
+    hasNextPage: businessHasNextPage,
+    hasPreviousPage: businessHasPreviousPage,
+  } = usePaginatedBusinessesCalculator(businessPage, businessRowsPerPage, application, { useErrorBoundary: true });
+
+  const [peoplePage, setPeoplePage] = useState(1);
+  const [peopleRowsPerPage, setPeopleRowsPerPage] = useState(25);
+  const {
+    data: people,
+    total: totalPeople,
+    perPage: peoplePerPage,
+    hasNextPage: peopleHasNextPage,
+    hasPreviousPage: peopleHasPreviousPage,
+  } = usePaginatedPeopleCalculator(peoplePage, peopleRowsPerPage, application, { useErrorBoundary: true });
 
   const navigate = useNavigate();
 
@@ -60,6 +80,8 @@ export const FeasibilityIndex = (): ReactElement => {
   const [open] = useModal(Modal.FeasibilityToolFilterModal);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [feasibilityId, setFeasibilityId] = useState('');
+
+  const isPeoplePageTab = useMemo(() => tabValue === FeasibilityTabs.people, [tabValue]);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -100,14 +122,14 @@ export const FeasibilityIndex = (): ReactElement => {
 
   const filteredBySearchTerm = useMemo(
     () =>
-      tabValue === FeasibilityTabs.people
-        ? feasibility?.people?.filter((item: App.ApplicationForms.Feasibility.Data.PersonCalculatorData) =>
+      isPeoplePageTab
+        ? people?.data?.filter((item: App.ApplicationForms.Feasibility.Data.PersonCalculatorData) =>
             item.person.name.toLowerCase().trim().includes(searchTerm.toLowerCase().trim())
           )
-        : feasibility?.businesses.filter((item: App.ApplicationForms.Feasibility.Data.BusinessCalculatorData) =>
+        : businesses?.data?.filter((item: App.ApplicationForms.Feasibility.Data.BusinessCalculatorData) =>
             item.business.name.toLowerCase().trim().includes(searchTerm.toLowerCase().trim())
           ),
-    [feasibility?.businesses, feasibility?.people, searchTerm, tabValue]
+    [businesses, people, searchTerm, isPeoplePageTab]
   );
 
   const filteredByTool = useMemo(
@@ -127,6 +149,27 @@ export const FeasibilityIndex = (): ReactElement => {
         return acc + curr.calculators.length;
       }, 0),
     [filteredByTool]
+  );
+
+  const disabledNextButton = useMemo(
+    () => (isPeoplePageTab ? !peopleHasNextPage : !businessHasNextPage),
+    [isPeoplePageTab, peopleHasNextPage, businessHasNextPage]
+  );
+  const disabledPreviousButton = useMemo(
+    () => (isPeoplePageTab ? !peopleHasPreviousPage : !businessHasPreviousPage),
+    [isPeoplePageTab, peopleHasPreviousPage, businessHasPreviousPage]
+  );
+  const totalPageCount = useMemo(
+    () => (isPeoplePageTab ? totalPeople : totalBusiness),
+    [isPeoplePageTab, totalPeople, totalBusiness]
+  );
+  const page = useMemo(
+    () => (isPeoplePageTab ? peoplePage - 1 : businessPage - 1),
+    [isPeoplePageTab, peoplePage, businessPage]
+  );
+  const rowsPerPage = useMemo(
+    () => (isPeoplePageTab ? peoplePerPage : businessPerPage),
+    [isPeoplePageTab, peoplePerPage, businessPerPage]
   );
 
   const handleClickDelete = useCallback((calculator: string) => {
@@ -151,6 +194,28 @@ export const FeasibilityIndex = (): ReactElement => {
       }
     );
   }, [application, deleteCalculator, feasibilityId, notification]);
+
+  const handlePageChange = useCallback(
+    (page: number) => {
+      if (isPeoplePageTab) {
+        setPeoplePage(page + 1);
+      } else {
+        setBusinessPage(page + 1);
+      }
+    },
+    [setPeoplePage, setBusinessPage, isPeoplePageTab]
+  );
+
+  const handleRowsPerPageChange = useCallback(
+    (value: number) => {
+      if (isPeoplePageTab) {
+        setPeopleRowsPerPage(Number(value));
+      } else {
+        setBusinessRowsPerPage(Number(value));
+      }
+    },
+    [isPeoplePageTab, setPeopleRowsPerPage, setBusinessRowsPerPage]
+  );
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -185,29 +250,51 @@ export const FeasibilityIndex = (): ReactElement => {
             </Stack>
           }
         />
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell width={250}>Tool</TableCell>
-              <TableCell>Description</TableCell>
-              <TableCell width={200}>Date Created</TableCell>
-              <TableCell width={50}></TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {filteredByTool?.length ? (
-              filteredByTool.map((entity, index) => (
-                <FeasibilityRow key={index} entity={entity} onClickDelete={handleClickDelete} />
-              ))
-            ) : (
+        <TableContainer>
+          <Table>
+            <TableHead>
               <TableRow>
-                <TableCell colSpan={12}>
-                  <Typography align={'center'}>No tools found.</Typography>
-                </TableCell>
+                <TableCell width={250}>Tool</TableCell>
+                <TableCell>Description</TableCell>
+                <TableCell width={200}>Date Created</TableCell>
+                <TableCell width={50}></TableCell>
               </TableRow>
-            )}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {filteredByTool?.length ? (
+                filteredByTool.map((entity, index) => (
+                  <FeasibilityRow key={index} entity={entity} onClickDelete={handleClickDelete} />
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={12}>
+                    <Typography align={'center'}>No tools found.</Typography>
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+          <TablePagination
+            count={totalPageCount}
+            page={page}
+            component={'div'}
+            onPageChange={(_, page: number) => handlePageChange(page)}
+            onRowsPerPageChange={(event) => handleRowsPerPageChange(Number(event.target.value))}
+            rowsPerPage={rowsPerPage}
+            showFirstButton
+            showLastButton
+            slotProps={{
+              actions: {
+                nextButton: {
+                  disabled: disabledNextButton,
+                },
+                previousButton: {
+                  disabled: disabledPreviousButton,
+                },
+              },
+            }}
+          />
+        </TableContainer>
       </PageContent>
 
       <PageActions

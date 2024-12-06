@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\CreditPapers\Controllers\GetCreditPapersController;
-use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperListData;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -53,10 +53,6 @@ describe(GetCreditPapersController::class, function () {
             headers: $this->authenticateAsActor()
         )
             ->assertOk()
-            ->tap(function ($response) {
-                expect($response->json())->toHaveCount(1);
-
-                expect($response)->toHaveDataStructureInCollection(CreditPaperListData::class);
-            });
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });
 });

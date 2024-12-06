@@ -1,1 +1,2 @@
-export * from './useFeasibility';
+export * from './usePaginatedBusinessesCalculator';
+export * from './usePaginatedPeopleCalculator';

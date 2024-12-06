@@ -1,13 +1,16 @@
-import { useHttpClientContext } from '@/providers';
-import { useQuery } from '@tanstack/react-query';
+import { usePaginated } from '@/hooks';
 
-export const useCreditPapers = (application?: string) => {
-  const { client } = useHttpClientContext();
-
-  return useQuery({
-    queryKey: ['applications', application, 'forms', 'credit-papers'],
-    queryFn: (): Promise<App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperListData[]> =>
-      client.get(`applications/${application}/forms/credit-papers`),
-    enabled: !!application,
-  });
+export const useCreditPapers = (
+  page: number = 1,
+  rows: number = 15,
+  application?: string,
+  options?: { useErrorBoundary: boolean }
+) => {
+  return usePaginated<App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperListData>(
+    `applications/${application}/forms/credit-papers`,
+    ['applications', application, 'forms', 'credit-papers', page, rows],
+    page,
+    rows,
+    options
+  );
 };

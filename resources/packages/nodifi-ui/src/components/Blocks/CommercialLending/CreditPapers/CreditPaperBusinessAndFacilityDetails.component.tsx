@@ -1,5 +1,5 @@
 import { CheckboxField, FieldWrapper } from '@/components';
-import { useScenarios } from '@/hooks';
+import { usePaginatedScenarios } from '@/hooks';
 import { CreditPaperWizardSchemaType } from '@/schemas';
 import { Autocomplete, Divider, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { grey } from '@mui/material/colors';
@@ -13,7 +13,7 @@ export const CreditPaperBusinessAndFacilityDetails = () => {
     formState: { errors },
   } = useFormContext<CreditPaperWizardSchemaType>();
   const { application } = useParams();
-  const scenarios = useScenarios(application);
+  const { data: scenarios } = usePaginatedScenarios(1, 0, application);
 
   const { fields: businessFields } = useFieldArray({
     control,
@@ -139,8 +139,8 @@ export const CreditPaperBusinessAndFacilityDetails = () => {
                       size={'small'}
                       getOptionLabel={(option) => option.name}
                       isOptionEqualToValue={(option, value) => option.id === value.id}
-                      options={scenarios.data || []}
-                      value={scenarios.data?.find((scenario) => scenario.id === value) || null}
+                      options={scenarios?.data || []}
+                      value={scenarios?.data?.find((scenario) => scenario.id === value) || null}
                       onChange={(_, data) => onChange(data?.id || '')}
                       renderInput={(params) => (
                         <TextField {...params} id={'scenario'} size={'small'} inputRef={ref} error={error} />

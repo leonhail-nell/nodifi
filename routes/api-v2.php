@@ -14,7 +14,9 @@ use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
 use App\ApplicationForms\Enquiry\Controllers as Enquiry;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
 use App\ApplicationForms\Expenses\Controllers as Expenses;
+use App\ApplicationForms\Feasibility\Controllers\GetBusinessCalculatorController;
 use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
+use App\ApplicationForms\Feasibility\Controllers\GetPeopleCalculatorController;
 use App\ApplicationForms\Incomes\Controllers as Incomes;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
@@ -284,6 +286,8 @@ Route::middleware([
 
                 Route::prefix('feasibility')->name('feasibility.')->group(function () {
                     Route::get('/', GetFeasibilityController::class)->name('index');
+                    Route::get('businesses', GetBusinessCalculatorController::class)->name('businesses');
+                    Route::get('people', GetPeopleCalculatorController::class)->name('people');
                 });
 
                 Route::prefix('incomes')->name('incomes.')->group(function () {

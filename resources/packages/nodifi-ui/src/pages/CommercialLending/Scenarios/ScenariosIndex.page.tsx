@@ -8,16 +8,34 @@ import {
   PageTitle,
   StyledTableRow,
 } from '@/components';
-import { useCreateScenario, useDeleteScenario, useDuplicateScenario, useScenarios } from '@/hooks';
+import { useCreateScenario, useDeleteScenario, useDuplicateScenario, usePaginatedScenarios } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { Add, ContentCopyOutlined, DeleteOutlined, EditOutlined } from '@mui/icons-material';
-import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import {
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TablePagination,
+  TableRow,
+  Typography,
+} from '@mui/material';
 import { ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const ScenariosIndex = (): ReactElement => {
   const { application } = useParams();
-  const scenarios = useScenarios(application);
+  const [page, setPage] = useState(1);
+  const [rowsPerPage, setRowsPerPage] = useState(25);
+  const {
+    data: scenarios,
+    total,
+    perPage,
+    hasNextPage,
+    hasPreviousPage,
+  } = usePaginatedScenarios(page, rowsPerPage, application, { useErrorBoundary: true });
   const createScenario = useCreateScenario();
   const deleteScenario = useDeleteScenario();
   const duplicateScenario = useDuplicateScenario();
@@ -142,8 +160,8 @@ export const ScenariosIndex = (): ReactElement => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {scenarios.data?.length ? (
-                scenarios.data?.map((scenario) => (
+              {scenarios?.data?.length ? (
+                scenarios?.data?.map((scenario) => (
                   <TableRow
                     key={scenario.id}
                     onClick={() => handleClickRow(scenario.id)}
@@ -179,6 +197,26 @@ export const ScenariosIndex = (): ReactElement => {
               )}
             </TableBody>
           </Table>
+          <TablePagination
+            count={total}
+            page={page - 1}
+            component={'div'}
+            onPageChange={(_, page: number) => setPage(page + 1)}
+            onRowsPerPageChange={(event) => setRowsPerPage(Number(event.target.value))}
+            rowsPerPage={perPage}
+            showFirstButton
+            showLastButton
+            slotProps={{
+              actions: {
+                nextButton: {
+                  disabled: !hasNextPage,
+                },
+                previousButton: {
+                  disabled: !hasPreviousPage,
+                },
+              },
+            }}
+          />
         </TableContainer>
       </PageContent>
 

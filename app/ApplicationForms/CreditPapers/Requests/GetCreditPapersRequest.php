@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\CreditPapers\Requests;
+
+use App\Http\Requests\Concerns\Paginatable;
+use App\Http\Requests\Contracts\HasPagination;
+use App\OpenApi\Concerns\ResolvesOpenApiParameters;
+use App\OpenApi\Contracts\HasOpenApiSchema;
+use Illuminate\Foundation\Http\FormRequest;
+
+class GetCreditPapersRequest extends FormRequest implements HasOpenApiSchema, HasPagination
+{
+    use Paginatable;
+    use ResolvesOpenApiParameters;
+}

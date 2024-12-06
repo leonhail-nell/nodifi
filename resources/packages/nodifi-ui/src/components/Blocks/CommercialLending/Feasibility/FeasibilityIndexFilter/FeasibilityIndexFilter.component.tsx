@@ -45,7 +45,9 @@ export const FeasibilityIndexFilter = ({ filters, onChange, anchorEl }: Feasibil
   }, [close, onChange]);
 
   const filteredCalculators = Object.values(CalculatorsEnumsCalculatorType).filter(
-    (tool) => tool !== CalculatorsEnumsCalculatorType.FinancialScorecard
+    (tool) =>
+      tool !== CalculatorsEnumsCalculatorType.FinancialScorecard &&
+      tool !== CalculatorsEnumsCalculatorType.AmortisationCalculator
   );
 
   return (

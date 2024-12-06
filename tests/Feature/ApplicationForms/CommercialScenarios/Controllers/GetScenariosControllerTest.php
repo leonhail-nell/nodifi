@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
 use App\ApplicationForms\CommercialScenarios\Controllers\GetScenariosController;
-use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
@@ -60,18 +59,20 @@ describe(GetScenariosController::class, function () {
         ]))->assertForbidden();
     });
 
-    it('returns the correct data structure', function () {
+    it('returns the correct data structure with pagination', function () {
         getJson(route('api.v2.applications.forms.commercial-scenarios.index', [
+            'page' => 1,
+            'per_page' => 25,
             'application' => $this->application->guid,
         ]))
             ->assertOk()
             ->tap(function ($response) {
-                expect($response)->toHaveDataStructureInCollection(CommercialScenarioData::class);
+                expect($response->json('data'))
+                    ->toHaveCount(1);
 
-                expect($response->json())
-                    ->toHaveCount(1)
-                    ->{0}->debtServicingBusinesses->toHaveCount(1)
-                    ->{0}->entities->toHaveCount(1);
+                expect($response->json('meta'))
+                    ->current_page->toEqual(1)
+                    ->per_page->toEqual(25);
             });
     });
 });
