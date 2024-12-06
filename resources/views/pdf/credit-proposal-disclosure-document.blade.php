@@ -43,7 +43,7 @@
 
                     <td style="width: 50%;">
                         <p class="text-sm" style="margin-bottom: 8px;">
-                            <span class="font-bold">Australian Business Number</span><br />
+                            <span class="font-bold">ABN</span><br />
                             {{ $partnerAbn }}
                         </p>
 

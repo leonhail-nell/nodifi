@@ -71,4 +71,106 @@ class Ruleset
             ],
         ];
     }
+
+    public static function creditProposalDisclosure()
+    {
+        return [
+            'currentDate' => [
+                'required',
+            ],
+
+            'licenseeName' => [
+                'required',
+            ],
+            'licenseeAbn' => [
+                'required',
+            ],
+            'licenseeAcl' => [
+                'required',
+            ],
+            'licenseePhone' => [
+                'required',
+            ],
+            'licenseeAddress' => [
+                'required',
+            ],
+
+            'partnerName' => [
+                'required',
+            ],
+            'partnerCrn' => [
+                'required',
+            ],
+            'partnerAddressLine1' => [
+                'required',
+            ],
+            'partnerAbn' => [
+                'required',
+            ],
+            'partnerPhone' => [
+                'required',
+            ],
+
+            'creditRepName' => [
+                'required',
+            ],
+            'creditRepCrn' => [
+                'required',
+            ],
+            'creditRepEmail' => [
+                'required',
+            ],
+            'creditRepPhone' => [
+                'required',
+            ],
+
+            'applicants' => [
+                'required',
+            ],
+            'applicants.*.name' => [
+                'required',
+            ],
+            'applicants.*.email' => [
+                'required',
+            ],
+
+            'financier' => [
+                'required',
+            ],
+            'financedAmount' => [
+                'required',
+            ],
+            'financeTerm' => [
+                'required',
+            ],
+            'monthlyRepayment' => [
+                'required',
+            ],
+            'originationFee' => [
+                'required',
+            ],
+            'establishmentFee' => [
+                'required',
+            ],
+            'riskFee' => [
+                'required',
+            ],
+            'ppsrFee' => [
+                'required',
+            ],
+            'totalBankFees' => [
+                'required',
+            ],
+
+            'referralPayment' => [
+                'required',
+            ],
+            'referralPartner' => [
+                'required_if_accepted:referralPayment',
+            ],
+            'feeEstimate' => [
+                'required_with:referralPartner',
+            ],
+        ];
+    }
 }

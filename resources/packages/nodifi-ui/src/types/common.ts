@@ -21,6 +21,8 @@ export const HTTP_METHODS = {
   DELETE: 'DELETE',
 } as const;
 
+export type ValidationErrorResponse = { errors: Record<string, string[]> };
+
 export type KeyOfHTTPMethods = keyof typeof HTTP_METHODS;
 export type TypeOfHTTPMethods = (typeof HTTP_METHODS)[KeyOfHTTPMethods];
 

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
-use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
@@ -22,8 +21,6 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
         private CreditLicense $creditLicense,
     ) {
         parent::__construct($applicant);
-
-        $this->ensureRequiredInput();
     }
 
     public function data(): array
@@ -49,24 +46,24 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
         return [
             'currentDate' => Date::now()->format('Y-m-d'),
 
-            'licenseeName' => $this->creditLicense->name ?? '',
-            'licenseeAbn' => $this->creditLicense->businessNumber ?? '',
-            'licenseeAcl' => $this->creditLicense->creditLicenseNumber ?? '',
-            'licenseePhone' => $this->creditLicense->phone ?? '',
-            'licenseeAddress' => $this->creditLicense->address ?? '',
+            'licenseeName' => $this->creditLicense->name,
+            'licenseeAbn' => $this->creditLicense->businessNumber,
+            'licenseeAcl' => $this->creditLicense->creditLicenseNumber,
+            'licenseePhone' => $this->creditLicense->phone,
+            'licenseeAddress' => $this->creditLicense->address,
 
             'partnerName' => $partner->name,
-            'partnerCrn' => $this->creditLicense->orgCreditRepresentativeNumber ?: 'N/A',
-            'partnerAddressLine1' => $partner->address ? strtoupper($partner->address) : 'N/A',
+            'partnerCrn' => $this->creditLicense->orgCreditRepresentativeNumber,
+            'partnerAddressLine1' => $partner->address ? strtoupper($partner->address) : null,
             'partnerAddressLine2' => $partner->formatAddressLocality(),
-            'partnerAbn' => $partner->abn ?: 'N/A',
-            'partnerPhone' => $partner->phone ?: 'N/A',
+            'partnerAbn' => $partner->abn,
+            'partnerPhone' => $partner->phone,
 
-            'creditRepName' => $creditRep->name ?: 'N/A',
-            'creditRepCrn' => $this->creditLicense->creditRepresentativeNumber ?: 'N/A',
+            'creditRepName' => $creditRep->name,
+            'creditRepCrn' => $this->creditLicense->creditRepresentativeNumber,
             'creditRepEmail' => $creditRep->email,
-            'creditRepAbn' => $creditRep->contractor_abn ?: 'N/A',
-            'creditRepPhone' => $creditRep->phone ?: 'N/A',
+            'creditRepAbn' => $creditRep->contractor_abn,
+            'creditRepPhone' => $creditRep->phone,
 
             'applicants' => $applicants->map(fn ($applicant) => [
                 'name' => $applicant->name(),
@@ -85,36 +82,9 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
             'totalBankFees' => $establishmentFee->add($riskFee, $ppsrFee)->toDollars(),
             'creditAvailable' => $amountFinanced->minus($establishmentFee->add($riskFee)->add($ppsrFee))->toDollars(),
 
-            'referralPartner' => $this->application->creditProposalDisclosure?->referral_partner_name ?: 'N/A',
+            'referralPayment' => $this->application->creditProposalDisclosure?->referral_payment,
+            'referralPartner' => $this->application->creditProposalDisclosure?->referral_partner_name,
             'feeEstimate' => $this->application->creditProposalDisclosure?->formatted_referral_fee ?: Money::make(0)->toDollars(),
         ];
-    }
-
-    private function ensureRequiredInput(): void
-    {
-        throw_unless(
-            $this->application->loan,
-            DocumentGenerationFailed::missingData(static::class, 'Application is missing loan')
-        );
-
-        throw_unless(
-            ($this->application->loan->actualLender || $this->application->creditProposalDisclosure?->lender_name),
-            DocumentGenerationFailed::missingData(static::class, 'Application is missing actual lender')
-        );
-
-        throw_unless(
-            $this->application->creditProposalDisclosure,
-            DocumentGenerationFailed::missingData(static::class, 'Application is missing cpd data')
-        );
-
-        throw_unless(
-            $this->application->group,
-            DocumentGenerationFailed::missingData(static::class, 'Application is missing group')
-        );
-
-        throw_unless(
-            $this->application->loan_writer,
-            DocumentGenerationFailed::missingData(static::class, 'Application is missing owner')
-        );
     }
 }

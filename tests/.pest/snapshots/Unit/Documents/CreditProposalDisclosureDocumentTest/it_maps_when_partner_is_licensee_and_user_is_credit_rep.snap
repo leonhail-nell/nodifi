@@ -37,6 +37,7 @@
     "ppsrFee": "$123.45",
     "totalBankFees": "$768.94",
     "creditAvailable": "$19,231.56",
+    "referralPayment": null,
     "referralPartner": "N\/A",
     "feeEstimate": "$0.00"
 }

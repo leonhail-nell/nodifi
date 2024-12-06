@@ -53,7 +53,7 @@
   "Accounts_Email__c": null,
   "data_migration_SFID_for_Related_Site__c": null,
   "Partner_Parent__c": "a482e00000030vEAAQ",
-  "Partner_Phone__c": null,
+  "Partner_Phone__c": "123",
   "m_Lead_SFID__c": null,
   "Partner_Website__c": null,
   "Accredited_Full_Apps__c": false,

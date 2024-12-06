@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
-use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Salesforce\Partner;
@@ -22,8 +21,6 @@ class SalesforceCreditProposalDisclosureDocument extends CreditProposalDisclosur
         private Partner $partner,
     ) {
         parent::__construct($applicant);
-
-        $this->ensureRequiredInput();
     }
 
     public function data(): array
@@ -79,26 +76,9 @@ class SalesforceCreditProposalDisclosureDocument extends CreditProposalDisclosur
             'totalBankFees' => $establishmentFee->add($riskFee, $ppsrFee)->toDollars(),
             'creditAvailable' => $amountFinanced->minus($establishmentFee->add($riskFee)->add($ppsrFee))->toDollars(),
 
+            'referralPayment' => $this->application->creditProposalDisclosure?->referral_payment,
             'referralPartner' => $this->application->creditProposalDisclosure?->referral_partner_name ?: 'N/A',
             'feeEstimate' => $this->application->creditProposalDisclosure?->formatted_referral_fee ?: Money::make(0)->toDollars(),
         ];
-    }
-
-    private function ensureRequiredInput(): void
-    {
-        throw_unless(
-            $this->application->loan,
-            DocumentGenerationFailed::missingData(static::class, 'Application is missing loan')
-        );
-
-        throw_unless(
-            ($this->application->loan->actualLender || $this->application->creditProposalDisclosure?->lender_name),
-            DocumentGenerationFailed::missingData(static::class, 'Application is missing actual lender')
-        );
-
-        throw_unless(
-            $this->application->creditProposalDisclosure,
-            DocumentGenerationFailed::missingData(static::class, 'Application is missing cpd data')
-        );
     }
 }

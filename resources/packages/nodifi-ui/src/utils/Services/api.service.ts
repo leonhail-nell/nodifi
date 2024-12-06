@@ -1,5 +1,5 @@
 import { HttpClientInterface, HttpMethod } from '@/utils';
-import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
+import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios';
 
 export interface NodifiClientProps {
   apiUrl: string;
@@ -62,13 +62,28 @@ export class NodifiClient implements HttpClientInterface {
     data?: U,
     config?: AxiosRequestConfig
   ): Promise<T> {
-    const response = await this.axios.request<T>({
-      url: endpoint,
-      method,
-      params,
-      data,
-      ...config,
-    });
+    const response = await this.axios
+      .request<T>({
+        url: endpoint,
+        method,
+        params,
+        data,
+        ...config,
+      })
+      .catch(async (error: AxiosError) => {
+        if (error.response?.data instanceof Blob) {
+          throw {
+            ...error,
+            response: {
+              ...error.response,
+              data: JSON.parse(await error.response.data.text()),
+            },
+          };
+        }
+
+        throw error;
+      });
+
     return response.data;
   }
 }

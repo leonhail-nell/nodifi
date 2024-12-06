@@ -6,6 +6,7 @@ namespace App\Enablement\Http\Controllers\Cpdd;
 
 use App\Documents\Actions\CreditProposalDisclosure as CreditProposalDisclosureDocument;
 use App\Documents\Documents;
+use App\Enablement\Actions\ValidateCreditProposalDisclosureDocument;
 use App\Enablement\Http\Requests\Cpdd\UpdateCpddDetailsRequest;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
@@ -18,6 +19,7 @@ class GenerateCpddController
         Application $application,
         Documents $documents,
         CreditProposalDisclosureDocument $creditProposalDisclosureDocument,
+        ValidateCreditProposalDisclosureDocument $validateCreditProposalDisclosureDocument,
     ) {
         Gate::allowIf(
             condition: $application->requiresCpdd(),
@@ -39,6 +41,8 @@ class GenerateCpddController
         );
 
         $document = $creditProposalDisclosureDocument->__invoke($creditProposalDisclosure);
+
+        $validateCreditProposalDisclosureDocument->__invoke($document);
 
         return $documents->generatePdf($document)->download();
     }

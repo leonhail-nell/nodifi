@@ -9,7 +9,7 @@ import {
   PageTitle,
   StyledCard,
 } from '@/components';
-import { Modal } from '@/constants';
+import { HTTP_STATUS, Modal } from '@/constants';
 import { useDownloadCpdd, useGetCpddDetails, useModal, useUpdateCpddDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '@/schemas';
@@ -17,8 +17,9 @@ import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DescriptionOutlined } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
-import { Divider, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { Alert, Divider, List, ListItem, Stack, Typography } from '@mui/material';
+import { startCase } from 'lodash';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -26,7 +27,7 @@ export const EditCpdDocument = () => {
   const { application } = useParams();
   const { addNotification } = useNotifications();
   const { data: cpddDetails, isSuccess, isLoading } = useGetCpddDetails(application);
-  const { mutate: downloadPdf, isLoading: downloadPdfIsLoading } = useDownloadCpdd();
+  const { mutate: downloadPdf, isLoading: downloadPdfIsLoading, error: downloadCpddError } = useDownloadCpdd();
   const { mutate: updateCpdd, isLoading: cpddUpdating } = useUpdateCpddDetails();
   const [open] = useModal(Modal.EditLoanDetailsDrawer);
 
@@ -104,6 +105,10 @@ export const EditCpdDocument = () => {
     )();
   }, [handleSubmit, downloadPdf, application, addNotification]);
 
+  const errors = useMemo(() => {
+    return Object.entries(downloadCpddError?.response?.data.errors || {}).map(([field]) => startCase(field));
+  }, [downloadCpddError?.response?.data.errors]);
+
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
@@ -123,7 +128,7 @@ export const EditCpdDocument = () => {
           <Stack width={'100%'}>
             <StyledCard sx={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
               <Stack direction={'row'} alignItems={'center'} spacing={10}>
-                <Typography variant={'h6'}>CPDD Document</Typography>
+                <Typography variant={'h6'}>CPD Document</Typography>
               </Stack>
             </StyledCard>
 
@@ -156,6 +161,36 @@ export const EditCpdDocument = () => {
                     Generate CPDD
                   </LoadingButton>
                 </Stack>
+
+                {downloadCpddError && (
+                  <>
+                    <Alert severity={'error'}>
+                      <Stack spacing={1}>
+                        <Typography variant={'body2'}>Failed to generate document.</Typography>
+
+                        {downloadCpddError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && errors.length > 0 ? (
+                          <Typography variant={'body2'} fontWeight={400}>
+                            The following data is missing, please contact your broker support manager for assistance.
+                          </Typography>
+                        ) : (
+                          <Typography variant={'body2'} fontWeight={400}>
+                            Please contact your broker support manager for assistance.
+                          </Typography>
+                        )}
+                      </Stack>
+
+                      {downloadCpddError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && errors.length > 0 && (
+                        <List dense>
+                          {errors.map((field) => (
+                            <ListItem key={field} sx={{ fontWeight: 400 }}>
+                              {field}
+                            </ListItem>
+                          ))}
+                        </List>
+                      )}
+                    </Alert>
+                  </>
+                )}
               </Stack>
             </StyledCard>
           </Stack>
