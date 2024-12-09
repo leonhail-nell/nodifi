@@ -58,8 +58,8 @@ spec:
             host: browser-intake-datadoghq.com
             port:
               number: 443
-    {{- if .Values.nodifi.headers.xFrameOptions.enabled | default false}}
-    - name: {{ .Chart.Name }}-x-frame-options
+
+    - name: {{ .Chart.Name }}-security-headers
       match:
         - uri:
             prefix: '/'
@@ -71,23 +71,12 @@ spec:
       headers:
         response:
           set:
+            {{- if (.Values.nodifi.headers.xFrameOptions.enabled | default false) }}
             'X-Frame-Options': '{{- .Values.nodifi.headers.xFrameOptions.directive }}'
-    {{- end }}
-    {{- if .Values.nodifi.headers.hsts.enabled | default false}}
-    - name: {{ .Chart.Name }}-strict-transport-security
-      match:
-        - uri:
-            prefix: '/'
-      route:
-        - destination:
-            host: {{ .Chart.Name }}
-            port:
-              number: 80
-      headers:
-        response:
-          set:
+            {{- end }}
+            {{- if (.Values.nodifi.headers.hsts.enabled | default false) }}
             'Strict-Transport-Security': 'max-age={{ .Values.nodifi.headers.hsts.maxAge }}; includeSubDomains;'
-    {{- end }}
+            {{- end }}
     - name: {{ .Chart.Name }}
       route:
       - destination:
