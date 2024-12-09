@@ -2,6 +2,7 @@
 
 use App\AccountSettings\Group\Http\Controllers as Group;
 use App\AccountSettings\Integrations\Http\Controllers as Integrations;
+use App\AccountSettings\Theme\Http\Controllers\GetThemeController;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\InvestmentPropertyAsset;
@@ -588,6 +589,8 @@ Route::middleware([
             Route::prefix('group')->name('group.')->group(function () {
                 Route::put('/', Group\UpdateTopSixLendersController::class)->name('update');
             });
+
+            Route::get('/theme', GetThemeController::class)->name('theme');
         });
 
         Route::prefix('abr/search')->name('abr.search.')->group(function () {

@@ -2,17 +2,23 @@ import { TaxInvoiceRequestCopy, TaxInvoiceRequestForm } from '@/components';
 import { TaxInvoiceRequestInvoiceTo, TypeOfTaxInvoiceRequestInvoiceTo } from '@/features';
 import { useCurrentUser, useCustomer, useLenders } from '@/hooks';
 import { Stack } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export const TaxInvoice = ({ application }: { application?: string }) => {
   const { data: customer } = useCustomer(application);
   const { data } = useCurrentUser();
   const { data: lenders } = useLenders();
-  const [replyTo, setReplyTo] = useState<App.Data.UserListData | null>(data?.user ?? null);
+  const [replyTo, setReplyTo] = useState<App.Data.UserListData | null>(null);
   const [invoiceTo, setInvoiceTo] = useState<TypeOfTaxInvoiceRequestInvoiceTo>(TaxInvoiceRequestInvoiceTo.Customer);
   const [lender, setLender] = useState<App.Data.LenderData>();
 
   const selectedLender = useMemo(() => (!lender && lenders?.length ? lenders.at(0) : lender), [lenders, lender]);
+
+  useEffect(() => {
+    if (data?.user) {
+      setReplyTo(data?.user);
+    }
+  }, [data?.user]);
 
   return (
     <Stack spacing={2}>

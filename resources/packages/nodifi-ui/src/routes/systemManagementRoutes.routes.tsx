@@ -1,6 +1,6 @@
 import { ErrorBoundary } from '@/components';
 import { SecurityIncidentReport } from '@/features';
-import { SystemManagementIntegrationSettingsPage, SystemManagementToolsPage } from '@/pages';
+import { GroupSettingsPage, IntegrationSettingsPage, SystemManagementToolsPage } from '@/pages';
 import { RouteObject } from 'react-router-dom';
 import { referralHubsRoutes } from './referralHubs.routes';
 
@@ -17,7 +17,11 @@ export const systemManagementRoutes = (): RouteObject[] => [
           },
           {
             path: 'integrations',
-            element: <SystemManagementIntegrationSettingsPage />,
+            element: <IntegrationSettingsPage />,
+          },
+          {
+            path: 'group-settings',
+            element: <GroupSettingsPage />,
           },
         ],
       },

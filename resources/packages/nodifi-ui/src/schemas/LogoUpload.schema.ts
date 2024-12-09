@@ -1,7 +1,7 @@
 import { GroupLogoAcceptedFileType, GroupLogoMaxSize } from '@/constants';
 import z from 'zod';
 
-export const groupSettingLogoEditSchema = z
+export const logoUploadSchema = z
   .object({
     logoName: z.string(),
     size: z.number(),
@@ -25,4 +25,4 @@ export const groupSettingLogoEditSchema = z
     }
   });
 
-export type GroupSettingLogoEditSchemaType = z.infer<typeof groupSettingLogoEditSchema>;
+export type LogoUploadSchemaType = z.infer<typeof logoUploadSchema>;

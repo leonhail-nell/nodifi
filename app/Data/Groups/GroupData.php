@@ -5,14 +5,10 @@ declare(strict_types=1);
 namespace App\Data\Groups;
 
 use App\Data\Data;
-use App\Data\LenderData;
 use App\Models\Application\Group;
-use App\Models\Application\Lender;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use Illuminate\Support\Facades\Storage;
-use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Attributes\MapInputName;
-use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -38,8 +34,8 @@ class GroupData extends Data
         public readonly ?string $sidebarColour,
         public readonly ?string $sidebarTextColour,
         public readonly ?string $logoUrl,
-        #[DataCollectionOf(LenderData::class)]
-        public readonly DataCollection $topSixLenders,
+        /** @var array<string> */
+        public readonly array $topSixLenders,
         public readonly ?GroupWidgetData $widget,
         public readonly bool $canUseEquifax,
         public readonly ?string $accountName = '',
@@ -63,7 +59,7 @@ class GroupData extends Data
             $group->settings->theme->sidebarColour,
             $group->settings->theme->sidebarTextColour,
             self::getLogoUrl($group->settings->theme->logoPath),
-            self::getLendersOrdered($group->settings->lenders->topSix),
+            $group->settings->lenders->topSix,
             $group->settings->widget,
             $group->settings->canUseEquifax,
             $group->account_name,
@@ -79,16 +75,5 @@ class GroupData extends Data
         }
 
         return Storage::url($path);
-    }
-
-    /** @return \Spatie\LaravelData\DataCollection<\App\Data\LenderData> */
-    private static function getLendersOrdered(array $ids)
-    {
-        return LenderData::collection(
-            // We preserve the database ordering of the lenders as we want an ordered array
-            Lender::find($ids)->sortBy(function (Lender $lender) use ($ids) {
-                return array_search($lender->getKey(), $ids);
-            })->values()
-        );
     }
 }

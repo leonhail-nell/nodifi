@@ -1,4 +1,4 @@
-import { useCurrentUser } from '@/hooks';
+import { useGetTheme } from '@/hooks';
 import { breakpoints, componentsOverride, palette, shadows, typography } from '@/themes';
 import { getColorSwatches } from '@/utils';
 import {
@@ -8,7 +8,7 @@ import {
   ThemeOptions,
   createTheme,
 } from '@mui/material';
-import { ReactNode, useCallback, useMemo } from 'react';
+import { ReactNode, useMemo } from 'react';
 import '../globals.css?url';
 import { palette as afxPalette } from './assetFinanceExchange';
 
@@ -20,30 +20,20 @@ interface ThemeProps {
 }
 
 export const ThemeProvider = ({ children, afx }: ThemeProps) => {
-  const { data, isFetching } = useCurrentUser(!afx);
+  const { data: currentTheme, isFetching } = useGetTheme(!afx);
 
   const mode: ThemeMode = 'light';
-  const hasColorData = useMemo(() => data && (data.user.defaultGroup || data.tenant.theme), [data]);
-
-  const getColor = useCallback(
-    (colorType: 'primaryColour' | 'secondaryColour' | 'tertiaryColour') => {
-      const groupColor = data?.user.defaultGroup?.[colorType];
-      const tenantColor = data?.tenant.theme?.[colorType];
-      return groupColor || tenantColor || '';
-    },
-    [data]
-  );
 
   const paletteOverrides = useMemo(
     () =>
-      hasColorData && !afx
+      currentTheme
         ? {
-            primary: getColorSwatches(getColor('primaryColour')),
-            secondary: getColorSwatches(getColor('secondaryColour')),
-            tertiary: getColorSwatches(getColor('tertiaryColour')),
+            primary: getColorSwatches(currentTheme.primaryColour),
+            secondary: getColorSwatches(currentTheme.secondaryColour),
+            tertiary: getColorSwatches(currentTheme.tertiaryColour),
           }
         : {},
-    [getColor, hasColorData, afx]
+    [currentTheme]
   );
 
   const themeOptions: ThemeOptions = useMemo(
@@ -51,13 +41,13 @@ export const ThemeProvider = ({ children, afx }: ThemeProps) => {
       palette: {
         ...palette['light'],
         ...(afx && { ...afxPalette['light'] }),
-        ...(hasColorData && { ...paletteOverrides }),
+        ...paletteOverrides,
       },
       typography,
       breakpoints,
       shadows: shadows[mode],
     }),
-    [paletteOverrides, mode, hasColorData, afx]
+    [paletteOverrides, mode, afx]
   );
 
   const defaultTheme = createTheme(themeOptions);

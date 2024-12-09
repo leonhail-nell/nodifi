@@ -1,0 +1,44 @@
+import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
+import { useFeatureAccess } from '@/hooks';
+import { GroupsOutlined, IntegrationInstructionsOutlined } from '@mui/icons-material';
+import { Stack } from '@mui/material';
+import { Link } from 'react-router-dom';
+
+export const MyCRMEmbeddedToolsPage = () => {
+  const { isAccessible } = useFeatureAccess();
+
+  return (
+    <PageContainer>
+      <PageHeader>
+        <PageTitle title="Asset Settings" />
+      </PageHeader>
+
+      <Stack spacing={4}>
+        <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+          {isAccessible('canViewGroups') && (
+            <Link to={'/system-management/group-settings'}>
+              <NavigationCard
+                id={'groupSettings'}
+                icon={GroupsOutlined}
+                type={'vertical'}
+                title={'Group Settings'}
+                description={'Personalise and customise options available for your group.'}
+                sx={{ height: '100%' }}
+              />
+            </Link>
+          )}
+          <Link to={'/system-management/integrations'}>
+            <NavigationCard
+              id={'lenderIntegrationSettings'}
+              icon={IntegrationInstructionsOutlined}
+              type={'vertical'}
+              title={'Lender Integration Settings'}
+              description={'Configure your integrations with lenders to enable direct API submissions.'}
+              sx={{ height: '100%' }}
+            />
+          </Link>
+        </LayoutGrid>
+      </Stack>
+    </PageContainer>
+  );
+};

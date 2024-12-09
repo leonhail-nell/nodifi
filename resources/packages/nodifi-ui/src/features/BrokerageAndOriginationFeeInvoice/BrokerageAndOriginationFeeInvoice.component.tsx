@@ -25,7 +25,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
   onClickPreview,
   onClickDownload,
 }: BrokerageAndOriginationFeeInvoiceProps): ReactElement => {
-  const { data: currentUser, isSuccess } = useCurrentUser();
+  const { data: currentUser, isSuccess, isLoading } = useCurrentUser();
 
   const methods = useForm<BrokerageAndOriginationInvoiceSchemaType>({
     resolver: zodResolver(brokerageAndOriginationInvoiceSchema),
@@ -99,7 +99,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
         </Typography>
       </PageHeader>
 
-      <PageContent>
+      <PageContent isLoading={isLoading}>
         <FormProvider {...methods}>
           <BrokerageAndOriginationFeeInvoiceForm application={application} />
           <PayeeDetailsForm />

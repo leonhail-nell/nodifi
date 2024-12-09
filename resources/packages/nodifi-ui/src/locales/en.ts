@@ -215,6 +215,7 @@ export default {
     },
     common: {
       required: '{{field}} is required',
+      alreadySelected: '{{field}} is already selected',
     },
   },
   notification: {
