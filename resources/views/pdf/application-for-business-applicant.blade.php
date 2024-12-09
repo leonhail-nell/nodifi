@@ -24,5 +24,11 @@
         <div class="page-break"></div>
 
         <x-applications.securities :application="$application" />
+
+        <div class="page-break"></div>
+
+        @foreach ($businesses as $business)
+            <x-applications.business-details :business="$business" />
+        @endforeach
     </body>
 </html>

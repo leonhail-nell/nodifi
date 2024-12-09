@@ -8,6 +8,7 @@ use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
+use App\Nodifi\Support\PartTree\PartTree;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use RuntimeException;
@@ -43,6 +44,8 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
     {
         $group = $this->application->group;
 
+        $tree = PartTree::make($this->application);
+
         return [
             'logoPath' => $this->application
                 ->owner
@@ -52,6 +55,7 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
             'licenseeAbn' => $group->abn ?? 'No Licensee ABN Provided',
             'generatedAt' => $this->generatedAt->format('Y/m/d'),
             'application' => $this->application,
+            'businesses' => $tree->businesses(),
         ];
     }
 
