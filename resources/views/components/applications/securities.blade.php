@@ -1,9 +1,7 @@
 <!-- START securities -->
-<div class="row">
-    <div class="col-12">
-        <h2 class="text-muted mb-0">Details</h2>
-        <h1 class="mt-0 mb-0">Securities</h1>
-    </div>
+<div class="section-header mb-0">
+    <p>Details</p>
+    <h1>Securities</h1>
 </div>
 
 <div class="row">

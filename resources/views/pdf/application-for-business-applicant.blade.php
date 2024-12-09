@@ -15,7 +15,7 @@
 
         <x-applications.group-details :application="$application" />
 
-        <hr class="mt-4"/>
+        <hr class="mt-4 mb-4"/>
 
         <x-applications.application-for-business-summary :application="$application" />
 
@@ -24,6 +24,10 @@
         <div class="page-break"></div>
 
         <x-applications.securities :application="$application" />
+
+        <div class="page-break"></div>
+
+        <x-applications.business-structure :application="$application" />
 
         <div class="page-break"></div>
 

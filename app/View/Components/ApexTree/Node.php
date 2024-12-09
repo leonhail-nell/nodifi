@@ -30,4 +30,18 @@ readonly class Node
             children: array_map(self::fromNodeData(...), $nodeData->children->all()),
         );
     }
+
+    public function withRootNodeColours(
+        string $colour,
+        string $textColour,
+    ): self {
+        return new self(
+            id: $this->id,
+            content: $this->content->withColours(
+                $colour,
+                $textColour
+            ),
+            children: $this->children,
+        );
+    }
 }

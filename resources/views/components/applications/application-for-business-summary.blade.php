@@ -1,8 +1,10 @@
 <!-- START application-for-business-summary -->
 <div class="row">
     <div class="col-12">
-        <h2 class="text-muted mb-0">Summary</h2>
-        <h1 class="mt-0 mb-0">Application Summary</h1>
+        <div class="section-header mb-0">
+            <p>Summary</p>
+            <h1>Application Summary</h1>
+        </div>
 
         <div class="mt-4 strong">Applicant</div>
         <div class="">

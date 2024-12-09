@@ -30,7 +30,7 @@ class EntityStructures extends Component
 
         $primaryBorrowerRoleTree = ApexTreeData::fromNodeData(
             NodeData::fromPart($this->partTree->primaryStructure())
-        );
+        )->withRootNodeColours('#7f7f7f', '#ffffff');
 
         $otherStructuresRoleTree = $this->partTree
             ->specialPurposeVehicles()
