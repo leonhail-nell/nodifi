@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+use App\AccountSettings\Group\Http\Controllers\DeleteLogoController;
+use Laravel\Passport\Passport;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\deleteJson;
+
+uses(TenantedTestCase::class);
+
+describe(DeleteLogoController::class, function () {
+    it('will prevent the user from deleting if the have no default group set', function () {
+        $user = $this->resolveActor('group_app_manager');
+        $user->defaultGroup()->dissociate()->save();
+
+        Passport::actingAs($user->refresh());
+
+        deleteJson(route('api.v2.account-settings.group.logo.delete'))
+            ->assertForbidden();
+    });
+
+    it('will prevent a non-authorised user from resetting the logo', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        deleteJson(route('api.v2.account-settings.group.logo.delete'))
+            ->assertForbidden();
+    });
+
+    it('can reset the users default groups logo', function () {
+        Passport::actingAs($user = $this->resolveActor('group_app_manager'));
+        $user->defaultGroup->settings->theme->logoPath = 'logo.png';
+
+        deleteJson(route('api.v2.account-settings.group.logo.delete'))
+            ->assertNoContent();
+
+        expect($user->refresh()->defaultGroup)
+            ->settings->theme->logoPath->toBeNull();
+    });
+
+    it('will still succeed if the users default group logo is not set', function () {
+        Passport::actingAs($user = $this->resolveActor('group_app_manager'));
+        $user->defaultGroup->settings->theme->logoPath = null;
+
+        deleteJson(route('api.v2.account-settings.group.logo.delete'))
+            ->assertNoContent();
+
+        expect($user->refresh()->defaultGroup)
+            ->settings->theme->logoPath->toBeNull();
+    });
+});

@@ -11,7 +11,7 @@ export const logoUploadSchema = z
     if (!size || size > GroupLogoMaxSize) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Maximum file size: 512KB.',
+        message: 'Maximum file size: 2MB.',
         path: ['logoName'],
       });
     }

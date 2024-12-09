@@ -7,4 +7,4 @@ export type KeyOfGroupLogoFallback = keyof typeof GroupLogoFallback;
 
 export const GroupLogoAcceptedFileType = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'];
 
-export const GroupLogoMaxSize = 512000; // 512KB
+export const GroupLogoMaxSize = 2000000; // 2MB

@@ -590,6 +590,11 @@ Route::middleware([
 
             Route::prefix('group')->name('group.')->group(function () {
                 Route::put('/', Group\UpdateTopSixLendersController::class)->name('update');
+
+                Route::prefix('logo')->name('logo.')->group(function () {
+                    Route::post('/', Group\UploadLogoController::class)->name('upload');
+                    Route::delete('/', Group\DeleteLogoController::class)->name('delete');
+                });
             });
 
             Route::get('/theme', GetThemeController::class)->name('theme');

@@ -10,7 +10,7 @@ export const MyCRMEmbeddedToolsPage = () => {
   return (
     <PageContainer>
       <PageHeader>
-        <PageTitle title="Asset Settings" />
+        <PageTitle title={'Asset Settings'} />
       </PageHeader>
 
       <Stack spacing={4}>

@@ -8,7 +8,7 @@ import {
   TopSixLenders,
 } from '@/components';
 import { NodifiIntegrations } from '@/constants';
-import { useCurrentUser, useEmbed, useLenders, useUpdateTopSixLenders } from '@/hooks';
+import { useCurrentUser, useDeleteLogo, useEmbed, useLenders, useUpdateTopSixLenders, useUploadLogo } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { LogoUploadSchemaType, TopSixLenderSchemaType, logoUploadSchema, topSixLenderSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,8 +23,10 @@ export const GroupSettingsPage = () => {
   const { addNotification } = useNotifications();
 
   const { data: lenders } = useLenders();
-  const { data: currentUser } = useCurrentUser();
+  const { data: currentUser, isLoading } = useCurrentUser();
   const { mutate: updateTopSixLenders, isLoading: updatingTopSixIsLoading } = useUpdateTopSixLenders();
+  const { mutate: uploadGroupLogo, isLoading: uploadingLogoIsLoading } = useUploadLogo();
+  const { mutate: deleteGroupLogo } = useDeleteLogo();
 
   const { control, reset, handleSubmit, setValue } = useForm<LogoUploadSchemaType>({
     resolver: zodResolver(logoUploadSchema),
@@ -70,15 +72,24 @@ export const GroupSettingsPage = () => {
     })();
   }, [addNotification, handleTopSixSubmit, updateTopSixLenders]);
 
-  const handleLogoUpload = useCallback(() => {
-    handleSubmit((data) => {
-      console.log(data);
-    })();
-  }, [handleSubmit]);
+  const handleLogoUpload = useCallback(
+    (file: File) => {
+      handleSubmit(() => {
+        uploadGroupLogo(file, {
+          onSuccess: () => addNotification({ title: 'Logo successfully uploaded', severity: 'success' }),
+          onError: () => addNotification({ title: 'Failed to upload logo', severity: 'error' }),
+        });
+      })();
+    },
+    [addNotification, handleSubmit, uploadGroupLogo]
+  );
 
-  const handleLogoReset = useCallback(() => {
-    console.log('PUT RESET FUNCTION HERE');
-  }, []);
+  const handleLogoRemove = useCallback(() => {
+    deleteGroupLogo(undefined, {
+      onSuccess: () => addNotification({ title: 'Logo has been removed', severity: 'success' }),
+      onError: () => addNotification({ title: 'Failed to remove logo', severity: 'error' }),
+    });
+  }, [addNotification, deleteGroupLogo]);
 
   return (
     <PageContainer size={'lg'}>
@@ -86,7 +97,7 @@ export const GroupSettingsPage = () => {
         <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} />
         <PageTitle title={'Group Settings'} />
       </PageHeader>
-      <PageContent spacing={2}>
+      <PageContent spacing={2} isLoading={isLoading}>
         <Box bgcolor={(theme) => theme.palette.grey[100]} p={3} borderRadius={2}>
           <Typography variant={'body2'}>{currentUser?.user?.defaultGroup?.name}</Typography>
         </Box>
@@ -105,9 +116,9 @@ export const GroupSettingsPage = () => {
               theme={currentUser?.tenant?.theme}
               reset={reset}
               setValue={setValue}
-              loading={false}
+              loading={uploadingLogoIsLoading}
               onSave={handleLogoUpload}
-              handleReset={handleLogoReset}
+              onDelete={handleLogoRemove}
             />
           </>
         )}
