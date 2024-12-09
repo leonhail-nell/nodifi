@@ -42,6 +42,11 @@ class ReferralHubAgreementFeeFactory extends Factory
                     maximumNaf: Money::make(5_000),
                     feePaid: Money::make(250),
                 ),
+                new FlatFeeData(
+                    minimumNaf: Money::make(5_000),
+                    maximumNaf: null,
+                    feePaid: Money::make(500),
+                ),
             ],
         ]);
     }

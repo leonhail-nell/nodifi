@@ -52,6 +52,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $bid_status
  * @property-read \App\Nodifi\Enum\ApplicantType|null $applicant_type
  * @property-read \Carbon\CarbonInterface|null $actual_early_payout_date
+ * @property-read \App\Models\Application\ReferralHubAgreement|null $associated_referral_hub_agreement
  * @property-read \App\Nodifi\Money\Money $purchase_deposit_trade_in_amount
  * @property-read \App\Nodifi\Money\Money $purchase_payment_payout_amount
  * @property-read \App\Nodifi\Money\Money $purchase_price
@@ -1434,6 +1435,17 @@ class Application extends Model
     {
         return $this->status?->isDraft()
             && $this->stage?->isNew();
+    }
+
+    protected function associatedReferralHubAgreement(): Attribute
+    {
+        return new Attribute(
+            get: fn () => filled($this->referredTo) && filled($this->referredBy?->defaultGroup) && filled($this->created_at)
+                ? ReferralHubAgreement::forHubAndGroup($this->referredTo, $this->referredBy->defaultGroup)
+                    ->activeWhen($this->created_at)
+                    ->first()
+                : null
+        );
     }
 
     protected function lender(): Attribute

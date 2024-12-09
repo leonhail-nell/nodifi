@@ -68,8 +68,8 @@ describe(ReferralHubAgreement::class, function () {
             ->toHaveCount(2);
 
         expect($data[0])
-            ->description->toBe('$100 to $250')
-            ->fees->toHaveCount(2);
+            ->description->toBe('$100 to $500')
+            ->fees->toHaveCount(3);
 
         expect($data[1])
             ->description->toBe('10.0% up to $10,000')

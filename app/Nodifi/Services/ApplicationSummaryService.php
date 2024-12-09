@@ -3,6 +3,7 @@
 namespace App\Nodifi\Services;
 
 use App\Nodifi\ApplicationInfoService;
+use App\Nodifi\Support\SplitCalculator;
 use Illuminate\Support\Str;
 
 class ApplicationSummaryService extends ApplicationInfoService
@@ -24,11 +25,21 @@ class ApplicationSummaryService extends ApplicationInfoService
 
         $totalCommission = $this->totalCommission(['actual_broker_fee', 'actual_broker_commission_inc_gst'], 'actual');
 
+        $partnerSplit = null;
+
+        if (filled($this->loan)) {
+            $splitCalculation = SplitCalculator::fromLoan($this->loan)->toMoney();
+
+            $partnerSplit = $splitCalculation->isZero()
+                ? null
+                : $splitCalculation->toDecimal();
+        }
+
         $keyInfo = array_merge(
             $this->getSubmittedDate(),
             $summarise,
             $totalCommission,
-            ['actual-partner-split' => bcmul(1, data_get($this->loan, 'actual_partner_split'), 2)]
+            ['actual-partner-split' => $partnerSplit],
         );
 
         $loanDetails = $this->summarise($this->loan, [

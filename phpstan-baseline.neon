@@ -6981,11 +6981,6 @@ parameters:
 			path: app/Http/Resources/MyCrm/Application.php
 
 		-
-			message: "#^Cannot access property \\$actual_partner_split on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Http/Resources/MyCrm/Application.php
-
-		-
 			message: "#^Cannot access property \\$actual_payment_frequency on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/Http/Resources/MyCrm/Application.php
@@ -36841,11 +36836,6 @@ parameters:
 			path: app/Nodifi/Services/ApplicationSummaryService.php
 
 		-
-			message: "#^Parameter \\#1 \\$num1 of function bcmul expects string, int given\\.$#"
-			count: 1
-			path: app/Nodifi/Services/ApplicationSummaryService.php
-
-		-
 			message: "#^Parameter \\#1 \\$resource of method App\\\\Nodifi\\\\ApplicationInfoService\\:\\:summarise\\(\\) expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable, App\\\\Models\\\\Application\\\\Loan\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Services/ApplicationSummaryService.php
@@ -38329,11 +38319,6 @@ parameters:
 			message: "#^Property App\\\\Models\\\\Application\\\\Lead\\:\\:\\$person_1_part \\(string\\|null\\) does not accept int\\|string\\|null\\.$#"
 			count: 1
 			path: app/Observers/Application/LeadObserver.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$total_naf\\.$#"
-			count: 1
-			path: app/Observers/Application/LoanObserver.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$recalculated_required_loan_amount\\.$#"

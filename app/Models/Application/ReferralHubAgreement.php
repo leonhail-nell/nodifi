@@ -6,6 +6,7 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use App\User;
+use Carbon\CarbonInterface;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -78,6 +79,18 @@ class ReferralHubAgreement extends Model
         $query->whereNotNull('executed_at')
             ->whereNull('terminated_at')
             ->whereNull('deleted_at');
+    }
+
+    public function scopeActiveWhen(Builder $query, CarbonInterface $referralCreated): void
+    {
+        $query->where(fn ($query) => $query
+            ->whereNull('deleted_at')
+            ->where('executed_at', '<=', $referralCreated)
+            ->where(fn ($query) => $query
+                ->where('terminated_at', '>=', $referralCreated)
+                ->orWhereNull('terminated_at')
+            )
+        );
     }
 
     public function isActive(): bool

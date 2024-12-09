@@ -120,8 +120,8 @@ describe(GetReferralHubAgreementController::class, function () {
                 ->has('agreement.fees.1', fn (AssertableJson $json) => $json
                     ->where('loanType', ReferralHubLoanType::ConsumerAsset->value)
                     ->where('feeType', ReferralHubFeeType::FlatFee->value)
-                    ->where('description', '$100 to $250')
-                    ->has('fees', 2)
+                    ->where('description', '$100 to $500')
+                    ->has('fees', 3)
                     ->has('fees.0', fn (AssertableJson $json) => $json
                         ->where('minimumNaf.value', '0.00')
                         ->where('minimumNaf.currency', '$0.00')

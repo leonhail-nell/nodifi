@@ -16,7 +16,6 @@ use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Observers\Application\LoanObserver;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
-use Exception;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -24,13 +23,13 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
  * @property-read \App\Nodifi\Money\Money $total_commissions
  * @property-read \App\Nodifi\Money\Money $total_bank_fees
  * @property-read \App\Nodifi\Money\Money $total_financed_fees
+ * @property-read int|float|null $total_naf
  * @property-read \App\Nodifi\Money\Money $total_upfront_fees
  * @property-read string $lender_name
  * @property-read \Brick\Math\BigDecimal $brokerage_net_percentage
@@ -502,32 +501,6 @@ class Loan extends Model
                 ]);
 
                 return Money::make(0)->add(...$financedFees);
-            }
-        );
-    }
-
-    /**
-     * We have removed the duplicate field in the database but adding this fallback method just in case
-     * there's something deep and dark attempting to call this field.
-     */
-    protected function actualNaf(): Attribute
-    {
-        return Attribute::make(
-            get: function () {
-                Log::warning('`Something is getting `actual_naf`: {backtrace}', [
-                    'backtrace' => (new Exception())->getTraceAsString(),
-                ]);
-
-                return $this->actual_total_amount_financed;
-            },
-            set: function (?float $actualNaf) {
-                Log::warning('`Something is setting `actual_naf`: {backtrace}', [
-                    'backtrace' => (new Exception())->getTraceAsString(),
-                ]);
-
-                $this->update([
-                    'actual_total_amount_financed' => $actualNaf,
-                ]);
             }
         );
     }

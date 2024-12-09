@@ -3,6 +3,7 @@
 namespace App\Http\Resources\MyCrm;
 
 use App\Models\Application\Purchase;
+use App\Nodifi\Support\SplitCalculator;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
 
@@ -39,7 +40,9 @@ class Application extends JsonResource
             'repayment-amount' => $this->loan->getRepayment() ?: null,
             'repayment-frequency' => $this->loan->actual_payment_frequency,
             'loan-term' => $this->loan->actual_term_months ?: null,
-            'referrer-commission' => $this->loan->actual_partner_split ?: null,
+            'referrer-commission' => (is_null($this->loan) || ($splitCalculator = SplitCalculator::fromLoan($this->loan)->toMoney())->isZero())
+                ? null
+                : $splitCalculator->toFloat(),
             'referral-id' => sprintf('%s-%s', Str::of(tenant()->name)->replace(' ', '')->lower(), $this->id),
             'referral-agent' => $this->creditOfficer?->name,
             'origination-fee' => $this->loan->actual_broker_fee,

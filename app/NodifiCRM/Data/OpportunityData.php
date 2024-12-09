@@ -7,6 +7,7 @@ namespace App\NodifiCRM\Data;
 use App\Data\Data;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Support\SplitCalculator;
 
 class OpportunityData extends Data
 {
@@ -19,7 +20,9 @@ class OpportunityData extends Data
         public readonly ?string $SettlementDate__c,
         public readonly ?int $LoanTerm__c,
         public readonly ?float $BalloonAmount__c,
-        public readonly ?string $ApprovalDate__c) {}
+        public readonly ?string $ApprovalDate__c,
+        public readonly ?float $PartnerSplit__c,
+    ) {}
 
     public static function fromApplication(Application $application): self
     {
@@ -32,7 +35,10 @@ class OpportunityData extends Data
             SettlementDate__c: $application->settlement_date?->format('Y-m-d'),
             LoanTerm__c : $application->loan?->actual_term_months,
             BalloonAmount__c : $application->loan?->actual_balloon,
-            ApprovalDate__c : $application->approval_date?->format('Y-m-d')
+            ApprovalDate__c : $application->approval_date?->format('Y-m-d'),
+            PartnerSplit__c : filled($application->loan)
+                ? SplitCalculator::fromLoan($application->loan)->toFloat()
+                : null,
         );
     }
 

@@ -42,6 +42,7 @@ it('syncs application information to an opportunity', function () {
                 'LoanTerm__c' => 72,
                 'BalloonAmount__c' => 999.99,
                 'ApprovalDate__c' => '2024-04-19',
+                'PartnerSplit__c' => 39000.00,
             ],
         ])->once();
     });
@@ -123,6 +124,7 @@ it('syncs application information to an opportunity with no settlement date', fu
                 'LoanTerm__c' => 60,
                 'BalloonAmount__c' => null,
                 'ApprovalDate__c' => '2024-04-19',
+                'PartnerSplit__c' => 39000.00,
             ],
         ])->once();
     });
@@ -199,6 +201,7 @@ it('maps a stage to valid substages', function () {
                 'LoanTerm__c' => 72,
                 'BalloonAmount__c' => 999.99,
                 'ApprovalDate__c' => null,
+                'PartnerSplit__c' => 39000.00,
             ],
         ])->once();
     });
