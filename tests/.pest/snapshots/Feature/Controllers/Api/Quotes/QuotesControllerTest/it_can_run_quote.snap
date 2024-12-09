@@ -23,6 +23,7 @@
     "vendor_type": "Dealer",
     "property_owner": "No",
     "asset_broker": "No",
+    "electric_vehicle": "No",
     "use_defaults": "No",
     "token": "thisisthetoken"
 }

@@ -1,0 +1,549 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "Engagement-12257-CommercialFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-12257-CommercialFinance",
+        "Address": [
+          {
+            "@AustralianPostCode": "3181",
+            "@AustralianState": "VIC",
+            "@City": "Prahran",
+            "@Country": "AU",
+            "@Latitude": -37.8552783,
+            "@Longitude": 145.0079824,
+            "@Suburb": "Prahran",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605279",
+            "Standard": { "@StreetNumber": "14" }
+          },
+          {
+            "@AustralianPostCode": "3121",
+            "@AustralianState": "VIC",
+            "@City": "Cremorne",
+            "@Country": "AU",
+            "@Latitude": -37.82564,
+            "@Longitude": 144.991233,
+            "@Suburb": "Cremorne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605280",
+            "Standard": { "@StreetNumber": "9-11" }
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3875",
+            "@AustralianState": "VIC",
+            "@City": "EAST BAIRNSDALE",
+            "@Country": "AU",
+            "@Latitude": -37.8267094,
+            "@Longitude": 147.6484336,
+            "@Suburb": "EAST BAIRNSDALE",
+            "@Type": "Standard",
+            "@UniqueID": "Address_2839999",
+            "Standard": {
+              "@StreetName": "EASTCOAST",
+              "@StreetNumber": "14",
+              "@StreetType": "Court"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "CompanyApplicant": [
+          {
+            "@ACN": "660374505",
+            "@ApplicantType": "Borrower",
+            "@BusinessName": "2XXXXXXXXXXXXXXXd",
+            "@BusinessStructure": "Company",
+            "@LicenceNumber": "",
+            "@NumberOfDirectors": 1,
+            "@NumberOfPartners": 0,
+            "@NumberOfShareholders": 4,
+            "@PrimaryApplicant": "No",
+            "@UniqueID": "Family_339062",
+            "Business": {
+              "ConcentrationRisk": {
+                "@CustomerOrSupplierConcentration": "No"
+              },
+              "Diversification": {},
+              "ImportExport": {},
+              "PropertyInvestment": {}
+            },
+            "Contact": {
+              "@PreferredContact": "Office Phone",
+              "OfficePhone": { "@Number": "" }
+            },
+            "DeclaredIncome": { "@IncomeAmount": 80000.0 },
+            "Director": [{ "@x_Director": "Family_10409584" }],
+            "Shareholder": [
+              { "@PercentOwned": 10.0, "@x_Shareholder": "Family_10409583" },
+              { "@PercentOwned": 45.0, "@x_Shareholder": "Family_390519" },
+              { "@PercentOwned": 40.0, "@x_Shareholder": "Family_390520" },
+              { "@PercentOwned": 5.0, "@x_Shareholder": "Family_390524" }
+            ]
+          }
+        ],
+        "CompanyFinancials": [
+          {
+            "@UniqueID": "Family_339062",
+            "BalanceSheet": {
+              "@NetAssets": 80000.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 90000.0,
+                "@TotalAssets": 90000.0,
+                "@TotalCurrentAssets": 90000.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 10000.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 10000.0 }
+          },
+          {
+            "@UniqueID": "Family_390519",
+            "BalanceSheet": {
+              "@NetAssets": 4421321.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 4444444.0,
+                "@TotalAssets": 4444444.0,
+                "@TotalCurrentAssets": 4444444.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 23123.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 20.0 }
+          },
+          {
+            "@UniqueID": "Family_390520",
+            "BalanceSheet": {
+              "@NetAssets": 0.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 0.0,
+                "@TotalAssets": 0.0,
+                "@TotalCurrentAssets": 0.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 0.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 0.0 }
+          },
+          {
+            "@UniqueID": "Family_390524",
+            "BalanceSheet": {
+              "@NetAssets": 0.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 0.0,
+                "@TotalAssets": 0.0,
+                "@TotalCurrentAssets": 0.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 0.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 0.0 }
+          },
+          {
+            "@UniqueID": "Family_390525",
+            "BalanceSheet": {
+              "@NetAssets": 0.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 0.0,
+                "@TotalAssets": 0.0,
+                "@TotalCurrentAssets": 0.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 0.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 0.0 }
+          }
+        ],
+        "Household": [
+          {
+            "@NumberOfAdults": 2,
+            "@NumberOfDependants": 0,
+            "@UniqueID": "Family_4285516",
+            "ExpenseDetails": {}
+          }
+        ],
+        "Liability": [
+          {
+            "@AnnualInterestRate": 0.0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 1232.0,
+            "@CreditCardType": "Visa",
+            "@CreditLimit": 2222.0,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 1232.0,
+            "@Type": "Credit Card",
+            "@UniqueID": "FinancialLiability_67457182",
+            "AccountNumber": {},
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 50.0, "@x_Party": "Family_10409583" }]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 222.0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 1.25,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 10000.0,
+            "@CreditLimit": 20000.0,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 10000.0,
+            "@Type": "Commercial Bill",
+            "@UniqueID": "FinancialLiability_67457176",
+            "AccountNumber": {
+              "@AccountName": "Fake Acct",
+              "@AccountNumber": "123456789",
+              "@BSB": "123456"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "Yes"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 100.0, "@x_Party": "Family_339062" }]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 1000.0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "Yes"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0.0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 23123.0,
+            "@CreditLimit": 232233.0,
+            "@Description": "Other",
+            "@HasArrears": "No",
+            "@OutstandingBalance": 23123.0,
+            "@Type": "Other",
+            "@UniqueID": "FinancialLiability_67457187",
+            "AccountNumber": {},
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 100.0, "@x_Party": "Family_390519" }]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 22222.0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@LoanType": "Term Loan",
+            "@LVR": 0.0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [{ "@Frequency": "Monthly" }]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "NonRealEstateAsset": [
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Other",
+            "@UniqueID": "FinancialInfo_16434692",
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 90000.0
+            },
+            "OtherAsset": {
+              "@Description": "Stuff and things",
+              "@Type": "Other"
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 100.0, "@x_Party": "Family_339062" }]
+            }
+          }
+        ],
+        "OtherIncome": [
+          {
+            "@Amount": 80000.0,
+            "@Description": "Profits bby $$$$",
+            "@Frequency": "Monthly",
+            "@IsTaxable": "Yes",
+            "@Type": "Other Income",
+            "@UniqueID": "FinancialInfo_6569293",
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 100.0, "@x_Party": "Family_339062" }]
+            }
+          },
+          {
+            "@Amount": 99999.0,
+            "@Description": "Money money money",
+            "@Frequency": "Monthly",
+            "@IsTaxable": "Yes",
+            "@Type": "Other Income",
+            "@UniqueID": "FinancialInfo_6569296",
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [{ "@Percent": 100.0, "@x_Party": "Family_390519" }]
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "12257",
+          "@IsBridgingFinance": "No"
+        },
+        "PersonApplicant": [
+          {
+            "@ApplicantType": "Guarantor",
+            "@FirstHomeBuyer": "No",
+            "@HasPreviousName": "No",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Married",
+            "@PrimaryApplicant": "No",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_5131676",
+            "@x_Accountant": "Family_2725754",
+            "@x_Household": "Family_4285516",
+            "@x_Solicitor": "Family_2725735",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@StartDate": "2022-02-23",
+                "@x_ResidentialAddress": "Address_2839999",
+                "Duration": { "@Length": 31, "@Units": "Months" }
+              },
+              "EmailAddress": [{ "@EmailType": "Home" }],
+              "HomePhone": { "@Number": "55555555550" },
+              "Mobile": { "@Number": "61455555555" }
+            },
+            "PersonName": {
+              "@FirstName": "Charles",
+              "@MiddleNames": "",
+              "@Surname": "XXXXi"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "No",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "No",
+              "@PrivacyActConsentSigned": "No"
+            },
+            "ResponsibleLending": { "@AnticipatedChanges": "No" }
+          }
+        ],
+        "RelatedCompany": [
+          {
+            "@BusinessName": "Eggplants International",
+            "@CompanyName": "Eggplants International",
+            "@UniqueID": "Family_390519",
+            "Contact": { "OfficePhone": { "@Number": "" } }
+          },
+          {
+            "@BusinessName": "Potatoes National",
+            "@CompanyName": "Potatoes National",
+            "@UniqueID": "Family_390520",
+            "Contact": { "OfficePhone": { "@Number": "" } }
+          },
+          {
+            "@BusinessName": "Partners in Crime",
+            "@CompanyName": "Partners in Crime",
+            "@UniqueID": "Family_390524",
+            "Contact": { "OfficePhone": { "@Number": "" } }
+          },
+          {
+            "@BusinessName": "Howdy Partner",
+            "@CompanyName": "Howdy Partner",
+            "@UniqueID": "Family_390525",
+            "Contact": { "OfficePhone": { "@Number": "" } }
+          },
+          {
+            "@BusinessName": "SXm",
+            "@CompanyName": "Sam XXXn",
+            "@UniqueID": "Family_2725735",
+            "Contact": {
+              "@Email": "sXXXX3@gXXXX.XXm",
+              "ContactPerson": { "@FirstName": "Sam", "@Surname": "XXXn" }
+            }
+          },
+          {
+            "@BusinessName": "JXXXg",
+            "@CompanyName": "Jiang XXXg",
+            "@UniqueID": "Family_2725754",
+            "Contact": {
+              "@Email": "jXXXg@lXXXXXXX.Xu",
+              "ContactPerson": { "@FirstName": "Jiang", "@Surname": "XXXg" }
+            }
+          }
+        ],
+        "RelatedPerson": [
+          {
+            "@UniqueID": "Family_10409583",
+            "Contact": { "Mobile": { "@Number": "+610444444444" } },
+            "PersonName": { "@FirstName": "Potato", "@Surname": "Head" }
+          },
+          {
+            "@UniqueID": "Family_10409584",
+            "Contact": { "Mobile": { "@Number": "+610444444222" } },
+            "PersonName": { "@FirstName": "Egg", "@Surname": "Head" }
+          },
+          {
+            "@UniqueID": "Family_10409588",
+            "Contact": { "Mobile": { "@Number": "+610455555555" } },
+            "PersonName": { "@FirstName": "Dir", "@Surname": "Ector" }
+          },
+          {
+            "@UniqueID": "Family_10409589",
+            "Contact": { "Mobile": { "@Number": "+610466666666" } },
+            "PersonName": { "@FirstName": "Trust", "@Surname": "Me" }
+          },
+          {
+            "@UniqueID": "Family_10409590",
+            "Contact": { "Mobile": { "@Number": "+610433333333" } },
+            "PersonName": { "@FirstName": "Set", "@Surname": "Lor" }
+          },
+          {
+            "@UniqueID": "Family_10409591",
+            "Contact": { "Mobile": { "@Number": "+610422222222" } },
+            "PersonName": { "@FirstName": "Part", "@Surname": "Ner" }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "517192",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "customerservice@loanmarket.com.au",
+              "@x_Address": "Address_807535",
+              "OfficePhone": { "@Number": "1800 763 486 (free call)" }
+            }
+          },
+          "Company": {
+            "@ABN": "63605295234",
+            "@CompanyName": "Entourage Finance Pty Ltd",
+            "@LicenceNumber": "475676"
+          },
+          "LoanWriter": {
+            "@FirstName": "Damien",
+            "@NameTitle": "Mr",
+            "@Surname": "RXXXXXXe",
+            "@UniqueID": "Family_2435409",
+            "Contact": {
+              "@Email": "commercial.lending@nodifi.test",
+              "@x_Address": "Address_3605279",
+              "Fax": { "@Number": "" },
+              "Mobile": { "@Number": "0421555555" },
+              "OfficePhone": { "@Number": "0555555551" }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": { "Submit": { "@AssessmentType": "Full" } }
+    },
+    "Publisher": {},
+    "Recipient": [{}],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.73"
+    }
+  }
+}

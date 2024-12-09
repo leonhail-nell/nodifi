@@ -1,0 +1,285 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "Engagement-12259-CommercialFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-12259-CommercialFinance",
+        "Address": [
+          {
+            "@AustralianPostCode": "3181",
+            "@AustralianState": "VIC",
+            "@City": "Prahran",
+            "@Country": "AU",
+            "@Latitude": -37.8552783,
+            "@Longitude": 145.0079824,
+            "@Suburb": "Prahran",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605279",
+            "Standard": { "@StreetNumber": "14" }
+          },
+          {
+            "@AustralianPostCode": "3121",
+            "@AustralianState": "VIC",
+            "@City": "Cremorne",
+            "@Country": "AU",
+            "@Latitude": -37.82564,
+            "@Longitude": 144.991233,
+            "@Suburb": "Cremorne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605280",
+            "Standard": { "@StreetNumber": "9-11" }
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "CompanyApplicant": [
+          {
+            "@ABN": "12 345 678 901",
+            "@ABNVerified": "Yes",
+            "@ApplicantType": "Borrower",
+            "@BusinessName": "Wine Brothers",
+            "@BusinessStructure": "Partnership",
+            "@LicenceNumber": "",
+            "@NumberOfDirectors": 0,
+            "@NumberOfPartners": 3,
+            "@NumberOfShareholders": 0,
+            "@PrimaryApplicant": "No",
+            "@UniqueID": "Family_390526",
+            "Business": {
+              "ConcentrationRisk": {
+                "@CustomerOrSupplierConcentration": "No"
+              },
+              "Diversification": {},
+              "ImportExport": {},
+              "PropertyInvestment": {}
+            },
+            "Contact": {
+              "@Email": "wine.brothers@email.com",
+              "@PreferredContact": "Email",
+              "OfficePhone": { "@Number": "" }
+            },
+            "DeclaredIncome": {},
+            "Partner": [
+              { "@PercentOwned": 0.0, "@x_Partner": "Family_10409595" },
+              { "@PercentOwned": 0.0, "@x_Partner": "Family_390527" },
+              { "@PercentOwned": 0.0, "@x_Partner": "Family_390529" }
+            ]
+          }
+        ],
+        "CompanyFinancials": [
+          {
+            "@UniqueID": "Family_390526",
+            "BalanceSheet": {
+              "@NetAssets": 0.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 0.0,
+                "@TotalAssets": 0.0,
+                "@TotalCurrentAssets": 0.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 0.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 0.0 }
+          },
+          {
+            "@UniqueID": "Family_390527",
+            "BalanceSheet": {
+              "@NetAssets": 0.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 0.0,
+                "@TotalAssets": 0.0,
+                "@TotalCurrentAssets": 0.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 0.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 0.0 }
+          },
+          {
+            "@UniqueID": "Family_390528",
+            "BalanceSheet": {
+              "@NetAssets": 0.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 0.0,
+                "@TotalAssets": 0.0,
+                "@TotalCurrentAssets": 0.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 0.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 0.0 }
+          },
+          {
+            "@UniqueID": "Family_390529",
+            "BalanceSheet": {
+              "@NetAssets": 0.0,
+              "Assets": {
+                "@Cash": 0.0,
+                "@Intangibles": 0.0,
+                "@TangibleAssets": 0.0,
+                "@TotalAssets": 0.0,
+                "@TotalCurrentAssets": 0.0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0.0,
+                "@TotalLiabilities": 0.0
+              }
+            },
+            "ProfitAndLoss": { "@TotalExpenses": 0.0 }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@LoanType": "Term Loan",
+            "@LVR": 0.0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [{ "@Frequency": "Monthly" }]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "12259",
+          "@IsBridgingFinance": "No"
+        },
+        "RelatedCompany": [
+          {
+            "@BusinessName": "Wine Brothers Trust",
+            "@CompanyName": "Wine Brothers Trust",
+            "@UniqueID": "Family_390527",
+            "Contact": { "OfficePhone": { "@Number": "" } }
+          },
+          {
+            "@BusinessName": "Grapes Co",
+            "@CompanyName": "Grapes Co",
+            "@UniqueID": "Family_390528",
+            "Contact": { "OfficePhone": { "@Number": "" } }
+          },
+          {
+            "@BusinessName": "Grapes Pty Ltd",
+            "@CompanyName": "Grapes Pty Ltd",
+            "@UniqueID": "Family_390529",
+            "Contact": { "OfficePhone": { "@Number": "" } }
+          }
+        ],
+        "RelatedPerson": [
+          {
+            "@UniqueID": "Family_10409592",
+            "Contact": { "Mobile": { "@Number": "+610400111111" } },
+            "PersonName": { "@FirstName": "Judy", "@Surname": "Thompson" }
+          },
+          {
+            "@UniqueID": "Family_10409593",
+            "Contact": { "Mobile": { "@Number": "+610400222222" } },
+            "PersonName": { "@FirstName": "George", "@Surname": "Riddler" }
+          },
+          {
+            "@UniqueID": "Family_10409594",
+            "Contact": { "Mobile": { "@Number": "+610400333333" } },
+            "PersonName": { "@FirstName": "Sally", "@Surname": "Riddler" }
+          },
+          {
+            "@UniqueID": "Family_10409595",
+            "Contact": { "Mobile": { "@Number": "+610400444444" } },
+            "PersonName": { "@FirstName": "Jason", "@Surname": "Thompson" }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "517192",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "customerservice@loanmarket.com.au",
+              "@x_Address": "Address_807535",
+              "OfficePhone": { "@Number": "1800 763 486 (free call)" }
+            }
+          },
+          "Company": {
+            "@ABN": "63605295234",
+            "@CompanyName": "Entourage Finance Pty Ltd",
+            "@LicenceNumber": "475676"
+          },
+          "LoanWriter": {
+            "@FirstName": "Damien",
+            "@NameTitle": "Mr",
+            "@Surname": "RXXXXXXe",
+            "@UniqueID": "Family_2435409",
+            "Contact": {
+              "@Email": "commercial.lending@nodifi.test",
+              "@x_Address": "Address_3605279",
+              "Fax": { "@Number": "" },
+              "Mobile": { "@Number": "0421555555" },
+              "OfficePhone": { "@Number": "0555555551" }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": { "Submit": { "@AssessmentType": "Full" } }
+    },
+    "Publisher": {},
+    "Recipient": [{}],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.73"
+    }
+  }
+}

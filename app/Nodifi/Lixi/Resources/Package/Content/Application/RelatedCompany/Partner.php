@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 
+use App\Nodifi\Contracts\ReferencesEntity;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Enum\PartnerType;
+use App\Nodifi\Lixi\Exceptions\InvalidReferenceException;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 
-class Partner extends LixiDataTransferObject
+class Partner extends LixiDataTransferObject implements ReferencesEntity
 {
     use Sequenced;
 
@@ -26,6 +28,13 @@ class Partner extends LixiDataTransferObject
         parent::__construct(array_merge($parameters, [
             'partnerType' => PartnerType::tryFrom(data_get($parameters, 'partnerType')),
         ]));
+    }
+
+    public function reference(): string
+    {
+        throw_if(blank($this->x_Partner), InvalidReferenceException::missingReference(static::class));
+
+        return $this->x_Partner;
     }
 
     public function references(): array

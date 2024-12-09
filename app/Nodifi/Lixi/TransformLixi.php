@@ -9,6 +9,7 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Actions\AssociateAddresses;
+use App\Nodifi\Lixi\Actions\AssociateCommercialLendingApplication;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicants;
 use App\Nodifi\Lixi\Actions\AssociateDefaultPerson;
@@ -62,6 +63,7 @@ class TransformLixi
                 AssociateTrustApplicants::class,
                 AssociateDefaultPerson::class,
                 HydrateRoleTree::class,
+                AssociateCommercialLendingApplication::class,
                 AssociateNonRealEstateAssets::class,
                 AssociateRealEstateAssets::class,
                 AssociateRealEstateIncome::class,

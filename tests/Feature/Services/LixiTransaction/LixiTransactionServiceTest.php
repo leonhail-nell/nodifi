@@ -32,6 +32,7 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseEmpty;
 use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\postJson;
 
 uses(
     TenantedTestCase::class,
@@ -757,7 +758,7 @@ it('requires a valid trust applicant is specified', function (callable $destruct
         'email' => 'chris.sims@introducer.test',
     ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 
-    $lixi = $destructor($this->fixture('lixi/package/mycrm-2521439-tnf-company'));
+    $lixi = $destructor($this->fixture('lixi/package/mycrm-2521447'));
 
     // No person or company applicants for trust applications
     Arr::set($lixi, 'Package.Content.Application.CompanyApplicant', []);
@@ -984,6 +985,70 @@ it('will create a co-pilot correctly from MyCRM', function () {
         ->form->value->toBe(Form::myCrmCoPilot()->value);
 });
 
+it('will create a commercial lending application', function () {
+    Storage::fake();
+    Event::fake(TriggeredService::class);
+
+    $actor = tap($this->resolveActor('admin'), function (User $actor) {
+        Passport::actingAs($actor);
+
+        $actor->groups()->create([
+            'name' => 'My Group',
+            'can_own_applications' => 1,
+        ]);
+
+        $actor->load('groups');
+    });
+
+    $owner = tap(User::factory()->active()->create([
+        'email' => 'commercial.lending@nodifi.test',
+    ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+    $response = postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/engagement-12350-commercial-lending'),
+            'groups' => [
+                'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+            ],
+            'users' => [
+                'id' => $actor->getKey(),
+            ],
+        ],
+        headers: [
+            RequestHeader::NodifiApplicationType->value => ApplicationType::commercialLending()->value,
+        ],
+    )->assertCreated();
+
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::with([
+        'owner',
+        'users',
+        'group',
+        'loan',
+        'calculation',
+        'calculators',
+        'creditPapers',
+        'addresses',
+        'people',
+        'businesses',
+        'liabilities',
+        'assets',
+        'incomes',
+        'expenses',
+        'occupancies',
+    ])->firstWhere('guid', $response->json('application.guid'));
+
+    expect($application)
+        ->not->toBeNull()
+        ->owner->is($owner)->toBeTrue()
+        ->group->is($owner->groups->firstWhere('name', 'My Group'))->toBeTrue()
+        ->users->contains('id', $actor->getKey())->toBeTrue()
+        ->loan->not->toBeNull()
+        ->loan->kind_id->toBe(LoanKind::company()->value)
+        ->loan->loan_type->toBe(LoanType::unknown()->value);
+});
+
 it('will throw a validation error if a non-expected referral type id is provided', function () {
     Storage::fake();
     Event::fake([
@@ -1011,7 +1076,7 @@ it('will throw a validation error if a non-expected referral type id is provided
 
     Passport::actingAs($this->resolveActor('admin'));
 
-    $response = $this
+    $this
         ->postJson(route('run-service', 'lixi-transaction'), [
             'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
             'groups' => [

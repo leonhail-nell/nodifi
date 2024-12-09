@@ -69,7 +69,7 @@ it('associates proof of identity', function () {
 it('correctly sets applicant parts', function () {
     $traveler = LixiTraveler::make()->setApplication(
         $application = Application::factory()->withLoan()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-trust-applicants')));
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/multiple-person-applicants')));
 
     $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
@@ -101,7 +101,7 @@ it('correctly sets applicant parts', function () {
 });
 
 it('correctly sorts applicants by primary when out of order', function () {
-    $package = $this->fixture('lixi/package/mycrm-trust-applicants');
+    $package = $this->fixture('lixi/package/engagement-12154-asset-finance');
 
     Arr::set($package, 'Package.Content.Application.PersonApplicant.0.@PrimaryApplicant', 'No');
     Arr::set($package, 'Package.Content.Application.PersonApplicant.1.@PrimaryApplicant', 'Yes');
@@ -112,37 +112,27 @@ it('correctly sorts applicants by primary when out of order', function () {
 
     $this->invokeAction(AssociatePersonApplicants::class, $traveler);
 
-    expect($application->people()->count())->toBe(3);
+    expect($application->people()->count())->toBe(2);
 
     expect($application->people()->where([
-        'first_name' => 'Anjelica',
-        'last_name' => 'Bloem',
+        'first_name' => 'Jimina',
+        'last_name' => 'McJimble',
     ])->whereHas('parentParts', fn ($q) => $q->where([
         'kind_id' => '3-2',
         'priority' => 1,
     ]))->exists())->toBeTrue();
 
     expect($application->people()->where([
-        'first_name' => 'Elliot',
-        'last_name' => 'Bloem',
+        'first_name' => 'Jimmy',
+        'last_name' => 'McJimble',
     ])->whereHas('parentParts', fn ($q) => $q->where([
         'kind_id' => '3-6',
         'priority' => 2,
     ]))->exists())->toBeTrue();
-
-    expect($application->people()->where([
-        'first_name' => 'Testing',
-        'last_name' => 'Test',
-    ])->whereHas('parentParts', fn ($q) => $q->where([
-        'kind_id' => null,
-        'priority' => 3,
-    ]))->doesntExist())->toBeTrue();
 });
 
 it('picks the first applicant when nobody is primary', function () {
-    $package = $this->fixture('lixi/package/mycrm-trust-applicants');
-
-    Arr::set($package, 'Package.Content.Application.PersonApplicant.0.@PrimaryApplicant', 'No');
+    $package = $this->fixture('lixi/package/multiple-person-applicants');
 
     shuffle($package['Package']['Content']['Application']['PersonApplicant']);
 

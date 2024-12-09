@@ -67,10 +67,10 @@ it('identifies business directors', function () {
 
     tap($business->load('directors.child')->directors, function (Collection $directors) {
         $this->assertCount(1, $directors);
-        $this->assertSame('Quentin Tarantino', $directors->first()->child_partable->name());
+        $this->assertSame('Quentin Tarantino', $directors->first()->child->name());
 
         $this->assertFalse($directors->contains(function (Part $part) {
-            return $part->child_partable->name() === 'Daniella Pick';
+            return $part->child->name() === 'Daniella Pick';
         }));
     });
 });

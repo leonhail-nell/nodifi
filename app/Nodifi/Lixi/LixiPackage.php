@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Lixi;
 
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Lixi\Enum\ApplicantType;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
@@ -46,7 +47,7 @@ class LixiPackage
             $this->application()->personApplicant ?: [],
             $this->application()->companyApplicant ?: [],
             $this->application()->trustApplicant ?: [],
-        ))->first() ?: throw ValidationException::withMessages([
+        ))->firstWhere('applicantType', ApplicantType::borrower()->value) ?: throw ValidationException::withMessages([
             'lixi.Package.Content.Application.Applicant' => 'Unable to determine loan applicant from package content.',
         ]);
     }
@@ -101,19 +102,20 @@ class LixiPackage
      */
     public function has(string $key): bool
     {
-        return ! blank(data_get($this->package, $key));
+        return filled(data_get($this->package, $key));
     }
 
     public function isTickNFlick(): bool
     {
-        return $this->package->content->application->salesChannel?->introducer instanceof Introducer;
+        return $this->package->content->application->salesChannel?->introducer instanceof Introducer
+            && filled($this->package->content->application->salesChannel->introducer->introducerID);
     }
 
     public function getBroker(): PackageBroker
     {
         return new PackageBroker([
             'email' => match (true) {
-                $this->isTickNFlick() => $this->package->content->application->salesChannel->introducer->introducerID,
+                $this->isTickNFlick() => $this->package->content->application->salesChannel?->introducer->introducerID,
                 default => $this->package->content->application->salesChannel->loanWriter->contact->email,
             },
         ]);

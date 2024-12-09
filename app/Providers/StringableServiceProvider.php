@@ -43,6 +43,7 @@ class StringableServiceProvider extends ServiceProvider
             /** @var \Illuminate\Support\Stringable $this */
             return (new Stringable($this->value)) // @phpstan-ignore-line
                 ->toPhoneNumber()
+                ->whenStartsWith('610', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('610', '61') : $phone)
                 ->whenStartsWith('61', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('61', '0') : $phone)
                 ->whenStartsWith('04', fn (Stringable $phone) => $phone->substr(0, 10), fn () => new Stringable())
                 ->unless(

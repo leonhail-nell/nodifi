@@ -1,0 +1,825 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "Engagement-12154-AssetFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-12154-AssetFinance",
+        "Address": [
+          {
+            "@AustralianPostCode": "2000",
+            "@AustralianState": "NSW",
+            "@City": "The Rocks",
+            "@Country": "AU",
+            "@Latitude": -33.8616812,
+            "@Longitude": 151.2070572,
+            "@Suburb": "The Rocks",
+            "@Type": "Standard",
+            "@UniqueID": "Address_4579054",
+            "Standard": {
+              "@StreetName": "Harrington",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3000",
+            "@AustralianState": "VIC",
+            "@City": "Melbourne",
+            "@Country": "AU",
+            "@Latitude": -37.8106632,
+            "@Longitude": 144.9702948,
+            "@Suburb": "Melbourne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3576623",
+            "Standard": {
+              "@StreetName": "Exhibition",
+              "@StreetNumber": "222",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "6050",
+            "@AustralianState": "WA",
+            "@City": "Mount Lawley",
+            "@Country": "AU",
+            "@Latitude": -31.9371315,
+            "@Longitude": 115.8707453,
+            "@Suburb": "Mount Lawley",
+            "@Type": "Standard",
+            "@UniqueID": "Address_13927603",
+            "Standard": {
+              "@StreetName": "Beaufort",
+              "@StreetNumber": "564",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3453",
+            "@AustralianState": "VIC",
+            "@City": "Harcourt",
+            "@Country": "AU",
+            "@Latitude": -36.9779098,
+            "@Longitude": 144.2689423,
+            "@Suburb": "Harcourt",
+            "@Type": "Standard",
+            "@UniqueID": "Address_13927602",
+            "Standard": {
+              "@StreetNumber": "222"
+            }
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "Brisbane City",
+            "@Country": "AU",
+            "@Latitude": -27.467592,
+            "@Longitude": 153.030356,
+            "@Suburb": "Brisbane City",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3389788",
+            "Standard": {
+              "@StreetNumber": "111"
+            }
+          },
+          {
+            "@AustralianPostCode": "3000",
+            "@AustralianState": "VIC",
+            "@City": "Melbourne",
+            "@Country": "AU",
+            "@Latitude": -37.8167003,
+            "@Longitude": 144.9630493,
+            "@Suburb": "Melbourne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3554278",
+            "Standard": {
+              "@StreetName": "Collins",
+              "@StreetNumber": "333",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3006",
+            "@AustralianState": "VIC",
+            "@City": "Southbank",
+            "@Country": "AU",
+            "@Latitude": -37.8267241,
+            "@Longitude": 144.95949,
+            "@Suburb": "Southbank",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3498248",
+            "Standard": {
+              "@StreetName": "Clarke",
+              "@StreetNumber": "45",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "2000",
+            "@AustralianState": "NSW",
+            "@City": "Sydney",
+            "@Country": "AU",
+            "@Latitude": -33.8667083,
+            "@Longitude": 151.206915,
+            "@Suburb": "Sydney",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3547846",
+            "Standard": {
+              "@StreetName": "George",
+              "@StreetNumber": "333",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3181",
+            "@AustralianState": "VIC",
+            "@City": "Prahran",
+            "@Country": "AU",
+            "@Latitude": -37.8552783,
+            "@Longitude": 145.0079824,
+            "@Suburb": "Prahran",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605279",
+            "Standard": {
+              "@StreetNumber": "14"
+            }
+          },
+          {
+            "@AustralianPostCode": "3121",
+            "@AustralianState": "VIC",
+            "@City": "Cremorne",
+            "@Country": "AU",
+            "@Latitude": -37.82564,
+            "@Longitude": 144.991233,
+            "@Suburb": "Cremorne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3605280",
+            "Standard": {
+              "@StreetNumber": "9-11"
+            }
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "Household": [
+          {
+            "@NumberOfAdults": 2,
+            "@NumberOfDependants": 1,
+            "@UniqueID": "Family_8381893",
+            "Dependant": [
+              {
+                "@Age": 4,
+                "@DateOfBirth": "2020-10-10",
+                "@Name": "Little Man",
+                "@UniqueID": "Person_10410606"
+              }
+            ],
+            "ExpenseDetails": {
+              "LivingExpense": [
+                {
+                  "@Amount": 323123.0,
+                  "@Category": "Childcare",
+                  "@Description": "Child Care",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_33863609",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_10410604"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 23123.0,
+                  "@Category": "Public or Government Primary and Secondary Education",
+                  "@Description": "Public School Costs",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_33863611",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50.0,
+                        "@x_Party": "Family_10410604"
+                      },
+                      {
+                        "@Percent": 50.0,
+                        "@x_Party": "Family_10410605"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "OtherCommitment": [
+                {
+                  "@Amount": 232.0,
+                  "@Category": "Child Maintenance",
+                  "@Description": "Child Support Agreement",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_33863610",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 100.0,
+                        "@x_Party": "Family_10410605"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "Liability": [
+          {
+            "@AnnualInterestRate": 0.0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 2133.0,
+            "@CreditCardType": "Visa",
+            "@CreditLimit": 21313.0,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 2133.0,
+            "@Type": "Credit Card",
+            "@UniqueID": "FinancialLiability_67413818",
+            "AccountNumber": {},
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "Family_10410605"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 12332.0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0.0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 2000.0,
+            "@CreditLimit": 10000.0,
+            "@Description": "Maintenance",
+            "@HasArrears": "No",
+            "@OutstandingBalance": 2000.0,
+            "@Type": "Other",
+            "@UniqueID": "FinancialLiability_67413816",
+            "AccountNumber": {
+              "@AccountName": "Fake Act",
+              "@AccountNumber": "222222",
+              "@BSB": "111111"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50.0,
+                  "@x_Party": "Family_10410604"
+                },
+                {
+                  "@Percent": 50.0,
+                  "@x_Party": "Family_10410605"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 1000.0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0.0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 20000.0,
+            "@CreditLimit": 30000.0,
+            "@Description": "Student Loan",
+            "@HasArrears": "No",
+            "@OutstandingBalance": 20000.0,
+            "@Type": "Other",
+            "@UniqueID": "FinancialLiability_67413814",
+            "AccountNumber": {},
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "Family_10410604"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 10000.0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@AmountRequested": 0.0,
+            "@LoanType": "Term Loan",
+            "@LVR": 0.0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [
+                {
+                  "@Frequency": "Monthly"
+                }
+              ]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "NonRealEstateAsset": [
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Financial Asset",
+            "@UniqueID": "FinancialInfo_16426546",
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 332323.0
+            },
+            "FinancialAsset": {
+              "@Description": "The Bank Yo",
+              "@Type": "Savings Account",
+              "AccountNumber": {
+                "@FinancialInstitution": "Other",
+                "@OtherFIName": "The Bank Yo"
+              }
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50.0,
+                  "@x_Party": "Family_10410604"
+                },
+                {
+                  "@Percent": 50.0,
+                  "@x_Party": "Family_10410605"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Other",
+            "@UniqueID": "FinancialInfo_16426547",
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 3333.0
+            },
+            "OtherAsset": {
+              "@Description": "",
+              "@Type": "Other"
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "Family_10410604"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Other",
+            "@UniqueID": "FinancialInfo_16426548",
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 4444.0
+            },
+            "OtherAsset": {
+              "@Description": "",
+              "@Type": "Other"
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "Family_10410605"
+                }
+              ]
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "12154",
+          "@IsBridgingFinance": "No"
+        },
+        "PersonApplicant": [
+          {
+            "@ApplicantType": "Borrower",
+            "@Citizenship": "AU",
+            "@DateOfBirth": "1990-02-01",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Male",
+            "@HasPreviousName": "Yes",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Married",
+            "@MonthsInCurrentProfession": 6.0,
+            "@MothersMaidenName": "Stacy",
+            "@PrimaryApplicant": "Yes",
+            "@PrincipalForeignResidence": "AU",
+            "@ResidencyStatus": "Permanently in Australia",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_10410604",
+            "@x_Household": "Family_8381893",
+            "@YearsInCurrentProfession": 3.0,
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@x_ResidentialAddress": "Address_4579054",
+                "Duration": {
+                  "@Length": 0,
+                  "@Units": "Months"
+                }
+              },
+              "EmailAddress": [
+                {
+                  "@Email": "jimmy@fake.com",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0444444444"
+              },
+              "PreviousAddress": {
+                "@x_ResidentialAddress": "Address_3576623",
+                "Duration": {
+                  "@Length": 0,
+                  "@Units": "Months"
+                }
+              }
+            },
+            "Employment": [
+              {
+                "PAYG": {
+                  "@Basis": "Full Time",
+                  "@Occupation": "The Man",
+                  "@OnProbation": "No",
+                  "@PositionTitle": "The Man",
+                  "@StartDate": "2021-04-05",
+                  "@Status": "Primary",
+                  "@UniqueID": "Employment_5846708",
+                  "@x_Employer": "EmployerCompany_5846708",
+                  "Duration": {
+                    "@Length": 42,
+                    "@Units": "Months"
+                  },
+                  "Income": {
+                    "@BonusAmount": 1666.6666666666667,
+                    "@BonusFrequency": "Monthly",
+                    "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                    "@GrossSalaryAmount": 100000.0,
+                    "@GrossSalaryFrequency": "Yearly",
+                    "@WorkAllowanceAmountConditionOfEmployment": "No"
+                  }
+                }
+              }
+            ],
+            "PersonName": {
+              "@FirstName": "Jimmy",
+              "@KnownAs": "Jimmy",
+              "@MiddleNames": "Jimkins",
+              "@NameTitle": "Mr",
+              "@Surname": "McJimble"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "Yes",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          },
+          {
+            "@ApplicantType": "Borrower",
+            "@Citizenship": "NZ",
+            "@DateOfBirth": "1995-04-03",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Female",
+            "@HasPreviousName": "Yes",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Married",
+            "@MonthsInCurrentProfession": 6.0,
+            "@MothersMaidenName": "Stella",
+            "@PrimaryApplicant": "No",
+            "@PrincipalForeignResidence": "NZ",
+            "@ResidencyStatus": "Permanently in New Zealand",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_10410605",
+            "@x_Household": "Family_8381893",
+            "@YearsInCurrentProfession": 8.0,
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@x_ResidentialAddress": "Address_4579054",
+                "Duration": {
+                  "@Length": 0,
+                  "@Units": "Months"
+                }
+              },
+              "EmailAddress": [
+                {
+                  "@Email": "jimina@fake.com",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0422222222"
+              }
+            },
+            "Employment": [
+              {
+                "PAYG": {
+                  "@Basis": "Full Time",
+                  "@Occupation": "Boss",
+                  "@OnProbation": "No",
+                  "@PositionTitle": "Boss",
+                  "@StartDate": "2016-04-09",
+                  "@Status": "Primary",
+                  "@UniqueID": "Employment_5846709",
+                  "@x_Employer": "EmployerCompany_5846709",
+                  "Duration": {
+                    "@Length": 102,
+                    "@Units": "Months"
+                  },
+                  "Income": {
+                    "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                    "@GrossSalaryAmount": 200000.0,
+                    "@GrossSalaryFrequency": "Yearly",
+                    "@WorkAllowanceAmountConditionOfEmployment": "No"
+                  }
+                }
+              }
+            ],
+            "PersonName": {
+              "@FirstName": "Jimina",
+              "@KnownAs": "Jimina",
+              "@MiddleNames": "Jip",
+              "@NameTitle": "Mrs",
+              "@Surname": "McJimble"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "Yes",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          }
+        ],
+        "RealEstateAsset": [
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "@PrimaryUsage": "Residential",
+            "@ToBeUsedAsSecurity": "No",
+            "@Transaction": "Owns",
+            "@UniqueID": "FinancialInfo_16426543",
+            "@x_Address": "Address_3554278",
+            "ContractDetails": {},
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 665566.0
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50.0,
+                  "@x_Party": "Family_10410604"
+                },
+                {
+                  "@Percent": 50.0,
+                  "@x_Party": "Family_10410605"
+                }
+              ]
+            },
+            "PropertyType": {
+              "@PropertyTypeName": "Std Apartment"
+            },
+            "Residential": {
+              "@Type": "Apartment Unit Flat"
+            },
+            "Zoning": {
+              "@Type": "Residential"
+            }
+          },
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "@PrimaryUsage": "Rural",
+            "@ToBeUsedAsSecurity": "No",
+            "@Transaction": "Owns",
+            "@UniqueID": "FinancialInfo_16426544",
+            "@x_Address": "Address_3498248",
+            "ContractDetails": {},
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 333333.0
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "Family_10410604"
+                }
+              ]
+            },
+            "PropertyType": {
+              "@PropertyTypeName": "8 Hectares Or Less"
+            },
+            "Rural": {
+              "@Type": "8 Hectares or Less"
+            },
+            "Zoning": {
+              "@Type": "Rural"
+            }
+          },
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Investment",
+            "@ToBeUsedAsSecurity": "No",
+            "@Transaction": "Owns",
+            "@UniqueID": "FinancialInfo_16426545",
+            "@x_Address": "Address_3547846",
+            "ContractDetails": {},
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 2324121.0
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "Family_10410605"
+                }
+              ]
+            },
+            "PropertyType": {
+              "@PropertyTypeName": "Land Only"
+            },
+            "Zoning": {
+              "@Type": "Other"
+            }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "517192",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "customerservice@loanmarket.com.au",
+              "@x_Address": "Address_807535",
+              "OfficePhone": {
+                "@Number": "1800 763 486 (free call)"
+              }
+            }
+          },
+          "Company": {
+            "@ABN": "63605295234",
+            "@CompanyName": "Entourage Finance Pty Ltd",
+            "@LicenceNumber": "475676"
+          },
+          "LoanWriter": {
+            "@FirstName": "Damien",
+            "@NameTitle": "Mr",
+            "@Surname": "RXXXXXXe",
+            "@UniqueID": "Family_2435409",
+            "Contact": {
+              "@Email": "chris.sims@nodifi.test",
+              "@x_Address": "Address_3605279",
+              "Fax": {
+                "@Number": ""
+              },
+              "Mobile": {
+                "@Number": "0421555555"
+              },
+              "OfficePhone": {
+                "@Number": "0555555551"
+              }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Publisher": {},
+    "Recipient": [{}],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.73"
+    }
+  }
+}

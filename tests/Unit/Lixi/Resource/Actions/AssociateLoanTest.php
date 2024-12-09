@@ -147,6 +147,7 @@ it('correctly sets loan kind based on applicants', function (
         [
             'TrustApplicant' => [
                 [
+                    '@ApplicantType' => 'Borrower',
                     '@BusinessName' => 'Some kind of trust',
                 ],
             ],
@@ -158,6 +159,7 @@ it('correctly sets loan kind based on applicants', function (
         [
             'CompanyApplicant' => [
                 [
+                    '@ApplicantType' => 'Borrower',
                     '@BusinessName' => 'A Beautiful Partnership',
                     '@BusinessStructure' => 'Partnership',
                 ],
@@ -170,6 +172,7 @@ it('correctly sets loan kind based on applicants', function (
         [
             'CompanyApplicant' => [
                 [
+                    '@ApplicantType' => 'Borrower',
                     '@BusinessName' => 'I Work For Myself',
                     '@BusinessStructure' => 'Sole Trader',
                 ],
@@ -182,6 +185,7 @@ it('correctly sets loan kind based on applicants', function (
         [
             'CompanyApplicant' => [
                 [
+                    '@ApplicantType' => 'Borrower',
                     '@BusinessName' => 'Some Incorporated Company',
                     '@BusinessStructure' => 'Company',
                 ],
@@ -194,6 +198,7 @@ it('correctly sets loan kind based on applicants', function (
         [
             'CompanyApplicant' => [
                 [
+                    '@ApplicantType' => 'Borrower',
                     '@BusinessName' => 'Some Unstructured Company',
                 ],
             ],
@@ -205,6 +210,7 @@ it('correctly sets loan kind based on applicants', function (
         [
             'PersonApplicant' => [
                 [
+                    '@ApplicantType' => 'Borrower',
                     'PersonName' => [
                         '@FirstName' => 'Test',
                         '@Surname' => 'Applicant',
@@ -219,6 +225,7 @@ it('correctly sets loan kind based on applicants', function (
         [
             'PersonApplicant' => [
                 [
+                    '@ApplicantType' => 'Borrower',
                     'PersonName' => [
                         '@FirstName' => 'First',
                         '@Surname' => 'Applicant',

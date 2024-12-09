@@ -7,6 +7,9 @@ namespace App\Nodifi\Lixi\Resources\Types;
 use App\Nodifi\Lixi\Enum\AuDialingCode;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 
+/**
+ * @property-read string $number
+ */
 class Phone extends LixiDataTransferObject
 {
     public ?AuDialingCode $australianDialingCode;

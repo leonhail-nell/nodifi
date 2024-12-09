@@ -97,11 +97,7 @@ class CreateApplication extends LixiAction
     {
         if (is_null($referralHub) || $referralHub->trigger_assister_submission) {
             $application->group()->associate($this->request->input('groups.id'));
-            $application->owner()->associate(
-                User::query()
-                    ->active()
-                    ->firstWhere('email', $this->getPackage()->getBroker()->email)
-            );
+            $application->owner()->associate($this->traveler->getOwner());
 
             return;
         }

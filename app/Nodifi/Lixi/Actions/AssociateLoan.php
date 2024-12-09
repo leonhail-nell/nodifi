@@ -8,6 +8,7 @@ use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Enums\YesNo;
 use App\Models\Application\Loan as ApplicationLoan;
 use App\Nodifi\Enum\Kinds\Loan;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
@@ -50,6 +51,7 @@ class AssociateLoan extends LixiAction
         return match (true) {
             filled($this->loanType) => $this->loanType->toLoanType(),
             $this->request->filled('loans.type') => LoanType::from($this->request->input('loans.type')),
+            $this->request->input('loans.application_type') === ApplicationType::commercialLending()->value => LoanType::unknown(),
             default => LoanType::assetFinance(),
         };
     }
@@ -98,9 +100,13 @@ class AssociateLoan extends LixiAction
             return false;
         }
 
-        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany|null $employer */
+        if (blank($employment->x_Employer)) {
+            return false;
+        }
+
+        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany $employer */
         $employer = $this->getRelatedEntity($employment->x_Employer);
 
-        return $employer?->businessStructure?->isSoleTrader() ?: false;
+        return $employer->businessStructure?->isSoleTrader() ?: false;
     }
 }

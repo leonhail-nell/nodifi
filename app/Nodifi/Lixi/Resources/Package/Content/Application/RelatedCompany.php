@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -43,6 +44,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     public ?string $AFSLNumber;
 
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\BeneficialOwner[]|null */
+    public ?array $beneficialOwner;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Beneficiary[]|null */
     public ?array $beneficiary;
 
@@ -59,6 +63,9 @@ class RelatedCompany extends LixiDataTransferObject
     public ?string $CRMReferenceNumber;
 
     public ?CarbonInterface $dateRegistered;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Director[]|null */
+    public ?array $director;
 
     public ?CarbonInterface $GSTRegisteredDate;
 
@@ -79,6 +86,9 @@ class RelatedCompany extends LixiDataTransferObject
 
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Shareholder[]|null */
     public ?array $shareholder;
+
+    /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Trustee[]|null */
+    public ?array $trustee;
 
     public ?string $TPBNumber;
 
@@ -104,5 +114,19 @@ class RelatedCompany extends LixiDataTransferObject
             'registeredInCountry' => CountryCode::tryFrom(data_get($parameters, 'registeredInCountry')),
             'trusteeType' => TrusteeType::tryFrom(data_get($parameters, 'trusteeType')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => ! empty($this->trustee)
+                ? Kinds\Business::trust()->value
+                : Kinds\Business::company()->value,
+            'abn_number' => $this->ABN,
+            'acn_number' => $this->ACN,
+            'business_legal_name' => $this->companyName,
+            'registered_business_name' => $this->businessName,
+            'business_phone_number' => $this->contact?->officePhone?->number,
+        ];
     }
 }

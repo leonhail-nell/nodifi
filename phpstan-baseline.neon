@@ -19401,11 +19401,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
 
 		-
-			message: "#^Cannot access property \\$introducer on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\SalesChannel\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
 			message: "#^Cannot access property \\$introducerID on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\SalesChannel\\\\Introducer\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateLead.php
@@ -19467,11 +19462,6 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\Address\\\\AddressDetails\\:\\:\\$uniqueID\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
-
-		-
-			message: "#^Access to private property App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\Phone\\:\\:\\$number\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociatePersonApplicantIncome.php
 
@@ -35331,11 +35321,6 @@ parameters:
 			path: app/Nodifi/Lixi/LixiPackage.php
 
 		-
-			message: "#^Cannot access property \\$introducer on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\SalesChannel\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/LixiPackage.php
-
-		-
 			message: "#^Cannot access property \\$introducerID on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\SalesChannel\\\\Introducer\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/LixiPackage.php
@@ -35354,11 +35339,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$key of method Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\),mixed\\>\\:\\:has\\(\\) expects array\\<\\(int\\|string\\)\\>\\|int\\|string, string\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/LixiTraveler.php
-
-		-
-			message: "#^Access to private property App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\Phone\\:\\:\\$number\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/CompanyApplicant.php
 
 		-
 			message: "#^Cannot call method toNodifi\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\\\IncomePrevious\\|null\\.$#"
@@ -35491,11 +35471,6 @@ parameters:
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/OtherIncome.php
 
 		-
-			message: "#^Access to private property App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\Phone\\:\\:\\$number\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/PersonApplicant.php
-
-		-
 			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\:\\:applicantType\\(\\) should return App\\\\Nodifi\\\\Lixi\\\\Enum\\\\ApplicantType but returns App\\\\Nodifi\\\\Lixi\\\\Enum\\\\ApplicantType\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/PersonApplicant.php
@@ -35596,24 +35571,9 @@ parameters:
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/RealEstateAsset.php
 
 		-
-			message: "#^Access to private property App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\Phone\\:\\:\\$number\\.$#"
-			count: 2
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/RelatedPerson.php
-
-		-
 			message: "#^Cannot call method name\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\PersonName\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/RelatedPerson.php
-
-		-
-			message: "#^Access to private property App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\Phone\\:\\:\\$number\\.$#"
-			count: 3
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/RelatedPerson/Contact.php
-
-		-
-			message: "#^Access to private property App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\Phone\\:\\:\\$number\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/TrustApplicant.php
 
 		-
 			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\TrustApplicant\\:\\:applicantType\\(\\) should return App\\\\Nodifi\\\\Lixi\\\\Enum\\\\ApplicantType but returns App\\\\Nodifi\\\\Lixi\\\\Enum\\\\ApplicantType\\|null\\.$#"

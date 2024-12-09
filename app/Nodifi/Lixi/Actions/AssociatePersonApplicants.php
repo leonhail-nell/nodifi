@@ -15,7 +15,7 @@ class AssociatePersonApplicants extends LixiAction
 {
     public function execute(): void
     {
-        collect(data_get($this->getPackage()->application(), 'personApplicant'))
+        collect($this->getPackage()->application()->personApplicant)
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
             ->sortByDesc(fn (PersonApplicant $applicant) => $applicant->isPrimaryApplicant())
@@ -69,6 +69,11 @@ class AssociatePersonApplicants extends LixiAction
 
     private function applicantKind(int $key): ?PartKind
     {
+        // Unless the primary applicant is a person, we shouldn't set applicant part kinds
+        if (! $this->getPackage()->applicant() instanceof PersonApplicant) {
+            return null;
+        }
+
         return match (true) {
             $key === 0 => PartKind::applicant(),
             $key === 1 => PartKind::nonBorrowingSpouse(),

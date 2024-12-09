@@ -231,11 +231,15 @@ it('correctly maps a quote setting from a commercial application', function (App
         'payment_terms',
         'brokerage_method',
         'brokerage_amount',
+        'trade_in_amount',
+        'trade_value',
     ]);
     Arr::forget($expectedPayload, [
         'payment_terms',
         'brokerage_method',
         'brokerage_amount',
+        'trade_in_amount',
+        'trade_value',
     ]);
 
     expect($actualPayload)->toEqual($expectedPayload);

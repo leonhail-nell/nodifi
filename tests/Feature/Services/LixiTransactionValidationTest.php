@@ -61,7 +61,9 @@ it('requires a valid transaction type', function () {
                     'Content' => [
                         'Application' => [
                             'PersonApplicant' => [
-                                [],
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                ],
                             ],
                         ],
                     ],
@@ -90,7 +92,9 @@ it('requires a valid transaction version', function () {
                     'Content' => [
                         'Application' => [
                             'PersonApplicant' => [
-                                [],
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                ],
                             ],
                         ],
                     ],
@@ -119,7 +123,9 @@ it('requires the loan writer to be present', function () {
                     'Content' => [
                         'Application' => [
                             'PersonApplicant' => [
-                                [],
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                ],
                             ],
                             'SalesChannel' => [
                                 'LoanWriter' => null,
@@ -147,7 +153,9 @@ it('requires the loan writer must exist', function () {
                     'Content' => [
                         'Application' => [
                             'PersonApplicant' => [
-                                [],
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                ],
                             ],
                             'SalesChannel' => [
                                 'LoanWriter' => [
@@ -183,7 +191,9 @@ it('requires the loan writer must be active', function () {
                     'Content' => [
                         'Application' => [
                             'PersonApplicant' => [
-                                [],
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                ],
                             ],
                             'SalesChannel' => [
                                 'LoanWriter' => [
@@ -396,7 +406,9 @@ it('requires an active introducer', function () {
                     'Content' => [
                         'Application' => [
                             'PersonApplicant' => [
-                                [],
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                ],
                             ],
                             'SalesChannel' => [
                                 'Introducer' => [
@@ -427,6 +439,7 @@ it('allows empty introducer if loanwriter is present', function () {
                         'Application' => [
                             'PersonApplicant' => [
                                 [
+                                    '@ApplicantType' => 'Borrower',
                                     '@UniqueID' => 'ABC123',
                                     '@PrimaryApplicant' => 'Yes',
                                     'Contact' => [
@@ -475,6 +488,7 @@ it('allows missing introducer if loanwriter is present', function () {
                         'Application' => [
                             'PersonApplicant' => [
                                 [
+                                    '@ApplicantType' => 'Borrower',
                                     '@UniqueID' => 'ABC123',
                                     '@PrimaryApplicant' => 'Yes',
                                     'Contact' => [

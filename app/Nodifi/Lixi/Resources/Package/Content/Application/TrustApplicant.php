@@ -186,6 +186,11 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
         return $this->applicantType;
     }
 
+    public function businessName(): ?string
+    {
+        return $this->businessName;
+    }
+
     public function contactFirstName(): ?string
     {
         return $this->contact?->contactPerson?->firstName ?: null;

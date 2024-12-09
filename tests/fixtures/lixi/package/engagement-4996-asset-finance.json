@@ -320,7 +320,7 @@
         },
         "TrustApplicant": [
           {
-            "@ApplicantType": "Guarantor",
+            "@ApplicantType": "Borrower",
             "@NumberOfBeneficiaries": 3,
             "@NumberOfTrustees": 2,
             "@TrustName": "AXXXXXXXXXXXXXXXXXXt",

@@ -264,6 +264,11 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
         return false;
     }
 
+    public function businessName(): ?string
+    {
+        return $this->businessName;
+    }
+
     public function contactFirstName(): ?string
     {
         return $this->contact?->contactPerson?->firstName ?: null;
@@ -304,6 +309,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
         return [
             'kind_id' => BusinessKind::company()->value,
             'abn_number' => $this->ABN,
+            'acn_number' => $this->ACN,
             'business_legal_name' => $this->companyName ?: $this->businessName,
             'registered_business_name' => $this->businessName,
             'business_phone_number' => $this->contact?->officePhone?->number,

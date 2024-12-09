@@ -12,6 +12,7 @@ use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
+use App\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
@@ -68,6 +69,11 @@ class LixiTraveler
         return Arr::get($this->famResources->toArray(), $key);
     }
 
+    public function getOwner(): User
+    {
+        return once(fn () => User::active()->where('email', $this->getPackage()->getBroker()->email)->firstOrFail());
+    }
+
     public function getPackage(): LixiPackage
     {
         return $this->package;
@@ -103,34 +109,29 @@ class LixiTraveler
     }
 
     /**
-     * @throws \InvalidArgumentException If unable to find a related company or person
+     * @throws \InvalidArgumentException If unable to find a related entity
      */
-    public function getRelatedEntity(?string $uniqueIdentifier): RelatedCompany|RelatedPerson|null
+    public function getRelatedEntity(string $uniqueIdentifier): RelatedCompany|RelatedPerson
     {
-        throw_if(
-            is_null($uniqueIdentifier),
-            new InvalidArgumentException('Unable to identify related entity. No identifier provided.'),
-        );
-
-        if ($person = collect($this->package->application()->relatedPerson)->firstWhere('uniqueID', $uniqueIdentifier)) {
-            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson $person */
-            return $person;
+        if ($entity = collect($this->package->application()->relatedPerson)->firstWhere('uniqueID', $uniqueIdentifier)) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson $entity */
+            return $entity;
         }
 
-        if ($company = collect($this->package->application()->relatedCompany)->firstWhere('uniqueID', $uniqueIdentifier)) {
-            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany $company */
-            return $company;
+        if ($entity = collect($this->package->application()->relatedCompany)->firstWhere('uniqueID', $uniqueIdentifier)) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany $entity */
+            return $entity;
         }
 
-        return null;
+        throw new InvalidArgumentException("Unable to identify related entity with identifier `{$uniqueIdentifier}`.");
     }
 
-    public function getRelatedResource(RelatedCompany|RelatedPerson $related): Business|Person|null
+    public function getRelatedResource(RelatedCompany|RelatedPerson $related): Business|Person
     {
         return (match (true) {
             $related instanceof RelatedPerson => Person::query(),
             $related instanceof RelatedCompany => Business::query(),
-        })->with('application.loan')->find($this->getFamResource($related->uniqueID));
+        })->with('application.loan')->findOrFail($this->getFamResource($related->uniqueID));
     }
 
     public function ensureRelatedEntityExists(RelatedCompany|RelatedPerson $related): Business|Person
@@ -153,8 +154,12 @@ class LixiTraveler
         }
 
         return tap(
-            $this->getApplication()->businesses()->create($related->toNodifi()),
-            fn (Business $business) => $this->setFamResource($related->uniqueID, $business->getKey())
+            $this->getApplication()->businesses()->make()->forceFill($related->toNodifi()),
+            function (Business $business) use ($related) {
+                $business->save();
+
+                $this->setFamResource($related->uniqueID, $business->getKey());
+            }
         );
     }
 

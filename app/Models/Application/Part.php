@@ -85,12 +85,12 @@ class Part extends Model
 
     public function parent(): MorphTo
     {
-        return $this->morphTo('parent_partable');
+        return $this->morphTo(type: 'parent_partable_type', id: 'parent_partable_id');
     }
 
     public function child(): MorphTo
     {
-        return $this->morphTo('child_partable');
+        return $this->morphTo(type: 'child_partable_type', id: 'child_partable_id');
     }
 
     public function validations(): MorphMany

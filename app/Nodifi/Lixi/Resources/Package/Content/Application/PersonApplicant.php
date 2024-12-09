@@ -340,6 +340,11 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
         })->filter()->firstWhere('status', EmploymentStatus::primary());
     }
 
+    public function businessName(): ?string
+    {
+        return null;
+    }
+
     public function contactFirstName(): ?string
     {
         return $this->personName?->firstName;
@@ -387,7 +392,9 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
             'gender' => $this->gender?->toNodifi(),
             'marital_status' => $this->maritalStatus?->toNodifi(),
             'email' => data_get($this, 'contact.emailAddress.0.email'),
-            'mobile_phone' => $this->contact?->mobile?->number,
+            'mobile_phone' => Str::of($this->contact?->mobile?->number ?: '')
+                ->toMobileNumber(replaceCountryPrefix: true)
+                ->toString(),
         ];
     }
 
