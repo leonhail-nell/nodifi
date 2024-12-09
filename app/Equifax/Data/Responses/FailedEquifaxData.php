@@ -7,6 +7,7 @@ namespace App\Equifax\Data\Responses;
 use App\Equifax\Data\EquifaxResponseData;
 use App\Equifax\Enums\ScoreSeekerError;
 use App\Equifax\Exceptions\BeneficialOwnerException;
+use App\Equifax\Exceptions\CompanyFileCurrentException;
 use App\Equifax\Exceptions\EquifaxClientException;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Http\Response;
@@ -66,6 +67,11 @@ class FailedEquifaxData extends EquifaxResponseData
             Arr::exists($result['cbo:response'] ?? [], 'cbo:error') => [
                 ScoreSeekerError::InvalidRequest,
                 BeneficialOwnerException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
+                Response::HTTP_BAD_REQUEST,
+            ],
+            Arr::exists($result['company-file-current-response'] ?? [], 'error') => [
+                ScoreSeekerError::InvalidRequest,
+                CompanyFileCurrentException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
                 Response::HTTP_BAD_REQUEST,
             ],
             default => [

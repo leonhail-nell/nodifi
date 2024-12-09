@@ -50,6 +50,7 @@ use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\BeneficialOwnerController;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
+use App\Equifax\Controllers\CompanyFileCurrentController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
 use App\Equifax\Controllers\EquifaxApplyController;
 use App\Equifax\Controllers\GetEquifaxProductController;
@@ -480,6 +481,7 @@ Route::middleware([
                 Route::post('apply', EquifaxApplyController::class)->name('apply');
                 Route::post('ppsr', PpsrController::class)->name('ppsr');
                 Route::post('beneficial-owner', BeneficialOwnerController::class)->name('beneficial-owner');
+                Route::post('company-file-current', CompanyFileCurrentController::class)->name('company-file-current');
             });
 
             Route::prefix('group')->group(function () {

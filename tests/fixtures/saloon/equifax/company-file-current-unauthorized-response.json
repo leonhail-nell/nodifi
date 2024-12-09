@@ -1,0 +1,10 @@
+{
+    "statusCode": 500,
+    "headers": {
+        "Date": "Wed, 04 Dec 2024 04:02:12 GMT",
+        "Content-Type": "application\/soap+xml;charset=utf-8",
+        "Content-Length": "757",
+        "Connection": "close"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http:\/\/www.w3.org\/2003\/05\/soap-envelope\"><soapenv:Body><soapenv:Fault><soapenv:Code><soapenv:Value>soapenv:Receiver<\/soapenv:Value><\/soapenv:Code><soapenv:Reason><soapenv:Text xml:lang=\"en-US\">Policy Falsified<\/soapenv:Text><\/soapenv:Reason><soapenv:Role>https:\/\/ctaau.vedaxml.com\/cta\/sys2\/company-file-current-v1<\/soapenv:Role><soapenv:Detail><l7:policyResult status=\"Authentication Failed\" xmlns:l7=\"http:\/\/www.layer7tech.com\/ws\/policy\/fault\"\/><\/soapenv:Detail><\/soapenv:Fault><\/soapenv:Body><\/soapenv:Envelope>\n"
+}
