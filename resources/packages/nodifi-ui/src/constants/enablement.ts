@@ -86,49 +86,49 @@ export const enablementPages: {
   label: string;
   route: string;
   icon: SvgIconComponent;
-  applicationType: Array<TypeOfNodifiEnumApplicantType | null | undefined>;
+  applicantType: Array<TypeOfNodifiEnumApplicantType | null | undefined>;
 }[] = [
   {
     label: 'Loan Details',
     route: 'loan-details',
     icon: Notes,
-    applicationType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
+    applicantType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
   },
   {
     label: 'Entities',
     route: 'entities',
     icon: LanOutlined,
-    applicationType: [NodifiEnumApplicantType.Business],
+    applicantType: [NodifiEnumApplicantType.Business],
   },
   {
     label: 'Securities',
     route: 'securities',
     icon: Wallet,
-    applicationType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
+    applicantType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
   },
   {
     label: 'Servicing',
     route: 'servicing',
     icon: CalculateOutlined,
-    applicationType: [NodifiEnumApplicantType.Person],
+    applicantType: [NodifiEnumApplicantType.Person],
   },
   {
     label: 'Application',
     route: 'application',
     icon: DescriptionOutlined,
-    applicationType: [NodifiEnumApplicantType.Person],
+    applicantType: [NodifiEnumApplicantType.Person],
   },
   {
     label: 'Documents',
     route: 'documents',
     icon: FolderOpenOutlined,
-    applicationType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
+    applicantType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
   },
   {
     label: 'Quotes',
     route: 'quotes',
     icon: RequestQuoteOutlined,
-    applicationType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
+    applicantType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
   },
 ];
 

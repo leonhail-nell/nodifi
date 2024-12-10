@@ -35,8 +35,7 @@ export const ApplicationLayout = (): ReactElement => {
         <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
           {enablementPages
             .filter(
-              (page) =>
-                applicationData?.applicationType && page.applicationType.includes(applicationData?.applicantType)
+              (page) => applicationData?.applicantType && page.applicantType.includes(applicationData?.applicantType)
             )
             .map((page) => (
               <Tab

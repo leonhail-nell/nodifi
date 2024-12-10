@@ -187,7 +187,7 @@ export const CommercialLendingNodePeopleNavigationItems = [
 export const ApplicationNavigationItems = (
   applicantType: TypeOfNodifiEnumApplicantType | null,
   isCommercial: boolean,
-  type: TypeOfNodifiEnumValuesApplicationType
+  type: TypeOfNodifiEnumValuesApplicationType | null
 ): ListItemType[] => {
   if (type === NodifiEnumValuesApplicationType.CommercialLending) {
     return CommercialLendingNavigationItems;

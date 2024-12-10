@@ -43,7 +43,9 @@ const ApplicationList = () => {
   const { application } = useNavigationContext();
   const [open] = useModal(Modal.BugFeedbackDialog);
 
-  if (!application || !application.applicationType) return null;
+  if (!application) {
+    return null;
+  }
 
   return (
     <List>

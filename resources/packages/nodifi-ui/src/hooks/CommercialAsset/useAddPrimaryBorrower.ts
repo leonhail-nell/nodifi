@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { CommercialEntitySchemaType } from '@/schemas';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type AddBusinessParams = {
   application?: string;
@@ -27,9 +27,12 @@ type AddBusinessRequest = AddBusinessParams &
 
 export const useAddPrimaryBorrower = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, data }: AddBusinessRequest) =>
       client.post(`applications/${application}/forms/commercial-asset/primary-borrower`, data),
+    onSuccess: (_, { application }) =>
+      queryClient.invalidateQueries(['applications', application, 'forms', 'role-tree']),
   });
 };
