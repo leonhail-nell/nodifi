@@ -30,6 +30,7 @@ export const CreditPapersIndex = (): ReactElement => {
     perPage,
     hasNextPage,
     hasPreviousPage,
+    isSuccess,
   } = useCreditPapers(page, rowsPerPage, application, { useErrorBoundary: true });
   const { mutate: createCreditPaper } = useCreateCreditPaper();
   const { mutate: deleteCreditPaper } = useDeleteCreditPaper();
@@ -161,7 +162,7 @@ export const CreditPapersIndex = (): ReactElement => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {creditPapers?.data.length ? (
+              {isSuccess && creditPapers?.data.length ? (
                 creditPapers.data.map((creditPaper) => (
                   <TableRow
                     key={creditPaper.id}

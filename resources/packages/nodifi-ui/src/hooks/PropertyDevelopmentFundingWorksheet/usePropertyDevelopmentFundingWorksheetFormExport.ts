@@ -23,7 +23,6 @@ export const usePropertyDevelopmentFundingWorksheetFormExport = (
   const handleExport = useCallback(
     () =>
       handleSubmit((values: PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType) => {
-        values.input.properties.pop();
         calculatorExport.mutate(
           {
             ...values.input,
