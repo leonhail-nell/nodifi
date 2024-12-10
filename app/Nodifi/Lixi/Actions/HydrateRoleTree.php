@@ -70,6 +70,11 @@ class HydrateRoleTree extends LixiAction
         Part $part = new Part('Beneficial Owner'),
     ): void {
         $related = $this->getRelatedEntity($entity->reference());
+
+        if (is_null($related)) {
+            return;
+        }
+
         $child = $this->ensureRelatedEntityExists($related);
 
         AddApplicationPart::make($this->getApplication())

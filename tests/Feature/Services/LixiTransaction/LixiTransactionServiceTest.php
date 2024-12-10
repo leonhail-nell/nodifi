@@ -1329,6 +1329,35 @@ it('supports passing application type via header', function () {
     ]);
 });
 
+it('handles sole trader without related employer', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'chris.sims@nodifi.test',
+    ]);
+
+    $group = $user->groups()->create([
+        'name' => 'MyCrm Test Group',
+        'can_own_applications' => true,
+    ]);
+
+    $this->postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/engagement-16115-asset-finance-referral'),
+            'loans' => [
+                'loanType' => 'CommercialAsset',
+                'type' => 'Asset Finance',
+            ],
+            'users' => [
+                'id' => $user->id,
+            ],
+            'groups' => [
+                'id' => $group->id,
+            ],
+        ])->assertCreated();
+});
+
 dataset('missingPersonApplicantLeadDetailsProvider', function () {
     yield 'No person applicant' => [
         fn ($lixi) => tap($lixi, function (&$lixi) {

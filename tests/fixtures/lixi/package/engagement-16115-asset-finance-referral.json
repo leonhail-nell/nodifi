@@ -1,0 +1,331 @@
+{
+  "Package": {
+    "@ProductionData": "Yes",
+    "@UniqueID": "Engagement-16115-AssetFinanceReferral",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-16115-AssetFinanceReferral",
+        "Address": [
+          {
+            "@AustralianPostCode": "3215",
+            "@AustralianState": "VIC",
+            "@City": "Hamlyn Heights",
+            "@Country": "AU",
+            "@Latitude": -38.1270691,
+            "@Longitude": 144.3285112,
+            "@Suburb": "Hamlyn Heights",
+            "@Type": "Standard",
+            "@UniqueID": "Address_14097513",
+            "Standard": {
+              "@StreetName": "Gladstone",
+              "@StreetNumber": "7",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3220",
+            "@AustralianState": "VIC",
+            "@City": "Newtown",
+            "@Country": "AU",
+            "@Latitude": -38.1578641,
+            "@Longitude": 144.3451964,
+            "@Suburb": "Newtown",
+            "@Type": "Standard",
+            "@UniqueID": "Address_13933344",
+            "Standard": {
+              "@StreetNumber": "350",
+              "@Unit": "9"
+            }
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "DetailedComment": [
+          {
+            "Comment": "Customer is looking for an approx $25,000 car loan to purchase a ute for his business. Customer is a sole trader with ABN > 24months. FY24 financials are yet to be completed but FY23 NPBT was strong.\nCustomer has a Home Loan and CC but no other debts."
+          }
+        ],
+        "Household": [
+          {
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "@UniqueID": "Family_8462524",
+            "ExpenseDetails": {}
+          }
+        ],
+        "Liability": [
+          {
+            "@AnnualInterestRate": 6.14,
+            "@ClearingFromThisLoanAmount": 568618.0,
+            "@CreditLimit": 568618.0,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 568618.0,
+            "@Type": "Mortgage Loan",
+            "@UniqueID": "FinancialLiability_69272462",
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "OriginalTerm": {
+              "@PaymentType": "Principal and Interest",
+              "@PaymentTypeUnits": "Years",
+              "@TotalTermDuration": 30
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "Family_10539309"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 3494.0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "Security": [
+              {
+                "@Priority": "First Mortgage",
+                "@x_Security": "FinancialInfo_16736009"
+              }
+            ]
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@AmountRequested": 25000.0,
+            "@LoanType": "Term Loan",
+            "@LVR": 0.0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [
+                {
+                  "@Frequency": "Monthly"
+                }
+              ]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "16115",
+          "@IsBridgingFinance": "No"
+        },
+        "PersonApplicant": [
+          {
+            "@ApplicantType": "Borrower",
+            "@Citizenship": "AU",
+            "@DateOfBirth": "1991-02-26",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Male",
+            "@HasPreviousName": "No",
+            "@IsExistingCustomer": "Yes",
+            "@MaritalStatus": "Single",
+            "@PrimaryApplicant": "Yes",
+            "@PrincipalForeignResidence": "AU",
+            "@ResidencyStatus": "Permanently in Australia",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_10539309",
+            "@x_Household": "Family_8462524",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@HousingStatus": "Own Home Mortgage",
+                "@StartDate": "2024-01-01",
+                "@x_ResidentialAddress": "Address_14097513",
+                "Duration": {
+                  "@Length": 11,
+                  "@Units": "Months"
+                }
+              },
+              "EmailAddress": [
+                {
+                  "@Email": "test.applicant@nodifi.test",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "04987654532"
+              }
+            },
+            "Employment": [
+              {
+                "SelfEmployed": {
+                  "@Status": "Primary",
+                  "@UniqueID": "Employment_5935430",
+                  "@x_Employer": "EmployerCompany_5935430",
+                  "Business": {},
+                  "Duration": {
+                    "@Length": 0,
+                    "@Units": "Months"
+                  }
+                }
+              }
+            ],
+            "PersonName": {
+              "@FirstName": "Testy",
+              "@KnownAs": "",
+              "@MiddleNames": "",
+              "@NameTitle": "Mr",
+              "@Surname": "Test"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "No",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "No",
+              "@PrivacyActConsentSigned": "No"
+            },
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          }
+        ],
+        "RealEstateAsset": [
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "@PrimaryUsage": "Residential",
+            "@ToBeUsedAsSecurity": "No",
+            "@Transaction": "Owns",
+            "@UniqueID": "FinancialInfo_16736009",
+            "@x_Address": "Address_14097513",
+            "ContractDetails": {},
+            "Encumbrance": [
+              {
+                "@EncumbranceType": "Mortgage",
+                "@Priority": "First Mortgage",
+                "@UniqueID": "FinancialLiability_11210887"
+              }
+            ],
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 740000.0
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "Family_10539309"
+                }
+              ]
+            },
+            "PropertyType": {
+              "@PropertyTypeName": "Fully Detached House"
+            },
+            "Residential": {
+              "@Type": "Fully Detached House"
+            },
+            "Zoning": {
+              "@Type": "Residential"
+            }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "123456",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "mortgage.broker@nodifi.test",
+              "@x_Address": "Address_807535",
+              "OfficePhone": {
+                "@Number": "1800 000 000 (free call)"
+              }
+            }
+          },
+          "Company": {
+            "@ABN": "40207945456",
+            "@CompanyName": "K&S Baker Pty Ltd atf K&S Baker Trust",
+            "@LicenceNumber": "517192"
+          },
+          "LoanWriter": {
+            "@FirstName": "Chris",
+            "@Surname": "Sims",
+            "@UniqueID": "Family_8380558",
+            "Contact": {
+              "@Email": "chris.sims@nodifi.test",
+              "@x_Address": "Address_13933344",
+              "Fax": {
+                "@Number": ""
+              },
+              "Mobile": {
+                "@Number": "0498765431"
+              },
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Publisher": {},
+    "Recipient": [{}],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.73"
+    }
+  }
+}

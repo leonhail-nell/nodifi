@@ -111,7 +111,7 @@ class LixiTraveler
     /**
      * @throws \InvalidArgumentException If unable to find a related entity
      */
-    public function getRelatedEntity(string $uniqueIdentifier): RelatedCompany|RelatedPerson
+    public function getRelatedEntity(string $uniqueIdentifier): RelatedCompany|RelatedPerson|null
     {
         if ($entity = collect($this->package->application()->relatedPerson)->firstWhere('uniqueID', $uniqueIdentifier)) {
             /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson $entity */
@@ -123,7 +123,7 @@ class LixiTraveler
             return $entity;
         }
 
-        throw new InvalidArgumentException("Unable to identify related entity with identifier `{$uniqueIdentifier}`.");
+        return null;
     }
 
     public function getRelatedResource(RelatedCompany|RelatedPerson $related): Business|Person
