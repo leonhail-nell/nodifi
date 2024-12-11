@@ -42,7 +42,12 @@ describe(GetThemeController::class, function () {
     });
 
     it('will fallback to the lmgaf theme if neither group or tenant theme set', function () {
-        Passport::actingAs($this->resolveActor('user'));
+        $user = $this->resolveActor('user');
+        $user->defaultGroup->settings->theme = GroupThemeData::fromArray([]);
+        $user->defaultGroup->save();
+        tenant()->setInternal('theme', []);
+
+        Passport::actingAs($user);
 
         getJson(route('api.v2.account-settings.theme'))
             ->assertOk()
