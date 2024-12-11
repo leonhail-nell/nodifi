@@ -1,8 +1,8 @@
 <div class="avoid-break">
     <div class="mb-3">
-        <p class="h3">Assets &amp; Liabilities</p>
+        <h4 class="mt-0 mb-0">Assets &amp; Liabilities</h4>
 
-        <table class="table">
+        <table class="table mb-0 mt-3">
             <tr>
                 <th style="width:30%">Details</th>
                 <th style="width:8%"></th>

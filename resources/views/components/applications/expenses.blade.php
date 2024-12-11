@@ -1,8 +1,8 @@
 <div class="avoid-break">
     <div class="mb-3">
-        <p class="h3">General Household Expenses</p>
+        <h4 class="mt-0 mb-0">General Household Expenses</h4>
 
-        <table class="table">
+        <table class="table mt-3">
             <tr>
                 <th style="width:25%">Type</th>
                 <th style="width:22%" class="text-right">Monthly Payment</th>

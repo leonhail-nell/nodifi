@@ -1,5 +1,5 @@
 <div class="avoid-break">
-    <p class="h4">{{ $title }}</p>
+    <h5 class="mt-0 mb-0">{{ $title }}</h5>
 
     @if ($income->hasKind(
         \App\Nodifi\Enum\Kinds\Income::otherBenefits(),
@@ -257,6 +257,11 @@
                 <div class="small text-muted">Time</div>
                 <div>{{ $duration }}</div>
             </dd>
+
+            <dd class="col-2">
+                <div class="small text-muted">Job Title</div>
+                <div>{{ $income->job_title ?? '-' }}</div>
+            </dd>
         </dl>
 
         <dl class="row">
@@ -290,6 +295,11 @@
                 <dd class="col-2">
                     <div class="small text-muted">Landline</div>
                     <div>{{ $income->employment_contact_phone ?: '-' }}</div>
+                </dd>
+
+                <dd class="col-2">
+                    <div class="small text-muted">Direct Mobile</div>
+                    <div>{{ $income->contact_person_direct_mobile ?: '-' }}</div>
                 </dd>
             </dl>
 
@@ -330,7 +340,7 @@
                     <div>{{ $commission }}</div>
                 </dd>
 
-                <dd class="col-2">
+                <dd class="col-6">
                     <div class="small text-muted">Work Allowance /mth net</div>
                     <div>{{ $workAllowance}}</div>
                 </dd>
@@ -464,6 +474,4 @@
             </dl>
         @endif
     @endif
-
-    <hr class="mb-4" />
 </div>

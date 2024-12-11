@@ -34,5 +34,22 @@
         @foreach ($businesses as $business)
             <x-applications.business-details :business="$business" />
         @endforeach
+
+        <div class="page-break"></div>
+
+        @foreach ($people as $person)
+            <div class="mb-4">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="section-header mb-0">
+                            <p>Details</p>
+                            <h1>{{ $person->display_name ?: '-' }}</h1>
+                        </div>
+                    </div>
+                </div>
+
+                <x-applications.person-details :person="$person" />
+            </div>
+        @endforeach
     </body>
 </html>

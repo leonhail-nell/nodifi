@@ -116,7 +116,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'idInformation.driversLicence.licenceNumber' => [
                 'nullable',
                 'string',
-                'max:255',
+                'max:20',
             ],
             'idInformation.driversLicence.expiryDate' => [
                 'nullable',
@@ -129,12 +129,12 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'idInformation.driversLicence.cardNumber' => [
                 'nullable',
                 'string',
-                'max:255',
+                'max:50',
             ],
             'idInformation.medicare.number' => [
                 'nullable',
                 'string',
-                'max:255',
+                'max:20',
             ],
             'idInformation.medicare.expiryDate' => [
                 'nullable',
@@ -151,7 +151,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'idInformation.passport.number' => [
                 'nullable',
                 'string',
-                'max:255',
+                'max:100',
             ],
             'idInformation.passport.countryOfIssue' => [
                 'nullable',

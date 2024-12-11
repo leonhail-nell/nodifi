@@ -56,6 +56,7 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
             'generatedAt' => $this->generatedAt->format('Y/m/d'),
             'application' => $this->application,
             'businesses' => $tree->businesses(),
+            'people' => $tree->people(),
         ];
     }
 
