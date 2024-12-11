@@ -113,7 +113,6 @@ export const GroupSettingsPage = () => {
             <LogoUpload
               control={control}
               group={currentUser?.user?.defaultGroup}
-              theme={currentUser?.tenant?.theme}
               reset={reset}
               setValue={setValue}
               loading={uploadingLogoIsLoading}

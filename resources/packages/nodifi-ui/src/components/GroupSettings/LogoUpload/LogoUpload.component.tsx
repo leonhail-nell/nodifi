@@ -1,14 +1,13 @@
 import { FieldWrapper, FileInputField, LayoutGrid, LayoutGridItem } from '@/components';
-import { GroupLogoAcceptedFileType, GroupLogoFallback, KeyOfGroupLogoFallback } from '@/constants';
+import { GroupLogoAcceptedFileTypes } from '@/constants';
 import { LogoUploadSchemaType } from '@/schemas';
 import { LoadingButton } from '@mui/lab';
 import { Box, Divider, FormLabel, Stack, Typography } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Control, UseFormReset, UseFormSetValue, useFormState } from 'react-hook-form';
 
 export const LogoUpload = ({
   control,
-  theme,
   group,
   loading,
   reset,
@@ -27,18 +26,6 @@ export const LogoUpload = ({
 }) => {
   const [file, setFile] = useState<File | null>(null);
   const { errors } = useFormState({ control });
-
-  const handleFallbackLogo = useMemo(() => {
-    if (file) {
-      return URL.createObjectURL(file);
-    }
-
-    if (group?.logoUrl) {
-      return group.logoUrl;
-    }
-
-    return GroupLogoFallback[theme?.logo as KeyOfGroupLogoFallback] || group ? GroupLogoFallback.nodifi : undefined;
-  }, [group, theme, file]);
 
   const handleFileSelection = useCallback(
     (file: File | null) => {
@@ -91,7 +78,7 @@ export const LogoUpload = ({
               })}
             >
               <Stack alignItems={'center'} justifyContent={'center'} marginTop={6}>
-                <Box component={'img'} maxWidth={380} maxHeight={100} src={handleFallbackLogo}></Box>
+                <Box component={'img'} maxWidth={380} maxHeight={100} src={group?.logoUrl ?? undefined}></Box>
               </Stack>
             </Box>
           </Stack>
@@ -101,15 +88,15 @@ export const LogoUpload = ({
               label={'Upload New Logo'}
               error={!!errors.logoName}
               errorMessage={errors.logoName?.message}
-              helpText={'Supported file types: PNG, JPG, SVG. Maximum file size: 2MB.'}
+              helpText={'Supported file types: PNG, JPG. Maximum file size: 2MB.'}
               renderField={(error) => (
                 <FileInputField
+                  acceptedTypes={GroupLogoAcceptedFileTypes}
                   fullWidth
                   placeholder={'Select File'}
                   value={file}
                   onChange={(file) => handleFileSelection(file)}
                   error={error}
-                  inputProps={{ accept: GroupLogoAcceptedFileType.join(',') }}
                   showFileSize
                 />
               )}

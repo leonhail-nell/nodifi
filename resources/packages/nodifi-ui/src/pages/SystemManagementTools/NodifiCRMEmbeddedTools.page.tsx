@@ -63,18 +63,16 @@ export const NodifiCRMEmbeddedToolsPage = () => {
           <Typography variant="h4">Other</Typography>
           <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
             {isAccessible('canViewGroups') && (
-              // This to be added in and onClick removed once the page is ready
-              // <Link to={'/system-management/group-settings'}>
-              <NavigationCard
-                id={'groupSettings'}
-                icon={GroupsOutlined}
-                onClick={() => (window.location.href = '/settings/group')}
-                type="vertical"
-                title="Group Settings"
-                description="Personalise and customise options available for your group."
-                sx={{ height: '100%' }}
-              />
-              // </Link>
+              <Link to={'/system-management/group-settings'}>
+                <NavigationCard
+                  id={'groupSettings'}
+                  icon={GroupsOutlined}
+                  type="vertical"
+                  title="Group Settings"
+                  description="Personalise and customise options available for your group."
+                  sx={{ height: '100%' }}
+                />
+              </Link>
             )}
             <Link to={'/system-management/integrations'}>
               <NavigationCard

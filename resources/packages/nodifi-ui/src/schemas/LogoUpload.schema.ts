@@ -1,4 +1,4 @@
-import { GroupLogoAcceptedFileType, GroupLogoMaxSize } from '@/constants';
+import { GroupLogoAcceptedFileTypes, GroupLogoMaxSize } from '@/constants';
 import z from 'zod';
 
 export const logoUploadSchema = z
@@ -16,10 +16,10 @@ export const logoUploadSchema = z
       });
     }
 
-    if (type && !GroupLogoAcceptedFileType.includes(type)) {
+    if (type && !(GroupLogoAcceptedFileTypes as Readonly<string[]>).includes(type)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Supported file types: PNG, JPG, SVG',
+        message: 'Supported file types: PNG, JPG',
         path: ['logoName'],
       });
     }

@@ -2,10 +2,13 @@ import { FileInput, FileInputFieldProps } from '@/components';
 import { getFileDetails, isFile } from '@/utils';
 import { InputAdornment, TextField, Typography } from '@mui/material';
 import prettyBytes from 'pretty-bytes';
-import { ChangeEvent, forwardRef, useCallback, useMemo } from 'react';
+import { ChangeEvent, DragEvent, forwardRef, useCallback, useMemo } from 'react';
 
 export const FileInputField = forwardRef<HTMLDivElement | null, FileInputFieldProps>(
-  ({ value, onChange, inputProps, placeholder, showFileSize, InputProps, ...rest }: FileInputFieldProps, ref) => {
+  (
+    { value, onChange, inputProps, placeholder, showFileSize, InputProps, acceptedTypes, ...rest }: FileInputFieldProps,
+    ref
+  ) => {
     const fileExists = useMemo(() => isFile(value), [value]);
 
     const inputTextValue = useMemo(() => {
@@ -21,15 +24,34 @@ export const FileInputField = forwardRef<HTMLDivElement | null, FileInputFieldPr
       [onChange]
     );
 
+    const handleDrop = useCallback(
+      (event: DragEvent<HTMLDivElement>) => {
+        event.preventDefault();
+        const file = event.dataTransfer?.files?.[0];
+
+        if (file?.type && acceptedTypes && !(acceptedTypes as string[]).includes(file.type)) {
+          return;
+        }
+
+        onChange?.(file || null);
+      },
+      [acceptedTypes, onChange]
+    );
+
     return (
       <TextField
         ref={ref}
         type={'file'}
         value={value ?? undefined}
         onChange={handleChange}
+        onDrop={handleDrop}
+        onDragOver={(e) => {
+          e.stopPropagation();
+          e.preventDefault();
+        }}
         InputProps={{
           endAdornment: (
-            <InputAdornment position="end" style={{ visibility: fileExists ? 'visible' : 'hidden' }}>
+            <InputAdornment position="end" style={{ visibility: fileExists ? 'visible' : 'hidden', cursor: 'pointer' }}>
               {showFileSize ? (
                 <Typography variant="caption" lineHeight={1}>
                   {prettyBytes(value?.size || 0)}
@@ -41,6 +63,8 @@ export const FileInputField = forwardRef<HTMLDivElement | null, FileInputFieldPr
             text: inputTextValue,
             placeholder,
             value: '',
+            cursor: 'pointer',
+            accept: acceptedTypes?.join(','),
             ...inputProps,
             ...InputProps?.inputProps,
           },

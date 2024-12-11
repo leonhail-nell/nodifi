@@ -17,7 +17,7 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(({ text, .
   const id = useId();
 
   return (
-    <label htmlFor={id} style={{ flexGrow: 1, position: 'relative' }}>
+    <label htmlFor={id} style={{ flexGrow: 1, position: 'relative', cursor: 'pointer' }}>
       <input {...rest} ref={ref} id={id} style={{ visibility: 'hidden' }} />
       {text ? (
         <StyleBox>
