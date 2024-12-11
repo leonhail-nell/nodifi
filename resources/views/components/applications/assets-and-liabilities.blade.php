@@ -223,7 +223,7 @@
                     <td class="vertical-align-middle"></td>
 
                     <td class="vertical-align-middle text-right">
-                        {{ \App\Nodifi\Money\Money::make($liability->amount_financed)->toDollars() }}
+                        {{ $liability->amount_borrowed->toDollars() }}
                     </td>
 
                     <td class="vertical-align-middle text-right">

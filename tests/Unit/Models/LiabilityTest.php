@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Money\Money;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -41,6 +42,18 @@ it('identifies property liabilities', function (callable $kind) {
 it('identifies loan real estate', function (callable $kind, bool $assertion): void {
     $this->assertSame($assertion, Liability::make(['kind_id' => $kind()])->isRealEstate());
 })->with('realEstateProvider');
+
+it('shows the relevant amount borrowed depending on the liability type', function (callable $liability): void {
+    expect($liability())
+        ->amount_borrowed->toEqual(Money::make(1000));
+})->with([
+    'Credit Card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::creditCard(), 'amount_financed' => 500, 'credit_limit' => 1000])],
+    'Fuel Card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::fuelCard(), 'amount_financed' => 500, 'credit_limit' => 1000])],
+    'Overdraft' => [fn () => Liability::make(['kind_id' => Kinds\Liability::overdraft(),  'amount_financed' => 5000, 'credit_limit' => 1000])],
+    'Store card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::storeCard(), 'amount_financed' => 500, 'credit_limit' => 1000])],
+    'Line of credit' => [fn () => Liability::make(['kind_id' => Kinds\Liability::lineOfCreditUnsecured(), 'amount_financed' => 1000, 'credit_limit' => 500])],
+    'Null' => [fn () => Liability::make(['kind_id' => null,  'amount_financed' => 1000, 'credit_limit' => 500])],
+]);
 
 dataset('creditCardProvider', function () {
     return [

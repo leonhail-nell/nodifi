@@ -74,6 +74,7 @@ it('maps a liability to an applicant', function () {
                 'kind_id' => (string) Kinds\Liability::creditCard(),
                 'amount_financed' => 123.45,
                 'amount_owing' => 34.56,
+                'credit_limit' => 123.45,
                 'financial_institution' => null,
                 'other_institution' => 'Bank of Haydn',
             ]),

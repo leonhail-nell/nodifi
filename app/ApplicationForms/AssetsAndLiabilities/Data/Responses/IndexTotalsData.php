@@ -41,7 +41,7 @@ class IndexTotalsData extends Data
 
         return new self(
             assetValue: Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->asset?->asset_value ?: 0)),
-            borrowed: Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->liabilities->sum->amount_financed ?: 0)),
+            borrowed: Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->liabilities->sum(fn (Liability $l) => $l->amount_borrowed->toFloat()))),
             owing: Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->liabilities->sum->amount_owing ?: 0)),
             monthlyExpense: Money::make(0)->add(...$assetsAndLiabilities->flatMap(fn (FinancialObject $fo) => $fo->expenses->pluck('monthly_amount'))),
         );

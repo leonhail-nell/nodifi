@@ -10,6 +10,7 @@ use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /**
  * @property \App\DataTransferObjects\Lender\Liability $lender
+ * @property \App\Nodifi\Money\Money $amount_borrowed
  * @property-read string $financial_institution_name
  */
 class Liability extends Model
@@ -263,5 +265,20 @@ class Liability extends Model
             ? $this->other_institution
             : $this->financial_institution
         ) ?: '');
+    }
+
+    protected function amountBorrowed(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                in_array($this->kind_id, [
+                    Kinds\Liability::creditCard()->value,
+                    Kinds\Liability::fuelCard()->value,
+                    Kinds\Liability::storeCard()->value,
+                    Kinds\Liability::overdraft()->value,
+                ]) => Money::make($this->credit_limit),
+                default => Money::make($this->amount_financed),
+            }
+        );
     }
 }

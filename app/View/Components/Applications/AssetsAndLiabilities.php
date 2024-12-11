@@ -38,7 +38,7 @@ class AssetsAndLiabilities extends Component
                 ->filter(fn ($liability) => $liability->assets->isEmpty())
                 ->values(),
             'totalAssetValue' => Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->asset?->asset_value ?: 0))->toDollars(),
-            'totalBorrowed' => Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->liabilities->sum->amount_financed ?: 0))->toDollars(),
+            'totalBorrowed' => Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->liabilities->sum(fn (Liability $l) => $l->amount_borrowed->toFloat())))->toDollars(),
             'totalOwing' => Money::make($assetsAndLiabilities->sum(fn (FinancialObject $fo) => $fo->liabilities->sum->amount_owing ?: 0))->toDollars(),
             'totalMonthlyExpense' => Money::make(0)->add(...$assetsAndLiabilities->flatMap(fn (FinancialObject $fo) => $fo->expenses->pluck('monthly_amount')))->toDollars(),
         ]);

@@ -25,7 +25,7 @@ class IndexSplitData extends Data
     {
         return new self(
             lender: $liability->financial_institution_name,
-            borrowed: Money::make($liability->amount_financed),
+            borrowed: $liability->amount_borrowed,
             owing: Money::make($liability->amount_owing),
             monthlyExpense: Money::makeWhen($liability->expenses->first()?->monthly_amount),
             toBePaidOut: YesNo::tryFromNull($liability->to_be_paid_out)?->toBoolean() ?: false,

@@ -7,6 +7,7 @@ namespace App\ApplicationForms\AssetsAndLiabilities\Data\Responses;
 use App\ApplicationForms\AssetsAndLiabilities\AssetKindsMap;
 use App\ApplicationForms\AssetsAndLiabilities\LiabilityKindsMap;
 use App\Data\Data;
+use App\Models\Application\Liability;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -48,7 +49,7 @@ class IndexRowData extends Data
                     ->all()
                 : [],
             assetValue: Money::make($financialObject->asset?->asset_value),
-            borrowed: Money::make($financialObject->liabilities->sum->amount_financed),
+            borrowed: Money::make($financialObject->liabilities->sum(fn (Liability $l) => $l->amount_borrowed->toFloat())),
             owing: Money::make($financialObject->liabilities->sum->amount_owing),
             monthlyExpense: Money::make(0)->add(...$financialObject->expenses->map->monthly_amount),
             toBePaidOut: $financialObject->liabilities->filter->isToBePaidOut()->isNotEmpty(),
