@@ -85,46 +85,32 @@ describe(UpdateLoanDetailsController::class, function () {
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->toBe($application->loan->id)
-                ->isUnsecured->toBeFalse()
-                ->lenderDetailsData->loanReference->toBe('A-01234567')
-                ->lenderDetailsData->loanTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
-                ->lenderDetailsData->balloon->value->toBe('1000.00')
-                ->lenderDetailsData->loanRate->toBe(2.5)
-                ->lenderDetailsData->brokerageIncGst->value->toBe('2000.00')
-                ->lenderDetailsData->paymentFrequency->toBe(Frequency::monthly()->value)
-                ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
-                ->lenderDetailsData->monthlyRepayment->value->toBe('1768.50')
-                ->lenderDetailsData->monthlyAccountKeepingFee->value->toBe('3000.00')
-                ->lenderDetailsData->personalLoanReason->toBe(null)
-                ->fundingRequirementsData->saleType->toBe(SaleType::dealer()->value)
-                ->fundingInsuranceData->originationFee->value->toBe('2000.00')
-                ->fundingInsuranceData->originationFeeFinanced->toBeTrue()
-                ->fundingInsuranceData->lenderRebate->value->toBe('500.00')
-                ->fundingInsuranceData->establishmentFeeFinanced->toBeTrue()
-                ->fundingInsuranceData->riskFee->value->toBe('1800.00')
-                ->fundingInsuranceData->riskFeeFinanced->toBeFalse()
-                ->fundingInsuranceData->ppsrFee->value->toBe('1100.00')
-                ->fundingInsuranceData->ppsrFeeFinanced->toBeTrue()
-                ->fundingInsuranceData->otherBankFees->value->toBe('2500.00')
-                ->fundingInsuranceData->otherBankFeesFinanced->toBeFalse()
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->toBe($application->loan->id)
+                    ->isUnsecured->toBeFalse()
+                    ->lenderDetailsData->loanReference->toBe('A-01234567')
+                    ->lenderDetailsData->loanTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
+                    ->lenderDetailsData->balloon->value->toBe('1000.00')
+                    ->lenderDetailsData->loanRate->toBe(2.5)
+                    ->lenderDetailsData->brokerageIncGst->value->toBe('2000.00')
+                    ->lenderDetailsData->paymentFrequency->toBe(Frequency::monthly()->value)
+                    ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
+                    ->lenderDetailsData->monthlyRepayment->value->toBe('1768.50')
+                    ->lenderDetailsData->monthlyAccountKeepingFee->value->toBe('3000.00')
+                    ->lenderDetailsData->personalLoanReason->toBe(null)
+                    ->fundingRequirementsData->saleType->toBe(SaleType::dealer()->value)
+                    ->fundingInsuranceData->originationFee->value->toBe('2000.00')
+                    ->fundingInsuranceData->originationFeeFinanced->toBeTrue()
+                    ->fundingInsuranceData->lenderRebate->value->toBe('500.00')
+                    ->fundingInsuranceData->establishmentFeeFinanced->toBeTrue()
+                    ->fundingInsuranceData->riskFee->value->toBe('1800.00')
+                    ->fundingInsuranceData->riskFeeFinanced->toBeFalse()
+                    ->fundingInsuranceData->ppsrFee->value->toBe('1100.00')
+                    ->fundingInsuranceData->ppsrFeeFinanced->toBeTrue()
+                    ->fundingInsuranceData->otherBankFees->value->toBe('2500.00')
+                    ->fundingInsuranceData->otherBankFeesFinanced->toBeFalse()
             );
-    });
-
-    it('will not allow the user to update loans if application is already closed', function () {
-        $application = Application::factory()->withLoan()->lost()->create([
-            'owner_user_id' => $this->resolveActor('user')->id,
-        ]);
-
-        patchJson(
-            uri: route(
-                name: 'api.v2.applications.enablement.loan-details.update',
-                parameters: ['application' => $application->guid]
-            ),
-            data: $this->data,
-            headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertForbidden();
     });
 
     it('will update loans record if application is commercial', function () {
@@ -152,11 +138,12 @@ describe(UpdateLoanDetailsController::class, function () {
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($body = $response->json())
-                ->id->toBe($application->loan->id)
-                ->lenderDetailsData->balloon->value->toBe('900.00')
-                ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
-                ->fundingRequirementsData->saleType->toBe(SaleType::dealer()->value)
+            ->tap(
+                fn (TestResponse $response) => expect($body = $response->json())
+                    ->id->toBe($application->loan->id)
+                    ->lenderDetailsData->balloon->value->toBe('900.00')
+                    ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
+                    ->fundingRequirementsData->saleType->toBe(SaleType::dealer()->value)
             );
 
         expect($loan->fresh())
@@ -186,12 +173,13 @@ describe(UpdateLoanDetailsController::class, function () {
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($body = $response->json())
-                ->id->toBe($application->loan->id)
-                ->lenderDetailsData->balloon->value->toBeNull()
-                ->lenderDetailsData->paymentTerms->toBeNull()
-                ->lenderDetailsData->personalLoanReason->toBe(PersonalLoanReason::education()->value)
-                ->fundingRequirementsData->saleTypes->toBeNull()
+            ->tap(
+                fn (TestResponse $response) => expect($body = $response->json())
+                    ->id->toBe($application->loan->id)
+                    ->lenderDetailsData->balloon->value->toBeNull()
+                    ->lenderDetailsData->paymentTerms->toBeNull()
+                    ->lenderDetailsData->personalLoanReason->toBe(PersonalLoanReason::education()->value)
+                    ->fundingRequirementsData->saleTypes->toBeNull()
             );
 
         expect($loan->fresh())
@@ -226,11 +214,12 @@ describe(UpdateLoanDetailsController::class, function () {
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->toBe($application->loan->id)
-                ->lenderDetailsData->balloon->toBeNull()
-                ->lenderDetailsData->paymentTerms->toBeNull()
-                ->fundingRequirementsData->saleType->toBeNull()
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->toBe($application->loan->id)
+                    ->lenderDetailsData->balloon->toBeNull()
+                    ->lenderDetailsData->paymentTerms->toBeNull()
+                    ->fundingRequirementsData->saleType->toBeNull()
             );
 
         expect($loan->fresh())
@@ -394,9 +383,10 @@ describe(UpdateLoanDetailsController::class, function () {
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->toBe($application->loan->id)
-                ->lenderDetailsData->requiredAmount->value->toBe('3000.00')
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->toBe($application->loan->id)
+                    ->lenderDetailsData->requiredAmount->value->toBe('3000.00')
             );
 
         expect($application->loan->fresh())
@@ -422,9 +412,10 @@ describe(UpdateLoanDetailsController::class, function () {
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->id->toBe($application->loan->id)
-                ->lenderDetailsData->requiredAmount->value->toBe('2000.00')
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->id->toBe($application->loan->id)
+                    ->lenderDetailsData->requiredAmount->value->toBe('2000.00')
             );
 
         expect($application->loan->fresh())

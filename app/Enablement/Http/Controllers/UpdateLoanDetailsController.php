@@ -19,7 +19,6 @@ use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
 use App\OpenApi\Attributes;
-use Illuminate\Support\Facades\Gate;
 
 class UpdateLoanDetailsController
 {
@@ -34,8 +33,6 @@ class UpdateLoanDetailsController
         Application $application,
         UpdateLoanDetails $updateLoanDetails,
     ): LoanDetailsData {
-        Gate::denyIf($application->isClosed());
-
         return LoanDetailsData::fromLoan(
             $updateLoanDetails(
                 requiredLoanAmount: Money::makeWhen($request->input('requiredLoanAmount')),

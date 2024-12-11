@@ -1,8 +1,4 @@
-import {
-  NodifiEnumValuesApplicationStatus,
-  TypeOfNodifiEnumValuesApplicationStage,
-  TypeOfNodifiEnumValuesApplicationStatus,
-} from '@/types/enums';
+import { TypeOfNodifiEnumValuesApplicationStage, TypeOfNodifiEnumValuesApplicationStatus } from '@/types/enums';
 import { EditOutlined } from '@mui/icons-material';
 import { IconButton, Stack, Typography } from '@mui/material';
 import { MouseEvent } from 'react';
@@ -21,23 +17,8 @@ export const ApplicationStatusStage = ({ status, stage, onClick }: ApplicationSt
       <Typography variant="h6" fontWeight={400} color={(theme) => theme.palette.text.secondary}>
         {stage}
       </Typography>
-      <IconButton
-        color="primary"
-        onClick={onClick}
-        disabled={
-          status === NodifiEnumValuesApplicationStatus.ClosedLost ||
-          status === NodifiEnumValuesApplicationStatus.ClosedWon
-        }
-      >
-        <EditOutlined
-          fontSize="small"
-          color={
-            status === NodifiEnumValuesApplicationStatus.ClosedLost ||
-            status === NodifiEnumValuesApplicationStatus.ClosedWon
-              ? 'disabled'
-              : 'primary'
-          }
-        />
+      <IconButton color="primary" onClick={onClick}>
+        <EditOutlined fontSize="small" color={'primary'} />
       </IconButton>
     </Stack>
   );
