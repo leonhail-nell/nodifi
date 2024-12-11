@@ -49,6 +49,7 @@ class AuthServiceProvider extends ServiceProvider
 
         // expiry
         Passport::tokensExpireIn(Date::now()->addMinutes(config('passport.token_expires_in')));
+        Passport::personalAccessTokensExpireIn(Date::now()->addMinutes(config('passport.personal_access_token_expires_in')));
 
         Passport::tokensCan([
             Scope::ReadTeamMembers->value => 'Read broker team members in a group.',

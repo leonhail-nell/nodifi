@@ -76,4 +76,6 @@ return [
     ],
 
     'token_expires_in' => env('PASSPORT_TOKEN_EXPIRES_IN_MINUTES', 5),
+
+    'personal_access_token_expires_in' => env('PASSPORT_PERSONAL_ACCESS_TOKEN_EXPIRES_IN_MINUTES', 60 * 24 * 365),
 ];
