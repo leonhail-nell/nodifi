@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Lixi\Concerns;
 
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
@@ -15,7 +16,8 @@ trait AssociatesOwnership
         [$people, $businesses] = $owners
             ->filter(fn (float $percent, string $owner) => $this->hasFamResource($owner))
             ->partition(function (float $percent, string $owner) {
-                return $this->getPackage()->resource($owner) instanceof PersonApplicant;
+                return $this->getPackage()->resource($owner) instanceof PersonApplicant
+                    || $this->getPackage()->resource($owner) instanceof RelatedPerson;
             });
 
         $this->associatePeople($people, $record);

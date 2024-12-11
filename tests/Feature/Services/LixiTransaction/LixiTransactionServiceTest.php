@@ -1358,6 +1358,92 @@ it('handles sole trader without related employer', function () {
         ])->assertCreated();
 });
 
+it('associates liabilities with related people', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'commercial.lending@nodifi.test',
+    ]);
+
+    $group = $user->groups()->create([
+        'name' => 'MyCrm Test Group',
+        'can_own_applications' => true,
+    ]);
+
+    $this->postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/engagement-12350-commercial-lending'),
+            'loans' => [
+                'loanType' => 'CommercialAsset',
+                'type' => 'Asset Finance',
+            ],
+            'users' => [
+                'id' => $user->id,
+            ],
+            'groups' => [
+                'id' => $group->id,
+            ],
+        ])->assertCreated();
+
+    expect(Person::query()
+        ->where([
+            'first_name' => 'NickTest',
+            'last_name' => 'DXXXXXXr',
+        ])
+        ->whereHas('liabilities', fn ($q) => $q->where([
+            'kind_id' => '13-23',
+            'amount_owing' => 32_323.0,
+        ]))
+        ->whereHas('expenses', fn ($q) => $q->where([
+            'kind_id' => '11-32',
+            'payment_amount' => 2_222.0,
+        ]))
+        ->exists()
+    )->toBeTrue();
+});
+
+it('associates assets with related people', function () {
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $user = User::factory()->active()->create([
+        'email' => 'commercial.lending@nodifi.test',
+    ]);
+
+    $group = $user->groups()->create([
+        'name' => 'MyCrm Test Group',
+        'can_own_applications' => true,
+    ]);
+
+    $this->postJson(
+        uri: route('run-service', 'lixi-transaction'),
+        data: [
+            'lixi' => $this->fixture('lixi/package/engagement-12350-commercial-lending'),
+            'loans' => [
+                'loanType' => 'CommercialAsset',
+                'type' => 'Asset Finance',
+            ],
+            'users' => [
+                'id' => $user->id,
+            ],
+            'groups' => [
+                'id' => $group->id,
+            ],
+        ])->assertCreated();
+
+    expect(Person::query()
+        ->where([
+            'first_name' => 'NickTest',
+            'last_name' => 'DXXXXXXr',
+        ])
+        ->whereHas('assets', fn ($q) => $q->where([
+            'kind_id' => '10-35',
+            'asset_value' => 23_123.0,
+        ]))
+        ->exists()
+    )->toBeTrue();
+});
+
 dataset('missingPersonApplicantLeadDetailsProvider', function () {
     yield 'No person applicant' => [
         fn ($lixi) => tap($lixi, function (&$lixi) {

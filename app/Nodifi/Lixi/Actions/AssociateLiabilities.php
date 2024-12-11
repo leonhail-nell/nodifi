@@ -11,6 +11,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability as LixiLiability;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
 use Illuminate\Support\Collection;
 
 class AssociateLiabilities extends LixiAction
@@ -49,7 +50,8 @@ class AssociateLiabilities extends LixiAction
         [$people, $businesses] = $lixiLiability->ownership()->keys()
             ->filter(fn ($party) => $this->hasFamResource($party))
             ->partition(function ($party) {
-                return $this->getPackage()->resource($party) instanceof PersonApplicant;
+                return $this->getPackage()->resource($party) instanceof PersonApplicant
+                    || $this->getPackage()->resource($party) instanceof RelatedPerson;
             });
 
         $this->associatePeople($people, $liability, $expense);
