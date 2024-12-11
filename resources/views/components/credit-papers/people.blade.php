@@ -23,7 +23,7 @@
             :id-information="$details->idInformation"
             :credit-information="$details->creditInformation"
             :address-history="$details->addressHistory"
-            :assets-and-liabilities="$details->addressHistory"
+            :assets-and-liabilities="$details->assetsAndLiabilities"
             :incomes="$details->incomes"
             :general-expenses="$details->generalExpenses"
         />

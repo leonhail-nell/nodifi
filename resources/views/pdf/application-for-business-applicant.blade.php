@@ -10,46 +10,82 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.48.0/apexcharts.min.js"></script>
         <script src="{{ url('assets/js/ApexTree.min.js') }}"></script>
     </head>
-    <body class="text-sm">
+    <body>
         <x-header title="Finance Application" :logo="$logoPath" />
 
         <x-applications.group-details :application="$application" />
 
         <hr class="mt-4 mb-4"/>
 
-        <x-applications.application-for-business-summary :application="$application" />
+        @if ($config->applicationSummary)
+            <x-applications.application-for-business-summary :application="$application" />
 
-        <x-applications.lender-notes :application="$application" />
+            <x-applications.lender-notes :application="$application" />
 
-        <div class="page-break"></div>
+            <div class="page-break"></div>
+        @endif
 
-        <x-applications.securities :application="$application" />
+        @if ($config->securities)
+            <x-applications.securities :application="$application" />
 
-        <div class="page-break"></div>
+            <div class="page-break"></div>
+        @endif
 
-        <x-applications.business-structure :application="$application" />
+        @if ($config->structures->isNotEmpty())
+            <div class="section-header">
+                <p>Overview</p>
+                <h1>Business Structure</h1>
+            </div>
+        @endif
 
-        <div class="page-break"></div>
-
-        @foreach ($businesses as $business)
-            <x-applications.business-details :business="$business" />
+        @foreach ($structures as $structure)
+            @if (filled($config->structures->firstWhere('id', $structure->id)))
+                <x-applications.business-structure
+                    :part="$structure"
+                />
+            @endif
         @endforeach
 
-        <div class="page-break"></div>
+        @if ($config->structures->isNotEmpty())
+            <div class="page-break"></div>
+        @endif
+
+        @foreach ($businesses as $business)
+            @if (filled($businessConfig = $config->businesses->firstWhere('id', $business->id)))
+                <x-applications.business-details
+                    :business="$business"
+                    :show-income="$businessConfig->income"
+                    :show-assets-and-liabilities="$businessConfig->assetsAndLiabilities"
+                />
+            @endif
+        @endforeach
+
+        @if ($config->businesses->isNotEmpty())
+            <div class="page-break"></div>
+        @endif
 
         @foreach ($people as $person)
-            <div class="mb-4">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="section-header mb-0">
-                            <p>Details</p>
-                            <h1>{{ $person->display_name ?: '-' }}</h1>
+            @if (filled($personConfig = $config->people->firstWhere('id', $person->id)))
+                <div class="mb-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="section-header mb-0">
+                                <p>Details</p>
+                                <h1>{{ $person->display_name ?: '-' }}</h1>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <x-applications.person-details :person="$person" />
-            </div>
+                    <x-applications.person-details
+                        :person="$person"
+                        :credit-information="$personConfig->creditDetails"
+                        :address-history="$personConfig->addressHistory"
+                        :assets-and-liabilities="$personConfig->assetsAndLiabilities"
+                        :incomes="$personConfig->income"
+                        :general-expenses="$personConfig->expenses"
+                    />
+                </div>
+            @endif
         @endforeach
     </body>
 </html>

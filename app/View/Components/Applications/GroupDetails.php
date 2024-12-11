@@ -23,14 +23,14 @@ class GroupDetails extends Component
 
         return view('components.applications.group-details', [
             'name' => $group?->name ?: 'Unnamed Group',
-            'abn' => $group?->abn ?: 'No ABN Provided',
-            'phone' => $group?->phone ?: 'No Phone Provided',
+            'abn' => $group?->abn ?: '',
+            'phone' => $group?->phone ?: '',
             'address' => Str::of(collect([$group?->address, $group?->formatAddressLocality()])->join(' '))
                 ->squish()
-                ->value() ?: 'No Address Provided',
-            'brokerName' => $broker?->name ?: 'No Name Provided',
-            'brokerPhone' => $broker?->phone ?: 'No Phone Provided',
-            'brokerEmail' => $broker?->email ?: 'No Email Provided',
+                ->value() ?: '',
+            'brokerName' => $broker?->name ?: '',
+            'brokerPhone' => $broker?->phone ?: '',
+            'brokerEmail' => $broker?->email ?: '',
         ]);
     }
 }

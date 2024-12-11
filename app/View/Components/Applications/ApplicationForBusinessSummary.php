@@ -27,13 +27,12 @@ class ApplicationForBusinessSummary extends Component
 
         return view('components.applications.application-for-business-summary', [
             'applicantName' => $primaryApplicant?->name() ?? 'Applicant Name Not Provided',
-            'applicantAbn' => $primaryApplicant->abn_number ?? '',
-            'applicantAcn' => $primaryApplicant->acn_number ?? '',
+            'applicantAbn' => $primaryApplicant->abn_number ?? '-',
+            'applicantAcn' => $primaryApplicant->acn_number ?? '-',
 
             'lender' => $loan->lender_name ?? '-',
             'loanReference' => $loan->actual_lender_reference ?? '-',
             'financeForBusinessPurposes' => $loan->finance_for_business_purposes ?? '-',
-            'loanType' => $loan?->getAppLoanType()->value ?? '-',
             'loanTerm' => LoanTerm::tryFromNull($loan?->actual_term_months)
                 ? LoanTerm::tryFromNull($loan?->actual_term_months)->value.' Months'
                 : '-',

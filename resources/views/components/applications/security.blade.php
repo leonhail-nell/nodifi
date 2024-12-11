@@ -2,9 +2,10 @@
 <div class="row avoid-break">
     <div class="col-12">
         <div class="strong">{{ $title }}</div>
-        <div class="small strong mt-1">Vendor Details</div>
 
         @if ($vendorFound)
+            <div class="small strong mt-1">Vendor Details</div>
+
             <div class="row mt-1">
                 <div class="col-2">
                     <div class="small text-muted one-line">Dealership Name</div>
@@ -31,12 +32,6 @@
                 <div class="col-12">
                     <div class="small text-muted one-line">Address</div>
                     <div class="one-line">{{ $address }}</div>
-                </div>
-            </div>
-        @else
-            <div class="row mt-1">
-                <div class="col-12">
-                    <div class="small one-line">Vendor not found.</div>
                 </div>
             </div>
         @endif

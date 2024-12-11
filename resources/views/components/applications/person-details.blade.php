@@ -42,7 +42,7 @@
 
         <div class="row">
             <div class="col-12 mt-4">
-                <h4 class="mt-0 mb-0">Citizenship Information</h4>
+                <h3 class="mt-0 mb-0">Citizenship Information</h3>
             </div>
         </div>
 
@@ -73,7 +73,7 @@
         @if ($isDriversLicencePopulated || $isMedicarePopulated || $isPassportPopulated || $isProofOfAgeCardPopulated)
             <div class="row">
                 <div class="col-12 mt-4">
-                    <h4 class="mt-0 mb-0">ID Information</h4>
+                    <h3 class="mt-0 mb-0">ID Information</h3>
                 </div>
             </div>
         @endif
@@ -81,7 +81,7 @@
         @if ($isDriversLicencePopulated)
             <div class="row">
                 <div class="col-12 mt-2">
-                    <h5 class="font-semibold mt-0 mb-0">Driver's Licence</h5>
+                    <h4 class="font-semibold mt-0 mb-0">Driver's Licence</h4>
                 </div>
             </div>
 
@@ -111,7 +111,7 @@
         @if ($isMedicarePopulated)
             <div class="row">
                 <div class="col-12 mt-2">
-                    <h5 class="font-semibold mt-0 mb-0">Medicare Card</h5>
+                    <h4 class="font-semibold mt-0 mb-0">Medicare Card</h4>
                 </div>
             </div>
 
@@ -141,7 +141,7 @@
         @if ($isPassportPopulated)
             <div class="row">
                 <div class="col-12 mt-2">
-                    <h5 class="font-semibold mt-0 mb-0">Passport</h5>
+                    <h4 class="font-semibold mt-0 mb-0">Passport</h4>
                 </div>
             </div>
 
@@ -171,7 +171,7 @@
         @if ($isProofOfAgeCardPopulated)
             <div class="row">
                 <div class="col-12 mt-2">
-                    <h5 class="font-semibold mt-0 mb-0">Proof of Age Card</h5>
+                    <h4 class="font-semibold mt-0 mb-0">Proof of Age Card</h4>
                 </div>
             </div>
 
@@ -192,7 +192,7 @@
     @if ($creditInformation)
         <div class="row">
             <div class="col-12 mt-4">
-                <h4 class="mt-0 mb-0">Credit Information</h4>
+                <h3 class="mt-0 mb-0">Credit Information</h3>
             </div>
         </div>
 
@@ -244,7 +244,7 @@
     @if ($addressHistory)
         <div class="row">
             <div class="col-12 mt-4">
-                <h4 class="mt-0 mb-0">Address History</h4>
+                <h3 class="mt-0 mb-0">Address History</h3>
             </div>
         </div>
 

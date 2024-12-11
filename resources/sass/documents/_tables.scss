@@ -29,12 +29,12 @@
             &> th {
                 background: $table-heading-bg;
             }
-            
+
             &:last-child th,
             &:last-child td, {
                 border-bottom: none;
             }
-            
+
             &.table-space-after th,
             &.table-space-after td {
                 border-bottom: none;
@@ -43,6 +43,6 @@
         }
     }
     &.table-sm {
-        font-size: 9px;
+        font-size: 11px;
     }
 }

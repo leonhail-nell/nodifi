@@ -1,6 +1,6 @@
 <div class="avoid-break page-break">
     <div>
-        <h4 class="mb-3 mt-0">Current Income</h4>
+        <h3 class="mb-3 mt-0">Current Income</h3>
 
         @foreach ($currentIncomes as $income)
             <x-applications.income :income="$income" />
@@ -25,7 +25,7 @@
 
     @if ($previousIncomes->isNotEmpty())
         <div class="pt-4">
-            <h4>Previous Employment</h4>
+            <h3>Previous Employment</h3>
 
             @foreach ($previousIncomes as $income)
                 <x-applications.income :income="$income" />

@@ -34,14 +34,9 @@
         <div>{{ $loanReference }}</div>
     </div>
 
-    <div class="col-3 mt-2">
+    <div class="col-6 mt-2">
         <div class="strong one-line">Finance For Business Purposes</div>
         <div>{{ $financeForBusinessPurposes }}</div>
-    </div>
-
-    <div class="col-3 mt-2">
-        <div class="strong">Loan Type</div>
-        <div>{{ $loanType }}</div>
     </div>
 </div>
 

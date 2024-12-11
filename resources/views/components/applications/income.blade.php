@@ -1,5 +1,5 @@
 <div class="avoid-break">
-    <h5 class="mt-0 mb-0">{{ $title }}</h5>
+    <h4 class="mt-0 mb-0">{{ $title }}</h4>
 
     @if ($income->hasKind(
         \App\Nodifi\Enum\Kinds\Income::otherBenefits(),

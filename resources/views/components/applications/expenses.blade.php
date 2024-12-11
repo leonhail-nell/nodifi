@@ -1,6 +1,6 @@
 <div class="avoid-break">
     <div class="mb-3">
-        <h4 class="mt-0 mb-0">General Household Expenses</h4>
+        <h3 class="mt-0 mb-0">General Household Expenses</h3>
 
         <table class="table mt-3">
             <tr>

@@ -1,36 +1,36 @@
 /* TYPOGRAPHY */
 
 h1, .h1 {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
 }
 
 h2, .h2 {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
     line-height: 1.25;
 }
 
 h3, .h3 {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.25;
 }
 
 h4, .h4 {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.25;
 }
 
 h5, .h5 {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.25;
 }
 
 h6, .h6 {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1.25;
 }
@@ -88,14 +88,14 @@ a {
     page-break-before: always; //Trigger a page break
 
     p {
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 400;
         margin: 0;
         color: $text-muted;
     }
     h1 {
         color: $text;
-        font-size: 20px;
+        font-size: 22px;
         font-weight: 700;
         line-height: 1.25;
         margin: 0;
@@ -110,14 +110,14 @@ a {
     // as per the designs.
     &.section-header-tool {
         h2 {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 700;
             line-height: 1.25;
             margin: 0;
             color: $text;
         }
         p {
-            font-size: 14px;
+            font-size: 18px;
             font-weight: 700;
             line-height: 1.25;
             color: $text-muted;

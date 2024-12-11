@@ -372,6 +372,8 @@ Route::middleware([
                 Route::get('loan-details', Enablement\GetLoanDetailsController::class)->name('loan-details');
                 Route::patch('loan-details', Enablement\UpdateLoanDetailsController::class)->name('loan-details.update');
                 Route::get('servicing-details', Enablement\GetServicingDetailsController::class)->name('servicing-details');
+                Route::get('print-business-application', Enablement\GetPrintBusinessApplicationController::class)->name('print-business-application.show');
+                Route::post('print-business-application', Enablement\PrintBusinessApplicationController::class)->name('print-business-application.store');
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');

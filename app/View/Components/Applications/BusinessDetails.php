@@ -14,12 +14,16 @@ class BusinessDetails extends Component
 {
     public function __construct(
         private Business $business,
+        private bool $showIncome,
+        private bool $showAssetsAndLiabilities,
     ) {}
 
     public function render(): View|Closure|string
     {
         return view('components.applications.business-details', [
             'business' => $this->business,
+            'showIncome' => $this->showIncome,
+            'showAssetsAndLiabilities' => $this->showAssetsAndLiabilities,
             'assets' => $this->business->assets,
             'liabilities' => $this->business->liabilities,
 

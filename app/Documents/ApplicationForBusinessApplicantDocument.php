@@ -6,11 +6,13 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\DataTransferObjects\ApplicationForBusiness\ConfigData;
 use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
 use App\Nodifi\Support\PartTree\PartTree;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
 class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Document
@@ -19,6 +21,7 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
 
     public function __construct(
         private Application $application,
+        private ConfigData $config,
     ) {
         throw_unless(
             $application->applicant_type?->isBusiness(),
@@ -47,14 +50,15 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
         $tree = PartTree::make($this->application);
 
         return [
-            'logoPath' => $this->application
-                ->owner
-                ?->defaultGroup
-                ?->logoPath() ?: '',
+            'config' => $this->config,
+            'logoPath' => $this->logoUrl(),
             'licenseeName' => $group->name ?? 'No Licencee Provided',
             'licenseeAbn' => $group->abn ?? 'No Licensee ABN Provided',
             'generatedAt' => $this->generatedAt->format('Y/m/d'),
             'application' => $this->application,
+            'structures' => collect()
+                ->pushWhen(filled($primary = $tree->primaryStructure()), $primary)
+                ->push(...$tree->specialPurposeVehicles()),
             'businesses' => $tree->businesses(),
             'people' => $tree->people(),
         ];
@@ -68,5 +72,19 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
     public function pdfGenerator(): PdfGenerator
     {
         return PdfGenerator::LaravelPdf;
+    }
+
+    private function logoUrl(): string
+    {
+        $uri = $this->application
+            ->owner
+            ?->defaultGroup
+            ?->settings
+            ?->theme
+            ?->logoPath;
+
+        return filled($uri)
+            ? Storage::url($uri)
+            : '';
     }
 }

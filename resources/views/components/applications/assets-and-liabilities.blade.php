@@ -1,6 +1,6 @@
 <div class="avoid-break">
     <div class="mb-3">
-        <h4 class="mt-0 mb-0">Assets &amp; Liabilities</h4>
+        <h3 class="mt-0 mb-0">Assets &amp; Liabilities</h3>
 
         <table class="table mb-0 mt-3">
             <tr>

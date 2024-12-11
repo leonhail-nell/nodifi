@@ -2,16 +2,36 @@
 <div class="row mt-4">
     <div class="col-6">
         <div class="strong">{{ $name }}</div>
-        <div>ABN: {{ $abn }}</div>
-        <div>{{ $phone }}</div>
-        <div>{{ $address }}</div>
+
+        @if (filled($abn))
+            <div>ABN: {{ $abn }}</div>
+        @endif
+
+        @if (filled($phone))
+            <div>{{ $phone }}</div>
+        @endif
+
+        @if (filled($address))
+            <div>{{ $address }}</div>
+        @endif
     </div>
 
     <div class="col-6">
-        <div class="strong">Broker</div>
-        <div>{{ $brokerName }}</div>
-        <div>{{ $brokerPhone }}</div>
-        <div>{{ $brokerEmail }}</div>
+        @if (filled($brokerName) || filled($brokerPhone) || $filled($brokerEmail))
+            <div class="strong">Broker</div>
+
+            @if (filled($brokerName))
+                <div>{{ $brokerName }}</div>
+            @endif
+
+            @if (filled($brokerPhone))
+                <div>{{ $brokerPhone }}</div>
+            @endif
+
+            @if (filled($brokerEmail))
+                <div>{{ $brokerEmail }}</div>
+            @endif
+        @endif
     </div>
 </div>
 <!-- END group-details -->

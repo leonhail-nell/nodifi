@@ -53,16 +53,20 @@
     <div class="row">
         <div class="col-12 mt-2">
             <div class="strong one-line">Business Notes</div>
-            <div class="text-sm">{{ $notes }}</div>
+            <div>{{ $notes }}</div>
         </div>
     </div>
 
-    <div class="mt-4">
-        <x-applications.business-income :business="$business" />
-    </div>
+    @if ($showIncome)
+        <div class="mt-4">
+            <x-applications.business-income :business="$business" />
+        </div>
+    @endif
 
-    <div class="mt-4">
-        <x-applications.assets-and-liabilities :assets="$assets" :liabilities="$liabilities" />
-    </div>
+    @if ($showAssetsAndLiabilities)
+        <div class="mt-4">
+            <x-applications.assets-and-liabilities :assets="$assets" :liabilities="$liabilities" />
+        </div>
+    @endif
 </div>
 <!-- END business-details -->
