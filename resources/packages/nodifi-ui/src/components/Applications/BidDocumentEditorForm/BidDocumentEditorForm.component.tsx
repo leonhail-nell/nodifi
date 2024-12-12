@@ -11,11 +11,11 @@ type BidDocumentEditorFormProps = {
   primaryLender?: App.Enablement.Data.Responses.LenderDetailsData;
   secondaryLender?: App.Enablement.Data.Responses.BidSecondaryLenderData;
   priorities?: string;
-  loanAmount?: string;
+  loanAmount?: string | null;
   term?: string | null;
-  payment?: string;
+  payment?: string | null;
   paymentFrequency?: string | null;
-  preferredLender?: string;
+  preferredLender?: string | null;
   bidSent?: boolean;
 };
 

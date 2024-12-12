@@ -26,11 +26,13 @@ class ClientPreferencesData extends Data
     public static function fromLoan(Loan $loan): self
     {
         return new self(
-            loanAmount: Money::make($loan->actual_required_loan_amount),
-            term: LoanTerm::tryFromNull($loan->actual_term_months),
-            payment: Money::make($loan->actual_total_amount_financed),
-            paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency),
-            preferredLender: $loan->actualLender?->name,
+            loanAmount: Money::make($loan->requested_required_loan_amount),
+            term: LoanTerm::tryFromNull($loan->requested_term_months),
+            payment: Money::make($loan->budgeted_payment_amount),
+            paymentFrequency: Frequency::tryFromNull($loan->requested_payment_frequency),
+            preferredLender: $loan->application?->requiresBid()
+                ? $loan->application->bid?->client_lender_preference
+                : $loan->application?->creditProposalDisclosure?->client_lender_preference,
         );
     }
 

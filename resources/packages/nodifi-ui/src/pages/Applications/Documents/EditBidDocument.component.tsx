@@ -152,11 +152,11 @@ export const EditBidDocument = () => {
                   <BidDocumentEditorForm
                     primaryLender={bidDetails?.primaryLender}
                     secondaryLender={bidDetails?.secondaryLender}
-                    loanAmount={bidDetails?.primaryLender.totalAmountFinanced.currency}
-                    term={bidDetails?.primaryLender.loanTerm}
-                    payment={bidDetails?.primaryLender.monthlyRepayment?.currency}
-                    paymentFrequency={bidDetails?.primaryLender.paymentFrequency}
-                    preferredLender={'preferred lender'}
+                    loanAmount={bidDetails?.clientPreferences.loanAmount.currency}
+                    term={bidDetails?.clientPreferences.term}
+                    payment={bidDetails?.clientPreferences.payment.currency}
+                    paymentFrequency={bidDetails?.clientPreferences.paymentFrequency}
+                    preferredLender={bidDetails?.clientPreferences.preferredLender}
                     priorities={bidDetails?.priorities}
                     bidSent={bidSent}
                   />

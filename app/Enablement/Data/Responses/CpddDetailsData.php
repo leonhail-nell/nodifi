@@ -35,7 +35,7 @@ class CpddDetailsData extends Data
             primaryLender: LenderDetailsData::fromLoan($application->loan()->firstOrFail()),
             fundingInsurance: FundingInsuranceData::fromLoan($application->loan()->firstOrFail()),
             clientPreferences: ClientPreferencesData::fromLoan($application->loan()->firstOrFail()),
-            priorities: $application->creditProposalDisclosure->priorities ?? '',
+            priorities: $application->creditProposalDisclosure?->formatPriorities() ?? '',
             recommendationReason: $application->creditProposalDisclosure->tmd_client_recommendation_reason ?? '',
             meetsTargetMarket: $application->creditProposalDisclosure?->tmd_client_fit,
             whyDoesNotMeetTargetMarket: $application->creditProposalDisclosure->tmd_client_recommendation_reason_other ?? '',
