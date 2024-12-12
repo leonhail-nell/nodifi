@@ -39,7 +39,7 @@ export const LenderLogos = {
   Medfin: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-medfinfinance.png`,
   METRO: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-metro.png`,
   'Money 3': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-money-3.png`,
-  'MoneyMe Autopay': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-moneyme-autopay.png`,
+  'MoneyMe AutoPay': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-moneyme-autopay.png`,
   Moneyplace: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-money-place.png`,
   MORRIS: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-morris.png`,
   MOULA: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-moula.png`,
