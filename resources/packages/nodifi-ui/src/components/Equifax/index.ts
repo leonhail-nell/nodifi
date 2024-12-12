@@ -1,4 +1,5 @@
 export * from './EquifaxAddressField';
+export * from './EquifaxBeneficialOwnershipForm';
 export * from './EquifaxEnableIntegrationDrawer';
 export * from './EquifaxPPSRDetails';
 export * from './EquifaxPPSRSearch';

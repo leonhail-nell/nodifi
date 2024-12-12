@@ -20,6 +20,7 @@ export const useEquifaxReports = (query: EquifaxReportHistoryQuery) => {
       queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'score-seeker-report'] });
       queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'ppsr-details'] });
       queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'apply-report'] });
+      queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'beneficial-owner'] });
     },
   });
 };

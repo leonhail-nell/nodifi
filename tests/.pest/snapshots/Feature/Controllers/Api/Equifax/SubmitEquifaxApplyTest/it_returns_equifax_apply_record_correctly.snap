@@ -47,7 +47,8 @@
         ]
     },
     "links": {
-        "pdf": null
+        "pdf": null,
+        "download": null
     },
     "createdAt": "2024-03-27",
     "success": null,

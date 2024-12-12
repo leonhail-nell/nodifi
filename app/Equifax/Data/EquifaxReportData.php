@@ -19,7 +19,9 @@ use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 use Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -64,6 +66,9 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
             formRequest: $formRequest ?: [],
             links: [
                 'pdf' => $equifax->pdf_path ? static::fileUrl($equifax->pdf_path, 10) : null,
+                'download' => Storage::disk()->getAdapter() instanceof AwsS3V3Adapter && $equifax->pdf_path ? Storage::temporaryUrl($equifax->pdf_path, now()->addMinutes(5), [
+                    'ResponseContentDisposition' => 'attachment',
+                ]) : null,
             ],
             success: self::success($equifax),
             failure: self::failed($equifax),

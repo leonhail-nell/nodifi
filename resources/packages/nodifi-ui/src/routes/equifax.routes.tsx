@@ -2,12 +2,14 @@ import { ErrorBoundary } from '@/components';
 import {
   EquifaxApplyReportPage,
   EquifaxCommercialApplyReportPage,
+  EquifaxCompanyBeneficialOwnership,
+  EquifaxCompanyBeneficialOwnershipReport,
   EquifaxNewApplyReportPage,
   EquifaxNewCommercialApplyReportPage,
   EquifaxNewPPSRReportPage,
   EquifaxNewScoreSeekerPage,
-  EquifaxPage,
   EquifaxPPSRDetailsPage,
+  EquifaxPage,
   EquifaxScoreSeekerReportPage,
 } from '@/pages';
 import { RouteObject } from 'react-router-dom';
@@ -104,6 +106,28 @@ export const equifaxRoutes = (): RouteObject[] => [
               {
                 path: 'edit',
                 element: <EquifaxNewPPSRReportPage />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: 'beneficial-owner',
+        children: [
+          {
+            index: true,
+            element: <EquifaxCompanyBeneficialOwnership />,
+          },
+          {
+            path: ':id',
+            children: [
+              {
+                index: true,
+                element: <EquifaxCompanyBeneficialOwnershipReport />,
+              },
+              {
+                path: 'edit',
+                element: <EquifaxCompanyBeneficialOwnership />,
               },
             ],
           },

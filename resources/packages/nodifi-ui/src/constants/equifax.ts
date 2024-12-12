@@ -74,6 +74,15 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
       label: '$0',
     },
   },
+  {
+    title: 'Company Beneficial Ownership',
+    type: 'vertical',
+    icon: FindInPage,
+    route: 'beneficial-owner',
+    chip: {
+      label: '$0',
+    },
+  },
 ];
 
 export const EquifaxStateOptions = [
@@ -175,7 +184,7 @@ export const EquifaxReportTypeRouteMap: EquifaxReportTypeRouteMapType = {
   [EquifaxEnumsReportType.PpsrSearch]: 'ppsr',
   [EquifaxEnumsReportType.CompanyFileComprehensive]: 'comprehensive',
   [EquifaxEnumsReportType.CompanyFileCurrent]: 'current',
-  [EquifaxEnumsReportType.CompanyBeneficialOwnership]: 'company-beneficial-ownership',
+  [EquifaxEnumsReportType.CompanyBeneficialOwnership]: 'beneficial-owner',
 };
 
 export const EquifaxPPSRSearchMethodOptions = [

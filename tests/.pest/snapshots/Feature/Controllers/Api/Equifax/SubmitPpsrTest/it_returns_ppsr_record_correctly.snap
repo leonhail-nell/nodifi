@@ -12,7 +12,8 @@
         "collateralClass": "MotorVehicle"
     },
     "links": {
-        "pdf": null
+        "pdf": null,
+        "download": null
     },
     "createdAt": "2024-05-17",
     "success": null,
