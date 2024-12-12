@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Data\Groups\GroupSettingsData;
 use App\Enums\AuState;
+use App\Enums\BrokerType;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Lodata\LodataReadonly;
@@ -81,6 +82,7 @@ class Group extends Model implements LodataReadonly
         'account_number',
         'service_plan_code',
         'service_plan_name',
+        'broker_type',
     ];
 
     protected $hidden = [
@@ -114,6 +116,7 @@ class Group extends Model implements LodataReadonly
         'original_tenant_id' => 'string',
         'enterprise_id' => 'string',
         'state' => AuState::class,
+        'broker_type' => BrokerType::class,
     ];
 
     public static function foreignKeyName()

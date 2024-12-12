@@ -158,6 +158,7 @@ class InitPageService extends Service
                     'account_number',
                     'service_plan_code',
                     'service_plan_name',
+                    'broker_type',
                 ],
             ],
             [
@@ -180,6 +181,7 @@ class InitPageService extends Service
                     'account_number',
                     'service_plan_code',
                     'service_plan_name',
+                    'broker_type',
                 ],
             ],
             [

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
+use App\Enums\BrokerType;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Models\Application as Models;
@@ -45,6 +46,14 @@ class Group extends Resource
 
             Text::make('Name')
                 ->sortable(),
+
+            Select::make('Broker Type')
+                ->options(array_flip(BrokerType::options()))
+                ->searchable()
+                ->sortable()
+                ->required()
+                ->creationRules('required')
+                ->updateRules('required'),
 
             Select::make('CRM')
                 ->options(array_flip(Crm::options()))

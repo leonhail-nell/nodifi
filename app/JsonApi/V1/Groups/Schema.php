@@ -18,6 +18,7 @@ class Schema extends BaseSchema
             'platform',
             'service-plan-code',
             'service-plan-name',
+            'broker-type',
         ]);
     }
 

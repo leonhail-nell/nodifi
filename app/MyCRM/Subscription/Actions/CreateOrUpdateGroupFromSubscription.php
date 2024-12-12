@@ -6,6 +6,7 @@ namespace App\MyCRM\Subscription\Actions;
 
 use App\Actions\Group\UpdateGroupLogo;
 use App\Enums\AuState;
+use App\Enums\BrokerType;
 use App\Enums\Crm;
 use App\Models\Application\Group;
 use App\MyCRM\Subscription\Data\Business;
@@ -61,6 +62,7 @@ final readonly class CreateOrUpdateGroupFromSubscription
             'postcode' => $subscription->address->postCode,
             'service_plan_name' => $subscription->business->servicePlanName,
             'service_plan_code' => $subscription->business->servicePlanCode,
+            'broker_type' => BrokerType::fromMyCrmServicePlanCode($subscription->business->servicePlanCode ?: ''),
         ]);
 
         if ($group->wasRecentlyCreated) {

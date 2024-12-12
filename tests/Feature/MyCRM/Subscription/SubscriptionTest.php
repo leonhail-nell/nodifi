@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\MyCRM\Subscription;
 
 use App\Enums\AuState;
+use App\Enums\BrokerType;
 use App\Enums\Crm;
 use App\Jobs\Salesforce\SendSubscriptionToLevin;
 use App\Models\Application\Group;
@@ -49,7 +50,8 @@ describe('it can process subscriptions from mycrm', function () {
             ->address->toBe('100 Collins Street')
             ->postcode->toBe('3207')
             ->service_plan_name->toBe('Member')
-            ->service_plan_code->toBe('MEMB.001');
+            ->service_plan_code->toBe('MEMB.001')
+            ->broker_type->value->toBe(BrokerType::MortgageBroker->value);
 
         expect($group->settings)
             ->not()->toBeNull()
