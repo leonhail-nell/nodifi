@@ -20,6 +20,7 @@ export const useDebtServicingRatios = (data?: DebtServicingRatiosParams) => {
         'commercial-scenarios',
         data?.scenario,
         'calculate-debt-servicing',
+        data?.data,
       ],
       queryFn: () => {
         return client.post(
