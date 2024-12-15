@@ -94,6 +94,26 @@ describe(Calculator::class, function () {
         expect($calculator)->name->toBe("Mike's Crayon Emporium");
     });
 
+    it('identifies a calculator for joint person or business', function () {
+        $calculator = Calculator::factory()
+            ->hasAttached(Person::factory([
+                'first_name' => 'Michael',
+                'middle_name' => null,
+                'last_name' => 'Dyrynda',
+            ]))
+            ->hasAttached(Person::factory([
+                'first_name' => 'Nell',
+                'middle_name' => null,
+                'last_name' => 'Doe',
+            ]))
+            ->hasAttached(Business::factory([
+                'business_legal_name' => "Mike's Crayon Emporium",
+            ]))
+            ->create();
+
+        expect($calculator)->name->toBe("Michael Dyrynda, Nell Doe, Mike's Crayon Emporium");
+    });
+
     it('identifies a calculator for a consolidated group', function () {
         expect($calculator = Calculator::factory()->create())
             ->isForApplication()->toBeTrue();

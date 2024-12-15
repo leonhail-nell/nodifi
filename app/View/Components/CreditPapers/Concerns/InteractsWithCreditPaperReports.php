@@ -55,6 +55,7 @@ trait InteractsWithCreditPaperReports
             ->map(fn ($feasibility) => $feasibility->calculators->toCollection())
             ->flatten()
             ->filter->enabled
+            ->unique('id')
             ->map(fn (CalculatorData $data) => $creditPaper->application->calculators->find($data->id))
             ->filter(fn ($calculator) => in_array($calculator?->type, [
                 CalculatorType::StatementOfPosition,

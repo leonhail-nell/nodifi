@@ -198,7 +198,11 @@ class Calculator extends Model
     protected function name(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->people->first()?->name ?: $this->businesses->first()?->name
+            get: fn () => $this->people
+                ->concat($this->businesses)
+                ->filter(fn ($entity) => ! empty($entity?->name))
+                ->map(fn ($entity) => $entity->name)
+                ->implode(', ')
         );
     }
 }
