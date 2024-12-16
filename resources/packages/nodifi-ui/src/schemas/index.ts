@@ -24,6 +24,7 @@ export * from './ChangeApplicationType.schema';
 export * from './ChangePassword.schema';
 export * from './CitizenshipInformation.schema';
 export * from './CommercialEntityForm.schema';
+export * from './ConfigurePrintApplicationForBusiness.schema';
 export * from './ConfirmTwoFactorAuth.schema';
 export * from './CopyExistingAddressDrawer.schema';
 export * from './CpddPreference.schema';

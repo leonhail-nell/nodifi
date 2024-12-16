@@ -408,7 +408,7 @@ it('falls back to the other lender name if there is no actual lender', function 
 it('calculates the brokerage net percentage of the loan amount', function () {
     $loan = Loan::factory()->create([
         'actual_required_loan_amount' => 10000.0,
-        'actual_broker_commission_inc_gst' => 100.0,
+        'actual_broker_commission_inc_gst' => 110.0,
     ]);
 
     expect($loan->brokerage_net_percentage->__toString())->toBe('1.00');

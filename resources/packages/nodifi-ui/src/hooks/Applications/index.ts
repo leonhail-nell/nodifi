@@ -22,6 +22,8 @@ export * from './useGetSecurities';
 export * from './useGetSecurity';
 export * from './useGetServicingDetails';
 export * from './usePrintApplication';
+export * from './usePrintBusinessApplication';
+export * from './usePrintBusinessApplicationConfig';
 export * from './useReadOnlyRoleTree';
 export * from './useSendBid';
 export * from './useSendFactFind';

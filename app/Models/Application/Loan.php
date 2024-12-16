@@ -526,6 +526,7 @@ class Loan extends Model
                 }
 
                 return Money::make($this->actual_broker_commission_inc_gst)
+                    ->removeGst()
                     ->toRational()
                     ->dividedBy($this->actual_required_loan_amount)
                     ->multipliedBy(100)

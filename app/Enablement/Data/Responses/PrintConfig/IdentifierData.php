@@ -24,7 +24,7 @@ final class IdentifierData extends Data
             id: $part->id,
             title: $part->isApplicant()
                 ? 'Primary Borrower'
-                : $part->metadata->purpose,
+                : ($part->metadata->purpose ?: $part->child?->display_name ?: 'Additional Entity'),
         );
     }
 

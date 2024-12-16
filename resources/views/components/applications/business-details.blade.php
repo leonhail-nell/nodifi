@@ -35,12 +35,12 @@
 
     <div class="row">
         <div class="col-2 mt-2">
-            <div class="strong one-line">ABN Registration Date</div>
+            <div class="strong one-line">ABN Registration</div>
             <div class="one-line">{{ $abnRegistrationDate }}</div>
         </div>
 
         <div class="col-2 mt-2">
-            <div class="strong one-line">GST Registration Date</div>
+            <div class="strong one-line">GST Registration</div>
             <div class="one-line">{{ $gstRegistrationDate }}</div>
         </div>
 

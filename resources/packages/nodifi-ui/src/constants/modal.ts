@@ -48,4 +48,5 @@ export const Modal = {
   EditBidSecondaryLenderDrawer: 'edit-bid-secondary-lender-drawer',
   QuoteUpdateLoanDetailsDrawer: 'quote-update-loan-drawer',
   BugFeedbackDialog: 'bug-feedback-dialog',
+  ConfigurePrintApplicationForBusinessApplicantDialog: 'configure-print-application-for-business-applicant-dialog',
 } as const;
