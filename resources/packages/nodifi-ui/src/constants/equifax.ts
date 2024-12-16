@@ -74,16 +74,15 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
       label: '$0',
     },
   },
-  /* Disabling Equifax Company Beneficial Ownership until we acquire working prod credentials */
-  // {
-  //   title: 'Company Beneficial Ownership',
-  //   type: 'vertical',
-  //   icon: FindInPage,
-  //   route: 'beneficial-owner',
-  //   chip: {
-  //     label: '$0',
-  //   },
-  // },
+  {
+    title: 'Company Beneficial Ownership',
+    type: 'vertical',
+    icon: FindInPage,
+    route: 'beneficial-owner',
+    chip: {
+      label: '$0',
+    },
+  },
 ];
 
 export const EquifaxStateOptions = [
