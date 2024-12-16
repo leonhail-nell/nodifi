@@ -206,6 +206,7 @@ export const EditScenario = () => {
               debtRatios={debtRatios}
               scorecards={availableScorecards}
               hasConsolidatedGroup={scenario.data?.hasConsolidatedGroup}
+              hasSummarisedFinancials={scenario.data?.hasSummarisedFinancials}
             />
 
             <CommentaryFields />

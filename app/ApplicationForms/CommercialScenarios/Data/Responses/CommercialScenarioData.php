@@ -26,6 +26,7 @@ class CommercialScenarioData extends Data
         public string $proposedPricing,
         public string $recommendations,
         public bool $hasConsolidatedGroup,
+        public bool $hasSummarisedFinancials,
         public Money $proposedLending,
         public DebtServicingMethod $debtServicingMethod,
         #[DataCollectionOf(BusinessData::class)]
@@ -46,6 +47,8 @@ class CommercialScenarioData extends Data
             $commercialScenario->businesses->filter->isInPartTree()
         );
 
+        $partTree = PartTree::make($commercialScenario->application);
+
         return new static(
             id: $commercialScenario->id,
             name: $commercialScenario->name ?: 'Scenario',
@@ -58,7 +61,8 @@ class CommercialScenarioData extends Data
             debtServicingMethod: $commercialScenario->debt_servicing_method,
             debtServicingBusinesses: $businesses,
             entities: $entities,
-            hasConsolidatedGroup: PartTree::make($commercialScenario->application)->hasConsolidatedGroup(),
+            hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
+            hasSummarisedFinancials: $partTree->hasSummarisedFinancials(),
         );
     }
 }

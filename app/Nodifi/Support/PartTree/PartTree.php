@@ -6,6 +6,7 @@ namespace App\Nodifi\Support\PartTree;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
@@ -251,6 +252,19 @@ final readonly class PartTree
         $this->application->refresh();
 
         return $this;
+    }
+
+    /**
+     * Checks if this part tree application has summarized financials.
+     */
+    public function hasSummarisedFinancials(): bool
+    {
+        if (! $this->hasConsolidatedGroup()) {
+            return false;
+        }
+
+        return $this->application->calculators->filter(fn (Calculator $calculator) => $calculator->isFinancialScorecard() && $calculator->isForApplication())
+            ->isNotEmpty();
     }
 
     /**

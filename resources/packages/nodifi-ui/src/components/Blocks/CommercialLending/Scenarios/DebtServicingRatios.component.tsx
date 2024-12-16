@@ -8,12 +8,14 @@ interface DebtServicingRatiosProps {
   debtRatios?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput;
   scorecards?: App.ApplicationForms.Data.Responses.BusinessData[];
   hasConsolidatedGroup?: boolean;
+  hasSummarisedFinancials?: boolean;
 }
 
 export const DebtServicingRatios = ({
   debtRatios,
   scorecards = [],
   hasConsolidatedGroup = false,
+  hasSummarisedFinancials = false,
 }: DebtServicingRatiosProps) => {
   const { control, watch } = useFormContext<EditScenarioSchemaType>();
   const debtServicingMethod = watch('debtServicingMethod');
@@ -24,7 +26,7 @@ export const DebtServicingRatios = ({
       <Stack spacing={1}>
         <Typography variant="h2">Debt Servicing Ratios</Typography>
 
-        {hasConsolidatedGroup && (
+        {hasSummarisedFinancials && (
           <FieldWrapper
             sx={{ maxWidth: 350 }}
             label={'Debt Servicing Method'}
