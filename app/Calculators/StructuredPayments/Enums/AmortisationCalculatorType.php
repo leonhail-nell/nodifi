@@ -33,7 +33,7 @@ enum AmortisationCalculatorType: string
             self::PersonalLoan => 'Personal Loan',
             self::LeaseNovatedLease => 'Lease / Novated Lease',
             self::RentalOperatingLease => 'Rental / Operating Lease',
-            self::InsurancePremiumFunding => 'Insurance Premuim Funding',
+            self::InsurancePremiumFunding => 'Insurance Premium Funding',
         };
     }
 
