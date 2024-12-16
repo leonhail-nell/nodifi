@@ -173,4 +173,148 @@ class Ruleset
             ],
         ];
     }
+
+    public static function bid()
+    {
+        return [
+            'applicationParties' => [
+                'required',
+            ],
+            'applicationParties.*.firstname' => [
+                'required',
+            ],
+            'applicationParties.*.lastname' => [
+                'required',
+            ],
+            'applicationParties.*.dateOfBirth' => [
+                'required',
+            ],
+            'applicationParties.*.email' => [
+                'required',
+            ],
+            'applicationParties.*.currentAddress' => [
+                'required',
+            ],
+            'broker.name' => [
+                'required',
+            ],
+            'broker.brokerGroup.name' => [
+                'required',
+            ],
+            'broker.brokerGroup.fullAddress' => [
+                'required',
+            ],
+            'broker.brokerGroup.creditAuthDetails' => [
+                'required',
+            ],
+            'broker.brokerGroup.abn' => [
+                'required',
+            ],
+            'broker.brokerGroup.legalEntityName' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.preferredLoanAmount' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.preferredBalloon' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.preferredTerm' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.preferredSettlement' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.preferredPayment' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.preferredFrequency' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.additionalPayments' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.preferredLender' => [
+                'required',
+            ],
+            'preferencesAndPriorities.preferences.lenderReason' => [
+                'required',
+            ],
+            'preferencesAndPriorities.priorities.customerPriorities' => [
+                'required',
+            ],
+            'preferencesAndPriorities.priorities.otherCustomerPriorities' => [
+                'required',
+            ],
+            'primaryLender.lender.name' => [
+                'required',
+            ],
+            'primaryLender.loanTerm' => [
+                'required',
+            ],
+            'primaryLender.loanRate' => [
+                'required',
+            ],
+            'primaryLender.requiredAmount' => [
+                'required',
+            ],
+            'primaryLender.monthlyRepayment' => [
+                'required',
+            ],
+            'loan.originationFee' => [
+                'required',
+            ],
+            'loan.establishmentFee' => [
+                'required',
+            ],
+            'loan.riskFee' => [
+                'required',
+            ],
+            'loan.ppsrFee' => [
+                'required',
+            ],
+            'secondaryLender.lender.name' => [
+                'required',
+            ],
+            'secondaryLender.loanTerm' => [
+                'required',
+            ],
+            'secondaryLender.baseRate' => [
+                'required',
+            ],
+            'secondaryLender.monthlyRepayment' => [
+                'required',
+            ],
+            'recommendationReasons.cost' => [
+                'required',
+            ],
+            'recommendationReasons.customerStatedPriorities' => [
+                'required',
+            ],
+            'recommendationReasons.customerStatedNeedsAndObjectives' => [
+                'required',
+            ],
+            'recommendationReasons.customerPersonalCircumstances' => [
+                'required',
+            ],
+            'recommendationReasons.meetsTargetMarketDetermination' => [
+                'required',
+            ],
+            'recommendationReasons.whyCustomerDoesNotMeetTargetMarket' => [
+                'required_if:meetsTargetMarketDetermination,false',
+            ],
+            'recommendationReasons.referralPartnerName' => [
+                'required_if_accepted:payingReferralFees',
+            ],
+            'recommendationReasons.referralFeeMethod' => [
+                'required_if_accepted:payingReferralFees',
+            ],
+            'recommendationReasons.referralFeeEstimate' => [
+                'required_if_accepted:payingReferralFees',
+            ],
+            'recommendationReasons.secondaryLenderReason' => [
+                'required',
+            ],
+        ];
+    }
 }

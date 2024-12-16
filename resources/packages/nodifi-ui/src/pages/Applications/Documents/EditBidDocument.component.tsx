@@ -11,7 +11,7 @@ import {
   SecondaryLenderSummaryCard,
   StyledCard,
 } from '@/components';
-import { Modal } from '@/constants';
+import { HTTP_STATUS, Modal } from '@/constants';
 import { useGetBidDetails, useModal, useSendBid } from '@/hooks';
 import { useUpdateBidDetails } from '@/hooks/Applications/useUpdateBidDetails';
 import { useNotifications } from '@/providers';
@@ -20,7 +20,8 @@ import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DescriptionOutlined, WarningAmber } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
-import { Alert, AlertTitle, Divider, Stack, Typography } from '@mui/material';
+import { Alert, Divider, List, ListItem, Stack, Typography } from '@mui/material';
+import { startCase } from 'lodash';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -29,7 +30,7 @@ export const EditBidDocument = () => {
   const { application } = useParams();
   const { data: bidDetails, isSuccess } = useGetBidDetails(application);
   const { mutate: updateBidDetails, isLoading: isUpdateBidDetailsLoading } = useUpdateBidDetails();
-  const { mutate: sendBid, isLoading: isSendBidLoading, isError: isSendBidError } = useSendBid();
+  const { mutate: sendBid, isLoading: isSendBidLoading, isError: isSendBidError, error: sendBidError } = useSendBid();
   const { addNotification } = useNotifications();
   const methods = useForm<BidDocumentEditorFormSchemaType>({
     resolver: zodResolver(bidDocumentEditorFormSchema),
@@ -101,10 +102,14 @@ export const EditBidDocument = () => {
     }
 
     handleSubmit(
-      () => sendBid({ application }),
+      (data) => sendBid({ application, data }),
       (errors) => console.warn('Form errors:', errors)
     )();
   }, [addNotification, application, handleSubmit, sendBid]);
+
+  const errors = useMemo(() => {
+    return Object.entries(sendBidError?.response?.data.errors || {}).map(([field]) => startCase(field));
+  }, [sendBidError?.response?.data.errors]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -187,13 +192,33 @@ export const EditBidDocument = () => {
                 </Stack>
 
                 {isSendBidError && (
-                  <Alert severity="error">
-                    <AlertTitle>Application Data Missing</AlertTitle>
+                  <>
+                    <Alert severity={'error'}>
+                      <Stack spacing={1}>
+                        <Typography variant={'body2'}>Failed to validate document.</Typography>
 
-                    <Typography>
-                      Please ensure all required fields are filled out before sending the BID Document.
-                    </Typography>
-                  </Alert>
+                        {sendBidError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && errors.length > 0 ? (
+                          <Typography variant={'body2'} fontWeight={400}>
+                            The following data is missing, please contact your broker support manager for assistance.
+                          </Typography>
+                        ) : (
+                          <Typography variant={'body2'} fontWeight={400}>
+                            Please contact your broker support manager for assistance.
+                          </Typography>
+                        )}
+                      </Stack>
+
+                      {sendBidError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && errors.length > 0 && (
+                        <List dense>
+                          {errors.map((field) => (
+                            <ListItem key={field} sx={{ fontWeight: 400 }}>
+                              {field}
+                            </ListItem>
+                          ))}
+                        </List>
+                      )}
+                    </Alert>
+                  </>
                 )}
               </Stack>
             </StyledCard>

@@ -585,7 +585,7 @@ trait BidPDF
     {
         $expense = $application->expenses->first->isLivingExpenses();
 
-        return collect($expense->only([
+        return collect($expense?->only([
             'living_food_and_clothing',
             'living_transport',
             'living_utilities_and_rates',

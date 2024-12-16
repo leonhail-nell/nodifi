@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Controllers\Bid;
 
+use App\ApplicationForms\Data\Models\UpdateBidData;
 use App\ApplicationForms\Data\Models\UpdateBidLenderData;
 use App\Data\FileDownloadData;
 use App\Documents\Jobs\SendBidDocumentToSign;
+use App\Enablement\Actions\ValidateBidDocument;
+use App\Enablement\Http\Requests\Bid\UpdateBidDetailsRequest;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\BidLender;
@@ -24,7 +27,7 @@ class SendBidController
     )]
     #[Attributes\Tag(ApiGroup::Enablement->value)]
     #[Attributes\Response(FileDownloadData::class, Response::HTTP_CREATED)]
-    public function __invoke(Application $application)
+    public function __invoke(Application $application, UpdateBidDetailsRequest $request, ValidateBidDocument $validateBidDocument)
     {
         GenerateBidPdfService::$routeName = 'bid';
 
@@ -35,12 +38,20 @@ class SendBidController
             ]),
         );
 
-        DB::transaction(function () use ($application) {
+        $data = UpdateBidData::fromUpdateBidDetailsRequest($request)->toArray();
+
+        filled($application->bid)
+            ? $application->bid()->update($data)
+            : $application->bid()->create($data);
+
+        DB::transaction(function () use ($application, $validateBidDocument) {
             $application->bid->bidLenders()->save(
                 BidLender::make(
                     UpdateBidLenderData::fromLoan($application->loan()->firstOrFail())->toArray()
                 )
             );
+
+            $validateBidDocument($application);
 
             throw_unless(
                 condition: $application->bid->primary_lender && $application->bid->alternative_lender,

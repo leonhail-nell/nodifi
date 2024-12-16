@@ -5166,11 +5166,6 @@ parameters:
 			path: app/Http/Controllers/BidPDFController.php
 
 		-
-			message: "#^Cannot call method only\\(\\) on App\\\\Models\\\\Application\\\\Expense\\|null\\.$#"
-			count: 1
-			path: app/Http/Controllers/BidPDFController.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Http/Controllers/BidPDFController.php
