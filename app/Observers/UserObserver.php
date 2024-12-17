@@ -43,6 +43,12 @@ class UserObserver
                 return;
             }
 
+            if (is_null($user->userSetting)) {
+                Log::warning(sprintf('Unable to send fake subscription payload to Levin because User %s does not have any user settings', $user->id));
+
+                return;
+            }
+
             if (is_null($user->defaultGroup->crm)) {
                 SendSubscriptionToLevin::dispatchForUser($user);
             }
