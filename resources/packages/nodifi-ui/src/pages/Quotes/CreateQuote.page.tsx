@@ -2,6 +2,7 @@ import {
   DeleteQuoteDialog,
   EmptyCard,
   LayoutGrid,
+  NavigationBack,
   NavigationCard,
   PageContainer,
   PageHeader,
@@ -40,6 +41,7 @@ export const CreateQuote = () => {
   return (
     <PageContainer size="sm">
       <PageHeader>
+        <NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />
         <PageTitle title="Quote Estimates" />
       </PageHeader>
 

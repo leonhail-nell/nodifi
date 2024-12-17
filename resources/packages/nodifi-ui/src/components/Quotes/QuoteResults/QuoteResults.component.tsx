@@ -8,6 +8,7 @@ import {
   EditLoanRequirementsDrawer,
   GenerateQuotePdfDrawer,
   LoanRequirementsCard,
+  NavigationBack,
   PageHeader,
   PageTitle,
   PageTitleProps,
@@ -26,6 +27,7 @@ import { Box, Button, Stack, Typography, debounce } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EventType, useFormContext } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 export const QuoteResults = ({
   quote,
@@ -56,6 +58,7 @@ export const QuoteResults = ({
   const [openSaveQuote] = useModal(Modal.QuoteResultsSaveQuote);
   const [openSaveAsQuote] = useModal(Modal.QuoteResultsSaveAsQuote);
   const [openGenerateQuotePdf] = useModal(Modal.QuoteResultsGenerateQuotePdf);
+  const navigate = useNavigate();
 
   const debouncedHandleSubmit = useMemo(
     () =>
@@ -167,6 +170,7 @@ export const QuoteResults = ({
 
       {!isApplicationQuote && (
         <PageHeader>
+          <NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />
           <PageTitle
             title="Quote Estimate"
             subtitle={quote?.id ? quote?.templateDetails.name || ' ' : ' '}

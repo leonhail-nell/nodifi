@@ -4,6 +4,7 @@ import {
   AssetInformationForm,
   LoanPurposeStep,
   LoanRequirementsForm,
+  NavigationBack,
   PageContainer,
   PageHeader,
   PageTitle,
@@ -265,7 +266,8 @@ export const QuoteWizardPage = () => {
         <PageContainer size="sm">
           <Stack height="100%">
             <Stack flex={1}>
-              <PageHeader spacing={0}>
+              <PageHeader>
+                <NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />
                 <PageTitle title="Quote Estimate" />
 
                 <Stack direction="row" justifyContent="space-between" alignItems="center">
