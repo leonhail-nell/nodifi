@@ -11,12 +11,7 @@ export const IntegrationSettingsPage = () => {
   return (
     <PageContainer size={'lg'}>
       <PageHeader>
-        <NavigationBack
-          // Note: this needs to be removed once MyCRM point to top level tools page
-          hide={isContext(NodifiIntegrations.mycrm)}
-          label="Back"
-          buttonProps={{ onClick: () => navigate(-1) }}
-        />
+        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} />
         <PageTitle
           title={isContext(NodifiIntegrations.mycrm) ? 'Lender Integration Settings' : 'Integration Settings'}
         />
