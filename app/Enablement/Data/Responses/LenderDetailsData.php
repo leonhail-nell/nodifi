@@ -45,6 +45,8 @@ class LenderDetailsData extends Data
 
     public static function fromLoan(Loan $loan): self
     {
+        $isSecured = $loan->isSecured();
+
         return new self(
             lender: LenderData::tryFrom($loan->actualLender),
             otherLenderName: $loan->other_lender_name,
@@ -59,7 +61,7 @@ class LenderDetailsData extends Data
                 ? PersonalLoanReason::tryFromNull($loan->personal_loan_reason)
                 : null,
             loanTerm: LoanTerm::tryFromNull($loan->actual_term_months),
-            balloon: $isSecured = $loan->isSecured()
+            balloon: $isSecured
                 ? Money::makeWhen($loan->actual_balloon)
                 : null,
             loanRate: $loan->actual_customer_rate,
