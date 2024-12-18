@@ -39,7 +39,12 @@ export const EquifaxReportCards = ({ canUseEquifax = false }: EquifaxBaseProps) 
   return (
     <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
       {FilteredEquifaxReportTypeMap.map((report) => (
-        <StyledLink to={report.route ?? ''} disabled={!canUseEquifax || report.disabled} key={report.title}>
+        <StyledLink
+          to={report.route ?? ''}
+          disabled={!canUseEquifax || report.disabled}
+          key={report.title}
+          data-testid={`equifax-report-card-${report.title}`}
+        >
           <NavigationCard
             disabled={!canUseEquifax || report.disabled}
             sx={{

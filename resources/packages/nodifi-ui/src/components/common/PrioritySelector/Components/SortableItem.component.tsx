@@ -67,7 +67,14 @@ export const SortableItem = <T,>({ id, items, setItems, containerId }: SortableI
   );
 
   return (
-    <div ref={setNodeRef} style={style} {...attributes} {...listeners} onClick={() => handleClick(id)}>
+    <div
+      ref={setNodeRef}
+      style={style}
+      {...attributes}
+      {...listeners}
+      onClick={() => handleClick(id)}
+      data-testid={`${containerId}-${id}`}
+    >
       <Item id={id} isActive={active?.id === id} />
     </div>
   );

@@ -1,37 +1,70 @@
-/// <reference types="cypress" />
-// ***********************************************
-// This example commands.ts shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
-//
-// declare global {
-//   namespace Cypress {
-//     interface Chainable {
-//       login(email: string, password: string): Chainable<void>
-//       drag(subject: string, options?: Partial<TypeOptions>): Chainable<Element>
-//       dismiss(subject: string, options?: Partial<TypeOptions>): Chainable<Element>
-//       visit(originalFn: CommandOriginalFn, url: string, options: Partial<VisitOptions>): Chainable<Element>
-//     }
-//   }
-// }
+/// <reference types="./component.d.ts" />
+import { mount } from 'cypress/react18';
+import { HttpHandler } from 'msw';
+import { handlers } from '../mocks';
+import { autocomplete } from './autocomplete-support';
+import { clickButton, clickByData, clickByName } from './click-support';
+import { worker } from './component';
+import { mountRouterComponent, mountRouterComponentWithContainer } from './component-support';
+import { containsExact } from './contains-support';
+import { drag } from './drag-support';
+import { getByData, getByName } from './get-support';
+import { checkboxByName, radioByName } from './radio-support';
+
+Cypress.Commands.add('mount', mount);
+
+Cypress.Commands.add('worker', (mocks?: HttpHandler[]) => {
+  const baseHandlers = handlers;
+
+  const handlerMap = new Map();
+
+  baseHandlers.map((handler) => {
+    const key = `${handler.info.method}:${handler.info.path}`;
+    handlerMap.set(key, handler);
+  });
+
+  mocks?.map((mock) => {
+    const key = `${mock.info.method}:${mock.info.path}`;
+    handlerMap.set(key, mock);
+  });
+
+  worker.use(...handlerMap.values());
+});
+
+Cypress.Commands.add('resetWorker', () => {
+  worker.resetHandlers();
+  cy.worker();
+});
+
+Cypress.Commands.add('waitForRipple', { prevSubject: true }, (subject) => {
+  return cy
+    .wrap(subject)
+    .get('.MuiTouchRipple-root span')
+    .should('not.exist')
+    .then(() => subject);
+});
+
+Cypress.Commands.add('waitForSelected', { prevSubject: true }, (subject) => {
+  return cy
+    .wrap(subject)
+    .get('.Mui-selected')
+    .should('exist')
+    .then(() => subject);
+});
+
+Cypress.Commands.add('letItCook', (timeout: number = 1000) => {
+  return cy.wait(timeout);
+});
+
+Cypress.Commands.add('drag', drag);
+Cypress.Commands.add('autocomplete', autocomplete);
+Cypress.Commands.add('radioByName', radioByName);
+Cypress.Commands.add('checkboxByName', checkboxByName);
+Cypress.Commands.add('getByName', getByName);
+Cypress.Commands.add('getByData', getByData);
+Cypress.Commands.add('containsExact', containsExact);
+Cypress.Commands.add('clickByName', clickByName);
+Cypress.Commands.add('clickByData', clickByData);
+Cypress.Commands.add('clickButton', clickButton);
+Cypress.Commands.add('mountRouterComponent', mountRouterComponent);
+Cypress.Commands.add('mountRouterComponentWithContainer', mountRouterComponentWithContainer);

@@ -1,0 +1,91 @@
+import { useAbnSearch } from './useAbnSearch.mock';
+import { useAccessibleGroups } from './useAccessibleGroups.mock';
+import { useAccessibleUsers } from './useAccessibleUsers.mock';
+import { useAccommodationExpenses } from './useAccommodationExpenses.mock';
+import { useAddressAutocomplete } from './useAddressAutocomplete.mock';
+import { useApplicants } from './useApplicants.mock';
+import { useApplication } from './useApplication.mock';
+import { useAssetsAndLiabilities } from './useAssetsAndLiabilities.mock';
+import { useBASCalculator } from './useBASCalculator.mock';
+import { useBrokerHub } from './useBrokerHub.mock';
+import { useCommercialEntities } from './useCommercialEntities.mock';
+import { useCommercialLenders } from './useCommercialLenders.mock';
+import { useCopyableAddressHistories } from './useCopyableAddressHistories.mock';
+import { useCopyableAddresses } from './useCopyableAddresses.mock';
+import { useCreateApplication } from './useCreateApplication.mock';
+import { useCurrentUser } from './useCurrentUser.mock';
+import { useCustomer } from './useCustomer.mock';
+import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBrokerageAndOriginationFeeInvoice.mock';
+import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.mock';
+import { useEnquiry } from './useEnquiry.mock';
+import { useEquifax } from './useEquifax.mock';
+import { useGetLenderFlow } from './useGetLenderFlow.mock';
+import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
+import { useGetQuotes } from './useGetQuotes.mock';
+import { useGlassGuide } from './useGlassGuide.mock';
+import { useIncomes } from './useIncomes.mock';
+import { useIndividualDetails } from './useIndividualDetails.mock';
+import { useLenders } from './useLenders.mock';
+import { useMonthlyLivingExpenses } from './useMonthlyLivingExpenses.mock';
+import { useNode } from './useNode.mock';
+import { usePeople } from './usePeople.mock';
+import { usePerson } from './usePerson.mock';
+import { usePersonAddresses } from './usePersonAddresses.mock';
+import { usePreferencesAndPriorities } from './usePreferencesAndPriorities.mock';
+import { usePrimaryEntity } from './usePrimaryEntity.mock';
+import { useReferences } from './useReferences.mock';
+import { useRoleTree } from './useRoleTree.mock';
+import { useServiceabilityCalculator } from './useServiceabilityCalculator.mock';
+import { useSimpleKYC } from './useSimpleKYC.mock';
+import { useSuggestedTarget } from './useSuggestedTarget.mock';
+import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
+import { useUserConnectors } from './useUserConnectors.mock';
+import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
+import { useGetTheme } from './useGetTheme.mock';
+
+export const handlers = [
+  ...useApplication,
+  ...useCurrentUser,
+  ...usePreferencesAndPriorities,
+  ...useApplicants,
+  ...usePerson,
+  ...usePersonAddresses,
+  ...useCopyableAddresses,
+  ...useCopyableAddressHistories,
+  ...useIncomes,
+  ...useBrokerHub,
+  ...useLenders,
+  ...useSuggestedTarget,
+  ...useDownloadBrokerageAndOriginationFeeInvoice,
+  ...useIndividualDetails,
+  ...useGetLenderFlow,
+  ...useGetPrivacyAndCreditGuideRecipients,
+  ...useEquifax,
+  ...useGlassGuide,
+  ...useGetQuotes,
+  ...useUserConnectors,
+  ...useSimpleKYC,
+  ...useCustomer,
+  ...useAccessibleUsers,
+  ...useAbnSearch,
+  ...useBASCalculator,
+  ...useServiceabilityCalculator,
+  ...useYTDPayCalculator,
+  ...useReferences,
+  ...useMonthlyLivingExpenses,
+  ...useEditMonthlyLivingExpenses,
+  ...useAccommodationExpenses,
+  ...useAssetsAndLiabilities,
+  ...usePeople,
+  ...useAccessibleGroups,
+  ...useCreateApplication,
+  ...useEnquiry,
+  ...useUpdateEnquiry,
+  ...useCommercialLenders,
+  ...useCommercialEntities,
+  ...usePrimaryEntity,
+  ...useRoleTree,
+  ...useNode,
+  ...useAddressAutocomplete,
+  ...useGetTheme,
+];

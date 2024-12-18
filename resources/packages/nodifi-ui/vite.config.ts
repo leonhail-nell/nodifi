@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react-swc';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+import istanbul from 'vite-plugin-istanbul';
+import stripTestIdPlugin from './plugins/vite-strip-testid-plugin';
 
 export default defineConfig({
   plugins: [
@@ -10,6 +12,13 @@ export default defineConfig({
     dts({
       rollupTypes: true,
       tsconfigPath: './tsconfig.json',
+    }),
+    stripTestIdPlugin(),
+    istanbul({
+      include: 'src/*',
+      exclude: ['node_modules', 'cypress/'],
+      extension: ['.tsx'],
+      requireEnv: true,
     }),
   ],
   test: {
@@ -59,6 +68,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': '/src',
+      '@cy': '/cypress',
     },
   },
 });

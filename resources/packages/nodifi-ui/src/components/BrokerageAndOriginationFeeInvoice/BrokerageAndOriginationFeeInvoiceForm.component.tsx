@@ -106,13 +106,15 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
               label={'Invoice Type'}
               error={!!errors?.brokerageAndOriginationFeeInvoiceForm?.invoiceType}
               errorMessage={errors?.brokerageAndOriginationFeeInvoiceForm?.invoiceType?.message}
-              renderField={(_, id) => (
+              renderField={() => (
                 <ToggleButtonField
-                  exclusive
-                  control={control}
+                  id={'invoiceType'}
                   name={'brokerageAndOriginationFeeInvoiceForm.invoiceType'}
+                  control={control}
                   onChange={(_, value) => handleInvoiceTypeChange(value)}
-                  id={id}
+                  shouldUnregister
+                  exclusive
+                  clearable
                 >
                   <ToggleButton value={EnumsDocumentsBrokerageAndOriginationInvoiceType.Brokerage}>
                     Brokerage
@@ -129,21 +131,20 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
               label="Lender"
               error={!!errors?.brokerageAndOriginationFeeInvoiceForm?.lenderSlug}
               errorMessage={errors.brokerageAndOriginationFeeInvoiceForm?.lenderSlug?.message}
-              renderField={(error, id) => (
+              renderField={(error) => (
                 <Controller
                   control={control}
                   name={'brokerageAndOriginationFeeInvoiceForm.lenderSlug'}
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
-                      id={id}
+                      id="lenderSlug"
                       options={lenders ?? []}
                       getOptionLabel={(option) => option.name}
                       value={lenders?.find((lender) => lender.slug === value) ?? null}
                       onChange={(_, data) => onChange(data?.slug)}
                       openOnFocus={false}
                       isOptionEqualToValue={(option, value) => option.slug === value.slug}
-                      {...field}
-                      renderInput={(params) => <TextField ref={ref} error={error} {...params} />}
+                      renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     />
                   )}
                 />
@@ -158,23 +159,25 @@ export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { applica
           Invoice Details
           <LayoutGrid columnSpacing={2} breakPoints={{ xs: 12, md: 6 }}>
             <FieldWrapper
-              fieldId="brokerageAndOriginationFeeInvoiceInvoiceTo"
+              fieldId="brokerageAndOriginationFeeInvoiceForm.invoiceTo"
               label="Invoice To"
               error={!!errors.brokerageAndOriginationFeeInvoiceForm?.invoiceTo}
               errorMessage={errors.brokerageAndOriginationFeeInvoiceForm?.invoiceTo?.message}
               helpText={invoiceToHelperText}
-              renderField={(error, id) => (
+              renderField={(error) => (
                 <Controller
                   control={control}
                   name={'brokerageAndOriginationFeeInvoiceForm.invoiceTo'}
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
-                      id={id}
-                      {...field}
-                      value={value ?? null}
-                      onChange={(_, option) => onChange(option)}
+                      id="invoiceTo"
+                      value={
+                        Object.values(EnumsDocumentsBrokerageAndOriginationInvoiceTarget).find((o) => o === value) ??
+                        null
+                      }
+                      onChange={(_, option) => onChange(option ?? null)}
                       options={Object.values(EnumsDocumentsBrokerageAndOriginationInvoiceTarget)}
-                      renderInput={(params) => <TextField ref={ref} error={error} {...params} />}
+                      renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     />
                   )}
                 />

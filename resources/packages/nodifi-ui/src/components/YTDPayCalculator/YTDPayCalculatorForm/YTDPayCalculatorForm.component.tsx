@@ -44,7 +44,6 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
               name="financialYearStart"
               render={({ field: { value, ref, onChange, ...field } }) => (
                 <Autocomplete
-                  id="financialYearStart"
                   value={ytdPayCalculatorFinancialYear?.find((ytd) => ytd.value === value)}
                   onChange={(_, data) => onChange(data.value)}
                   disableClearable
@@ -52,7 +51,6 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
                   options={ytdPayCalculatorFinancialYear}
                   getOptionLabel={(option) => option.label}
                   renderInput={(params) => <TextField {...params} {...field} inputRef={ref} error={error} />}
-                  {...field}
                 />
               )}
             />
@@ -63,12 +61,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
           fieldId={'isStartedPriorToFinancialYear'}
           label={'Started Prior to Financial Year?'}
           renderField={() => (
-            <ToggleButtonField
-              id={'isStartedPriorToFinancialYear'}
-              name={'isStartedPriorToFinancialYear'}
-              control={control}
-              exclusive
-            >
+            <ToggleButtonField name={'isStartedPriorToFinancialYear'} control={control} exclusive>
               <ToggleButton value={true}>Yes</ToggleButton>
               <ToggleButton value={false}>No</ToggleButton>
             </ToggleButtonField>
@@ -143,14 +136,12 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
               name="payFrequency"
               render={({ field: { value, ref, onChange, ...field } }) => (
                 <Autocomplete
-                  id="payFrequency"
                   onChange={(_, data) => onChange(data)}
                   disableClearable
                   value={value ?? null}
                   isOptionEqualToValue={(option, value) => option === value}
                   options={ytdPayCalculatorFrequency}
                   renderInput={(params) => <TextField {...params} {...field} inputRef={ref} error={error} />}
-                  {...field}
                 />
               )}
             />
@@ -163,7 +154,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
           error={!!errors.income}
           errorMessage={errors.income?.message}
           renderField={(error) => (
-            <CurrencyField id="income" control={control} name={'income'} decimalScale={2} fullWidth error={error} />
+            <CurrencyField control={control} name={'income'} decimalScale={2} fullWidth error={error} />
           )}
         />
       </LayoutGrid>

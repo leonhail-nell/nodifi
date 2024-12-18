@@ -25,7 +25,9 @@ jobs:
         id: frontend-files
         uses: tj-actions/changed-files@v41
         with:
-          files: "{resources,nodifi-react}/**/*"
+          files: |
+            resources/apps/nodifi-inertia/**/*
+            resources/packages/nodifi-ui/**/*
       - name: Get Changed Backend Files
         id: backend-files
         uses: tj-actions/changed-files@v41
@@ -361,7 +363,6 @@ jobs:
         run: |
           yarn workspace nodifi-inertia test
           yarn workspace nodifi-ui test
-
   lint:
     runs-on: ubuntu-latest
     needs: ["changed-files"]
@@ -385,7 +386,7 @@ jobs:
       - run: yarn workspace nodifi-ui lint
       - run: yarn workspace nodifi-inertia lint
   cypress:
-    runs-on: ubuntu-latest-8-cores
+    runs-on: ubuntu-latest-16-cores
     needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true' && github.event.pull_request.draft == false
     steps:
@@ -426,146 +427,6 @@ jobs:
       - run: yarn
       - run: yarn generate
       - run: yarn workspace nodifi-ui cypress:component
-  dusk:
-    runs-on: ubuntu-latest-8-cores
-    needs: ["changed-files"]
-    if: needs.changed-files.outputs.frontend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
-    env:
-      APP_ENV: browser-testing
-      APP_URL: http://127.0.0.1:8000
-      BITS_EPOCH: "2017-06-15"
-      DB_HOST: 127.0.0.1
-      DB_USERNAME: root
-      DB_PASSWORD: root
-      CENTRAL_DB_PASSWORD: root
-      CENTRAL_DB_HOST: 127.0.0.1
-      CENTRAL_DB_DATABASE: test_central
-      TENANT_DATABASE_PREFIX: test_
-      MAIL_DRIVER: log
-      MAIL_MAILER: log
-      MAIL_ENABLED: false
-      QUEUE_CONNECTION: "null"
-      NOWFINANCE_URL: https://nowfinance.lender.test
-      NOWFINANCE_TOKEN_KEY: default-token-key
-      PLENTI_MODE: development
-      PLENTI_URL: https://api.test.plenti.cloud
-      PLENTI_EMAIL: plenti.user@nodifi.test
-      PLENTI_PERSONAL_PARTNER_ID: partner-id-personal
-      PLENTI_ASSET_PARTNER_ID: partner-id-asset
-      SOCIETYONE_MODE: development
-      SOCIETYONE_URL: https://uat-partner-api.societyone.com.au
-      SOCIETYONE_AGGREGATOR_ID: ${{secrets.SOCIETYONE_AGGREGATOR_ID_UAT}}
-      SOCIETYONE_BROKER_ID: ${{secrets.SOCIETYONE_BROKER_ID_UAT}}
-      SOCIETYONE_API_KEY: ${{secrets.SOCIETYONE_API_KEY_UAT}}
-      WKHTML_TO_PDF: /usr/bin/wkhtmltopdf
-      WISR_URL: https://apis.sandbox.wisr.tech/apply/v2
-      WISR_SUBSCRIPTION_KEY: ${{secrets.WISR_SUBSCRIPTION_KEY}}
-      WISR_PARTNER_COMPANY_ID: ${{secrets.WISR_PARTNER_COMPANY_ID}}
-      WISR_PARTNER_ID: ${{secrets.WISR_PARTNER_ID}}
-      PEPPER_BASE_URL: https://api-test.pepper.com.au/uat/v3
-      PEPPER_CLIENT_ID: ${{secrets.PEPPER_CLIENT_ID}}
-      PEPPER_CLIENT_SECRET: ${{secrets.PEPPER_CLIENT_SECRET}}
-      PEPPER_LOAN_WRITER: ${{secrets.PEPPER_LOAN_WRITER}}
-      PEPPER_MERCHANT: ${{secrets.PEPPER_MERCHANT}}
-      SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com
-      SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY}}
-      SIMPLEKYC_API_USERNAME: "${{secrets.SIMPLEKYC_API_USERNAME}}"
-      SIMPLEKYC_API_PASSWORD: ${{secrets.SIMPLEKYC_API_PASSWORD}}
-      SIMPLEKYC_VERIFY_API_BASE_URL: https://api-uat.simplekyc.com/nodifi/verify/v1
-      SIMPLEKYC_VERIFY_API_USERNAME: "${{secrets.SIMPLEKYC_VERIFY_API_USERNAME}}"
-      SIMPLEKYC_VERIFY_API_PASSWORD: ${{secrets.SIMPLEKYC_VERIFY_API_PASSWORD}}
-      SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY: ${{secrets.SIMPLEKYC_VERIFY_API_SUBSCRIPTION_KEY}}
-      MONEY3_URL: https://brokerapi-qa.money3.com.au/api/v1
-      MONEY3_COMPANY_ID: ${{secrets.MONEY3_COMPANY_ID}}
-      MONEY3_COMPANY_NAME: ${{secrets.MONEY3_COMPANY_NAME}}
-      MONEY3_BROKER_ID: ${{secrets.MONEY3_BROKER_ID}}
-      MONEY3_BROKER_FIRST_NAME: ${{secrets.MONEY3_BROKER_FIRST_NAME}}
-      MONEY3_BROKER_LAST_NAME: ${{secrets.MONEY3_BROKER_LAST_NAME}}
-      MONEY_PLACE_URL: ${{secrets.MONEY_PLACE_URL}}
-      MONEY_PLACE_API_KEY: ${{secrets.MONEY_PLACE_API_KEY}}
-      MONEY_PLACE_PARTNER_CODE: ${{secrets.MONEY_PLACE_PARTNER_CODE}}
-      MONEY_PLACE_BROKER_CODE: ${{secrets.MONEY_PLACE_BROKER_CODE}}
-      GLASS_GUIDE_API_URL: https://www.eurotaxglasswebservices.com.au/GeneralGGWebService.asmx?WSDL
-      GLASS_GUIDE_API_USERNAME: ${{secrets.GLASS_GUIDE_API_USERNAME}}
-      GLASS_GUIDE_API_PASSWORD: ${{secrets.GLASS_GUIDE_API_PASSWORD}}
-      FINANCE_ONE_URL: https://sandbox.api.financeone.com.au/api/v1
-      FINANCE_ONE_API_KEY_NODIFI: ${{secrets.FINANCE_ONE_API_KEY_NODIFI}}
-      FINANCE_ONE_API_KEY_LMG: ${{secrets.FINANCE_ONE_API_KEY_LMG}}
-      FINANCE_ONE_BROKER_ID: ${{secrets.FINANCE_ONE_BROKER_ID}}
-      MACQUARIE_URL: https://beta.api.macquarieleasing.io
-      MACQUARIE_API_KEY: ${{secrets.MACQUARIE_API_KEY}}
-      MACQUARIE_API_SECRET: ${{secrets.MACQUARIE_API_SECRET}}
-      MACQUARIE_ACCESS_TOKEN: ${{secrets.MACQUARIE_ACCESS_TOKEN}}
-      GOOGLE_MAPS_API_KEY: ${{secrets.GOOGLE_MAPS_API_KEY}}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-versions }}
-          extensions: :php-psr
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache composer dependencies
-        uses: actions/cache@v3
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: ${{ runner.os }}-composer-
-      - name: Cache node dependencies
-        uses: actions/cache@v3
-        with:
-          path: |
-            node_modules
-            resources/apps/nodifi-inertia/node_modules
-            resources/packages/nodifi-ui/node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: ${{ runner.os }}-node-modules-
-      - name: Install dependencies
-        run: |
-          cp .env.example .env
-          composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
-          composer install --no-progress --prefer-dist --optimize-autoloader
-      - name: Generate keys
-        run: |
-          php artisan key:generate
-          php artisan passport:key
-      - name: Start MySQL
-        run: |
-          sudo systemctl start mysql.service
-          mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.CENTRAL_DB_DATABASE}}'
-      - name: Install Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
-      - name: Build Frontend
-        env:
-          NODE_OPTIONS: "--max-old-space-size=6096"
-        run: |
-          yarn
-          yarn generate
-          yarn workspace nodifi-ui build
-          yarn workspace nodifi-inertia build
-      - name: Upgrade Chrome Driver
-        run: php artisan dusk:chrome-driver --detect
-      - name: Start Chrome Driver
-        run: ./vendor/laravel/dusk/bin/chromedriver-linux &
-      - name: Run Laravel Server
-        run: |
-          php artisan serve --no-reload &
-      - name: Test With Dusk
-        run: |
-          sudo apt-get update
-          sudo apt-get install wkhtmltopdf -y
-          php artisan dusk
-      - name: Upload Screenshots
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: screenshots
-          path: tests/Browser/screenshots
   docker-lint:
     runs-on: ubuntu-latest
     steps:

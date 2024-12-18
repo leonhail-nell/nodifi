@@ -16,7 +16,6 @@ export const SearchField = ({ onSearch, endInputAdornment, ...rest }: SearchFiel
       <Stack direction="row" spacing={1}>
         <TextField
           {...rest}
-          id="SearchField"
           placeholder="Search"
           variant="filled"
           hiddenLabel
@@ -40,6 +39,7 @@ export const SearchField = ({ onSearch, endInputAdornment, ...rest }: SearchFiel
               },
             }),
           }}
+          data-testid="searchField"
         />
       </Stack>
     </Box>

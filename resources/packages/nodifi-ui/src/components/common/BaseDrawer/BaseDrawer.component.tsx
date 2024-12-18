@@ -30,7 +30,12 @@ export const BaseDrawer = ({
           {children}
         </Box>
         {hasAction && (
-          <Stack padding={3} gap={2} sx={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
+          <Stack
+            padding={3}
+            gap={2}
+            sx={{ flexDirection: 'row', justifyContent: 'flex-end' }}
+            data-testid={'base-drawer-actions'}
+          >
             {tertiaryAction && (
               <Button
                 key={'tertiary-action'}

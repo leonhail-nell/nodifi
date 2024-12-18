@@ -13,12 +13,12 @@ export const MyCRMToolsPage = () => {
           {CRMTools.map((option) => (
             <Link to={option.link} key={option.id} onContextMenu={(e) => e.preventDefault()}>
               <NavigationCard
-                id={option.id}
                 icon={option.icon}
                 type="vertical"
                 title={option.label}
                 description={option.description}
                 sx={{ height: '100%' }}
+                data-testid={option.id}
               />
             </Link>
           ))}

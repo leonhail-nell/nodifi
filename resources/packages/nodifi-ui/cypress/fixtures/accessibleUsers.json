@@ -1,0 +1,16 @@
+{
+  "get": [
+    {
+      "id": "094f8340-0b98-4ed1-a87c-f974a153956f",
+      "name": "Testing Admin",
+      "username": "testing.admin",
+      "email": "testing.admin@nodifi.com.au"
+    },
+    {
+      "id": "b3c4f64a-d0dd-449e-97d8-8e5c95fbb834",
+      "name": "Testing User",
+      "username": "testing.user",
+      "email": "testing.user@nodifi.com.au"
+    }
+  ]
+}

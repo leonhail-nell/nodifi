@@ -1,0 +1,272 @@
+import { ApplicationErrorBoundary } from '@/components';
+import { EmploymentJobStatusOptions, PeopleFrequencyOptions, stateOptions } from '@/constants';
+import { NavigationProvider } from '@/providers';
+import { ApplicationLoader, individualApplicationRoutes } from '@/routes';
+import { application, incomes, person } from '@cy/fixtures';
+import { format, sub } from 'date-fns';
+import { HttpResponse, http } from 'msw';
+
+describe('Income Step', () => {
+  beforeEach(() => {
+    cy.mountRouterComponent({
+      routeObject: () => [
+        {
+          path: `v2/applications/:application`,
+          errorElement: <ApplicationErrorBoundary />,
+          children: [
+            {
+              element: <NavigationProvider />,
+              children: [
+                {
+                  index: true,
+                  element: <ApplicationLoader />,
+                },
+                ...individualApplicationRoutes(),
+              ],
+            },
+          ],
+        },
+      ],
+      initialRoute: `/v2/applications/${application.get.guid}/individual/income/${person.get.id}`,
+    });
+  });
+
+  it('can load the income step', () => {
+    cy.contains('Income').should('exist');
+
+    cy.contains('Total Employment').should('exist');
+    cy.contains('0 months').should('exist');
+
+    cy.contains('Total Monthly Income').should('exist');
+    cy.contains('$0.00').should('exist');
+
+    cy.contains('Current Income').should('exist');
+  });
+
+  it('can add a PAYG employment income', () => {
+    cy.clickButton('Income');
+
+    cy.contains('PAYG Employment').click();
+
+    cy.getByName('individualIncome.startDate')
+      .clear()
+      .type(format(sub(new Date(), { months: 5 }), 'dd/MM/yyyy'));
+
+    cy.getByName('individualIncome.onProbation').should('exist');
+    cy.radioByName('individualIncome.onProbation', ['No', 'Yes']);
+
+    cy.getByName('individualIncome.startDate')
+      .clear()
+      .type(format(sub(new Date(), { years: 2 }), 'dd/MM/yyyy'));
+    cy.getByName('individualIncome.onProbation').should('not.exist');
+
+    cy.autocomplete('individualIncome.employmentStatus', EmploymentJobStatusOptions);
+    cy.getByName('individualIncome.employmentStatus').should('have.value', EmploymentJobStatusOptions.at(-1)?.label);
+
+    cy.getByName('individualIncome.jobTitle').clear().type('Pumpkin Farmer');
+    cy.getByName('individualIncome.jobTitle').should('have.value', 'Pumpkin Farmer');
+
+    cy.getByName('individualIncomeEmployerDetails.employerName').clear().type('Pumpkin Farm');
+    cy.getByName('individualIncomeEmployerDetails.employerName').should('have.value', 'Pumpkin Farm');
+
+    cy.getByName('individualIncomeEmployerDetails.abn').clear().type('12345678901');
+    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12345678901');
+
+    cy.clickButton('Show Manual Address');
+
+    cy.getByData('manual-address-form').should('exist');
+
+    cy.getByName('individualIncomeEmployerDetails.address.streetNumber').clear().type('1');
+    cy.getByName('individualIncomeEmployerDetails.address.streetNumber').should('have.value', '1');
+    cy.getByName('individualIncomeEmployerDetails.address.streetName').clear().type('Pumpkin');
+    cy.getByName('individualIncomeEmployerDetails.address.streetName').should('have.value', 'Pumpkin');
+    cy.getByName('individualIncomeEmployerDetails.address.streetType').clear().type('Farm');
+    cy.getByName('individualIncomeEmployerDetails.address.streetType').should('have.value', 'Farm');
+    cy.getByName('individualIncomeEmployerDetails.address.suburb').clear().type('Pumpkinville');
+    cy.getByName('individualIncomeEmployerDetails.address.suburb').should('have.value', 'Pumpkinville');
+    cy.getByName('individualIncomeEmployerDetails.address.postcode').clear().type('1234');
+    cy.getByName('individualIncomeEmployerDetails.address.postcode').should('have.value', '1234');
+
+    cy.autocomplete('individualIncomeEmployerDetails.address.state', Object.values(stateOptions));
+    cy.getByName('individualIncomeEmployerDetails.address.state').should('have.value', stateOptions.at(-1)?.label);
+
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.name').clear().type('Pumpkin Pete');
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.name').should('have.value', 'Pumpkin Pete');
+
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.landline').clear().type('1234567890');
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.landline').should('have.value', '12 3456 7890');
+
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.directMobile').clear().type('0987654321');
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.directMobile').should('have.value', '09 8765 4321');
+
+    cy.getByName('individualIncomeBaseSalary.netStandardPay').clear().type('100000');
+    cy.getByName('individualIncomeBaseSalary.netStandardPay').should('have.value', '100,000');
+
+    cy.autocomplete('individualIncomeBaseSalary.incomePeriod', PeopleFrequencyOptions);
+    cy.getByName('individualIncomeBaseSalary.incomePeriod').should('have.value', PeopleFrequencyOptions.at(-1)?.label);
+
+    cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').clear().type('120000');
+    cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').should('have.value', '120,000');
+
+    cy.getByName('individualIncomeAdditionalPackage.overtimePay').clear().type('100');
+    cy.getByName('individualIncomeAdditionalPackage.overtimePay').should('have.value', '100');
+
+    cy.getByName('individualIncomeAdditionalPackage.bonus').clear().type('100');
+    cy.getByName('individualIncomeAdditionalPackage.bonus').should('have.value', '100');
+
+    cy.getByName('individualIncomeAdditionalPackage.commission').clear().type('100');
+    cy.getByName('individualIncomeAdditionalPackage.commission').should('have.value', '100');
+
+    cy.getByName('individualIncomeAdditionalPackage.workAllowance').clear().type('100');
+    cy.getByName('individualIncomeAdditionalPackage.workAllowance').should('have.value', '100');
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.clickByData('primaryAction');
+
+    cy.contains('h2', 'Income').should('exist');
+
+    cy.contains('p', '2 years, 5 months').should('exist');
+    cy.contains('p', '$100,400.00').should('exist');
+
+    cy.getByData('current-income-table').within(() => {
+      cy.get('tbody').children().should('have.length', 2);
+
+      cy.contains('td', 'PAYG Employment').should('exist');
+      cy.contains('td', 'Contract').should('exist');
+      cy.contains('td', 'Pumpkin Farmer').should('exist');
+      cy.contains('td', '2022-06-22').should('exist');
+      cy.contains('td', '2 years, 5 months').should('exist');
+      cy.contains('td', '$100,400.00').should('exist');
+
+      cy.clickByData('expand-row');
+
+      cy.contains('p', 'Income Situation').should('exist');
+      cy.contains('p', 'Current').should('exist');
+      cy.contains('p', 'Start Date').parent().contains('p', '2022-06-22').should('exist');
+      cy.contains('p', 'Employment Status').parent().contains('p', 'Contract').should('exist');
+      cy.contains('p', 'Job Title').parent().contains('p', 'Pumpkin Farmer').should('exist');
+      cy.contains('p', 'Employer Name').parent().contains('p', 'Pumpkin Farm').should('exist');
+      cy.contains('p', 'ABN').parent().contains('p', '12 345 678 901').should('exist');
+      cy.contains('p', 'Address')
+        .parent()
+        .contains('p', '1 Pumpkin Farm, Pumpkinville, Western Australia, 1234')
+        .should('exist');
+      cy.contains('h6', 'Base Salary / Wage Details').should('exist');
+      cy.contains('p', 'Net Standard Pay').parent().contains('p', '$100,400.00').should('exist');
+      cy.contains('p', 'Income Period').parent().contains('p', 'Monthly').should('exist');
+      cy.contains('p', 'Gross Annual Income').parent().contains('p', '$120,000.00').should('exist');
+      cy.contains('h6', 'Additional Package Elements').should('exist');
+      cy.contains('p', 'Overtime Pay').parent().contains('p', '$100.00').should('exist');
+      cy.contains('p', 'Bonus').parent().contains('p', '$100.00').should('exist');
+      cy.contains('p', 'Commission').parent().contains('p', '$100.00').should('exist');
+      cy.contains('p', 'Work Allowance').parent().contains('p', '$100.00').should('exist');
+      cy.contains('p', 'On Probation').parent().contains('p', '-').should('exist');
+    });
+  });
+
+  it('can add a previous PAYG employment income', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.clickButton('Employment');
+
+    cy.contains('PAYG Employment').click();
+
+    cy.getByName('individualIncome.startDate')
+      .clear()
+      .type(format(sub(new Date(), { months: 5 }), 'dd/MM/yyyy'));
+
+    cy.getByName('individualIncome.onProbation').should('not.exist');
+
+    cy.getByName('individualIncome.startDate')
+      .clear()
+      .type(format(sub(new Date(), { years: 5 }), 'dd/MM/yyyy'));
+
+    cy.getByName('individualIncome.endDate')
+      .clear()
+      .type(format(sub(new Date(), { years: 2 }), 'dd/MM/yyyy'));
+
+    cy.autocomplete('individualIncome.employmentStatus', EmploymentJobStatusOptions);
+    cy.getByName('individualIncome.employmentStatus').should('have.value', EmploymentJobStatusOptions.at(-1)?.label);
+
+    cy.getByName('individualIncome.jobTitle').clear().type('Pumpkin Farmer');
+    cy.getByName('individualIncome.jobTitle').should('have.value', 'Pumpkin Farmer');
+
+    cy.getByName('individualIncomeEmployerDetails.employerName').clear().type('Pumpkin Farm');
+    cy.getByName('individualIncomeEmployerDetails.employerName').should('have.value', 'Pumpkin Farm');
+
+    cy.getByName('individualIncomeEmployerDetails.abn').clear().type('12345678901');
+    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12345678901');
+
+    cy.clickButton('Show Manual Address');
+
+    cy.getByData('manual-address-form').should('exist');
+
+    cy.getByName('individualIncomeEmployerDetails.address.streetNumber').clear().type('1');
+    cy.getByName('individualIncomeEmployerDetails.address.streetNumber').should('have.value', '1');
+    cy.getByName('individualIncomeEmployerDetails.address.streetName').clear().type('Pumpkin');
+    cy.getByName('individualIncomeEmployerDetails.address.streetName').should('have.value', 'Pumpkin');
+    cy.getByName('individualIncomeEmployerDetails.address.streetType').clear().type('Farm');
+    cy.getByName('individualIncomeEmployerDetails.address.streetType').should('have.value', 'Farm');
+    cy.getByName('individualIncomeEmployerDetails.address.suburb').clear().type('Pumpkinville');
+    cy.getByName('individualIncomeEmployerDetails.address.suburb').should('have.value', 'Pumpkinville');
+    cy.getByName('individualIncomeEmployerDetails.address.postcode').clear().type('1234');
+    cy.getByName('individualIncomeEmployerDetails.address.postcode').should('have.value', '1234');
+
+    cy.autocomplete('individualIncomeEmployerDetails.address.state', Object.values(stateOptions));
+    cy.getByName('individualIncomeEmployerDetails.address.state').should('have.value', stateOptions.at(-1)?.label);
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json({ ...incomes.get, previousIncomes: [incomes.incomes[1]] });
+      }),
+    ]);
+
+    cy.clickByData('primaryAction');
+
+    cy.getByData('previous-income-table').within(() => {
+      cy.get('tbody').children().should('have.length', 2);
+
+      cy.contains('td', 'PAYG Employment').should('exist');
+      cy.contains('td', 'Contract').should('exist');
+      cy.contains('td', 'Pumpkin Farmer').should('exist');
+      cy.contains('td', '2019-11-25').should('exist');
+      cy.contains('td', '2022-11-25').should('exist');
+      cy.contains('td', '3 years').should('exist');
+
+      cy.clickByData('expand-row');
+
+      cy.contains('p', 'Income Situation').should('exist');
+      cy.contains('p', 'Previous').should('exist');
+      cy.contains('p', 'Start Date').parent().contains('p', '2019-11-25').should('exist');
+      cy.contains('p', 'End Date').parent().contains('p', '2022-11-25').should('exist');
+      cy.contains('p', 'Time').parent().contains('p', '3 years').should('exist');
+      cy.contains('p', 'Employment Status').parent().contains('p', 'Contract').should('exist');
+      cy.contains('p', 'Job Title').parent().contains('p', 'Pumpkin Farmer').should('exist');
+      cy.contains('p', 'Employer Name').parent().contains('p', 'Pumpkin Farm').should('exist');
+      cy.contains('p', 'ABN').parent().contains('p', '12 345 678 901').should('exist');
+      cy.contains('p', 'Address')
+        .parent()
+        .contains('p', '1 Pumpkin Farm, Pumpkinville, Western Australia, 1234')
+        .should('exist');
+      cy.contains('h6', 'Base Salary / Wage Details').should('not.exist');
+      cy.contains('p', 'Net Standard Pay').should('not.exist');
+      cy.contains('p', 'Income Period').should('not.exist');
+      cy.contains('p', 'Gross Annual Income').should('not.exist');
+      cy.contains('h6', 'Additional Package Elements').should('not.exist');
+      cy.contains('p', 'Overtime Pay').should('not.exist');
+      cy.contains('p', 'Bonus').should('not.exist');
+      cy.contains('p', 'Commission').should('not.exist');
+      cy.contains('p', 'Work Allowance').should('not.exist');
+      cy.contains('p', 'On Probation').should('not.exist');
+    });
+  });
+});

@@ -123,7 +123,9 @@ export const SimpleKYCNewReport = () => {
     setReportOption(option);
   };
 
-  const handleGenerateSimpleKYC = async () => {
+  const handleGenerateSimpleKYC = useCallback(async () => {
+    setShowLoadingScreen(true);
+
     const payload = {
       abn: selectedReport?.abn ?? '',
       acn: selectedReport?.acn ?? '',
@@ -131,13 +133,11 @@ export const SimpleKYCNewReport = () => {
       source: selectedReport?.source ?? '',
     };
 
-    setShowLoadingScreen(true);
-
     const response = await generateSimpleKYC.mutateAsync(payload);
 
-    setShowLoadingScreen(false);
     setSelectedEntity(response?.data);
     setReportStatusPending(true);
+    setShowLoadingScreen(false);
 
     if (reportOption === ReportOptions.RunFill) {
       if (response?.data.status.name !== 'Pending') {
@@ -148,7 +148,7 @@ export const SimpleKYCNewReport = () => {
     if (reportOption === ReportOptions.RunReview) {
       navigate(`/simplekyc/tree-view/${response?.data?.id}`);
     }
-  };
+  }, [generateSimpleKYC, navigate, reportOption, selectedReport, setSelectedEntity, setGroupsDialog]);
 
   if (reportStatusPending || showLoadingScreen) {
     return <SimpleKYCLoadingScreen />;

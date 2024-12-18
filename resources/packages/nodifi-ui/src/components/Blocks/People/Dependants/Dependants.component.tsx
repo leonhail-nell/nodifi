@@ -62,7 +62,7 @@ export const Dependants = () => {
         />
       </LayoutGrid>
 
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }} data-testid="ageOfDependants">
         {fields.map((field, index) => (
           <FieldWrapper
             key={field.id}

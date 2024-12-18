@@ -11,7 +11,7 @@ export const ProofOfAgeIdInformation = () => {
   } = useFormContext<{ idInformation: IdInformationSchemaType }>();
 
   return (
-    <Box>
+    <Box data-testid={'proof-of-age-information-section'}>
       <Box marginBottom={1}>
         <Typography variant="h6">Proof of Age Card</Typography>
       </Box>

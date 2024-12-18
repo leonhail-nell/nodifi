@@ -33,7 +33,7 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
       <Stack spacing={2} marginBottom={1}>
         <Typography variant="h3">ID Information</Typography>
 
-        <FormGroup row sx={{ paddingLeft: 1 }}>
+        <FormGroup row sx={{ paddingLeft: 1 }} data-testid={'idInformationOptions'}>
           <FormControlLabel
             control={
               <Checkbox

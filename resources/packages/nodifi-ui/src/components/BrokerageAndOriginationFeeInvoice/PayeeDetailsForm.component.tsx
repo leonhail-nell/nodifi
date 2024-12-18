@@ -21,15 +21,15 @@ export const PayeeDetailsForm = () => {
           Payee Details
           <LayoutGrid columnSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
             <FieldWrapper
-              fieldId="brokerageAndOriginationFeeInvoiceAccountName"
+              fieldId="accountName"
               label="Account Name"
               error={!!errors.payeeDetailsForm?.accountName}
               errorMessage={errors.payeeDetailsForm?.accountName?.message}
-              renderField={(error, id) => (
+              renderField={(error) => (
                 <TextField
-                  {...register('payeeDetailsForm.accountName')}
-                  id={id}
+                  id={'accountName'}
                   error={error}
+                  {...register('payeeDetailsForm.accountName')}
                   disabled={
                     !!accountName &&
                     !(typeof dirtyFields?.payeeDetailsForm === 'object' && dirtyFields?.payeeDetailsForm?.accountName)
@@ -38,15 +38,15 @@ export const PayeeDetailsForm = () => {
               )}
             />
             <FieldWrapper
-              fieldId="brokerageAndOriginationFeeInvoiceBsb"
+              fieldId="accountBsb"
               label="Account BSB"
               error={!!errors.payeeDetailsForm?.accountBsb}
               errorMessage={errors.payeeDetailsForm?.accountBsb?.message}
-              renderField={(error, id) => (
+              renderField={(error) => (
                 <TextField
-                  {...register('payeeDetailsForm.accountBsb')}
-                  id={id}
+                  id={'accountBsb'}
                   error={error}
+                  {...register('payeeDetailsForm.accountBsb')}
                   disabled={
                     !!accountBsb &&
                     !(typeof dirtyFields?.payeeDetailsForm === 'object' && dirtyFields?.payeeDetailsForm?.accountBsb)
@@ -55,15 +55,15 @@ export const PayeeDetailsForm = () => {
               )}
             />
             <FieldWrapper
-              fieldId="brokerageAndOriginationFeeInvoiceAccountNumber"
+              fieldId="accountNumber"
               label="Account Number"
               error={!!errors.payeeDetailsForm?.accountNumber}
               errorMessage={errors.payeeDetailsForm?.accountNumber?.message}
-              renderField={(error, id) => (
+              renderField={(error) => (
                 <TextField
-                  {...register('payeeDetailsForm.accountNumber')}
-                  id={id}
+                  id={'accountNumber'}
                   error={error}
+                  {...register('payeeDetailsForm.accountNumber')}
                   disabled={
                     !!accountNumber &&
                     !(typeof dirtyFields?.payeeDetailsForm === 'object' && dirtyFields?.payeeDetailsForm?.accountNumber)

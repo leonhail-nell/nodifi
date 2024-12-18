@@ -19,6 +19,7 @@ export const PageLoader = memo(({ isLoading = false, ...rest }: PageLoaderProps)
         bottom: 0,
         zIndex: 99999,
       }}
+      data-testid={'page-loader'}
     >
       <CircularProgress {...rest} sx={{ position: 'sticky', top: '50%', left: '50%' }} />
     </Box>

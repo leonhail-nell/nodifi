@@ -29,6 +29,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@cy/*": [
+        "./cypress/*"
       ]
     },
     "baseUrl": ".",
@@ -43,13 +46,12 @@
     "src/**/*.d.ts",
     "src/**/*.tsx",
     "./vitest.setup.ts",
-    "cypress.d.ts",
+    "cypress/**/*.d.ts",
     "src/types/box-ui-elements.d.ts"
   ],
   "exclude": [
     "node_modules",
-    "./src/**/*.test.tsx",
-    "./src/**/*.stories.ts"
+    "./src/**/*.test.tsx"
   ],
   "references": [
     {

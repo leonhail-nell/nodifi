@@ -1,0 +1,29 @@
+{
+  "get": {
+    "id": "256613411011227648",
+    "kind": {
+      "id": "3-2",
+      "name": "Applicant"
+    },
+    "entity": {
+      "id": "254813680537088000",
+      "kind": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "parentKind": {
+        "id": "5-1",
+        "name": "Business"
+      },
+      "name": "The Pumpkin Farm",
+      "abn": "12312312312",
+      "acn": "123123123"
+    },
+    "children": [],
+    "meta": {
+      "purpose": "",
+      "consolidatedGroupName": "",
+      "applicationType": "Commercial - Lending"
+    }
+  }
+}

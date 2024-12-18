@@ -81,7 +81,7 @@ export const AddressHistory = ({
       </Stack>
 
       <TableContainer>
-        <Table id="addressHistoryTable">
+        <Table id="addressHistoryTable" data-testid={'address-history-table'}>
           <TableHead>
             <TableRow>
               <TableCell>Type</TableCell>

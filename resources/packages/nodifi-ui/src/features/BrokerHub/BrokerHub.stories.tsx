@@ -1,10 +1,9 @@
-import { BrokerHub } from '@/features';
+import { BrokerHub, BrokerHubOutput } from '@/features/BrokerHub';
 import { useRouter } from '@/hooks';
 import { brokerHubRoutes } from '@/routes';
 import type { StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { RouterProvider } from 'react-router-dom';
-import { data } from './BrokerHub.fixtures';
 
 const meta = {
   title: 'Features/Broker Hub/Broker Hub',
@@ -32,7 +31,7 @@ export const BrokerHubLanding: Story = {
     },
     mocks: [
       http.get(`/lender-resources/broker-bible`, () => {
-        return HttpResponse.json({ data });
+        return HttpResponse.json(BrokerHubOutput);
       }),
     ],
   },

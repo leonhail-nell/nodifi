@@ -6,6 +6,7 @@ import {
   ApplicationLayout,
   BrokerageAndOriginationFeeInvoiceIndex,
   CommercialLendingIndex,
+  CreateCreditPaper,
   Documents,
   EditBidDocument,
   EditCpdDocument,
@@ -172,6 +173,15 @@ export const applicationRoutes = (): RouteObject[] => [
   },
   {
     path: 'credit-paper',
-    element: <CommercialLendingIndex />,
+    children: [
+      {
+        index: true,
+        element: <CommercialLendingIndex />,
+      },
+      {
+        path: 'create',
+        element: <CreateCreditPaper />,
+      },
+    ],
   },
 ];

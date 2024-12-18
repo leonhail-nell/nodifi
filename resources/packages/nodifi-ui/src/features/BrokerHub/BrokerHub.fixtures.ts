@@ -1,4 +1,4 @@
-export const data = [
+export const BrokerHubOutput = [
   {
     name: 'ACL',
     logo: 'lender-logo-acl',

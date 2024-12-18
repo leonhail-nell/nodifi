@@ -32,9 +32,9 @@ export const FieldWrapper = ({
   ...rest
 }: FieldWrapperProps) => {
   return (
-    <FormControl fullWidth {...rest}>
+    <FormControl fullWidth {...rest} data-testid={`${fieldId}-container`}>
       <Stack display={'flex'} flexDirection={'row'} justifyContent={'space-between'}>
-        <FormLabel id={`${fieldId}Label`} htmlFor={fieldId} sx={{ marginBottom: 0.5 }}>
+        <FormLabel htmlFor={fieldId} sx={{ marginBottom: 0.5 }}>
           {label}
         </FormLabel>
         {!tooltip && counter && <Counter length={length} maxLength={maxLength} />}
@@ -46,7 +46,7 @@ export const FieldWrapper = ({
       </Stack>
       {renderField && renderField(error, fieldId)}
       {!disableHelperText && (
-        <FormHelperText id={`${fieldId}Helper`} error={error} sx={{ marginTop: 0.5, mx: 0 }}>
+        <FormHelperText error={error} sx={{ marginTop: 0.5, mx: 0 }}>
           {errorMessage || helpText || ' '}
         </FormHelperText>
       )}

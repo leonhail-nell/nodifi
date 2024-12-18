@@ -1,0 +1,16 @@
+{
+  "get": {
+    "name": "Jason Argonaut",
+    "address": {
+      "streetNumber": "123",
+      "streetName": "Fake",
+      "streetType": "Street",
+      "suburb": "Adelaide",
+      "state": "South Australia",
+      "postcode": "5000",
+      "country": "Australia",
+      "full": "123 Fake Street, Adelaide, SA 5000"
+    },
+    "abn": ""
+  }
+}

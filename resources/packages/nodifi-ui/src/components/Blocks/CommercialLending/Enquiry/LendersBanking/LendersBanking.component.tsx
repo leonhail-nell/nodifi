@@ -79,7 +79,6 @@ export const LendersBanking = () => {
                 name={'lendersBanking.primaryBank'}
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
-                    id={'primaryBank'}
                     onChange={(_, data) => {
                       onChange(data);
                     }}

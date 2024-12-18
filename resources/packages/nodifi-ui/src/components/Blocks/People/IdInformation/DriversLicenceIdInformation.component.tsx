@@ -11,7 +11,7 @@ export const DriversLicenceIdInformation = () => {
   } = useFormContext<{ idInformation: IdInformationSchemaType }>();
 
   return (
-    <Box>
+    <Box data-testid={'drivers-licence-information-section'}>
       <Box marginBottom={1}>
         <Typography variant="h6">Drivers License</Typography>
       </Box>

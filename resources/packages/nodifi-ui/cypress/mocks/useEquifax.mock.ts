@@ -1,0 +1,26 @@
+import { equifax } from '@cy/fixtures';
+import { HttpResponse, http } from 'msw';
+
+export const useEquifax = [
+  http.get('http://localhost/equifax/group/check', () => {
+    return HttpResponse.json({ enabled: false });
+  }),
+  http.patch('http://localhost/equifax/group/enable', () => {
+    return HttpResponse.json({ enabled: true });
+  }),
+  http.patch('http://localhost/equifax/group/disable', () => {
+    return HttpResponse.json({ enabled: false });
+  }),
+  http.get('http://localhost/equifax', () => {
+    return HttpResponse.json(equifax.get.reports);
+  }),
+  http.get('http://localhost/equifax/products', () => {
+    return HttpResponse.json(equifax.get.products);
+  }),
+  http.post('http://localhost/equifax/ppsr', () => {
+    return HttpResponse.json(equifax.get.ppsr);
+  }),
+  http.get('http://localhost/equifax/924826598103683072', () => {
+    return HttpResponse.json(equifax.get.ppsr);
+  }),
+];

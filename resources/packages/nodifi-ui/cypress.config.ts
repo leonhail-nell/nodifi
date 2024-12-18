@@ -1,17 +1,54 @@
+import codeCoverageTask from '@cypress/code-coverage/task';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'cypress';
+import { defineConfig as defineViteConfig } from 'vite';
+import istanbul from 'vite-plugin-istanbul';
 
 export default defineConfig({
   component: {
+    specPattern: '**/*.cy.tsx',
+    experimentalSingleTabRunMode: true,
     devServer: {
       framework: 'react',
       bundler: 'vite',
+      viteConfig: defineViteConfig({
+        plugins: [
+          react({
+            babel: {
+              plugins: ['istanbul'],
+            },
+          }),
+          istanbul({
+            include: 'src/*',
+            exclude: ['node_modules', 'cypress/'],
+            extension: ['.js', '.jsx', '.ts', '.tsx'],
+            requireEnv: false,
+            forceBuildInstrument: true,
+          }),
+        ],
+        resolve: {
+          alias: {
+            '@': '/src',
+            '@cy': '/cypress',
+          },
+        },
+      }),
+    },
+    // setupNodeEvents(on, config) {
+    //   codeCoverageTask(on, config);
+    //   return config;
+    // },
+  },
+  watchForFileChanges: false,
+  e2e: {
+    testIsolation: true,
+    setupNodeEvents(on, config) {
+      codeCoverageTask(on, config);
+      return config;
     },
   },
-
-  e2e: {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    setupNodeEvents(on, config) {
-      // implement node event listeners here
-    },
+  retries: {
+    runMode: 2,
+    openMode: 0,
   },
 });

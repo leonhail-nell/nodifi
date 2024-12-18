@@ -13,7 +13,7 @@ export const MedicareIdInformation = () => {
   } = useFormContext<{ idInformation: IdInformationSchemaType }>();
 
   return (
-    <Box>
+    <Box data-testid={'medicare-information-section'}>
       <Box marginBottom={1}>
         <Typography variant="h6">Medicare</Typography>
       </Box>

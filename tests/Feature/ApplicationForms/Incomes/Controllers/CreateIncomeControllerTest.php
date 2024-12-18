@@ -521,7 +521,6 @@ it('validates for a full and present payload', function () {
             'situation',
             'individualIncome.startDate',
             'individualIncome.endDate',
-            'individualIncome.onProbation',
             'individualIncome.employmentStatus',
             'individualIncome.jobTitle',
             'individualIncomeDetails.incomeAmount',
@@ -578,7 +577,6 @@ function payload(): array
         'individualIncome' => [
             'startDate' => null,
             'endDate' => null,
-            'onProbation' => null,
             'employmentStatus' => null,
             'jobTitle' => null,
         ],

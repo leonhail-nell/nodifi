@@ -1,16 +1,17 @@
 import { IncomeTableRow, StyledTableRow } from '@/components';
 import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { ComponentPropsWithoutRef } from 'react';
 
-type IncomeTableProps = {
+interface IncomeTableProps extends Omit<ComponentPropsWithoutRef<typeof TableContainer>, 'onClick'> {
   data?: App.ApplicationForms.Incomes.Data.Responses.IncomeData[];
   situation?: TypeOfNodifiEnumValuesIncomeSituation;
   onClick?: (id: string) => void;
-};
+}
 
-export const IncomeTable = ({ onClick, situation, data = [] }: IncomeTableProps) => {
+export const IncomeTable = ({ onClick, situation, data = [], ...rest }: IncomeTableProps) => {
   return (
-    <TableContainer>
+    <TableContainer {...rest}>
       <Table>
         <TableHead>
           <StyledTableRow noCursor>

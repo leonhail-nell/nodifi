@@ -10,7 +10,7 @@ type IncomeTypeSelector = {
   onSelected?: (item: AccordionSelectorItem<TypeSelectorValue>) => void;
 };
 
-const incomeTypes: AccordionSelectorItem<TypeSelectorValue>[] = [
+export const incomeTypes: AccordionSelectorItem<TypeSelectorValue>[] = [
   {
     id: NodifiEnumKindsIncome.PAYGEmployment,
     label: 'PAYG Employment',

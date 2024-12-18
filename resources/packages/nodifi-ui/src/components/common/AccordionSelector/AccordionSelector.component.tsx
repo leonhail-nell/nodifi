@@ -92,7 +92,7 @@ export const AccordionSelector = <T,>({
       {filter.length > 0 ? (
         <SearchResults items={filteredItems} onClick={onClick} />
       ) : (
-        <List>
+        <List data-testid={'type-selector'}>
           {filteredItems.map((item) => (
             <Box key={item.id} marginBottom={1.5}>
               <StyledListItem disablePadding noChildren={noChildren}>
@@ -107,7 +107,7 @@ export const AccordionSelector = <T,>({
               </StyledListItem>
               {item.children && !noChildren && (
                 <Collapse in={openItems.includes(item.id)} timeout={500}>
-                  <List component="div" disablePadding>
+                  <List component="div" disablePadding data-testid={`${item.label}-type-selector-collapse`}>
                     {item.children?.map((child) => (
                       <StyledListItem key={child.id} disablePadding noChildren>
                         <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickChild(child)}>

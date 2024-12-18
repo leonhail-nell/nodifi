@@ -44,12 +44,8 @@ export const ApplicationInformationForm = () => {
                     fullWidth
                     {...field}
                   >
-                    <ToggleButton value={'1'} id="singleApplicant">
-                      1
-                    </ToggleButton>
-                    <ToggleButton value={'2'} id="multipleApplicant">
-                      2
-                    </ToggleButton>
+                    <ToggleButton value={'1'}>1</ToggleButton>
+                    <ToggleButton value={'2'}>2</ToggleButton>
                   </ToggleButtonGroup>
                 )}
               />
@@ -73,7 +69,6 @@ export const ApplicationInformationForm = () => {
                 name="relationshipStatus"
                 render={({ field: { value, onChange, ...field } }) => (
                   <ToggleButtonGroup
-                    id="relationshipStatusField"
                     value={value ?? null}
                     onChange={(_, data) => {
                       onChange(data ?? value);
@@ -131,11 +126,9 @@ export const ApplicationInformationForm = () => {
                 name="residentialStatus"
                 render={({ field: { value, ref, onChange, ...field } }) => (
                   <Autocomplete
-                    id="residentialStatusField"
                     onChange={(_, data) => {
                       onChange(data);
                     }}
-                    {...field}
                     autoSelect
                     disableClearable
                     value={value ?? null}

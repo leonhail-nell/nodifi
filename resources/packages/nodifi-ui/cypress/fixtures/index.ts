@@ -1,0 +1,69 @@
+import abnLookup from './abnLookup.json';
+import accessibleGroups from './accessibleGroups.json';
+import accessibleUsers from './accessibleUsers.json';
+import addresses from './addresses.json';
+import applicants from './applicants.json';
+import application from './application.json';
+import assetsAndLiabilities from './assetsAndLiabilities.json';
+import basCalculator from './basCalculator.json';
+import brokerHub from './brokerHub.json';
+import connectors from './connectors.json';
+import currentUser from './currentUser.json';
+import customer from './customer.json';
+import enquiry from './enquiry.json';
+import entities from './entities.json';
+import equifax from './equifax.json';
+import expenses from './expenses.json';
+import incomes from './incomes.json';
+import individualDetails from './individualDetails.json';
+import lenderFlow from './lenderFlow.json';
+import lenders from './lenders.json';
+import node from './node.json';
+import people from './people.json';
+import person from './person.json';
+import preferencesAndPriorities from './preferencesAndPriorities.json';
+import primaryEntity from './primaryEntity.json';
+import privacyRecipients from './privacyRecipients.json';
+import quotes from './quotes.json';
+import references from './references.json';
+import roleTree from './roleTree.json';
+import simpleKYC from './simpleKYC.json';
+import suggestedTarget from './suggestedTarget.json';
+import theme from './theme.json';
+import ytdCalculator from './ytdCalculator.json';
+
+export {
+  abnLookup,
+  accessibleGroups,
+  accessibleUsers,
+  addresses,
+  applicants,
+  application,
+  assetsAndLiabilities,
+  basCalculator,
+  brokerHub,
+  connectors,
+  currentUser,
+  customer,
+  enquiry,
+  entities,
+  equifax,
+  expenses,
+  incomes,
+  individualDetails,
+  lenderFlow,
+  lenders,
+  node,
+  people,
+  person,
+  preferencesAndPriorities,
+  primaryEntity,
+  privacyRecipients,
+  quotes,
+  references,
+  roleTree,
+  simpleKYC,
+  suggestedTarget,
+  theme,
+  ytdCalculator,
+};

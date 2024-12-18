@@ -13,7 +13,6 @@ import '@fontsource/inter/900.css?url';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactNode, createContext, useState } from 'react';
 import '../i18n';
 import { AuthTokenProvider } from './AuthTokenProvider';
@@ -39,6 +38,10 @@ export const BaseProvider = ({ apiUrl, token, children, afx }: BaseProvidersInte
             staleTime: 1000 * 60,
             refetchOnWindowFocus: false,
             retry: false,
+            networkMode: 'always',
+          },
+          mutations: {
+            networkMode: 'always',
           },
         },
       })
@@ -48,7 +51,7 @@ export const BaseProvider = ({ apiUrl, token, children, afx }: BaseProvidersInte
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <HttpClientProvider client={nodifiClient}>
         <QueryClientProvider client={queryClient}>
-          <ReactQueryDevtools initialIsOpen={false} />
+          {/* <ReactQueryDevtools initialIsOpen={false} /> */}
           <ThemeProvider afx={afx}>
             <NotificationsProvider>
               <LayoutProvider>

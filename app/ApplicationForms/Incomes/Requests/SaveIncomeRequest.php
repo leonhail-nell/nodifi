@@ -58,7 +58,6 @@ class SaveIncomeRequest extends FormRequest implements HasOpenApiSchema
                 'date',
             ],
             'individualIncome.onProbation' => [
-                'present',
                 'nullable',
                 'boolean',
             ],

@@ -51,7 +51,7 @@ export const EquifaxAddressField = ({
       disableHelperText
       {...rest}
       renderField={() => (
-        <>
+        <Stack data-testid={`${name}-container`}>
           {manualEntry ? (
             <EquifaxManualAddressForm name={name} breakPoints={breakPoints} />
           ) : (
@@ -82,7 +82,7 @@ export const EquifaxAddressField = ({
               )}
             </Stack>
           )}
-        </>
+        </Stack>
       )}
     />
   );

@@ -39,7 +39,7 @@ export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 }
   }, [watch, setValue]);
 
   return (
-    <Grid container columnSpacing={3} rowSpacing={1}>
+    <Grid container columnSpacing={3} rowSpacing={1} data-testid="manual-address-form">
       <Grid item {...breakPoints}>
         <FieldWrapper
           fieldId={'streetNumber'}

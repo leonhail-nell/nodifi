@@ -100,7 +100,7 @@ export const IncomeTableRow = ({
           <TableCell align={'right'}>{row.monthlyAmount?.currency}</TableCell>
         )}
 
-        <TableCell size={'small'}>
+        <TableCell size={'small'} data-testid={'expand-row'}>
           <IconButton
             size={'small'}
             onClick={(e) => {

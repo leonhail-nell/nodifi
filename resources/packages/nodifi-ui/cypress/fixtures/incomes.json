@@ -1,0 +1,482 @@
+{
+  "initial": {
+    "id": "243858675221446656",
+    "name": "Person 243858675221446656",
+    "totalEmploymentHistory": "0 months",
+    "hasSufficientEmploymentHistory": false,
+    "totalMonthlyIncome": {
+      "value": "0.00",
+      "currency": "$0.00"
+    },
+    "currentIncomes": [],
+    "previousIncomes": []
+  },
+  "get": {
+    "id": "243858675221446656",
+    "name": "Person 243858675221446656",
+    "totalEmploymentHistory": "2 years, 5 months",
+    "hasSufficientEmploymentHistory": false,
+    "totalMonthlyIncome": {
+      "value": "100400.00",
+      "currency": "$100,400.00"
+    },
+    "currentIncomes": [
+      {
+        "id": "250446617931091968",
+        "kind": {
+          "id": "12-28",
+          "name": "PAYG Employment"
+        },
+        "situation": "Current",
+        "startDate": "2022-06-22",
+        "endDate": null,
+        "duration": "2 years, 5 months",
+        "amount": {
+          "value": "100000.00",
+          "currency": "$100,000.00"
+        },
+        "period": "Monthly",
+        "monthlyAmount": {
+          "value": "100400.00",
+          "currency": "$100,400.00"
+        },
+        "isOnProbation": null,
+        "employmentStatus": "Contract",
+        "jobTitle": "Pumpkin Farmer",
+        "businessName": "",
+        "employerName": "Pumpkin Farm",
+        "abn": "12345678901",
+        "address": {
+          "id": "250446617981423616",
+          "streetNumber": "1",
+          "streetName": "Pumpkin",
+          "streetType": "Farm",
+          "suburb": "Pumpkinville",
+          "postcode": "1234",
+          "state": "Western Australia",
+          "country": null,
+          "fullAddress": "1 Pumpkin Farm, Pumpkinville, Western Australia, 1234",
+          "addressLine1": "1 Pumpkin Farm",
+          "addressLine2": "Pumpkinville, Western Australia, 1234"
+        },
+        "natureOfBusiness": "",
+        "isGstRegistered": null,
+        "gstRegisteredDate": null,
+        "contactPersonName": "Pumpkin Pete",
+        "contactPersonLandline": "1234567890",
+        "contactPersonMobile": "0987654321",
+        "grossAnnualIncome": {
+          "value": "120000.00",
+          "currency": "$120,000.00"
+        },
+        "netMonthlyOvertimePay": {
+          "value": "100.00",
+          "currency": "$100.00"
+        },
+        "netMonthlyBonuses": {
+          "value": "100.00",
+          "currency": "$100.00"
+        },
+        "netMonthlyComission": {
+          "value": "100.00",
+          "currency": "$100.00"
+        },
+        "netMonthlyWorkAllowance": {
+          "value": "100.00",
+          "currency": "$100.00"
+        },
+        "noIncomeReason": null,
+        "additionalComments": "",
+        "otherBenefitDescritpion": "",
+        "incomeVerificationMethod": null,
+        "reportingPeriod": null,
+        "revenue": null,
+        "depreciation": null,
+        "annualProfitBeforeTax": null
+      }
+    ],
+    "previousIncomes": []
+  },
+  "patch": {
+    "id": "250446617931091968",
+    "kind": {
+      "id": "12-28",
+      "name": "PAYG Employment"
+    },
+    "situation": "Current",
+    "startDate": "2022-06-22",
+    "endDate": null,
+    "duration": "2 years, 5 months",
+    "amount": {
+      "value": "100000.00",
+      "currency": "$100,000.00"
+    },
+    "period": "Monthly",
+    "monthlyAmount": {
+      "value": "100400.00",
+      "currency": "$100,400.00"
+    },
+    "isOnProbation": null,
+    "employmentStatus": "Contract",
+    "jobTitle": "Pumpkin Farmer",
+    "businessName": "",
+    "employerName": "Pumpkin Farm",
+    "abn": "12345678901",
+    "address": {
+      "id": "250446617981423616",
+      "streetNumber": "1",
+      "streetName": "Pumpkin",
+      "streetType": "Farm",
+      "suburb": "Pumpkinville",
+      "postcode": "1234",
+      "state": "Western Australia",
+      "country": null,
+      "fullAddress": "1 Pumpkin Farm, Pumpkinville, Western Australia, 1234",
+      "addressLine1": "1 Pumpkin Farm",
+      "addressLine2": "Pumpkinville, Western Australia, 1234"
+    },
+    "natureOfBusiness": "",
+    "isGstRegistered": null,
+    "gstRegisteredDate": null,
+    "contactPersonName": "Pumpkin Pete",
+    "contactPersonLandline": "1234567890",
+    "contactPersonMobile": "0987654321",
+    "grossAnnualIncome": {
+      "value": "120000.00",
+      "currency": "$120,000.00"
+    },
+    "netMonthlyOvertimePay": {
+      "value": "100.00",
+      "currency": "$100.00"
+    },
+    "netMonthlyBonuses": {
+      "value": "100.00",
+      "currency": "$100.00"
+    },
+    "netMonthlyComission": {
+      "value": "100.00",
+      "currency": "$100.00"
+    },
+    "netMonthlyWorkAllowance": {
+      "value": "100.00",
+      "currency": "$100.00"
+    },
+    "noIncomeReason": null,
+    "additionalComments": "",
+    "otherBenefitDescritpion": "",
+    "incomeVerificationMethod": null,
+    "reportingPeriod": null,
+    "revenue": null,
+    "depreciation": null,
+    "annualProfitBeforeTax": null
+  },
+  "post": [
+    {
+      "id": "250446617931091968",
+      "kind": {
+        "id": "12-28",
+        "name": "PAYG Employment"
+      },
+      "situation": "Current",
+      "startDate": "2022-06-22",
+      "endDate": null,
+      "duration": "2 years, 5 months",
+      "amount": {
+        "value": "100000.00",
+        "currency": "$100,000.00"
+      },
+      "period": "Monthly",
+      "monthlyAmount": {
+        "value": "100400.00",
+        "currency": "$100,400.00"
+      },
+      "isOnProbation": null,
+      "employmentStatus": "Contract",
+      "jobTitle": "Pumpkin Farmer",
+      "businessName": "",
+      "employerName": "Pumpkin Farm",
+      "abn": "12345678901",
+      "address": {
+        "id": "250446617981423616",
+        "streetNumber": "1",
+        "streetName": "Pumpkin",
+        "streetType": "Farm",
+        "suburb": "Pumpkinville",
+        "postcode": "1234",
+        "state": "Western Australia",
+        "country": null,
+        "fullAddress": "1 Pumpkin Farm, Pumpkinville, Western Australia, 1234",
+        "addressLine1": "1 Pumpkin Farm",
+        "addressLine2": "Pumpkinville, Western Australia, 1234"
+      },
+      "natureOfBusiness": "",
+      "isGstRegistered": null,
+      "gstRegisteredDate": null,
+      "contactPersonName": "Pumpkin Pete",
+      "contactPersonLandline": "1234567890",
+      "contactPersonMobile": "0987654321",
+      "grossAnnualIncome": {
+        "value": "120000.00",
+        "currency": "$120,000.00"
+      },
+      "netMonthlyOvertimePay": {
+        "value": "100.00",
+        "currency": "$100.00"
+      },
+      "netMonthlyBonuses": {
+        "value": "100.00",
+        "currency": "$100.00"
+      },
+      "netMonthlyComission": {
+        "value": "100.00",
+        "currency": "$100.00"
+      },
+      "netMonthlyWorkAllowance": {
+        "value": "100.00",
+        "currency": "$100.00"
+      },
+      "noIncomeReason": null,
+      "additionalComments": "",
+      "otherBenefitDescritpion": "",
+      "incomeVerificationMethod": null,
+      "reportingPeriod": null,
+      "revenue": null,
+      "depreciation": null,
+      "annualProfitBeforeTax": null
+    },
+    {
+      "id": "250448905421508608",
+      "kind": "12-28",
+      "situation": "Previous",
+      "individualIncome": {
+        "startDate": "2020-06-22",
+        "endDate": "2022-06-22",
+        "onProbation": null,
+        "employmentStatus": "Contract",
+        "jobTitle": "Pumkin Farmer"
+      },
+      "individualIncomeDetails": {
+        "incomeAmount": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "incomePeriod": null,
+        "noIncomeReason": null,
+        "additionalComments": "",
+        "otherBenefitDescription": ""
+      },
+      "individualIncomeBaseSalary": {
+        "netStandardPay": null,
+        "incomePeriod": null,
+        "grossAnnualIncome": null,
+        "netMonthlyAmount": null
+      },
+      "individualIncomeAdditionalPackage": {
+        "overtimePay": null,
+        "bonus": null,
+        "commission": null,
+        "workAllowance": null
+      },
+      "individualIncomeEmployerDetails": {
+        "employerName": "Pumpkin Farm",
+        "abn": "12345678901",
+        "natureOfBusiness": "",
+        "address": {
+          "streetNumber": "1",
+          "streetName": "Pumpkin",
+          "streetType": "Farm",
+          "suburb": "Pumpkinville",
+          "state": "Western Australia",
+          "postcode": "1234",
+          "fullAddress": "1 Pumpkin Farm, Pumpkinville, Western Australia, 1234"
+        },
+        "contactPerson": {
+          "name": "",
+          "landline": "",
+          "directMobile": ""
+        }
+      },
+      "individualIncomeBusinessDetails": {
+        "businessName": "",
+        "natureOfBusiness": "",
+        "abn": "12345678901",
+        "gstRegistered": null,
+        "gstDateRegistered": null,
+        "address": {
+          "streetNumber": "1",
+          "streetName": "Pumpkin",
+          "streetType": "Farm",
+          "suburb": "Pumpkinville",
+          "state": "Western Australia",
+          "postcode": "1234",
+          "fullAddress": "1 Pumpkin Farm, Pumpkinville, Western Australia, 1234"
+        }
+      },
+      "incomeSplit": {
+        "splitRentalIncome": false,
+        "primaryPerson": {
+          "amount": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "percentage": 100
+        },
+        "secondaryPerson": {
+          "amount": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "percentage": 0
+        }
+      },
+      "propertyAddress": {
+        "streetNumber": "1",
+        "streetName": "Pumpkin",
+        "streetType": "Farm",
+        "suburb": "Pumpkinville",
+        "state": "Western Australia",
+        "postcode": "1234",
+        "fullAddress": "1 Pumpkin Farm, Pumpkinville, Western Australia, 1234"
+      },
+      "individualIncomeRentalAssetDetails": {
+        "assignedTo": [],
+        "assetValue": null,
+        "ownedOutright": null,
+        "liabilityDetails": []
+      }
+    }
+  ],
+  "incomes": [
+    {
+      "id": "250446617931091968",
+      "kind": {
+        "id": "12-28",
+        "name": "PAYG Employment"
+      },
+      "situation": "Current",
+      "startDate": "2022-06-22",
+      "endDate": null,
+      "duration": "2 years, 5 months",
+      "amount": {
+        "value": "100000.00",
+        "currency": "$100,000.00"
+      },
+      "period": "Monthly",
+      "monthlyAmount": {
+        "value": "100400.00",
+        "currency": "$100,400.00"
+      },
+      "isOnProbation": null,
+      "employmentStatus": "Contract",
+      "jobTitle": "Pumpkin Farmer",
+      "businessName": "",
+      "employerName": "Pumpkin Farm",
+      "abn": "12345678901",
+      "address": {
+        "id": "250446617981423616",
+        "streetNumber": "1",
+        "streetName": "Pumpkin",
+        "streetType": "Farm",
+        "suburb": "Pumpkinville",
+        "postcode": "1234",
+        "state": "Western Australia",
+        "country": null,
+        "fullAddress": "1 Pumpkin Farm, Pumpkinville, Western Australia, 1234",
+        "addressLine1": "1 Pumpkin Farm",
+        "addressLine2": "Pumpkinville, Western Australia, 1234"
+      },
+      "natureOfBusiness": "",
+      "isGstRegistered": null,
+      "gstRegisteredDate": null,
+      "contactPersonName": "Pumpkin Pete",
+      "contactPersonLandline": "1234567890",
+      "contactPersonMobile": "0987654321",
+      "grossAnnualIncome": {
+        "value": "120000.00",
+        "currency": "$120,000.00"
+      },
+      "netMonthlyOvertimePay": {
+        "value": "100.00",
+        "currency": "$100.00"
+      },
+      "netMonthlyBonuses": {
+        "value": "100.00",
+        "currency": "$100.00"
+      },
+      "netMonthlyComission": {
+        "value": "100.00",
+        "currency": "$100.00"
+      },
+      "netMonthlyWorkAllowance": {
+        "value": "100.00",
+        "currency": "$100.00"
+      },
+      "noIncomeReason": null,
+      "additionalComments": "",
+      "otherBenefitDescritpion": "",
+      "incomeVerificationMethod": null,
+      "reportingPeriod": null,
+      "revenue": null,
+      "depreciation": null,
+      "annualProfitBeforeTax": null
+    },
+    {
+      "id": "251466357737656320",
+      "kind": {
+        "id": "12-28",
+        "name": "PAYG Employment"
+      },
+      "situation": "Previous",
+      "startDate": "2019-11-25",
+      "endDate": "2022-11-25",
+      "duration": "3 years",
+      "amount": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "period": null,
+      "monthlyAmount": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "isOnProbation": null,
+      "employmentStatus": "Contract",
+      "jobTitle": "Pumpkin Farmer",
+      "businessName": "",
+      "employerName": "Pumpkin Farm",
+      "abn": "12345678901",
+      "address": {
+        "id": "251466357813153792",
+        "streetNumber": "1",
+        "streetName": "Pumpkin",
+        "streetType": "Farm",
+        "suburb": "Pumpkinville",
+        "postcode": "1234",
+        "state": "Western Australia",
+        "country": null,
+        "fullAddress": "1 Pumpkin Farm, Pumpkinville, Western Australia, 1234",
+        "addressLine1": "1 Pumpkin Farm",
+        "addressLine2": "Pumpkinville, Western Australia, 1234"
+      },
+      "natureOfBusiness": "",
+      "isGstRegistered": null,
+      "gstRegisteredDate": null,
+      "contactPersonName": "",
+      "contactPersonLandline": "",
+      "contactPersonMobile": "",
+      "grossAnnualIncome": null,
+      "netMonthlyOvertimePay": null,
+      "netMonthlyBonuses": null,
+      "netMonthlyComission": null,
+      "netMonthlyWorkAllowance": null,
+      "noIncomeReason": null,
+      "additionalComments": "",
+      "otherBenefitDescritpion": "",
+      "incomeVerificationMethod": null,
+      "reportingPeriod": null,
+      "revenue": null,
+      "depreciation": null,
+      "annualProfitBeforeTax": null
+    }
+  ]
+}

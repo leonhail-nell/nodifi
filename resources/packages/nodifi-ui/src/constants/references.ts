@@ -52,4 +52,27 @@ export const RelationshipOptions = {
       value: NodifiEnumValuesRelationship.LandlordPrivate,
     },
   ],
-};
+} as const;
+
+export const referenceTypes = [
+  {
+    id: NodifiEnumKindsReference.Accountant,
+    label: t(NodifiEnumKindsReference.Accountant, { ns: 'kinds' }),
+    value: NodifiEnumKindsReference.Accountant,
+  },
+  {
+    id: NodifiEnumKindsReference.Business,
+    label: t(NodifiEnumKindsReference.Business, { ns: 'kinds' }),
+    value: NodifiEnumKindsReference.Business,
+  },
+  {
+    id: NodifiEnumKindsReference.Landlord,
+    label: t(NodifiEnumKindsReference.Landlord, { ns: 'kinds' }),
+    value: NodifiEnumKindsReference.Landlord,
+  },
+  {
+    id: NodifiEnumKindsReference.Personal,
+    label: t(NodifiEnumKindsReference.Personal, { ns: 'kinds' }),
+    value: NodifiEnumKindsReference.Personal,
+  },
+];

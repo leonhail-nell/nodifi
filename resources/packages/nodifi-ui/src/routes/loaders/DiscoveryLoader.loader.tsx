@@ -4,12 +4,12 @@ import { Navigate, useMatch, useParams } from 'react-router-dom';
 
 export const DiscoveryLoader = () => {
   const { application, structure } = useParams();
-  const { data, isFetching } = useRoleTree(application, { useErrorBoundary: true });
+  const { data, isLoading } = useRoleTree(application, { useErrorBoundary: true });
 
   const isConsolidatedGroupRoute = useMatch('/v2/applications/:application/discovery/role-tree/consolidated-group/*');
 
-  if (isFetching) {
-    return <PageLoader isLoading={true} />;
+  if (isLoading) {
+    return <PageLoader isLoading />;
   }
 
   if (data?.structures.length === 0) {

@@ -1,0 +1,81 @@
+{
+  "initial": [],
+  "get": [
+    {
+      "id": "253847796460273664",
+      "kind": {
+        "id": "6-2",
+        "name": "Accountant"
+      },
+      "address": {
+        "id": "253847796489633792",
+        "streetNumber": "14",
+        "streetName": "Lightsview",
+        "streetType": "Avenue",
+        "suburb": "Lightsview",
+        "postcode": "5085",
+        "state": "South Australia",
+        "country": null,
+        "fullAddress": "14 Lightsview Avenue, Lightsview, South Australia, 5085",
+        "addressLine1": "14 Lightsview Avenue",
+        "addressLine2": "Lightsview, South Australia, 5085"
+      },
+      "email": "b.pumpkin@pumpkins.com",
+      "name": "Bob Pumpkin",
+      "businessName": "Pumpkin Farm",
+      "phone": "0411111111",
+      "relationship": "Accountant"
+    }
+  ],
+  "post": {
+    "id": "253847796460273664",
+    "kind": {
+      "id": "6-2",
+      "name": "Accountant"
+    },
+    "address": {
+      "id": "253847796489633792",
+      "streetNumber": "14",
+      "streetName": "Lightsview",
+      "streetType": "Avenue",
+      "suburb": "Lightsview",
+      "postcode": "5085",
+      "state": "South Australia",
+      "country": null,
+      "fullAddress": "14 Lightsview Avenue, Lightsview, South Australia, 5085",
+      "addressLine1": "14 Lightsview Avenue",
+      "addressLine2": "Lightsview, South Australia, 5085"
+    },
+    "email": "b.pumpkin@pumpkins.com",
+    "name": "Bob Pumpkin",
+    "businessName": "Pumpkin Farm",
+    "phone": "0411111111",
+    "relationship": "Accountant"
+  },
+  "patch": {
+    "id": "253847796460273664",
+    "kind": {
+      "id": "6-2",
+      "name": "Accountant"
+    },
+    "address": {
+      "id": "253847796489633792",
+      "streetNumber": "14",
+      "streetName": "Lightsview",
+      "streetType": "Avenue",
+      "suburb": "Lightsview",
+      "postcode": "5085",
+      "state": "South Australia",
+      "country": null,
+      "fullAddress": "14 Lightsview Avenue, Lightsview, South Australia, 5085",
+      "addressLine1": "14 Lightsview Avenue",
+      "addressLine2": "Lightsview, South Australia, 5085"
+    },
+    "email": "b.pumpkin@pumpkins.com",
+    "name": "Bob Pumpkin",
+    "businessName": "Pumpkin Farm",
+    "phone": "0411111111",
+    "relationship": "Accountant"
+  },
+  "delete": null
+}

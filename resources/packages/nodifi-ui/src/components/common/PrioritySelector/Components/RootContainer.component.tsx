@@ -25,6 +25,7 @@ export const RootContainer = <T,>({ containerId, items, setItems, itemCount }: C
             width: '100%',
             height: '100%',
           }}
+          data-testid={containerId}
         >
           {items.map((item) => (
             <SortableItem key={item.id} {...item} items={items} setItems={setItems} containerId={containerId} />

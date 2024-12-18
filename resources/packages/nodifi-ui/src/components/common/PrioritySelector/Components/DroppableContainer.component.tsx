@@ -29,6 +29,7 @@ export const DroppableContainer = <T,>({ containerId, items, setItems, itemCount
               borderTopRightRadius: 4,
               borderBottomRightRadius: 4,
             }}
+            data-testid={containerId}
           >
             {items.map((item) => (
               <SortableItem key={item.id} {...item} items={items} setItems={setItems} containerId={containerId} />

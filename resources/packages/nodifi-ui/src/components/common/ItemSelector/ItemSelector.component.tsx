@@ -14,7 +14,7 @@ export const ItemSelector = <T,>({ items, onClick }: ItemSelectorProps<T>) => {
   );
 
   return (
-    <Stack divider={<Divider />}>
+    <Stack divider={<Divider />} data-testid={'type-selector'}>
       {items.map((item) => (
         <Box key={item.id}>
           <ListItem disablePadding>

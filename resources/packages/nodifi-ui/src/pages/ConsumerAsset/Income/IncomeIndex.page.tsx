@@ -59,6 +59,7 @@ export const IncomeIndex = ({ backButtonProps, nextButtonProps }: IncomeIndexPro
         </Stack>
 
         <IncomeTable
+          data-testid={'current-income-table'}
           data={incomeData?.currentIncomes}
           onClick={handleClickIncomeRow}
           situation={NodifiEnumValuesIncomeSituation.Current}
@@ -77,6 +78,7 @@ export const IncomeIndex = ({ backButtonProps, nextButtonProps }: IncomeIndexPro
             </Stack>
 
             <IncomeTable
+              data-testid={'previous-income-table'}
               data={incomeData?.previousIncomes}
               onClick={handleClickEmploymentRow}
               situation={NodifiEnumValuesIncomeSituation.Previous}
