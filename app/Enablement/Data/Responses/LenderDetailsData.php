@@ -46,6 +46,7 @@ class LenderDetailsData extends Data
     public static function fromLoan(Loan $loan): self
     {
         $isSecured = $loan->isSecured();
+        $isCommercial = YesNo::tryFromNull($loan->finance_for_business_purposes)?->toBoolean() ?? false;
 
         return new self(
             lender: LenderData::tryFrom($loan->actualLender),
@@ -54,7 +55,7 @@ class LenderDetailsData extends Data
             totalAmountFinanced: Money::make($loan->actual_total_amount_financed),
             monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),
             loanReference: $loan->actual_lender_reference,
-            financeForBusinessPurpose: $isCommercial = YesNo::tryFromNull($loan->finance_for_business_purposes)?->toBoolean() ?: false,
+            financeForBusinessPurpose: $isCommercial,
             loanProduct: LoanType::tryFrom($loan->loan_type),
             loanType: $loan->getAppLoanType(),
             personalLoanReason: ! $isCommercial && $loan->isUnsecured()

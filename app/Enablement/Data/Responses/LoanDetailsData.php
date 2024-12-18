@@ -23,10 +23,12 @@ final class LoanDetailsData extends Data
 
     public static function fromLoan(Loan $loan): self
     {
+        $isUnsecured = $loan->isUnsecured();
+
         return new self(
             id: $loan->id,
             isApplicationClosed: $loan->application?->isClosed() ?: false,
-            isUnsecured: $isUnsecured = $loan->isUnsecured(),
+            isUnsecured: $isUnsecured,
             lenderDetailsData: LenderDetailsData::fromLoan($loan),
             fundingInsuranceData: FundingInsuranceData::fromLoan($loan),
             fundingRequirementsData: $isUnsecured
