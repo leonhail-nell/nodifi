@@ -514,6 +514,46 @@ it('will not push a lead to salesforce if a referral hub is provided without ass
         ->assertStatus(Response::HTTP_CREATED);
 });
 
+it('will update an existing application referredTo & referredBy if a lead has come from an external source to be visible on the AFX dashboard', function () {
+    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+    ReferralHub::factory()->open()->create([
+        'trigger_assister_submission' => true,
+    ]);
+
+    $application = Application::factory()
+        ->withOwner()
+        ->create();
+
+    $this
+        ->withResourceType('leads')
+        ->doCreate([
+            'type' => 'leads',
+            'attributes' => [
+                'application-type' => '',
+                'form' => Form::tickNFlick()->value,
+                'loan-type' => 'Asset Finance',
+                'finance-for-business-purposes' => 'No',
+                'person-1-first-name' => 'Quinn Ruben',
+                'person-1-last-name' => 'Test',
+                'person-1-email' => 'quinn@ruben.com',
+                'person-1-mobile' => '0411111111',
+            ],
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
+                    ],
+                ],
+            ],
+        ])->assertStatus(201);
+
+    expect($application->refresh())
+        ->referredTo->not->toBeNull()
+        ->referredBy->not->toBeNull();
+});
+
 dataset('leadFormSourceProvider', function () {
     yield 'Price My Car' => ['Price My Car'];
 

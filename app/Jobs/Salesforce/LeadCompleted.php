@@ -8,6 +8,7 @@ use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\LeadRelatedDataHelpers as Helpers;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Lead;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\SalesforcePush;
 use App\Nodifi\Service;
@@ -52,6 +53,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             return;
         }
 
+        $this->updateReferredForApplication();
+
         try {
             $leadDataJSON = $this->leadData();
             $RelatedDataJSON = $this->leadRelatedData();
@@ -68,7 +71,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             if (blank($leadSalesforce)) {
                 $sfLeadId = $this->createLeadToSalesforce($leadDataJSON, $leadData);
 
-                if ($this->lead->form?->isAgilityReferral()) {
+                if ($this->lead?->form?->isAgilityReferral() ?: false) {
                     $this->createFileNote($sfLeadId, $this->getAgilityReferralFilenoteData());
                 }
 
@@ -83,11 +86,11 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
                 $this->createNodifiCxFileNote($leadSalesforce);
             }
 
-            if (! $this->lead->form?->isScenario()) {
+            if (! $this->lead?->form?->isScenario()) {
                 $this->resetTargetOfReferralLeads();
 
-                if (is_null($this->lead->application_type)) {
-                    $this->lead->update(['application_type' => $this->application?->applicationType()]);
+                if (is_null($this->lead?->application_type)) {
+                    $this->lead?->update(['application_type' => $this->application?->applicationType()]);
                 }
 
                 App::make(LeadExpandService::class, [
@@ -264,5 +267,29 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             'quotedBankFees' => data_get($this->application, 'loan.quoted_bank_fees'),
             'quotedBrokerFee' => data_get($this->application, 'loan.quoted_broker_fee'),
         ])->render();
+    }
+
+    /**
+     * We want to update applications from external sources to be accessible through the AFX dashboard.
+     * This is to ensure that those who trigger leads through JSON api integration have access to track
+     * their leads through the AFX dashboard.
+     */
+    private function updateReferredForApplication(): void
+    {
+        if (is_null($this->application?->owner) || (filled($this->application->referredTo) && filled($this->application->referredBy))) {
+            Log::info('Application missing an owner or already has a referredTo and referredBy set.', [
+                'applicationGuid' => $this->application?->guid,
+                'ownerId' => $this->application?->owner_user_id,
+                'referredToId' => $this->application?->referred_to_id,
+                'referredById' => $this->application?->referred_by_id,
+            ]);
+
+            return;
+        }
+
+        // Only AssisterSubmission referral hub is LMGAF (Levin)
+        $this->application->referredTo()->associate(ReferralHub::triggerAssisterSubmission()->first());
+        $this->application->referredBy()->associate($this->application->owner);
+        $this->application->save();
     }
 }
