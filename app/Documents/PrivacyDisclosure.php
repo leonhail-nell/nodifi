@@ -38,7 +38,7 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
     public function data(): array
     {
         return [
-            'logoPath' => $this->application->group->settings->theme->logoPath
+            'logoPath' => $this->application->group?->settings->theme->logoPath
                 ? Storage::path($this->application->group->settings->theme->logoPath)
                 : resource_path('/img/logos/lmgaf.png'),
             'currentDate' => Date::now()->format('d-m-Y'),

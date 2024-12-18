@@ -40,7 +40,10 @@ class PrivacyForApplicant
 
     protected function createWithDataFromNodifi(Person $person): PrivacyDisclosure
     {
-        $partner = $person->application->group;
+        throw_unless(
+            $person->application && ($partner = $person->application->loan_writer?->defaultGroup),
+            DocumentGenerationFailed::missingData(static::class, 'Application missing Loan Writer\'s default Group')
+        );
 
         return new PrivacyDisclosure(
             application: $person->application,

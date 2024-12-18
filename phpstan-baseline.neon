@@ -3861,31 +3861,6 @@ parameters:
 			path: app/Documents/Actions/CreditProposalDisclosure.php
 
 		-
-			message: "#^Cannot access property \\$abn on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Cannot access property \\$address on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Cannot access property \\$group on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Cannot access property \\$phone on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
 			message: "#^Parameter \\#1 \\$application of class App\\\\Documents\\\\PrivacyDisclosure constructor expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/PrivacyForApplicant.php
@@ -3897,11 +3872,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$application of static method App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:forApplication\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Parameter \\$application of class App\\\\Documents\\\\PrivacyDisclosure constructor expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/PrivacyForApplicant.php
 
@@ -4056,19 +4026,9 @@ parameters:
 			path: app/Documents/Jobs/SendPrivacyAndCreditGuideNotification.php
 
 		-
-			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 2
-			path: app/Documents/MyCRMCreditGuideAndQuote.php
-
-		-
 			message: "#^Parameter \\#1 \\$value of static method Illuminate\\\\Support\\\\Str\\:\\:title\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 2
-			path: app/Documents/PrivacyDisclosure.php
 
 		-
 			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"

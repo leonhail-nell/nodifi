@@ -23,16 +23,16 @@ class ValidatePrivacyAndCreditGuide
     public function __invoke(Application $application, Person $person): true
     {
         throw_unless(
-            filled($application->group),
-            ValidationException::withMessages(['group' => 'Application does not have a group']),
-        );
-
-        throw_unless(
-            filled($application->loan_writer),
+            filled($loanWriter = $application->loan_writer),
             ValidationException::withMessages(['loan_writer' => 'Application does not have a loan writer']),
         );
 
-        $data = PrivacyData::fromGroupAndPerson($application->group, $person)->toArray();
+        throw_unless(
+            filled($loanWriter->defaultGroup),
+            ValidationException::withMessages(['group' => 'Application Loan Writer does not have a default Group']),
+        );
+
+        $data = PrivacyData::fromGroupAndPerson($loanWriter->defaultGroup, $person)->toArray();
         $rules = Ruleset::privacy();
 
         if ($application->isConsumer()) {

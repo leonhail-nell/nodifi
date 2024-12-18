@@ -80,6 +80,10 @@ describe(ValidatePrivacyAndCreditGuide::class, function () {
             ],
         ]), fn (Group $group) => $group->users()->attach($this->user));
 
+        $this->user->forceFill([
+            'default_group_id' => $group->id,
+        ])->save();
+
         /** @var Application $application */
         $application = Application::factory()->consumerIndividual()->create([
             'owner_user_id' => $this->user->id,
@@ -117,6 +121,10 @@ describe(ValidatePrivacyAndCreditGuide::class, function () {
             'phone' => '1300 000 000',
         ]), fn (Group $group) => $group->users()->attach($this->user));
 
+        $this->user->forceFill([
+            'default_group_id' => $group->id,
+        ])->save();
+
         /** @var Application $application */
         $application = Application::factory()->commercialIndividual()->create([
             'owner_user_id' => $this->user->id,
@@ -152,6 +160,10 @@ describe(ValidatePrivacyAndCreditGuide::class, function () {
             'postcode' => '5000',
             'phone' => '1300 000 000',
         ]), fn (Group $group) => $group->users()->attach($this->user));
+
+        $this->user->forceFill([
+            'default_group_id' => $group->id,
+        ])->save();
 
         /** @var Application $application */
         $application = Application::factory()->commercialIndividual()->create([
@@ -223,6 +235,10 @@ describe(ValidatePrivacyAndCreditGuide::class, function () {
                 ],
             ],
         ]), fn (Group $group) => $group->users()->attach($this->user));
+
+        $this->user->forceFill([
+            'default_group_id' => $group->id,
+        ])->save();
 
         /** @var Application $application */
         $application = Application::factory()->consumerIndividual()->create([

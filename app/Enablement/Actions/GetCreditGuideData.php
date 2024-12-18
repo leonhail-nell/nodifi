@@ -40,15 +40,14 @@ class GetCreditGuideData
         $this->validateLicenseeData($creditLicense, $application);
 
         $topLenders = $connector->topLenders()->get((int) $myCrmId);
-
-        /** @var \App\Models\Application\Group $licensee */
-        $licensee = $application->group;
         $licenseeLenders = $topLenders->licenseeInfo->topLenderList;
 
         /** @var User $creditRepEmployee */
         $creditRepEmployee = $application->loan_writer;
 
-        $creditRepLenders = $application->group?->settings->lenders->topSix;
+        /** @var \App\Models\Application\Group $creditRep */
+        $creditRep = $creditRepEmployee->defaultGroup;
+        $creditRepLenders = $creditRep->settings->lenders->topSix;
 
         return new CreditGuideData(
             currentDate: Date::now()->format('d-m-Y'),
@@ -68,12 +67,12 @@ class GetCreditGuideData
             licenseeLender4: $licenseeLenders[3]?->lenderName,
             licenseeLender5: $licenseeLenders[4]?->lenderName,
             licenseeLender6: $licenseeLenders[5]?->lenderName,
-            creditRepName: $licensee->name,
-            creditRepAbn: $licensee->abn,
+            creditRepName: $creditRep->name,
+            creditRepAbn: $creditRep->abn,
             creditRepCrn: $creditLicense->orgCreditRepresentativeNumber,
-            creditRepPhone: $licensee->phone,
-            creditRepAddressLine1: $licensee->address,
-            creditRepAddressLine2: $licensee->formatAddressLocality(),
+            creditRepPhone: $creditRep->phone,
+            creditRepAddressLine1: $creditRep->address,
+            creditRepAddressLine2: $creditRep->formatAddressLocality(),
             creditRepEmployeeName: $creditRepEmployee->name,
             creditRepEmployeeAbn: $creditRepEmployee->contractor_abn,
             creditRepEmployeeCrn: $creditLicense->creditRepresentativeNumber,

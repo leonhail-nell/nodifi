@@ -31,7 +31,7 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
     public function data(): array
     {
         /** @var Group $creditRep */
-        $creditRep = $this->application->group;
+        $creditRep = $this->application->loan_writer?->defaultGroup;
 
         /** @var User $creditRepEmployee */
         $creditRepEmployee = $this->application->loan_writer;
@@ -40,8 +40,8 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
         $creditRepLenders = $creditRep->settings->lenders->topSix;
 
         return [
-            'logoPath' => $this->application->group->settings->theme->logoPath
-                ? Storage::path($this->application->group->settings->theme->logoPath)
+            'logoPath' => $creditRep->settings->theme->logoPath
+                ? Storage::path($creditRep->settings->theme->logoPath)
                 : resource_path('/img/logos/lmgaf.png'),
             'currentDate' => Date::now()->format('d-m-Y'),
             'customerName' => $this->applicant->name(),
@@ -93,12 +93,17 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
         );
 
         throw_unless(
-            $this->application->group->settings->lenders->topSix,
+            $this->application->loan_writer->defaultGroup,
+            DocumentGenerationFailed::missingData(static::class, 'Application Loan Writer is missing a default group')
+        );
+
+        throw_unless(
+            $this->application->loan_writer->defaultGroup->settings->lenders->topSix,
             DocumentGenerationFailed::missingData(static::class, 'Loan writer of application is missing top 6 lenders')
         );
 
         throw_unless(
-            count(array_filter($this->application->group->settings->lenders->topSix)) === 6,
+            count(array_filter($this->application->loan_writer->defaultGroup->settings->lenders->topSix)) === 6,
             DocumentGenerationFailed::missingData(static::class, 'Loan writer requires exactly 6 top lenders')
         );
     }

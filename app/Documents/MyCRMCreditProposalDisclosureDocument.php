@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
-use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\MyCRM\Data\CreditLicense;
 use App\Nodifi\Money\Money;
-use App\User;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
@@ -37,11 +36,13 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
         $riskFee = Money::make($this->application->loan?->actual_risk_fee ?: 0);
         $ppsrFee = Money::make($this->application->loan?->actual_ppsr_fee ?: 0);
 
-        /** @var Group $partner */
-        $partner = $this->application->group;
-
-        /** @var User $creditRep */
         $creditRep = $this->application->loan_writer;
+        $partner = $this->application->loan_writer?->defaultGroup;
+
+        throw_unless(
+            $creditRep && $partner,
+            DocumentGenerationFailed::missingData(static::class, 'missing a Loan Writer and/or default Group')
+        );
 
         return [
             'currentDate' => Date::now()->format('Y-m-d'),

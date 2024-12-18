@@ -116,14 +116,20 @@ it('gets data from mycrm to generate a privacy disclosure', function () {
         GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
     ]);
 
-    $user = User::factory()->create(['username' => 'PLAN.070545', 'mycrm_id' => '123456']);
-
-    $group = tap(Group::factory()->create([
+    $group = Group::factory()->create([
         'name' => 'Bobs Finance House Pty Ltd',
         'abn' => '22233445566',
         'address' => '123 Main Street, ADELAIDE SA 5000 Australia',
         'phone' => '1300 000 000',
-    ]), fn (Group $group) => $group->users()->attach($user));
+    ]);
+
+    $user = User::factory()->create([
+        'username' => 'PLAN.070545',
+        'mycrm_id' => '123456',
+        'default_group_id' => $group->id,
+    ]);
+
+    $group->users()->attach($user);
 
     $application = Application::factory()->consumerIndividual()->create([
         'owner_user_id' => $user->id,

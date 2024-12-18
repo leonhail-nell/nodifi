@@ -54,7 +54,9 @@ it('gets data from mycrm and generates a credit proposal disclosure document', f
     ]);
 
     $application = Application::factory()->create([
-        'owner_user_id' => User::factory()->create([
+        'owner_user_id' => User::factory()->withDefaultGroup([
+            'name' => 'Nodifi',
+        ])->create([
             'email' => 'some-credit-rep@nodifi.test',
             'phone' => '+6906687008',
             'first_name' => 'Some',

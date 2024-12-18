@@ -21,7 +21,10 @@ uses(TenantedTestCase::class);
 
 describe(ValidatePrivacyAndCreditGuideController::class, function () {
     beforeEach(function () {
-        $this->user = User::factory()->create([
+        $this->user = User::factory()->withDefaultGroup([
+            'abn' => '12345678910',
+            'address' => '123 Fake Street, Adelaide SA 5000',
+        ])->create([
             'first_name' => 'Jane',
             'last_name' => 'Smith',
             'phone' => '0404000000',
@@ -72,6 +75,10 @@ describe(ValidatePrivacyAndCreditGuideController::class, function () {
             'address' => null,
             'phone' => null,
         ]), fn (Group $group) => $group->users()->attach($this->user));
+
+        $this->user->forceFill([
+            'default_group_id' => $group->id,
+        ])->save();
 
         /** @var Application $application */
         $application = Application::factory()->commercialIndividual()->create([
@@ -252,6 +259,10 @@ describe(ValidatePrivacyAndCreditGuideController::class, function () {
             'postcode' => '5000',
             'phone' => '1300 000 000',
         ]), fn (Group $group) => $group->users()->attach($user));
+
+        $user->forceFill([
+            'default_group_id' => $group->id,
+        ])->save();
 
         /** @var Application $application */
         $application = Application::factory()->commercialPartnership()->create([
