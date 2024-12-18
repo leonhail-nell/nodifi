@@ -35,6 +35,7 @@ export * from './isValidAccountNumber';
 export * from './isValidAustralianMobileNumber';
 export * from './isValidAustralianPhoneNumber';
 export * from './isValidBSB';
+export * from './isValidFileType';
 export * from './isValidVIN';
 export * from './itemExistsDoesNotExist';
 export * from './parseLenders';

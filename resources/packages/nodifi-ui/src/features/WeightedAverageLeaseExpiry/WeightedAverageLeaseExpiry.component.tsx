@@ -10,7 +10,7 @@ import {
 import { NodifiIntegrations } from '@/constants';
 import { useEmbed, useWeightedAverageLeaseExpiryForm, useWeightedAverageLeaseExpiryFormExport } from '@/hooks';
 import { useMemo } from 'react';
-import { FormProvider } from 'react-hook-form';
+import { FormProvider, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 export const WeightedAverageLeaseExpiry = () => {
@@ -18,21 +18,26 @@ export const WeightedAverageLeaseExpiry = () => {
   const { isContext } = useEmbed();
   const navigate = useNavigate();
 
-  const { getValues, handleSubmit } = methods;
+  const { handleSubmit } = methods;
 
-  const { handleExport, isLoading } = useWeightedAverageLeaseExpiryFormExport(getValues, handleSubmit);
+  const name = useWatch({
+    control: methods.control,
+    name: 'input.name',
+  });
+
+  const { handleExport, isLoading } = useWeightedAverageLeaseExpiryFormExport(handleSubmit);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
         label: 'Export',
         variant: 'light',
-        disabled: getValues('input.name') === '',
+        disabled: name === '',
         onClick: handleExport,
         loading: isLoading,
       },
     ];
-  }, [getValues, handleExport, isLoading]);
+  }, [name, handleExport, isLoading]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

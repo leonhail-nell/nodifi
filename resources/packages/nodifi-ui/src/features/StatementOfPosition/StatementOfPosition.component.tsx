@@ -10,7 +10,7 @@ import {
 import { NodifiIntegrations } from '@/constants';
 import { useEmbed, useStatementOfPositionForm, useStatementOfPositionFormExport } from '@/hooks';
 import { useMemo } from 'react';
-import { FormProvider } from 'react-hook-form';
+import { FormProvider, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 export const StatementOfPosition = () => {
@@ -18,9 +18,14 @@ export const StatementOfPosition = () => {
   const { isContext } = useEmbed();
   const navigate = useNavigate();
 
-  const { getValues, handleSubmit } = methods;
+  const { handleSubmit } = methods;
 
-  const { handleExport, isLoading } = useStatementOfPositionFormExport(getValues, handleSubmit);
+  const name = useWatch({
+    control: methods.control,
+    name: 'input.name',
+  });
+
+  const { handleExport, isLoading } = useStatementOfPositionFormExport(handleSubmit);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -28,11 +33,11 @@ export const StatementOfPosition = () => {
         label: 'Export',
         variant: 'light',
         onClick: handleExport,
-        disabled: getValues('input.name') === '' || getValues('input.description') === '',
+        disabled: name === '',
         loading: isLoading,
       },
     ];
-  }, [handleExport, getValues, isLoading]);
+  }, [name, handleExport, isLoading]);
 
   return (
     <PageContainer size="lg">

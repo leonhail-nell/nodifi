@@ -8,16 +8,31 @@ import {
   PageTitleProps,
 } from '@/components';
 import { NodifiIntegrations } from '@/constants';
-import { useBusinessActivityStatementForm, useBusinessActivityStatementFormExport, useEmbed } from '@/hooks';
-import { useMemo } from 'react';
-import { FormProvider } from 'react-hook-form';
+import { useBASCalculatorExport, useBusinessActivityStatementForm, useEmbed } from '@/hooks';
+import { useCallback, useMemo } from 'react';
+import { FormProvider, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 export const BASCalculator = () => {
   const { methods, getValues } = useBusinessActivityStatementForm();
   const { isContext } = useEmbed();
   const navigate = useNavigate();
-  const { handleExport, isLoading } = useBusinessActivityStatementFormExport(getValues);
+  const { mutate: calculatorExport, isLoading } = useBASCalculatorExport();
+
+  const name = useWatch({
+    control: methods.control,
+    name: 'input.name',
+  });
+
+  const handleExport = useCallback(
+    () =>
+      calculatorExport({
+        name: getValues('input.name'),
+        description: getValues('input.description'),
+        fiscalQuarters: getValues('input.fiscalQuarters'),
+      }),
+    [getValues, calculatorExport]
+  );
 
   const pageTitleActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -25,11 +40,11 @@ export const BASCalculator = () => {
         label: 'Export',
         onClick: handleExport,
         variant: 'light',
-        disabled: getValues('input.name') === '',
+        disabled: name === '',
         loading: isLoading,
       },
     ];
-  }, [handleExport, getValues, isLoading]);
+  }, [name, handleExport, isLoading]);
 
   return (
     <PageContainer size={'lg'}>

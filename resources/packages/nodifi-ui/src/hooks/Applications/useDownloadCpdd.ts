@@ -1,7 +1,10 @@
+import { DateFormat } from '@/constants';
 import { useHttpClientContext } from '@/providers';
 import { ValidationErrorResponse } from '@/types';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+import { format } from 'date-fns';
+import { useDownload } from '../common';
 
 interface UseDownloadCpddRequest {
   application?: string;
@@ -12,12 +15,11 @@ interface UseDownloadCpddRequest {
 
 export const useDownloadCpdd = () => {
   const { client } = useHttpClientContext();
+  const { download } = useDownload();
 
   return useMutation<Blob, AxiosError<ValidationErrorResponse>, UseDownloadCpddRequest>({
     mutationKey: ['useDownloadCpdd'],
-    mutationFn: async (request: UseDownloadCpddRequest) => {
-      const { application, data } = request;
-
+    mutationFn: async ({ application, data }: UseDownloadCpddRequest) => {
       const response = await client.post<Blob>(`/applications/${application}/enablement/cpdd/generate-pdf`, data, {
         responseType: 'blob',
       });
@@ -25,9 +27,10 @@ export const useDownloadCpdd = () => {
       return response;
     },
     onSuccess: (data) => {
-      const url = window.URL.createObjectURL(data);
-
-      window.open(url, '_tab');
+      download({
+        data,
+        filename: `cpdd-${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`,
+      });
     },
   });
 };

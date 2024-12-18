@@ -57,22 +57,16 @@ export const FeasibilityTool = () => {
     useWeightedAverageLeaseExpiryForm();
 
   const { handleExport: statementOfPositionExport, isLoading: statementOfPositionLoading } =
-    useStatementOfPositionFormExport(statementOfPositionMethods.getValues, statementOfPositionMethods.handleSubmit);
+    useStatementOfPositionFormExport(statementOfPositionMethods.handleSubmit);
   const { handleExport: businessActivityStatementExport, isLoading: businessActivityStatementLoading } =
     useBusinessActivityStatementFormExport(getBusinessActivityStatementValues);
   const {
     handleExport: propertyDevelopmentFundingWorksheetExport,
     isLoading: propertyDevelopmentFundingWorksheetLoading,
-  } = usePropertyDevelopmentFundingWorksheetFormExport(
-    propertyDevelopmentFundingWorksheetMethods.getValues,
-    propertyDevelopmentFundingWorksheetMethods.handleSubmit
-  );
+  } = usePropertyDevelopmentFundingWorksheetFormExport(propertyDevelopmentFundingWorksheetMethods.handleSubmit);
 
   const { handleExport: weightedAverageLeaseExpiryExport, isLoading: weightedAverageLeaseExpiryLoading } =
-    useWeightedAverageLeaseExpiryFormExport(
-      weightedAverageLeaseExpiryMethods.getValues,
-      weightedAverageLeaseExpiryMethods.handleSubmit
-    );
+    useWeightedAverageLeaseExpiryFormExport(weightedAverageLeaseExpiryMethods.handleSubmit);
 
   const navigate = useNavigate();
 

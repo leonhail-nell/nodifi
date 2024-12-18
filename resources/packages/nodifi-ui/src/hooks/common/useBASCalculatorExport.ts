@@ -1,15 +1,19 @@
+import { DateFormat } from '@/constants';
+import { useDownload } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
 import { BusinessActivityStatementFormSchemaType } from '@/schemas';
 import { transformCurrencyToStringNumeric } from '@/utils';
 import { useMutation } from '@tanstack/react-query';
+import { format } from 'date-fns';
 
 export const useBASCalculatorExport = () => {
   const { client } = useHttpClientContext();
+  const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['generateBASPdf'],
     mutationFn: (formData: BusinessActivityStatementFormSchemaType) =>
-      client.post<string, BusinessActivityStatementFormSchemaType>(
+      client.post<Blob, BusinessActivityStatementFormSchemaType>(
         `calculators/business-activity-statement/download`,
         {
           selectedBusiness: formData?.selectedBusiness,
@@ -31,5 +35,11 @@ export const useBASCalculatorExport = () => {
           responseType: 'blob',
         }
       ),
+    onSuccess: (data, { name }) => {
+      download({
+        data,
+        filename: `business-activity-statement-${name}-${format(new Date(), DateFormat.YEAR_MONTH_DAY_SECOND)}`,
+      });
+    },
   });
 };

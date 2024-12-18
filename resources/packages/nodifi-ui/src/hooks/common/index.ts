@@ -20,7 +20,7 @@ export * from './useCurrentUser';
 export * from './useDebounce';
 export * from './useDefaultGroupUsers';
 export * from './useDocuments';
-export * from './useDownloadBlob';
+export * from './useDownload';
 export * from './useEmbed';
 export * from './useEquifaxProducts';
 export * from './useFeatureAccess';

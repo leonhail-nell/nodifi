@@ -14,7 +14,7 @@ import {
   usePropertyDevelopmentFundingWorksheetFormExport,
 } from '@/hooks';
 import { useMemo } from 'react';
-import { FormProvider } from 'react-hook-form';
+import { FormProvider, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 export const PropertyDevelopmentFundingWorksheet = () => {
@@ -24,23 +24,27 @@ export const PropertyDevelopmentFundingWorksheet = () => {
 
   const {
     formState: { errors },
-    getValues,
     handleSubmit,
   } = methods;
 
-  const { handleExport, isLoading } = usePropertyDevelopmentFundingWorksheetFormExport(getValues, handleSubmit);
+  const name = useWatch({
+    control: methods.control,
+    name: 'input.calculatorName',
+  });
+
+  const { handleExport, isLoading } = usePropertyDevelopmentFundingWorksheetFormExport(handleSubmit);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
         label: 'Export',
         variant: 'light',
-        disabled: Object.keys(errors).length > 0 || getValues('input.calculatorName') === '',
+        disabled: Object.keys(errors).length > 0 || name === '',
         onClick: handleExport,
         loading: isLoading,
       },
     ];
-  }, [errors, getValues, handleExport, isLoading]);
+  }, [errors, handleExport, isLoading, name]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
