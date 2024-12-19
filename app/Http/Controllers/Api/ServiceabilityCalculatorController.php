@@ -9,10 +9,8 @@ use App\Nodifi\Serviceability\Calculator\Afs;
 use App\Nodifi\Serviceability\Calculator\Ammf;
 use App\Nodifi\Serviceability\Calculator\Finance1;
 use App\Nodifi\Serviceability\Calculator\FirstMac;
-use App\Nodifi\Serviceability\Calculator\Gla;
 use App\Nodifi\Serviceability\Calculator\Latitude;
 use App\Nodifi\Serviceability\Calculator\Liberty;
-use App\Nodifi\Serviceability\Calculator\Macquarie;
 use App\Nodifi\Serviceability\Calculator\Money3;
 use App\Nodifi\Serviceability\Calculator\MoneyPlace;
 use App\Nodifi\Serviceability\Calculator\NowFinance;
@@ -32,10 +30,8 @@ class ServiceabilityCalculatorController
         Ammf::class,
         Finance1::class,
         FirstMac::class,
-        Gla::class,
         Latitude::class,
         Liberty::class,
-        Macquarie::class,
         Money3::class,
         MoneyPlace::class,
         NowFinance::class,
