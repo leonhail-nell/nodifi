@@ -25,6 +25,7 @@ use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Laravel\Nova\PennantTool\PennantTool;
 
 class User extends Resource
 {
@@ -167,6 +168,8 @@ class User extends Resource
                 ->readonly()
                 ->onlyOnDetail()
                 ->filterable(),
+
+            PennantTool::make()->canRun(fn (NovaRequest $request) => $request->user()?->hasRole('admin') ?? false),
         ];
     }
 

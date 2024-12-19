@@ -4,14 +4,6 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\Features\Application;
-use App\Features\ApplicationForms;
-use App\Features\Equifax;
-use App\Features\Integration;
-use App\Features\InternalUser;
-use App\Features\Quote;
-use App\Features\Scenario;
-use App\Features\TickNFlick;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -32,14 +24,14 @@ class UserFeatureData
     public static function fromUser(User $user): self
     {
         return new static(
-            applications: $user->features()->active(Application::class),
-            tickAndFlicks: $user->features()->active(TickNFlick::class),
-            quotes: $user->features()->active(Quote::class),
-            scenarios: $user->features()->active(Scenario::class),
-            applicationForms: $user->features()->active(ApplicationForms::class),
-            equifax: $user->features()->active(Equifax::class),
-            integrations: $user->features()->active(Integration::class),
-            internalUserFeatures: $user->features()->active(InternalUser::class),
+            applications: (bool) ($user->userSetting?->can_select_application),
+            tickAndFlicks: (bool) ($user->userSetting?->can_select_tnf),
+            quotes: (bool) ($user->userSetting?->can_select_quote),
+            scenarios: (bool) $user->userSetting?->can_select_scenario,
+            applicationForms: (bool) $user->userSetting?->can_use_application_forms,
+            equifax: (bool) $user->defaultGroup?->isEquifaxEnabled() === true,
+            integrations: (bool) $user->userSetting?->can_select_integrations,
+            internalUserFeatures: (bool) $user->isInternal()
         );
     }
 }

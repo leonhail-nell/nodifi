@@ -8,6 +8,11 @@ use App\User;
 
 class InternalUser
 {
+    public function before(User $user): bool
+    {
+        return $this->resolve($user);
+    }
+
     public function resolve(User $user): mixed
     {
         return $user->isInternal();
