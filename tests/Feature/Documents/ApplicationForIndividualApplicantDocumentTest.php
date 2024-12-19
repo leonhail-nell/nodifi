@@ -23,7 +23,7 @@ it('rejects applications that are not an individual applicant type', function ()
         exceptionMessage: 'Cannot generate an individual application pdf from application `1234` as it has a `businesses` applicant type.'
     )
     ->skip(
-        conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
 
@@ -38,7 +38,7 @@ it('generates a pdf with an individual applicant type', function () {
 })
     ->throwsNoExceptions()
     ->skip(
-        conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
 
@@ -59,6 +59,6 @@ it('generates a pdf with an empty application', function () {
 })
     ->throwsNoExceptions()
     ->skip(
-        conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );

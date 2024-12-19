@@ -66,14 +66,14 @@ describe(CompleteCreditPaperController::class, function () {
             $this->creditPaper->id,
         ));
     })->skip(
-        conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
 
     it('truncates the path name so pdfs with large application names can still be saved', function () {
         Storage::fake();
 
-        $this->mockPdfGeneratorWithNoContent(PdfGenerator::LaravelPdf);
+        $this->mockPdfGeneratorWithNoContent(PdfGenerator::Gotenberg);
 
         // A large business name
         $this->application->primaryBusiness()->business_legal_name =
@@ -101,7 +101,7 @@ describe(CompleteCreditPaperController::class, function () {
             $this->creditPaper->id,
         ));
     })->skip(
-        conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
 

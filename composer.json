@@ -43,6 +43,7 @@
     "flat3/lodata": "5.32.3",
     "glhd/bits": "^0.1.1",
     "google/apiclient": "^2.17.0",
+    "gotenberg/gotenberg-php": "^2.10",
     "guzzlehttp/guzzle": "^7.9.1",
     "inertiajs/inertia-laravel": "^0.6.11",
     "kaiserkiwi/nova-queue-management": "^1.2",
@@ -126,7 +127,8 @@
     "preferred-install": "dist",
     "sort-packages": true,
     "allow-plugins": {
-      "pestphp/pest-plugin": true
+      "pestphp/pest-plugin": true,
+      "php-http/discovery": true
     }
   },
   "extra": {

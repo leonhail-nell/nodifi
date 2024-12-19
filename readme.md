@@ -114,3 +114,17 @@ Your can use workspaces to install new dependencies to each frontend project and
 3. You can run specific tests for your feature passing standard PHPUnit arguments
    `composer test tests\Feature\MyTest.php`
 
+## External Services (Docker)
+
+We use some external services for certain functionality, for example PDF generation is performed via Gotenberg.
+
+To assist with development a docker compose file has been provided.
+Some external services require additional configuration
+which can be passed as environment variables when start up the docker compose stack.
+
+For example:
+
+```bash
+LOCAL_NODIFI_DOMAIN=app.nodifi-data.test docker compose up
+```
+

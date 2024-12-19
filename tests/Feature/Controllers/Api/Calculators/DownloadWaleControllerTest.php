@@ -33,7 +33,7 @@ it('returns a download response', function () {
         ->assertOk()
         ->assertDownload();
 })->skip(
-    conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
+    conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
     message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
 );
 
@@ -56,6 +56,6 @@ it('handles null input data', function () {
         ->assertOk()
         ->assertDownload();
 })->skip(
-    conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
+    conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
     message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
 );

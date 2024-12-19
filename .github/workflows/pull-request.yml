@@ -156,6 +156,11 @@ jobs:
         run: |
           php artisan openapi:generate
   phpunit:
+    services:
+      gotenberg:
+        image: gotenberg/gotenberg:8
+        ports:
+          - 3000:3000
     strategy:
       fail-fast: false
       matrix:
@@ -271,6 +276,9 @@ jobs:
           ABR_API_BASE_URL: ${{secrets.ABR_API_BASE_URL}}
           ABR_API_AUTH_GUID: ${{secrets.ABR_API_AUTH_GUID}}
           GOOGLE_MAPS_API_KEY: ${{secrets.GOOGLE_MAPS_API_KEY}}
+          SKIP_PDF_GENERATION: false
+          GOTENBERG_URL: http://localhost:3000
+          FEATURE_GOTENBERG_ENABLED: true
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y

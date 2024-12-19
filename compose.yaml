@@ -1,0 +1,24 @@
+networks:
+  laravel:
+
+services:
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    command:
+      - gotenberg
+      - --api-trace-header=x-datadog-trace-id
+      - --chromium-ignore-certificate-errors
+      - --chromium-disable-web-security
+      - --libreoffice-disable-routes
+      - --pdfengines-disable-routes
+      - --webhook-disable
+      - --prometheus-disable-collect
+      - --prometheus-disable-route-logging
+      - --log-format=json
+      - --gotenberg-graceful-shutdown-duration=10s
+    ports:
+      - "3000:3000"
+    networks:
+      - laravel
+    extra_hosts:
+      - ${LOCAL_NODIFI_DOMAIN:?"Provide your local Nodifi domain e.g. app.nodifi-data.test"}:host-gateway

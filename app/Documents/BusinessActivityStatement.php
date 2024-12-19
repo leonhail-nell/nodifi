@@ -37,6 +37,8 @@ class BusinessActivityStatement implements CanGeneratePdf, Document
 
     public function pdfGenerator(): PdfGenerator
     {
-        return PdfGenerator::LaravelPdf;
+        return config('features.gotenberg.enabled')
+            ? PdfGenerator::Gotenberg
+            : PdfGenerator::LaravelPdf;
     }
 }
