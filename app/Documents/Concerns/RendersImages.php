@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Documents\Concerns;
+
+use App\Models\Application\Application;
+use App\Models\Application\Group;
+use Illuminate\Support\Facades\Storage;
+
+trait RendersImages
+{
+    protected function applicationLogoUrl(?Application $application): string
+    {
+        return $this->groupLogoUrl($application?->group);
+    }
+
+    protected function groupLogoUrl(?Group $group): string
+    {
+        $uri = $group
+            ?->settings
+            ?->theme
+            ?->logoPath;
+
+        return filled($uri)
+            ? Storage::url($uri)
+            : '';
+    }
+}

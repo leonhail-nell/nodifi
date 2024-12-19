@@ -24,6 +24,7 @@ export * from './useGetServicingDetails';
 export * from './usePrintApplication';
 export * from './usePrintBusinessApplication';
 export * from './usePrintBusinessApplicationConfig';
+export * from './usePrintIndividualApplication';
 export * from './useReadOnlyRoleTree';
 export * from './useSendBid';
 export * from './useSendFactFind';

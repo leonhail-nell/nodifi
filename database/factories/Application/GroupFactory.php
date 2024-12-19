@@ -119,12 +119,12 @@ class GroupFactory extends Factory
         ]);
     }
 
-    public function withThemeLogo(): self
+    public function withThemeLogo(string $path = ''): self
     {
         return $this->state(fn () => [
             'settings' => GroupSettingsData::fromArray([
                 'theme' => [
-                    'logoPath' => fake()->imageUrl(),
+                    'logoPath' => $path ?: fake()->imageUrl(),
                 ],
             ]),
         ]);

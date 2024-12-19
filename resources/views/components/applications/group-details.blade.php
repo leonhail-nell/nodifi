@@ -17,7 +17,7 @@
     </div>
 
     <div class="col-6">
-        @if (filled($brokerName) || filled($brokerPhone) || $filled($brokerEmail))
+        @if (filled($brokerName) || filled($brokerPhone) || filled($brokerEmail))
             <div class="strong">Broker</div>
 
             @if (filled($brokerName))

@@ -64,7 +64,9 @@
     @endif
 
     @if ($showAssetsAndLiabilities)
-        <div class="mt-4">
+        <div class="mt-4 avoid-break">
+            <h3 class="mt-0 mb-3">Assets &amp; Liabilities</h3>
+
             <x-applications.assets-and-liabilities :assets="$assets" :liabilities="$liabilities" />
         </div>
     @endif

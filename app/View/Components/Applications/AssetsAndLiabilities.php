@@ -17,6 +17,7 @@ class AssetsAndLiabilities extends Component
     public function __construct(
         private Collection $assets,
         private Collection $liabilities,
+        private bool $displayOwners = false,
     ) {}
 
     public function render(): View|Closure|string
@@ -33,6 +34,8 @@ class AssetsAndLiabilities extends Component
         $assetsAndLiabilities = $assets->concat($liabilities);
 
         return view('components.applications.assets-and-liabilities', [
+            'displayOwners' => $this->displayOwners,
+
             'assets' => $this->assets,
             'liabilities' => $this->liabilities
                 ->filter(fn ($liability) => $liability->assets->isEmpty())

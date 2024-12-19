@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Documents\DataTransferObjects\ApplicationForBusiness;
 
 use App\Enablement\Http\Requests\PrintApplicationForBusinessRequest;
+use App\Models\Application\Application;
+use App\Nodifi\Support\PartTree\PartTree;
 use Illuminate\Support\Collection;
 
 final readonly class ConfigData
@@ -42,6 +44,29 @@ final readonly class ConfigData
                 income: $person['income'] ?? true,
                 assetsAndLiabilities: $person['assetsAndLiabilities'] ?? true,
                 expenses: $person['expenses'] ?? true,
+            )),
+        );
+    }
+
+    public static function defaults(Application $application): static
+    {
+        $tree = PartTree::make($application);
+
+        $structures = collect()
+            ->pushWhen(filled($primary = $tree->primaryStructure()), $primary)
+            ->push(...$tree->specialPurposeVehicles());
+
+        return new self(
+            applicationSummary: true,
+            securities: true,
+            structures: $structures->map(fn ($structure) => new StructureConfigData(
+                id: $structure->id,
+            )),
+            businesses: $tree->businesses()->map(fn ($business) => new BusinessConfigData(
+                id: $business->id,
+            )),
+            people: $tree->people()->map(fn ($person) => new PersonConfigData(
+                id: $person->id,
             )),
         );
     }

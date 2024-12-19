@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use App\Documents\ApplicationForBusinessApplicantDocument;
+use App\Documents\DataTransferObjects\ApplicationForBusiness\ConfigData;
 use App\Documents\Documents;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Tests\TenantedTestCase;
 
@@ -16,7 +18,7 @@ it('rejects applications that are not a business applciant type', function () {
         'guid' => '1234',
     ]);
 
-    new ApplicationForBusinessApplicantDocument($application);
+    new ApplicationForBusinessApplicantDocument($application, ConfigData::defaults($application));
 })
     ->throws(
         exception: RuntimeException::class,
@@ -33,7 +35,7 @@ it('generates a pdf with a business applicant type', function () {
     $application = Application::factory()->commercialEntity()->create();
 
     app(Documents::class)
-        ->generatePdf(new ApplicationForBusinessApplicantDocument($application))
+        ->generatePdf(new ApplicationForBusinessApplicantDocument($application, ConfigData::defaults($application)))
         ->save('test.pdf');
 })
     ->throwsNoExceptions()
@@ -48,13 +50,15 @@ it('generates a pdf with an empty application', function () {
     $application = Application::factory()->withLoan()->create();
 
     AddApplicationPart::make($application)
-        ->add(Business::factory()->create())
+        ->add(Business::factory()->create([
+            'kind_id' => Kinds\Business::company()->value,
+        ]))
         ->toLoan()
         ->asPrimaryApplicant()
         ->save();
 
     app(Documents::class)
-        ->generatePdf(new ApplicationForBusinessApplicantDocument($application))
+        ->generatePdf(new ApplicationForBusinessApplicantDocument($application, ConfigData::defaults($application)))
         ->save('test.pdf');
 })
     ->throwsNoExceptions()

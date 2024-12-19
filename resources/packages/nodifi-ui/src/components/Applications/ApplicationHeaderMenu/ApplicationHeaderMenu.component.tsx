@@ -1,5 +1,11 @@
 import { Modal } from '@/constants';
-import { useApplication, useFeatureAccess, useModal, usePrintApplication } from '@/hooks';
+import {
+  useApplication,
+  useFeatureAccess,
+  useModal,
+  usePrintApplication,
+  usePrintIndividualApplication,
+} from '@/hooks';
 import { EnablementEnumsComplianceDocumentType, NodifiEnumApplicantType } from '@/types/enums';
 import { BugReportOutlined, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
 import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem } from '@mui/material';
@@ -21,6 +27,8 @@ export const ApplicationHeaderMenu = ({
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
   const { mutateAsync: printApplication, isLoading: isGeneratingPdf } = usePrintApplication(application);
+  const { mutateAsync: printIndividualApplication, isLoading: isPrintingIndividualPdf } =
+    usePrintIndividualApplication(application);
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openFactFind] = useModal(Modal.SendFactFindDialog);
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
@@ -34,10 +42,20 @@ export const ApplicationHeaderMenu = ({
 
   const handleNewPrintApplication = useCallback(
     async (e: MouseEvent<HTMLElement>) => {
-      openConfigurePrintApplicationPdfForBusinessApplicantDialog();
+      if (applicationData?.applicantType === NodifiEnumApplicantType.Business) {
+        openConfigurePrintApplicationPdfForBusinessApplicantDialog();
+      } else {
+        const { uri } = await printIndividualApplication();
+        window.open(uri, '_blank');
+      }
       handleClose(e);
     },
-    [handleClose, openConfigurePrintApplicationPdfForBusinessApplicantDialog]
+    [
+      applicationData,
+      handleClose,
+      openConfigurePrintApplicationPdfForBusinessApplicantDialog,
+      printIndividualApplication,
+    ]
   );
 
   const handlePrintApplication = useCallback(
@@ -141,23 +159,18 @@ export const ApplicationHeaderMenu = ({
               <ListItemText>Send BID Document</ListItemText>
             </MenuItem>
           )}
-        <MenuItem
-          onClick={handlePrintApplication}
-          divider={applicationData?.applicantType !== NodifiEnumApplicantType.Business}
-        >
+        <MenuItem onClick={handlePrintApplication} disabled={isGeneratingPdf}>
           <ListItemIcon>
-            {isGeneratingPdf ? <CircularProgress size={20} sx={{ ml: 0.2 }} /> : <PrintOutlined />}
+            {isGeneratingPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />}
           </ListItemIcon>
           <ListItemText>Print Application</ListItemText>
         </MenuItem>
-        {applicationData?.applicantType === NodifiEnumApplicantType.Business && (
-          <MenuItem onClick={handleNewPrintApplication} divider>
-            <ListItemIcon>
-              {isGeneratingPdf ? <CircularProgress size={20} sx={{ ml: 0.2 }} /> : <PrintOutlined />}
-            </ListItemIcon>
-            <ListItemText>Print Application - New</ListItemText>
-          </MenuItem>
-        )}
+        <MenuItem onClick={handleNewPrintApplication} divider disabled={isPrintingIndividualPdf}>
+          <ListItemIcon>
+            {isPrintingIndividualPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />}
+          </ListItemIcon>
+          <ListItemText>Print Application - New</ListItemText>
+        </MenuItem>
         <MenuItem onClick={handleChangeApplicationType}>
           <ListItemIcon>
             <SwapHoriz />

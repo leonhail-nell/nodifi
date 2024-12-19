@@ -52,39 +52,31 @@
 
         @foreach ($businesses as $business)
             @if (filled($businessConfig = $config->businesses->firstWhere('id', $business->id)))
-                <x-applications.business-details
-                    :business="$business"
-                    :show-income="$businessConfig->income"
-                    :show-assets-and-liabilities="$businessConfig->assetsAndLiabilities"
-                />
+                <div class="new-page">
+                    <x-applications.business-details
+                        :business="$business"
+                        :show-income="$businessConfig->income"
+                        :show-assets-and-liabilities="$businessConfig->assetsAndLiabilities"
+                    />
+                </div>
             @endif
         @endforeach
 
-        @if ($config->businesses->isNotEmpty())
-            <div class="page-break"></div>
-        @endif
-
         @foreach ($people as $person)
             @if (filled($personConfig = $config->people->firstWhere('id', $person->id)))
-                <div class="mb-4">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="section-header mb-0">
-                                <p>Details</p>
-                                <h1>{{ $person->display_name ?: '-' }}</h1>
-                            </div>
-                        </div>
-                    </div>
-
-                    <x-applications.person-details
-                        :person="$person"
-                        :credit-information="$personConfig->creditDetails"
-                        :address-history="$personConfig->addressHistory"
-                        :assets-and-liabilities="$personConfig->assetsAndLiabilities"
-                        :incomes="$personConfig->income"
-                        :general-expenses="$personConfig->expenses"
-                    />
+                <div class="section-header mb-0 new-page">
+                    <p>Details</p>
+                    <h1>{{ $person->display_name ?: '-' }}</h1>
                 </div>
+
+                <x-applications.person-details
+                    :person="$person"
+                    :credit-information="$personConfig->creditDetails"
+                    :address-history="$personConfig->addressHistory"
+                    :assets-and-liabilities="$personConfig->assetsAndLiabilities"
+                    :incomes="$personConfig->income"
+                    :general-expenses="$personConfig->expenses"
+                />
             @endif
         @endforeach
     </body>

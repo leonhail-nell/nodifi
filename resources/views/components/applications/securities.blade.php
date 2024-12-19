@@ -22,23 +22,32 @@
                         <td class="text-right">{{ \App\Nodifi\Money\Money::make($purchase->required_loan_amount)->toDollars() }}</td>
                     </tr>
                 @endforeach
-                <tr class="strong">
-                    <td>Total</td>
-                    <td class="text-right">{{ $totalPurchasePrice }}</td>
-                    <td class="text-right">{{ $totalLoanAmount }}</td>
-                </tr>
+
+                @if ($hasPurchases)
+                    <tr class="strong">
+                        <td>Total</td>
+                        <td class="text-right">{{ $totalPurchasePrice }}</td>
+                        <td class="text-right">{{ $totalLoanAmount }}</td>
+                    </tr>
+                @else
+                    <tr>
+                        <td colspan="3" class="text-center">No Securities Added.</td>
+                    </tr>
+                @endif
             </tbody>
         </table>
     </div>
 </div>
 
-<div class="mt-4"></div>
+@if ($hasPurchases)
+    <div class="mt-4"></div>
 
-<div class="row">
-    <div class="col-12">
-        @foreach($purchases as $i => $purchase)
-            <x-applications.security :identifier="'S'.($i+1).'.'" :purchase="$purchase" />
-        @endforeach
+    <div class="row">
+        <div class="col-12">
+            @foreach($purchases as $i => $purchase)
+                <x-applications.security :identifier="'S'.($i+1).'.'" :purchase="$purchase" />
+            @endforeach
+        </div>
     </div>
-</div>
+@endif
 <!-- END securities -->

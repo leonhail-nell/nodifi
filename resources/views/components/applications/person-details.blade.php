@@ -270,6 +270,12 @@
                                 </td>
                             </tr>
                         @endforeach
+
+                        @if (count($addresses) === 0)
+                            <tr>
+                                <td colspan="3" class="text-center">No Address History Added.</td>
+                            </tr>
+                        @endif
                     </tbody>
                 </table>
             </div>
@@ -283,13 +289,17 @@
     @endif
 
     @if ($assetsAndLiabilities)
-        <div class="mt-4">
+        <div class="mt-4 avoid-break">
+            <h3 class="mt-0 mb-3">Assets &amp; Liabilities</h3>
+
             <x-applications.assets-and-liabilities :assets="$person->assets" :liabilities="$person->liabilities" />
         </div>
     @endif
 
     @if ($generalExpenses)
-        <div class="mt-4">
+        <div class="mt-4 avoid-break">
+            <h3 class="mt-0 mb-3">General Household Expenses</h3>
+
             <x-applications.expenses :person="$person" />
         </div>
     @endif

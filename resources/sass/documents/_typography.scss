@@ -82,10 +82,17 @@ a {
     text-align: right !important;
 }
 
+.text-center {
+    text-align: center !important;
+}
+
 // Section Header
 .section-header {
     margin-bottom: 24px;
-    page-break-before: always; //Trigger a page break
+
+    &:not(.no-page-break) {
+        page-break-before: always; //Trigger a page break
+    }
 
     p {
         font-size: 14px;
