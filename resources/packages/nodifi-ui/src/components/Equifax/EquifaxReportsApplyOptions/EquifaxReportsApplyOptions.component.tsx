@@ -8,7 +8,7 @@ import {
   EquifaxEnumsInterfaceScoreCard,
 } from '@/types/enums';
 import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -19,7 +19,7 @@ export type EquifaxReportsApplyOptions = {
 };
 
 export interface EquifaxReportsApplyOptionsProps {
-  breakPoints?: LayoutGridProps;
+  breakPoints?: LayoutGridProps['breakPoints'];
 }
 
 export const EquifaxReportsApplyOptions = ({

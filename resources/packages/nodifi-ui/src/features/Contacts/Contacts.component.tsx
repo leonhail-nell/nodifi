@@ -35,33 +35,33 @@ export const Contacts = ({ teams, referralHubPhoneNumber }: ContactsDataProps): 
       <PageContent spacing={4}>
         <LayoutGrid container columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 3 }}>
           <Box>
-            <Typography color={(theme) => theme.palette.text.secondary}> Referral Hub Support </Typography>
+            <Typography sx={{ color: (theme) => theme.palette.text.secondary }}> Referral Hub Support </Typography>
             <Link to={`tel:${referralHubPhoneNumber}`}>
-              <Typography color={(theme) => theme.palette.text.primary} fontWeight={500}>
+              <Typography sx={{ color: (theme) => theme.palette.text.primary }} fontWeight={500}>
                 {referralHubPhoneNumber}
               </Typography>
             </Link>
           </Box>
           <Box>
-            <Typography color={(theme) => theme.palette.text.secondary}> Scenarios and Training </Typography>
+            <Typography sx={{ color: (theme) => theme.palette.text.secondary }}> Scenarios and Training </Typography>
             <Link to={'tel:1300 769 417'}>
-              <Typography color={(theme) => theme.palette.text.primary} fontWeight={500}>
+              <Typography sx={{ color: (theme) => theme.palette.text.primary }} fontWeight={500}>
                 1300 769 417
               </Typography>
             </Link>
           </Box>
           <Box>
-            <Typography color={(theme) => theme.palette.text.secondary}> Security </Typography>
+            <Typography sx={{ color: (theme) => theme.palette.text.secondary }}> Security </Typography>
             <Link to={'/report-incident'} target="blank">
-              <Typography fontWeight={500} color={(theme) => theme.palette.info.main}>
+              <Typography fontWeight={500} sx={{ color: (theme) => theme.palette.info.main }}>
                 Report a concern <OpenInNew fontSize="inherit" />
               </Typography>
             </Link>
           </Box>
           <Box>
-            <Typography color={(theme) => theme.palette.text.secondary}> Data Request </Typography>
+            <Typography sx={{ color: (theme) => theme.palette.text.secondary }}> Data Request </Typography>
             <Link to={'/data-request'} target="blank">
-              <Typography fontWeight={500} color={(theme) => theme.palette.info.main}>
+              <Typography fontWeight={500} sx={{ color: (theme) => theme.palette.info.main }}>
                 Request your data
                 <OpenInNew fontSize="inherit" />
               </Typography>

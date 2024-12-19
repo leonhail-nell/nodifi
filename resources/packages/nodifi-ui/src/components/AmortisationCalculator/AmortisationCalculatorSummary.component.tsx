@@ -4,7 +4,7 @@ import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { itemExists } from '@/utils';
 import { CreateOutlined } from '@mui/icons-material';
 import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 import { Control } from 'react-hook-form';
 
 type AmortisationCalculatorSummaryProps = {
@@ -90,7 +90,7 @@ export const AmortisationCalculatorSummary = ({
               ],
               type
             ) && (
-              <Grid xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <KeyValue keyText={'Effective Rate'} valueText={effectiveRate} />
               </Grid>
             )}
@@ -99,7 +99,7 @@ export const AmortisationCalculatorSummary = ({
               [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
               type
             ) && (
-              <Grid xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <KeyValue keyText={'Amount Financed Ex Brokerage'} valueText={amountFinancedExBrokerage} />
               </Grid>
             )}
@@ -108,13 +108,13 @@ export const AmortisationCalculatorSummary = ({
               [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
               type
             ) && (
-              <Grid xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <KeyValue keyText={'Amount Financed Inc Brokerage'} valueText={amountFinancedIncBrokerage} />
               </Grid>
             )}
 
             {itemExists([AmortisationCalculatorType.ConsumerLoan, AmortisationCalculatorType.PersonalLoan], type) && (
-              <Grid xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <KeyValue keyText={'Total Amount Financed'} valueText={totalAmountFinanced} />
               </Grid>
             )}
@@ -129,7 +129,7 @@ export const AmortisationCalculatorSummary = ({
               ],
               type
             ) && (
-              <Grid xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
                   <KeyValue keyText={'Regular Repayment'} valueText={regularRepayment} />
 
@@ -152,7 +152,7 @@ export const AmortisationCalculatorSummary = ({
               ],
               type
             ) && (
-              <Grid xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <KeyValue keyText={'Total Repayments'} valueText={totalRepayments} />
               </Grid>
             )}
@@ -161,7 +161,7 @@ export const AmortisationCalculatorSummary = ({
               [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
               type
             ) && (
-              <Grid xs={4}>
+              <Grid size={{ xs: 4 }}>
                 <KeyValue keyText={'Total Interest Payable'} valueText={totalInterestPayable} />
               </Grid>
             )}

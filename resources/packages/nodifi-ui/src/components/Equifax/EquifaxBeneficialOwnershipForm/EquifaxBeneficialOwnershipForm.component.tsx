@@ -4,7 +4,7 @@ import { Stack, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
 export interface EquifaxBeneficialOwnershipFormProps {
-  breakPoints?: LayoutGridProps;
+  breakPoints?: LayoutGridProps['breakPoints'];
 }
 
 export const EquifaxBeneficialOwnershipForm = ({

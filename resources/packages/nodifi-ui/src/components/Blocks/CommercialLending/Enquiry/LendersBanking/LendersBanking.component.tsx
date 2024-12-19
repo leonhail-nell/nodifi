@@ -65,7 +65,7 @@ export const LendersBanking = () => {
       <Typography variant={'h6'}>Lenders and Banking</Typography>
 
       <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, md: 6 }}>
-        <LayoutGridItem xs={12} md={8}>
+        <LayoutGridItem breakPoints={{ xs: 12, md: 8 }}>
           <FieldWrapper
             data-testid={'lenders-primary-bank'}
             fieldId={'primaryBank'}
@@ -99,7 +99,7 @@ export const LendersBanking = () => {
           />
         </LayoutGridItem>
 
-        <LayoutGridItem xs={12} md={4}>
+        <LayoutGridItem breakPoints={{ xs: 12, md: 4 }}>
           <FieldWrapper
             fieldId={'yearsWithPrimaryBank'}
             label={'Tenure with Primary Bank'}
@@ -119,7 +119,7 @@ export const LendersBanking = () => {
           />
         </LayoutGridItem>
 
-        <LayoutGridItem xs={12}>
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
             data-testid={'lenders-other-lenders-multi'}
             fieldId={'otherLenders'}

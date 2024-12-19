@@ -130,7 +130,7 @@ export const NavigationSidebar = () => {
       })}
     >
       <Stack>
-        <Typography variant="h6" color={(theme) => theme.palette.text.secondary}>
+        <Typography variant="h6" sx={{ color: (theme) => theme.palette.text.secondary }}>
           {ApplicationCategory(application.applicantType, application?.applicationType)}
         </Typography>
 

@@ -51,7 +51,7 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
           })}
           breakPoints={{ xs: 12, md: 6 }}
         >
-          <LayoutGridItem xs={12}>
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
             <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
               <Typography data-testid={'primary-borrower-business-name'} variant={'body2'}>
                 {activeBorrower.name}
@@ -70,21 +70,21 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
             </Stack>
           </LayoutGridItem>
 
-          <LayoutGridItem xs={12} sm={6} md={3}>
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
             <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType?.name} />
           </LayoutGridItem>
 
-          <LayoutGridItem xs={6} sm={3}>
+          <LayoutGridItem breakPoints={{ xs: 6, md: 3 }}>
             <KeyValue keyText={'ABN'} valueText={formatAbn(activeBorrower.abn)} />
           </LayoutGridItem>
 
-          <LayoutGridItem xs={6} sm={3}>
+          <LayoutGridItem breakPoints={{ xs: 6, md: 3 }}>
             {activeBorrower.entityType?.id === NodifiEnumKindsBusiness.Company && (
               <KeyValue keyText={'ACN'} valueText={formatAcn(activeBorrower.acn)} />
             )}
           </LayoutGridItem>
 
-          <LayoutGridItem xs={12} md={3}>
+          <LayoutGridItem breakPoints={{ xs: 12, md: 3 }}>
             <KeyValue keyText={'Industry'} valueText={activeBorrower.industry} />
           </LayoutGridItem>
 
@@ -92,7 +92,7 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
 
           <KeyValue keyText={'Website'} valueText={activeBorrower.website} />
 
-          <LayoutGridItem xs={12}>
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
             <KeyValue keyText={'Primary Business Location'} valueText={activeBorrower.address?.fullAddress} />
           </LayoutGridItem>
         </LayoutGrid>

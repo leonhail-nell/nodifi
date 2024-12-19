@@ -31,7 +31,7 @@ export const SendDocumentsIndividualDetails = ({
           <Stack direction={'row'} spacing={1} alignItems={'start'} justifyContent={'start'}>
             {individual.privacyStatementStatus && (
               <Stack display={'block'} width={'24%'}>
-                <Typography color={(theme) => theme.palette.text.secondary} noWrap>
+                <Typography sx={{ color: (theme) => theme.palette.text.secondary }} noWrap>
                   Privacy Statement
                 </Typography>
                 <Chip
@@ -44,7 +44,7 @@ export const SendDocumentsIndividualDetails = ({
 
             {individual.factFindStatus && (
               <Stack display={'block'} width={'15%'}>
-                <Typography color={(theme) => theme.palette.text.secondary} noWrap>
+                <Typography sx={{ color: (theme) => theme.palette.text.secondary }} noWrap>
                   Fact Find
                 </Typography>
                 <Chip

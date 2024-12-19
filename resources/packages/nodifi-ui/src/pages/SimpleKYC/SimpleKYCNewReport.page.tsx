@@ -173,7 +173,7 @@ export const SimpleKYCNewReport = () => {
           <Stack direction="row" spacing={2} alignItems={'center'} justifyContent="space-between">
             <Stack direction="column" spacing={2}>
               <Typography variant="h2">New Simple KYC Report</Typography>
-              <Typography variant="h3" color={(theme) => theme.palette.text.disabled}>
+              <Typography variant="h3" sx={{ color: (theme) => theme.palette.text.disabled }}>
                 {currentStep == 0 ? 'Find and Select ABN' : 'Review and Generate'}
               </Typography>
             </Stack>
@@ -299,7 +299,7 @@ export const SimpleKYCNewReport = () => {
                       <Grid container columnSpacing={8} paddingTop={2}>
                         <Grid item xs={12} sm={12} md={6}>
                           <Stack direction="column" marginBottom={2}>
-                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                            <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                               Entity Name
                             </Typography>
                             <Typography variant="body1" fontWeight={700}>
@@ -307,7 +307,7 @@ export const SimpleKYCNewReport = () => {
                             </Typography>
                           </Stack>
                           <Stack direction="column" marginBottom={2}>
-                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                            <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                               ABN
                             </Typography>
                             <Typography variant="body1" fontWeight={700}>
@@ -315,7 +315,7 @@ export const SimpleKYCNewReport = () => {
                             </Typography>
                           </Stack>
                           <Stack direction="column" marginBottom={2}>
-                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                            <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                               ABN Status
                             </Typography>
                             <Typography variant="body1" fontWeight={700}>
@@ -323,7 +323,7 @@ export const SimpleKYCNewReport = () => {
                             </Typography>
                           </Stack>
                           <Stack direction="column" marginBottom={2}>
-                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                            <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                               Main Business Location
                             </Typography>
                             <Typography variant="body1" fontWeight={700}>
@@ -333,7 +333,7 @@ export const SimpleKYCNewReport = () => {
                         </Grid>
                         <Grid item xs={12} sm={12} md={6}>
                           <Stack direction="column" marginBottom={2}>
-                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                            <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                               Entity Type
                             </Typography>
                             <Typography variant="body1" fontWeight={700}>
@@ -341,7 +341,7 @@ export const SimpleKYCNewReport = () => {
                             </Typography>
                           </Stack>
                           <Stack direction="column" marginBottom={2}>
-                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                            <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                               ACN
                             </Typography>
                             <Typography variant="body1" fontWeight={700}>
@@ -349,7 +349,7 @@ export const SimpleKYCNewReport = () => {
                             </Typography>
                           </Stack>
                           <Stack direction="column" marginBottom={2}>
-                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                            <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                               {'Goods and Services Tax (GST)'}
                             </Typography>
                             <Typography variant="body1" fontWeight={700}>
@@ -362,7 +362,7 @@ export const SimpleKYCNewReport = () => {
 
                     <TabPanel value="2" sx={{ padding: 0 }}>
                       <Stack direction="column" paddingTop={2}>
-                        <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                        <Typography variant="body1" sx={{ color: (theme) => theme.palette.text.disabled }}>
                           No data available
                         </Typography>
                       </Stack>

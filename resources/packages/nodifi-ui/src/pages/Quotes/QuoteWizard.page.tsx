@@ -271,7 +271,7 @@ export const QuoteWizardPage = () => {
                 <PageTitle title="Quote Estimate" />
 
                 <Stack direction="row" justifyContent="space-between" alignItems="center">
-                  <Typography variant={'h3'} color={(theme) => theme.palette.text.secondary}>
+                  <Typography variant={'h3'} sx={{ color: (theme) => theme.palette.text.secondary }}>
                     {stepper.current.name}
                   </Typography>
                   <Box width={220}>

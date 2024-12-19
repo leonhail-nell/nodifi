@@ -14,7 +14,7 @@ const ADDRESS_FIELD_DEFAULT = 'address';
 
 export interface EquifaxAddressFielddProps extends FieldWrapperProps {
   name?: string;
-  breakPoints?: LayoutGridProps;
+  breakPoints?: LayoutGridProps['breakPoints'];
 }
 
 export const EquifaxAddressField = ({

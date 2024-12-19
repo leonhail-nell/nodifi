@@ -4,7 +4,7 @@ import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { EnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Box, Stack, ToggleButton } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 
 type AmortisationCalculatorBrokerageProps = {
@@ -20,7 +20,7 @@ export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: Amor
   return (
     <Box width={'100%'}>
       <Grid container columnSpacing={2}>
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'brokerageMethod'}
             label={'Brokerage Method'}
@@ -33,7 +33,7 @@ export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: Amor
           />
         </Grid>
 
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'netBrokerage'}
             label={'Net Brokerage'}
@@ -65,7 +65,7 @@ export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: Amor
         </Grid>
 
         {itemExists([AmortisationCalculatorType.ChattelMortgageSSA], type) && (
-          <Grid xs={4}>
+          <Grid size={{ xs: 4 }}>
             <FieldWrapper
               fieldId={'itcApplies'}
               label={'ITC Applies'}

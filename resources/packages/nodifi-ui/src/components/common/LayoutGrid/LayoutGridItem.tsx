@@ -1,9 +1,9 @@
 import { LayoutGridProps } from '@/components';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 
 export const LayoutGridItem = ({ children, breakPoints, ...rest }: LayoutGridProps) => {
   return (
-    <Grid {...breakPoints} {...rest}>
+    <Grid size={breakPoints} {...rest}>
       {children}
     </Grid>
   );

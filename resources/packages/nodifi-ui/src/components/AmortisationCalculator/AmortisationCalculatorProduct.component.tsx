@@ -3,7 +3,7 @@ import { AmortisationCalculatorProductOptions, DateFormat, TypeOfAmortisationCal
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { EnumsLenderSlug } from '@/types/enums';
 import { Autocomplete, Box, Stack, TextField } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 import { useMemo } from 'react';
 import { Control, Controller, UseFormRegister, UseFormWatch, useFormState } from 'react-hook-form';
 
@@ -39,7 +39,7 @@ export const AmortisationCalculatorProduct = ({
       <Grid container columnSpacing={2}>
         {showLenderDropdown && (
           <>
-            <Grid xs={6} md={4}>
+            <Grid size={{ xs: 6, md: 4 }}>
               <FieldWrapper
                 fieldId={'lender'}
                 label={'Lender'}
@@ -69,7 +69,7 @@ export const AmortisationCalculatorProduct = ({
             </Grid>
 
             {isOtherLender && (
-              <Grid xs={6} md={4}>
+              <Grid size={{ xs: 6, md: 4 }}>
                 <FieldWrapper
                   fieldId={'otherLenderName'}
                   label={'Other Lender Name'}
@@ -83,7 +83,7 @@ export const AmortisationCalculatorProduct = ({
             )}
           </>
         )}
-        <Grid xs={6} md={4}>
+        <Grid size={{ xs: 6, md: 4 }}>
           <Stack>
             <FieldWrapper
               fieldId={'product'}
@@ -115,7 +115,7 @@ export const AmortisationCalculatorProduct = ({
           </Stack>
         </Grid>
 
-        <Grid xs={6} md={4}>
+        <Grid size={{ xs: 6, md: 4 }}>
           <FieldWrapper
             fieldId={'estimatedSettlementDate'}
             label={'Estimated Settlement Date'}

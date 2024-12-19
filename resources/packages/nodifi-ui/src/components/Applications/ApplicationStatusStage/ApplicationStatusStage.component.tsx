@@ -14,7 +14,7 @@ export const ApplicationStatusStage = ({ status, stage, onClick }: ApplicationSt
     <Stack spacing={1} direction={'row'} alignItems={'center'} mt={1}>
       <Typography variant="h6">{status}</Typography>
       <Typography variant="h3">·</Typography>
-      <Typography variant="h6" fontWeight={400} color={(theme) => theme.palette.text.secondary}>
+      <Typography variant="h6" fontWeight={400} sx={{ color: (theme) => theme.palette.text.secondary }}>
         {stage}
       </Typography>
       <IconButton color="primary" onClick={onClick}>

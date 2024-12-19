@@ -112,7 +112,7 @@ export const VendorDetails = () => {
           )}
         />
         {vendorType === EnumsPurchasesVendorType.Dealer && vendorFound && (
-          <LayoutGridItem xs={12} sm={6}>
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
             <FieldWrapper
               fieldId={'vendorBusiness'}
               label={'Dealership Name'}
@@ -147,7 +147,7 @@ export const VendorDetails = () => {
               <MaskedPhoneField id={'phone'} control={control} error={error} name={'vendorDetails.phone'} />
             )}
           />
-          <LayoutGridItem xs={12} sm={6}>
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
             <FieldWrapper
               fieldId={'email'}
               label={'Email'}
@@ -157,7 +157,7 @@ export const VendorDetails = () => {
               renderField={(error) => <TextField id={'email'} error={error} {...register('vendorDetails.email')} />}
             />
           </LayoutGridItem>
-          <LayoutGridItem xs={12}>
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
             <AddressField fieldId={'vendorDetails.vendorAddress'} name={'vendorDetails.vendorAddress'} />
           </LayoutGridItem>
         </LayoutGrid>

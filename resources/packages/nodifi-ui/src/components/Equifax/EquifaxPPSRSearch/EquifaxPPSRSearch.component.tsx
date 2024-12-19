@@ -15,7 +15,7 @@ import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export interface EquifaxPPSRSearchProps {
-  breakPoints?: LayoutGridProps;
+  breakPoints?: LayoutGridProps['breakPoints'];
 }
 
 export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: EquifaxPPSRSearchProps) => {

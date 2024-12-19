@@ -98,9 +98,8 @@ export const ReferralHubNavigationCard = ({
           </Stack>
           <Typography
             variant={'small'}
-            color={(theme) => theme.palette.text.primary}
             dangerouslySetInnerHTML={{ __html: marked.parse(description) }}
-            sx={{ whiteSpace: 'break-spaces' }}
+            sx={{ whiteSpace: 'break-spaces', color: (theme) => theme.palette.text.primary }}
           />
         </Stack>
       </Stack>

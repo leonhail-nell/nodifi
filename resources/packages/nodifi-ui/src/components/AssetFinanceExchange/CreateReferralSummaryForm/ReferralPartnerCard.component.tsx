@@ -63,7 +63,7 @@ export const ReferralPartnerCard = ({ referralHub, selected, onSelect, ...rest }
             />
           )}
           <Typography variant={'body2'}>{name}</Typography>
-          <Typography variant={'small'} color={(theme) => theme.palette.text.secondary}>
+          <Typography variant={'small'} sx={{ color: (theme) => theme.palette.text.secondary }}>
             {loanTypes.join(', ')}
           </Typography>
         </Stack>

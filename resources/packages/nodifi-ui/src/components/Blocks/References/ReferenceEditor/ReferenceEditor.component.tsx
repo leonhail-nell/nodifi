@@ -97,7 +97,7 @@ export const ReferenceEditor = ({ referenceBaseType }: ReferenceEditorProps) => 
           renderField={(error, id) => <MaskedPhoneField id={id} name={'phone'} control={control} error={error} />}
         />
 
-        <LayoutGridItem sm={12}>
+        <LayoutGridItem breakPoints={{ sm: 12 }}>
           <FieldWrapper
             fieldId="email"
             label="Email"

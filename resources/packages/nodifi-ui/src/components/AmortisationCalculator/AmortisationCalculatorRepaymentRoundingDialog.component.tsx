@@ -74,7 +74,7 @@ export const AmortisationCalculatorRepaymentRoundingDialog = ({
           )}
         />
 
-        <Typography color={(theme) => theme.palette.warning.main}>
+        <Typography sx={{ color: (theme) => theme.palette.warning.main }}>
           <b>Warning:</b> Manual adjustments will impact the interest payable per payment, but not the principal. Please
           refer to the financier amortisation schedule for the official schedule.
         </Typography>

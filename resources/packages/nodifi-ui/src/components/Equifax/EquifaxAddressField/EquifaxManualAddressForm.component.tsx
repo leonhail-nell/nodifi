@@ -1,13 +1,14 @@
 import { FieldWrapper, LayoutGridProps, MaskedNumberField } from '@/components';
 import { EquifaxCountryCodeOptions, EquifaxStateOptions, EquifaxStreetTypeOptions } from '@/constants';
 import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
-import { Autocomplete, Grid, TextField } from '@mui/material';
+import { Autocomplete, TextField } from '@mui/material';
+import Grid from '@mui/material/Grid2';
 import { get } from 'lodash';
 import { useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 export interface EquifaxManualAddressFormProps {
   name: string;
-  breakPoints?: LayoutGridProps;
+  breakPoints?: LayoutGridProps['breakPoints'];
 }
 
 export const EquifaxManualAddressForm = ({
@@ -47,7 +48,7 @@ export const EquifaxManualAddressForm = ({
 
   return (
     <Grid container columnSpacing={3} rowSpacing={1}>
-      <Grid item {...breakPoints}>
+      <Grid size={breakPoints}>
         <FieldWrapper
           fieldId={'unitNumber'}
           label={'Unit Number'}
@@ -57,7 +58,7 @@ export const EquifaxManualAddressForm = ({
         />
       </Grid>
 
-      <Grid item {...breakPoints}>
+      <Grid size={breakPoints}>
         <FieldWrapper
           fieldId={'streetNumber'}
           label={'Street Number'}
@@ -67,7 +68,7 @@ export const EquifaxManualAddressForm = ({
         />
       </Grid>
 
-      <Grid item {...breakPoints}>
+      <Grid size={breakPoints}>
         <FieldWrapper
           fieldId={'streetName'}
           label={'Street Name'}
@@ -77,7 +78,7 @@ export const EquifaxManualAddressForm = ({
         />
       </Grid>
 
-      <Grid item {...breakPoints}>
+      <Grid size={breakPoints}>
         <FieldWrapper
           fieldId={'streetType'}
           label={'Street Type'}
@@ -104,7 +105,7 @@ export const EquifaxManualAddressForm = ({
         />
       </Grid>
 
-      <Grid item {...breakPoints}>
+      <Grid size={breakPoints}>
         <FieldWrapper
           fieldId={'suburb'}
           label={'Suburb'}
@@ -114,7 +115,7 @@ export const EquifaxManualAddressForm = ({
         />
       </Grid>
 
-      <Grid item {...breakPoints}>
+      <Grid size={breakPoints}>
         <FieldWrapper
           fieldId={'state'}
           label={'State'}
@@ -141,7 +142,7 @@ export const EquifaxManualAddressForm = ({
         />
       </Grid>
 
-      <Grid item {...breakPoints}>
+      <Grid size={breakPoints}>
         <FieldWrapper
           fieldId={'postcode'}
           label={'Postcode'}
@@ -162,7 +163,7 @@ export const EquifaxManualAddressForm = ({
         />
       </Grid>
 
-      <Grid item {...breakPoints}>
+      <Grid size={breakPoints}>
         <FieldWrapper
           fieldId={'countryCode'}
           label={'Country Code'}

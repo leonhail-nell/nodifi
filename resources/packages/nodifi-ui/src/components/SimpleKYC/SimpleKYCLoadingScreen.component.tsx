@@ -12,7 +12,7 @@ export const SimpleKYCLoadingScreen = () => {
         <Typography variant="h2" sx={{ fontWeight: 700 }}>
           Running Simple KYC Report
         </Typography>
-        <Typography variant="h3" color={(theme) => theme.palette.text.disabled}>
+        <Typography variant="h3" sx={{ color: (theme) => theme.palette.text.disabled }}>
           {selectedEntity?.entity}
         </Typography>
 

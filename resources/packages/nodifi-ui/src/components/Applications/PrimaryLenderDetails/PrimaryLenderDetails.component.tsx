@@ -49,7 +49,7 @@ export const PrimaryLenderDetails = () => {
           valueText={loanDetails?.lenderDetailsData.totalAmountFinanced?.currency}
         />
 
-        <LayoutGridItem xs={12} sm={6} md={4}>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
           <KeyValue
             keyText={'Regular Monthly Payment (inc AKF)'}
             valueText={loanDetails?.lenderDetailsData.monthlyRepayment?.currency}
@@ -94,7 +94,7 @@ export const PrimaryLenderDetails = () => {
           <KeyValue keyText={'Payment Terms'} valueText={loanDetails?.lenderDetailsData.paymentTerms} />
         )}
 
-        <LayoutGridItem xs={12} sm={6} md={4}>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
           <KeyValue
             keyText={'Monthly Account Keeping Fees (AKF)'}
             valueText={loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.currency}

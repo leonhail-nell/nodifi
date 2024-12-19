@@ -89,7 +89,7 @@ export const PayoutDetails = ({ control }: PayoutDetailsProps) => {
           )}
         />
 
-        <LayoutGridItem xs={12}>
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
             fieldId={'lenderNotes'}
             label={'Lender Notes'}

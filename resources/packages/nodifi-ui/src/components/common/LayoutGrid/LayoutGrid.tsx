@@ -1,15 +1,14 @@
 import { LayoutGridItem } from '@/components';
-import { GridProps, GridSize } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid, { Grid2Props, GridSize } from '@mui/material/Grid2';
 import { Children, isValidElement } from 'react';
 
-export interface LayoutGridProps extends GridProps {
+export interface LayoutGridProps extends Grid2Props {
   breakPoints?: {
-    xs?: boolean | GridSize;
-    sm?: boolean | GridSize;
-    md?: boolean | GridSize;
-    lg?: boolean | GridSize;
-    xl?: boolean | GridSize;
+    xs?: GridSize;
+    sm?: GridSize;
+    md?: GridSize;
+    lg?: GridSize;
+    xl?: GridSize;
   };
 }
 
@@ -19,7 +18,7 @@ export const LayoutGrid = ({ children, breakPoints, ...rest }: LayoutGridProps) 
       {Children.map(children, (child) => {
         if (!isValidElement(child)) return;
 
-        return child.type === LayoutGridItem ? child : <Grid {...breakPoints}>{child}</Grid>;
+        return child.type === LayoutGridItem ? child : <Grid size={breakPoints}>{child}</Grid>;
       })}
     </Grid>
   );

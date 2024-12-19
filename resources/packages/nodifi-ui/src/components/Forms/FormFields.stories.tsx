@@ -87,7 +87,7 @@ export const Default: Story = {
                 fieldId="id"
                 label="State"
                 renderField={() => (
-                  <Select placeholder="Select" size={args.size}>
+                  <Select aria-placeholder="Select" size={args.size}>
                     <MenuItem value={10}>Ten</MenuItem>
                   </Select>
                 )}

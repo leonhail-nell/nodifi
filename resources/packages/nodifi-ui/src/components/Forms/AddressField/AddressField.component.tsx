@@ -8,7 +8,7 @@ const ADDRESS_FIELD_DEFAULT = 'address';
 
 export interface AddressFieldProps extends FieldWrapperProps {
   name?: string;
-  breakPoints?: LayoutGridProps;
+  breakPoints?: LayoutGridProps['breakPoints'];
 }
 
 export const AddressField = ({

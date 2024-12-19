@@ -141,7 +141,7 @@ export const PageTitle = ({
                   {...subtitleProps}
                   variant="h3"
                   alignSelf={'start'}
-                  color={(theme) => theme.palette.text.secondary}
+                  sx={{ color: (theme) => theme.palette.text.secondary }}
                 >
                   {subtitle}
                 </Typography>

@@ -46,22 +46,22 @@ export const StatementOfPositionTotals = ({
           </TableRow>
           <TableRow>
             <TableCell width={375}>
-              <Typography variant="h4" color={(theme) => theme.palette.text.secondary}>
+              <Typography variant="h4" sx={{ color: (theme) => theme.palette.text.secondary }}>
                 Assets
               </Typography>
             </TableCell>
             <TableCell align="right">
-              <Typography variant="h4" color={(theme) => theme.palette.text.secondary} sx={{ whiteSpace: 'nowrap' }}>
+              <Typography variant="h4" sx={{ whiteSpace: 'nowrap', color: (theme) => theme.palette.text.secondary }}>
                 {assetsAmount || formatCurrency(0)}
               </Typography>
             </TableCell>
             <TableCell width={375}>
-              <Typography variant="h4" color={(theme) => theme.palette.text.secondary}>
+              <Typography variant="h4" sx={{ color: (theme) => theme.palette.text.secondary }}>
                 Liabilities
               </Typography>
             </TableCell>
             <TableCell align="right">
-              <Typography variant="h4" color={(theme) => theme.palette.text.secondary} sx={{ whiteSpace: 'nowrap' }}>
+              <Typography variant="h4" sx={{ whiteSpace: 'nowrap', color: (theme) => theme.palette.text.secondary }}>
                 {liabilitiesAmount || formatCurrency(0)}
               </Typography>
             </TableCell>

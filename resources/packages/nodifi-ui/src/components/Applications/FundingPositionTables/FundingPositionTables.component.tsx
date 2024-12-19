@@ -13,12 +13,12 @@ export const FundingPositionTables = () => {
 
       <LayoutGrid spacing={2}>
         {loanDetails?.fundingRequirementsData && (
-          <LayoutGridItem xs={12} lg={4}>
+          <LayoutGridItem size={{ xs: 12, lg: 4 }}>
             <RequirementsTable fundingRequirements={loanDetails?.fundingRequirementsData} />
           </LayoutGridItem>
         )}
 
-        <LayoutGridItem xs={12} lg={!loanDetails?.isUnsecured ? 8 : 12}>
+        <LayoutGridItem size={{ xs: 12, lg: !loanDetails?.isUnsecured ? 8 : 12 }}>
           <FeesAndInsuranceTable fundingInsurance={loanDetails?.fundingInsuranceData} />
         </LayoutGridItem>
       </LayoutGrid>

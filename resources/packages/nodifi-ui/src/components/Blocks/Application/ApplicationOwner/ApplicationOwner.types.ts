@@ -12,7 +12,7 @@ export type ApplicationOwnerAccess = {
 };
 
 export interface ApplicationOwnerProps {
-  fieldBreakpoints?: LayoutGridProps;
-  otherUserFieldBreakpoints?: LayoutGridProps;
+  fieldBreakpoints?: LayoutGridProps['breakPoints'];
+  otherUserFieldBreakpoints?: LayoutGridProps['breakPoints'];
   access: ApplicationOwnerAccess;
 }

@@ -17,7 +17,7 @@ export const SimpleKYCSplashScreen = () => {
         />
         <Stack direction="column" spacing={2}>
           <Typography variant="h2">Welcome to SKYC!</Typography>
-          <Typography variant="h3" color={(theme) => theme.palette.text.disabled}>
+          <Typography variant="h3" sx={{ color: (theme) => theme.palette.text.disabled }}>
             No integration credentials found.
           </Typography>
         </Stack>

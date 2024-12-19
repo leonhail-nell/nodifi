@@ -9,7 +9,7 @@ import {
 import { CreditInformationSchemaType } from '@/schemas';
 import { EnumsApplicationsBankruptcyClaimed } from '@/types/enums';
 import { Box, Stack, ToggleButton, Typography } from '@mui/material';
-import Grid2 from '@mui/material/Unstable_Grid2/Grid2';
+import Grid2 from '@mui/material/Grid2';
 import { useCallback, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
@@ -144,7 +144,7 @@ export const CreditInformation = () => {
         </LayoutGrid>
 
         <Grid2 container columnSpacing={3}>
-          <Grid2 xs={12} sm={6} md={3}>
+          <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
             <FieldWrapper
               fieldId={'bankruptcyClaimed'}
               label={'Bankruptcy Claimed In Past'}
@@ -170,7 +170,7 @@ export const CreditInformation = () => {
 
           {showBankruptcyFields && (
             <>
-              <Grid2 xs={12} sm={6} md={3}>
+              <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
                 <FieldWrapper
                   fieldId={'bankruptcyPart9'}
                   label={'Was it a Part 9 Bankruptcy?'}
@@ -188,7 +188,7 @@ export const CreditInformation = () => {
                 />
               </Grid2>
 
-              <Grid2 xs={12} sm={6} md={3}>
+              <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
                 <FieldWrapper
                   fieldId="bankruptcyDeclaredDate"
                   label="Bankruptcy Declared Date"
@@ -208,7 +208,7 @@ export const CreditInformation = () => {
               </Grid2>
 
               {bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Discharged && (
-                <Grid2 xs={12} sm={6} md={3}>
+                <Grid2 size={{ xs: 12, sm: 6, md: 3 }}>
                   <FieldWrapper
                     fieldId="bankruptcyDischargedDate"
                     label="Bankruptcy Discharged Date"

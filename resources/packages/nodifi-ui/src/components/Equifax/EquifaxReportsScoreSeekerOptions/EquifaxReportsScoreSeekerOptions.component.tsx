@@ -12,7 +12,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 import { useCallback, useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -23,7 +23,7 @@ export type EquifaxReportsScoreSeekerOptions = {
 };
 
 export interface EquifaxReportsScoreSeekerOptionsProps {
-  breakPoints?: LayoutGridProps;
+  breakPoints?: LayoutGridProps['breakPoints'];
 }
 
 export const EquifaxReportsScoreSeekerOptions = ({

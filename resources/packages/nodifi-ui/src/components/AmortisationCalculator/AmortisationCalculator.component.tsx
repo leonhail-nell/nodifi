@@ -49,7 +49,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 import currency from 'currency.js';
 import { t } from 'i18next';
 import { isNumber } from 'lodash';
@@ -379,26 +379,26 @@ export const AmortisationCalculator = ({
         <Stack spacing={1} divider={<Divider />}>
           {/* NAME */}
           <Grid container spacing={2} marginY={1}>
-            <Grid xs={12} md={3}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Name</Typography>
               </Stack>
             </Grid>
 
-            <Grid xs={12} md={9}>
+            <Grid size={{ xs: 12, md: 9 }}>
               <TextField fullWidth {...register('name')} />
             </Grid>
           </Grid>
 
           {/* PRODUCT */}
           <Grid container spacing={2} marginTop={1}>
-            <Grid xs={12} md={3}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Product</Typography>
               </Stack>
             </Grid>
 
-            <Grid xs={12} md={9}>
+            <Grid size={{ xs: 12, md: 9 }}>
               <AmortisationCalculatorProduct
                 control={control}
                 lenders={lenders}
@@ -422,13 +422,13 @@ export const AmortisationCalculator = ({
             type
           ) && (
             <Grid container spacing={2} marginY={1}>
-              <Grid xs={12} md={3}>
+              <Grid size={{ xs: 12, md: 3 }}>
                 <Stack>
                   <Typography variant="h4">Funding Requirements</Typography>
                 </Stack>
               </Grid>
 
-              <Grid xs={12} md={9}>
+              <Grid size={{ xs: 12, md: 9 }}>
                 <AmortisationCalculatorFundingRequirements
                   type={type}
                   control={control}
@@ -441,26 +441,26 @@ export const AmortisationCalculator = ({
 
           {/* LOAN DETAILS */}
           <Grid container spacing={2} marginY={1}>
-            <Grid xs={12} md={3}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Loan Details</Typography>
               </Stack>
             </Grid>
 
-            <Grid xs={12} md={9}>
+            <Grid size={{ xs: 12, md: 9 }}>
               <AmortisationCalculatorLoanDetails control={control} type={type} register={register} trigger={trigger} />
             </Grid>
           </Grid>
 
           {/* FEE DETAILS */}
           <Grid container spacing={2} marginY={1}>
-            <Grid xs={12} md={3}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Fee Details</Typography>
               </Stack>
             </Grid>
 
-            <Grid xs={12} md={9}>
+            <Grid size={{ xs: 12, md: 9 }}>
               <AmortisationCalculatorFeeDetails control={control} />
             </Grid>
           </Grid>
@@ -475,13 +475,13 @@ export const AmortisationCalculator = ({
             type
           ) && (
             <Grid container spacing={2} marginY={1}>
-              <Grid xs={12} md={3}>
+              <Grid size={{ xs: 12, md: 3 }}>
                 <Stack>
                   <Typography variant="h4">Brokerage</Typography>
                 </Stack>
               </Grid>
 
-              <Grid xs={12} md={9}>
+              <Grid size={{ xs: 12, md: 9 }}>
                 <AmortisationCalculatorBrokerage control={control} type={type} trigger={trigger} />
               </Grid>
             </Grid>
@@ -489,13 +489,13 @@ export const AmortisationCalculator = ({
 
           {/* SUMMARY */}
           <Grid container spacing={2} marginY={1}>
-            <Grid xs={12} md={3}>
+            <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Summary</Typography>
               </Stack>
             </Grid>
 
-            <Grid xs={12} md={9}>
+            <Grid size={{ xs: 12, md: 9 }}>
               <AmortisationCalculatorSummary
                 type={type}
                 control={control}
@@ -536,13 +536,13 @@ export const AmortisationCalculator = ({
           {/* STRUCTURED PAYMENTS */}
           {paymentFrequency === 'Structured' && (
             <Grid container spacing={2} marginY={1}>
-              <Grid xs={12} md={3}>
+              <Grid size={{ xs: 12, md: 3 }}>
                 <Stack>
                   <Typography variant="h4">Structured Payments</Typography>
                 </Stack>
               </Grid>
 
-              <Grid xs={12} md={9}>
+              <Grid size={{ xs: 12, md: 9 }}>
                 <TableContainer>
                   <Table
                     sx={{

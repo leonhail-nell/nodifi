@@ -60,7 +60,7 @@ export const SendBIDOrCPDDocumentDrawer = ({
               <Typography variant={'h6'}>{person.name}</Typography>
               <Stack direction={'row'} spacing={2} alignItems={'start'} justifyContent={'start'}>
                 <Stack display={'block'} width={'24%'}>
-                  <Typography color={(theme) => theme.palette.text.secondary} noWrap>
+                  <Typography sx={{ color: (theme) => theme.palette.text.secondary }} noWrap>
                     BID Document
                   </Typography>
                   <Chip size="small" variant={'success'} label={'Sent'} />

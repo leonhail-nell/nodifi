@@ -1,7 +1,7 @@
 import { CurrencyField, FieldWrapper } from '@/components';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { Box } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 import { Control } from 'react-hook-form';
 
 export type AmortisationCalculatorFeeDetailsProps = {
@@ -12,7 +12,7 @@ export const AmortisationCalculatorFeeDetails = ({ control }: AmortisationCalcul
   return (
     <Box width={'100%'}>
       <Grid container columnSpacing={2}>
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'upfrontFees'}
             label={'Upfront Fees'}
@@ -29,7 +29,7 @@ export const AmortisationCalculatorFeeDetails = ({ control }: AmortisationCalcul
           />
         </Grid>
 
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'financedFees'}
             label={'Financed Fees'}
@@ -46,7 +46,7 @@ export const AmortisationCalculatorFeeDetails = ({ control }: AmortisationCalcul
           />
         </Grid>
 
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'monthlyFee'}
             label={'Monthly Fee'}

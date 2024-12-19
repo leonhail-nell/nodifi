@@ -205,7 +205,7 @@ export const InitialPreferences = ({ loanType }: InitialPreferencesProps) => {
           />
         )}
       />
-      <LayoutGridItem xs={12}>
+      <LayoutGridItem breakPoints={{ xs: 12 }}>
         <FieldWrapper
           fieldId={'lenderReason'}
           label={'Why this lender?'}

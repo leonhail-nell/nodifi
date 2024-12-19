@@ -20,7 +20,7 @@ export type EquifaxReportRequestDetails = {
 
 export interface EquifaxReportRequestDetailsProps {
   isScoreseeker?: boolean;
-  breakPoints?: LayoutGridProps;
+  breakPoints?: LayoutGridProps['breakPoints'];
 }
 
 export const EquifaxReportRequestDetails = ({

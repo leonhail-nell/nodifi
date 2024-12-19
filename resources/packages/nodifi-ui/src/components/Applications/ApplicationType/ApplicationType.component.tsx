@@ -22,10 +22,10 @@ export const ApplicationType = ({ applicationType }: ApplicationTypeProps) => {
       alignItems={'center'}
       flexWrap={'wrap'}
     >
-      <Typography variant="h3" color={(theme) => theme.palette.text.secondary}>
+      <Typography variant="h3" sx={{ color: (theme) => theme.palette.text.secondary }}>
         {t(`${applicationType}.type`, { ns: 'enablementApplicationType' })}
       </Typography>
-      <Typography variant="h4" fontWeight={400} color={(theme) => theme.palette.text.secondary}>
+      <Typography variant="h4" fontWeight={400} sx={{ color: (theme) => theme.palette.text.secondary }}>
         {t(`${applicationType}.description`, { ns: 'enablementApplicationType' })}
       </Typography>
     </Stack>

@@ -10,7 +10,7 @@ import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { EnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, Box, InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import Grid from '@mui/material/Grid2';
 import { useCallback } from 'react';
 import { Control, Controller, UseFormRegister, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 
@@ -51,7 +51,7 @@ export const AmortisationCalculatorLoanDetails = ({
           [AmortisationCalculatorType.PersonalLoan, AmortisationCalculatorType.InsurancePremiumFunding],
           type
         ) && (
-          <Grid xs={4}>
+          <Grid size={{ xs: 4 }}>
             <FieldWrapper
               fieldId={'requiredAmount'}
               label={'Required Amount'}
@@ -76,7 +76,7 @@ export const AmortisationCalculatorLoanDetails = ({
           [AmortisationCalculatorType.PersonalLoan, AmortisationCalculatorType.InsurancePremiumFunding],
           type
         ) && (
-          <Grid xs={8}>
+          <Grid size={{ xs: 8 }}>
             {itemExists([AmortisationCalculatorType.PersonalLoan], type) && (
               <FieldWrapper
                 fieldId={'loanReason'}
@@ -89,7 +89,7 @@ export const AmortisationCalculatorLoanDetails = ({
           </Grid>
         )}
 
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'wholesaleRate'}
             label={wholesaleRateLabel(type)}
@@ -101,7 +101,7 @@ export const AmortisationCalculatorLoanDetails = ({
           />
         </Grid>
 
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'paymentFrequency'}
             label={'Payment Frequency'}
@@ -129,7 +129,7 @@ export const AmortisationCalculatorLoanDetails = ({
           />
         </Grid>
 
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'term'}
             label={'Term'}
@@ -152,7 +152,7 @@ export const AmortisationCalculatorLoanDetails = ({
           />
         </Grid>
 
-        <Grid xs={4}>
+        <Grid size={{ xs: 4 }}>
           <FieldWrapper
             fieldId={'paymentTerms'}
             label={'Payment Terms'}
@@ -191,7 +191,7 @@ export const AmortisationCalculatorLoanDetails = ({
           type
         ) && (
           <>
-            <Grid xs={4}>
+            <Grid size={{ xs: 4 }}>
               <FieldWrapper
                 fieldId={'balloonMethod'}
                 label={'Balloon Method'}
@@ -204,7 +204,7 @@ export const AmortisationCalculatorLoanDetails = ({
               />
             </Grid>
 
-            <Grid xs={4}>
+            <Grid size={{ xs: 4 }}>
               <FieldWrapper
                 fieldId={'balloonAmount'}
                 label={'Net Balloon'}

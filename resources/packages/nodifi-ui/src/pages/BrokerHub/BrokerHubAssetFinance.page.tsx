@@ -95,7 +95,7 @@ export const BrokerHubAssetFinancePage = () => {
             />
 
             <Box paddingTop={1}>
-              <Typography color={(theme) => theme.palette.grey[800]} variant="subtitle2">
+              <Typography sx={{ color: (theme) => theme.palette.grey[800] }} variant="subtitle2">
                 The information provided on this website is provided for general education purposes, it should not be
                 relied upon for the purpose of entering into any legal or financial commitments. While we have made
                 every attempt to ensure that the information contained in this Site has been obtained from reliable

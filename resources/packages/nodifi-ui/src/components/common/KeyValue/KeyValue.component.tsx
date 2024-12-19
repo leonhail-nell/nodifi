@@ -23,10 +23,10 @@ export const KeyValue = ({
 
   return (
     <Stack {...rest}>
-      <Typography {...keyProps} color={(theme) => theme.palette.text.secondary}>
+      <Typography {...keyProps} sx={{ color: (theme) => theme.palette.text.secondary }}>
         {keyText || <>&nbsp;</>}
       </Typography>
-      <Typography {...valueProps} color={(theme) => theme.palette.text.primary} fontWeight={500}>
+      <Typography {...valueProps} sx={{ color: (theme) => theme.palette.text.primary }} fontWeight={500}>
         {showSkeleton && isLoading ? <Skeleton /> : value}
       </Typography>
     </Stack>
