@@ -32,7 +32,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { RemoveCircleOutline, ShuffleOutlined } from '@mui/icons-material';
 import { Box, Button, Stack } from '@mui/material';
 import { grey } from '@mui/material/colors';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -274,6 +274,15 @@ export const PeopleIndex = () => {
 
   const hasCurrentAddress = !!addresses.data?.find((address) => address.type === 'Current');
 
+  const earliestOccupancyStartDate = useMemo(() => {
+    if (!addresses.data || addresses.data.length === 0) return;
+
+    return addresses.data?.reduce((latest, current) => {
+      const currentStartDate = new Date(current.startDate ?? '');
+      return currentStartDate < latest ? currentStartDate : latest;
+    }, new Date());
+  }, [addresses]);
+
   const selectedApplicant = applicants.data?.find((applicant) => applicant.entity.id === personId);
   const greaterThanOneApplicant = applicants.isSuccess && applicants.data?.length > 1;
   const applicantIsNonBorrowingSpouse = selectedApplicant?.kind.id === NodifiEnumKindsPart.NonBorrowingSpouse;
@@ -331,7 +340,12 @@ export const PeopleIndex = () => {
             hasCurrentAddress={!!hasCurrentAddress}
             onClose={() => setEditAddressId(undefined)}
           />
-          <EditAddressDrawer personId={personId} addAddress hasCurrentAddress={!!hasCurrentAddress} />
+          <EditAddressDrawer
+            personId={personId}
+            addAddress
+            hasCurrentAddress={hasCurrentAddress}
+            prefilledEndDate={earliestOccupancyStartDate}
+          />
           <CopyExistingAddressDrawer personId={personId} />
           <CopyApplicantAddressHistoryDrawer personId={personId} />
         </FormProvider>

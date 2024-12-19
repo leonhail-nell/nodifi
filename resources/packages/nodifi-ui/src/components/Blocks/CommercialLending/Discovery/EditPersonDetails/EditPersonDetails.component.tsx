@@ -14,7 +14,7 @@ import {
 import { Modal } from '@/constants';
 import { useModal, useNode } from '@/hooks';
 import { Stack } from '@mui/material';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
 export interface EditPersonDetailsProps {
@@ -44,6 +44,19 @@ export const EditPersonDetails = ({
     openEditAddress();
   };
 
+  const hasCurrentAddress = useMemo(() => {
+    return !!addresses?.find((address) => address.type === 'Current');
+  }, [addresses]);
+
+  const earliestOccupancyStartDate = useMemo(() => {
+    if (!addresses || addresses.length === 0) return;
+
+    return addresses?.reduce((latest, current) => {
+      const currentStartDate = new Date(current.startDate ?? '');
+      return currentStartDate < latest ? currentStartDate : latest;
+    }, new Date());
+  }, [addresses]);
+
   return (
     <>
       <Stack spacing={1}>
@@ -72,7 +85,12 @@ export const EditPersonDetails = ({
         addressId={editAddressId}
         onClose={() => setEditAddressId(undefined)}
       />
-      <EditAddressDrawer personId={personId} addAddress />
+      <EditAddressDrawer
+        personId={personId}
+        addAddress
+        prefilledEndDate={earliestOccupancyStartDate}
+        hasCurrentAddress={hasCurrentAddress}
+      />
       <CopyExistingAddressDrawer personId={personId} />
       <CopyApplicantAddressHistoryDrawer personId={personId} />
     </>

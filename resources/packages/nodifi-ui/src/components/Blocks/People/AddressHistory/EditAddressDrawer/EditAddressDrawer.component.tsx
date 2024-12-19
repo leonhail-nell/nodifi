@@ -19,6 +19,7 @@ interface EditAddressDrawerProps {
   onClose?: () => void;
   personId?: string;
   addressId?: string;
+  prefilledEndDate?: Date;
   addAddress?: boolean;
   hasCurrentAddress?: boolean;
 }
@@ -27,6 +28,7 @@ export const EditAddressDrawer = ({
   onClose,
   personId,
   addressId,
+  prefilledEndDate,
   hasCurrentAddress = false,
   addAddress = false,
 }: EditAddressDrawerProps) => {
@@ -68,7 +70,7 @@ export const EditAddressDrawer = ({
         amountFinanced: '',
       },
     },
-    ...(address.isSuccess ? { values: address.data } : {}),
+    ...(address.isSuccess && { values: address.data }),
     mode: 'onChange',
   });
   const {
@@ -190,7 +192,11 @@ export const EditAddressDrawer = ({
       'type',
       hasCurrentAddress ? NodifiEnumValuesOccupancySituation.Previous : NodifiEnumValuesOccupancySituation.Current
     );
-  }, [hasCurrentAddress, setValue]);
+
+    if (hasCurrentAddress && prefilledEndDate) {
+      setValue('endDate', prefilledEndDate);
+    }
+  }, [hasCurrentAddress, prefilledEndDate, setValue]);
 
   return (
     <BaseDrawer
