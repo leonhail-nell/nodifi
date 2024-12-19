@@ -7,6 +7,7 @@ namespace App\View\Components\Applications;
 use App\Concerns\FormatsIntervals;
 use App\Models\Application;
 use App\Nodifi\Money\Money;
+use App\Values\AustralianPhoneNumber;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -35,6 +36,10 @@ class Income extends Component
             'period' => $this->income->income_frequency,
             'netMonthlyAmount' => $this->income->monthly_amount->toDollars(),
             'address' => $this->income->address?->fullAddress() ?: '-',
+            'contactPersonLandline' => AustralianPhoneNumber::make($this->income->employment_contact_phone ?: '')
+                ->formatted() ?: '-',
+            'contactPersonDirectMobile' => AustralianPhoneNumber::make($this->income->contact_person_direct_mobile ?: '')
+                ->formatted() ?: '-',
             'grossAnnualIncome' => Money::make($this->income->gross_annual_income)->toDollars(),
             'overtimePay' => Money::make($this->income->overtime_pay_monthly_net)->toDollars(),
             'bonus' => Money::make($this->income->bonus_monthly_net)->toDollars(),

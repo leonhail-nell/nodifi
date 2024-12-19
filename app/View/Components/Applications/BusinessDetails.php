@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\View\Components\Applications;
 
 use App\Models\Application\Business;
+use App\Values\Abn;
+use App\Values\Acn;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\HtmlString;
@@ -28,8 +30,12 @@ class BusinessDetails extends Component
             'liabilities' => $this->business->liabilities,
 
             'title' => $this->business->display_name ?? '-',
-            'abn' => $this->business->abn_number ?? '-',
-            'acn' => $this->business->acn_number ?? '-',
+            'abn' => filled($this->business->abn_number)
+                ? Abn::make($this->business->abn_number)->formatted
+                : '-',
+            'acn' => filled($this->business->acn_number)
+                ? Acn::make($this->business->acn_number)->formatted
+                : '-',
             'industry' => $this->business->anzsic_code?->toDescription() ?: '-',
             'address' => $this->business->current_address?->fullAddress() ?: '-',
             'abnRegistrationDate' => $this->business->date_registered_abn?->format('d/m/Y') ?: '-',

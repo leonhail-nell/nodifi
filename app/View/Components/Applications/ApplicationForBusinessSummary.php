@@ -8,6 +8,8 @@ use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
+use App\Values\Abn;
+use App\Values\Acn;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Closure;
@@ -27,8 +29,12 @@ class ApplicationForBusinessSummary extends Component
 
         return view('components.applications.application-for-business-summary', [
             'applicantName' => $primaryApplicant?->name() ?? 'Applicant Name Not Provided',
-            'applicantAbn' => $primaryApplicant->abn_number ?? '-',
-            'applicantAcn' => $primaryApplicant->acn_number ?? '-',
+            'applicantAbn' => filled($primaryApplicant?->abn_number)
+                ? Abn::make($primaryApplicant->abn_number)->formatted
+                : '',
+            'applicantAcn' => filled($primaryApplicant?->acn_number)
+                ? Acn::make($primaryApplicant->acn_number)->formatted
+                : '',
 
             'lender' => $loan->lender_name ?? '-',
             'loanReference' => $loan->actual_lender_reference ?? '-',

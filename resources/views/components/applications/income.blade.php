@@ -294,12 +294,12 @@
 
                 <dd class="col-2">
                     <div class="small text-muted">Landline</div>
-                    <div>{{ $income->employment_contact_phone ?: '-' }}</div>
+                    <div>{{ $contactPersonLandline }}</div>
                 </dd>
 
                 <dd class="col-2">
                     <div class="small text-muted">Direct Mobile</div>
-                    <div>{{ $income->contact_person_direct_mobile ?: '-' }}</div>
+                    <div>{{ $contactPersonDirectMobile }}</div>
                 </dd>
             </dl>
 

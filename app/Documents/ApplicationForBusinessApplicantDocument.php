@@ -11,6 +11,7 @@ use App\Documents\DataTransferObjects\ApplicationForBusiness\ConfigData;
 use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
 use App\Nodifi\Support\PartTree\PartTree;
+use App\Values\Abn;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use RuntimeException;
@@ -55,7 +56,9 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
             'config' => $this->config,
             'logoPath' => $this->applicationLogoUrl($this->application),
             'licenseeName' => $group->name ?? 'No Licencee Provided',
-            'licenseeAbn' => $group->abn ?? 'No Licensee ABN Provided',
+            'licenseeAbn' => filled($group?->abn)
+                ? Abn::make($group->abn)->formatted
+                : 'No Licensee ABN Provided',
             'generatedAt' => $this->generatedAt->format('Y/m/d'),
             'application' => $this->application,
             'structures' => collect()

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\View\Components\Applications;
 
 use App\Models\Application\Application;
+use App\Values\Abn;
+use App\Values\AustralianPhoneNumber;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
@@ -23,13 +25,15 @@ class GroupDetails extends Component
 
         return view('components.applications.group-details', [
             'name' => $group?->name ?: 'Unnamed Group',
-            'abn' => $group?->abn ?: '',
-            'phone' => $group?->phone ?: '',
+            'abn' => filled($group?->abn)
+                ? Abn::make($group->abn)->formatted
+                : '',
+            'phone' => AustralianPhoneNumber::make($group?->phone ?: '')->formatted(),
             'address' => Str::of(collect([$group?->address, $group?->formatAddressLocality()])->join(' '))
                 ->squish()
                 ->value() ?: '',
             'brokerName' => $broker?->name ?: '',
-            'brokerPhone' => $broker?->phone ?: '',
+            'brokerPhone' => AustralianPhoneNumber::make($broker?->phone ?: '')->formatted(),
             'brokerEmail' => $broker?->email ?: '',
         ]);
     }

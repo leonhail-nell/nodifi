@@ -6,6 +6,7 @@ namespace App\View\Components\Applications;
 
 use App\Enums\YesNo;
 use App\Models\Application\Person;
+use App\Values\AustralianPhoneNumber;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -39,8 +40,8 @@ class PersonDetails extends Component
 
             'title' => $this->person->display_name ?? '-',
             'dateOfBirth' => $this->person->date_of_birth?->format('d/m/Y') ?? '-',
-            'phone' => $this->person->mobile_phone ?? '-',
-            'otherPhone' => $this->person->other_phone ?? '-',
+            'phone' => AustralianPhoneNumber::make($this->person->mobile_phone ?? '')->formatted() ?: '-',
+            'otherPhone' => AustralianPhoneNumber::make($this->person->other_phone ?? '')->formatted() ?: '-',
             'gender' => $this->person->gender ?? '-',
             'maritalStatus' => $this->person->marital_status ?? '-',
             'ageOfDependants' => $this->person->age_of_dependants ?? '-',
