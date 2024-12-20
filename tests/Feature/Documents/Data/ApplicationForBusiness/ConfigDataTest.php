@@ -12,6 +12,7 @@ it('can construct from a request payload with falsey parameters', function () {
     $request = PrintApplicationForBusinessRequest::create('/', 'POST', [
         'applicationSummary' => false,
         'securities' => false,
+        'references' => false,
         'structures' => [
             [
                 'id' => '1234',
@@ -39,6 +40,7 @@ it('can construct from a request payload with falsey parameters', function () {
     expect(ConfigData::fromRequest($request))
         ->applicationSummary->toBeFalse()
         ->securities->toBeFalse()
+        ->references->toBeFalse()
         ->structures->toHaveCount(1)
         ->structures->get(0)->id->toBe('1234')
         ->businesses->toHaveCount(1)
@@ -58,6 +60,7 @@ it('can construct from a request payload with truthey parameters', function () {
     $request = PrintApplicationForBusinessRequest::create('/', 'POST', [
         'applicationSummary' => true,
         'securities' => true,
+        'references' => true,
         'structures' => [
             [
                 'id' => '1234',
@@ -85,6 +88,7 @@ it('can construct from a request payload with truthey parameters', function () {
     expect(ConfigData::fromRequest($request))
         ->applicationSummary->toBeTrue()
         ->securities->toBeTrue()
+        ->references->toBeTrue()
         ->structures->toHaveCount(1)
         ->structures->get(0)->id->toBe('1234')
         ->businesses->toHaveCount(1)

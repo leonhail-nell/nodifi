@@ -3,6 +3,7 @@ import { z } from 'zod';
 export const configurePrintApplicationForBusinessSchema = z.object({
   applicationSummary: z.boolean(),
   securities: z.boolean(),
+  references: z.boolean(),
   structures: z.array(z.object({ id: z.string(), checked: z.boolean() })),
   businesses: z.array(
     z.object({ id: z.string(), checked: z.boolean(), income: z.boolean(), assetsAndLiabilities: z.boolean() })

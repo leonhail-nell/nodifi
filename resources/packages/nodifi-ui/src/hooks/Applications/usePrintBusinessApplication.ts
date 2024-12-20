@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 export interface PrintBusinessApplicationRequest {
   applicationSummary: boolean;
   securities: boolean;
+  references: boolean;
   structures: Array<{
     id: string;
   }>;

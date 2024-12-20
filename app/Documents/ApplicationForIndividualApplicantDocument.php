@@ -76,6 +76,7 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
 
             'displayAssetsAndLiabilities' => $assets->isNotEmpty() || $liabilities->isNotEmpty(),
             'displayExpenses' => $applicant?->expenses->isNotEmpty(),
+            'displayReferences' => $this->application->references->isNotEmpty(),
 
             'application' => $this->application,
             'applicant' => $applicant,

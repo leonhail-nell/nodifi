@@ -21,6 +21,9 @@ class PrintApplicationForBusinessRequest extends FormRequest
             'securities' => [
                 'boolean',
             ],
+            'references' => [
+                'boolean',
+            ],
             'structures' => [
                 'array',
             ],

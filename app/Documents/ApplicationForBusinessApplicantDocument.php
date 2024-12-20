@@ -60,7 +60,9 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
                 ? Abn::make($group->abn)->formatted
                 : 'No Licensee ABN Provided',
             'generatedAt' => $this->generatedAt->format('Y/m/d'),
+
             'application' => $this->application,
+            'hasReferences' => $this->application->references->isNotEmpty(),
             'structures' => collect()
                 ->pushWhen(filled($primary = $tree->primaryStructure()), $primary)
                 ->push(...$tree->specialPurposeVehicles()),

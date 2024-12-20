@@ -29,6 +29,7 @@ const transformPrintApplicationForBusinessSchemaToRequest = (
 ): PrintBusinessApplicationRequest => ({
   applicationSummary: form.applicationSummary,
   securities: form.securities,
+  references: form.references,
   structures: form.structures.filter((structure) => structure.checked),
   businesses: form.businesses.filter((business) => business.checked),
   people: form.people.filter((people) => people.checked),
@@ -88,6 +89,7 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
     defaultValues: {
       applicationSummary: true,
       securities: true,
+      references: true,
       structures: [],
       businesses: [],
       people: [],
@@ -96,6 +98,7 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
       values: {
         applicationSummary: true,
         securities: true,
+        references: true,
         structures: printBusinessData.structures.map((structure) => ({
           id: structure.id,
           checked: true,
@@ -176,6 +179,9 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
       </StyledRow>
       <StyledRow>
         <FormControlLabel label={'Securities'} control={<CheckboxField control={control} name={'securities'} />} />
+      </StyledRow>
+      <StyledRow>
+        <FormControlLabel label={'References'} control={<CheckboxField control={control} name={'references'} />} />
       </StyledRow>
       <StyledAccordion defaultExpanded>
         <StyledAccordionSummary

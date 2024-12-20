@@ -59,13 +59,24 @@
         @endif
 
         @if ($displayExpenses)
-            <div class="avoid-break">
+            <div class="mb-4 avoid-break">
                 <div class="section-header no-page-break mb-4">
                     <p>Details</p>
                     <h1>General Household Expenses</h1>
                 </div>
 
                 <x-applications.expenses :person="$applicant" />
+            </div>
+        @endif
+
+        @if ($displayReferences)
+            <div class="avoid-break">
+                <div class="section-header no-page-break mb-4">
+                    <p>Details</p>
+                    <h1>References</h1>
+                </div>
+
+                <x-applications.references :application="$application" />
             </div>
         @endif
     </body>

@@ -62,6 +62,17 @@
             @endif
         @endforeach
 
+        @if ($hasReferences && $config->references)
+            <div class="avoid-break">
+                <div class="section-header new-page mb-4">
+                    <p>Details</p>
+                    <h1>References</h1>
+                </div>
+
+                <x-applications.references :application="$application" />
+            </div>
+        @endif
+
         @foreach ($people as $person)
             @if (filled($personConfig = $config->people->firstWhere('id', $person->id)))
                 <div class="section-header mb-0 new-page">

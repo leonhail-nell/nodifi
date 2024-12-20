@@ -53,6 +53,7 @@ it('returns a document with a configuration payload', function () {
         data: [
             'applicationSummary' => false,
             'securities' => true,
+            'references' => false,
             'structures' => [
                 [
                     'id' => $application->loan->childParts->first()->id,
@@ -138,6 +139,7 @@ it('validates the payload', function ($payload, $errors) {
         'payload' => [
             'applicationSummary' => 'foo',
             'securities' => 'bar',
+            'references' => 'bars',
             'structures' => 'baz',
             'businesses' => 'lorem',
             'people' => 'ipsum',
@@ -145,6 +147,7 @@ it('validates the payload', function ($payload, $errors) {
         'errors' => [
             'applicationSummary',
             'securities',
+            'references',
             'structures',
             'people',
             'businesses',

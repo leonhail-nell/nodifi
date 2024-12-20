@@ -19,6 +19,7 @@ final readonly class ConfigData
     public function __construct(
         public bool $applicationSummary,
         public bool $securities,
+        public bool $references,
         public Collection $structures,
         public Collection $businesses,
         public Collection $people,
@@ -29,6 +30,7 @@ final readonly class ConfigData
         return new self(
             applicationSummary: $request->boolean('applicationSummary', true),
             securities: $request->boolean('securities', true),
+            references: $request->boolean('references', true),
             structures: $request->collect('structures')->map(fn ($structure) => new StructureConfigData(
                 id: $structure['id'],
             )),
@@ -59,6 +61,7 @@ final readonly class ConfigData
         return new self(
             applicationSummary: true,
             securities: true,
+            references: true,
             structures: $structures->map(fn ($structure) => new StructureConfigData(
                 id: $structure->id,
             )),
