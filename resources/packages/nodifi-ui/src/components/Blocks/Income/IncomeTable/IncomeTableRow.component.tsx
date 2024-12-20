@@ -1,4 +1,5 @@
 import { IncomeTableDetails, Motion, StyledTableRow, TableRowCollapse } from '@/components';
+import { DateFormat } from '@/constants';
 import {
   NodifiEnumKindsIncome,
   NodifiEnumValuesIncomeSituation,
@@ -6,6 +7,7 @@ import {
 } from '@/types/enums';
 import { ExpandMoreOutlined } from '@mui/icons-material';
 import { IconButton, Stack, TableCell, Typography } from '@mui/material';
+import { format } from 'date-fns';
 import { MouseEvent, memo, useCallback, useState } from 'react';
 
 const IncomeTypeContent = memo(({ data }: { data: App.ApplicationForms.Incomes.Data.Responses.IncomeData }) => {
@@ -90,9 +92,11 @@ export const IncomeTableRow = ({
           <MetaContent data={row} />
         </TableCell>
 
-        <TableCell>{row.startDate}</TableCell>
+        <TableCell>{row.startDate && format(row.startDate, DateFormat.DAY_MONTH_YEAR)}</TableCell>
 
-        {row.situation === NodifiEnumValuesIncomeSituation.Previous && <TableCell>{row.endDate}</TableCell>}
+        {row.situation === NodifiEnumValuesIncomeSituation.Previous && (
+          <TableCell>{row.endDate && format(row.endDate, DateFormat.DAY_MONTH_YEAR)}</TableCell>
+        )}
 
         <TableCell>{row.duration}</TableCell>
 

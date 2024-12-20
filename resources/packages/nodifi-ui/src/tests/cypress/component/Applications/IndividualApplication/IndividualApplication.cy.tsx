@@ -385,10 +385,7 @@ describe('Individual application', () => {
     cy.getByName('individualIncomeBaseSalary.netStandardPay').should('have.value', '100,000');
 
     cy.autocomplete('individualIncomeBaseSalary.incomePeriod', PeopleFrequencyOptions);
-    cy.getByName('individualIncomeBaseSalary.incomePeriod').should(
-      'have.value',
-      PeopleFrequencyOptions.at(-1)?.label
-    );
+    cy.getByName('individualIncomeBaseSalary.incomePeriod').should('have.value', PeopleFrequencyOptions.at(-1)?.label);
 
     cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').clear().type('120000');
     cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').should('have.value', '120,000');
@@ -424,7 +421,7 @@ describe('Individual application', () => {
       cy.contains('td', 'PAYG Employment').should('exist');
       cy.contains('td', 'Contract').should('exist');
       cy.contains('td', 'Pumpkin Farmer').should('exist');
-      cy.contains('td', '2022-06-22').should('exist');
+      cy.contains('td', '22/06/2022').should('exist');
       cy.contains('td', '2 years, 5 months').should('exist');
       cy.contains('td', '$100,400.00').should('exist');
 
@@ -432,7 +429,7 @@ describe('Individual application', () => {
 
       cy.contains('p', 'Income Situation').should('exist');
       cy.contains('p', 'Current').should('exist');
-      cy.contains('p', 'Start Date').parent().contains('p', '2022-06-22').should('exist');
+      cy.contains('p', 'Start Date').parent().contains('p', '22/06/2022').should('exist');
       cy.contains('p', 'Employment Status').parent().contains('p', 'Contract').should('exist');
       cy.contains('p', 'Job Title').parent().contains('p', 'Pumpkin Farmer').should('exist');
       cy.contains('p', 'Employer Name').parent().contains('p', 'Pumpkin Farm').should('exist');
@@ -515,16 +512,16 @@ describe('Individual application', () => {
       cy.contains('td', 'PAYG Employment').should('exist');
       cy.contains('td', 'Contract').should('exist');
       cy.contains('td', 'Pumpkin Farmer').should('exist');
-      cy.contains('td', '2019-11-25').should('exist');
-      cy.contains('td', '2022-11-25').should('exist');
+      cy.contains('td', '25/11/2019').should('exist');
+      cy.contains('td', '25/11/2022').should('exist');
       cy.contains('td', '3 years').should('exist');
 
       cy.clickByData('expand-row');
 
       cy.contains('p', 'Income Situation').should('exist');
       cy.contains('p', 'Previous').should('exist');
-      cy.contains('p', 'Start Date').parent().contains('p', '2019-11-25').should('exist');
-      cy.contains('p', 'End Date').parent().contains('p', '2022-11-25').should('exist');
+      cy.contains('p', 'Start Date').parent().contains('p', '25/11/2019').should('exist');
+      cy.contains('p', 'End Date').parent().contains('p', '25/11/2022').should('exist');
       cy.contains('p', 'Time').parent().contains('p', '3 years').should('exist');
       cy.contains('p', 'Employment Status').parent().contains('p', 'Contract').should('exist');
       cy.contains('p', 'Job Title').parent().contains('p', 'Pumpkin Farmer').should('exist');

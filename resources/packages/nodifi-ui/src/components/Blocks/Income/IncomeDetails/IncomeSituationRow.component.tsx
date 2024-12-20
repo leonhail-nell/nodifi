@@ -1,7 +1,9 @@
 import { KeyValue, LayoutGrid } from '@/components';
+import { DateFormat } from '@/constants';
 import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Box } from '@mui/material';
+import { format } from 'date-fns';
 
 type IncomeSituationRowProps = {
   kind: string;
@@ -28,11 +30,11 @@ export const IncomeSituationRow = ({
     <LayoutGrid columnSpacing={2} breakPoints={{ sm: 4, md: 2 }}>
       <KeyValue keyText={'Income Situation'} valueText={incomeSituation} />
 
-      <KeyValue keyText={'Start Date'} valueText={startDate} />
+      <KeyValue keyText={'Start Date'} valueText={startDate && format(startDate, DateFormat.DAY_MONTH_YEAR)} />
 
       <Box>
         {incomeSituation === NodifiEnumValuesIncomeSituation.Previous && (
-          <KeyValue keyText={'End Date'} valueText={endDate} />
+          <KeyValue keyText={'End Date'} valueText={endDate && format(endDate, DateFormat.DAY_MONTH_YEAR)} />
         )}
       </Box>
 
