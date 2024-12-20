@@ -38,7 +38,8 @@ use App\Calculators\StatementsOfPosition\Controllers\CalculateStatementOfPositio
 use App\Calculators\StatementsOfPosition\Controllers\DownloadStatementOfPositionController;
 use App\Calculators\StructuredPayments\Controllers\CalculateStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Controllers\CreateOrUpdateStructuredPaymentsController;
-use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsController;
+use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsCsvController;
+use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsPdfController;
 use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentPeriodsController;
 use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Controllers\UpdateLoanFromLoanCalculatorController;
@@ -451,11 +452,13 @@ Route::middleware([
                 ->name('structured-payment-periods');
 
             Route::prefix('{application:guid}/structured-payments')->middleware(AuthorizeApplicationForms::class)->name('structured-payments.')->group(function () {
-                Route::get('for-loan/download', DownloadStructuredPaymentsController::class)->name('loan.download');
+                Route::get('for-loan/download-csv', DownloadStructuredPaymentsCsvController::class)->name('loan.download-csv');
+                Route::get('for-loan/download-pdf', DownloadStructuredPaymentsPdfController::class)->name('loan.download-pdf');
                 Route::get('for-loan', GetStructuredPaymentsController::class)->name('loan.show');
                 Route::put('for-loan', CreateOrUpdateStructuredPaymentsController::class)->name('loan.create-or-update');
 
-                Route::get('{calculator:id}/download', DownloadStructuredPaymentsController::class)->name('calculator.download');
+                Route::get('{calculator:id}/download-csv', DownloadStructuredPaymentsCsvController::class)->name('calculator.download-csv');
+                Route::get('{calculator:id}/download-pdf', DownloadStructuredPaymentsPdfController::class)->name('calculator.download-pdf');
                 Route::get('{calculator:id}', GetStructuredPaymentsController::class)->name('calculator.show');
                 Route::put('{calculator:id}', CreateOrUpdateStructuredPaymentsController::class)->name('calculator.create-or-update');
             });

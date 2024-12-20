@@ -45,4 +45,20 @@
     &.table-sm {
         font-size: 11px;
     }
+    &.table-border-medium {
+        &> thead,
+        &> tbody,
+        &> tfoot {
+            &> tr {
+                &> th,
+                &> td
+                &:last-child th {
+                    border-bottom: 1px solid $border-medium;
+                }
+                &:last-child td {
+                    border-bottom: none;
+                }
+            }
+        }
+    }
 }

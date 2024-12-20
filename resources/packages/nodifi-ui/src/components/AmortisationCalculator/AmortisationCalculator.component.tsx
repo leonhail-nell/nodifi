@@ -1,6 +1,7 @@
 import {
   AmortisationCalculatorAction,
   AmortisationCalculatorBrokerage,
+  AmortisationCalculatorDisclaimer,
   AmortisationCalculatorFeeDetails,
   AmortisationCalculatorFundingRequirements,
   AmortisationCalculatorLoanDetails,
@@ -679,6 +680,8 @@ export const AmortisationCalculator = ({
               <Divider />
             </Grid>
           )}
+
+          <AmortisationCalculatorDisclaimer />
         </Stack>
       )}
 
@@ -728,6 +731,8 @@ export const AmortisationCalculator = ({
               </TableBody>
             </Table>
           </TableContainer>
+
+          <AmortisationCalculatorDisclaimer />
         </Stack>
       )}
 

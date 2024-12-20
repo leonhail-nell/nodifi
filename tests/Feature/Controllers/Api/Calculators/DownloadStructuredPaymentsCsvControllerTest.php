@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Calculators\Enums\CalculatorType;
-use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsController;
+use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsCsvController;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Models\Application\Application;
@@ -17,11 +17,11 @@ use function Pest\Laravel\getJson;
 uses(TenantedTestCase::class)
     ->group('Calculators', 'AmortisationCalculator');
 
-describe(DownloadStructuredPaymentsController::class, function () {
+describe(DownloadStructuredPaymentsCsvController::class, function () {
     it('authenticates the amortisation schedule endpoint', function () {
         $application = Application::factory()->owned()->create();
 
-        getJson(route('api.v2.calculators.structured-payments.loan.download', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.download-csv', $application))
             ->assertUnauthorized();
     });
 
@@ -30,7 +30,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
 
         $application = Application::factory()->owned()->create();
 
-        getJson(route('api.v2.calculators.structured-payments.loan.download', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.download-csv', $application))
             ->assertForbidden();
     });
 
@@ -39,7 +39,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
 
         $application = Application::factory()->owned($user)->create();
 
-        getJson(route('api.v2.calculators.structured-payments.loan.download', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.download-csv', $application))
             ->assertNotFound();
     });
 
@@ -57,7 +57,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
             ]),
         ]);
 
-        getJson(route('api.v2.calculators.structured-payments.loan.download', $application))
+        getJson(route('api.v2.calculators.structured-payments.loan.download-csv', $application))
             ->assertOk()
             ->assertDownload("amortisation-schedule-{$application->guid}.csv");
     });
@@ -67,7 +67,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
 
         $application = Application::factory()->owned($user)->create();
 
-        getJson(route('api.v2.calculators.structured-payments.calculator.download', [
+        getJson(route('api.v2.calculators.structured-payments.calculator.download-csv', [
             'application' => $application->guid,
             'calculator' => 'foobar',
         ]))
@@ -83,7 +83,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
             Calculator::factory()->propertyDevelopmentFundingWorksheet()->create()
         );
 
-        getJson(route('api.v2.calculators.structured-payments.calculator.download', [
+        getJson(route('api.v2.calculators.structured-payments.calculator.download-csv', [
             'application' => $application->guid,
             'calculator' => $calculator->id,
         ]))
@@ -101,7 +101,7 @@ describe(DownloadStructuredPaymentsController::class, function () {
             ->create()
             ->loanCalculator;
 
-        getJson(route('api.v2.calculators.structured-payments.calculator.download', [
+        getJson(route('api.v2.calculators.structured-payments.calculator.download-csv', [
             'application' => $application->guid,
             'calculator' => $calculator->id,
         ]))

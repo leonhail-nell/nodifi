@@ -40,8 +40,8 @@ final readonly class GotenbergGenerator implements PdfGeneratorInterface
             ->margins(
                 top: '18mm',
                 bottom: '18mm',
-                left: '15mm',
-                right: '15mm',
+                left: '10mm',
+                right: '10mm',
             );
 
         $hasHeaderTemplate = $this->view->exists($headerTemplatePath = $template.'-header');

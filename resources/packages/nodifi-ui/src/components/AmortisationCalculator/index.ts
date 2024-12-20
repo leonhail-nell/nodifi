@@ -1,6 +1,7 @@
 export * from './AmortisationCalculator.component';
 export * from './AmortisationCalculatorAction.component';
 export * from './AmortisationCalculatorBrokerage';
+export * from './AmortisationCalculatorDisclaimer.component';
 export * from './AmortisationCalculatorFeeDetails.component';
 export * from './AmortisationCalculatorFundingRequirements.component';
 export * from './AmortisationCalculatorLoanDetails.component';

@@ -5,20 +5,12 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Controllers;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
-use App\OpenApi\Attributes;
 use Illuminate\Http\Response;
 
-class DownloadStructuredPaymentsController
+class DownloadStructuredPaymentsCsvController
 {
-    #[Attributes\Operation('Download Amortisation Schedule')]
-    #[Attributes\Tag(ApiGroup::Tools->value)]
-    #[Attributes\Response(
-        description: 'A download response containing the CSV.',
-        type: 'text/csv'
-    )]
     public function __invoke(Application $application, ?Calculator $calculator = null)
     {
         $calculator ??= $application->calculators()->amortisationSchedule()->forLoan()->first();
@@ -36,6 +28,11 @@ class DownloadStructuredPaymentsController
 
         return response()->streamDownload(function () use ($amortisationCalculator) {
             $fh = fopen('php://output', 'w');
+
+            throw_if(
+                $fh === false,
+                exception: new \RuntimeException('Failed to open output stream.'),
+            );
 
             fputcsv($fh, [
                 'Period',

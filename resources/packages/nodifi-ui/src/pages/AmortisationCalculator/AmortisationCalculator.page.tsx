@@ -6,13 +6,14 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PageTitleProps,
+  SplitButton,
 } from '@/components';
 import { AmortisationCalculatorType } from '@/constants';
 import {
   StructuredPaymentPeriodsRequest,
   useAmortisationCalculator,
   useDownloadAmortisationCalculator,
+  useDownloadRepaymentSchedule,
   useGetAmortisationCalculator,
   useStoreAmortisationCalculator,
   useStructuredPaymentPeriods,
@@ -22,6 +23,8 @@ import { useNotifications } from '@/providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType, EnumsFinancialMethod } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { LoadingButton } from '@mui/lab';
+import { Stack } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -33,7 +36,8 @@ export const AmortisationCalculator = () => {
   const { mutate: storeAmortisationCalculator, isLoading: storeAmortisationCalculatorIsLoading } =
     useStoreAmortisationCalculator();
   const { data: calculatedResults, isFetching, isError } = useAmortisationCalculator(formData);
-  const { mutate: downloadCsv, isLoading: downloadCsvIsLoading } = useDownloadAmortisationCalculator();
+  const { mutate: downloadCsv } = useDownloadAmortisationCalculator();
+  const { mutate: downloadPdf } = useDownloadRepaymentSchedule();
   const { mutate: updateLoanDetails, isLoading: updateLoanDetailsIsLoading } = useUpdateLoanDetails();
   const { data: structuredPaymentPeriods } = useStructuredPaymentPeriods(structuredPayments);
   const {
@@ -41,6 +45,7 @@ export const AmortisationCalculator = () => {
     isSuccess: storedCalculatorIsSuccess,
     isFetching: storedCalculatorIsFetching,
   } = useGetAmortisationCalculator(application);
+  const [splitLoader, setSplitLoader] = useState(false);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
@@ -140,13 +145,61 @@ export const AmortisationCalculator = () => {
       return addNotification({ title: 'Application ID is required', severity: 'error' });
     }
 
-    downloadCsv(
-      { application },
+    setSplitLoader(true);
+    storeAmortisationCalculator(
       {
-        onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
+        application,
+        type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
+        input: getValues(),
+      },
+      {
+        onSuccess: () =>
+          downloadCsv(
+            { application },
+            {
+              onSettled: () => setSplitLoader(false),
+              onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
+            }
+          ),
+        onError: () => {
+          setSplitLoader(false);
+          addNotification({ title: 'Failed to save loan calculator', severity: 'error' });
+        },
       }
     );
-  }, [addNotification, application, downloadCsv]);
+  }, [addNotification, application, downloadCsv, getValues, setSplitLoader, storeAmortisationCalculator]);
+
+  const handleExportPdf = useCallback(async () => {
+    if (!application) {
+      return addNotification({ title: 'Application ID is required', severity: 'error' });
+    }
+
+    setSplitLoader(true);
+    storeAmortisationCalculator(
+      {
+        application,
+        type: CalculatorsEnumsCalculatorType.AmortisationCalculator,
+        input: getValues(),
+      },
+      {
+        onSuccess: () =>
+          downloadPdf(
+            { application },
+            {
+              onSettled: () => setSplitLoader(false),
+              onError: () => addNotification({ title: 'Failed to download PDF', severity: 'error' }),
+            }
+          ),
+        onError: () => {
+          setSplitLoader(false);
+          addNotification({
+            title: 'Failed to save loan calculator',
+            severity: 'error',
+          });
+        },
+      }
+    );
+  }, [addNotification, application, downloadPdf, getValues, setSplitLoader, storeAmortisationCalculator]);
 
   const handleUpdateLoanDetails = useCallback(async () => {
     if (!application) {
@@ -167,22 +220,6 @@ export const AmortisationCalculator = () => {
     )();
   }, [addNotification, application, handleSubmit, updateLoanDetails]);
 
-  const pageActions: PageTitleProps['actions'] = useMemo(() => {
-    return [
-      {
-        label: 'Export CSV',
-        onClick: handleExportCsv,
-        disabled: downloadCsvIsLoading,
-        variant: 'light',
-      },
-      {
-        label: 'Update Loan Details',
-        onClick: handleUpdateLoanDetails,
-        disabled: updateLoanDetailsIsLoading,
-      },
-    ];
-  }, [handleExportCsv, downloadCsvIsLoading, updateLoanDetailsIsLoading, handleUpdateLoanDetails]);
-
   const results = calculatedResults || storedCalculator?.results;
 
   const handleSetRegularRepayment = useCallback(
@@ -201,12 +238,46 @@ export const AmortisationCalculator = () => {
     [handleSave, handleSubmit, reset, setValue]
   );
 
+  const exportSubActions = useMemo(
+    () => [
+      {
+        title: 'Export PDF',
+        onClick: handleExportPdf,
+      },
+    ],
+    [handleExportPdf]
+  );
+
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <NavigationBack onClick={() => navigate(-1)} label={'Deal Enablement'} />
 
-        <PageTitle title="Loan Calculator" actions={pageActions} />
+        <PageTitle
+          title={'Loan Calculator'}
+          actions={
+            <Stack direction={'row'} spacing={1}>
+              <SplitButton
+                variant={'light'}
+                buttonText={'Export CSV'}
+                buttonProps={{
+                  onClick: handleExportCsv,
+                  loading: splitLoader,
+                }}
+                actions={exportSubActions}
+                sx={{ alignSelf: 'start' }}
+              />
+
+              <LoadingButton
+                onClick={handleUpdateLoanDetails}
+                loading={updateLoanDetailsIsLoading}
+                variant={'contained'}
+              >
+                Update Loan Details
+              </LoadingButton>
+            </Stack>
+          }
+        />
       </PageHeader>
 
       <PageContent isLoading={storedCalculatorIsFetching}>
@@ -227,7 +298,7 @@ export const AmortisationCalculator = () => {
           text: 'Save',
           onClick: handleSave,
           buttonProps: {
-            loading: storeAmortisationCalculatorIsLoading,
+            loading: storeAmortisationCalculatorIsLoading && !splitLoader,
           },
         }}
         secondaryAction={{

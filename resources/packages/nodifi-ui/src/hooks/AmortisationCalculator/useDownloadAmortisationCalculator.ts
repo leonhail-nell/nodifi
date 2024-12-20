@@ -17,7 +17,7 @@ export const useDownloadAmortisationCalculator = () => {
     mutationKey: ['useDownloadAmortisationCalculator'],
     mutationFn: async ({ application, calculator }: DownloadAmortisationCalculatorRequest) => {
       const data = await client.get<Blob>(
-        `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}/download`,
+        `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}/download-csv`,
         undefined,
         {
           responseType: 'blob',

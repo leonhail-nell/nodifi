@@ -34,9 +34,9 @@ class LaravelPdfGenerator implements PdfGeneratorInterface
             ->format(Format::A4)
             ->margins(
                 top: 18,
-                right: 15,
+                right: 10,
                 bottom: 18,
-                left: 15,
+                left: 10,
             )
             ->withBrowsershot(function (Browsershot $browsershot) {
                 $args = self::DEFAULT_PUPPETEER_ARGS;

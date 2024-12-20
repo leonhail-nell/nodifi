@@ -1,4 +1,4 @@
-<table  style="width: 100%; padding-left: 50px; padding-right: 50px;">
+<table style="width: 100%; padding-left: 38px; padding-right: 38px;">
     <tbody>
         <tr>
             <td style="text-align: left;">
