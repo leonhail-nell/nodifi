@@ -321,23 +321,21 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
      */
     public function income(): Collection
     {
-        return collect($this->income)->map->toNodifi()
-            ->when($this->incomeYearToDate, fn (Collection $c) => $c->push($this->incomeYearToDate->toNodifi()))
-            ->when($this->incomeRecent, fn (Collection $c) => $c->push($this->incomeRecent->toNodifi()))
-            ->when($this->incomePrevious, fn (Collection $c) => $c->push($this->incomePrevious->toNodifi()))
-            ->when($this->incomePrior, fn (Collection $c) => $c->push($this->incomePrior->toNodifi()))
-            ->transform(fn ($income) => array_merge($income, [
+        return collect([
+            [
                 'kind_id' => Income::businessIncome()->value,
                 'abn' => $this->ABN,
                 'business_name' => $this->businessName,
                 'contact_person_direct_mobile' => $this->contact?->officeMobile->number ?? null,
                 'income_period' => null,
                 'reporting_period' => null,
+                'start_date' => null,
+                'end_date' => null,
+                'profit_before_tax_annual' => $this->declaredIncome?->incomeAmount,
                 'incomeable_type' => 'businesses',
                 'incomeable_id' => $this->uniqueID,
-            ]))
-            ->unique('start_date')
-            ->sortByDesc('start_date');
+            ],
+        ]);
     }
 
     public function references(): array

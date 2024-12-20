@@ -35286,26 +35286,6 @@ parameters:
 			path: app/Nodifi/Lixi/LixiTraveler.php
 
 		-
-			message: "#^Cannot call method toNodifi\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\\\IncomePrevious\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/CompanyApplicant.php
-
-		-
-			message: "#^Cannot call method toNodifi\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\\\IncomePrior\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/CompanyApplicant.php
-
-		-
-			message: "#^Cannot call method toNodifi\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\\\IncomeRecent\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/CompanyApplicant.php
-
-		-
-			message: "#^Cannot call method toNodifi\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\\\IncomeYearToDate\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/CompanyApplicant.php
-
-		-
 			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\CompanyApplicant\\:\\:applicantType\\(\\) should return App\\\\Nodifi\\\\Lixi\\\\Enum\\\\ApplicantType but returns App\\\\Nodifi\\\\Lixi\\\\Enum\\\\ApplicantType\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/CompanyApplicant.php

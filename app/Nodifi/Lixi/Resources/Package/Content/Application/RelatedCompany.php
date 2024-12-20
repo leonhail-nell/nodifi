@@ -16,6 +16,7 @@ use App\Nodifi\Lixi\Enum\TrusteeType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Contact;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Trustee;
 use Carbon\CarbonInterface;
 
 class RelatedCompany extends LixiDataTransferObject
@@ -87,8 +88,10 @@ class RelatedCompany extends LixiDataTransferObject
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Shareholder[]|null */
     public ?array $shareholder;
 
+    public ?Trustee $trustee;
+
     /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany\Trustee[]|null */
-    public ?array $trustee;
+    public ?array $trustees;
 
     public ?string $TPBNumber;
 

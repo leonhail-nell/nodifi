@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use Illuminate\Testing\Assert;
 use Tests\TestCase;
@@ -27,60 +28,17 @@ it('identifies net monthly income', function () {
             '@StartDate' => '2019-07-01',
             '@EndDate' => '2020-06-30',
         ],
+        'DeclaredIncome' => [
+            '@IncomeAmount' => 200_000.00,
+        ],
     ]);
 
     Assert::assertArraySubset([
         [
-            'start_date' => '2021-07-01',
+            'kind_id' => Income::businessIncome()->value,
+            'profit_before_tax_annual' => 200_000.00,
+            'start_date' => null,
             'end_date' => null,
-        ],
-        [
-            'start_date' => '2020-07-01',
-            'end_date' => '2021-06-30',
-        ],
-        [
-            'start_date' => '2019-07-01',
-            'end_date' => '2020-06-30',
-        ],
-        [
-            'start_date' => '2018-07-01',
-            'end_date' => '2019-06-30',
-        ],
-    ], $applicant->income()->values()->all());
-});
-
-it('dedupes company applicant income', function () {
-    $applicant = new CompanyApplicant([
-        'BusinessIncome' => [
-            [
-                'start_date' => '2020-07-01',
-                'end_date' => '2021-06-30',
-            ],
-            [
-                'start_date' => '2021-07-01',
-                'end_date' => null,
-            ],
-        ],
-        'IncomeYearToDate' => [
-            'start_date' => '2021-07-01',
-            'end_date' => null,
-        ],
-        'IncomeRecent' => [
-            'start_date' => '2020-07-01',
-            'end_date' => '2021-06-30',
-        ],
-    ]);
-
-    expect($applicant->income())->toHaveCount(2);
-
-    Assert::assertArraySubset([
-        [
-            'start_date' => '2021-07-01',
-            'end_date' => null,
-        ],
-        [
-            'start_date' => '2020-07-01',
-            'end_date' => '2021-06-30',
         ],
     ], $applicant->income()->values()->all());
 });
