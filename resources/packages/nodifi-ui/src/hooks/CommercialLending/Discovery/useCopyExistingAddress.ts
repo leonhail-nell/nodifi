@@ -1,10 +1,11 @@
 import { useHttpClientContext } from '@/providers';
 import { CopyExistingAddressDrawerSchemaType } from '@/schemas';
+import { QueryKeys } from '@/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface CopyExistingAddressParams {
-  application?: string;
-  people?: string;
+  application: string;
+  people: string;
   data?: CopyExistingAddressDrawerSchemaType;
 }
 
@@ -15,8 +16,10 @@ export const useCopyExistingAddress = () => {
   return useMutation({
     mutationFn: ({ application, people, data }: CopyExistingAddressParams) =>
       client.post(`applications/${application}/forms/people/${people}/copy-address`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+    onSuccess: (_, { application, people }) => {
+      queryClient.invalidateQueries({
+        queryKey: QueryKeys.applications.forms.people.show(application, people),
+      });
     },
   });
 };

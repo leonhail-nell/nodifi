@@ -1,6 +1,7 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
 import { Modal } from '@/constants';
 import { useCopyAddressHistory, useCopyableAddressHistories, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -11,13 +12,19 @@ interface CopyApplicantAddressHistoryDrawerProps {
 
 export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAddressHistoryDrawerProps) => {
   const { mutate: copyAddressHistory, isLoading: copyAddressHistoryIsLoading } = useCopyAddressHistory();
+  const { addNotification } = useNotifications();
   const { application } = useParams();
   const people = useCopyableAddressHistories(application, personId);
   const [, close, isOpen] = useModal(Modal.PeopleCopyApplicantAddressHistory);
   const [selected, setSelected] = useState('');
 
   const handleCopyAddressHistory = useCallback(() => {
-    if (!selected) return;
+    if (!application || !personId) {
+      return addNotification({
+        title: 'Application or person ID is missing',
+        severity: 'error',
+      });
+    }
 
     copyAddressHistory(
       {
@@ -29,7 +36,7 @@ export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAdd
         onSuccess: close,
       }
     );
-  }, [selected, copyAddressHistory, application, personId, close]);
+  }, [addNotification, selected, copyAddressHistory, application, personId, close]);
 
   const handleSave = useCallback(() => {
     handleCopyAddressHistory();

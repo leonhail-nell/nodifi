@@ -46,6 +46,13 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
   const hideEndDate = type === NodifiEnumValuesOccupancySituation.Current || type === null;
 
   const handleCopyExistingAddress = useCallback(() => {
+    if (!application || !personId) {
+      return addNotification({
+        title: 'Application or person ID is missing',
+        severity: 'error',
+      });
+    }
+
     handleSubmit((data) =>
       copyExistingAddress(
         {
