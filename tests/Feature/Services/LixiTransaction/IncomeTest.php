@@ -2,14 +2,22 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\User;
+use Illuminate\Support\Facades\Bus;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Services', 'Lixi');
+
+beforeEach(function () {
+    Bus::fake([
+        CreateFoldersForApplication::class,
+    ]);
+});
 
 it('handles applicant income', function (string $package, string $kind, string $resource, int $count) {
     /** @var \App\User $actor */

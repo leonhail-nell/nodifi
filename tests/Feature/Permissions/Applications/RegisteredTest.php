@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\Permissions\Applications;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Facades\Bus;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -29,6 +31,10 @@ class RegisteredTest extends TenantedTestCase
     /** @test */
     public function can_create_a_new_application(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [

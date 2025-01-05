@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\MyCRM\RequestHeader;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Events\Lead\Created;
@@ -19,6 +20,7 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
@@ -38,6 +40,12 @@ uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
 )->group('Services', 'Lixi');
+
+beforeEach(function () {
+    Bus::fake([
+        CreateFoldersForApplication::class,
+    ]);
+});
 
 it('can ingest a lixi package', function () {
     Event::fake(TriggeredService::class);

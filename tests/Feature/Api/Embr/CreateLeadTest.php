@@ -1,5 +1,6 @@
 <?php
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\ClientApi\Scope;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -10,6 +11,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
+use Illuminate\Support\Facades\Bus;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksForrest;
 use Tests\Concerns\MocksSnowflakes;
@@ -28,6 +30,10 @@ uses(
 
 beforeEach(function () {
     test()->travelTo('2024-06-26 12:50:00');
+
+    Bus::fake([
+        CreateFoldersForApplication::class,
+    ]);
 
     config(['bits.epoch' => test()->now()]);
 

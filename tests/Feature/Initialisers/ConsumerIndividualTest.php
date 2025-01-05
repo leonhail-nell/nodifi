@@ -2,11 +2,13 @@
 
 namespace Tests\Feature\Initialisers;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\Nodifi\Initialisers\ConsumerIndividual;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Bus;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -17,6 +19,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_can_initialise_a_new_consumer_individual_application(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->ungrouped()->create();
 
@@ -42,6 +48,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_can_specify_primary_applicant_details_when_intialising_an_application(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
@@ -61,6 +71,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_can_specify_loan_details_when_initialising_an_application(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
@@ -76,6 +90,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_can_specify_sub_details_when_initialising_an_application(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
@@ -92,6 +110,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_can_specify_current_occupancy_details_when_initialising_an_application(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
@@ -119,6 +141,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_associates_the_request_user_if_set(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();
 
@@ -133,6 +159,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_can_associate_an_application_with_a_group(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->ungrouped()->create();
 
@@ -148,6 +178,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_accounts_for_missing_group(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->ungrouped()->create();
 
@@ -163,6 +197,10 @@ class ConsumerIndividualTest extends TenantedTestCase
     /** @test */
     public function it_prevents_using_groups_that_cannot_own_applications(): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->ungrouped()->create();
 

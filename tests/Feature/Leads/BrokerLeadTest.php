@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Leads;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\User;
+use Illuminate\Support\Facades\Bus;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseHas;
@@ -12,6 +14,12 @@ use function Pest\Laravel\assertDatabaseHas;
 uses(
     TenantedTestCase::class,
 );
+
+beforeEach(function () {
+    Bus::fake([
+        CreateFoldersForApplication::class,
+    ]);
+});
 
 it('it cant create a lead using a PAT without a scope', function () {
     $user = User::factory()->b2b()->withDefaultGroup()->active()->create();

@@ -2,11 +2,13 @@
 
 namespace Tests\Feature\Regression\FLEX6477;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Database\Seeders\Tests\FLEX1_6477Seeder;
+use Illuminate\Support\Facades\Bus;
 use Laravel\Passport\Passport;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
@@ -59,6 +61,10 @@ abstract class Base extends TenantedTestCase
      */
     public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         $owner = User::firstWhere('username', $username);
         $group = Group::firstWhere('name', $this->groupName($owningGroup));
 

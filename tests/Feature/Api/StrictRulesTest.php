@@ -2,11 +2,13 @@
 
 namespace Tests\Feature\Api;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Database\Seeders\Tests\ValidationRulesTestSeeder;
+use Illuminate\Support\Facades\Bus;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -213,6 +215,10 @@ class StrictRulesTest extends TenantedTestCase
      */
     public function it_requires_valid_status_when_creating_an_application(?string $statusName, int $status): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->canOwnApplications()->create();
 
@@ -264,6 +270,10 @@ class StrictRulesTest extends TenantedTestCase
      */
     public function it_requires_valid_stage_when_creating_an_application(?string $stage, int $status): void
     {
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
+
         /** @var \App\Models\Application\Group $group */
         $group = Group::factory()->canOwnApplications()->create();
 

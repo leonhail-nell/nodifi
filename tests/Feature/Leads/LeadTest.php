@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Leads;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\YesNo;
 use App\Leads\Webhooks\LeadWebhook;
 use App\Models\Application\Lead;
@@ -19,6 +20,12 @@ use function Pest\Laravel\postJson;
 uses(
     TenantedTestCase::class,
 );
+
+beforeEach(function () {
+    Bus::fake([
+        CreateFoldersForApplication::class,
+    ]);
+});
 
 it('it processes an unbounce webhook when nested data_json', function () {
     config()->set('webhook-client.configs.2.signing_secret', 'thisisasecret');

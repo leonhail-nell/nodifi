@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Nodifi\Enum\Values\ApplicationType;
 use Database\Seeders\Tests\CreateApplicationControllerTestSeeder;
+use Illuminate\Support\Facades\Bus;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
 
@@ -12,6 +14,10 @@ uses(TenantedTestCase::class)
 
 beforeEach(function () {
     $this->seed(CreateApplicationControllerTestSeeder::class);
+
+    Bus::fake([
+        CreateFoldersForApplication::class,
+    ]);
 
     $this->paginatedDataKey = 'applications';
 

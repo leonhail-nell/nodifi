@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Postman\Application;
 
+use App\Box\Jobs\CreateFoldersForApplication;
+use Illuminate\Support\Facades\Bus;
 use Tests\AssertApplication;
 use Tests\Feature\Postman\Application\Resources\CreditCard;
 use Tests\Feature\Postman\Application\Resources\Investment;
@@ -24,6 +26,10 @@ class ConsumerIndividualTest extends Application
     protected function setUp(): void
     {
         parent::setUp();
+
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
 
         $this->creditCard = new CreditCard();
         $this->investment = new Investment();

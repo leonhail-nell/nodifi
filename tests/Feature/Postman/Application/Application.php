@@ -2,10 +2,12 @@
 
 namespace Tests\Feature\Postman\Application;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application as ApplicationModel;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Bus;
 use Laravel\Passport\Passport;
 use Tests\AssertApplication;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -38,6 +40,10 @@ abstract class Application extends TenantedTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
 
         Passport::actingAs(
             $this->actor = $this->resolveActor('user')

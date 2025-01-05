@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Occupancy;
@@ -13,6 +14,7 @@ use App\User;
 use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
@@ -24,6 +26,12 @@ uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
 )->group('ExcludeParallel', 'Slow', 'SalesforceCanvas');
+
+beforeEach(function () {
+    Bus::fake([
+        CreateFoldersForApplication::class,
+    ]);
+});
 
 it('requires the consumer secret to be set', function () {
     $payload = $this->payload('salesforce-canvas-context', [

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
+use App\Box\Jobs\CreateFoldersForApplication;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\Concerns\MocksForrest;
@@ -14,6 +16,10 @@ class TemplateServiceTest extends TenantedTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Bus::fake([
+            CreateFoldersForApplication::class,
+        ]);
 
         Storage::fake();
         Passport::actingAs($this->resolveActor('admin'));

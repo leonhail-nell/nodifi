@@ -2,6 +2,7 @@
 
 namespace App\Listeners;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Events\Application\Created;
 use App\Events\Application\Updated;
 use Illuminate\Events\Dispatcher;
@@ -52,6 +53,15 @@ class ApplicationEventSubscriber
         }
     }
 
+    public function createBoxFolder($event)
+    {
+        $application = $event->application;
+
+        if (is_null($application->box)) {
+            CreateFoldersForApplication::dispatch($application);
+        }
+    }
+
     /**
      * Register the listeners for the subscriber.
      */
@@ -59,6 +69,7 @@ class ApplicationEventSubscriber
     {
         $events->listen(Created::class, self::class.'@attachOwner');
         $events->listen(Created::class, self::class.'@attachOwnerToUser');
+        $events->listen(Created::class, self::class.'@createBoxFolder');
         $events->listen(Created::class, self::class.'@attachAuthUserToUsers');
         $events->listen(Updated::class, self::class.'@attachAuthUserToUsers');
     }
