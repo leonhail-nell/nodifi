@@ -47,6 +47,7 @@ class ExecuteReferralHubAgreement
         if (($firstTimeAgreement = is_null($referralHubAgreement)) || $referralHubAgreement->isTerminated()) {
             $terms = $referralHub->terms()->mostRecent()->first() ?: ReferralHubAgreementTerms::default()->first();
 
+            /** @var ReferralHubAgreement $referralHubAgreement */
             $referralHubAgreement = $referralHub->agreements()->create([
                 'group_id' => $user->defaultGroup->id,
                 'referral_hub_agreement_terms_id' => $terms->id,
@@ -67,7 +68,7 @@ class ExecuteReferralHubAgreement
                 'percentage_fees' => $fee->percentage_fees,
             ]));
 
-            $this->sendHubAgreementAcceptedEmail($referralHub, $user, $firstTimeAgreement);
+            $this->sendHubAgreementAcceptedEmail($referralHubAgreement, $user, $firstTimeAgreement);
 
             $this->syncIntroducer($user, $referralHub);
 
@@ -79,15 +80,18 @@ class ExecuteReferralHubAgreement
             'executed_at' => Date::now(),
         ]);
 
-        $this->sendHubAgreementAcceptedEmail($referralHub, $user);
+        $this->sendHubAgreementAcceptedEmail($referralHubAgreement, $user);
 
         $this->syncIntroducer($user, $referralHub);
 
         return $referralHubAgreement;
     }
 
-    private function sendHubAgreementAcceptedEmail(ReferralHub $referralHub, User $user, bool $firstTimeAgreement = false): void
+    private function sendHubAgreementAcceptedEmail(ReferralHubAgreement $referralHubAgreement, User $user, bool $firstTimeAgreement = false): void
     {
+        /** @var ReferralHub $referralHub */
+        $referralHub = $referralHubAgreement->referralHub;
+
         if ($firstTimeAgreement && ($referralHub->automatically_create_default_agreement || $referralHub->only_enterprise_accessible)) {
             return;
         }
@@ -100,7 +104,7 @@ class ExecuteReferralHubAgreement
 
         $referralHub->group?->referralAgreementExecutors()->each(
             fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
-                ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor))
+                ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor, $referralHubAgreement))
         );
     }
 

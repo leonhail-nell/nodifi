@@ -7,6 +7,7 @@ namespace App\ReferralHubs\Mail;
 use App\Enums\Crm;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreement;
 use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -21,6 +22,7 @@ abstract class ReferralHubMailable extends Mailable
         public ReferralHub $referralHub,
         public Group $group,
         public ?User $requestedBy = null,
+        public ?ReferralHubAgreement $agreement = null,
     ) {}
 
     protected function resolveRedirectUrl(string $urlPath = ''): string

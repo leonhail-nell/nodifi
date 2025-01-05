@@ -14,6 +14,7 @@ use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PSPSyncIntroducer;
 use App\ReferralHubs\Actions\Agreement\ExecuteReferralHubAgreement;
 use App\ReferralHubs\Mail\NewReferralAgreementAcceptedMailable;
 use App\User;
+use App\Values\AustralianPhoneNumber;
 use Carbon\CarbonInterface;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Date;
@@ -216,10 +217,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
                 $principal = $this->principals->get($index++);
 
                 expect($mailable)
-                    ->referralHub->toBe($this->hub)
+                    ->referralHub->id->toBe($this->hub->id)
                     ->hasSubject('New Referral Agreement Accepted | Asset Finance Exchange')
                     ->and($mailable)->assertSeeInHtml("Hi {$principal->first_name},")
-                    ->and($mailable)->assertSeeInHtml('You can view the details of the agreement within NodifiCRM.');
+                    ->and($mailable)->assertSeeInHtml('To see the full details of the agreement, please view within NodifiCRM.');
 
                 return $mailable->hasTo($principal->email, $principal->name);
             });
@@ -230,6 +231,45 @@ describe(ExecuteReferralHubAgreement::class, function () {
                 return $mailable->hasTo($notSentToMe->email, $notSentToMe->name);
             }
         );
+    });
+
+    it('will have the agreement group information in the mailable', function () {
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        $this->user->defaultGroup->forceFill([
+            'name' => 'Test Group',
+            'email' => 'fake@email.com',
+            'phone' => '0411111111',
+        ])->save();
+
+        expect(app(ExecuteReferralHubAgreement::class)
+            ->__invoke($this->user, $this->hub)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
+            ->group_id->toBe($this->user->defaultGroup->id)
+            ->referral_hub_agreement_terms_id->toBe($terms->id)
+            ->created_by_id->toBe($this->user->id)
+            ->executed_by_id->toBe($this->user->id)
+            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+
+        Mail::assertQueuedCount(2);
+
+        $index = 0;
+        Mail::assertQueued(
+            NewReferralAgreementAcceptedMailable::class,
+            function (NewReferralAgreementAcceptedMailable $mailable) use (&$index) {
+                $principal = $this->principals->get($index++);
+
+                expect($mailable)
+                    ->referralHub->id->toBe($this->hub->id)
+                    ->hasSubject('New Referral Agreement Accepted | Asset Finance Exchange')
+                    ->and($mailable)->assertSeeInHtml("Hi {$principal->first_name},")
+                    ->and($mailable)->assertSeeInHtml('To see the full details of the agreement, please view within NodifiCRM.')
+                    ->and($mailable)->assertSeeInHtml($this->user->defaultGroup->name)
+                    ->and($mailable)->assertSeeInHtml($this->user->defaultGroup->email)
+                    ->and($mailable)->assertSeeInHtml(AustralianPhoneNumber::make($this->user->defaultGroup->phone)->formatted());
+
+                return $mailable->hasTo($principal->email, $principal->name);
+            });
     });
 
     it('will use specific terms if they are available', function () {
