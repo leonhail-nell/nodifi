@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Salesforce;
+
+use App\Http\Requests\Api\CreateSalesforceApplicationRequest;
+use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+
+final class CreateConsumerIndividualApplication extends CreateApplication
+{
+    public function __invoke(CreateSalesforceApplicationRequest $request): Application
+    {
+        $this->createApplication($request);
+
+        $this->createLoan(false, LoanType::assetFinance());
+
+        AddApplicationPart::make($this->application)
+            ->add($this->createPerson($this->primaryApplicant($request->collect('people')) ?: []))
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        return $this->application;
+    }
+}

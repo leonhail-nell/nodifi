@@ -3,7 +3,9 @@
 namespace App\Nodifi\Enum\Values;
 
 use App\Enums\Concerns\TriesFromNull;
+use App\Nodifi\Enum\Kinds\Loan;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use RuntimeException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -67,5 +69,22 @@ class ApplicationType extends Value
             static::commercialTrustIndividualTrustee(),
             static::commercialTrustCompanyTrustee(),
         ]);
+    }
+
+    public function toLoanType(): Loan
+    {
+        return match ($this->value) {
+            static::consumerIndividual()->value => Loan::individual(),
+            static::consumerIndividualNonBorrowingSpouse()->value => Loan::individual(),
+            static::consumerJoint()->value => Loan::individual(),
+            static::commercialCompany()->value => Loan::company(),
+            static::commercialPartnership()->value => Loan::partnership(),
+            static::commercialPAYGChattelMortgage()->value => Loan::company(),
+            static::commercialSoleTrader()->value => Loan::soleTrader(),
+            static::commercialTrustIndividualTrustee()->value => Loan::trust(),
+            static::commercialTrustCompanyTrustee()->value => Loan::trust(),
+            static::commercialLending()->value => Loan::company(),
+            default => throw new RuntimeException('An unhandled Application Type was encountered.')
+        };
     }
 }

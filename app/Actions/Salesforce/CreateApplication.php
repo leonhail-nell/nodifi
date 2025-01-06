@@ -1,0 +1,144 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Salesforce;
+
+use App\Enums\YesNo;
+use App\Http\Requests\Api\CreateSalesforceApplicationRequest;
+use App\Models\Application\Address;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Loan;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values;
+use Illuminate\Support\Collection;
+use RuntimeException;
+
+abstract class CreateApplication
+{
+    protected Application $application;
+
+    protected array $addresses = [];
+
+    abstract public function __invoke(CreateSalesforceApplicationRequest $request): Application;
+
+    protected function createApplication(CreateSalesforceApplicationRequest $request): Application
+    {
+        return $this->application = Application::forceCreate([
+            'type' => Values\ApplicationType::from($request->input('applicationType')),
+            'source_external_reference' => $request->input('opportunityId'),
+            'owner_user_id' => $request->input('userId'),
+            'group_id' => $request->input('groupId'),
+        ]);
+    }
+
+    protected function createBusiness(array $data): Business
+    {
+        /** @var \App\Models\Application\Business */
+        $business = $this->application->businesses()->create([
+            'kind_id' => Kinds\Business::company()->value,
+            'business_legal_name' => $data['businessLegalName'] ?? null,
+            'registered_business_name' => $data['registeredBusinessName'] ?? null,
+            'abn_number' => $data['abnNumber'] ?? null,
+            'acn_number' => $data['acnNumber'] ?? null,
+            'business_phone_number' => $data['businessPhoneNumber'] ?? null,
+        ]);
+
+        $business->addresses()->attach($this->ensureAddressExists($data['registeredAddress'] ?? []));
+
+        return $business;
+    }
+
+    protected function createLoan(bool $forBusinessPurposes, Values\LoanType $loanType): Loan
+    {
+        /** @var \App\Models\Application\Loan */
+        $loan = $this->application->loan()->forceCreate([
+            'kind_id' => $this->application->type?->toLoanType()->value,
+            'loan_type' => $loanType->value,
+            'finance_for_business_purposes' => YesNo::fromBooleanValue($forBusinessPurposes),
+        ]);
+
+        return $loan;
+    }
+
+    protected function createOccupancy(Person $person, ?array $address): void
+    {
+        if (is_null($address)) {
+            return;
+        }
+
+        $address = $this->ensureAddressExists($address);
+        $occupancy = $this->application->occupancies()->create([
+            'occupancy_situation' => Values\OccupancySituation::current()->value,
+        ]);
+
+        $person->occupancies()->save($occupancy);
+        $occupancy->address()->associate($address);
+        $occupancy->save();
+    }
+
+    protected function createPerson(array $data): Person
+    {
+        $person = $this->application->people()->create([
+            'kind_id' => Kinds\Person::individual()->value,
+            'first_name' => $data['firstName'] ?? null,
+            'last_name' => $data['lastName'] ?? null,
+            'email' => $data['email'] ?? null,
+            'mobile_phone' => $data['mobilePhone'] ?? null,
+        ]);
+
+        $this->createOccupancy($person, $data['residentialAddress'] ?? null);
+
+        return $person;
+    }
+
+    protected function ensureAddressExists(array $address): ?Address
+    {
+        if (empty($address)) {
+            return null;
+        }
+
+        $fingerprint = $this->fingerprintAddress($address);
+
+        if (isset($this->addresses[$fingerprint])) {
+            return $this->addresses[$fingerprint];
+        }
+
+        $address = $this->application->addresses()->create([
+            'street_number' => $address['streetNumber'] ?? null,
+            'street_name' => $address['streetName'] ?? null,
+            'street_type' => $address['streetType'] ?? null,
+            'suburb' => $address['suburb'] ?? null,
+            'state' => $address['state'] ?? null,
+            'postcode' => $address['postcode'] ?? null,
+            'country' => $address['country'] ?? null,
+        ]);
+
+        $this->addresses[$fingerprint] = $address;
+
+        return $address;
+    }
+
+    protected function fingerprintAddress(array $address): string
+    {
+        if (($json = json_encode($address)) === false) {
+            throw new RuntimeException('Unable to fingerprint address data.');
+        }
+
+        return hash('sha256', $json);
+    }
+
+    protected function getParties(Collection $parties): Collection
+    {
+        return $parties->partition(
+            fn (array $party) => (bool) ($party['isApplicant'] ?? false) === true
+        );
+    }
+
+    protected function primaryApplicant(Collection $parties): ?array
+    {
+        return $parties->first(fn (array $party) => (bool) ($party['isApplicant'] ?? false) === true);
+    }
+}

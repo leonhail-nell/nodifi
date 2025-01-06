@@ -69,6 +69,7 @@ use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\ArchiveApplicationController;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
+use App\Http\Controllers\Api\Application\CreateSalesforceApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
@@ -150,6 +151,10 @@ Route::middleware([
         Route::prefix('address-search')->name('address-search.')->group(function () {
             Route::get('/address-details', AddressDetailsController::class)->name('address-details');
             Route::get('/autocomplete', AutocompleteController::class)->name('autocomplete');
+        });
+
+        Route::prefix('salesforce')->name('salesforce.')->group(function () {
+            Route::post('/applications', CreateSalesforceApplicationController::class)->name('applications.store');
         });
 
         Route::prefix('applications')->middleware(AuthorizeApplicationForms::class)->name('applications.')->group(function () {

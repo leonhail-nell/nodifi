@@ -1,0 +1,137 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Api;
+
+use App\Models\Application\Application;
+use App\Models\Application\Group;
+use App\Nodifi\Enum\Values\ApplicationType;
+use App\Rules\AustralianPhone;
+use App\Rules\MobilePhone;
+use App\User;
+use Closure;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class CreateSalesforceApplicationRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        /** @var \App\User|null */
+        $user = User::with([
+            'groups' => fn ($query) => $query->where('id', $this->string('groupId')),
+        ])->find($this->string('userId'));
+
+        if (is_null($user)) {
+            return false;
+        }
+
+        if (is_null($user->groups->first())) {
+            return false;
+        }
+
+        return $this->user()?->can('create', [
+            Application::class,
+            $user,
+            $user->groups->first(),
+        ]) ?: false;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'userId' => [
+                'required',
+                Rule::exists(User::class, 'id')->where('active', 1),
+            ],
+            'groupId' => [
+                'required',
+                Rule::exists(Group::class, 'id'),
+            ],
+            'financeForBusinessPurposes' => [
+                'required',
+                'boolean',
+            ],
+            'opportunityId' => [
+                'required',
+                'string',
+            ],
+            'applicationType' => [
+                'required',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (is_null(ApplicationType::tryFrom($value))) {
+                        $fail('Invalid :attribute `:value` specified.');
+                    }
+                },
+            ],
+            'people' => [
+                'array',
+                sprintf('required_if:applicationType,%s', implode(',', [
+                    ApplicationType::consumerIndividual()->value,
+                    ApplicationType::consumerJoint()->value,
+                    ApplicationType::consumerIndividualNonBorrowingSpouse()->value,
+                    ApplicationType::commercialPAYGChattelMortgage()->value,
+                    ApplicationType::commercialSoleTrader()->value,
+                ])),
+                'min:1',
+            ],
+            'people.*' => [
+                'array',
+            ],
+            'people.*.firstName' => [
+                'required',
+                'string',
+                'min:2',
+            ],
+            'people.*.lastName' => [
+                'required',
+                'string',
+                'min:2',
+            ],
+            'people.*.isApplicant' => [
+                'required',
+                'boolean',
+            ],
+            'people.*.email' => [
+                'required_without:mobilePhone',
+                'email',
+            ],
+            'people.*.mobilePhone' => [
+                'required_without:email',
+                new MobilePhone(),
+            ],
+            'people.*.residentialAddress' => [
+                'array:streetNumber,streetName,streetType,suburb,state,postcode,country',
+            ],
+            'businesses' => [
+                'array',
+                sprintf('required_unless:applicationType,%s', implode(',', [
+                    ApplicationType::consumerIndividual()->value,
+                    ApplicationType::consumerJoint()->value,
+                    ApplicationType::consumerIndividualNonBorrowingSpouse()->value,
+                    ApplicationType::commercialPAYGChattelMortgage()->value,
+                    ApplicationType::commercialSoleTrader()->value,
+                ])),
+                'min:1',
+            ],
+            'businesses.*' => [
+                'array',
+            ],
+            'businesses.*.isApplicant' => [
+                'required',
+                'boolean',
+            ],
+            'businesses.*.businessLegalName' => [
+                'required',
+            ],
+            'businesses.*.businessPhoneNumber' => [
+                'required',
+                new AustralianPhone(),
+            ],
+            'businesses.*.registeredAddress' => [
+                'array:streetNumber,streetName,streetType,suburb,state,postcode,country',
+            ],
+        ];
+    }
+}
