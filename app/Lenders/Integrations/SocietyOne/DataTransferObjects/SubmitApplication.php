@@ -32,7 +32,7 @@ class SubmitApplication extends SubmitApplicationRequest
         return new static([
             'quote' => Quote::fromModel($application->loan, $applicationQuoteId),
             'primaryIncome' => PrimaryIncome::fromModel($application),
-            'expenses' => Expenses::fromModel($application->expenses),
+            'expenses' => Expenses::fromModel($application->expenses, $application),
             'additionalIncome' => static::mapAdditionalIncome($primaryPerson),
             'debts' => static::mapDebts($primaryPerson),
         ]);
@@ -63,7 +63,7 @@ class SubmitApplication extends SubmitApplicationRequest
             ->filter(fn (Liability $liability) => ! blank(DebtType::fromNodifi(
                 LeadRelatedDataHelpers::getMostParentKindName('Liability', data_get($liability, 'kind.id')))
             ))
-            ->filter->isToBePaidOut()
+            ->reject->isToBePaidOut()
             ->map(fn (Liability $liability) => Debt::fromModel($liability))
             ->values()
             ->toArray();
