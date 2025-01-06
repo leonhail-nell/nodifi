@@ -10,6 +10,7 @@ use App\Calculators\YearToDateWages\Enums\Type;
 use App\Calculators\YearToDateWages\Requests\YTDWageCalculatorRequest;
 use App\Calculators\YearToDateWages\YearToDateWage as Output;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 /**
@@ -24,6 +25,8 @@ abstract class YTDWageCalculator extends TenantedTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Date::setTestNow('2023-06-06');
 
         $this->app->bind('request', fn () => Request::create('/', 'POST', [
             'financial_year_start' => '2023',

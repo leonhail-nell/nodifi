@@ -6,12 +6,17 @@ use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(
+    TenantedTestCase::class,
+);
 
 describe(StoreCalculatorAction::class, function () {
     it('creates default input and analysis for financial scorecards', function () {
+        Date::setTestNow('2024-06-01 00:00:00');
+
         $application = Application::factory()->create();
 
         $calculator = (new StoreCalculatorAction())->__invoke(
@@ -24,6 +29,8 @@ describe(StoreCalculatorAction::class, function () {
     });
 
     it('creates a consolidated group financial scorecard', function () {
+        Date::setTestNow('2024-06-01 00:00:00');
+
         $application = Application::factory()->create();
 
         $scorecard1 = Calculator::factory()->financialScorecard()->create();

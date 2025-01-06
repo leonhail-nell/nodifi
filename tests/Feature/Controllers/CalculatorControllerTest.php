@@ -37,6 +37,10 @@ use function Pest\Laravel\postJson;
 uses(TenantedTestCase::class)
     ->group('Calculators', 'AmortisationCalculator');
 
+beforeEach(function () {
+    Date::setTestNow('2024-04-10');
+});
+
 describe('List application calculators', function () {
     it('lists calculators for an application', function () {
         Passport::actingAs($user = $this->resolveActor('user'));

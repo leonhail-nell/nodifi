@@ -21,6 +21,8 @@ uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
 beforeEach(function () {
+    Date::setTestNow('2024-06-01 00:00:00');
+
     $this->actor = $this->resolveActor('user');
 
     $this->application = Application::factory()

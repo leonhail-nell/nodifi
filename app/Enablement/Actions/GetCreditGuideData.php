@@ -11,6 +11,7 @@ use App\MyCRM\Data\CreditLicense;
 use App\User;
 use Date;
 use Illuminate\Http\Response;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
@@ -37,10 +38,10 @@ class GetCreditGuideData
         $connector = MyCRMConnector::onBehalfOfUser($myCrmId = $loanWriter->mycrm_id);
         $creditLicense = $connector->creditLicense()->get((int) $myCrmId);
 
-        $this->validateLicenseeData($creditLicense, $application);
-
         $topLenders = $connector->topLenders()->get((int) $myCrmId);
         $licenseeLenders = $topLenders->licenseeInfo->topLenderList;
+
+        $this->validateLicenseeData($creditLicense, $licenseeLenders, $application);
 
         /** @var User $creditRepEmployee */
         $creditRepEmployee = $application->loan_writer;
@@ -87,12 +88,12 @@ class GetCreditGuideData
         );
     }
 
-    private function validateLicenseeData(CreditLicense $creditLicense, Application $application): void
+    private function validateLicenseeData(CreditLicense $creditLicense, Collection $topSixLenders, Application $application): void
     {
         $missingFields = collect(self::REQUIRED_LICENSEE_FIELDS)
             ->filter(fn ($value, $key) => empty($creditLicense->$key));
 
-        if ($missingFields->isNotEmpty()) {
+        if ($missingFields->isNotEmpty() || $topSixLenders->isEmpty()) {
             Log::error('Missing required licensee data.', [
                 'application_id' => $application->guid,
                 'mycrm_id' => $application->loan_writer?->mycrm_id,
@@ -104,6 +105,12 @@ class GetCreditGuideData
                     'address' => $creditLicense->address,
                     'idrPhone' => $creditLicense->idrPhone,
                     'idrEmail' => $creditLicense->idrEmail,
+                    'licenseeLender1' => $topSixLenders[0]?->lenderName ?? null,
+                    'licenseeLender2' => $topSixLenders[1]?->lenderName ?? null,
+                    'licenseeLender3' => $topSixLenders[2]?->lenderName ?? null,
+                    'licenseeLender4' => $topSixLenders[3]?->lenderName ?? null,
+                    'licenseeLender5' => $topSixLenders[4]?->lenderName ?? null,
+                    'licenseeLender6' => $topSixLenders[5]?->lenderName ?? null,
                 ],
             ]);
 

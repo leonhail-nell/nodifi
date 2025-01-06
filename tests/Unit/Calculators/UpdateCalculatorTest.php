@@ -6,12 +6,15 @@ use App\Calculators\Actions\UpdateCalculatorAction;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
 describe(UpdateCalculatorAction::class, function () {
     it('triggers the consolidated group scorecard to update when the child does', function () {
+        Date::setTestNow('2024-06-01 00:00:00');
+
         $parent = Calculator::factory()
             ->financialScorecard()
             ->withAggregateChildren()
@@ -34,6 +37,8 @@ describe(UpdateCalculatorAction::class, function () {
     });
 
     it('recalculates the consolidated group scorecard each time a child is updated', function () {
+        Date::setTestNow('2024-06-01 00:00:00');
+
         $parent = Calculator::factory()
             ->financialScorecard()
             ->withAggregateChildren(2)

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\Calculators\YearToDateWages\Enums\Frequency;
 use App\Calculators\YearToDateWages\Enums\Type;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -45,6 +46,8 @@ describe(CalculateYearToDateWageController::class, function () {
     });
 
     it('validates form inputs with bad request', function () {
+        Date::setTestNow('2024-07-26');
+
         Passport::actingAs($this->resolveActor('user'));
 
         postJson(
@@ -73,6 +76,8 @@ describe(CalculateYearToDateWageController::class, function () {
         string $annualisedAmount,
         string $ytdMonthly,
     ) {
+        Date::setTestNow('2024-07-26');
+
         Passport::actingAs($this->resolveActor('user'));
 
         postJson(
@@ -147,6 +152,8 @@ describe(CalculateYearToDateWageController::class, function () {
         string $annualisedAmount,
         string $ytdMonthly,
     ) {
+        Date::setTestNow('2024-07-26');
+
         Passport::actingAs($this->resolveActor('user'));
 
         postJson(
