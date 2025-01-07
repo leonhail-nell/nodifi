@@ -50,4 +50,8 @@ return [
     'gotenberg' => [
         'enabled' => env('FEATURE_GOTENBERG_ENABLED', false),
     ],
+
+    'commercial_scenarios_2025' => [
+        'enabled' => env('FEATURE_COMMERCIAL_SCENARIOS_2025_ENABLED'),
+    ],
 ];

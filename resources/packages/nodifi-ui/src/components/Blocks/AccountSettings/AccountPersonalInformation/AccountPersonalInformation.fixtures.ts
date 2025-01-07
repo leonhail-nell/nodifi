@@ -108,5 +108,6 @@ export const AccountPersonalInformationData = {
     integrations: true,
     internalUserFeatures: true,
     applicationForms: true,
+    commercialScenarios2025: true,
   },
 };

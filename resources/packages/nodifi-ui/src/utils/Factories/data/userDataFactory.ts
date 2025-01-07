@@ -24,6 +24,7 @@ class Factory extends BaseFactory<{ user: App.Data.UserData; tenant: App.Data.Te
           integrations: true,
           internalUserFeatures: true,
           applicationForms: true,
+          commercialScenarios2025: true,
         },
       },
       tenant: {
