@@ -10,6 +10,7 @@ use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\Attributes\WithoutRelations;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Cache;
@@ -20,7 +21,7 @@ class CreateFoldersForApplication implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(
-        protected Application $application,
+        #[WithoutRelations] protected Application $application,
         protected ?int $parentFolderId = null,
     ) {
         $this->parentFolderId ??= (int) config('boxapi.folder_id');
