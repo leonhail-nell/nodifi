@@ -38,7 +38,6 @@ export const QuoteResults = ({
   results,
   onChange,
   onClickResult,
-  isSaved = false,
   isLoading = false,
   isApplicationQuote = false,
 }: QuoteResultsProps) => {
@@ -118,7 +117,7 @@ export const QuoteResults = ({
       });
     }
 
-    if (!isSaved) {
+    if (quote?.id) {
       actions.push({
         label: 'Save As',
         icon: SaveAsOutlined,
@@ -133,7 +132,7 @@ export const QuoteResults = ({
     });
 
     return actions;
-  }, [handleProceedToApplication, isSaved, quote?.template, openGenerateQuotePdf, openSaveQuote, openSaveAsQuote]);
+  }, [handleProceedToApplication, quote?.template, quote?.id, openGenerateQuotePdf, openSaveQuote, openSaveAsQuote]);
 
   const onDrawerChange = useCallback(
     (quote: QuoteFormSchemaType) => {

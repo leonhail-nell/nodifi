@@ -1,5 +1,5 @@
 import { useHttpClientContext } from '@/providers';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export interface CreateQuoteRequest {
   id?: string;
@@ -41,10 +41,12 @@ export interface CreateQuoteRequest {
 
 export const useCreateQuote = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['createQuote'],
     mutationFn: async (data: CreateQuoteRequest) =>
       client.post<App.Data.Quotes.QuoteSettingData, CreateQuoteRequest>(`quotes`, data),
+    onSuccess: () => queryClient.resetQueries({ queryKey: ['quotes'] }),
   });
 };

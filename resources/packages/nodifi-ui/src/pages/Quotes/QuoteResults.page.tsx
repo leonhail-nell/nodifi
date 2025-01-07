@@ -107,7 +107,7 @@ export const QuoteResultsPage = () => {
 
   const handleSave = useCallback(
     (quote: QuoteFormSchemaType) => {
-      setFormState(undefined);
+      setFormState(quote);
       if (id) {
         editQuote.mutate(
           transformQuoteForMutation({
@@ -123,11 +123,12 @@ export const QuoteResultsPage = () => {
 
   const handleSaveAs = useCallback(
     async (quote: QuoteFormSchemaType) => {
+      setFormState({ ...quote, template: false });
       const response = await createQuote.mutateAsync(transformQuoteForMutation(quote));
-
+      setSaved(true);
       navigate(`/quotes/${response.id}`);
     },
-    [navigate, createQuote]
+    [setFormState, setSaved, navigate, createQuote]
   );
 
   const handleProceedToApplication = useCallback(

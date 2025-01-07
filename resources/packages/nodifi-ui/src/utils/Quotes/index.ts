@@ -23,6 +23,8 @@ export const transformRunQuoteResponse = (
   data: CreateQuoteRequest & { results: App.Data.Quotes.ResultData[] }
 ): QuoteFormSchemaType => {
   const baseQuoteForm = {
+    id: data.id,
+    template: data.template,
     results: data.results,
     assetInformation: {
       assetType: (data.assetType ?? '') as TypeOfEnumsQuoteAssetType,

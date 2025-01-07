@@ -9,7 +9,7 @@ export const useRunQuote = (params?: QuoteFormSchemaType) => {
   let data: CreateQuoteRequest | undefined;
 
   if (params) {
-    data = transformQuoteForMutation(params);
+    data = transformQuoteForMutation(params, params.template);
   }
 
   return useQuery({
