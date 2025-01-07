@@ -1,4 +1,5 @@
 import { LoadingStatus, NodifiIntegrations } from '@/constants';
+import { SvgIconComponent } from '@mui/icons-material';
 
 export type featureAccessType =
   | Array<keyof App.Data.UserSettingData | keyof App.Data.FeatureData>
@@ -86,3 +87,9 @@ export type ApplicationFormNavigationButtonProps = {
   label?: string;
   to: string;
 };
+
+export interface ApplicationTab {
+  label: string;
+  route: string;
+  icon: SvgIconComponent;
+}

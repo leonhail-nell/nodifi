@@ -1,0 +1,117 @@
+{
+  "get": {
+    "id": "259900883273805824",
+    "isApplicationClosed": false,
+    "isUnsecured": false,
+    "lenderDetailsData": {
+      "lender": null,
+      "otherLenderName": null,
+      "requiredAmount": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "totalAmountFinanced": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "monthlyRepayment": null,
+      "loanReference": null,
+      "financeForBusinessPurpose": true,
+      "loanProduct": "Asset Finance",
+      "loanType": "Commercial Asset",
+      "loanTerm": null,
+      "personalLoanReason": null,
+      "balloon": {
+        "value": "1111.00",
+        "currency": "$1,111.00"
+      },
+      "loanRate": 0,
+      "baseRate": 0,
+      "brokerageIncGst": null,
+      "paymentFrequency": null,
+      "paymentTerms": "In Arrears",
+      "monthlyAccountKeepingFee": null,
+      "totalCommission": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "lenderNotes": null
+    },
+    "fundingInsuranceData": {
+      "establishmentFee": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "establishmentFeeFinanced": true,
+      "ppsrFee": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "ppsrFeeFinanced": true,
+      "riskFee": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "riskFeeFinanced": true,
+      "originationFee": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "originationFeeFinanced": true,
+      "otherBankFees": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "otherBankFeesFinanced": true,
+      "lenderRebate": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "totalBankFees": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "totalFinancedFees": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "totalUpfrontFees": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "nafBeforeInsurance": {
+        "value": "0.00",
+        "currency": "$0.00"
+      }
+    },
+    "payoutData": {
+      "payoutQuote": null,
+      "actualPayoutAmount": null,
+      "payoutExpiry": null,
+      "actualPayoutDate": null
+    },
+    "fundingRequirementsData": {
+      "saleType": null,
+      "purchasePrice": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "deposit": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "tradeInAmount": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "payoutAmount": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "requiredLoanAmount": {
+        "value": "0.00",
+        "currency": "$0.00"
+      }
+    }
+  }
+}

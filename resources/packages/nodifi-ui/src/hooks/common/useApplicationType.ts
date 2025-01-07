@@ -1,12 +1,18 @@
+import { useApplication } from '@/hooks';
 import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType } from '@/types/enums';
+import { useParams } from 'react-router-dom';
 
-export const useApplicationType = (application?: App.Data.Applications.ApplicationData) => {
+export const useApplicationType = () => {
+  const { application } = useParams();
+  const { data: applicationData } = useApplication(application);
+
   return {
     isIndividualForBusiness:
-      application?.applicantType === NodifiEnumApplicantType.Person && application.isCommercial === true,
+      applicationData?.applicantType === NodifiEnumApplicantType.Person && applicationData.isCommercial === true,
     isIndividualNotForBusiness:
-      application?.applicantType === NodifiEnumApplicantType.Person && application.isCommercial === false,
-    isBusiness: application?.applicantType === NodifiEnumApplicantType.Business && application.isCommercial === true,
-    isCommercialLending: application?.applicationType === NodifiEnumValuesApplicationType.CommercialLending,
+      applicationData?.applicantType === NodifiEnumApplicantType.Person && applicationData.isCommercial === false,
+    isBusiness:
+      applicationData?.applicantType === NodifiEnumApplicantType.Business && applicationData.isCommercial === true,
+    isCommercial: applicationData?.applicationType === NodifiEnumValuesApplicationType.CommercialLending,
   };
 };

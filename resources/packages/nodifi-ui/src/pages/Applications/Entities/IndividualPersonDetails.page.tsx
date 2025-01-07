@@ -15,10 +15,10 @@ import {
 } from '@/components';
 import { useApplication, useGetIndividualPersonDetails } from '@/hooks';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { applicationPath } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ApplicationPath } from '../ApplicationDetails.page';
 
 export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.RoleTree.Data.Responses.NodeData }) => {
   const { application, structure } = useParams();
@@ -30,19 +30,19 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
 
   const handleDetailsEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/details`
+      `../../../../${applicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/details`
     );
   }, [applicationData, navigate, structure, node.id]);
 
   const handleGeneralExpensesEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/expenses`
+      `../../../../${applicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/expenses`
     );
   }, [applicationData, navigate, structure, node.id]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
     return navigate(
-      `../../../../${ApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
+      `../../../../${applicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
     );
   }, [applicationData, navigate, structure, node.id]);
 

@@ -7,12 +7,14 @@ import {
   BrokerageAndOriginationFeeInvoiceIndex,
   CommercialLendingIndex,
   CreateCreditPaper,
+  CreditPapers,
   Documents,
   EditBidDocument,
   EditCpdDocument,
   EditSecurity,
   Entities,
   EntitiesLayout,
+  Feasibility,
   GenerateDocument,
   IndividualNode,
   LoanDetails,
@@ -55,21 +57,11 @@ export const applicationRoutes = (): RouteObject[] => [
         children: [
           {
             path: 'loan-details',
-            children: [
-              {
-                index: true,
-                element: <LoanDetails />,
-              },
-            ],
+            element: <LoanDetails />,
           },
           {
             path: 'securities',
-            children: [
-              {
-                index: true,
-                element: <SecuritiesIndex />,
-              },
-            ],
+            element: <SecuritiesIndex />,
           },
           {
             path: 'servicing',
@@ -111,6 +103,14 @@ export const applicationRoutes = (): RouteObject[] => [
                 ],
               },
             ],
+          },
+          {
+            path: 'feasibility',
+            element: <Feasibility />,
+          },
+          {
+            path: 'credit-papers',
+            element: <CreditPapers />,
           },
         ],
       },

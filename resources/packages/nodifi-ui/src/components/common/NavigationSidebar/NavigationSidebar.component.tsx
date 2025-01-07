@@ -1,22 +1,24 @@
 import { BugFeedbackButton, BugFeedbackDialog, NavigationItem, Node } from '@/components';
 import {
-  ApplicationCategory,
-  ApplicationNavigationItems,
+  BusinessEntityNavigationItems,
+  BusinessNavigationItems,
+  CommercialLendingNavigationItems,
+  CommercialLendingNodeBusinessNavigationItems,
+  CommercialLendingNodePeopleNavigationItems,
   ConsolidatedGroupNavigationItems,
-  ExitApplicationTo,
+  IndividualNavigationItems,
   Modal,
-  NodeNavigationItems,
 } from '@/constants';
-import { useModal } from '@/hooks';
+import { useApplicationType, useFeatureAccess, useModal } from '@/hooks';
 import { useNavigationContext } from '@/providers';
 import {
-  NodifiEnumValuesApplicationType,
+  NodifiEnumKindsBusiness,
   TypeOfNodifiEnumApplicantType,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@/types/enums';
 import { ensurePersonOrBusinessKindId } from '@/utils';
 import { Button, List, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Link, NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
 
 const ConsolidatedGroupList = () => {
@@ -26,7 +28,9 @@ const ConsolidatedGroupList = () => {
     return `commercial-lending/discovery/role-tree/consolidated-group/${route}`;
   }, []);
 
-  if (!application) return null;
+  if (!application) {
+    return null;
+  }
 
   return (
     <List>
@@ -41,7 +45,30 @@ const ConsolidatedGroupList = () => {
 
 const ApplicationList = () => {
   const { application } = useNavigationContext();
+  const { isCommercial, isIndividualForBusiness, isIndividualNotForBusiness, isBusiness } = useApplicationType();
   const [open] = useModal(Modal.BugFeedbackDialog);
+
+  const applicationNavigationItems = useMemo(() => {
+    if (isCommercial) {
+      return CommercialLendingNavigationItems;
+    }
+
+    if (isIndividualNotForBusiness) {
+      return IndividualNavigationItems;
+    }
+
+    if (isIndividualForBusiness) {
+      return IndividualNavigationItems.filter(
+        (item) => !['individual/preferences-and-priorities'].includes(item.route)
+      );
+    }
+
+    if (isBusiness) {
+      return BusinessNavigationItems;
+    }
+
+    throw new Error('Unsupported application type');
+  }, [isCommercial, isIndividualNotForBusiness, isIndividualForBusiness, isBusiness]);
 
   if (!application) {
     return null;
@@ -49,13 +76,11 @@ const ApplicationList = () => {
 
   return (
     <List>
-      {ApplicationNavigationItems(application.applicantType, application.isCommercial, application.applicationType).map(
-        (item, index) => (
-          <NavLink key={index} to={item.route} relative="path">
-            {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
-          </NavLink>
-        )
-      )}
+      {applicationNavigationItems.map((item, index) => (
+        <NavLink key={index} to={item.route} relative="path">
+          {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
+        </NavLink>
+      ))}
       <Stack spacing={1}>
         <Typography variant={'body2'}>Pilot</Typography>
         <BugFeedbackButton onClick={open} />
@@ -74,48 +99,94 @@ type NodeListProps = {
   structureId?: string;
 };
 
-const NodeList = ({ applicantType, applicationType, nodeId, entityParentKindId, structureId }: NodeListProps) => {
+const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) => {
+  const { application } = useNavigationContext();
+  const { isCommercial, isBusiness } = useApplicationType();
+
   const createPath = useCallback(
     (route: string) => {
-      if (applicationType === NodifiEnumValuesApplicationType.CommercialLending) {
+      if (isCommercial) {
         return `commercial-lending/discovery/role-tree/${structureId}/${nodeId}/${route}`;
       }
 
       return `business/entity-structure/role-tree/${structureId}/${nodeId}/${route}`;
     },
-    [applicationType, nodeId, structureId]
+    [nodeId, structureId, isCommercial]
   );
 
-  if (!applicationType) {
+  const nodeNavigationItems = useMemo(() => {
+    if (isCommercial) {
+      return ensurePersonOrBusinessKindId(entityParentKindId) === NodifiEnumKindsBusiness.Business
+        ? CommercialLendingNodeBusinessNavigationItems
+        : CommercialLendingNodePeopleNavigationItems;
+    }
+
+    if (isBusiness) {
+      return ensurePersonOrBusinessKindId(entityParentKindId) === NodifiEnumKindsBusiness.Business
+        ? BusinessEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
+        : BusinessEntityNavigationItems;
+    }
+
+    return [];
+  }, [isCommercial, isBusiness, entityParentKindId]);
+
+  if (!application?.applicationType) {
     throw new Error('Application type is required');
   }
 
   return (
     <List>
-      {NodeNavigationItems(applicationType, ensurePersonOrBusinessKindId(entityParentKindId), applicantType).map(
-        (item, index) => (
-          <NavLink key={index} to={createPath(item.route)}>
-            {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
-          </NavLink>
-        )
-      )}
+      {nodeNavigationItems.map((item, index) => (
+        <NavLink key={index} to={createPath(item.route)}>
+          {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
+        </NavLink>
+      ))}
     </List>
   );
 };
 
 export const NavigationSidebar = () => {
-  const { application, structure, node } = useNavigationContext();
   const navigate = useNavigate();
+  const { application, structure, node } = useNavigationContext();
   const { pathname } = useLocation();
+  const { isCommercial, isBusiness } = useApplicationType();
+  const { isAccessible } = useFeatureAccess();
 
-  const nodeNavigation =
-    (!pathname.includes('create') && node) ||
-    (pathname.includes('assets-and-liabilities') && pathname.includes('create') && node) ||
-    (pathname.includes('income') && pathname.includes('create') && node);
-
-  const isConsolidatedGroup = ['consolidated-group/financial-analysis', 'consolidated-group/financial-data'].some(
-    (route) => pathname.includes(route)
+  const nodeNavigation = useMemo(
+    () =>
+      (!pathname.includes('create') && node) ||
+      (pathname.includes('assets-and-liabilities') && pathname.includes('create') && node) ||
+      (pathname.includes('income') && pathname.includes('create') && node),
+    [pathname, node]
   );
+
+  const isConsolidatedGroup = useMemo(
+    () =>
+      ['consolidated-group/financial-analysis', 'consolidated-group/financial-data'].some((route) =>
+        pathname.includes(route)
+      ),
+    [pathname]
+  );
+
+  const applicationCategory = useMemo(() => {
+    if (isCommercial) {
+      return 'Commercial';
+    }
+
+    return isBusiness ? 'Business' : 'Individual';
+  }, [isCommercial, isBusiness]);
+
+  const exitApplicationTo = useMemo(() => {
+    if (isCommercial && isAccessible('commercialEnablement')) {
+      return `/v2/applications/${application?.guid}/entities`;
+    }
+
+    if (isCommercial) {
+      return '/credit-paper';
+    }
+
+    return `/v2/applications/${application?.guid}/loan-details`;
+  }, [isCommercial, application?.guid, isAccessible]);
 
   return (
     <Stack
@@ -131,7 +202,7 @@ export const NavigationSidebar = () => {
     >
       <Stack>
         <Typography variant="h6" sx={{ color: (theme) => theme.palette.text.secondary }}>
-          {ApplicationCategory(application.applicantType, application?.applicationType)}
+          {applicationCategory}
         </Typography>
 
         <Typography variant="h3">Application</Typography>
@@ -139,7 +210,7 @@ export const NavigationSidebar = () => {
 
       <Typography variant="body2">{application?.name}</Typography>
 
-      {nodeNavigation && (
+      {node && nodeNavigation && (
         <Node
           primary
           onClickBack={() =>
@@ -195,7 +266,7 @@ export const NavigationSidebar = () => {
         </Stack>
       ) : (
         <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>
-          {nodeNavigation ? (
+          {node && nodeNavigation ? (
             <NodeList
               applicationType={application?.applicationType}
               applicantType={application?.applicantType}
@@ -209,7 +280,7 @@ export const NavigationSidebar = () => {
         </Stack>
       )}
 
-      <Link to={ExitApplicationTo(application.guid, application?.applicationType)}>
+      <Link to={exitApplicationTo}>
         <Stack>
           <Button
             variant="contained"

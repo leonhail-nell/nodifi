@@ -1,13 +1,13 @@
 import { NavigationSidebar } from '@/components';
 import { useApplication, useNode } from '@/hooks';
-import { ApplicationPath } from '@/pages';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
+import { applicationPath } from '@/utils';
 import { Stack } from '@mui/material';
 import { createContext, useContext } from 'react';
 import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 
 interface NavigationContextInterface {
-  application: App.Data.Applications.ApplicationData & {
+  application?: App.Data.Applications.ApplicationData & {
     loan: App.Data.Applications.LoanData | null;
     type: TypeOfNodifiEnumValuesAppLoanType;
   };
@@ -26,40 +26,32 @@ export const NavigationProvider = () => {
   const { data: node } = useNode(applicationGuid, nodeId);
   const { data: structure } = useNode(applicationGuid, structureId);
 
-  if (!applicationIsSuccess) {
-    return (
-      <Stack direction="row" height={'100%'}>
-        <Stack
-          direction="column"
-          spacing={2}
-          sx={(theme) => ({
-            paddingX: theme.spacing(2),
-            paddingY: theme.spacing(3),
-            width: theme.spacing(32),
-            flexShrink: 0,
-            backgroundColor: theme.palette.grey[100],
-          })}
-        />
-
-        <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>
-          <Outlet />
-        </Stack>
-      </Stack>
-    );
-  }
-
-  if (!application.applicantType) {
+  if (applicationIsSuccess && !application?.applicantType) {
     throw new Error('Applicant Type is required.');
   }
 
-  if (!pathname.includes(ApplicationPath(application))) {
-    return <Navigate to={`/v2/applications/${applicationGuid}/${ApplicationPath(application)}`} replace />;
+  if (applicationIsSuccess && !pathname.includes(applicationPath(application))) {
+    return <Navigate to={`/v2/applications/${applicationGuid}/${applicationPath(application)}`} replace />;
   }
 
   return (
     <NavigationContext.Provider value={{ application, node, structure }}>
       <Stack direction="row" height={'100%'}>
-        <NavigationSidebar />
+        {applicationIsSuccess ? (
+          <NavigationSidebar />
+        ) : (
+          <Stack
+            direction="column"
+            spacing={2}
+            sx={(theme) => ({
+              paddingX: theme.spacing(2),
+              paddingY: theme.spacing(3),
+              width: theme.spacing(32),
+              flexShrink: 0,
+              backgroundColor: theme.palette.grey[100],
+            })}
+          />
+        )}
 
         <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>
           <Outlet />

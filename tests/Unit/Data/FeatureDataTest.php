@@ -31,12 +31,17 @@ class FeatureDataTest extends TestCase
                 'enablement_v2' => [
                     'enabled' => false,
                 ],
-            ], [
+                'commercial_enablement' => [
+                    'enabled' => false,
+                ],
+            ],
+            [
                 'brokerBible' => false,
                 'serviceabilityCalculator' => false,
                 'fillApplication' => false,
                 'loginWithMyCrm' => false,
                 'enablementV2' => false,
+                'commercialEnablement' => false,
             ],
         ];
 
@@ -57,22 +62,29 @@ class FeatureDataTest extends TestCase
                 'enablement_v2' => [
                     'enabled' => true,
                 ],
-            ], [
+                'commercial_enablement' => [
+                    'enabled' => true,
+                ],
+            ],
+            [
                 'brokerBible' => true,
                 'serviceabilityCalculator' => true,
                 'fillApplication' => true,
                 'loginWithMyCrm' => true,
                 'enablementV2' => true,
+                'commercialEnablement' => true,
             ],
         ];
 
         yield 'missing values' => [
-            [], [
+            [],
+            [
                 'brokerBible' => false,
                 'serviceabilityCalculator' => false,
                 'fillApplication' => false,
                 'loginWithMyCrm' => true,
                 'enablementV2' => false,
+                'commercialEnablement' => false,
             ],
         ];
     }

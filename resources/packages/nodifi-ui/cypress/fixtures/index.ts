@@ -18,6 +18,7 @@ import incomes from './incomes.json';
 import individualDetails from './individualDetails.json';
 import lenderFlow from './lenderFlow.json';
 import lenders from './lenders.json';
+import loanDetails from './loanDetails.json';
 import node from './node.json';
 import people from './people.json';
 import person from './person.json';
@@ -27,6 +28,8 @@ import privacyRecipients from './privacyRecipients.json';
 import quotes from './quotes.json';
 import references from './references.json';
 import roleTree from './roleTree.json';
+import securities from './securities.json';
+import servicing from './servicing.json';
 import simpleKYC from './simpleKYC.json';
 import suggestedTarget from './suggestedTarget.json';
 import theme from './theme.json';
@@ -53,6 +56,7 @@ export {
   individualDetails,
   lenderFlow,
   lenders,
+  loanDetails,
   node,
   people,
   person,
@@ -62,6 +66,8 @@ export {
   quotes,
   references,
   roleTree,
+  securities,
+  servicing,
   simpleKYC,
   suggestedTarget,
   theme,

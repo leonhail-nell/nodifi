@@ -15,7 +15,6 @@ import {
 import { IdInformationDefaultValues, Modal } from '@/constants';
 import {
   useApplicants,
-  useApplication,
   useApplicationType,
   useChangePersonRole,
   useDeleteAddress,
@@ -94,8 +93,7 @@ export const PeopleIndex = () => {
   const [openCopyExistingDrawer] = useModal(Modal.PeopleCopyExistingAddress);
   const [editAddressId, setEditAddressId] = useState<string>();
   const { application, person: personId } = useParams();
-  const { data: applicationData } = useApplication(application);
-  const { isIndividualForBusiness } = useApplicationType(applicationData);
+  const { isIndividualForBusiness } = useApplicationType();
   const person = usePerson(application, personId, { useErrorBoundary: true });
   const addresses = usePersonAddresses(application, personId);
   const { mutate: updatePerson } = useUpdatePerson({
@@ -157,6 +155,7 @@ export const PeopleIndex = () => {
     mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
   });
+
   const {
     handleSubmit,
     getValues,

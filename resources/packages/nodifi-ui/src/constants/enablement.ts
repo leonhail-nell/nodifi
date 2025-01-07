@@ -1,26 +1,27 @@
+import { ApplicationTab } from '@/types';
 import {
   EnablementEnumsIndividualDetailsStatus,
-  NodifiEnumApplicantType,
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesPaymentTerm,
   NodifiEnumValuesSaleType,
   TypeOfEnablementEnumsIndividualDetailsStatus,
-  TypeOfNodifiEnumApplicantType,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@/types/enums';
 import {
+  BalanceOutlined,
   CalculateOutlined,
   DescriptionOutlined,
   FolderOpenOutlined,
   LanOutlined,
   Notes,
   RequestQuoteOutlined,
-  SvgIconComponent,
   Wallet,
 } from '@mui/icons-material';
 import { ChipProps } from '@mui/material';
+
+export const TargetMarketDeterminationLink = 'https://nodifi.app.box.com/s/yxwbuombboifh3hc08tvx5lb6br3boc7';
 
 export const IndividualDetailsStatusVariant: Record<
   TypeOfEnablementEnumsIndividualDetailsStatus,
@@ -82,56 +83,6 @@ export const EnablementApplicationStatusStageOptions = {
   [NodifiEnumValuesApplicationStatus.ClosedWon]: [NodifiEnumValuesApplicationStage.ClosedWon],
 } as const;
 
-export const enablementPages: {
-  label: string;
-  route: string;
-  icon: SvgIconComponent;
-  applicantType: Array<TypeOfNodifiEnumApplicantType | null | undefined>;
-}[] = [
-  {
-    label: 'Loan Details',
-    route: 'loan-details',
-    icon: Notes,
-    applicantType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
-  },
-  {
-    label: 'Entities',
-    route: 'entities',
-    icon: LanOutlined,
-    applicantType: [NodifiEnumApplicantType.Business],
-  },
-  {
-    label: 'Securities',
-    route: 'securities',
-    icon: Wallet,
-    applicantType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
-  },
-  {
-    label: 'Servicing',
-    route: 'servicing',
-    icon: CalculateOutlined,
-    applicantType: [NodifiEnumApplicantType.Person],
-  },
-  {
-    label: 'Application',
-    route: 'application',
-    icon: DescriptionOutlined,
-    applicantType: [NodifiEnumApplicantType.Person],
-  },
-  {
-    label: 'Documents',
-    route: 'documents',
-    icon: FolderOpenOutlined,
-    applicantType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
-  },
-  {
-    label: 'Quotes',
-    route: 'quotes',
-    icon: RequestQuoteOutlined,
-    applicantType: [NodifiEnumApplicantType.Person, NodifiEnumApplicantType.Business],
-  },
-];
-
 export const SaleTypeOptions = [
   {
     label: NodifiEnumValuesSaleType.Dealer,
@@ -162,4 +113,87 @@ export const PaymentTermOptions = [
   },
 ] as const;
 
-export const TargetMarketDeterminationLink = 'https://nodifi.app.box.com/s/yxwbuombboifh3hc08tvx5lb6br3boc7';
+export const IndividualTabs: ApplicationTab[] = [
+  {
+    label: 'Loan Details',
+    route: 'loan-details',
+    icon: Notes,
+  },
+  {
+    label: 'Securities',
+    route: 'securities',
+    icon: Wallet,
+  },
+  {
+    label: 'Servicing',
+    route: 'servicing',
+    icon: CalculateOutlined,
+  },
+  {
+    label: 'Application',
+    route: 'application',
+    icon: DescriptionOutlined,
+  },
+  {
+    label: 'Documents',
+    route: 'documents',
+    icon: FolderOpenOutlined,
+  },
+  {
+    label: 'Quotes',
+    route: 'quotes',
+    icon: RequestQuoteOutlined,
+  },
+];
+
+export const BusinessTabs: ApplicationTab[] = [
+  {
+    label: 'Loan Details',
+    route: 'loan-details',
+    icon: Notes,
+  },
+  {
+    label: 'Entities',
+    route: 'entities',
+    icon: LanOutlined,
+  },
+  {
+    label: 'Securities',
+    route: 'securities',
+    icon: Wallet,
+  },
+  {
+    label: 'Documents',
+    route: 'documents',
+    icon: FolderOpenOutlined,
+  },
+  {
+    label: 'Quotes',
+    route: 'quotes',
+    icon: RequestQuoteOutlined,
+  },
+];
+
+export const CommercialTabs: ApplicationTab[] = [
+  {
+    label: 'Entities',
+    route: 'entities',
+    icon: LanOutlined,
+  },
+  {
+    label: 'Feasibility',
+    route: 'feasibility',
+    icon: BalanceOutlined,
+  },
+  {
+    label: 'Credit Papers',
+    route: 'credit-papers',
+    icon: DescriptionOutlined,
+  },
+
+  {
+    label: 'Documents',
+    route: 'documents',
+    icon: FolderOpenOutlined,
+  },
+];

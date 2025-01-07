@@ -39,7 +39,7 @@ describe('Business application', () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialCompany,
           applicantType: NodifiEnumApplicantType.Business,
-          isCommercial: false,
+          isCommercial: true,
           loan: {
             ...application.get.loan,
             loanType: NodifiEnumValuesLoanType.AssetFinance,

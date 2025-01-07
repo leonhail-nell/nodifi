@@ -13,22 +13,11 @@ import {
   SectionHeader,
 } from '@/components';
 import { useApplication, useApplicationDetails } from '@/hooks';
-import {
-  NodifiEnumApplicantType,
-  NodifiEnumValuesApplicationType,
-  NodifiEnumValuesIncomeSituation,
-} from '@/types/enums';
+import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { applicationPath } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-
-export const ApplicationPath = (application?: App.Data.Applications.ApplicationData) => {
-  if (application?.applicationType === NodifiEnumValuesApplicationType.CommercialLending) {
-    return 'commercial-lending';
-  }
-
-  return application?.applicantType === NodifiEnumApplicantType.Person ? 'individual' : 'business';
-};
 
 export const ApplicationDetails = () => {
   const { application } = useParams();
@@ -38,21 +27,21 @@ export const ApplicationDetails = () => {
 
   const handlePersonEdit = useCallback(
     (id: string) => {
-      return navigate(`../${ApplicationPath(applicationData)}/people/${id}`);
+      return navigate(`../${applicationPath(applicationData)}/people/${id}`);
     },
     [applicationData, navigate]
   );
 
   const handleExpensesEdit = useCallback(() => {
-    return navigate(`../${ApplicationPath(applicationData)}/expenses`);
+    return navigate(`../${applicationPath(applicationData)}/expenses`);
   }, [applicationData, navigate]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
-    return navigate(`../${ApplicationPath(applicationData)}/assets-and-liabilities`);
+    return navigate(`../${applicationPath(applicationData)}/assets-and-liabilities`);
   }, [applicationData, navigate]);
 
   const handleReferencesEdit = useCallback(() => {
-    return navigate(`../${ApplicationPath(applicationData)}/references`);
+    return navigate(`../${applicationPath(applicationData)}/references`);
   }, [applicationData, navigate]);
 
   const sections = useMemo(() => {

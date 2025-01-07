@@ -1,12 +1,3 @@
-import { ListItemType } from '@/components';
-import {
-  NodifiEnumApplicantType,
-  NodifiEnumKindsBusiness,
-  NodifiEnumValuesApplicationType,
-  TypeOfEnumsKind,
-  TypeOfNodifiEnumApplicantType,
-  TypeOfNodifiEnumValuesApplicationType,
-} from '@/types/enums';
 import {
   AccountBalanceOutlined,
   AnalyticsOutlined,
@@ -21,17 +12,6 @@ import {
   PeopleOutline,
   ReceiptOutlined,
 } from '@mui/icons-material';
-
-export const ApplicationCategory = (
-  applicantType?: TypeOfNodifiEnumApplicantType | null,
-  type?: TypeOfNodifiEnumValuesApplicationType | null
-): string => {
-  if (type === NodifiEnumValuesApplicationType.CommercialLending) {
-    return 'Commercial';
-  }
-
-  return applicantType === NodifiEnumApplicantType.Business ? 'Business' : 'Individual';
-};
 
 export const IndividualNavigationItems = [
   {
@@ -183,56 +163,3 @@ export const CommercialLendingNodePeopleNavigationItems = [
     icon: ReceiptOutlined,
   },
 ];
-
-export const ApplicationNavigationItems = (
-  applicantType: TypeOfNodifiEnumApplicantType | null,
-  isCommercial: boolean,
-  type: TypeOfNodifiEnumValuesApplicationType | null
-): ListItemType[] => {
-  if (type === NodifiEnumValuesApplicationType.CommercialLending) {
-    return CommercialLendingNavigationItems;
-  }
-
-  if (applicantType === NodifiEnumApplicantType.Person && isCommercial === false) {
-    return IndividualNavigationItems;
-  }
-
-  if (applicantType === NodifiEnumApplicantType.Person && isCommercial === true) {
-    return IndividualNavigationItems.filter((item) => !['individual/preferences-and-priorities'].includes(item.route));
-  }
-
-  if (applicantType === NodifiEnumApplicantType.Business) {
-    return BusinessNavigationItems;
-  }
-
-  throw new Error('Invalid application type');
-};
-
-export const NodeNavigationItems = (
-  type: TypeOfNodifiEnumValuesApplicationType,
-  entityParentKindId: Extract<TypeOfEnumsKind, '4-1' | '5-1'>,
-  applicantType?: TypeOfNodifiEnumApplicantType | null
-): ListItemType[] => {
-  if (type === NodifiEnumValuesApplicationType.CommercialLending) {
-    return entityParentKindId === NodifiEnumKindsBusiness.Business
-      ? CommercialLendingNodeBusinessNavigationItems
-      : CommercialLendingNodePeopleNavigationItems;
-  }
-
-  if (applicantType === NodifiEnumApplicantType.Business) {
-    return entityParentKindId === NodifiEnumKindsBusiness.Business
-      ? BusinessEntityNavigationItems.filter((item) => !['expenses'].includes(item.route))
-      : BusinessEntityNavigationItems;
-  }
-
-  return [];
-};
-
-export const ExitApplicationTo = (guid: string, type?: TypeOfNodifiEnumValuesApplicationType | null) => {
-  switch (type) {
-    case NodifiEnumValuesApplicationType.CommercialLending:
-      return '/credit-paper';
-    default:
-      return `/v2/applications/${guid}/loan-details`;
-  }
-};

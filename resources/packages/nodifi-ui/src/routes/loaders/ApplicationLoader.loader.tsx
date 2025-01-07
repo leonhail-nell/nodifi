@@ -4,9 +4,8 @@ import { Navigate, useParams } from 'react-router-dom';
 
 export const ApplicationLoader = () => {
   const { application: applicationGuid } = useParams();
-  const { data: applicationData, isLoading } = useApplication(applicationGuid);
-  const { isIndividualForBusiness, isIndividualNotForBusiness, isBusiness, isCommercialLending } =
-    useApplicationType(applicationData);
+  const { isLoading } = useApplication(applicationGuid);
+  const { isIndividualForBusiness, isIndividualNotForBusiness, isBusiness, isCommercial } = useApplicationType();
 
   if (isLoading) {
     return <PageLoader isLoading />;
@@ -24,7 +23,7 @@ export const ApplicationLoader = () => {
     return <Navigate to={'./business'} />;
   }
 
-  if (isCommercialLending) {
+  if (isCommercial) {
     return <Navigate to={'./commercial-lending/enquiry'} />;
   }
 

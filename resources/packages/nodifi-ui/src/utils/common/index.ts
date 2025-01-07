@@ -1,4 +1,5 @@
 export * from './ApplicationError';
+export * from './applicationPath';
 export * from './booleanToYesNoString';
 export * from './buildPathWithFilterParameters';
 export * from './createId';

@@ -1,16 +1,19 @@
-import { ApplicationHeader, IndividualDetails, PageContainer, PageHeader, PageLoader } from '@/components';
-import { enablementPages } from '@/constants';
-import { useApplication, useRouteMatch } from '@/hooks';
-import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
-import { ReactElement, useState } from 'react';
-import { Link, Outlet, useParams } from 'react-router-dom';
+import {
+  ApplicationHeader,
+  ApplicationTabs,
+  IndividualDetails,
+  PageContainer,
+  PageHeader,
+  PageLoader,
+} from '@/components';
+import { useApplication } from '@/hooks';
+import { Stack } from '@mui/material';
+import { ReactElement } from 'react';
+import { Outlet, useParams } from 'react-router-dom';
 
 export const ApplicationLayout = (): ReactElement => {
   const { application } = useParams();
   const { data: applicationData, isLoading } = useApplication(application);
-  const { routeMatch } = useRouteMatch(enablementPages.map((page) => page.route));
-
-  const [currentTab, setCurrentTab] = useState<string | false>(routeMatch || false);
 
   if (isLoading) {
     return <PageLoader isLoading />;
@@ -32,28 +35,7 @@ export const ApplicationLayout = (): ReactElement => {
           backgroundColor: 'white',
         }}
       >
-        <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
-          {enablementPages
-            .filter(
-              (page) => applicationData?.applicantType && page.applicantType.includes(applicationData?.applicantType)
-            )
-            .map((page) => (
-              <Tab
-                key={page.route}
-                value={page.route}
-                label={
-                  <Stack direction={'row'} alignItems={'center'} justifyContent={'between'} spacing={2}>
-                    <Box component={page.icon} />
-                    <Typography color={'inherit'} textTransform={'capitalize'} variant={'label'}>
-                      {page.label}
-                    </Typography>
-                  </Stack>
-                }
-                component={Link}
-                to={page.route}
-              />
-            ))}
-        </Tabs>
+        <ApplicationTabs />
       </Stack>
 
       <Outlet />

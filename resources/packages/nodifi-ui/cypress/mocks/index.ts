@@ -5,6 +5,7 @@ import { useAccommodationExpenses } from './useAccommodationExpenses.mock';
 import { useAddressAutocomplete } from './useAddressAutocomplete.mock';
 import { useApplicants } from './useApplicants.mock';
 import { useApplication } from './useApplication.mock';
+import { useApplicationQuotes } from './useApplicationQuotes.mock';
 import { useAssetsAndLiabilities } from './useAssetsAndLiabilities.mock';
 import { useBASCalculator } from './useBASCalculator.mock';
 import { useBrokerHub } from './useBrokerHub.mock';
@@ -20,8 +21,12 @@ import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.moc
 import { useEnquiry } from './useEnquiry.mock';
 import { useEquifax } from './useEquifax.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
+import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
 import { useGetQuotes } from './useGetQuotes.mock';
+import { useGetSecurities } from './useGetSecurities.mock';
+import { useGetServicingDetails } from './useGetServicingDetails.mock';
+import { useGetTheme } from './useGetTheme.mock';
 import { useGlassGuide } from './useGlassGuide.mock';
 import { useIncomes } from './useIncomes.mock';
 import { useIndividualDetails } from './useIndividualDetails.mock';
@@ -41,7 +46,6 @@ import { useSuggestedTarget } from './useSuggestedTarget.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
 import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
-import { useGetTheme } from './useGetTheme.mock';
 
 export const handlers = [
   ...useApplication,
@@ -88,4 +92,8 @@ export const handlers = [
   ...useNode,
   ...useAddressAutocomplete,
   ...useGetTheme,
+  ...useGetLoanSpecificDetails,
+  ...useGetServicingDetails,
+  ...useGetSecurities,
+  ...useApplicationQuotes,
 ];

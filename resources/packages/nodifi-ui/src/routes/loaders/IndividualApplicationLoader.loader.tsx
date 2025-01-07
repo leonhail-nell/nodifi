@@ -4,8 +4,8 @@ import { Navigate, useParams } from 'react-router-dom';
 
 export const IndividualApplicationLoader = () => {
   const { application } = useParams();
-  const { data: applicationData, isLoading } = useApplication(application);
-  const { isIndividualForBusiness } = useApplicationType(applicationData);
+  const { isLoading } = useApplication(application);
+  const { isIndividualForBusiness } = useApplicationType();
 
   if (isLoading) {
     return <PageLoader isLoading />;
