@@ -28,10 +28,14 @@ class UpdateScenarioEntityController
         CommercialScenario $commercialScenario,
         CommercialScenarioEntity $commercialScenarioEntity,
     ) {
-        return CommercialScenarioEntityData::from(
-            tap($commercialScenarioEntity->forceFill(
-                UpdateCommercialScenarioEntityData::from($request)->toArray(),
-            ))->save(),
-        );
+        $commercialScenarioEntity
+            ->forceFill(UpdateCommercialScenarioEntityData::from($request)->toArray())
+            ->save();
+
+        $request->saveSecurities($commercialScenario, $commercialScenarioEntity);
+
+        $request->saveFacilities($commercialScenarioEntity);
+
+        return CommercialScenarioEntityData::from($commercialScenarioEntity);
     }
 }

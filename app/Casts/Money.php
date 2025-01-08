@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Money implements CastsAttributes
 {
-    public function get(Model $model, string $key, mixed $value, array $attributes): MoneyValue
+    public function get(Model $model, string $key, mixed $value, array $attributes): ?MoneyValue
     {
         return filled($value)
             ? MoneyValue::make($value)

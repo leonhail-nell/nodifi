@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Models;
 
-use App\Data\CommercialScenarios\FacilityData;
-use App\Data\CommercialScenarios\SecurityData;
 use App\Enums\CommercialLending\Product;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\CommercialScenarioFacility;
+use App\Models\Application\CommercialScenarioSecurity;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Tests\TenantedTestCase;
@@ -39,43 +39,51 @@ describe(CommercialScenario::class, function () {
             ->withEntity()
             ->create();
 
-        $scenario->commercialScenarioEntities->first()->update([
-            'securities' => null,
-            'facilities' => null,
-        ]);
+        $entity = $scenario->commercialScenarioEntities->first();
 
-        expect($scenario->commercialScenarioEntities->first()->refresh())
+        $entity->commercialScenarioFacilities()->delete();
+        $entity->commercialScenarioSecurities()->delete();
+
+        expect($entity->refresh())
             ->securities->toHaveCount(0)
             ->facilities->toHaveCount(0);
 
-        $scenario->commercialScenarioEntities->first()->update([
-            'securities' => [
-                new SecurityData(key: 'S1', description: 'My Security 1'),
-                new SecurityData(key: 'S2', description: 'My Security 2'),
-            ],
-            'facilities' => [
-                FacilityData::from([
-                    'key' => 'F1',
-                    'product' => Product::Overdraft,
-                    'lender' => 'ANZ',
-                    'existingLoan' => Money::make(100000),
-                    'existingRepayment' => Money::make(200000),
-                    'proposedLoan' => Money::make(300000),
-                    'proposedRepayment' => Money::make(400000),
-                    'securedBy' => ['S1', 'S2'],
-                ]),
-                new FacilityData(
-                    key: 'F2',
-                    product: Product::CommercialTermLoan,
-                    lender: 'Westpac',
-                    existingLoan: Money::make(400000),
-                    existingRepayment: Money::make(300000),
-                    proposedLoan: Money::make(200000),
-                    proposedRepayment: Money::make(100000),
-                    securedBy: ['S2'],
-                ),
-            ],
+        $securities = $entity->commercialScenarioSecurities()->saveMany([
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $entity->commercial_scenario_id,
+                'business_id' => $entity->business_id,
+                'key' => 'S1',
+                'description' => 'My Security 1',
+            ]),
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $entity->commercial_scenario_id,
+                'business_id' => $entity->business_id,
+                'key' => 'S2',
+                'description' => 'My Security 2',
+            ]),
         ]);
+
+        $facility1 = $entity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F1',
+            'product' => Product::Overdraft,
+            'lender' => 'ANZ',
+            'existing_loan_amount' => Money::make(100000),
+            'existing_loan_repayment' => Money::make(200000),
+            'proposed_loan_amount' => Money::make(300000),
+            'proposed_loan_repayment' => Money::make(400000),
+        ]));
+        $facility1->commercialScenarioSecurities()->sync(collect($securities)->map->id);
+
+        $facility2 = $entity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F2',
+            'product' => Product::CommercialTermLoan,
+            'lender' => 'Westpac',
+            'existing_loan_amount' => Money::make(400000),
+            'existing_loan_repayment' => Money::make(300000),
+            'proposed_loan_amount' => Money::make(200000),
+            'proposed_loan_repayment' => Money::make(100000),
+        ]));
+        $facility2->commercialScenarioSecurities()->sync([$securities[1]->id]);
 
         expect($scenario->commercialScenarioEntities->first()->refresh())
             ->securities->toHaveCount(2)
@@ -178,44 +186,35 @@ describe(CommercialScenario::class, function () {
         $entity = CommercialScenarioEntity::factory()
             ->for(CommercialScenario::factory()->for(Application::factory()))
             ->for(Business::factory())
-            ->create([
-                'securities' => [
-                    new SecurityData(key: 'RUBBISH', description: 'Test Security 1'),
-                    new SecurityData(key: 'ALSO RUBBISH', description: 'Test Security 2'),
-                ],
-                'facilities' => [
-                    new FacilityData(
-                        key: 'GARBAGE',
-                        product: Product::Overdraft,
-                        lender: 'ANZ',
-                        existingLoan: Money::make(100000),
-                        existingRepayment: Money::make(200000),
-                        proposedLoan: Money::make(300000),
-                        proposedRepayment: Money::make(400000),
-                        securedBy: ['RUBBISH', 'ALSO RUBBISH'],
-                    ),
-                    new FacilityData(
-                        key: 'ITS ALL GARBAGE',
-                        product: Product::CommercialTermLoan,
-                        lender: 'Westpac',
-                        existingLoan: Money::make(500000),
-                        existingRepayment: Money::make(600000),
-                        proposedLoan: Money::make(700000),
-                        proposedRepayment: Money::make(800000),
-                        securedBy: ['ALSO RUBBISH'],
-                    ),
-                    new FacilityData(
-                        key: 'F3',
-                        product: Product::CommercialTermLoan,
-                        lender: 'Westpac',
-                        existingLoan: Money::make(500000),
-                        existingRepayment: Money::make(600000),
-                        proposedLoan: Money::make(700000),
-                        proposedRepayment: Money::make(800000),
-                        securedBy: ['RUBBISH'],
-                    ),
-                ],
-            ]);
+            ->create();
+
+        $entity->commercialScenarioSecurities()->saveMany([
+            $security1 = CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $entity->commercial_scenario_id,
+                'business_id' => $entity->business_id,
+                'key' => 'RUBBISH',
+            ]),
+            $security2 = CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $entity->commercial_scenario_id,
+                'business_id' => $entity->business_id,
+                'key' => 'ALSO RUBBISH',
+            ]),
+        ]);
+
+        $facility1 = $entity->commercialScenarioSecurities()->save(CommercialScenarioFacility::make([
+            'key' => 'F1',
+        ]));
+        $facility1->commercialScenarioSecurities()->sync([$security1->id, $security2->id]);
+
+        $facility2 = $entity->commercialScenarioSecurities()->save(CommercialScenarioFacility::make([
+            'key' => 'F2',
+        ]));
+        $facility2->commercialScenarioSecurities()->sync([$security2->id]);
+
+        $facility3 = $entity->commercialScenarioSecurities()->save(CommercialScenarioFacility::make([
+            'key' => 'F3',
+        ]));
+        $facility3->commercialScenarioSecurities()->sync([$security1->id]);
 
         expect($entity->securitiesWithPrettyKeys()->map->key->toArray())->toBe([
             'S1',

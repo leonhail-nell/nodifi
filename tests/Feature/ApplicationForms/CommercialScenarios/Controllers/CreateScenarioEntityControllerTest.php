@@ -15,7 +15,6 @@ use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
-use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class)
     ->group('ApplicationForms');
@@ -192,8 +191,6 @@ describe(CreateScenarioEntityController::class, function () {
     });
 
     it('creates a partially filled scenario entity with nulls', function () {
-        withoutExceptionHandling();
-
         postJson(
             uri: route('api.v2.applications.forms.commercial-scenarios.commercial-scenario-entities.store', [
                 'application' => $this->application->guid,

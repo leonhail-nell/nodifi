@@ -63,12 +63,12 @@ describe(DuplicateScenarioController::class, function () {
                     ->recommendations->toBe($this->scenario->recommendations);
 
                 expect($newScenario->commercialScenarioEntities->first())
-                    ->facilities->toArray()->toEqualCanonicalizing($this->scenario->commercialScenarioEntities->first()->facilities->toArray())
-                    ->securities->toArray()->toEqualCanonicalizing($this->scenario->commercialScenarioEntities->first()->securities->toArray());
+                    ->facilities->toArray()->toEqual($this->scenario->commercialScenarioEntities->first()->facilities->toArray())
+                    ->securities->toArray()->toEqual($this->scenario->commercialScenarioEntities->first()->securities->toArray());
 
                 expect($newScenario->commercialScenarioEntities->last())
-                    ->facilities->toArray()->toEqualCanonicalizing($this->scenario->commercialScenarioEntities->first()->facilities->toArray())
-                    ->securities->toArray()->toEqualCanonicalizing($this->scenario->commercialScenarioEntities->first()->securities->toArray());
+                    ->facilities->toArray()->toEqual($this->scenario->commercialScenarioEntities->first()->facilities->toArray())
+                    ->securities->toArray()->toEqual($this->scenario->commercialScenarioEntities->first()->securities->toArray());
             });
     });
 });

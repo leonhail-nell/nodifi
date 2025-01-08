@@ -26,8 +26,6 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData;
 use App\Calculators\StatementsOfPosition\Data\AssetLiability;
 use App\Calculators\StatementsOfPosition\Data\AssetLiabilityValue;
 use App\Calculators\StatementsOfPosition\Data\Input;
-use App\Data\CommercialScenarios\FacilityData;
-use App\Data\CommercialScenarios\SecurityData;
 use App\Data\CreditPapers;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\ConductRating;
@@ -41,6 +39,8 @@ use App\Models\Application\Calculator;
 use App\Models\Application\CommercialEnquiry;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\CommercialScenarioFacility;
+use App\Models\Application\CommercialScenarioSecurity;
 use App\Models\Application\CreditPaper;
 use App\Models\Application\FinancialAnalysis;
 use App\Models\Application\Loan;
@@ -793,94 +793,136 @@ class CommercialLendingSeeder extends Seeder
 
         // Scenario Entity for primary borrower.
         $primaryBorrowerCommercialScenario->commercialScenarioEntities()->save(
-            CommercialScenarioEntity::factory()
-                ->for($primaryBorrower)
-                ->make([
-                    'securities' => [
-                        new SecurityData(key: 'S1', description: 'GSI over Smith Scaffolding Pty Ltd'),
-                        new SecurityData(key: 'S2', description: 'Directors Guarantee from Gary Smith'),
-                        new SecurityData(key: 'S3', description: 'Corporate Guarantee from Smith Scaffolding HR Pty Ltd & Smith Scafforlding Pty Ltd secured by respective GSI(s) for both'),
-                    ],
-                    'facilities' => [
-                        new FacilityData(
-                            key: 'F1',
-                            product: Product::Overdraft,
-                            lender: 'ANZ',
-                            existingLoan: Money::make(700_000),
-                            existingRepayment: Money::make(5_833),
-                            proposedLoan: Money::make(1_000_000),
-                            proposedRepayment: Money::make(5_833),
-                            securedBy: ['S1', 'S2', 'S3'],
-                        ),
-                    ],
-                ])
+            $primaryBorrowerEntity = CommercialScenarioEntity::factory()->for($primaryBorrower)->make()
         );
+        $primaryBorrowerEntity->commercialScenarioSecurities()->saveMany([
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $primaryBorrowerEntity->commercial_scenario_id,
+                'business_id' => $primaryBorrowerEntity->business_id,
+                'key' => 'S1',
+                'description' => 'GSI over Smith Scaffolding Pty Ltd',
+            ]),
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $primaryBorrowerEntity->commercial_scenario_id,
+                'business_id' => $primaryBorrowerEntity->business_id,
+                'key' => 'S2',
+                'description' => 'Directors Guarantee from Gary Smith',
+            ]),
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $primaryBorrowerEntity->commercial_scenario_id,
+                'business_id' => $primaryBorrowerEntity->business_id,
+                'key' => 'S3',
+                'description' => 'Corporate Guarantee from Smith Scaffolding HR Pty Ltd & Smith Scafforlding Pty Ltd secured by respective GSI(s) for both',
+            ]),
+        ]);
+        $primaryBorrowerFacility = $primaryBorrowerEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F1',
+            'product' => Product::Overdraft,
+            'lender' => 'ANZ',
+            'existing_loan_amount' => Money::make(700_000),
+            'existing_loan_repayment' => Money::make(5_833),
+            'proposed_loan_amount' => Money::make(1_000_000),
+            'proposed_loan_repayment' => Money::make(5_833),
+        ]));
+        $primaryBorrowerFacility->commercialScenarioSecurities()->sync($primaryBorrowerEntity->commercialScenarioSecurities->map->id);
 
         // Scenario Entity for Spv2
         $primaryBorrowerCommercialScenario->commercialScenarioEntities()->save(
-            CommercialScenarioEntity::factory()
-                ->for($spv2)
-                ->make([
-                    'securities' => [
-                        new SecurityData(key: 'S1', description: 'PPSR charges over the asset(s) financed'),
-                        new SecurityData(key: 'S2', description: 'Directors Guarantee from Gary Smith'),
-                        new SecurityData(key: 'S3', description: 'Corporate Guarantee from Smith Scaffolding HR Pty Ltd & Smith Scafforlding Pty Ltd secured by respective GSI(s) for both'),
-                        new SecurityData(key: 'S4', description: 'Corporate Guarantee from G & J Smith Pty Ltd secured by the property situated at Fake Street.'),
-                    ],
-                    'facilities' => [
-                        new FacilityData(
-                            key: 'F1',
-                            product: Product::AssetFinance,
-                            lender: 'ANZ',
-                            existingLoan: Money::make(462_870),
-                            existingRepayment: Money::make(7_832),
-                            proposedLoan: Money::make(462_870),
-                            proposedRepayment: Money::make(7_832),
-                            securedBy: ['S1', 'S2'],
-                        ),
-                        new FacilityData(
-                            key: 'F2',
-                            product: Product::AssetFinance,
-                            lender: 'Various Lenders',
-                            existingLoan: Money::make(859_091),
-                            existingRepayment: Money::make(14_805),
-                            proposedLoan: Money::make(859_091),
-                            proposedRepayment: Money::make(14_805),
-                            securedBy: ['S1', 'S2'],
-                        ),
-                        new FacilityData(
-                            key: 'F3',
-                            product: Product::AssetFinanceMasterLimit,
-                            lender: 'TBC',
-                            existingLoan: Money::make(0),
-                            existingRepayment: Money::make(0),
-                            proposedLoan: Money::make(3_500_000),
-                            proposedRepayment: Money::make(85_000),
-                            securedBy: ['S1', 'S2'],
-                        ),
-                        new FacilityData(
-                            key: 'F4',
-                            product: Product::CommercialTermLoan,
-                            lender: 'ANZ',
-                            existingLoan: Money::make(926_150),
-                            existingRepayment: Money::make(31_793),
-                            proposedLoan: Money::make(926_150),
-                            proposedRepayment: Money::make(31_793),
-                            securedBy: ['S1', 'S3', 'S4'],
-                        ),
-                        new FacilityData(
-                            key: 'F5',
-                            product: Product::CommercialTermLoan,
-                            lender: 'ANZ',
-                            existingLoan: Money::make(395_955),
-                            existingRepayment: Money::make(15_654),
-                            proposedLoan: Money::make(395_955),
-                            proposedRepayment: Money::make(15_654),
-                            securedBy: ['S1', 'S3', 'S4'],
-                        ),
-                    ],
-                ])
+            $spvEntity = CommercialScenarioEntity::factory()->for($spv2)->make()
         );
+        $spvEntity->commercialScenarioSecurities()->saveMany([
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $spvEntity->commercial_scenario_id,
+                'business_id' => $spvEntity->business_id,
+                'key' => 'S1',
+                'description' => 'PPSR charges over the asset(s) financed',
+            ]),
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $spvEntity->commercial_scenario_id,
+                'business_id' => $spvEntity->business_id,
+                'key' => 'S2',
+                'description' => 'Directors Guarantee from Gary Smith',
+            ]),
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $spvEntity->commercial_scenario_id,
+                'business_id' => $spvEntity->business_id,
+                'key' => 'S3',
+                'description' => 'Corporate Guarantee from Smith Scaffolding HR Pty Ltd & Smith Scafforlding Pty Ltd secured by respective GSI(s) for both',
+            ]),
+            CommercialScenarioSecurity::factory()->make([
+                'commercial_scenario_id' => $spvEntity->commercial_scenario_id,
+                'business_id' => $spvEntity->business_id,
+                'key' => 'S4',
+                'description' => 'Corporate Guarantee from G & J Smith Pty Ltd secured by the property situated at Fake Street.',
+            ]),
+        ]);
+        $spvFacility1 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F1',
+            'product' => Product::AssetFinance,
+            'lender' => 'ANZ',
+            'existing_loan_amount' => Money::make(462_870),
+            'existing_loan_repayment' => Money::make(7_832),
+            'proposed_loan_amount' => Money::make(462_870),
+            'proposed_loan_repayment' => Money::make(7_832),
+        ]));
+        $spvFacility1->commercialScenarioSecurities()->sync([
+            $spvEntity->commercialScenarioSecurities->get(0)->id,
+            $spvEntity->commercialScenarioSecurities->get(1)->id,
+        ]);
+        $spvFacility2 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F2',
+            'product' => Product::AssetFinance,
+            'lender' => 'Various Lenders',
+            'existing_loan_amount' => Money::make(859_091),
+            'existing_loan_repayment' => Money::make(14_805),
+            'proposed_loan_amount' => Money::make(859_091),
+            'proposed_loan_repayment' => Money::make(14_805),
+        ]));
+        $spvFacility2->commercialScenarioSecurities()->sync([
+            $spvEntity->commercialScenarioSecurities->get(0)->id,
+            $spvEntity->commercialScenarioSecurities->get(1)->id,
+        ]);
+        $spvFacility3 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F3',
+            'product' => Product::AssetFinanceMasterLimit,
+            'lender' => 'TBC',
+            'existing_loan_amount' => Money::make(0),
+            'existing_loan_repayment' => Money::make(0),
+            'proposed_loan_amount' => Money::make(3_500_000),
+            'proposed_loan_repayment' => Money::make(85_000),
+        ]));
+        $spvFacility3->commercialScenarioSecurities()->sync([
+            $spvEntity->commercialScenarioSecurities->get(0)->id,
+            $spvEntity->commercialScenarioSecurities->get(1)->id,
+        ]);
+        $spvFacility4 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F4',
+            'product' => Product::CommercialTermLoan,
+            'lender' => 'ANZ',
+            'existing_loan_amount' => Money::make(926_150),
+            'existing_loan_repayment' => Money::make(31_793),
+            'proposed_loan_amount' => Money::make(926_150),
+            'proposed_loan_repayment' => Money::make(31_793),
+        ]));
+        $spvFacility4->commercialScenarioSecurities()->sync([
+            $spvEntity->commercialScenarioSecurities->get(0)->id,
+            $spvEntity->commercialScenarioSecurities->get(1)->id,
+            $spvEntity->commercialScenarioSecurities->get(2)->id,
+        ]);
+        $spvFacility5 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F5',
+            'product' => Product::CommercialTermLoan,
+            'lender' => 'ANZ',
+            'existing_loan_amount' => Money::make(395_955),
+            'existing_loan_repayment' => Money::make(15_654),
+            'proposed_loan_amount' => Money::make(395_955),
+            'proposed_loan_repayment' => Money::make(15_654),
+        ]));
+        $spvFacility5->commercialScenarioSecurities()->sync([
+            $spvEntity->commercialScenarioSecurities->get(0)->id,
+            $spvEntity->commercialScenarioSecurities->get(2)->id,
+            $spvEntity->commercialScenarioSecurities->get(3)->id,
+        ]);
 
         // A business Activity Statement.
         $primaryBorrower->calculators()->save(Calculator::factory()->create([
@@ -912,7 +954,7 @@ class CommercialLendingSeeder extends Seeder
             ),
         ]));
 
-        // A property development functing worksheet
+        // A property development funding worksheet
         $fixedCost = new IndividualCost(
             totalCost: Money::make(100000),
             contributions: Money::make(25000),

@@ -1226,16 +1226,6 @@ parameters:
 			path: app/ApplicationForms/Data/Models/UpdateCommercialScenarioData.php
 
 		-
-			message: "#^Unsafe call to private method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateCommercialScenarioEntityData\\:\\:facilitiesFromRequest\\(\\) through static\\:\\:\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateCommercialScenarioEntityData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/Data/Models/UpdateCommercialScenarioEntityData.php
-
-		-
 			message: "#^Method App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData\\:\\:fromSavePropertyRequest\\(\\) should return Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateLiabilityData\\> but returns Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\ApplicationForms\\\\Data\\\\Models\\\\UpdateExpenseData\\>\\.$#"
 			count: 1
 			path: app/ApplicationForms/Data/Models/UpdateExpenseData.php
@@ -2899,11 +2889,6 @@ parameters:
 			message: "#^Method App\\\\Casts\\\\GroupSettingsCast\\:\\:set\\(\\) should return array\\<string, string\\> but returns string\\|false\\.$#"
 			count: 1
 			path: app/Casts/GroupSettingsCast.php
-
-		-
-			message: "#^Method App\\\\Casts\\\\Money\\:\\:get\\(\\) should return App\\\\Nodifi\\\\Money\\\\Money but returns App\\\\Nodifi\\\\Money\\\\Money\\|null\\.$#"
-			count: 1
-			path: app/Casts/Money.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"

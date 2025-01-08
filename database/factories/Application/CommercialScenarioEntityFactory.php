@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Database\Factories\Application;
 
-use App\Data\CommercialScenarios\FacilityData;
-use App\Data\CommercialScenarios\SecurityData;
 use App\Enums\CommercialLending\Product;
+use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\CommercialScenarioFacility;
+use App\Models\Application\CommercialScenarioSecurity;
 use App\Nodifi\Money\Money;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -28,33 +29,43 @@ class CommercialScenarioEntityFactory extends Factory
 
     public function withSecuritiesAndFacilities()
     {
-        return $this->state([
-            'securities' => [
-                new SecurityData(key: 'S1', description: 'Test Security 1'),
-                new SecurityData(key: 'S2', description: 'Test Security 2'),
-            ],
-            'facilities' => [
-                new FacilityData(
-                    key: 'F1',
-                    product: Product::Overdraft,
-                    lender: 'ANZ',
-                    existingLoan: Money::make(100000),
-                    existingRepayment: Money::make(200000),
-                    proposedLoan: Money::make(300000),
-                    proposedRepayment: Money::make(400000),
-                    securedBy: ['S1', 'S2'],
-                ),
-                new FacilityData(
-                    key: 'F2',
-                    product: Product::CommercialTermLoan,
-                    lender: 'Westpac',
-                    existingLoan: Money::make(500000),
-                    existingRepayment: Money::make(600000),
-                    proposedLoan: Money::make(700000),
-                    proposedRepayment: Money::make(800000),
-                    securedBy: ['S2'],
-                ),
-            ],
-        ]);
+        return $this->afterCreating(function (CommercialScenarioEntity $model) {
+            $securities = $model->commercialScenarioSecurities()->saveMany([
+                CommercialScenarioSecurity::factory()->make([
+                    'commercial_scenario_id' => $model->commercial_scenario_id,
+                    'business_id' => $model->business_id,
+                    'key' => 'S1',
+                    'description' => 'Test Security 1',
+                ]),
+                CommercialScenarioSecurity::factory()->make([
+                    'commercial_scenario_id' => $model->commercial_scenario_id,
+                    'business_id' => $model->business_id,
+                    'key' => 'S2',
+                    'description' => 'Test Security 2',
+                ]),
+            ]);
+
+            $facility1 = $model->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+                'key' => 'F1',
+                'product' => Product::Overdraft,
+                'lender' => 'ANZ',
+                'existing_loan_amount' => Money::make(100000),
+                'existing_loan_repayment' => Money::make(200000),
+                'proposed_loan_amount' => Money::make(300000),
+                'proposed_loan_repayment' => Money::make(400000),
+            ]));
+            $facility1->commercialScenarioSecurities()->sync(collect($securities)->map->id);
+
+            $facility2 = $model->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+                'key' => 'F2',
+                'product' => Product::CommercialTermLoan,
+                'lender' => 'Westpac',
+                'existing_loan_amount' => Money::make(500000),
+                'existing_loan_repayment' => Money::make(600000),
+                'proposed_loan_amount' => Money::make(700000),
+                'proposed_loan_repayment' => Money::make(800000),
+            ]));
+            $facility2->commercialScenarioSecurities()->sync([$securities[1]->id]);
+        });
     }
 }

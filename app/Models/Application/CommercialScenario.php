@@ -49,4 +49,9 @@ class CommercialScenario extends Model
     {
         return $this->belongsToMany(Business::class);
     }
+
+    public function commercialScenarioSecurities(): HasMany
+    {
+        return $this->hasMany(CommercialScenarioSecurity::class);
+    }
 }

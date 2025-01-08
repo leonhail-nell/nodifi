@@ -26,10 +26,17 @@ class CreateScenarioEntityController
         Application $application,
         CommercialScenario $commercialScenario,
     ) {
-        return CommercialScenarioEntityData::from(
-            $commercialScenario->commercialScenarioEntities()->forceCreate(
-                UpdateCommercialScenarioEntityData::from($request)->toArray()
-            )
-        );
+        /** @var \App\Models\Application\CommercialScenarioEntity $entity */
+        $entity = $commercialScenario
+            ->commercialScenarioEntities()
+            ->forceCreate(UpdateCommercialScenarioEntityData::from($request)->toArray());
+
+        throw_unless($entity);
+
+        $request->saveSecurities($commercialScenario, $entity);
+
+        $request->saveFacilities($entity);
+
+        return CommercialScenarioEntityData::from($entity->refresh());
     }
 }

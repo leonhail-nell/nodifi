@@ -6,6 +6,11 @@ namespace App\ApplicationForms\CommercialScenarios\Requests;
 
 use App\Enums\CommercialLending\Product;
 use App\Models\Application\Business;
+use App\Models\Application\CommercialScenario;
+use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\CommercialScenarioFacility;
+use App\Models\Application\CommercialScenarioSecurity;
+use App\Nodifi\Money\Money;
 use App\OpenApi\Concerns\ResolvesOpenApiParameters;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\BelongsToApplication;
@@ -86,6 +91,70 @@ class UpdateScenarioEntityRequest extends FormRequest implements HasOpenApiSchem
                 'string',
             ],
         ];
+    }
+
+    public function saveSecurities(
+        CommercialScenario $scenario,
+        CommercialScenarioEntity $entity,
+    ) {
+        if ($this->missing('securities')) {
+            return;
+        }
+
+        $entity
+            ->commercialScenarioSecurities()
+            ->delete();
+
+        $this
+            ->collect('securities')
+            ->each(fn (array $security) => $entity
+                ->commercialScenarioSecurities()
+                ->save(CommercialScenarioSecurity::make([
+                    'commercial_scenario_id' => $scenario->id,
+                    'business_id' => $entity->business_id,
+                    'key' => data_get($security, 'key'),
+                    'description' => data_get($security, 'description') ?: '',
+                    'comments' => '',
+                ]))
+            );
+    }
+
+    public function saveFacilities(
+        CommercialScenarioEntity $entity,
+    ) {
+        if ($this->missing('facilities')) {
+            return;
+        }
+
+        $entity
+            ->commercialScenarioFacilities()
+            ->delete();
+
+        $this
+            ->collect('facilities')
+            ->each(function (array $facility) use ($entity) {
+                $model = $entity
+                    ->commercialScenarioFacilities()
+                    ->save(CommercialScenarioFacility::make([
+                        'key' => data_get($facility, 'key'),
+                        'product' => Product::tryFromNull(data_get($facility, 'product')),
+                        'existing_loan_amount' => Money::makeWhen(data_get($facility, 'existingLoan')),
+                        'existing_loan_repayment' => Money::makeWhen(data_get($facility, 'existingRepayment')),
+                        'proposed_loan_amount' => Money::makeWhen(data_get($facility, 'proposedLoan')),
+                        'proposed_loan_repayment' => Money::makeWhen(data_get($facility, 'proposedRepayment')),
+                        'lender' => data_get($facility, 'lender') ?: '',
+                    ]));
+
+                throw_unless($model);
+
+                $model
+                    ->commercialScenarioSecurities()
+                    ->sync($entity
+                        ->commercialScenarioSecurities
+                        ->whereIn('key', data_get($facility, 'securedBy') ?: [])
+                        ->map->id
+                    );
+            });
     }
 
     protected function passedValidation()

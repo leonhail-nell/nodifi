@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Casts\Money;
+use App\Casts;
 use App\Enums\LivingExpenseType;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Money\Money;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -27,7 +28,7 @@ class LivingExpense extends Model
         'expense_id' => 'string',
         'type' => LivingExpenseType::class,
         'frequency' => 'string',
-        'amount' => Money::class,
+        'amount' => Casts\Money::class,
     ];
 
     protected $fillable = [
@@ -57,10 +58,10 @@ class LivingExpense extends Model
     protected function monthlyAmount(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->amount->normaliseFrequency(
+            get: fn () => $this->amount?->normaliseFrequency(
                 current: $this->frequency,
                 new: Frequency::monthly()
-            )
+            ) ?: Money::make(0)
         );
     }
 }

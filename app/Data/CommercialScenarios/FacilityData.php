@@ -6,6 +6,7 @@ namespace App\Data\CommercialScenarios;
 
 use App\Data\Data;
 use App\Enums\CommercialLending\Product;
+use App\Models\Application\CommercialScenarioFacility;
 use App\Nodifi\Money\Money;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -23,6 +24,22 @@ class FacilityData extends Data
         /** @var string[] */
         public array $securedBy = [],
     ) {}
+
+    public static function fromCommercialScenarioFacility(CommercialScenarioFacility $facility): self
+    {
+        return new self(
+            key: $facility->key,
+            product: $facility->product,
+            existingLoan: $facility->existing_loan_amount,
+            existingRepayment: $facility->existing_loan_repayment,
+            proposedLoan: $facility->proposed_loan_amount,
+            proposedRepayment: $facility->proposed_loan_repayment,
+            lender: $facility->lender,
+            securedBy: $facility->commercialScenarioSecurities
+                ->map(fn ($security) => (string) $security->key)
+                ->all(),
+        );
+    }
 
     public function proposedRepaymentInYears(): Money
     {

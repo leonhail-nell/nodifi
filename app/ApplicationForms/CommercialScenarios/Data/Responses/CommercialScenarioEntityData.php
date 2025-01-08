@@ -38,26 +38,22 @@ class CommercialScenarioEntityData extends Data
             existingLending: Money::make(0)->add(...$commercialScenarioEntity
                 ->facilities
                 ->toCollection()
-                ->filter(fn ($facility) => filled($facility->existingLoan))
-                ->map->existingLoan
+                ->map(fn ($facility) => $facility->existingLoan ?: Money::make(0))
             ),
             existingRepayment: Money::make(0)->add(...$commercialScenarioEntity
                 ->facilities
                 ->toCollection()
-                ->filter(fn ($facility) => filled($facility->existingRepayment))
-                ->map->existingRepayment
+                ->map(fn ($facility) => $facility->existingRepayment ?: Money::make(0))
             ),
             proposedLending: Money::make(0)->add(...$commercialScenarioEntity
                 ->facilities
                 ->toCollection()
-                ->filter(fn ($facility) => filled($facility->proposedLoan))
-                ->map->proposedLoan
+                ->map(fn ($facility) => $facility->proposedLoan ?: Money::make(0))
             ),
             proposedRepayment: Money::make(0)->add(...$commercialScenarioEntity
                 ->facilities
                 ->toCollection()
-                ->filter(fn ($facility) => filled($facility->proposedRepayment))
-                ->map->proposedRepayment
+                ->map(fn ($facility) => $facility->proposedRepayment ?: Money::make(0))
             ),
             facilities: $commercialScenarioEntity->facilities,
             securities: $commercialScenarioEntity->securities

@@ -117,7 +117,7 @@ class CalculateDebtServicingRatios
     {
         return Money::make(0)
             ->add(...$commercialScenarioEntities
-                ->flatMap(fn ($entity) => $entity->facilities->toCollection())
+                ->flatMap(fn ($entity) => collect($entity->facilities->toCollection()))
                 ->map->proposedRepaymentInYears()
                 ->filter()
             );
