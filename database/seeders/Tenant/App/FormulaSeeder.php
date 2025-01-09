@@ -47,14 +47,6 @@ class FormulaSeeder extends Seeder
             ],
             [
                 'id' => 4,
-                'title' => 'EBITDAO',
-                'subtitle' => 'Earnings Before Interest, Taxes, Depreciation, Amortisation and Owners Salary Adjustment',
-                'formula' => 'Net Profit Before Tax + Interest Paid + Depreciation & Amortisation + Total Income Expense Adjustments + Owners Salary Adjustment',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 5,
                 'title' => 'Total Existing Lending',
                 'subtitle' => null,
                 'formula' => 'Loans Current + Loans Non Current',
@@ -62,7 +54,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 6,
+                'id' => 5,
                 'title' => 'Revenue Growth %',
                 'subtitle' => null,
                 'formula' => '( Operating Revenue - Previous Year Operating Revenue ) ÷ Operating Revenue',
@@ -70,7 +62,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 7,
+                'id' => 6,
                 'title' => 'Gross Profit Margin %',
                 'subtitle' => null,
                 'formula' => 'Gross Margin ÷ Operating Revenue',
@@ -78,7 +70,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 8,
+                'id' => 7,
                 'title' => 'Net Profit Margin %',
                 'subtitle' => null,
                 'formula' => 'Net Profile Before Tax ÷ Operating Revenue',
@@ -86,7 +78,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 9,
+                'id' => 8,
                 'title' => 'Return on Total Assets %',
                 'subtitle' => null,
                 'formula' => 'Net Profit Before Tax ÷ ( ( Previous Year Total Assets + Total Assets ) ÷ 2 )',
@@ -94,7 +86,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 10,
+                'id' => 9,
                 'title' => 'Return on Total Equity %',
                 'subtitle' => null,
                 'formula' => 'Profit After Tax ÷ ( ( Total Assets - Total Liabilities ) + ( Previous Year Total Assets - Previous Year Total Liabilities ) ÷ 2 )',
@@ -102,7 +94,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 11,
+                'id' => 10,
                 'title' => 'Receivable Days',
                 'subtitle' => 'Note: Reporting days for 12 months = 365. Otherwise = Months * 30.41666666',
                 'formula' => '( Inventory ÷ Cost of Goods Sold ) x Reporting Days',
@@ -110,7 +102,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 12,
+                'id' => 11,
                 'title' => 'Payable Days',
                 'subtitle' => 'Note: Reporting days for 12 months = 365. Otherwise = Months * 30.41666666',
                 'formula' => '( Accounts Payable ÷ Cost of Goods Sold ) x Reporting Days',
@@ -118,7 +110,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 13,
+                'id' => 12,
                 'title' => 'Working Capital Days',
                 'subtitle' => null,
                 'formula' => '( Receivable Days + Inventory Days - Payables Days )',
@@ -126,7 +118,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 14,
+                'id' => 13,
                 'title' => 'Cash Received from Customers',
                 'subtitle' => null,
                 'formula' => 'Operating Revenue + Previous Year Accounts Receivable - Accounts Receivable',
@@ -134,7 +126,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 15,
+                'id' => 14,
                 'title' => 'Cash Paid to Suppliers',
                 'subtitle' => null,
                 'formula' => '( Cost of Goods Sold + Previous Year Accounts Payable - Accounts Payable ) + ( Inventory - Previous Year Inventory )',
@@ -142,7 +134,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 16,
+                'id' => 15,
                 'title' => 'Gross Cash Margin',
                 'subtitle' => null,
                 'formula' => 'Cash Received from Customers - Cash Paid to Suppliers',
@@ -150,7 +142,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 17,
+                'id' => 16,
                 'title' => 'Difference Between EBITDA & Profit',
                 'subtitle' => null,
                 'formula' => 'Net Cash Profit - EBITDA',
@@ -158,15 +150,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 18,
-                'title' => 'Difference Between EBITDAO & Profit',
-                'subtitle' => null,
-                'formula' => 'Net Cash Profit - EBITDAO',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 19,
+                'id' => 17,
                 'title' => 'Debt to Assets',
                 'subtitle' => null,
                 'formula' => 'Total Existing Lending ÷ Total Assets',
@@ -174,7 +158,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 20,
+                'id' => 18,
                 'title' => 'Debt to Equity',
                 'subtitle' => null,
                 'formula' => 'Total Existing Lending ÷ ( Total Assets - Total Liabilities )',
@@ -182,7 +166,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 21,
+                'id' => 19,
                 'title' => 'Debt to EBITDA',
                 'subtitle' => null,
                 'formula' => 'Total Existing Lending ÷ EBITDA',
@@ -190,15 +174,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 22,
-                'title' => 'Debt to EBITDAO',
-                'subtitle' => null,
-                'formula' => 'Total Existing Lending ÷ EBITDAO',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 23,
+                'id' => 20,
                 'title' => 'Interest Cover (ICR) from EBITDA',
                 'subtitle' => null,
                 'formula' => '( EBITDA - Depreciation & Amortisation ) ÷ Interest',
@@ -206,15 +182,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 24,
-                'title' => 'Interest Cover (ICR) From EBITDAO',
-                'subtitle' => null,
-                'formula' => '( EBITDAO - Deprecation & Amortisaion ) ÷ Interest',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 25,
+                'id' => 21,
                 'title' => 'Adjusted EBITDA',
                 'subtitle' => null,
                 'formula' => 'EBITDA + Normalisation Adjustments (+/-)',
@@ -222,15 +190,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 26,
-                'title' => 'Adjusted EBITDAO',
-                'subtitle' => null,
-                'formula' => 'EBITDAO + Normalisation Adjustments (+/-)',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 27,
+                'id' => 22,
                 'title' => 'Indicative Valuation from EBITDA',
                 'subtitle' => null,
                 'formula' => 'Adjusted EBITDA x EBITDA Multiplier',
@@ -238,15 +198,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 28,
-                'title' => 'Indicative Valuation from EBITDAO',
-                'subtitle' => null,
-                'formula' => 'Adjusted EBITDAO x EBITDAO Multiplier',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 29,
+                'id' => 23,
                 'title' => 'Indicative Valuation - Ave. EBITDA',
                 'subtitle' => null,
                 'formula' => 'Rounded ( Sum Indicative Valuation / Count of Reporting Periods )',
@@ -254,15 +206,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 30,
-                'title' => 'Indicative Valuation - Ave. EBITDAO',
-                'subtitle' => null,
-                'formula' => 'Rounded ( Sum Indicative Valuation / Count of Reporting Periods )',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 31,
+                'id' => 24,
                 'title' => 'Debt to EBITDA',
                 'subtitle' => null,
                 'formula' => 'Total Existing Lending ÷ EBITDA',
@@ -270,15 +214,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 32,
-                'title' => 'Debt to EBITDAO',
-                'subtitle' => null,
-                'formula' => 'Total Existing Lending ÷ EBITDAO',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 33,
+                'id' => 25,
                 'title' => 'Debt Service Cover (DSC) from EBITDA',
                 'subtitle' => null,
                 'formula' => 'EBITDA ÷ Principal & Interest',
@@ -286,7 +222,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 34,
+                'id' => 26,
                 'title' => 'Debt Service Cover (DSC) from EBITDAO',
                 'subtitle' => null,
                 'formula' => 'EBITDAO ÷ Principal & Interest',
@@ -294,7 +230,7 @@ class FormulaSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'id' => 35,
+                'id' => 27,
                 'title' => 'Total Available For Servicing',
                 'subtitle' => null,
                 'formula' => 'Net Profit Before Tax + Depreciation + Interest + Owners Salary Adjustment',
