@@ -11,6 +11,7 @@
     "partnerAddressLine2": null,
     "partnerAbn": "",
     "partnerPhone": null,
+    "isCreditRep": false,
     "creditRepName": null,
     "creditRepCrn": "656565",
     "creditRepEmail": null,

@@ -253,6 +253,83 @@ describe(GenerateCpddController::class, function () {
             );
     });
 
+    it('requires credit rep crn if the broker is a credit rep via myCRM', function () {
+        Config::set('features.document_data_via_mycrm.enabled', true);
+        $this->freezeTime();
+        Date::setTestNow('2023-11-01 09:30:11');
+
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            GetCreditLicenseRequest::class => MockResponse::make([
+                'creditLicenseNumber' => '475676',
+                'name' => 'Entourage Finance Pty Ltd',
+                'companyNumber' => '605295234',
+                'businessNumber' => '63605295234',
+                'email' => 'damien@entourage.com.au',
+                'phone' => '394211651',
+                'address' => 'Level 5, 9-11 Cremorne St, Cremorne VIC 3121',
+                'idrComplaintsOfficer' => 'LM Broker Services Complaints',
+                'idrAddress' => 'GPO Box 5200, Sydney NSW 2001',
+                'idrEmail' => 'resolutions@loanmarketgroup.com',
+                'idrPhone' => '1800 763 486 (free call)',
+                'creditRepresentativeNumber' => '',
+                'creditRepCrn' => '',
+                'isBrokerCreditRepresentative' => true,
+                'orgCreditRepresentativeNumber' => '321321',
+                'isOrgCreditRepresentative' => true,
+            ]),
+        ]);
+
+        Passport::actingAs($actor = $this->resolveActor('user'));
+
+        $actor->userSetting()->update([
+            'bid' => 0,
+        ]);
+
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::No,
+            ])
+            ->withCpd()
+            ->consumerIndividual()
+            ->owned($actor)
+            ->create();
+
+        $application->owner->update([
+            'mycrm_id' => '123456',
+            'email' => '',
+        ]);
+
+        $application->loan->forceFill([
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
+        ])->save();
+
+        postJson(
+            route('api.v2.applications.enablement.cpdd.generate-pdf', [
+                'application' => $application->guid,
+            ]),
+            [
+                'recommendationReason' => 'A really good reason',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'A really bad reason',
+                'payingReferralFees' => true,
+                'referralPartnerName' => 'A referral partner',
+                'referralFeeEstimate' => '100',
+                'referralFeeMethod' => ReferralHubFeeType::FlatFee->value,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields(
+                'partnerAddressLine1',
+                'partnerAbn',
+                'partnerPhone',
+                'creditRepCrn',
+                'creditRepEmail',
+                'creditRepPhone',
+                'financeTerm',
+            );
+    });
+
     it('returns error message when data missing via salesforce', function () {
         $this->freezeTime();
         Date::setTestNow('2023-11-01 09:30:11');

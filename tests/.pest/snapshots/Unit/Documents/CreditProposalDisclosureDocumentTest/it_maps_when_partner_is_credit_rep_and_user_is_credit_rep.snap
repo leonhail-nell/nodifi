@@ -11,6 +11,7 @@
     "partnerAddressLine2": "ADELAIDE SA 5000",
     "partnerAbn": "9988778899",
     "partnerPhone": "0400000000",
+    "isCreditRep": true,
     "creditRepName": "Jane Reptest",
     "creditRepCrn": "656565",
     "creditRepEmail": "test@nodifi.com.au",

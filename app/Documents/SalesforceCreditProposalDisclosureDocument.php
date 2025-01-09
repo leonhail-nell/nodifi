@@ -53,6 +53,7 @@ class SalesforceCreditProposalDisclosureDocument extends CreditProposalDisclosur
             'partnerAbn' => $this->partner->Partner_ABN1__c,
             'partnerPhone' => $this->partner->Partner_Phone__c,
 
+            'isCreditRep' => $this->relationship->isCreditRepresentitive(),
             'creditRepName' => $this->relationship->Contact_Name__c,
             'creditRepCrn' => $this->relationship->ACR_Number__c,
             'creditRepEmail' => $this->relationship->Contact_Email1__c,

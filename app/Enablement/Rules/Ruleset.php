@@ -115,7 +115,7 @@ class Ruleset
                 'required',
             ],
             'creditRepCrn' => [
-                'required',
+                'required_if_accepted:isCreditRep',
             ],
             'creditRepEmail' => [
                 'required',

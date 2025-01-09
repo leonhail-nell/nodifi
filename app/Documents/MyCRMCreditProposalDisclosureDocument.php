@@ -60,6 +60,7 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
             'partnerAbn' => $partner->abn,
             'partnerPhone' => $partner->phone,
 
+            'isCreditRep' => $this->creditLicense->isBrokerCreditRepresentative,
             'creditRepName' => $creditRep->name,
             'creditRepCrn' => $this->creditLicense->creditRepresentativeNumber,
             'creditRepEmail' => $creditRep->email,
