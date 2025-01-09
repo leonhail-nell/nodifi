@@ -86,7 +86,7 @@ export const FinancialScorecardTable = ({
       >
         <TableHead>
           <TableRow>
-            <TableCell></TableCell>
+            <TableCell width={500}></TableCell>
             {!!periods.length &&
               periods.map((period, index) => (
                 <TableCell key={`period-${index}`} width={DEFAULT_COLUMN_WIDTH} align={'right'}>

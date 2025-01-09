@@ -82,6 +82,7 @@ export const PropertyTable = ({ totals }: StatementOfPositionTableProps) => {
                       decimalScale={0}
                       placeholder="0"
                       error={error}
+                      sx={{ width: 145 }}
                     />
                   )}
                 />
@@ -115,6 +116,7 @@ export const PropertyTable = ({ totals }: StatementOfPositionTableProps) => {
                       decimalScale={0}
                       placeholder="0"
                       error={error}
+                      sx={{ width: 145 }}
                     />
                   )}
                 />

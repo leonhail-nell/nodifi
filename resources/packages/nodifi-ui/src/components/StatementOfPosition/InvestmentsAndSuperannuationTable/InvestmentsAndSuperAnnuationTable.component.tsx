@@ -78,6 +78,7 @@ export const InvestmentsAndSuperannuationTable = ({ totals }: StatementOfPositio
                       decimalScale={0}
                       placeholder="0"
                       error={error}
+                      sx={{ width: 145 }}
                     />
                   )}
                 />
@@ -111,6 +112,7 @@ export const InvestmentsAndSuperannuationTable = ({ totals }: StatementOfPositio
                       decimalScale={0}
                       placeholder="0"
                       error={error}
+                      sx={{ width: 145 }}
                     />
                   )}
                 />
