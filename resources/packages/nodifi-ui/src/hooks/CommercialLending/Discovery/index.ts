@@ -4,6 +4,7 @@ export * from './useAddPerson';
 export * from './useAddSpv';
 export * from './useAddress';
 export * from './useBusiness';
+export * from './useBusinessOrCommercialLayoutRoute';
 export * from './useCopyAddressHistory';
 export * from './useCopyExistingAddress';
 export * from './useDeleteAddress';
