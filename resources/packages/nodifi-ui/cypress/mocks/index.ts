@@ -14,6 +14,7 @@ import { useCommercialLenders } from './useCommercialLenders.mock';
 import { useCopyableAddressHistories } from './useCopyableAddressHistories.mock';
 import { useCopyableAddresses } from './useCopyableAddresses.mock';
 import { useCreateApplication } from './useCreateApplication.mock';
+import { useCreditPapers } from './useCreditPapers.mock';
 import { useCurrentUser } from './useCurrentUser.mock';
 import { useCustomer } from './useCustomer.mock';
 import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBrokerageAndOriginationFeeInvoice.mock';
@@ -100,4 +101,5 @@ export const handlers = [
   ...useGetServicingDetails,
   ...useGetSecurities,
   ...useApplicationQuotes,
+  ...useCreditPapers,
 ];

@@ -34,7 +34,10 @@ describe('Business application details', () => {
     cy.contains('Primary Entity').should('exist');
 
     cy.get('span').contains('Feasibility').click();
+
     cy.get('span').contains('Credit Papers').click();
+    cy.get('button').contains('Credit Paper').should('exist');
+    cy.contains('p', 'Credit Paper').should('exist');
 
     cy.get('span').contains('Documents').click();
     cy.contains('Your application file folders are still being set up.').should('exist');

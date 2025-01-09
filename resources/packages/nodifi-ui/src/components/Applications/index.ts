@@ -13,6 +13,7 @@ export * from './ChangeApplicationStatusDialog';
 export * from './ChangeApplicationTypeDialog';
 export * from './ConfigurePrintApplicationForBusinessApplicantDialog';
 export * from './CpdDocumentEditorForm';
+export * from './CreditPapersTable';
 export * from './EditBidSecondaryLenderDrawer';
 export * from './EditLoanDetailsDrawer';
 export * from './ExpensesTable';

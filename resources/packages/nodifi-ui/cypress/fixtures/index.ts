@@ -8,6 +8,7 @@ import assetsAndLiabilities from './assetsAndLiabilities.json';
 import basCalculator from './basCalculator.json';
 import brokerHub from './brokerHub.json';
 import connectors from './connectors.json';
+import creditPapers from './creditPapers.json';
 import currentUser from './currentUser.json';
 import customer from './customer.json';
 import enquiry from './enquiry.json';
@@ -48,6 +49,7 @@ export {
   basCalculator,
   brokerHub,
   connectors,
+  creditPapers,
   currentUser,
   customer,
   enquiry,
