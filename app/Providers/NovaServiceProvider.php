@@ -8,6 +8,7 @@ use App\Nova\Dashboards\Main;
 use App\Nova\Resources\Central\Lender;
 use App\Nova\Resources\Central\Tenant;
 use App\Nova\Resources\Tenant\Application;
+use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
 use App\Nova\Resources\Tenant\ReferralHub;
 use App\Nova\Resources\Tenant\ReferralHubAgreement;
@@ -67,6 +68,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                     MenuItem::resource(ReferralHubAgreementTerms::class)->name('Agreement Terms'),
                     MenuItem::resource(ReferralHubAgreement::class)->name('Agreements'),
                 ]),
+
+                MenuSection::make('Content', [
+                    MenuItem::resource(Formula::class)->name('Formulas'),
+                ])->icon('book-open'),
             ];
 
             $base = [

@@ -79,6 +79,7 @@ use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTargetController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
+use App\Http\Controllers\Api\GetFormulasController;
 use App\Http\Controllers\Api\GetLendersController;
 use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
@@ -622,5 +623,6 @@ Route::middleware([
         Route::resource('connector-types', ConnectorTypesController::class)->only('index');
         Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
+        Route::get('formulas', GetFormulasController::class)->name('formulas.index');
     });
 });
