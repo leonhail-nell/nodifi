@@ -2,20 +2,40 @@
 
 declare(strict_types=1);
 
+use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementFee;
 use App\Models\Application\ReferralHubAgreementTerms;
+use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\ReferralHubs\Http\Controllers\Agreement\GetReferralHubAgreementController;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+    ]);
+
+    $this->resolveActor('user')->defaultGroup->update([
+        'state' => AuState::QLD,
+        'suburb' => 'Richmond',
+        'postcode' => '4000',
+        'email' => 'testing@testing.com',
+        'abn' => '12345678910',
+    ]);
+});
 
 describe(GetReferralHubAgreementController::class, function () {
     it('authenticates the endpoint', function () {

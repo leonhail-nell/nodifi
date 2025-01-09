@@ -83,6 +83,7 @@ class Group extends Model implements LodataReadonly
         'service_plan_code',
         'service_plan_name',
         'broker_type',
+        'email',
     ];
 
     protected $hidden = [

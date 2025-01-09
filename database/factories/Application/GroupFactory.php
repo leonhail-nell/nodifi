@@ -4,6 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Data\Groups\GroupSettingsData;
 use App\Enums\AuState;
+use App\Enums\BrokerType;
 use App\Enums\Crm;
 use App\Models\Application\Group;
 use App\Models\Application\Theme;
@@ -21,6 +22,7 @@ class GroupFactory extends Factory
             'name' => $this->faker->name(),
             'slug' => $this->faker->slug(),
             'active_theme_id' => Theme::factory(),
+            'broker_type' => BrokerType::Other,
         ];
     }
 
@@ -64,10 +66,12 @@ class GroupFactory extends Factory
         ));
     }
 
-    public function withReferralAgreementExecutor()
+    public function withReferralAgreementExecutor(array $attributes = [])
     {
         return $this->afterCreating(fn (Group $group) => $group->users()->save(
-            User::factory()->referralAgreementExecutor()->create()
+            tap(User::factory($attributes)->referralAgreementExecutor()->create(), function (User $user) use ($group) {
+                $user->defaultGroup()->associate($group);
+            })
         ));
     }
 
@@ -139,6 +143,7 @@ class GroupFactory extends Factory
             'suburb' => 'Richmond',
             'address' => '29 Chambers Avenue',
             'abn' => '15624191082',
+            'email' => $this->faker->email(),
         ]);
     }
 

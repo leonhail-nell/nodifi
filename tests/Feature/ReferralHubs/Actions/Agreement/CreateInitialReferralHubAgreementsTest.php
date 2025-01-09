@@ -8,14 +8,23 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\Models\Application\ReferralHubFee;
+use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\ReferralHubs\Actions\Agreement\CreateInitialReferralHubAgreements;
 use App\User;
 use Illuminate\Support\Facades\Date;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
-beforeEach(function () {});
+beforeEach(function () {
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+    ]);
+});
 
 describe(CreateInitialReferralHubAgreements::class, function () {
     it('exits early when trying to create the default agreements when it already exist', function () {
@@ -99,7 +108,7 @@ describe(CreateInitialReferralHubAgreements::class, function () {
     });
 
     it('creates an agreement for a group and the default hubs', function () {
-        $group = Group::factory()->create();
+        $group = Group::factory()->withBrokerDetails()->create();
         $group->users()->save(
             User::factory()
                 ->active()
@@ -139,6 +148,7 @@ describe(CreateInitialReferralHubAgreements::class, function () {
 
     it('will only create an agreement for the matched enterprise ids if the group has one set', function () {
         $group = Group::factory()
+            ->withBrokerDetails()
             ->create([
                 'enterprise_id' => 'loan-market',
             ]);
@@ -184,6 +194,7 @@ describe(CreateInitialReferralHubAgreements::class, function () {
 
     it('will not create an agreement for a referral hubs if it is only enterprise accessible', function () {
         $group = Group::factory()
+            ->withBrokerDetails()
             ->create();
 
         $group->users()->save(
@@ -228,6 +239,7 @@ describe(CreateInitialReferralHubAgreements::class, function () {
 
     it('will only create an enterprise accessible agreement if one exists for that group', function () {
         $group = Group::factory()
+            ->withBrokerDetails()
             ->create([
                 'enterprise_id' => 'other-enterprise',
             ]);
@@ -281,7 +293,7 @@ describe(CreateInitialReferralHubAgreements::class, function () {
     });
 
     it('will also copy the fees to the agreement when they are created', function () {
-        $group = Group::factory()->create();
+        $group = Group::factory()->withBrokerDetails()->create();
         $group->users()->save(
             User::factory()
                 ->active()

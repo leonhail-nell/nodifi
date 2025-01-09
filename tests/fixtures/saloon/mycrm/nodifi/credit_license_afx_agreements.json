@@ -1,0 +1,11 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "content-type": "application\/json; charset=utf-8",
+    "date": "Thu, 01 Aug 2024 02:22:17 GMT",
+    "server": "istio-envoy",
+    "x-envoy-upstream-service-time": "72",
+    "transfer-encoding": "chunked"
+  },
+  "data": "{\"creditLicenseNumber\":\"475676\",\"name\":\"Entourage Finance Pty Ltd\",\"companyNumber\":\"605295234\",\"businessNumber\":\"63605295234\",\"email\":\"damien@entourage.com.au\",\"phone\":\"394211651\",\"address\":\"Level 5, 9-11 Cremorne St, Cremorne VIC 3121\",\"idrComplaintsOfficer\":\"LM Broker Services Complaints\",\"idrAddress\":\"GPO Box 5200, Sydney NSW 2001\",\"idrEmail\":\"resolutions@loanmarketgroup.com\",\"idrPhone\":\"1800 763 486 (free call)\",\"creditRepresentativeNumber\":\"123456789\",\"isBrokerCreditRepresentative\":true,\"orgCreditRepresentativeNumber\":\"123456\",\"isOrgCreditRepresentative\":true}"
+}

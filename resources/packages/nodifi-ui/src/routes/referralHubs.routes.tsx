@@ -1,4 +1,4 @@
-import { ErrorBoundary } from '@/components';
+import { ErrorBoundary, ReferralHubAgreementCreateErrorBoundary } from '@/components';
 import {
   CreateReferral,
   MarketplaceEditProfile,
@@ -33,6 +33,7 @@ export const referralHubsRoutes = (): RouteObject[] => [
           {
             path: 'agreement',
             element: <ReferralHubAgreementCreate />,
+            errorElement: <ReferralHubAgreementCreateErrorBoundary />,
           },
           {
             path: 'executed',

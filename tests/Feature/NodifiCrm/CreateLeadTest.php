@@ -408,7 +408,7 @@ it('will set the state value from the introducer for both the Account & Contact 
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',
             'body' => [
-                'NodifiLead__c' => '135173',
+                'NodifiLead__c' => '123456',
                 'NodifiApplication__c' => '885042140821524480',
                 'BrokerGroupId__c' => '885043016017580032',
                 'LoanType__c' => 'Asset Finance',
@@ -476,6 +476,7 @@ it('will set the state value from the introducer for both the Account & Contact 
         ]);
 
     Lead::factory()->withoutApplication()->create([
+        'id' => '123456',
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
         'person_1_first_name' => 'Lorenza',
@@ -605,6 +606,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
         ]);
 
     Lead::factory()->withoutApplication()->create([
+        'id' => '135173',
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
         'person_1_first_name' => 'Lorenza',
@@ -837,6 +839,7 @@ it('will not throw an undefined error if introducer default group has no referra
         ]);
 
     Lead::factory()->withoutApplication()->create([
+        'id' => '135173',
         'finance_for_business_purposes' => 'No',
         'person_1_email' => 'lorenza.ruecker@example.net',
         'person_1_first_name' => 'Lorenza',

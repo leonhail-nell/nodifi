@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\Models\Model;
+use App\ReferralHubs\Actions\Agreement\GetDataForReferralHubAgreementTerms;
 use Blade;
-use Date;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -32,17 +32,10 @@ class ReferralHubAgreementTerms extends Model
 
     public function rendered(Group $broker, Group $referrer): string
     {
-        return Blade::render($this->content, [
-            'currentDate' => Date::now()->format('d/m/Y'),
-            'brokerEntityName' => $broker->name,
-            'brokerAbn' => $broker->abn ?: 'N/A',
-            'brokerAddress' => $broker->address ?: 'N/A',
-            'brokerEmailAddress' => $broker->email ?: 'N/A',
-            'brokerState' => $broker->state?->full() ?: 'N/A',
-            'referrerEntityName' => $referrer->name,
-            'referrerAbn' => $referrer->abn ?: 'N/A',
-            'referrerLegalName' => $referrer->legal_name ?: $referrer->name,
-        ]);
+        return Blade::render(
+            $this->content,
+            (new GetDataForReferralHubAgreementTerms())->__invoke($broker, $referrer)
+        );
     }
 
     protected function scopeAvailable(Builder $query): void

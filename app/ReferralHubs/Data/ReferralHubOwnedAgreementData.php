@@ -24,7 +24,7 @@ class ReferralHubOwnedAgreementData extends Data
             hub: ReferralHubData::fromReferralHub($agreement->referralHub),
             terms: ReferralHubAgreementTermsData::fromReferralHubAgreementTerms(
                 $agreement->terms->name,
-                $agreement->terms->rendered(
+                $agreement->rendered_terms ?: $agreement->terms->rendered(
                     broker: $agreement->referralHub->group,
                     referrer: $agreement->group
                 )

@@ -9,6 +9,7 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\Models\Application\ReferralHubFee;
+use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PSPSyncIntroducer;
 use App\ReferralHubs\Actions\Agreement\ExecuteReferralHubAgreement;
@@ -19,14 +20,22 @@ use Carbon\CarbonInterface;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+    ]);
+
     Mail::fake();
 
-    $group = Group::factory()->create([
+    $group = Group::factory()->withBrokerDetails()->create([
         'enterprise_id' => 'loanmarket',
     ]);
 
@@ -39,7 +48,7 @@ beforeEach(function () {
     $this->hub = ReferralHub::factory()
         ->has(ReferralHubFee::factory()->businessFunding()->percentage(), 'fees')
         ->has(ReferralHubFee::factory()->commercialAsset()->flatFee(), 'fees')
-        ->for(Group::factory()->mycrm()->withGroupAppManager()->create())
+        ->for(Group::factory()->mycrm()->withGroupAppManager()->withBrokerDetails()->create())
         ->open()
         ->create([
             'enterprise_ids' => ['loanmarket'],
@@ -47,6 +56,7 @@ beforeEach(function () {
 
     $this->hub->group->users()->saveMany([
         ...$this->principals = User::factory()->times(2)->referralAgreementExecutor()->create([
+            'mycrm_id' => '123456',
             'default_group_id' => $this->hub->group->id,
         ]),
     ]);
@@ -381,14 +391,8 @@ describe(ExecuteReferralHubAgreement::class, function () {
             'terminated_at' => Date::now(),
         ]);
 
-        expect(app(ExecuteReferralHubAgreement::class)
-            ->__invoke($this->user, $this->hub)
-        )->toBeInstanceOf(ReferralHubAgreement::class)
-            ->group_id->toBe($this->user->defaultGroup->id)
-            ->referral_hub_agreement_terms_id->toBe($terms->id)
-            ->created_by_id->toBe($this->user->id)
-            ->executed_by_id->toBe($this->user->id)
-            ->executed_at->toBeInstanceOf(CarbonInterface::class);
+        expect(fn () => app(ExecuteReferralHubAgreement::class)->__invoke($this->user, $this->hub))
+            ->toThrow(RuntimeException::class);
 
         Mail::assertQueuedCount(0);
     });

@@ -4,13 +4,8 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Data;
 
-use Saloon\Contracts\DataObjects\WithResponse;
-use Saloon\Traits\Responses\HasResponse;
-
-class CreditLicense implements WithResponse
+class CreditLicense
 {
-    use HasResponse;
-
     public function __construct(
         public ?string $creditLicenseNumber,
         public ?string $name,

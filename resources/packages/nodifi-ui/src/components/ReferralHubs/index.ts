@@ -2,6 +2,7 @@ export * from './AgreementDetails.component';
 export * from './AgreementExecuteForm.component';
 export * from './AgreementStatusChip.component';
 export * from './AgreementUpdateDialog.component';
+export * from './ReferralHubAgreementCreateErrorBoundary.component';
 export * from './ReferralHubAvailabilitySelector.component';
 export * from './ReferralHubFees.component';
 export * from './ReferralHubSearchFilter.component';

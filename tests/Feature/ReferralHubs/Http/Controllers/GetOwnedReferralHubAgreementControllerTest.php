@@ -66,6 +66,7 @@ describe(GetOwnedReferralHubAgreementController::class, function () {
             'created_at' => '2024-01-02',
             'executed_by_id' => $otherGroupPrincipal->id,
             'executed_at' => '2024-01-02',
+            'rendered_terms' => 'Some Content',
         ]);
 
         getJson(

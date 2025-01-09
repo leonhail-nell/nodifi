@@ -22,7 +22,7 @@ class ReferralHubFactory extends Factory
     public function definition(): array
     {
         return [
-            'group_id' => Group::factory(),
+            'group_id' => Group::factory()->withReferralAgreementExecutor(['mycrm_id' => '123456'])->withBrokerDetails()->create(),
             'name' => $this->faker->company(),
             'loan_types' => $this->faker->randomElements(
                 ReferralHubLoanType::cases(),

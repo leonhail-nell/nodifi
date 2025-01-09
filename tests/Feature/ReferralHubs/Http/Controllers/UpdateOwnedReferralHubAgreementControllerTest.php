@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 
@@ -9,12 +10,16 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementFee;
 use App\Models\Application\ReferralHubAgreementTerms;
+use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\ReferralHubs\Http\Controllers\UpdateOwnedReferralHubAgreementController;
 use App\ReferralHubs\Mail\TerminateReferralHubAgreement as TerminateOwnedReferralHubAgreementMailable;
 use App\ReferralHubs\Mail\UpdatedReferralHubAgreement as SendUpdatedReferralHubAgreementMailable;
 use App\User;
 use Illuminate\Testing\TestResponse;
 
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
@@ -22,13 +27,28 @@ use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class);
 
+beforeEach(function () {
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+    ]);
+});
+
 describe(UpdateOwnedReferralHubAgreementController::class, function () {
     beforeEach(function () {
-        $this->agreementUser = User::factory()
+        $this->agreementUser = tap(User::factory()
             ->referralAgreementExecutor()
             ->withDefaultGroup()
             ->active()
-            ->create();
+            ->create(), function (User $user) {
+                $user->defaultGroup->update([
+                    'state' => AuState::QLD,
+                    'suburb' => 'Richmond',
+                    'postcode' => '4000',
+                    'abn' => '1234567890',
+                    'email' => 'testing@test.com',
+                ]);
+            });
 
         $this->referralHub = ReferralHub::factory()
             ->open()

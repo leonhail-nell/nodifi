@@ -27,10 +27,9 @@ import { Box, Chip, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-
 export const ReferralHubAgreementCreate = () => {
   const { id } = useParams();
-  const { data, isFetching } = useGetReferralHubAgreement(id);
+  const { data, isFetching } = useGetReferralHubAgreement(id, { useErrorBoundary: true });
   const executeAgreement = useExecuteReferralHubAgreement();
   const sendAgreementApproval = useSendAgreementApproval();
   const { data: userData } = useCurrentUser();

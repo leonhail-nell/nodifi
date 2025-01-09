@@ -4,13 +4,8 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Data;
 
-use Saloon\Contracts\DataObjects\WithResponse;
-use Saloon\Traits\Responses\HasResponse;
-
-class TopLenders implements WithResponse
+class TopLenders
 {
-    use HasResponse;
-
     public function __construct(
         public BrokerInfo $brokerInfo,
         public LicenseeInfo $licenseeInfo,

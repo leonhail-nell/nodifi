@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
+use App\Enums\AuState;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\Models\Application\ReferralHubFee;
+use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\ReferralHubs\Http\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\User;
 use Illuminate\Testing\TestResponse;
 
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -17,12 +22,25 @@ use function Pest\Laravel\postJson;
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
-    $group = Group::factory()->create();
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+    ]);
+
+    $group = Group::factory()->withBrokerDetails()->create();
 
     $group->users()->saveMany([
         $this->user = User::factory()->groupAppManager()->create([
             'default_group_id' => $group->id,
         ]),
+    ]);
+
+    $this->resolveActor('group_app_manager')->defaultGroup->update([
+        'abn' => '12345678910',
+        'state' => AuState::QLD,
+        'suburb' => 'Richmond',
+        'postcode' => '4101',
+        'email' => 'testing@testing.com',
     ]);
 
     $this->hub = ReferralHub::factory()
