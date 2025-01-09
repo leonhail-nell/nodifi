@@ -28,7 +28,7 @@ export const EntitiesLayout = () => {
   return (
     <>
       {hasMultipleStructures && (
-        <Stack mt={4} direction="row" justifyContent="flex-end">
+        <Stack mt={2} direction="row" justifyContent="flex-end">
           <Autocomplete
             options={roleTree?.structures ?? []}
             fullWidth

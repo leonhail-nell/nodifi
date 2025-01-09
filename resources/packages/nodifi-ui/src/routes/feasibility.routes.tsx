@@ -45,7 +45,7 @@ export const feasibilityRoutes = (): RouteObject[] => {
         },
         {
           path: 'no-primary-entity',
-          element: <NoPrimaryEntity priorToDescription={'adding feasibility tools'} />,
+          element: <NoPrimaryEntity description={'Please add a primary entity prior to adding feasibility tools.'} />,
         },
       ],
     },

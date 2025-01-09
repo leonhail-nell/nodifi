@@ -11,11 +11,10 @@ export const PageContentActions = ({ children, ...rest }: PageContentActionsProp
       direction={'row'}
       justifyContent={'end'}
       alignItems={'center'}
-      bgcolor={(theme) => theme.palette.grey['100']}
+      bgcolor={(theme) => theme.palette.grey['50']}
       borderRadius={0.5}
       padding={2}
       spacing={2}
-      mb={2}
       {...rest}
     >
       {children}

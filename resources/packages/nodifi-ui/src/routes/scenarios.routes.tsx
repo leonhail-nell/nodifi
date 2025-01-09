@@ -36,7 +36,7 @@ export const scenariosRoutes = (): RouteObject[] => {
         },
         {
           path: 'no-primary-entity',
-          element: <NoPrimaryEntity priorToDescription={'adding a scenario'} />,
+          element: <NoPrimaryEntity description={'Please add a primary entity prior to adding a scenario.'} />,
         },
       ],
     },

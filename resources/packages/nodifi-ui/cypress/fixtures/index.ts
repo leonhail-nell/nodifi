@@ -14,6 +14,8 @@ import enquiry from './enquiry.json';
 import entities from './entities.json';
 import equifax from './equifax.json';
 import expenses from './expenses.json';
+import feasibilityBusinesses from './feasibilityBusinesses.json';
+import feasibilityPeople from './feasibilityPeople.json';
 import incomes from './incomes.json';
 import individualDetails from './individualDetails.json';
 import lenderFlow from './lenderFlow.json';
@@ -52,6 +54,8 @@ export {
   entities,
   equifax,
   expenses,
+  feasibilityBusinesses,
+  feasibilityPeople,
   incomes,
   individualDetails,
   lenderFlow,

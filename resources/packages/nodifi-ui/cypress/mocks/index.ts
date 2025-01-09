@@ -33,6 +33,8 @@ import { useIndividualDetails } from './useIndividualDetails.mock';
 import { useLenders } from './useLenders.mock';
 import { useMonthlyLivingExpenses } from './useMonthlyLivingExpenses.mock';
 import { useNode } from './useNode.mock';
+import { usePaginatedBusinessesCalculator } from './usePaginatedBusinessesCalculator.mock';
+import { usePaginatedPeopleCalculator } from './usePaginatedPeopleCalculator.mock';
 import { usePeople } from './usePeople.mock';
 import { usePerson } from './usePerson.mock';
 import { usePersonAddresses } from './usePersonAddresses.mock';
@@ -89,6 +91,8 @@ export const handlers = [
   ...useCommercialEntities,
   ...usePrimaryEntity,
   ...useRoleTree,
+  ...usePaginatedBusinessesCalculator,
+  ...usePaginatedPeopleCalculator,
   ...useNode,
   ...useAddressAutocomplete,
   ...useGetTheme,

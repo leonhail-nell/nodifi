@@ -1,9 +1,9 @@
-import { ActionsMenu, DeleteDialog, StyledTableRow } from '@/components';
+import { ActionsMenu, DeleteDialog, PageContentActions, StyledTableRow } from '@/components';
 import { Modal, MuiColours } from '@/constants';
 import { useApplicationQuotes, useDeleteApplicationQuote, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { Add, Delete, Edit } from '@mui/icons-material';
-import { Box, Button, Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { Button, Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -109,11 +109,11 @@ export const Quotes = () => {
 
   return (
     <Stack spacing={2} marginY={2}>
-      <Box display="flex" justifyContent="end" bgcolor={(theme) => theme.palette.grey[50]} padding={2}>
+      <PageContentActions>
         <Button variant="contained" color="primary" startIcon={<Add />} onClick={() => navigate('./new')}>
           Quote
         </Button>
-      </Box>
+      </PageContentActions>
       <TableContainer>
         <Table>
           <TableHead>

@@ -269,7 +269,9 @@ export const discoveryRoutes = (): RouteObject[] => {
         },
         {
           path: 'no-primary-entity',
-          element: <NoPrimaryEntity priorToDescription={'completing the discovery'} />,
+          element: (
+            <NoPrimaryEntity description={'Please add a primary entity prior to completing the discovery step.'} />
+          ),
         },
       ],
     },

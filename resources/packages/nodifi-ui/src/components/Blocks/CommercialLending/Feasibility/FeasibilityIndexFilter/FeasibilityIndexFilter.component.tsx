@@ -1,7 +1,7 @@
+import { type FeasibilityFilters } from '@/components';
 import { FieldWrapper } from '@/components/Forms';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { type FeasibilityFilters } from '@/pages';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Button, MenuItem, Popover, Select, Stack } from '@mui/material';
 import { ReactElement, useCallback } from 'react';

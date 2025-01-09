@@ -1,12 +1,6 @@
 import { CalculatorRow, StyledTableRow } from '@/components';
-import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { TableCell, Typography } from '@mui/material';
 import { Fragment } from 'react';
-
-export type FeasibilityFilters = {
-  tool?: TypeOfCalculatorsEnumsCalculatorType;
-  createdAt?: string;
-};
 
 export const FeasibilityRow = ({
   entity,

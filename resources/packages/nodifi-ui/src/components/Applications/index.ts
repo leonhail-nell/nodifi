@@ -23,6 +23,7 @@ export * from './LenderLoanDetails';
 export * from './LoanSummaryPanel';
 export * from './PayoutDetails';
 export * from './PersonalDetails';
+export * from './PrimaryEntityRequiredPrompt';
 export * from './PrimaryLenderDetails';
 export * from './SecondaryLenderSummaryCard';
 export * from './SectionHeader';

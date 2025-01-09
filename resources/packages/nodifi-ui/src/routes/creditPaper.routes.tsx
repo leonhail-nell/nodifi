@@ -33,7 +33,7 @@ export const creditPaperRoutes = (): RouteObject[] => {
         },
         {
           path: 'no-primary-entity',
-          element: <NoPrimaryEntity priorToDescription={'adding a credit paper'} />,
+          element: <NoPrimaryEntity description={'Please add a primary entity prior to adding a credit paper.'} />,
         },
       ],
     },

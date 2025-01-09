@@ -1,6 +1,6 @@
 import { applicationRoutes } from '@/routes';
 import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
-import { application, roleTree } from '@cy/fixtures';
+import { application } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Business application details', () => {
@@ -24,9 +24,6 @@ describe('Business application details', () => {
             loanType: NodifiEnumValuesLoanType.Unknown,
           },
         });
-      }),
-      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
-        return HttpResponse.json(roleTree.get);
       }),
     ]);
     cy.get('span').contains('Entities').should('exist');

@@ -59,7 +59,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
   }
 
   return (
-    <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 4, pb: 0 }}>
+    <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 2, pb: 0 }}>
       <ScrollToSection
         sections={sections}
         renderContent={({ refs, currentSection, handleScrollToSection }) => (
