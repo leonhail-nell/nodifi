@@ -306,7 +306,7 @@ describe(CreateInitialReferralHubAgreements::class, function () {
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
 
         $lmg = ReferralHub::factory()
-            ->has(ReferralHubFee::factory()->commercialAsset()->percentage(), 'fees')
+            ->has(ReferralHubFee::factory()->commercialAsset()->percentage()->withPercentageFees(), 'fees')
             ->open()
             ->create([
                 'name' => 'LMG Asset Finance',
@@ -314,7 +314,7 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             ]);
 
         $positive = ReferralHub::factory()
-            ->has(ReferralHubFee::factory()->businessFunding()->percentage(), 'fees')
+            ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
             ->open()
             ->create([
                 'name' => 'Positive Salary Packaging',

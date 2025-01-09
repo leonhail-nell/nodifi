@@ -10,6 +10,7 @@ use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PSPSyncIntroducer;
+use App\ReferralHubs\Jobs\GenerateReferralHubAgreementDocument;
 use App\ReferralHubs\Mail\NewReferralAgreementAcceptedMailable;
 use App\User;
 use Illuminate\Mail\Mailables\Address as MailAddress;
@@ -68,8 +69,8 @@ class ExecuteReferralHubAgreement
                 'percentage_fees' => $fee->percentage_fees,
             ]));
 
+            $this->generateHubAgreementDocument($referralHubAgreement);
             $this->sendHubAgreementAcceptedEmail($referralHubAgreement, $user, $firstTimeAgreement);
-
             $this->syncIntroducer($user, $referralHub);
 
             return $referralHubAgreement;
@@ -80,11 +81,19 @@ class ExecuteReferralHubAgreement
             'executed_at' => Date::now(),
         ]);
 
-        $this->sendHubAgreementAcceptedEmail($referralHubAgreement, $user);
+        if (is_null($referralHubAgreement->document_path)) {
+            $this->generateHubAgreementDocument($referralHubAgreement);
+        }
 
+        $this->sendHubAgreementAcceptedEmail($referralHubAgreement, $user);
         $this->syncIntroducer($user, $referralHub);
 
         return $referralHubAgreement;
+    }
+
+    private function generateHubAgreementDocument(ReferralHubAgreement $referralHubAgreement): void
+    {
+        GenerateReferralHubAgreementDocument::dispatch($referralHubAgreement);
     }
 
     private function sendHubAgreementAcceptedEmail(ReferralHubAgreement $referralHubAgreement, User $user, bool $firstTimeAgreement = false): void
@@ -99,10 +108,10 @@ class ExecuteReferralHubAgreement
         Log::info('Sending new referral agreement accepted email', [
             'referral_hub' => $referralHub->id,
             'user' => $user->id,
-            'executors' => $referralHub->group?->referralAgreementExecutors()->pluck('email'),
+            'executors' => $referralHub->group->referralAgreementExecutors()->pluck('email'),
         ]);
 
-        $referralHub->group?->referralAgreementExecutors()->each(
+        $referralHub->group->referralAgreementExecutors()->each(
             fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
                 ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor, $referralHubAgreement))
         );
@@ -110,7 +119,7 @@ class ExecuteReferralHubAgreement
 
     private function syncIntroducer(User $executedBy, ReferralHub $referralHub): void
     {
-        $owner = $referralHub->group?->groupAppManagers()->first();
+        $owner = $referralHub->group->groupAppManagers()->first();
 
         match (true) {
             $referralHub->usesPsp() => PSPSyncIntroducer::dispatch($executedBy),

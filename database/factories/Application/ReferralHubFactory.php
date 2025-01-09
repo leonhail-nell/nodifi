@@ -7,6 +7,7 @@ namespace Database\Factories\Application;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
+use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -74,5 +75,14 @@ class ReferralHubFactory extends Factory
         return $this->state(fn () => [
             'enterprise_ids' => $enterpriseIds,
         ]);
+    }
+
+    public function withReferralAgreementExecutor(): self
+    {
+        return $this->afterCreating(fn (ReferralHub $referralHub) => $referralHub->group->users()->save(
+            User::factory()->referralAgreementExecutor()->create([
+                'default_group_id' => $referralHub->group->id,
+            ])
+        ));
     }
 }

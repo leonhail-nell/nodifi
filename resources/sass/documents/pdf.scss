@@ -199,3 +199,13 @@ i.annualised-lg::after {
         top: 5px;
     }
 }
+
+.referral-hub-terms {
+    ul,ol {
+        padding-left: 24px;
+
+        &>li {
+            margin-left: 24px;
+        }
+    }
+}

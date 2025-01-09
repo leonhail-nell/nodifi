@@ -3591,18 +3591,8 @@ parameters:
 			path: app/Data/Referral/ReferralData.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/Data/Referral/ReferralData.php
-
-		-
 			message: "#^Cannot access property \\$id on App\\\\User\\|null\\.$#"
 			count: 2
-			path: app/Data/Referral/ReferralData.php
-
-		-
-			message: "#^Cannot call method groupAppManagers\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
 			path: app/Data/Referral/ReferralData.php
 
 		-
@@ -17626,11 +17616,6 @@ parameters:
 			path: app/Models/Application/Reference.php
 
 		-
-			message: "#^Cannot call method logoPath\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/Models/Application/ReferralHub.php
-
-		-
 			message: "#^Call to function is_null\\(\\) with Carbon\\\\CarbonImmutable will always evaluate to false\\.$#"
 			count: 2
 			path: app/Models/Application/ReferralHubAgreement.php
@@ -19493,11 +19478,6 @@ parameters:
 		-
 			message: "#^Cannot access property \\$userSetting on App\\\\User\\|null\\.$#"
 			count: 1
-			path: app/Nodifi/Lixi/Actions/CreateApplication.php
-
-		-
-			message: "#^Cannot call method groupAppManagers\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 2
 			path: app/Nodifi/Lixi/Actions/CreateApplication.php
 
 		-
@@ -38941,26 +38921,6 @@ parameters:
 			path: app/ReferralHubs/Actions/Agreement/ExecuteReferralHubAgreement.php
 
 		-
-			message: "#^Method App\\\\ReferralHubs\\\\Actions\\\\GetReferralHubGroups\\:\\:__invoke\\(\\) should return Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\), App\\\\Models\\\\Application\\\\Group\\> but returns Illuminate\\\\Support\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Group\\|null\\>\\.$#"
-			count: 1
-			path: app/ReferralHubs/Actions/GetReferralHubGroups.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\ReferralHub\\|null\\.$#"
-			count: 1
-			path: app/ReferralHubs/Actions/TerminateOwnedReferralHubAgreement.php
-
-		-
-			message: "#^Cannot call method referralAgreementExecutorEmailAddresses\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/ReferralHubs/Actions/TerminateOwnedReferralHubAgreement.php
-
-		-
-			message: "#^Parameter \\#1 \\$referralHub of class App\\\\ReferralHubs\\\\Mail\\\\TerminateReferralHubAgreement constructor expects App\\\\Models\\\\Application\\\\ReferralHub, App\\\\Models\\\\Application\\\\ReferralHub\\|null given\\.$#"
-			count: 1
-			path: app/ReferralHubs/Actions/TerminateOwnedReferralHubAgreement.php
-
-		-
 			message: "#^Method App\\\\ReferralHubs\\\\Actions\\\\UpdateReferralFee\\:\\:__invoke\\(\\) should return App\\\\Models\\\\Application\\\\ReferralHub but returns App\\\\Models\\\\Application\\\\ReferralHub\\|null\\.$#"
 			count: 1
 			path: app/ReferralHubs/Actions/UpdateReferralFee.php
@@ -39006,11 +38966,6 @@ parameters:
 			path: app/ReferralHubs/Data/ReferralHubAgreementData.php
 
 		-
-			message: "#^Parameter \\#1 \\$group of static method App\\\\Data\\\\Groups\\\\GroupListData\\:\\:fromGroup\\(\\) expects App\\\\Models\\\\Application\\\\Group, App\\\\Models\\\\Application\\\\Group\\|null given\\.$#"
-			count: 1
-			path: app/ReferralHubs/Data/ReferralHubAgreementData.php
-
-		-
 			message: "#^Parameter \\#1 \\$user of static method App\\\\Data\\\\Users\\\\TeamMember\\:\\:fromUser\\(\\) expects App\\\\User, App\\\\User\\|null given\\.$#"
 			count: 1
 			path: app/ReferralHubs/Data/ReferralHubAgreementData.php
@@ -39046,16 +39001,6 @@ parameters:
 			path: app/ReferralHubs/Data/ReferralHubData.php
 
 		-
-			message: "#^Cannot access property \\$email on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 2
-			path: app/ReferralHubs/Data/ReferralHubData.php
-
-		-
-			message: "#^Cannot access property \\$phone on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 2
-			path: app/ReferralHubs/Data/ReferralHubData.php
-
-		-
 			message: "#^Parameter \\#2 \\$group of static method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\Models\\\\Application\\\\ReferralHubAgreement\\>\\:\\:forHubAndGroup\\(\\) expects App\\\\Models\\\\Application\\\\Group, App\\\\Models\\\\Application\\\\Group\\|null given\\.$#"
 			count: 1
 			path: app/ReferralHubs/Data/ReferralHubData.php
@@ -39064,26 +39009,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 2
 			path: app/ReferralHubs/Data/ReferralHubData.php
-
-		-
-			message: "#^Cannot access property \\$group on App\\\\Models\\\\Application\\\\ReferralHub\\|null\\.$#"
-			count: 1
-			path: app/ReferralHubs/Data/ReferralHubOwnedAgreementData.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\ReferralHubAgreementTerms\\|null\\.$#"
-			count: 1
-			path: app/ReferralHubs/Data/ReferralHubOwnedAgreementData.php
-
-		-
-			message: "#^Cannot call method rendered\\(\\) on App\\\\Models\\\\Application\\\\ReferralHubAgreementTerms\\|null\\.$#"
-			count: 1
-			path: app/ReferralHubs/Data/ReferralHubOwnedAgreementData.php
-
-		-
-			message: "#^Parameter \\#1 \\$referralHub of static method App\\\\ReferralHubs\\\\Data\\\\ReferralHubData\\:\\:fromReferralHub\\(\\) expects App\\\\Models\\\\Application\\\\ReferralHub, App\\\\Models\\\\Application\\\\ReferralHub\\|null given\\.$#"
-			count: 1
-			path: app/ReferralHubs/Data/ReferralHubOwnedAgreementData.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -39176,27 +39101,7 @@ parameters:
 			path: app/ReferralHubs/Http/Controllers/ToggleOwnedReferralHubAvailabilityController.php
 
 		-
-			message: "#^Parameter \\#1 \\$group of callable App\\\\ReferralHubs\\\\Actions\\\\Agreement\\\\SendUpdatedReferralHubAgreement expects App\\\\Models\\\\Application\\\\Group, App\\\\Models\\\\Application\\\\Group\\|null given\\.$#"
-			count: 1
-			path: app/ReferralHubs/Http/Controllers/UpdateOwnedReferralHubAgreementController.php
-
-		-
 			message: "#^Parameter \\#1 \\$user of callable App\\\\ReferralHubs\\\\Actions\\\\TerminateOwnedReferralHubAgreement expects App\\\\User, App\\\\User\\|null given\\.$#"
-			count: 1
-			path: app/ReferralHubs/Http/Controllers/UpdateOwnedReferralHubAgreementController.php
-
-		-
-			message: "#^Parameter \\#2 \\$referralHub of callable App\\\\ReferralHubs\\\\Actions\\\\Agreement\\\\SendUpdatedReferralHubAgreement expects App\\\\Models\\\\Application\\\\ReferralHub, App\\\\Models\\\\Application\\\\ReferralHub\\|null given\\.$#"
-			count: 1
-			path: app/ReferralHubs/Http/Controllers/UpdateOwnedReferralHubAgreementController.php
-
-		-
-			message: "#^Parameter \\$referralHub of callable App\\\\ReferralHubs\\\\Actions\\\\Agreement\\\\CreatePendingReferralHubAgreement expects App\\\\Models\\\\Application\\\\ReferralHub, App\\\\Models\\\\Application\\\\ReferralHub\\|null given\\.$#"
-			count: 1
-			path: app/ReferralHubs/Http/Controllers/UpdateOwnedReferralHubAgreementController.php
-
-		-
-			message: "#^Parameter \\$referralHub of static method App\\\\ReferralHubs\\\\Data\\\\ReferralHubAgreementMetaData\\:\\:fromReferralHubAgreement\\(\\) expects App\\\\Models\\\\Application\\\\ReferralHub, App\\\\Models\\\\Application\\\\ReferralHub\\|null given\\.$#"
 			count: 1
 			path: app/ReferralHubs/Http/Controllers/UpdateOwnedReferralHubAgreementController.php
 

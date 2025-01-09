@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Enums\ReferralHubs\ReferralHubFeeType;
+use App\Models\Application\ReferralHubAgreement as ReferralHubAgreementModel;
 use App\Models\Application\ReferralHubAgreementFee;
+use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
+use App\Nova\Actions\Tenants\GenerateReferralHubAgreementDocument;
 use App\Nova\Resource;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
 use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
@@ -17,17 +20,20 @@ use Laravel\Nova\Fields\Field;
 use Laravel\Nova\Fields\Heading;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Panel;
 
 class ReferralHubAgreement extends Resource
 {
+    use GeneratesPdfUrl;
+
     /**
      * The model the resource corresponds to.
      *
      * @var class-string<\App\Models\Application\ReferralHubAgreement>
      */
-    public static $model = \App\Models\Application\ReferralHubAgreement::class;
+    public static $model = ReferralHubAgreementModel::class;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -64,7 +70,7 @@ class ReferralHubAgreement extends Resource
             ID::make()->sortable(),
 
             Boolean::make('Active',
-                fn (\App\Models\Application\ReferralHubAgreement $agreement) => $agreement->isActive()
+                fn (ReferralHubAgreementModel $agreement) => $agreement->isActive()
             ),
 
             BelongsTo::make('Group')
@@ -86,6 +92,9 @@ class ReferralHubAgreement extends Resource
             DateTime::make('Executed At')
                 ->readonly()
                 ->filterable(),
+
+            URL::make('Document', fn (ReferralHubAgreementModel $agreement) => $agreement->document_path ? $this->fileUrl($agreement->document_path) : null)
+                ->displayUsing(fn () => '⬇️'),
 
             DateTime::make('Terminated At')
                 ->readonly(),
@@ -133,7 +142,11 @@ class ReferralHubAgreement extends Resource
      */
     public function actions(NovaRequest $request)
     {
-        return [];
+        return [
+            GenerateReferralHubAgreementDocument::make()
+                ->confirmText('This will override any previously generated documents, are you sure you want to do this?')
+                ->confirmButtonText('Generate'),
+        ];
     }
 
     /**
@@ -141,7 +154,7 @@ class ReferralHubAgreement extends Resource
      */
     protected function createFeeFields(): array
     {
-        /** @var \App\Models\Application\ReferralHubAgreement $agreement */
+        /** @var ReferralHubAgreementModel $agreement */
         $agreement = $this->resource;
 
         return $agreement

@@ -28,6 +28,7 @@ class ReferralHubAgreementData extends Data
         public readonly TeamMember|Optional $terminatedBy,
         public readonly CarbonInterface|Optional $terminatedAt,
         public readonly ReferralHubAgreementStatus $status,
+        public readonly ?string $documentPath,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $fees */
         public readonly Collection $fees,
     ) {}
@@ -44,6 +45,7 @@ class ReferralHubAgreementData extends Data
             terminatedBy: $agreement->terminatedBy ? TeamMember::fromUser($agreement->terminatedBy) : Optional::create(),
             terminatedAt: $agreement->terminated_at ? $agreement->terminated_at : Optional::create(),
             status: ReferralHubAgreementStatus::fromReferralHubAgreement($agreement),
+            documentPath: $agreement->document_path,
             fees: ReferralFeeData::fromReferralHubAgreement($agreement),
         );
     }

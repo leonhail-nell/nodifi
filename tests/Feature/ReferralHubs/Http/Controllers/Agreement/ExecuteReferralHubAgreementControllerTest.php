@@ -45,8 +45,8 @@ beforeEach(function () {
 
     $this->hub = ReferralHub::factory()
         ->open()
-        ->has(ReferralHubFee::factory()->businessFunding()->percentage(), 'fees')
-        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee(), 'fees')
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee()->withFlatFees(), 'fees')
         ->create();
 });
 

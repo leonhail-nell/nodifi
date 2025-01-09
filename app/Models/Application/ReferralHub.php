@@ -16,6 +16,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property-read \App\Models\Application\Group $group
+ */
 class ReferralHub extends Model
 {
     use HasFactory;
@@ -126,13 +129,13 @@ class ReferralHub extends Model
     public function usesNodifiCRM(): bool
     {
         return ! $this->trigger_assister_submission
-            && ($this->group?->usesNodifiCrm() ?? false);
+            && $this->group->usesNodifiCrm();
     }
 
     public function usesPsp(): bool
     {
         return ! $this->trigger_assister_submission
-            && ($this->group?->usesPsp() ?? false);
+            && $this->group->usesPsp();
     }
 
     protected function logoPath(): Attribute

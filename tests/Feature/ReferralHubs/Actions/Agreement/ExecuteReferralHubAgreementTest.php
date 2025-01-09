@@ -46,8 +46,8 @@ beforeEach(function () {
     ]);
 
     $this->hub = ReferralHub::factory()
-        ->has(ReferralHubFee::factory()->businessFunding()->percentage(), 'fees')
-        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee(), 'fees')
+        ->has(ReferralHubFee::factory()->businessFunding()->percentage()->withPercentageFees(), 'fees')
+        ->has(ReferralHubFee::factory()->commercialAsset()->flatFee()->withFlatFees(), 'fees')
         ->for(Group::factory()->mycrm()->withGroupAppManager()->withBrokerDetails()->create())
         ->open()
         ->create([
@@ -129,6 +129,7 @@ describe(ExecuteReferralHubAgreement::class, function () {
             'group_id' => $this->user->defaultGroup->id,
             'referral_hub_agreement_terms_id' => $terms->id,
             'created_by_id' => $this->user->id,
+            'rendered_terms' => 'some terms',
         ]);
 
         expect(app(ExecuteReferralHubAgreement::class)
@@ -444,4 +445,35 @@ describe(ExecuteReferralHubAgreement::class, function () {
             return $job->introducer->is($this->user) && $job->owner->is($this->hub->group->groupAppManagers()->first());
         });
     });
+
+    it('will generate a pdf of the agreement', function () {
+        // Need some terms
+        ReferralHubAgreementTerms::factory()->available()->create();
+
+        $agreement = app(ExecuteReferralHubAgreement::class)->__invoke($this->user, $this->hub)->refresh();
+
+        expect($agreement->document_path)->not->toBeNull();
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
+
+    it('will not generate a pdf if one already exists', function () {
+        $terms = ReferralHubAgreementTerms::factory()->available()->create();
+
+        // Create the pending agreement
+        $this->hub->agreements()->create([
+            'group_id' => $this->user->defaultGroup->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'created_by_id' => $this->user->id,
+            'document_path' => 'test.pdf',
+        ]);
+
+        $agreement = app(ExecuteReferralHubAgreement::class)->__invoke($this->user, $this->hub)->refresh();
+
+        expect($agreement->document_path)->toBe('test.pdf');
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 });

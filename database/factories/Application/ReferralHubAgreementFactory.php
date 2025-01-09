@@ -28,7 +28,7 @@ class ReferralHubAgreementFactory extends Factory
 
         return [
             'group_id' => $group->id,
-            'referral_hub_id' => ReferralHub::factory()->open(),
+            'referral_hub_id' => ReferralHub::factory()->open()->withReferralAgreementExecutor(),
             'referral_hub_agreement_terms_id' => ReferralHubAgreementTerms::factory()->available(),
             'created_by_id' => $groupAppManager,
             'executed_by_id' => $groupAppManager,

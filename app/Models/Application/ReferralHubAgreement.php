@@ -14,6 +14,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property-read \App\Models\Application\ReferralHub $referralHub
+ * @property-read \App\Models\Application\Group $group
+ * @property-read \App\Models\Application\ReferralHubAgreementTerms $terms
+ */
 class ReferralHubAgreement extends Model
 {
     use HasFactory;
