@@ -95,7 +95,7 @@ export const EquifaxNewPPSRReportPage = () => {
           </PageContent>
           <PageActions
             primaryAction={{
-              text: 'Search PPSR',
+              text: 'Run Report',
               onClick: () => handleSubmit(handleRunReport)(),
             }}
           />

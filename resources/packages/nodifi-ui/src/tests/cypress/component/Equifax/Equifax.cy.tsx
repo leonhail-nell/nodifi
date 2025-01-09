@@ -159,7 +159,7 @@ describe('Equifax', () => {
 
     cy.getByName('searchTerm').clear().type('201110200000613');
 
-    cy.clickButton('Search PPSR').then(() => {
+    cy.clickButton('Run Report').then(() => {
       cy.contains('240610-A094E-197A9').should('exist');
       cy.contains('JDAG100S000732580').should('exist');
     });

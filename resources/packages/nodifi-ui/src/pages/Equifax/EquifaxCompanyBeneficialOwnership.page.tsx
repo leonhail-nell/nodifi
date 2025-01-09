@@ -66,7 +66,7 @@ export const EquifaxCompanyBeneficialOwnership = () => {
           </PageContent>
           <PageActions
             primaryAction={{
-              text: 'Search',
+              text: 'Run Report',
               onClick: () => handleSubmit(handleRunReport)(),
             }}
           />
