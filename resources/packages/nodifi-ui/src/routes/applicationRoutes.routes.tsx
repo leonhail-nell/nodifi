@@ -16,7 +16,6 @@ import {
   EntitiesLayout,
   Feasibility,
   GenerateDocument,
-  IndividualNode,
   LoanDetails,
   NewApplicationQuote,
   Quotes,
@@ -29,6 +28,7 @@ import {
   ApplicationLoader,
   ApplicationQuoteLoader,
   EntitiesLoader,
+  IndividualNodeLoader,
   businessApplicationRoutes,
   commercialLendingRoutes,
   individualApplicationRoutes,
@@ -96,7 +96,7 @@ export const applicationRoutes = (): RouteObject[] => [
                     children: [
                       {
                         path: 'details',
-                        element: <IndividualNode />,
+                        element: <IndividualNodeLoader />,
                       },
                     ],
                   },

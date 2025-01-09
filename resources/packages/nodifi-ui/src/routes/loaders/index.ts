@@ -10,6 +10,7 @@ export * from './FeasibilityLoader.loader';
 export * from './FeasibilityToolLoader.loader';
 export * from './IncomeLoader.loader';
 export * from './IndividualApplicationLoader.loader';
+export * from './IndividualNodeLoader.loader';
 export * from './NodeLoader.loader';
 export * from './PeopleLoader.loader';
 export * from './ScenariosLoader.loader';
