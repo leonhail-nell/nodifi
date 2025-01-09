@@ -202,7 +202,8 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     {
         if ($this->lead?->form?->isTickNFlick()
             || $this->lead?->form?->isAfxTickFlick()
-            || $this->lead?->form?->isNodifiCx()) {
+            || $this->lead?->form?->isNodifiCx()
+            || $this->lead?->form?->isMyCrmTickFlick()) {
             return;
         }
 
