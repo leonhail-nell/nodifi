@@ -223,14 +223,6 @@ class FormulaSeeder extends Seeder
             ],
             [
                 'id' => 26,
-                'title' => 'Debt Service Cover (DSC) from EBITDAO',
-                'subtitle' => null,
-                'formula' => 'EBITDAO ÷ Principal & Interest',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'id' => 27,
                 'title' => 'Total Available For Servicing',
                 'subtitle' => null,
                 'formula' => 'Net Profit Before Tax + Depreciation + Interest + Owners Salary Adjustment',

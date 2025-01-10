@@ -34,7 +34,7 @@ class Formula extends Resource
     public static $search = [
         'title',
         'subtitle',
-        'description',
+        'formula',
     ];
 
     /**
