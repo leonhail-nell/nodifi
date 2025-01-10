@@ -34,7 +34,7 @@ export interface AnnualisedDataDrawerProps {
 
 const ResetAnnualisedButton = memo(({ onClick }: { onClick: () => void }) => {
   return (
-    <Tooltip title={'Reset Annualised'}>
+    <Tooltip title={'Reset Annualised'} placement={'top'}>
       <IconButton onClick={onClick}>
         <RestoreOutlined color={'primary'} />
       </IconButton>
@@ -155,14 +155,14 @@ export const AnnualiseDataDrawer = ({
           >
             <TableHead>
               <TableRow>
-                <TableCell></TableCell>
+                <TableCell />
                 <TableCell key={`interim-amount`} width={180} align={'right'}>
                   Interim Amount
                 </TableCell>
                 <TableCell key={`annualised-amount`} width={180} align={'right'}>
                   Annualised Amount
                 </TableCell>
-                <TableCell width={40}></TableCell>
+                <TableCell width={75} />
               </TableRow>
             </TableHead>
             <TableBody>
