@@ -7,18 +7,14 @@ import { Autocomplete, TextField } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useEffect } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
 
 export const FinancialScorecardDescription = () => {
-  const { application } = useParams();
-
   const {
     control,
     formState: { errors },
     register,
     getValues,
     setValue,
-    watch,
   } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
   const {
@@ -30,8 +26,6 @@ export const FinancialScorecardDescription = () => {
     control,
     name: 'input.periods',
   });
-
-  const business = watch('input.selectedBusiness');
 
   const toYearOptions = generateYearOptions();
 
@@ -97,18 +91,6 @@ export const FinancialScorecardDescription = () => {
 
   return (
     <LayoutGrid spacing={2} breakPoints={{ xs: 12, md: 4 }}>
-      {!!application && (
-        <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <FieldWrapper
-            fieldId={'existingBusiness'}
-            label={'Entity'}
-            error={!!errors.input?.selectedBusiness}
-            errorMessage={errors.input?.selectedBusiness?.message}
-            renderField={(error) => <TextField value={business?.name} error={error} disabled />}
-          />
-        </LayoutGridItem>
-      )}
-
       <LayoutGridItem breakPoints={{ xs: 12 }}>
         <FieldWrapper
           fieldId="input.description"
