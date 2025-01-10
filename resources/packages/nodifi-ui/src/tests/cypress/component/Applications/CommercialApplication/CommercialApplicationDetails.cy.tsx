@@ -169,6 +169,7 @@ describe('Business application details', () => {
     cy.contains('p', 'Credit Paper').should('exist');
 
     cy.get('span').contains('Documents').click();
+    cy.contains('Generate Document').should('not.exist');
     cy.contains('Your application file folders are still being set up.').should('exist');
   });
 });

@@ -1,5 +1,5 @@
 import { ContentExplorer, PageContainer, PageContent, PageContentActions } from '@/components';
-import { useGetApplicationFiles } from '@/hooks';
+import { useApplicationType, useGetApplicationFiles } from '@/hooks';
 import { Button, Stack, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -7,15 +7,19 @@ export const Documents = () => {
   const navigate = useNavigate();
   const { application } = useParams();
   const { data, isLoading, isSuccess } = useGetApplicationFiles(application);
+  const { isCommercial } = useApplicationType();
 
   return (
     <PageContainer>
       <PageContent spacing={2} paddingY={2} isLoading={isLoading}>
-        <PageContentActions>
-          <Button variant={'contained'} color={'primary'} onClick={() => navigate('../generate-documents')}>
-            Generate Document
-          </Button>
-        </PageContentActions>
+        {!isCommercial && (
+          <PageContentActions>
+            <Button variant={'contained'} color={'primary'} onClick={() => navigate('../generate-documents')}>
+              Generate Document
+            </Button>
+          </PageContentActions>
+        )}
+
         {isSuccess && data.boxReady ? (
           <Stack>
             <ContentExplorer boxFolderId={data.boxFolder} boxToken={data.boxToken} application={application} />
