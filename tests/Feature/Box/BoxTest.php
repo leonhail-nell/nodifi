@@ -20,6 +20,7 @@ use Illuminate\Testing\TestResponse;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Blake2b;
 use Lcobucci\JWT\Signer\Key\InMemory;
+use Queue;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -38,6 +39,8 @@ class BoxTest extends TenantedTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Queue::fake()->except([CreateFoldersForApplication::class]);
 
         $this->app->singleton(Configuration::class, fn () => Configuration::forSymmetricSigner(
             new Blake2b(),

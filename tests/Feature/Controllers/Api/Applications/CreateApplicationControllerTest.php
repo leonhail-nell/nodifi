@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api\Applications;
 
-use App\Box\Jobs\CreateFoldersForApplication;
 use App\Data\Applications\ApplicationData;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationType;
-use Bus;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -54,10 +52,6 @@ describe(CreateApplicationController::class, function () {
     it('creates applications of the given type', function (ApplicationType $applicationType) {
         $this->actor = $this->resolveActor('user');
 
-        Bus::fake([
-            CreateFoldersForApplication::class,
-        ]);
-
         postJson(
             uri: route('api.v2.applications.store'),
             data: [
@@ -75,8 +69,6 @@ describe(CreateApplicationController::class, function () {
             });
 
         expect(Application::query()->count())->toBeOne();
-
-        Bus::assertDispatched(CreateFoldersForApplication::class);
     })->with([
         'Commericial Company' => [
             fn () => ApplicationType::commercialCompany(),

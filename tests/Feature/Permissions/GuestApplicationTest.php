@@ -2,12 +2,10 @@
 
 namespace Tests\Feature\Permissions;
 
-use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Illuminate\Support\Facades\Bus;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -21,10 +19,6 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_guest_to_create_their_guest_application(): void
     {
-        Bus::fake([
-            CreateFoldersForApplication::class,
-        ]);
-
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
@@ -158,10 +152,6 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_allows_a_group_app_manager_to_create_a_guest_application_in_their_own_group(): void
     {
-        Bus::fake([
-            CreateFoldersForApplication::class,
-        ]);
-
         $actor = $this->resolveActor('group_app_manager');
 
         $this
@@ -234,10 +224,6 @@ class GuestApplicationTest extends TenantedTestCase
     /** @test */
     public function it_disallows_a_group_app_manager_to_create_a_guest_application_in_a_group_they_are_not_in(): void
     {
-        Bus::fake([
-            CreateFoldersForApplication::class,
-        ]);
-
         $actor = $this->resolveActor('group_app_manager');
         $group = Group::factory()->canOwnApplications()->create();
 

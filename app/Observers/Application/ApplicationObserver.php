@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -13,6 +14,13 @@ use Date;
 
 class ApplicationObserver
 {
+    public function created(Application $application): void
+    {
+        if (is_null($application->box)) {
+            CreateFoldersForApplication::dispatch($application);
+        }
+    }
+
     public function updated(Application $application): void
     {
         if ($application->isDirty(['status', 'stage'])) {

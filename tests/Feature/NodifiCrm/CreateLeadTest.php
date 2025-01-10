@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\AuState;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
@@ -34,6 +35,7 @@ it('pushes a lead into salesforce', function () {
     Queue::fake([
         SyncTRODataToNodifiCrm::class,
         SyncApplicationToNodifiCrm::class,
+        CreateFoldersForApplication::class,
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
@@ -128,6 +130,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
     Queue::fake([
         SyncTRODataToNodifiCrm::class,
         SyncApplicationToNodifiCrm::class,
+        CreateFoldersForApplication::class,
     ]);
 
     $this->mockForrest(function (MockInterface $mock) use ($query) {

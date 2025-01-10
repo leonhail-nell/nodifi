@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\Crm;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Application;
@@ -162,6 +163,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
         SyncApplicationToNodifiCrm::class,
         SyncTRODataToNodifiCrm::class,
         SyncApplicationEntities::class,
+        CreateFoldersForApplication::class,
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {

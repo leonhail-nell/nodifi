@@ -14,7 +14,7 @@ class FlowStepStatusSeeder extends Seeder
     public function run(): void
     {
         $application = new Application();
-        $application->group()->associate(Group::factory()->create())->save();
+        $application->group()->associate(Group::factory()->create())->saveQuietly();
 
         $flow = Flow::firstWhere('slug', 'phpunit-test-1');
 

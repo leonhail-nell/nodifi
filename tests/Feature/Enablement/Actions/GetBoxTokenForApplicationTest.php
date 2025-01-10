@@ -52,7 +52,7 @@ describe(GetBoxTokenForApplication::class, function () {
             'owner_user_id' => $this->resolveActor('user'),
         ]);
 
-        $boxToken = $this->getBoxTokenForApplication->__invoke($application);
+        $boxToken = $this->getBoxTokenForApplication->__invoke($application->refresh());
 
         expect($boxToken)->not->toBeNull();
     });
@@ -69,7 +69,7 @@ describe(GetBoxTokenForApplication::class, function () {
 
         Passport::actingAs($user);
 
-        $boxToken = $this->getBoxTokenForApplication->__invoke($application, collect([
+        $boxToken = $this->getBoxTokenForApplication->__invoke($application->refresh(), collect([
             BoxScope::BaseExplorer,
             BoxScope::ItemDownload,
             BoxScope::ItemUpload,

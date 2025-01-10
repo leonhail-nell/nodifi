@@ -37,7 +37,9 @@ describe(ApplicationFilesController::class, function () {
     });
 
     it('returns empty files with no application box related', function () {
-        Queue::fake();
+        Queue::fake([
+            CreateFoldersForApplication::class,
+        ]);
 
         $application = Application::factory()->create([
             'owner_user_id' => $actor = $this->resolveActor('user'),
@@ -64,9 +66,11 @@ describe(ApplicationFilesController::class, function () {
     });
 
     it('returns application files', function () {
-        Queue::fake();
+        Queue::fake([
+            CreateFoldersForApplication::class,
+        ]);
 
-        $application = Application::factory()->withBox()->create([
+        $application = Application::factory()->withBox()->createQuietly([
             'owner_user_id' => $actor = $this->resolveActor('user'),
         ]);
 

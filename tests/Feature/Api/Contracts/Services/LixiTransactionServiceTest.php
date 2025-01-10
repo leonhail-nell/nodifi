@@ -2,9 +2,7 @@
 
 namespace Tests\Feature\Api\Contracts\Services;
 
-use App\Box\Jobs\CreateFoldersForApplication;
 use App\User;
-use Bus;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
@@ -19,10 +17,6 @@ class LixiTransactionServiceTest extends TenantedTestCase
     /** @test */
     public function it_can_run_lixi_transaction_with_schema_assertion(): void
     {
-        Bus::fake([
-            CreateFoldersForApplication::class,
-        ]);
-
         /** @var \App\User $actor */
         Passport::actingAs($actor = $this->resolveActor('admin'));
         $actor->userSetting->update(['attach_to_users_on_applications_created' => 1]);

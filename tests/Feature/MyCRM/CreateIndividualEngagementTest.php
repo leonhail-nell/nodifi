@@ -1,5 +1,6 @@
 <?php
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Connector\MyCRMConnector;
@@ -77,6 +78,7 @@ describe('Create individual applicant engagement', function () {
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,
+            CreateFoldersForApplication::class,
         ]);
 
         Saloon::fake([

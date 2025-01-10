@@ -6,7 +6,6 @@ namespace Tests\Feature\ApplicationForms\CreditPapers\Controllers;
 
 use App\Actions\Applications\Templates\CreateCommercialLendingApplication;
 use App\ApplicationForms\CreditPapers\Actions\SyncReportData;
-use App\Box\Jobs\CreateFoldersForApplication;
 use App\Data\CommercialScenarios\FacilityData;
 use App\Documents\CreditPaperDocument;
 use App\Documents\Documents;
@@ -15,7 +14,6 @@ use App\Models\Application\Application;
 use App\Models\Application\CommercialScenarioEntity;
 use App\Models\Application\CreditPaper;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Storage;
 use Tests\TenantedTestCase;
 
@@ -24,10 +22,6 @@ uses(TenantedTestCase::class)
 
 beforeEach(function () {
     Storage::fake();
-
-    Bus::fake([
-        CreateFoldersForApplication::class,
-    ]);
 
     $this->documents = app(Documents::class);
 });

@@ -323,7 +323,7 @@ it('will check if box job run if the application has no box data', function () {
 
 it('will check if the init data response is same with the application box data', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    $box = $application->box;
+    $box = $application->refresh()->box;
 
     prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 

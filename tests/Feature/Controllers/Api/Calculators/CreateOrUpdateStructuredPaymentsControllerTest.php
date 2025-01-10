@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Calculators\Data\CalculatorData;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
@@ -104,7 +105,10 @@ describe('Create structured payments calculator', function () {
     });
 
     it('syncs calculator data on creation', function () {
-        Queue::fake(SyncTRODataToNodifiCrm::class);
+        Queue::fake([
+            SyncTRODataToNodifiCrm::class,
+            CreateFoldersForApplication::class,
+        ]);
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
@@ -269,7 +273,10 @@ describe('Update structured payments calculator', function () {
 
 describe('Update structured payments calculator by ID', function () {
     it('returns a 404 if an invalid id is passed through', function () {
-        Queue::fake(SyncTRODataToNodifiCrm::class);
+        Queue::fake([
+            SyncTRODataToNodifiCrm::class,
+            CreateFoldersForApplication::class,
+        ]);
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
@@ -322,7 +329,10 @@ describe('Update structured payments calculator by ID', function () {
     });
 
     it('returns a 404 if an invalid calculator is passed through', function () {
-        Queue::fake(SyncTRODataToNodifiCrm::class);
+        Queue::fake([
+            SyncTRODataToNodifiCrm::class,
+            CreateFoldersForApplication::class,
+        ]);
 
         Passport::actingAs($user = $this->resolveActor('user'));
 

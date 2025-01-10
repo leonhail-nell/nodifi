@@ -130,7 +130,7 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ->withCommitments()
             ->withFlowStatuses()
             ->withActiveLenderSubmission($lender)
-            ->create([
+            ->createQuietly([
                 'guid' => $guid,
                 'owner_user_id' => $this->user->id,
                 'lender' => [

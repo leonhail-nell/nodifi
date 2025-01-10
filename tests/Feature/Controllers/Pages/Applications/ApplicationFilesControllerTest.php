@@ -15,11 +15,9 @@ uses(TenantedTestCase::class)
     ->group('Applications');
 
 it('displays inertia page', function () {
-    Queue::fake();
-
     $application = Application::factory()
         ->withBox()
-        ->create();
+        ->createQuietly();
 
     $this->mock(
         Box::class,
@@ -49,8 +47,6 @@ it('displays inertia page', function () {
 });
 
 it('creates folders if they havent been created', function () {
-    Queue::fake();
-
     $application = Application::factory()->create();
 
     $this->mock(
@@ -79,12 +75,10 @@ it('creates folders if they havent been created', function () {
 });
 
 it('requests all permissions for lender target', function () {
-    Queue::fake();
-
     $application = Application::factory()
         ->targetLender()
         ->withBox()
-        ->create();
+        ->createQuietly();
 
     $this->mock(
         Box::class,
@@ -119,12 +113,10 @@ it('requests all permissions for lender target', function () {
 });
 
 it('requests all permissions for assister target', function () {
-    Queue::fake();
-
     $application = Application::factory()
         ->targetAssister()
         ->withBox()
-        ->create();
+        ->createQuietly();
 
     $this->mock(
         Box::class,

@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Tenant;
@@ -11,6 +12,7 @@ use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\App;
+use Queue;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\CreatesTenants;
@@ -58,6 +60,11 @@ abstract class TenantedTestCase extends TestCase
         $this->initUniversalTenant();
 
         $this->afterInitialisingUniversalTenant();
+
+        // Don't create box folder when applications are created
+        Queue::fake([
+            CreateFoldersForApplication::class,
+        ]);
     }
 
     protected function tearDown(): void

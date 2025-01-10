@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Box\Jobs\CreateFoldersForApplication;
 use App\Events\Services\TriggeredService;
 use App\Models\Application\Group;
 use App\User;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
@@ -14,12 +12,6 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Services', 'Lixi');
-
-beforeEach(function () {
-    Bus::fake([
-        CreateFoldersForApplication::class,
-    ]);
-});
 
 it('requires the lixi package', function () {
     Storage::fake();

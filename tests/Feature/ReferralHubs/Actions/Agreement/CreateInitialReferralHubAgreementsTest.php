@@ -144,7 +144,10 @@ describe(CreateInitialReferralHubAgreements::class, function () {
         expect($group->agreements()->count())->toBe(2)
             ->and($group->agreements()->first())
             ->referral_hub_agreement_terms_id->toBe($terms->id);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will only create an agreement for the matched enterprise ids if the group has one set', function () {
         $group = Group::factory()
@@ -190,7 +193,10 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             ->and($group->agreements()->first())
             ->referral_hub_id->toEqual($hub->id)
             ->referral_hub_agreement_terms_id->toBe($terms->id);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will not create an agreement for a referral hubs if it is only enterprise accessible', function () {
         $group = Group::factory()
@@ -235,7 +241,10 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             ->and($group->agreements()->first())
             ->referral_hub_id->toEqual($hub->id)
             ->referral_hub_agreement_terms_id->toBe($terms->id);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will only create an enterprise accessible agreement if one exists for that group', function () {
         $group = Group::factory()
@@ -290,7 +299,10 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             ->and($group->agreements()->first())
             ->referral_hub_id->toEqual($hub->id)
             ->referral_hub_agreement_terms_id->toBe($terms->id);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will also copy the fees to the agreement when they are created', function () {
         $group = Group::factory()->withBrokerDetails()->create();
@@ -336,5 +348,8 @@ describe(CreateInitialReferralHubAgreements::class, function () {
             ->last()->referral_hub_id->toEqual($positive->id)
             ->last()->referral_hub_agreement_terms_id->toBe($terms->id)
             ->last()->fees()->first()->loan_type->toBe(ReferralHubLoanType::BusinessFunding);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 });

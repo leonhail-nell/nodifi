@@ -2,12 +2,10 @@
 
 namespace Tests\Feature\Permissions\Applications;
 
-use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\User;
-use Bus;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
@@ -33,10 +31,6 @@ class GroupAppSupportTest extends TenantedTestCase
     /** @test */
     public function can_create_a_guest_application_in_their_own_group(): void
     {
-        Bus::fake([
-            CreateFoldersForApplication::class,
-        ]);
-
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [

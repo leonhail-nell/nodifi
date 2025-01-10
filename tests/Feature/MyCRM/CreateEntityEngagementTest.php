@@ -1,5 +1,6 @@
 <?php
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Enums\MyCRM\Engagement\EntityPartyType;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
@@ -170,6 +171,7 @@ describe('Create entity applicant engagement', function () {
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,
+            CreateFoldersForApplication::class,
         ]);
 
         Saloon::fake([
@@ -199,6 +201,7 @@ describe('Create entity applicant engagement', function () {
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,
+            CreateFoldersForApplication::class,
         ]);
 
         Saloon::fake([
@@ -228,6 +231,7 @@ describe('Create entity applicant engagement', function () {
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,
+            CreateFoldersForApplication::class,
         ]);
 
         Saloon::fake([

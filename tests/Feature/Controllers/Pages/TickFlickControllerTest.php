@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use Database\Seeders\Tests\TickFlickTestSeeder;
-use Illuminate\Support\Facades\Bus;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
 
@@ -15,10 +13,6 @@ uses(TenantedTestCase::class)
 
 beforeEach(function () {
     $this->seed(TickFlickTestSeeder::class);
-
-    Bus::fake([
-        CreateFoldersForApplication::class,
-    ]);
 });
 
 it('returns ok response', function () {

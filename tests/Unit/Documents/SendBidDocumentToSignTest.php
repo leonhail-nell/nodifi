@@ -92,7 +92,7 @@ it('will error if there is no box folder attached to application', function () {
     $application->bid()->save(
         Bid::factory()->make()
     );
-    $application->box->update([
+    $application->box?->update([
         'folder' => null,
     ]);
 

@@ -2,11 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
-use Illuminate\Support\Facades\Bus;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
@@ -19,10 +17,6 @@ uses(
 );
 
 it('allows a guest to create an application', function (): void {
-    Bus::fake([
-        CreateFoldersForApplication::class,
-    ]);
-
     $this
         ->withResourceType('applications')
         ->doCreate($this->payload('create-application', [
