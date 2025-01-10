@@ -93,6 +93,20 @@ describe('it can process subscriptions from mycrm', function () {
             ->userSetting->locked_discount->toBe(2.0);
     });
 
+    it('creates support users with group app manager roles', function () {
+        $group = Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+
+        $data = test()->fixture('mycrm/subscription/package-support');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect(User::firstWhere('mycrm_id', '7018590'))
+            ->hasRole(RoleName::GroupAppManager)->toBeTrue()
+            ->userSetting->introducer_support->toBeTruthy();
+    });
+
     it('updates a user', function () {
         Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
         User::factory()->create(['mycrm_id' => '7018590']);

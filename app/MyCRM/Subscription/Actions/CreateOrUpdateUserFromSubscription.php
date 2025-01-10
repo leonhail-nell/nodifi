@@ -50,7 +50,7 @@ final readonly class CreateOrUpdateUserFromSubscription
     {
         $roles = array_keys(array_filter([
             RoleName::Registered->value => true,
-            RoleName::GroupAppManager->value => $subscription->user->groupManager,
+            RoleName::GroupAppManager->value => ($subscription->user->groupManager || $subscription->user->support),
         ]));
 
         $roleIds = Role::whereIn('name', $roles)->pluck('id');
