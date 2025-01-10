@@ -9,7 +9,7 @@ interface BusinessDetailsProps {
 
 export const BusinessDetails = ({ children, details }: BusinessDetailsProps) => {
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} data-testid={'business-details-section'}>
       <LayoutGrid breakPoints={{ xs: 12, sm: 4, md: 3 }} spacing={2}>
         <KeyValue keyText={'ABN'} valueText={details.abn} />
 

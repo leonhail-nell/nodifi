@@ -1,6 +1,11 @@
 import { PageLoader } from '@/components';
 import { useApplicationType, useNode } from '@/hooks';
-import { IndividualBusinessDetails, IndividualCommercialBusinessDetails, IndividualPersonDetails } from '@/pages';
+import {
+  IndividualBusinessDetails,
+  IndividualCommercialBusinessDetails,
+  IndividualCommercialPersonDetails,
+  IndividualPersonDetails,
+} from '@/pages';
 import { NodifiEnumKindsPerson } from '@/types/enums';
 import { useParams } from 'react-router-dom';
 
@@ -19,6 +24,10 @@ export const IndividualNodeLoader = () => {
 
   if (node.data.entity.kind.id !== NodifiEnumKindsPerson.Individual && isBusiness) {
     return <IndividualBusinessDetails node={node.data} />;
+  }
+
+  if (node.data.entity.kind.id === NodifiEnumKindsPerson.Individual && isCommercial) {
+    return <IndividualCommercialPersonDetails node={node.data} />;
   }
 
   if (node.data.entity.kind.id === NodifiEnumKindsPerson.Individual) {

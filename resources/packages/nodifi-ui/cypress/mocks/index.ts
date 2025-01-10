@@ -21,6 +21,7 @@ import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBroke
 import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.mock';
 import { useEnquiry } from './useEnquiry.mock';
 import { useEquifax } from './useEquifax.mock';
+import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
@@ -49,6 +50,7 @@ import { useSuggestedTarget } from './useSuggestedTarget.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
 import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
+import { useStructure } from './useStructure.mock';
 
 export const handlers = [
   ...useApplication,
@@ -102,4 +104,6 @@ export const handlers = [
   ...useGetSecurities,
   ...useApplicationQuotes,
   ...useCreditPapers,
+  ...useGetIndividualBusinessDetails,
+  ...useStructure,
 ];

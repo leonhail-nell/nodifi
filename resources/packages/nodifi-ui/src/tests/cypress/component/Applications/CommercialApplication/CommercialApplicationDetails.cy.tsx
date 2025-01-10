@@ -1,13 +1,18 @@
 import { applicationRoutes } from '@/routes';
 import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
-import { application } from '@cy/fixtures';
+import { application, business, structure } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Business application details', () => {
   beforeEach(() => {
-    cy.mountRouterComponent({
+    cy.mountRouterComponentWithContainer({
       routeObject: () => applicationRoutes(),
       initialRoute: `/v2/applications/${application.get.guid}/entities`,
+      containerProps: {
+        sx: {
+          height: '100vh',
+        },
+      },
     });
   });
 
@@ -26,12 +31,136 @@ describe('Business application details', () => {
         });
       }),
     ]);
+
     cy.get('span').contains('Entities').should('exist');
     cy.get('span').contains('Feasibility').should('exist');
     cy.get('a').contains('Credit Papers').should('exist');
     cy.get('span').contains('Documents').should('exist');
 
     cy.contains('Primary Entity').should('exist');
+    cy.getByData('rf__node-267795914533191680').should('exist');
+    cy.getByData('rf__node-267795914533191680').click();
+    cy.contains('Details').should('exist');
+    cy.getByData('business-details-section')
+      .should('exist')
+      .within(() => {
+        cy.contains('p', 'ABN').should('exist');
+        cy.contains('p', business.get.partnership.businessDetails.abn).should('exist');
+
+        cy.contains('p', 'ABN Registration Date').should('exist');
+        cy.contains('p', business.get.partnership.businessDetails.abnRegistrationDate).should('exist');
+
+        cy.contains('p', 'GST Registration Date').should('exist');
+        cy.contains('p', business.get.partnership.businessDetails.gstRegistrationDate).should('exist');
+
+        cy.contains('p', 'Nature of Business').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'Registered Business Name').should('exist');
+        cy.contains('p', business.get.partnership.businessDetails.registeredBusinessName).should('exist');
+
+        cy.contains('p', 'Address').should('exist');
+        cy.contains('p', business.get.partnership.businessDetails.fullAddress).should('exist');
+
+        cy.getByData('parts-table').should('exist');
+        cy.getByData('parts-table')
+          .find('tbody')
+          .find('tr')
+          .should('have.length', business.get.partnership.businessChildren.partners.length);
+      });
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree/*`, () => {
+        return HttpResponse.json(structure.get.company);
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/business-entities/business/*`, () => {
+        return HttpResponse.json(business.get.company);
+      }),
+    ]);
+    cy.clickButton('Back');
+
+    cy.getByData('rf__node-267865377420996608').should('exist');
+    cy.getByData('rf__node-267865377420996608').click();
+
+    cy.contains('Details').should('exist');
+    cy.getByData('business-details-section')
+      .should('exist')
+      .within(() => {
+        cy.contains('p', 'ABN').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'ABN Registration Date').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'GST Registration Date').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'Nature of Business').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'Registered Business Name').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'Address').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.getByData('parts-table').should('exist').should('have.length', 2);
+        cy.getByData('parts-table').eq(0).contains('h4', 'Beneficial Owners').should('exist');
+        cy.getByData('parts-table').eq(0).find('tbody').find('tr').should('have.length', business.get.company.businessChildren.beneficialOwners.length);
+
+        cy.getByData('parts-table').eq(1).contains('h4', 'Directors').should('exist');
+        cy.getByData('parts-table').eq(1).find('tbody').find('tr').should('have.length', business.get.company.businessChildren.directors.length);
+      });
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree/*`, () => {
+        return HttpResponse.json(structure.get.trustee);
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/business-entities/business/*`, () => {
+        return HttpResponse.json(business.get.trustee);
+      }),
+    ]);
+    cy.clickButton('Back');
+
+    cy.getByData('rf__node-267865442487226368').should('exist');
+    cy.getByData('rf__node-267865442487226368').click();
+
+    cy.contains('Details').should('exist');
+    cy.getByData('business-details-section')
+      .should('exist')
+      .within(() => {
+        cy.contains('p', 'ABN').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'ABN Registration Date').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'GST Registration Date').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'Nature of Business').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'Registered Business Name').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.contains('p', 'Address').should('exist');
+        cy.contains('p', '-').should('exist');
+
+        cy.getByData('parts-table').should('exist').should('have.length', 1);
+        cy.getByData('parts-table').eq(0).contains('h4', 'Trustees').should('exist');
+        cy.getByData('parts-table').eq(0).find('tbody').find('tr').should('have.length', business.get.trustee.businessChildren.trustees.length);
+      });
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree/*`, () => {
+        return HttpResponse.json(structure.get.partnership);
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/business-entities/business/*`, () => {
+        return HttpResponse.json(business.get.partnership);
+      }),
+    ]);
+    cy.clickButton('Back');
 
     cy.get('span').contains('Feasibility').click();
 
@@ -43,3 +172,4 @@ describe('Business application details', () => {
     cy.contains('Your application file folders are still being set up.').should('exist');
   });
 });
+

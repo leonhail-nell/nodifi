@@ -7,6 +7,7 @@ import application from './application.json';
 import assetsAndLiabilities from './assetsAndLiabilities.json';
 import basCalculator from './basCalculator.json';
 import brokerHub from './brokerHub.json';
+import business from './business.json';
 import connectors from './connectors.json';
 import creditPapers from './creditPapers.json';
 import currentUser from './currentUser.json';
@@ -37,6 +38,7 @@ import simpleKYC from './simpleKYC.json';
 import suggestedTarget from './suggestedTarget.json';
 import theme from './theme.json';
 import ytdCalculator from './ytdCalculator.json';
+import structure from './structure.json';
 
 export {
   abnLookup,
@@ -48,6 +50,7 @@ export {
   assetsAndLiabilities,
   basCalculator,
   brokerHub,
+  business,
   connectors,
   creditPapers,
   currentUser,
@@ -78,4 +81,5 @@ export {
   suggestedTarget,
   theme,
   ytdCalculator,
+  structure,
 };

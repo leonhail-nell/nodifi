@@ -29,7 +29,7 @@ export const BusinessPartTable = ({ data }: BusinessPartTableProps) => {
   if (data.length === 0) return null;
 
   return (
-    <Stack spacing={1}>
+    <Stack spacing={1} data-testid={'parts-table'}>
       <Typography variant={'h4'}>{partTitle}</Typography>
 
       <TableContainer>
