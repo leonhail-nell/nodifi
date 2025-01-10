@@ -64,7 +64,7 @@ class AuthoriseSalesForceCanvas extends Controller
         if ($this->request->boolean('nodifiUserData.enablement')) {
             Auth::login($this->user);
 
-            return Redirect::route('inertia.applications.show', ['application' => $this->application, 'embed' => 'salesforce']);
+            return Redirect::route('inertia.applications.v2.show', ['application' => $this->application, 'embed' => 'salesforce', '/loan-details']);
         }
 
         return Redirect::away(

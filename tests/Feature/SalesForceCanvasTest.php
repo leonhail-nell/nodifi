@@ -128,7 +128,7 @@ it('redirects to enablement pages when specified', function () {
         ->postJson(route('authorise-salesforce-canvas', [
             'signed_request' => signedContext($payload),
         ]))
-        ->assertRedirectToRoute('inertia.applications.show', ['application' => $application, 'embed' => 'salesforce']);
+        ->assertRedirectToRoute('inertia.applications.v2.show', ['application' => $application, 'embed' => 'salesforce', '/loan-details']);
 
     $this->assertAuthenticatedAs($user);
 });
