@@ -476,4 +476,19 @@ describe(ExecuteReferralHubAgreement::class, function () {
         conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
+
+    it('will attach the pdf document version of the agreement to the email', function () {
+        ReferralHubAgreementTerms::factory()->available()->create();
+
+        app(ExecuteReferralHubAgreement::class)->__invoke($this->user, $this->hub);
+
+        Mail::assertQueued(NewReferralAgreementAcceptedMailable::class, function (NewReferralAgreementAcceptedMailable $mailable) {
+            expect($mailable->attachments())->not->toBeEmpty();
+
+            return true;
+        });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 });

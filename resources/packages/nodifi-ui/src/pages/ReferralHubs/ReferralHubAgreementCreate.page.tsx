@@ -7,6 +7,7 @@ import {
   PageActions,
   PageContainer,
   PageContent,
+  PageContentActions,
   PageHeader,
   PageLoader,
   PageTitle,
@@ -23,7 +24,8 @@ import {
 } from '@/hooks';
 import { referralHubAgreementSchema, type ReferralHubAgreementSchemaType } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, Chip, Stack, Typography } from '@mui/material';
+import { DownloadOutlined } from '@mui/icons-material';
+import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -105,6 +107,20 @@ export const ReferralHubAgreementCreate = () => {
             </Stack>
           </Stack>
         </Stack>
+        {data?.agreement?.documentUrl && (
+          <PageContentActions>
+            <Button
+              variant={'light'}
+              color={'primary'}
+              startIcon={<DownloadOutlined />}
+              component={'a'}
+              href={data?.agreement?.documentUrl}
+              target={'_blank'}
+            >
+              Download Agreement
+            </Button>
+          </PageContentActions>
+        )}
         <Stack spacing={2} my={2}>
           <ReferralHubFees fees={agreementFees} />
         </Stack>

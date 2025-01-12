@@ -12,10 +12,6 @@ class FormulaSeeder extends Seeder
 {
     public function run(): void
     {
-        if (app()->isProduction()) {
-            return;
-        }
-
         Formula::query()->truncate();
 
         $now = Date::now();
@@ -175,7 +171,7 @@ class FormulaSeeder extends Seeder
             ],
             [
                 'id' => 20,
-                'title' => 'Interest Cover (ICR) from EBITDA',
+                'title' => 'Interest Cover (ICR)',
                 'subtitle' => null,
                 'formula' => '( EBITDA - Depreciation & Amortisation ) ÷ Interest',
                 'created_at' => $now,
@@ -191,7 +187,7 @@ class FormulaSeeder extends Seeder
             ],
             [
                 'id' => 22,
-                'title' => 'Indicative Valuation from EBITDA',
+                'title' => 'Indicative Valuation',
                 'subtitle' => null,
                 'formula' => 'Adjusted EBITDA x EBITDA Multiplier',
                 'created_at' => $now,
@@ -215,7 +211,7 @@ class FormulaSeeder extends Seeder
             ],
             [
                 'id' => 25,
-                'title' => 'Debt Service Cover (DSC) from EBITDA',
+                'title' => 'Debt Service Cover (DSC)',
                 'subtitle' => null,
                 'formula' => 'EBITDA ÷ Principal & Interest',
                 'created_at' => $now,

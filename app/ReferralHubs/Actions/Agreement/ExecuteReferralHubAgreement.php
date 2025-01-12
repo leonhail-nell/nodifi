@@ -10,7 +10,6 @@ use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PSPSyncIntroducer;
-use App\ReferralHubs\Jobs\GenerateReferralHubAgreementDocument;
 use App\ReferralHubs\Mail\NewReferralAgreementAcceptedMailable;
 use App\User;
 use Illuminate\Mail\Mailables\Address as MailAddress;
@@ -22,6 +21,10 @@ use RuntimeException;
 
 class ExecuteReferralHubAgreement
 {
+    public function __construct(
+        private readonly GenerateReferralHubAgreementDocument $generateReferralHubAgreementDocument,
+    ) {}
+
     public function __invoke(User $user, ReferralHub $referralHub): ReferralHubAgreement
     {
         Gate::forUser($user)
@@ -93,7 +96,7 @@ class ExecuteReferralHubAgreement
 
     private function generateHubAgreementDocument(ReferralHubAgreement $referralHubAgreement): void
     {
-        GenerateReferralHubAgreementDocument::dispatch($referralHubAgreement);
+        $this->generateReferralHubAgreementDocument->__invoke($referralHubAgreement);
     }
 
     private function sendHubAgreementAcceptedEmail(ReferralHubAgreement $referralHubAgreement, User $user, bool $firstTimeAgreement = false): void

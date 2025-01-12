@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Application\ReferralHubAgreement;
-use App\ReferralHubs\Jobs\GenerateReferralHubAgreementDocument;
+use App\ReferralHubs\Actions\Agreement\GenerateReferralHubAgreementDocument;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -14,9 +14,9 @@ describe(GenerateReferralHubAgreementDocument::class, function () {
             'rendered_terms' => 'some terms',
         ]);
 
-        GenerateReferralHubAgreementDocument::dispatchSync($agreement);
+        app(GenerateReferralHubAgreementDocument::class)->__invoke($agreement);
 
-        expect($agreement->refresh()->document_path)->not->toBeNull();
+        expect($agreement->document_path)->not->toBeNull();
     })->skip(
         conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
@@ -30,8 +30,8 @@ describe(GenerateReferralHubAgreementDocument::class, function () {
         $agreement->referralHub->group->users()->delete();
 
         expect(function () use ($agreement) {
-            GenerateReferralHubAgreementDocument::dispatchSync($agreement);
+            app(GenerateReferralHubAgreementDocument::class)->__invoke($agreement);
         })->toThrow(RuntimeException::class)
-            ->and($agreement->refresh()->document_path)->toBeNull();
+            ->and($agreement->document_path)->toBeNull();
     });
 });

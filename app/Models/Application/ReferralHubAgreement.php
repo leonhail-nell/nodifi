@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\Models\Model;
+use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\User;
 use Carbon\CarbonInterface;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -18,9 +20,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read \App\Models\Application\ReferralHub $referralHub
  * @property-read \App\Models\Application\Group $group
  * @property-read \App\Models\Application\ReferralHubAgreementTerms $terms
+ * @property-read string|null $document_url
  */
 class ReferralHubAgreement extends Model
 {
+    use GeneratesPdfUrl;
     use HasFactory;
     use HasSnowflakes;
     use SoftDeletes;
@@ -110,5 +114,13 @@ class ReferralHubAgreement extends Model
         return filled($this->executed_at)
             && filled($this->terminated_at)
             && is_null($this->deleted_at);
+    }
+
+    public function documentUrl(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->document_path)
+                ? self::fileUrl($this->document_path)
+                : null
+        );
     }
 }

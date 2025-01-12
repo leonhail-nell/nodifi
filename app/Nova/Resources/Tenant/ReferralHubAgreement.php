@@ -93,7 +93,7 @@ class ReferralHubAgreement extends Resource
                 ->readonly()
                 ->filterable(),
 
-            URL::make('Document', fn (ReferralHubAgreementModel $agreement) => $agreement->document_path ? $this->fileUrl($agreement->document_path) : null)
+            URL::make('Document', 'document_url')
                 ->displayUsing(fn () => '⬇️'),
 
             DateTime::make('Terminated At')
@@ -143,7 +143,7 @@ class ReferralHubAgreement extends Resource
     public function actions(NovaRequest $request)
     {
         return [
-            GenerateReferralHubAgreementDocument::make()
+            resolve(GenerateReferralHubAgreementDocument::class)
                 ->confirmText('This will override any previously generated documents, are you sure you want to do this?')
                 ->confirmButtonText('Generate'),
         ];

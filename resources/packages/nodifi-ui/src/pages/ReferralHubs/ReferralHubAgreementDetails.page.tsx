@@ -15,6 +15,7 @@ import { Modal } from '@/constants';
 import { useGetOwnedReferralHubAgreement, useModal, useTerminateAgreement } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
+import { DownloadOutlined } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -94,6 +95,18 @@ export const ReferralHubAgreementDetails = () => {
             <Button variant={'contained'} color={'primary'} onClick={() => navigate(`../${id}/agreement-update`)}>
               Change Agreement
             </Button>
+            {data.agreement?.documentUrl && (
+              <Button
+                variant={'light'}
+                color={'primary'}
+                startIcon={<DownloadOutlined />}
+                component={'a'}
+                href={data.agreement?.documentUrl}
+                target={'_blank'}
+              >
+                Download Agreement
+              </Button>
+            )}
           </PageContentActions>
         )}
 
