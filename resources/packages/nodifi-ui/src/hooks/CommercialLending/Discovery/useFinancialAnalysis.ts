@@ -30,7 +30,7 @@ const transformResponse = (
       netProfitMargin: data.profitability.charts.includes(
         CalculatorsFinancialScorecardsEnumsProfitabilityChart.NetProfitMarginPercentage
       ),
-      ebitdao: data.profitability.charts.includes(CalculatorsFinancialScorecardsEnumsProfitabilityChart.Ebitdao),
+      ebitda: data.profitability.charts.includes(CalculatorsFinancialScorecardsEnumsProfitabilityChart.Ebitda),
       returnOnTotalAssets: data.profitability.charts.includes(
         CalculatorsFinancialScorecardsEnumsProfitabilityChart.ReturnOnTotalAssetsPercentage
       ),
@@ -58,8 +58,8 @@ const transformResponse = (
       debtToEquity: data.fundingAndServicing.charts.includes(
         CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEquity
       ),
-      debtToEbitdao: data.fundingAndServicing.charts.includes(
-        CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEbitdao
+      debtToEbitda: data.fundingAndServicing.charts.includes(
+        CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEbitda
       ),
       interestCover: data.fundingAndServicing.charts.includes(
         CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.InterestCover
@@ -71,9 +71,9 @@ const transformResponse = (
     businessValue: data.businessValue.comments,
     indicativeValuation: data.businessValue.data.map((period) => ({
       year: period.year,
-      ebitdaoMultiplier: String(period.ebitdaoMultiplier),
+      ebitdaMultiplier: String(period.ebitdaMultiplier),
       indicativeValuation: period.indicativeValuation.value,
-      indicativeValuationAverageEbitdao: data.businessValue.indicativeValuationAveEbitdao.value,
+      indicativeValuationAverageEbitda: data.businessValue.indicativeValuationAveEbitda.value,
     })),
     industryAnalysis: data.industryAnalysis,
     observations: data.observations,

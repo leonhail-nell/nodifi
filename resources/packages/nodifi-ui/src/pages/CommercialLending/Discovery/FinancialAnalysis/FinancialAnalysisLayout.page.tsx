@@ -24,7 +24,7 @@ export const FinancialAnalysisLayout = () => {
         revenueGrowth: false,
         grossProfitMargin: false,
         netProfitMargin: false,
-        ebitdao: false,
+        ebitda: false,
         returnOnTotalAssets: false,
         returnOnTotalEquity: false,
       },
@@ -39,7 +39,7 @@ export const FinancialAnalysisLayout = () => {
       fundingAndServicingCharts: {
         debtToAssets: false,
         debtToEquity: false,
-        debtToEbitdao: false,
+        debtToEbitda: false,
         interestCover: false,
       },
       fundingAndServicingComments: '',

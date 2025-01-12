@@ -86,7 +86,7 @@ class UpdateFinancialAnalysisRequest extends FormRequest implements HasOpenApiSc
                 'required',
                 'date_format:Y',
             ],
-            'earningsMultiple.*.ebitdaoMultiplier' => [
+            'earningsMultiple.*.ebitdaMultiplier' => [
                 'required',
                 'numeric',
                 'min:0',

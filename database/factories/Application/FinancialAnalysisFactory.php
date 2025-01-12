@@ -31,7 +31,7 @@ class FinancialAnalysisFactory extends Factory
             'earnings_multiple' => [
                 [
                     'year' => '2021',
-                    'ebitdao_multiplier' => '5.0',
+                    'ebitda_multiplier' => '5.0',
                 ],
             ],
         ];

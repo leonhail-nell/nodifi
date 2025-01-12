@@ -1,7 +1,7 @@
 import {
   AnalysisTableHeader,
   CheckboxField,
-  EbitdaoChart,
+  EbitdaChart,
   GrossProfitMarginChart,
   NetProfitMarginChart,
   PageActions,
@@ -193,8 +193,8 @@ export const Profitability = () => {
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
-                label={'EBITDAO'}
-                control={<CheckboxField control={control} name={'profitabilityCharts.ebitdao'} />}
+                label={'EBITDA'}
+                control={<CheckboxField control={control} name={'profitabilityCharts.ebitda'} />}
               />
 
               <FormControlLabel
@@ -224,7 +224,7 @@ export const Profitability = () => {
               <NetProfitMarginChart data={financialAnalysis.data?.profitabilityData} />
             )}
 
-            {profitabilityCharts.ebitdao && <EbitdaoChart data={financialAnalysis.data?.profitabilityData} />}
+            {profitabilityCharts.ebitda && <EbitdaChart data={financialAnalysis.data?.profitabilityData} />}
 
             {profitabilityCharts.returnOnTotalAssets && (
               <ReturnOnTotalAssetsChart

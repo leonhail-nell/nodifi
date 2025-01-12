@@ -22,7 +22,7 @@ class Profitability extends Data
 
     public ?float $returnOnEquity;
 
-    public ?Money $ebitdao;
+    public ?Money $ebitda;
 
     public function __construct(
         public ?Period $period1,
@@ -34,7 +34,7 @@ class Profitability extends Data
         $this->revenueGrowth = $this->revenueGrowth();
         $this->returnOnAssets = $this->returnOnAssets();
         $this->returnOnEquity = $this->returnOnEquity();
-        $this->ebitdao = $period2->ebitdao;
+        $this->ebitda = $period2->ebitda;
     }
 
     /**

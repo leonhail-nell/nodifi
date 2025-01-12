@@ -2,7 +2,7 @@ import {
   AnalysisTableHeader,
   CheckboxField,
   DebtToAssetsChart,
-  DebtToEbitdaoChart,
+  DebtToEbitdaChart,
   DebtToEquityChart,
   InterestCoverChart,
   PageActions,
@@ -62,11 +62,11 @@ export const ExistingServicingRatiosTable = ({
             })) || [],
         },
         {
-          label: 'Debt to EBITDAO',
+          label: 'Debt to EBITDA',
           values:
             data?.map((period) => ({
               year: period.year,
-              value: String(period.debtToEbitdao),
+              value: String(period.debtToEbitda),
             })) || [],
         },
         {
@@ -181,8 +181,8 @@ export const FundingAndDebtServicing = () => {
 
             <FormControlLabel
               sx={{ marginRight: 3, marginLeft: 0 }}
-              label={'Debt to EBITDAO'}
-              control={<CheckboxField control={control} name={'fundingAndServicingCharts.debtToEbitdao'} />}
+              label={'Debt to EBITDA'}
+              control={<CheckboxField control={control} name={'fundingAndServicingCharts.debtToEbitda'} />}
             />
 
             <FormControlLabel
@@ -200,8 +200,8 @@ export const FundingAndDebtServicing = () => {
             <DebtToEquityChart data={financialAnalysis.data?.fundingAndServicingData} />
           )}
 
-          {fundingAndServicingCharts.debtToEbitdao && (
-            <DebtToEbitdaoChart data={financialAnalysis.data?.fundingAndServicingData} />
+          {fundingAndServicingCharts.debtToEbitda && (
+            <DebtToEbitdaChart data={financialAnalysis.data?.fundingAndServicingData} />
           )}
 
           {fundingAndServicingCharts.interestCover && (

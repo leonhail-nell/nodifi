@@ -22,7 +22,7 @@ class CashFlow extends Data
 
     public ?Money $netCashProfit;
 
-    public ?Money $differenceBetweenEbitdaoAndProfit;
+    public ?Money $differenceBetweenEbitdaAndProfit;
 
     public function __construct(
         public ?Period $period1,
@@ -33,7 +33,7 @@ class CashFlow extends Data
         $this->cashPaidToSuppliers = $this->cashPaidToSuppliers();
         $this->grossCashMargin = $this->grossCashMargin();
         $this->netCashProfit = $this->netCashProfit();
-        $this->differenceBetweenEbitdaoAndProfit = $this->netCashProfit?->minus($period2->ebitdao) ?: null;
+        $this->differenceBetweenEbitdaAndProfit = $this->netCashProfit?->minus($period2->ebitda) ?: null;
     }
 
     /**

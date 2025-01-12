@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 type IndicativeValuationRequest = {
   application?: string;
   calculator?: string;
-  data?: { year: string; ebitdaoMultiplier: string }[];
+  data?: { year: string; ebitdaMultiplier: string }[];
 };
 
 export const useIndicativeValuation = () => {

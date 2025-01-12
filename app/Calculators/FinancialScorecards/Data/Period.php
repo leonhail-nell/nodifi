@@ -22,7 +22,7 @@ class Period extends Data
     public readonly Money $netProfitAfterTax;
 
     #[WithoutValidation]
-    public readonly Money $ebitdao;
+    public readonly Money $ebitda;
 
     #[WithoutValidation]
     public readonly float $numberOfDays;
@@ -52,7 +52,7 @@ class Period extends Data
     ) {
         $this->grossMargin = $this->grossMargin();
         $this->netProfitAfterTax = $this->netProfitAfterTax();
-        $this->ebitdao = $this->ebitdao();
+        $this->ebitda = $this->ebitda();
         $this->numberOfDays = $this->numberOfDays();
         $this->operatingExpenses = $this->operatingExpenses();
         $this->cashRatio = CashRatio::from($this);
@@ -134,7 +134,7 @@ class Period extends Data
 
     public function operatingExpenses(): Money
     {
-        return $this->grossMargin->minus($this->ebitdao);
+        return $this->grossMargin->minus($this->ebitda);
     }
 
     public function isAnnualised(): bool
@@ -150,13 +150,12 @@ class Period extends Data
         };
     }
 
-    private function ebitdao(): Money
+    private function ebitda(): Money
     {
         return $this->netProfitBeforeTax
             ->add($this->interestPaid)
             ->add($this->depreciationAmount)
-            ->add($this->totalIncomeExpenseAdjustments)
-            ->add($this->ownersSalaryAdjustments);
+            ->add($this->totalIncomeExpenseAdjustments);
     }
 
     private function netProfitAfterTax(): Money

@@ -4,7 +4,7 @@ import ApexCharts from 'apexcharts';
 import { useMemo } from 'react';
 import ReactApexChart from 'react-apexcharts';
 
-export const EbitdaoChart = ({
+export const EbitdaChart = ({
   data,
 }: {
   data?: App.Calculators.Data.FinancialAnalysisData['profitability']['data'];
@@ -13,8 +13,8 @@ export const EbitdaoChart = ({
     () => ({
       series: [
         {
-          name: 'EBITDAO',
-          data: data?.map((period) => Number(period?.ebitdao?.value)) || [],
+          name: 'EBITDA',
+          data: data?.map((period) => Number(period?.ebitda?.value)) || [],
         },
       ],
       xaxis: {
@@ -56,7 +56,7 @@ export const EbitdaoChart = ({
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h4">EBITDAO</Typography>
+      <Typography variant="h4">EBITDA</Typography>
       <ReactApexChart options={options} series={options.series} type={'bar'} />
     </Stack>
   );

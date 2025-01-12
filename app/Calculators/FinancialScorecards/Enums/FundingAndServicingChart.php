@@ -16,7 +16,7 @@ enum FundingAndServicingChart: string
 
     case DebtToEquity = 'debt-to-equity';
 
-    case DebtToEbitdao = 'debt-to-ebitdao';
+    case DebtToEbitda = 'debt-to-ebitda';
 
     case InterestCover = 'interest-cover';
 }

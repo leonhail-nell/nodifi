@@ -494,7 +494,7 @@ class CommercialLendingSeeder extends Seeder
 
         $primaryBorrowerFinancialScorecard->analysis()->save(new FinancialAnalysis([
             'profitability_charts' => [
-                ProfitabilityChart::Ebitdao,
+                ProfitabilityChart::Ebitda,
                 ProfitabilityChart::ReturnOnTotalEquity,
                 ProfitabilityChart::NetProfitMarginPercentage,
                 ProfitabilityChart::GrossProfitMarginPercentage,
@@ -512,7 +512,7 @@ class CommercialLendingSeeder extends Seeder
             'funding_and_servicing_charts' => [
                 FundingAndServicingChart::DebtToAssets,
                 FundingAndServicingChart::DebtToEquity,
-                FundingAndServicingChart::DebtToEbitdao,
+                FundingAndServicingChart::DebtToEbitda,
                 FundingAndServicingChart::InterestCover,
             ],
             'funding_and_servicing_comments' => '<p>Smith Scaffolding has potential for increased funding based on growth in the last financial year.</p>',
@@ -1018,7 +1018,7 @@ class CommercialLendingSeeder extends Seeder
 
         $consolidatedGroupScorecard->analysis()->save(new FinancialAnalysis([
             'profitability_charts' => [
-                ProfitabilityChart::Ebitdao,
+                ProfitabilityChart::Ebitda,
                 ProfitabilityChart::ReturnOnTotalEquity,
                 ProfitabilityChart::NetProfitMarginPercentage,
                 ProfitabilityChart::GrossProfitMarginPercentage,
@@ -1036,7 +1036,7 @@ class CommercialLendingSeeder extends Seeder
             'funding_and_servicing_charts' => [
                 FundingAndServicingChart::DebtToAssets,
                 FundingAndServicingChart::DebtToEquity,
-                FundingAndServicingChart::DebtToEbitdao,
+                FundingAndServicingChart::DebtToEbitda,
                 FundingAndServicingChart::InterestCover,
             ],
             'funding_and_servicing_comments' => '<p>Smith Scaffolding has potential for increased funding based on growth in the last financial year.</p>',

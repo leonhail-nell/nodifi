@@ -11,7 +11,7 @@ class NormalisationAdjustments extends Data
 {
     public Money $netProfitAfterTax;
 
-    public Money $ebitdao;
+    public Money $ebitda;
 
     public function __construct(
         public Money $taxPaid,
@@ -23,7 +23,7 @@ class NormalisationAdjustments extends Data
         public Money $dividends,
     ) {
         $this->netProfitAfterTax = $netProfitBeforeTax->minus($taxPaid);
-        $this->ebitdao = $this->netProfitAfterTax
+        $this->ebitda = $this->netProfitAfterTax
             ->add($interestPaid)
             ->add($depreciationAmount)
             ->add($totalIncomeExpenseAdjustments)

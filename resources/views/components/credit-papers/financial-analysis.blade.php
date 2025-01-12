@@ -114,12 +114,12 @@
                 </div>
             @endif
 
-            @if ($analysis->hasProfitabilityChartEbitdao())
+            @if ($analysis->hasProfitabilityChartEbitda())
                 <div class="col-6 mb-3 avoid-break">
-                    <p class="h4">EBITDAO</p>
+                    <p class="h4">EBITDA</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->ebitdao->map->toFloat()"
+                        :data="$profitabilities->toCollection()->map->ebitda->map->toFloat()"
                         :labels="$profitabilities->toCollection()->map->year"
                     />
                 </div>
@@ -295,10 +295,10 @@
                 @endforeach
             </tr>
             <tr>
-                <td class="strong">Difference Between EBITDAO &amp; Profit</td>
+                <td class="strong">Difference Between EBITDA &amp; Profit</td>
 
                 @foreach($cashFlows as $cashFlow)
-                    <td class="strong text-right">{{ $cashFlow->differenceBetweenEbitdaoAndProfit?->toDollars() }}</td>
+                    <td class="strong text-right">{{ $cashFlow->differenceBetweenEbitdaAndProfit?->toDollars() }}</td>
                 @endforeach
             </tr>
         </table>
@@ -341,10 +341,10 @@
                 @endforeach
             </tr>
             <tr>
-                <td>Debt to EBITDAO</td>
+                <td>Debt to EBITDA</td>
 
                 @foreach($servicingRatios as $servicingRatio)
-                    <td class="text-right">{{ $servicingRatio->debtToEbitdao }}</td>
+                    <td class="text-right">{{ $servicingRatio->debtToEbitda }}</td>
                 @endforeach
             </tr>
             <tr>
@@ -379,12 +379,12 @@
                 </div>
             @endif
 
-            @if ($analysis->hasFundingAndServicingChartDebtToEbitdao())
+            @if ($analysis->hasFundingAndServicingChartDebtToEbitda())
                 <div class="col-6 mb-3 avoid-break">
-                    <p class="h4">Debt To EBITDAO</p>
+                    <p class="h4">Debt To EBITDA</p>
 
                     <x-credit-papers.chart
-                        :data="$servicingRatios->toCollection()->map->debtToEbitdao"
+                        :data="$servicingRatios->toCollection()->map->debtToEbitda"
                         :labels="$servicingRatios->toCollection()->map->year"
                     />
                 </div>
@@ -426,17 +426,17 @@
                 <td class="strong" colspan="5">Business Valuation</td>
             </tr>
             <tr>
-                <td>EBITDAO</td>
+                <td>EBITDA</td>
 
                 @foreach($businessValues as $businessValue)
-                    <td class="text-right">{{ $businessValue->ebitdao->toDollars() }}</td>
+                    <td class="text-right">{{ $businessValue->ebitda->toDollars() }}</td>
                 @endforeach
             </tr>
             <tr>
-                <td>EBITDAO Multiplier</td>
+                <td>EBITDA Multiplier</td>
 
                 @foreach($businessValues as $businessValue)
-                    <td class="text-right">{{ $businessValue->ebitdaoMultiplier }}</td>
+                    <td class="text-right">{{ $businessValue->ebitdaMultiplier }}</td>
                 @endforeach
             </tr>
             <tr>
@@ -447,10 +447,10 @@
                 @endforeach
             </tr>
             <tr>
-                <td>Indicative Valuation - Ave. EBITDAO</td>
+                <td>Indicative Valuation - Ave. EBITDA</td>
                 @foreach($businessValues as $businessValue)
                     @if ($loop->last)
-                        <td class="text-right">{{ $data->businessValue->indicativeValuationAveEbitdao->toDollars() }}</td>
+                        <td class="text-right">{{ $data->businessValue->indicativeValuationAveEbitda->toDollars() }}</td>
                     @else
                         <td></td>
                     @endif

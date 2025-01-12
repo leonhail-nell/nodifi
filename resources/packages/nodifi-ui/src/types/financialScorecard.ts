@@ -50,7 +50,7 @@ export interface PeriodData {
   netProfitAfterTax: App.Data.MoneyData;
   balanceSheet: BalanceSheetData;
   comments: CommentsData;
-  ebitdao: App.Data.MoneyData;
+  ebitda: App.Data.MoneyData;
 }
 
 export interface ScorecardData {

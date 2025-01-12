@@ -15,7 +15,7 @@ class ServicingRatios extends Data
 
     public float $debtToEquity;
 
-    public float $debtToEbitdao;
+    public float $debtToEbitda;
 
     public float $interestCover;
 
@@ -26,7 +26,7 @@ class ServicingRatios extends Data
         $this->year = $period->year;
         $this->debtToAssets = $this->debtToAssets();
         $this->debtToEquity = $this->debtToEquity();
-        $this->debtToEbitdao = $this->debtToEbitdao();
+        $this->debtToEbitda = $this->debtToEbitda();
         $this->interestCover = $this->interestCover();
         $this->isAnnualised = $period->isAnnualised();
     }
@@ -67,9 +67,9 @@ class ServicingRatios extends Data
             ->toFloat();
     }
 
-    private function debtToEbitdao(): float
+    private function debtToEbitda(): float
     {
-        if ($this->period->ebitdao->isZero()) {
+        if ($this->period->ebitda->isZero()) {
             return 0;
         }
 
@@ -78,7 +78,7 @@ class ServicingRatios extends Data
         }
 
         return $this->period->lending->totalExistingLending->toRational()
-            ->dividedBy($this->period->ebitdao)
+            ->dividedBy($this->period->ebitda)
             ->toMoney()
             ->toFloat();
     }
@@ -89,7 +89,7 @@ class ServicingRatios extends Data
             return 0;
         }
 
-        return $this->period->ebitdao
+        return $this->period->ebitda
             ->minus($this->period->depreciationAmount)
             ->toRational()
             ->dividedBy($this->period->interestPaid)

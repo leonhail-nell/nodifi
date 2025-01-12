@@ -9,7 +9,7 @@ use App\Nodifi\Money\Money;
 
 class BusinessValuationData extends Data
 {
-    public readonly Money $ebitdao;
+    public readonly Money $ebitda;
 
     public readonly Money $indicativeValuation;
 
@@ -18,10 +18,10 @@ class BusinessValuationData extends Data
     public function __construct(
         private Period $period,
         public string $year = '',
-        public float $ebitdaoMultiplier = 1,
+        public float $ebitdaMultiplier = 1,
     ) {
         $this->year = $year ?: $period->year;
-        $this->ebitdao = $period->ebitdao;
+        $this->ebitda = $period->ebitda;
         $this->indicativeValuation = $this->indicativeValuation();
         $this->isAnnualised = $period->isAnnualised();
     }
@@ -33,6 +33,6 @@ class BusinessValuationData extends Data
 
     private function indicativeValuation(): Money
     {
-        return $this->ebitdao->toRational()->multipliedBy($this->ebitdaoMultiplier)->toMoney();
+        return $this->ebitda->toRational()->multipliedBy($this->ebitdaMultiplier)->toMoney();
     }
 }

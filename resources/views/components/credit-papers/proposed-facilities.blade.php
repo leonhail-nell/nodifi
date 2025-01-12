@@ -61,10 +61,10 @@
                 @endforeach
             </tr>
             <tr>
-                <td>Debt to EBITDAO</td>
+                <td>Debt to EBITDA</td>
 
                 @foreach ($debtServicingRatios->years as $year)
-                    <td class="text-right" style="width: 100px">{{ $year->existingServicingRatio->debtToEbitdao }}</td>
+                    <td class="text-right" style="width: 100px">{{ $year->existingServicingRatio->debtToEbitda }}</td>
                 @endforeach
             </tr>
             <tr>
@@ -190,10 +190,10 @@
                 @endforeach
             </tr>
             <tr>
-                <td>Debt to EBITDAO</td>
+                <td>Debt to EBITDA</td>
 
                 @foreach ($debtServicingRatios->years as $year)
-                    <td class="text-right">{{ $year->proposedServicingRatio->debtToEbitdao }}</td>
+                    <td class="text-right">{{ $year->proposedServicingRatio->debtToEbitda }}</td>
                 @endforeach
             </tr>
             <tr>

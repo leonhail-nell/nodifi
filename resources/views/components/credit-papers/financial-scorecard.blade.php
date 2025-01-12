@@ -116,10 +116,10 @@
             @endforeach
         </tr>
         <tr class="table-space-after">
-            <td>EBITDAO</td>
+            <td>EBITDA</td>
 
             @foreach($scorecard->periods as $period)
-                <td class="text-right">{{ $period->ebitdao->toDollars() }}</td>
+                <td class="text-right">{{ $period->ebitda->toDollars() }}</td>
             @endforeach
         </tr>
 

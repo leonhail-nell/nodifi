@@ -18,7 +18,7 @@ enum ProfitabilityChart: string
 
     case NetProfitMarginPercentage = 'net-profit-margin-percentage';
 
-    case Ebitdao = 'ebitdao';
+    case Ebitda = 'ebitda';
 
     case ReturnOnTotalAssetsPercentage = 'return-on-total-assets-percentage';
 

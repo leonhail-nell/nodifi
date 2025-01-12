@@ -9,7 +9,7 @@ use App\Data\Data;
 class ExistingServicingRatios extends Data
 {
     public function __construct(
-        public string $debtToEbitdao,
+        public string $debtToEbitda,
         public string $interestCover,
     ) {}
 }

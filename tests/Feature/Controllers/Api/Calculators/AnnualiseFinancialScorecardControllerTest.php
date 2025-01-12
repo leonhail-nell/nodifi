@@ -71,7 +71,7 @@ describe(AnnualiseFinancialPeriodController::class, function () {
                 ->totalIncomeExpenseAdjustments->value->toEqual(12_000)
                 ->ownersSalaryAdjustments->value->toEqual(30_000)
                 ->dividends->value->toEqual(5_000)
-                ->ebitdao->value->toEqual(140_100)
+                ->ebitda->value->toEqual(110_100)
                 ->netProfitAfterTax->value->toEqual(65_000)
                 ->grossMargin->value->toEqual(130_000)
             );

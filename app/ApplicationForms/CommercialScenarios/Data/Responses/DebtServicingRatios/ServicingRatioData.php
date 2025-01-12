@@ -13,7 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 class ServicingRatioData extends Data
 {
-    const EBITDAO_DEBT = 'Debt to EBITDAO';
+    const EBITDA_DEBT = 'Debt to EBITDA';
 
     const SERVICE_DEBT = 'Debt Service Cover ("DSC")';
 

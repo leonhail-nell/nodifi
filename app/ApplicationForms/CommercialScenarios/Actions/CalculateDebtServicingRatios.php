@@ -46,18 +46,18 @@ class CalculateDebtServicingRatios
                 totalCommitments: $this->totalYearlyCommitments($scenario->commercialScenarioEntities),
                 existingServicingRatio: new ExistingServicingRatios(
                     // Total existing lending from scorecard lending divided
-                    // by the sum of all ebitdaos for all scorecard periods
+                    // by the sum of all ebitdas for all scorecard periods
                     // for this year.
-                    debtToEbitdao: $this->ratio(
+                    debtToEbitda: $this->ratio(
                         Money::make(0)->add(...$year->map->lending->filter()->map->totalExistingLending),
-                        Money::make(0)->add(...$year->map->ebitdao)
+                        Money::make(0)->add(...$year->map->ebitda)
                     ),
-                    // The sum of all ebitdaos for all scorecard periods for this
+                    // The sum of all ebitdas for all scorecard periods for this
                     // year, minus the total depreciation amount for all scorecard
                     // periods by year, divided by the total interest paid for
                     // all scorecard periods by year.
                     interestCover: $this->ratio(
-                        Money::make(0)->add(...$year->map->ebitdao)->minus(
+                        Money::make(0)->add(...$year->map->ebitda)->minus(
                             Money::make(0)->add(...$year->map->depreciationAmount)
                         ),
                         Money::make(0)->add(...$year->map->interestPaid)
@@ -71,17 +71,17 @@ class CalculateDebtServicingRatios
                 ),
                 proposedServicingRatio: new ProposedServicingRatios(
                     // Total proposed lending for all scenario entities divided
-                    // by the sum of all ebitdaos for all scorecard periods
+                    // by the sum of all ebitdas for all scorecard periods
                     // for this year.
-                    debtToEbitdao: $this->ratio(
+                    debtToEbitda: $this->ratio(
                         Money::make(0)->add(...$entitiesAsDto->map->proposedLending),
-                        Money::make(0)->add(...$year->map->ebitdao)
+                        Money::make(0)->add(...$year->map->ebitda)
                     ),
-                    // The sum of all ebitdaos for all scorecard periods for this
+                    // The sum of all ebitdas for all scorecard periods for this
                     // year divided by the total proposed repayments for all
                     // scenario entities.
                     debtServiceCover: $this->ratio(
-                        Money::make(0)->add(...$year->map->ebitdao),
+                        Money::make(0)->add(...$year->map->ebitda),
                         Money::make(0)->add(...$entitiesAsDto->map->proposedRepayment)
                             ->multipliedBy(12)
                     ),

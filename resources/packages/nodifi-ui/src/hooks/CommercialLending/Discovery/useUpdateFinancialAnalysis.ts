@@ -17,7 +17,7 @@ type UpdateFinancialAnalysisRequest = {
   businessValue: string;
   industryAnalysis: string;
   observations: string;
-  earningsMultiple: { year: string; ebitdaoMultiplier: string }[];
+  earningsMultiple: { year: string; ebitdaMultiplier: string }[];
 };
 
 const transformRequest = (data: EditFinancialAnalysisSchemaType): UpdateFinancialAnalysisRequest => {
@@ -25,7 +25,7 @@ const transformRequest = (data: EditFinancialAnalysisSchemaType): UpdateFinancia
     revenueGrowth: CalculatorsFinancialScorecardsEnumsProfitabilityChart.RevenueGrowthPercentage,
     grossProfitMargin: CalculatorsFinancialScorecardsEnumsProfitabilityChart.GrossProfitMarginPercentage,
     netProfitMargin: CalculatorsFinancialScorecardsEnumsProfitabilityChart.NetProfitMarginPercentage,
-    ebitdao: CalculatorsFinancialScorecardsEnumsProfitabilityChart.Ebitdao,
+    ebitda: CalculatorsFinancialScorecardsEnumsProfitabilityChart.Ebitda,
     returnOnTotalAssets: CalculatorsFinancialScorecardsEnumsProfitabilityChart.ReturnOnTotalAssetsPercentage,
     returnOnTotalEquity: CalculatorsFinancialScorecardsEnumsProfitabilityChart.ReturnOnTotalEquity,
   };
@@ -40,7 +40,7 @@ const transformRequest = (data: EditFinancialAnalysisSchemaType): UpdateFinancia
   const fundingAndServicingCharts: Record<string, string> = {
     debtToAssets: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToAssets,
     debtToEquity: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEquity,
-    debtToEbitdao: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEbitdao,
+    debtToEbitda: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEbitda,
     interestCover: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.InterestCover,
   };
 
@@ -60,9 +60,9 @@ const transformRequest = (data: EditFinancialAnalysisSchemaType): UpdateFinancia
     businessValue: data.businessValue,
     industryAnalysis: data.industryAnalysis,
     observations: data.observations,
-    earningsMultiple: data.indicativeValuation.map(({ year, ebitdaoMultiplier }) => ({
+    earningsMultiple: data.indicativeValuation.map(({ year, ebitdaMultiplier }) => ({
       year,
-      ebitdaoMultiplier,
+      ebitdaMultiplier,
     })),
   };
 };

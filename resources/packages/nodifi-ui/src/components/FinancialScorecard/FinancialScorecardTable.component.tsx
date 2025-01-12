@@ -469,11 +469,11 @@ export const FinancialScorecardTable = ({
             ))}
           </TableRow>
           <TableRow sx={{ '& > .MuiTableCell-root': { borderBottom: 'none' } }}>
-            <TableCell>EBITDAO</TableCell>
+            <TableCell>EBITDA</TableCell>
             {periods.map((_, index) => (
               <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <Typography align="right">
-                  {formatCurrency(scorecardData?.periods?.[index]?.ebitdao.value, 0) || formatCurrency(0, 0)}
+                  {formatCurrency(scorecardData?.periods?.[index]?.ebitda.value, 0) || formatCurrency(0, 0)}
                 </Typography>
               </TableCell>
             ))}

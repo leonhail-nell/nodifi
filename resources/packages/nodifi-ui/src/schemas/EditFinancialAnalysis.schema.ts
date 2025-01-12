@@ -6,7 +6,7 @@ export const editFinancialAnalysisSchema = z.object({
     revenueGrowth: z.boolean(),
     grossProfitMargin: z.boolean(),
     netProfitMargin: z.boolean(),
-    ebitdao: z.boolean(),
+    ebitda: z.boolean(),
     returnOnTotalAssets: z.boolean(),
     returnOnTotalEquity: z.boolean(),
   }),
@@ -21,7 +21,7 @@ export const editFinancialAnalysisSchema = z.object({
   fundingAndServicingCharts: z.object({
     debtToAssets: z.boolean(),
     debtToEquity: z.boolean(),
-    debtToEbitdao: z.boolean(),
+    debtToEbitda: z.boolean(),
     interestCover: z.boolean(),
   }),
   fundingAndServicingComments: z.string(),
@@ -29,9 +29,9 @@ export const editFinancialAnalysisSchema = z.object({
   indicativeValuation: z.array(
     z.object({
       year: z.string(),
-      ebitdaoMultiplier: z.string(),
+      ebitdaMultiplier: z.string(),
       indicativeValuation: z.string(),
-      indicativeValuationAverageEbitdao: z.string(),
+      indicativeValuationAverageEbitda: z.string(),
     })
   ),
   industryAnalysis: z.string(),

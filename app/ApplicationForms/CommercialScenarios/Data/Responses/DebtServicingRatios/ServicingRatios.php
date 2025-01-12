@@ -30,9 +30,9 @@ class ServicingRatios extends Data
             years: $years,
             data: ServicingRatioData::collection([
                 ServicingRatioData::from(
-                    $existingServicingRatios->map->debtToEbitdao,
+                    $existingServicingRatios->map->debtToEbitda,
                     $years,
-                    ServicingRatioData::EBITDAO_DEBT
+                    ServicingRatioData::EBITDA_DEBT
                 ),
                 ServicingRatioData::from(
                     $existingServicingRatios->map->interestCover,
@@ -53,9 +53,9 @@ class ServicingRatios extends Data
             years: $years,
             data: ServicingRatioData::collection([
                 ServicingRatioData::from(
-                    $proposedServicingRatios->map->debtToEbitdao,
+                    $proposedServicingRatios->map->debtToEbitda,
                     $years,
-                    ServicingRatioData::EBITDAO_DEBT
+                    ServicingRatioData::EBITDA_DEBT
                 ),
                 ServicingRatioData::from(
                     $proposedServicingRatios->map->debtServiceCover,

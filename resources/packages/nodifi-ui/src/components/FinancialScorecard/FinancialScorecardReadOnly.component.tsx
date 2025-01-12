@@ -154,10 +154,10 @@ export const FinancialScorecardReadOnly = () => {
           ))}
         </TableRow>
         <TableRow sx={{ '& > .MuiTableCell-root': { borderBottom: 'none' } }}>
-          <TableCell>EBITDAO</TableCell>
+          <TableCell>EBITDA</TableCell>
           {periods.map((period, index) => (
             <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-              <Typography align="right">{period.ebitdao.currency}</Typography>
+              <Typography align="right">{period.ebitda.currency}</Typography>
             </TableCell>
           ))}
         </TableRow>

@@ -33,7 +33,7 @@ class CalculateIndicativeValuation
                     fn (Period $period) => $periods->pluck('year')->contains($period->year)
                 )->map(fn (Period $period) => new BusinessValuationData(
                     period: $period,
-                    ebitdaoMultiplier: (float) $periods->where('year', $period->year)->value('ebitdaoMultiplier')
+                    ebitdaMultiplier: (float) $periods->where('year', $period->year)->value('ebitdaMultiplier')
                 ))->values()
             ),
             status: Response::HTTP_OK

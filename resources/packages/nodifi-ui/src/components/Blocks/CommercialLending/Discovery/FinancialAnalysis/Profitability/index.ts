@@ -1,4 +1,4 @@
-export * from './EbitdaoChart.component';
+export * from './EbitdaChart.component';
 export * from './GrossProfitMarginChart.component';
 export * from './NetProfitMarginChart.component';
 export * from './ReturnOnTotalAssetsChart.component';

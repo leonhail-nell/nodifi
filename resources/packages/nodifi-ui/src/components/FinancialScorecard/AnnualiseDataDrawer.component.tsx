@@ -736,14 +736,14 @@ export const AnnualiseDataDrawer = ({
                 </TableCell>
               </TableRow>
               <TableRow>
-                <TableCell>EBITDAO</TableCell>
+                <TableCell>EBITDA</TableCell>
                 <TableCell width={150}>
                   <Typography align="right">
-                    {scorecardData?.periods?.[currentPeriodIndex]?.ebitdao.currency || formatCurrency(0)}
+                    {scorecardData?.periods?.[currentPeriodIndex]?.ebitda.currency || formatCurrency(0)}
                   </Typography>
                 </TableCell>
                 <TableCell width={150}>
-                  <Typography align="right">{data?.ebitdao.currency || formatCurrency(0)}</Typography>
+                  <Typography align="right">{data?.ebitda.currency || formatCurrency(0)}</Typography>
                 </TableCell>
                 <TableCell></TableCell>
               </TableRow>

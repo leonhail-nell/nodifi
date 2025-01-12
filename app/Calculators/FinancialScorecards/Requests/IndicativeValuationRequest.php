@@ -34,7 +34,7 @@ class IndicativeValuationRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'date_format:Y',
             ],
-            'periods.*.ebitdaoMultiplier' => [
+            'periods.*.ebitdaMultiplier' => [
                 'required',
                 'numeric',
                 'min:0',

@@ -53,13 +53,13 @@ describe('Financial Scorecard calculator', function () {
         expect(periodCle2020())
             ->netProfitAfterTax->toEqual(Money::make(540_000))
             ->netProfitBeforeTax->toEqual(Money::make(670_000))
-            ->ebitdao->toEqual(Money::make(686_432))
+            ->ebitda->toEqual(Money::make(836_432))
             ->grossMargin->toEqual(Money::make(3_050_000))
             ->netProfitAfterTax->toEqual(Money::make(540_000));
 
         expect(periodCle2021())
-            ->ebitdao->toEqual(Money::make(701_544))
-            ->operatingExpenses->toEqual(Money::make(2_823_456));
+            ->ebitda->toEqual(Money::make(851_544))
+            ->operatingExpenses->toEqual(Money::make(2_673_456));
     });
 
     it('calculates lending numbers correctly', function () {
@@ -105,12 +105,12 @@ describe('Financial Scorecard calculator', function () {
             ->and($profitability[0])
             ->grossProfitMarginPercentage->toEqual(76.25)
             ->netProfitMarginPercentage->toEqual(16.75)
-            ->ebitdao->toEqual(Money::make(686_432))
+            ->ebitda->toEqual(Money::make(836_432))
             ->revenueGrowth->toBeNull()
             ->returnOnAssets->toBeNull()
             ->returnOnEquity->toBeNull()
             ->and($profitability[1])
-            ->ebitdao->toEqual(Money::make(701_544))
+            ->ebitda->toEqual(Money::make(851_544))
             ->revenueGrowth->toEqual(25)
             ->returnOnAssets->toEqual(23.75)
             ->returnOnEquity->toEqual(69.57)
@@ -131,7 +131,7 @@ describe('Financial Scorecard calculator', function () {
             ->cashReceivedFromCustomers->toEqual(Money::make(4_810_000))
             ->cashPaidToSuppliers->toEqual(Money::make(1_464_500))
             ->grossCashMargin->toEqual(Money::make(3_345_500))
-            ->netCashProfit->toEqual(Money::make(522_044));
+            ->netCashProfit->toEqual(Money::make(672_044));
     });
 
     it('calculates liquidity ratios', function () {
@@ -183,8 +183,8 @@ describe('Financial Scorecard calculator', function () {
         expect(ServicingRatios::from(periodCle2020()))
             ->debtToAssets->toEqual(0.59)
             ->debtToEquity->toEqual(3.18)
-            ->debtToEbitdao->toEqual(2.77)
-            ->interestCover->toEqual(8.50);
+            ->debtToEbitda->toEqual(2.27)
+            ->interestCover->toEqual(10.38);
     });
 
     it('calculates servicing ratios where existing lending is not specified', function () {
@@ -222,13 +222,13 @@ describe('Financial Scorecard calculator', function () {
         expect($liquidity)
             ->debtToAssets->toBe(0.0)
             ->debtToEquity->toBe(0.0)
-            ->debtToEbitdao->toBe(0.0)
+            ->debtToEbitda->toBe(0.0)
             ->interestCover->toBe(0.0);
     });
 
     it('calculates business valuation', function () {
         expect(new BusinessValuationData(periodCle2020(), '2020', 5.0))
-            ->indicativeValuation->toEqual(Money::make(3_432_160));
+            ->indicativeValuation->toEqual(Money::make(4_182_160));
     });
 
     it('can annualise an interim period', function () {
@@ -243,7 +243,7 @@ describe('Financial Scorecard calculator', function () {
             ->depreciationAmount->toEqual(Money::make(32_000))
             ->totalIncomeExpenseAdjustments->toEqual(Money::make(48_000))
             ->ownersSalaryAdjustments->toEqual(Money::make(120_000))
-            ->ebitdao->toEqual(Money::make(440_000));
+            ->ebitda->toEqual(Money::make(320_000));
     });
 
     it('can update an already annualised period', function () {
@@ -258,7 +258,7 @@ describe('Financial Scorecard calculator', function () {
             ->depreciationAmount->toEqual(Money::make(8_000))
             ->totalIncomeExpenseAdjustments->toEqual(Money::make(12_000))
             ->ownersSalaryAdjustments->toEqual(Money::make(30_000))
-            ->ebitdao->toEqual(Money::make(110_000));
+            ->ebitda->toEqual(Money::make(80_000));
     });
 
     it('only allows annualising interim or pre-annualised periods', function () {
@@ -456,12 +456,12 @@ describe('Financial Scorecard calculator', function () {
         expect(BusinessValueData::from($analysis))
             ->comments->toBe($analysis->business_value)
             ->data->toHaveCount(4)
-            ->data->where('year', '2024')->first()->indicativeValuation->toEqual(Money::make(913_544))
-            ->data->where('year', '2023')->first()->indicativeValuation->toEqual(Money::make(913_544))
-            ->data->where('year', '2022')->first()->indicativeValuation->toEqual(Money::make(913_544))
-            // The financial scorecard factory state sets the ebitdao_multiplier for 2021 to 5
-            ->data->where('year', '2021')->first()->indicativeValuation->toEqual(Money::make(3_507_720))
-            ->indicativeValuationAveEbitdao->toEqual(Money::make(1_562_088));
+            ->data->where('year', '2024')->first()->indicativeValuation->toEqual(Money::make(1_063_544))
+            ->data->where('year', '2023')->first()->indicativeValuation->toEqual(Money::make(1_063_544))
+            ->data->where('year', '2022')->first()->indicativeValuation->toEqual(Money::make(1_063_544))
+            // The financial scorecard factory state sets the ebitda_multiplier for 2021 to 5
+            ->data->where('year', '2021')->first()->indicativeValuation->toEqual(Money::make(4_257_720))
+            ->indicativeValuationAveEbitda->toEqual(Money::make(1_862_088));
     });
 
     it('orders business value ascending by year', function () {
@@ -481,21 +481,21 @@ describe('Financial Scorecard calculator', function () {
             ->for(Calculator::factory()->financialScorecard())
             ->create([
                 'earnings_multiple' => [
-                    ['year' => '2024', 'ebitdao_multiplier' => '2.9'],
-                    ['year' => '2023', 'ebitdao_multiplier' => '2.7'],
-                    ['year' => '2022', 'ebitdao_multiplier' => '2.5'],
-                    ['year' => '2021', 'ebitdao_multiplier' => '2.3'],
+                    ['year' => '2024', 'ebitda_multiplier' => '2.9'],
+                    ['year' => '2023', 'ebitda_multiplier' => '2.7'],
+                    ['year' => '2022', 'ebitda_multiplier' => '2.5'],
+                    ['year' => '2021', 'ebitda_multiplier' => '2.3'],
                 ],
             ]);
 
         expect(BusinessValueData::from($analysis))
             ->comments->toBe($analysis->business_value)
             ->data->toHaveCount(4)
-            ->data->where('year', '2024')->first()->indicativeValuation->toEqual(Money::make(2_649_277.60))
-            ->data->where('year', '2023')->first()->indicativeValuation->toEqual(Money::make(2_466_568.80))
-            ->data->where('year', '2022')->first()->indicativeValuation->toEqual(Money::make(2_283_860))
-            ->data->where('year', '2021')->first()->indicativeValuation->toEqual(Money::make(1_613_551.20))
-            ->indicativeValuationAveEbitdao->toEqual(Money::make(2_253_314.40));
+            ->data->where('year', '2024')->first()->indicativeValuation->toEqual(Money::make(3_084_277.60))
+            ->data->where('year', '2023')->first()->indicativeValuation->toEqual(Money::make(2_871_568.80))
+            ->data->where('year', '2022')->first()->indicativeValuation->toEqual(Money::make(2_658_860))
+            ->data->where('year', '2021')->first()->indicativeValuation->toEqual(Money::make(1_958_551.20))
+            ->indicativeValuationAveEbitda->toEqual(Money::make(2_643_314.40));
     });
 
     it('ignores the cash flow comparison for the first financial period', function () {

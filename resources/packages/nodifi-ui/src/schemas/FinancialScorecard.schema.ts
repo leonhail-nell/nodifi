@@ -62,7 +62,7 @@ export const annualisationCommentary = z
 export const periodFormSchema = z.object({
   grossMargin: z.string(),
   netProfitAfterTax: z.string(),
-  ebitdao: z.string(),
+  ebitda: z.string(),
   numberOfDays: z.number(),
   operatingExpenses: z.string().transform(removeNonNumeric),
   cashRatio: cashRatioSchema,
@@ -85,7 +85,7 @@ export const periodFormSchema = z.object({
     .object({
       grossMargin: z.string(),
       netProfitAfterTax: z.string(),
-      ebitdao: z.string(),
+      ebitda: z.string(),
       numberOfDays: z.number(),
       operatingExpenses: z.string().transform(removeNonNumeric),
       cashRatio: cashRatioSchema,

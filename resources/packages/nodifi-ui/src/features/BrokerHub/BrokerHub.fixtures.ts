@@ -2848,8 +2848,8 @@ export const BrokerHubOutput = [
           name: 'LVR - Practice Goodwill',
           data: {
             facility: {
-              label: 'EBITDAO or Recurring Revenue',
-              summary: 'EBITDAO - Up to 2.5 - 3 times OR\n50% of Gross Fee Income\nLVR up to 70% of above valuation',
+              label: 'EBITDA or Recurring Revenue',
+              summary: 'EBITDA - Up to 2.5 - 3 times OR\n50% of Gross Fee Income\nLVR up to 70% of above valuation',
             },
           },
         },
@@ -11838,7 +11838,7 @@ export const BrokerHubOutput = [
             facility: {
               label: 'EBITDA or Recurring Revenue',
               summary:
-                'EBITDAO - Up to 2 - 3 times OR\n50% of Annual Gross Fee Income\nLVR up to 60% of above valuation',
+                'EBITDA - Up to 2 - 3 times OR\n50% of Annual Gross Fee Income\nLVR up to 60% of above valuation',
             },
           },
         },
@@ -21204,8 +21204,8 @@ export const BrokerHubOutput = [
           name: 'LVR - Practice Goodwill',
           data: {
             facility: {
-              label: 'EBITDAO or Recurring Revenue',
-              summary: 'EBITDAO - Up to 2.5 - 3 times OR\n50% of Gross Fee Income\nLVR up to 70% of above valuation',
+              label: 'EBITDA or Recurring Revenue',
+              summary: 'EBITDA - Up to 2.5 - 3 times OR\n50% of Gross Fee Income\nLVR up to 70% of above valuation',
             },
           },
         },

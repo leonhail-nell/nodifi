@@ -34,9 +34,9 @@ class FinancialAnalysis extends Model
         return $this->belongsTo(Calculator::class);
     }
 
-    public function hasProfitabilityChartEbitdao(): bool
+    public function hasProfitabilityChartEbitda(): bool
     {
-        return $this->profitability_charts?->contains(ProfitabilityChart::Ebitdao) ?: false;
+        return $this->profitability_charts?->contains(ProfitabilityChart::Ebitda) ?: false;
     }
 
     public function hasProfitabilityChartReturnOnTotalEquity(): bool
@@ -94,9 +94,9 @@ class FinancialAnalysis extends Model
         return $this->funding_and_servicing_charts?->contains(FundingAndServicingChart::DebtToEquity) ?: false;
     }
 
-    public function hasFundingAndServicingChartDebtToEbitdao(): bool
+    public function hasFundingAndServicingChartDebtToEbitda(): bool
     {
-        return $this->funding_and_servicing_charts?->contains(FundingAndServicingChart::DebtToEbitdao) ?: false;
+        return $this->funding_and_servicing_charts?->contains(FundingAndServicingChart::DebtToEbitda) ?: false;
     }
 
     public function hasFundingAndServicingChartInterestCover(): bool

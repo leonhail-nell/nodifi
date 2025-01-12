@@ -29,7 +29,7 @@ describe(CalculateIndicativeValuation::class, function () {
             'periods' => [
                 [
                     'year' => '2021',
-                    'ebitdaoMultiplier' => '5.0',
+                    'ebitdaMultiplier' => '5.0',
                 ],
             ],
         ])->assertUnauthorized();
@@ -48,7 +48,7 @@ describe(CalculateIndicativeValuation::class, function () {
             'periods' => [
                 [
                     'year' => '2021',
-                    'ebitdaoMultiplier' => '5.0',
+                    'ebitdaMultiplier' => '5.0',
                 ],
             ],
         ])->assertNotFound();
@@ -66,7 +66,7 @@ describe(CalculateIndicativeValuation::class, function () {
             'periods' => [
                 [
                     'year' => '2021',
-                    'ebitdaoMultiplier' => '5.0',
+                    'ebitdaMultiplier' => '5.0',
                 ],
             ],
         ])
@@ -89,7 +89,7 @@ describe(CalculateIndicativeValuation::class, function () {
             'periods' => [
                 [
                     'year' => '2021',
-                    'ebitdaoMultiplier' => '5',
+                    'ebitdaMultiplier' => '5',
                 ],
             ],
         ])
@@ -97,7 +97,7 @@ describe(CalculateIndicativeValuation::class, function () {
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructure(BusinessValueData::class)
                 ->and($response->json('data'))
-                ->{0}->indicativeValuation->value->toEqual(3_507_720)
+                ->{0}->indicativeValuation->value->toEqual(4_257_720)
             );
     });
 
@@ -138,7 +138,7 @@ describe(CalculateIndicativeValuation::class, function () {
             'periods' => [
                 [
                     'year' => '2300',
-                    'ebitdaoMultiplier' => '5',
+                    'ebitdaMultiplier' => '5',
                 ],
             ],
         ])
@@ -146,7 +146,7 @@ describe(CalculateIndicativeValuation::class, function () {
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructure(BusinessValueData::class)
                 ->and($response->json('data'))
-                ->{0}->indicativeValuation->value->toEqual(3_507_720)
+                ->{0}->indicativeValuation->value->toEqual(4_257_720)
             );
     });
 });

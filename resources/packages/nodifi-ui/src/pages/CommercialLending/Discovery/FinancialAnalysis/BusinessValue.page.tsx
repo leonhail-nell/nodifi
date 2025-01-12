@@ -50,11 +50,11 @@ export const BusinessValueTable = ({
         })) || [],
       rows: [
         {
-          label: 'EBITDAO',
+          label: 'EBITDA',
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period.ebitdao.value,
+              value: period.ebitda.value,
             })) || [],
         },
       ],
@@ -91,7 +91,7 @@ export const BusinessValueTable = ({
 
           <StyledTableRow>
             <TableCell>
-              <Typography>EBITDAO Multiplier</Typography>
+              <Typography>EBITDA Multiplier</Typography>
             </TableCell>
 
             {fields.map((field, index) => (
@@ -99,12 +99,12 @@ export const BusinessValueTable = ({
                 <MaskedNumberField
                   disabled={isLoading}
                   key={field.id}
-                  id={`ebitdaoMultiplier-${index}`}
+                  id={`ebitdaMultiplier-${index}`}
                   control={control}
-                  name={`indicativeValuation.${index}.ebitdaoMultiplier`}
+                  name={`indicativeValuation.${index}.ebitdaMultiplier`}
                   thousandSeparator={false}
                   decimalScale={2}
-                  value={field.ebitdaoMultiplier}
+                  value={field.ebitdaMultiplier}
                   maxValue={1000}
                 />
               </TableCell>
@@ -125,7 +125,7 @@ export const BusinessValueTable = ({
 
           <StyledTableRow>
             <TableCell>
-              <Typography>Indicative Valuation - Ave. EBITDAO</Typography>
+              <Typography>Indicative Valuation - Ave. EBITDA</Typography>
             </TableCell>
 
             {fields.map((field, index) => {
@@ -133,7 +133,7 @@ export const BusinessValueTable = ({
 
               return lastColumn ? (
                 <TableCell key={field.id} align={'right'}>
-                  <Typography>{formatCurrency(field.indicativeValuationAverageEbitdao, 0)}</Typography>
+                  <Typography>{formatCurrency(field.indicativeValuationAverageEbitda, 0)}</Typography>
                 </TableCell>
               ) : (
                 <TableCell key={field.id} align={'right'}></TableCell>
@@ -193,10 +193,10 @@ export const BusinessValue = () => {
   useEffect(() => {
     const subscription = watch((value, { name, type }) => {
       if (
-        (name === 'indicativeValuation.0.ebitdaoMultiplier' ||
-          name === 'indicativeValuation.1.ebitdaoMultiplier' ||
-          name === 'indicativeValuation.2.ebitdaoMultiplier' ||
-          name === 'indicativeValuation.3.ebitdaoMultiplier') &&
+        (name === 'indicativeValuation.0.ebitdaMultiplier' ||
+          name === 'indicativeValuation.1.ebitdaMultiplier' ||
+          name === 'indicativeValuation.2.ebitdaMultiplier' ||
+          name === 'indicativeValuation.3.ebitdaMultiplier') &&
         type === 'change'
       ) {
         debounceMutation(
@@ -205,7 +205,7 @@ export const BusinessValue = () => {
             calculator,
             data: value.indicativeValuation?.map((period) => ({
               year: period?.year || '',
-              ebitdaoMultiplier: period?.ebitdaoMultiplier || '0',
+              ebitdaMultiplier: period?.ebitdaMultiplier || '0',
             })),
           },
           {
@@ -214,9 +214,9 @@ export const BusinessValue = () => {
                 'indicativeValuation',
                 response.data.map((period) => ({
                   year: period.year,
-                  ebitdaoMultiplier: String(period.ebitdaoMultiplier),
+                  ebitdaMultiplier: String(period.ebitdaMultiplier),
                   indicativeValuation: period.indicativeValuation.value,
-                  indicativeValuationAverageEbitdao: response.indicativeValuationAveEbitdao.value,
+                  indicativeValuationAverageEbitda: response.indicativeValuationAveEbitda.value,
                 }))
               );
 

@@ -149,11 +149,11 @@ export const ProfitToCashFlowComparisonTable = ({
             })) || [],
         },
         {
-          label: 'Difference Between EBITDAO & Profit',
+          label: 'Difference Between EBITDA & Profit',
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period?.differenceBetweenEbitdaoAndProfit?.value || '',
+              value: period?.differenceBetweenEbitdaAndProfit?.value || '',
             })) || [],
         },
       ],

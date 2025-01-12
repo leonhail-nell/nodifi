@@ -16,7 +16,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 class BusinessValueData extends Data
 {
-    public readonly Money $indicativeValuationAveEbitdao;
+    public readonly Money $indicativeValuationAveEbitda;
 
     /**
      * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecards\Data\BusinessValuation>  $data
@@ -26,7 +26,7 @@ class BusinessValueData extends Data
         #[DataCollectionOf(BusinessValuationData::class)]
         public DataCollection $data,
     ) {
-        $this->indicativeValuationAveEbitdao = $data->toCollection()
+        $this->indicativeValuationAveEbitda = $data->toCollection()
             ->pluck('indicativeValuation')
             ->reduce(function (Money $carry, Money $valuation): Money {
                 return $carry->add($valuation);
@@ -48,7 +48,7 @@ class BusinessValueData extends Data
                     ->map(fn (Period $period) => new BusinessValuationData(
                         period: $period,
                         year: $period->year,
-                        ebitdaoMultiplier: (float) data_get($analysis->earnings_multiple?->firstWhere('year', $period->year), 'ebitdao_multiplier') ?: 1
+                        ebitdaMultiplier: (float) data_get($analysis->earnings_multiple?->firstWhere('year', $period->year), 'ebitda_multiplier') ?: 1
                     ))
                     ->reverse()
                     ->values()

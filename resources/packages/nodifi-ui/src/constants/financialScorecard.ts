@@ -10,7 +10,7 @@ export const NumberOfPeriodsOptions = ['1', '2', '3', '4'] as const;
 export const defaultFinancialScorecardItem: FinancialScorecardFormSchemaType['periods'][0] = {
   grossMargin: '',
   netProfitAfterTax: '',
-  ebitdao: '',
+  ebitda: '',
   numberOfDays: 0,
   operatingExpenses: '',
   year: format(Date.now(), 'yyyy'),
@@ -75,7 +75,7 @@ export const defaultFinancialScorecardItem: FinancialScorecardFormSchemaType['pe
     dataType: CalculatorsFinancialScorecardsEnumsDataType.Interim,
     grossMargin: '',
     netProfitAfterTax: '',
-    ebitdao: '',
+    ebitda: '',
     numberOfDays: 0,
     operatingExpenses: '',
     numberOfMonths: '12',
