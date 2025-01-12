@@ -23,19 +23,6 @@ export const ApplicationLayout = (): ReactElement => {
     return <PageLoader isLoading />;
   }
 
-  if (isRoute && roleTreeData?.structures.length === 0) {
-    return (
-      <Stack width={'100%'} height={'100%'} direction={'row'} justifyContent={'center'} alignContent={'center'}>
-        <Stack alignContent={'center'} justifyContent={'center'} width={350}>
-          <PrimaryEntityRequiredPrompt
-            description={'Please add a primary entity prior to viewing the application.'}
-            linkTo={`./${applicationPath(applicationData)}/enquiry/primary-entity/create`}
-          />
-        </Stack>
-      </Stack>
-    );
-  }
-
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
@@ -55,7 +42,18 @@ export const ApplicationLayout = (): ReactElement => {
         <ApplicationTabs />
       </Stack>
 
-      <Outlet />
+      {isRoute && roleTreeData?.structures.length === 0 ? (
+        <Stack width={'100%'} height={'100%'} direction={'row'} justifyContent={'center'} alignContent={'center'}>
+          <Stack alignContent={'center'} justifyContent={'center'} width={350}>
+            <PrimaryEntityRequiredPrompt
+              description={'Please add a primary entity prior to viewing the application.'}
+              linkTo={`./${applicationPath(applicationData)}/enquiry/primary-entity/create`}
+            />
+          </Stack>
+        </Stack>
+      ) : (
+        <Outlet />
+      )}
     </PageContainer>
   );
 };

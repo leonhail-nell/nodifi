@@ -106,10 +106,18 @@ describe('Business application details', () => {
 
         cy.getByData('parts-table').should('exist').should('have.length', 2);
         cy.getByData('parts-table').eq(0).contains('h4', 'Beneficial Owners').should('exist');
-        cy.getByData('parts-table').eq(0).find('tbody').find('tr').should('have.length', business.get.company.businessChildren.beneficialOwners.length);
+        cy.getByData('parts-table')
+          .eq(0)
+          .find('tbody')
+          .find('tr')
+          .should('have.length', business.get.company.businessChildren.beneficialOwners.length);
 
         cy.getByData('parts-table').eq(1).contains('h4', 'Directors').should('exist');
-        cy.getByData('parts-table').eq(1).find('tbody').find('tr').should('have.length', business.get.company.businessChildren.directors.length);
+        cy.getByData('parts-table')
+          .eq(1)
+          .find('tbody')
+          .find('tr')
+          .should('have.length', business.get.company.businessChildren.directors.length);
       });
 
     cy.worker([
@@ -149,7 +157,11 @@ describe('Business application details', () => {
 
         cy.getByData('parts-table').should('exist').should('have.length', 1);
         cy.getByData('parts-table').eq(0).contains('h4', 'Trustees').should('exist');
-        cy.getByData('parts-table').eq(0).find('tbody').find('tr').should('have.length', business.get.trustee.businessChildren.trustees.length);
+        cy.getByData('parts-table')
+          .eq(0)
+          .find('tbody')
+          .find('tr')
+          .should('have.length', business.get.trustee.businessChildren.trustees.length);
       });
 
     cy.worker([
@@ -172,5 +184,36 @@ describe('Business application details', () => {
     cy.contains('Generate Document').should('not.exist');
     cy.contains('Your application file folders are still being set up.').should('exist');
   });
-});
 
+  it('still shows tab navigation when there is no primary borrower', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          applicationType: NodifiEnumValuesApplicationType.CommercialLending,
+          applicantType: NodifiEnumApplicantType.Business,
+          isCommercial: true,
+          loan: {
+            ...application.get.loan,
+            loanType: NodifiEnumValuesLoanType.Unknown,
+          },
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
+        return HttpResponse.json({
+          hasConsolidatedGroup: false,
+          consolidatedGroupName: '',
+          financialScorecardId: '',
+          structures: [],
+        });
+      }),
+    ]);
+
+    cy.get('span').contains('Entities').should('exist');
+    cy.get('span').contains('Feasibility').should('exist');
+    cy.get('a').contains('Credit Papers').should('exist');
+    cy.get('span').contains('Documents').should('exist');
+
+    cy.contains('h2', 'No Primary Entity Set').should('exist');
+  });
+});
