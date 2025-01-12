@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Enums\Crm;
 use App\Enums\ReferralType;
 use App\Enums\YesNo;
-use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Calculation;
@@ -24,14 +23,12 @@ use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
@@ -694,135 +691,6 @@ it('will reset the flow status if status changed', function (): void {
     ]);
 
     expect($application->refresh()->flowStatuses->first()->completed)->toBe(0);
-});
-
-it('will populate the actual field if status changed to submitted', function () {
-    $application = Application::factory()
-        ->withFlowStatuses()
-        ->targetLender()
-        ->create();
-    $application->loan()->save(
-        Loan::factory()->make([
-            'quoted_monthly_payments' => 1234,
-            'quoted_payment_terms' => 'In Arrears',
-            'quoted_naf' => 1234,
-            'quoted_balloon' => 1234,
-            'quoted_base_rate' => 3.34,
-            'quoted_customer_rate' => 1.67,
-            'quoted_broker_commission_inc_gst' => 1234,
-            'quoted_bank_fees' => 123,
-            'quoted_account_fee' => 1234,
-            'quoted_ppsr_fee' => 12,
-            'requested_term_months' => 60,
-            'requested_broker_fee' => 2133,
-            'requested_writing_rate' => 2.50,
-            'requested_payment_frequency' => 'Monthly',
-            'requested_required_loan_amount' => 34223,
-            'selected_lender_quote_algorithm_slug' => 'nod-asset-angle',
-            'actual_monthly_payments' => null,
-            'actual_payment_terms' => null,
-            'actual_total_amount_financed' => null,
-            'actual_balloon' => null,
-            'actual_base_rate' => null,
-            'actual_customer_rate' => null,
-            'actual_broker_commission_inc_gst' => null,
-            'actual_bank_fees' => null,
-            'actual_account_fee' => null,
-            'actual_ppsr_fee' => null,
-            'actual_term_months' => null,
-            'actual_broker_fee' => null,
-            'actual_writing_rate' => null,
-            'actual_payment_frequency' => null,
-            'actual_required_loan_amount' => null,
-            'actual_lender_quote_algorithm_slug' => null,
-        ])
-    );
-
-    $application->update([
-        'status' => ApplicationStatus::submitted(),
-    ]);
-
-    tap($application->refresh()->loan, function (Loan $loan) {
-        $this->assertEquals(1234, $loan->actual_monthly_payments);
-        $this->assertSame('In Arrears', $loan->actual_payment_terms);
-        $this->assertEquals(36491.0, $loan->actual_total_amount_financed);
-        $this->assertEquals(1234, $loan->actual_balloon);
-        $this->assertEquals(3.34, $loan->actual_base_rate);
-        $this->assertEquals(1.67, $loan->actual_customer_rate);
-        $this->assertEquals(1234, $loan->actual_broker_commission_inc_gst);
-        $this->assertEquals(123, $loan->actual_bank_fees);
-        $this->assertEquals(1234, $loan->actual_account_fee);
-        $this->assertEquals(12, $loan->actual_ppsr_fee);
-        $this->assertEquals(60, $loan->actual_term_months);
-        $this->assertEquals(2133, $loan->actual_broker_fee);
-        $this->assertEquals(2.50, $loan->actual_writing_rate);
-        $this->assertEquals('Monthly', $loan->actual_payment_frequency);
-        $this->assertEquals(34223, $loan->actual_required_loan_amount);
-        $this->assertEquals('nod-asset-angle', $loan->actual_lender_quote_algorithm_slug);
-    });
-});
-
-it('will not populate the actual field if status when application status is not changed', function () {
-    Bus::fake();
-
-    $application = Application::factory()
-        ->withFlowStatuses()
-        ->withLoan()
-        ->targetLender()
-        ->create();
-
-    $application->update([
-        'target' => ApplicationTarget::assister(),
-    ]);
-
-    Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
-});
-
-it('will not populate the actual field if status when target is assister', function () {
-    Bus::fake();
-
-    $application = Application::factory()
-        ->withFlowStatuses()
-        ->withLoan()
-        ->targetAssister()
-        ->create();
-
-    $application->update([
-        'status' => ApplicationStatus::submitted(),
-    ]);
-
-    Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
-});
-
-it('will not populate the actual field if status when status is not submitted', function () {
-    Bus::fake();
-
-    $application = Application::factory()
-        ->withFlowStatuses()
-        ->withLoan()
-        ->targetLender()
-        ->create();
-
-    $application->update([
-        'status' => ApplicationStatus::approved(),
-    ]);
-
-    Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
-});
-
-it('will not populate the actual field if status when it is not associated with loan', function () {
-    Bus::fake();
-
-    $application = Application::factory()
-        ->withFlowStatuses()
-        ->targetLender()
-        ->create();
-
-    $application->update([
-        'status' => ApplicationStatus::submitted(),
-    ]);
-
-    Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
 });
 
 it('will get related people parent parts', function (): void {

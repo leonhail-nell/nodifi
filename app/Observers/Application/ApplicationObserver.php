@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Observers\Application;
 
 use App\Box\Jobs\CreateFoldersForApplication;
-use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
@@ -32,14 +31,6 @@ class ApplicationObserver
         if ($application->isDirty() && $application->shouldUpdateNodifiCrm()) {
             SyncApplicationToNodifiCrm::dispatch($application);
             SyncTRODataToNodifiCrm::dispatch($application);
-        }
-
-        if ($application->isDirty('status') &&
-            $application->target?->isLender() &&
-            $application->status?->isSubmitted() &&
-            $application->loan?->exists()
-        ) {
-            PopulateActualFromQuotedFields::dispatch($application->loan);
         }
     }
 
