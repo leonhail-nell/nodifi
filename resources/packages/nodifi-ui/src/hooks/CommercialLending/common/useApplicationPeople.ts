@@ -1,5 +1,5 @@
 import { useHttpClientContext } from '@/providers';
-import { QueryKeys } from '@/utils/queryKeys';
+import { QueryKeys } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
 export const useApplicationPeople = (application?: string) => {
