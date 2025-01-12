@@ -7,20 +7,11 @@ namespace App\ApplicationForms\Feasibility\Controllers;
 use App\ApplicationForms\Feasibility\Data\PersonCalculatorData;
 use App\ApplicationForms\Feasibility\Requests\GetPeopleCalculatorRequest;
 use App\Calculators\Enums\CalculatorType;
-use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class GetPeopleCalculatorController extends Controller
 {
-    #[Operation('Get Feasibility')]
-    #[Tag(ApiGroup::ApplicationFormsFeasibility->value)]
-    #[Request(GetPeopleCalculatorRequest::class)]
-    #[Response(PersonCalculatorData::class, isCollection: true, isPaginated: true)]
     public function __invoke(GetPeopleCalculatorRequest $request, Application $application)
     {
         return PersonCalculatorData::collection(

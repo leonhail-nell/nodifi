@@ -6,7 +6,6 @@ namespace App\Data\Groups;
 
 use App\Data\Data;
 use App\Models\Application\Group;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use Illuminate\Support\Facades\Storage;
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -14,8 +13,6 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 #[TypeScript]
 class GroupData extends Data
 {
-    use ResolvesOpenApiSchema;
-
     public function __construct(
         public readonly string $id,
         public readonly string $name,

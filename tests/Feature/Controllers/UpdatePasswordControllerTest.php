@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers;
 
-use App\Enums\ApiGroup;
 use App\User;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Fortify\Http\Controllers\PasswordController;
@@ -12,8 +11,7 @@ use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
 
-uses(TenantedTestCase::class)
-    ->group(ApiGroup::AccountSettings->value);
+uses(TenantedTestCase::class);
 
 beforeEach(function () {
     $this->user = User::factory()->create([

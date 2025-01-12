@@ -8,17 +8,13 @@ use App\Data\KindData;
 use App\Data\MoneyData;
 use App\Models\Application\Business;
 use App\Nodifi\Support\SumOfExpenses;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class BusinessData extends Data implements HasOpenApiSchema
+class BusinessData extends Data
 {
-    use ResolvesOpenApiSchema;
-
     public function __construct(
         public string $id,
         public ?KindData $kind,

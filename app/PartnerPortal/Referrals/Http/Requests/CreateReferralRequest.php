@@ -8,18 +8,14 @@ use App\Enums\ReferralType;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\MobilePhone;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
-class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
+class CreateReferralRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         $isForBusiness = $this->boolean('isForBusiness');

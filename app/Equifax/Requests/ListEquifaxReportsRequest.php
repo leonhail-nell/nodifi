@@ -7,16 +7,13 @@ namespace App\Equifax\Requests;
 use App\Equifax\Enums\ReportType;
 use App\Http\Requests\Concerns\Paginatable;
 use App\Http\Requests\Contracts\HasPagination;
-use App\OpenApi\Concerns\ResolvesOpenApiParameters;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class ListEquifaxReportsRequest extends FormRequest implements HasOpenApiSchema, HasPagination
+class ListEquifaxReportsRequest extends FormRequest implements HasPagination
 {
     use Paginatable;
-    use ResolvesOpenApiParameters;
 
     public function rules(): array
     {

@@ -6,13 +6,9 @@ namespace App\PartnerPortal\Referrals\Http\Controllers;
 
 use App\Actions\Referral\CreateReferral;
 use App\Data\Referral\ReferralData as Referral;
-use App\Enums\ApiGroup;
 use App\Enums\ReferralType;
 use App\Http\Controllers\Controller;
 use App\Models\Application\ReferralHub;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Response as OpenApiResponse;
-use App\OpenApi\Attributes\Tag;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
 use Illuminate\Validation\ValidationException;
@@ -20,9 +16,6 @@ use RuntimeException;
 
 class CreateReferralController extends Controller
 {
-    #[Operation('Create Partner Portal Referral')]
-    #[Tag(ApiGroup::PartnerPortalReferrals->value)]
-    #[OpenApiResponse(ReferralData::class)]
     public function __invoke(
         CreateReferralRequest $request,
         CreateReferral $createReferral,

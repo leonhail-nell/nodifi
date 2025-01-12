@@ -8,15 +8,11 @@ use App\ApplicationForms\Expenses\Data\LivingExpense;
 use App\Enums\LivingExpenseType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 
-class UpdateLivingExpenseRequest extends FormRequest implements HasOpenApiSchema
+class UpdateLivingExpenseRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

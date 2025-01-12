@@ -7,15 +7,12 @@ namespace App\ReferralHubs\Http\Requests;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Http\Requests\Concerns\Paginatable;
 use App\Http\Requests\Contracts\HasPagination;
-use App\OpenApi\Concerns\ResolvesOpenApiParameters;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class GetReferralHubsRequest extends FormRequest implements HasOpenApiSchema, HasPagination
+class GetReferralHubsRequest extends FormRequest implements HasPagination
 {
     use Paginatable;
-    use ResolvesOpenApiParameters;
 
     public function rules(): array
     {

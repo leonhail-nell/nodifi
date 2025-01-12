@@ -5,15 +5,11 @@ declare(strict_types=1);
 namespace App\ApplicationForms\RoleTree\Requests;
 
 use App\Models\Application\Part;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class GetPeopleRequest extends FormRequest implements HasOpenApiSchema
+class GetPeopleRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

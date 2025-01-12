@@ -10,23 +10,14 @@ use App\Data\FileDownloadData;
 use App\Documents\Jobs\SendBidDocumentToSign;
 use App\Enablement\Actions\ValidateBidDocument;
 use App\Enablement\Http\Requests\Bid\UpdateBidDetailsRequest;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\BidLender;
 use App\Nodifi\Services\GenerateBidPdfService;
-use App\OpenApi\Attributes;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class SendBidController
 {
-    #[Attributes\Operation(
-        name: 'Send Bid document',
-        description: 'Generate and send bid document to sign'
-    )]
-    #[Attributes\Tag(ApiGroup::Enablement->value)]
-    #[Attributes\Response(FileDownloadData::class, Response::HTTP_CREATED)]
     public function __invoke(Application $application, UpdateBidDetailsRequest $request, ValidateBidDocument $validateBidDocument)
     {
         GenerateBidPdfService::$routeName = 'bid';

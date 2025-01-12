@@ -7,8 +7,6 @@ namespace App\Data\Quotes;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Money\Money;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Illuminate\Support\Arr;
@@ -17,10 +15,8 @@ use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class ResultData extends Data implements HasOpenApiSchema
+class ResultData extends Data
 {
-    use ResolvesOpenApiSchema;
-
     public function __construct(
         public string $lenderSlug,
         public string $lenderQuoteAlgorithmSlug,

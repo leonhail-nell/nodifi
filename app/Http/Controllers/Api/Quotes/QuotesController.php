@@ -11,10 +11,7 @@ use App\Actions\Quotes\GenerateQuotePDF;
 use App\Actions\Quotes\ListQuotes;
 use App\Actions\Quotes\RunQuote;
 use App\Actions\Users\GetAccessibleUsers;
-use App\Data\Quotes\QuoteSettingData;
 use App\Data\Quotes\QuoteSettingDetailedData;
-use App\Data\Quotes\ResultData;
-use App\Enums\ApiGroup;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
@@ -34,20 +31,11 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
-use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
 class QuotesController extends Controller
 {
-    #[Operation('Read Quotes')]
-    #[Tag(ApiGroup::Quotes->value)]
-    #[Request(ListQuotesRequest::class)]
-    #[Response(QuoteSettingData::class, isPaginated: true)]
     public function index(ListQuotesRequest $request, ListQuotes $listQuotes)
     {
         $this->authorize('viewAny', QuoteSetting::class);
@@ -55,12 +43,6 @@ class QuotesController extends Controller
         return $listQuotes($request, $request->integer('template'));
     }
 
-    #[Operation('Run Quote')]
-    #[Tag(ApiGroup::Quotes->value)]
-    #[Request(RunQuoteRequest::class)]
-    #[Response([
-        'results' => [ResultData::class],
-    ])]
     public function run(RunQuoteRequest $request, RunQuote $runQuote)
     {
         return [
@@ -69,18 +51,11 @@ class QuotesController extends Controller
         ];
     }
 
-    #[Operation('Create Quote')]
-    #[Tag(ApiGroup::Quotes->value)]
-    #[Request(RunQuoteRequest::class)]
-    #[Response(QuoteSettingData::class, status: HttpResponse::HTTP_CREATED)]
     public function store(RunQuoteRequest $request, CreateQuoteSetting $createQuoteSetting)
     {
         return $createQuoteSetting($request);
     }
 
-    #[Operation('Read Quote')]
-    #[Tag(ApiGroup::Quotes->value)]
-    #[Response(QuoteSettingDetailedData::class)]
     public function show(QuoteSetting $quoteSetting, QuoteController $proxy)
     {
         $this->authorize('view', $quoteSetting);
@@ -92,10 +67,6 @@ class QuotesController extends Controller
         return QuoteSettingDetailedData::fromQuoteSetting($quoteSetting);
     }
 
-    #[Operation('Update Quote')]
-    #[Tag(ApiGroup::Quotes->value)]
-    #[Request(EditQuoteRequest::class)]
-    #[Response(QuoteSettingDetailedData::class)]
     public function edit(QuoteSetting $quoteSetting, EditQuoteRequest $request, EditQuote $editQuote, QuoteController $proxy)
     {
         $this->authorize('update', $quoteSetting);
@@ -148,11 +119,6 @@ class QuotesController extends Controller
         return QuoteSettingDetailedData::fromQuoteSetting($newQuoteSetting);
     }
 
-    #[Operation('Generate PDF')]
-    #[Tag(ApiGroup::Quotes->value)]
-    #[Response([
-        'file-url' => 'https://nodifi.cloud/path/to/pdf',
-    ])]
     public function generatePDF(QuoteSetting $quoteSetting, GenerateQuotePDF $generateQuotePDF, GenerateQuotePDFRequest $request, GetAccessibleUsers $getAccessibleUsers)
     {
         $this->authorize('view', $quoteSetting);
@@ -160,9 +126,6 @@ class QuotesController extends Controller
         return $generateQuotePDF($quoteSetting->id, $request->input('lenders'));
     }
 
-    #[Operation('Delete Quote')]
-    #[Tag(ApiGroup::Quotes->value)]
-    #[Response(description: 'Returns an empty 200 response on success.')]
     public function destroy(QuoteSetting $quoteSetting, DeleteQuote $deleteQuote)
     {
         $this->authorize('delete', $quoteSetting);

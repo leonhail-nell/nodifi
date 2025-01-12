@@ -6,15 +6,11 @@ namespace App\Enablement\Http\Requests;
 
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
-class SaveStageAndStatusRequest extends FormRequest implements HasOpenApiSchema
+class SaveStageAndStatusRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

@@ -7,15 +7,11 @@ namespace App\ApplicationForms\Expenses\Requests;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Expense;
 use App\Nodifi\Enum\Values\Frequency;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateAccommodationExpenseRequest extends FormRequest implements HasOpenApiSchema
+class UpdateAccommodationExpenseRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

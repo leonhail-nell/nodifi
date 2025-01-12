@@ -6,19 +6,11 @@ namespace App\Enablement\Http\Controllers\Bid;
 
 use App\ApplicationForms\Data\Models\UpdateBidData;
 use App\Enablement\Http\Requests\Bid\UpdateBidDetailsRequest;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
-use App\OpenApi\Attributes;
 use Gate;
-use Illuminate\Http\Response;
 
 class UpdateBidDetailsController
 {
-    #[Attributes\Operation(
-        name: 'Update Bid Details',
-    )]
-    #[Attributes\Tag(ApiGroup::Enablement->value)]
-    #[Attributes\Response(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, UpdateBidDetailsRequest $request)
     {
         Gate::allowIf(

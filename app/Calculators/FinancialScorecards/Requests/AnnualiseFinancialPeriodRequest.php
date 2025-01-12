@@ -5,16 +5,12 @@ declare(strict_types=1);
 namespace App\Calculators\FinancialScorecards\Requests;
 
 use App\Calculators\FinancialScorecards\Enums\DataType;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
-class AnnualiseFinancialPeriodRequest extends FormRequest implements HasOpenApiSchema
+class AnnualiseFinancialPeriodRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function authorize(): bool
     {
         return true;

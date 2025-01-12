@@ -92,9 +92,7 @@ RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_
       composer install --no-progress --prefer-dist --optimize-autoloader --no-cache; \
     else \
       composer install --no-dev --no-progress --prefer-dist --optimize-autoloader --no-cache; \
-    fi && \
-    php artisan openapi:generate && mv storage/app/docs/openapi.json public/openapi/openapi.json && \
-    php artisan openapi:generate client && mv storage/app/docs/openapi.json public/openapi/client/openapi.json
+    fi
 
 COPY --chown=www-data:www-data --from=node_build /app/public/assets/css /var/www/html/public/assets/css
 COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-ui/build /var/www/html/nodifi-ui/build

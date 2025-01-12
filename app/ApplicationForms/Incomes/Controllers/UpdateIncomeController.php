@@ -12,24 +12,14 @@ use App\ApplicationForms\Incomes\Actions\SaveIncomeEmployerDetails;
 use App\ApplicationForms\Incomes\Actions\SaveIncomeOverview;
 use App\ApplicationForms\Incomes\Actions\SaveIncomeRentalDetails;
 use App\ApplicationForms\Incomes\Actions\SaveIncomeSplit;
-use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormData;
 use App\ApplicationForms\Incomes\Requests\SaveIncomeRequest;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 use Illuminate\Support\Facades\Pipeline;
 
 class UpdateIncomeController
 {
-    #[Operation('Update Income')]
-    #[Tag(ApiGroup::ApplicationFormsIncomes->value)]
-    #[Request(SaveIncomeRequest::class)]
-    #[Response(IncomeFormData::class)]
     public function __invoke(
         SaveIncomeRequest $request,
         Application $application,

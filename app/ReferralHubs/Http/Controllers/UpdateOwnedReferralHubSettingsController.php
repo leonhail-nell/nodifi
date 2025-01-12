@@ -4,15 +4,10 @@ declare(strict_types=1);
 
 namespace App\ReferralHubs\Http\Controllers;
 
-use App\Enums\ApiGroup;
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Http\Controllers\Controller;
 use App\Nodifi\Money\Money;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 use App\ReferralHubs\Actions\UpdateReferralFee;
 use App\ReferralHubs\Actions\UpdateReferralHub;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
@@ -26,10 +21,6 @@ use Illuminate\Support\Collection;
 
 class UpdateOwnedReferralHubSettingsController extends Controller
 {
-    #[Operation('Update Owned Referral Hub Settings')]
-    #[Tag(ApiGroup::ReferralHubs->value)]
-    #[Request(UpdateReferralSettingsRequest::class)]
-    #[Response(ReferralHubData::class)]
     public function __invoke(
         UpdateReferralSettingsRequest $request,
         UpdateReferralFee $updateReferralFee,

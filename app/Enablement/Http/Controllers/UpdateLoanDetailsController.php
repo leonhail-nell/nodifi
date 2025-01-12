@@ -9,7 +9,6 @@ use App\Enablement\Data\Responses\FundingInsuranceData;
 use App\Enablement\Data\Responses\LoanDetailsData;
 use App\Enablement\Data\Responses\PayoutData;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
-use App\Enums\ApiGroup;
 use App\Enums\LoanTerm;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -18,16 +17,9 @@ use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
-use App\OpenApi\Attributes;
 
 class UpdateLoanDetailsController
 {
-    #[Attributes\Operation(
-        name: 'Update Loan Details',
-        description: 'Update specific loan details.'
-    )]
-    #[Attributes\Tag(ApiGroup::Enablement->value)]
-    #[Attributes\Response(LoanDetailsData::class)]
     public function __invoke(
         UpdateLoanDetailsRequest $request,
         Application $application,

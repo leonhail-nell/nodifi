@@ -6,16 +6,12 @@ namespace App\Calculators\YearToDateWages\Requests;
 
 use App\Calculators\YearToDateWages\Enums\Frequency;
 use App\Calculators\YearToDateWages\Enums\Type;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rules\Enum;
 
-class YTDWageCalculatorRequest extends FormRequest implements HasOpenApiSchema
+class YTDWageCalculatorRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function authorize(): bool
     {
         return true;

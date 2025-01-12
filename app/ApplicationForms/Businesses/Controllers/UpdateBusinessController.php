@@ -11,21 +11,12 @@ use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateBusinessData;
 use App\ApplicationForms\Data\Responses\BusinessData;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds\Business as KindsBusiness;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class UpdateBusinessController
 {
-    #[Operation('Update Business')]
-    #[Tag(ApiGroup::ApplicationFormsBusinesses->value)]
-    #[Request(UpdateBusinessRequest::class)]
-    #[Response(BusinessData::class)]
     public function __invoke(
         UpdateBusinessRequest $request,
         Application $application,

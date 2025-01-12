@@ -10,22 +10,12 @@ use App\ApplicationForms\AssetsAndLiabilities\Data\Responses\LiabilityFormData;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
 use App\ApplicationForms\Data\Models\UpdateExpenseData;
 use App\ApplicationForms\Data\Models\UpdateLiabilityData;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response as OpenApiResponse;
-use App\OpenApi\Attributes\Tag;
-use Illuminate\Http\Response;
 
 class CreateLiabilityController
 {
     use GetsAssignedParties;
 
-    #[Operation('Create Liability')]
-    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
-    #[Request(SaveLiabilityRequest::class)]
-    #[OpenApiResponse(LiabilityFormData::class, status: Response::HTTP_CREATED)]
     public function __invoke(
         SaveLiabilityRequest $request,
         Application $application,

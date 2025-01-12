@@ -7,17 +7,13 @@ namespace App\AccountSettings\Integrations\Data\Responses;
 use App\AccountSettings\Integrations\Contracts\AdaptsCredentials;
 use App\Data\Data;
 use App\Models\Application\ConnectorType;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\User;
 use Illuminate\Support\Str;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-final class IntegrationData extends Data implements HasOpenApiSchema
+final class IntegrationData extends Data
 {
-    use ResolvesOpenApiSchema;
-
     public function __construct(
         public string $id,
         public string $name,

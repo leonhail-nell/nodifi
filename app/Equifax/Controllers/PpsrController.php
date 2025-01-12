@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Equifax\Controllers;
 
-use App\Enums\ApiGroup;
 use App\Equifax\Data\EquifaxReportData;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\SearchMethod;
@@ -17,17 +16,9 @@ use App\Equifax\SaloonRequests\PpsrSerialNumberRequest;
 use App\Http\Controllers\Controller;
 use App\Jobs\SubmitPpsr;
 use App\Models\Application\EquifaxReport;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class PpsrController extends Controller
 {
-    #[Operation('Submit Ppsr')]
-    #[Tag(ApiGroup::Equifax->value)]
-    #[Request(PpsrFormRequest::class)]
-    #[Response(EquifaxReportData::class)]
     public function __invoke(
         PpsrFormRequest $request,
     ) {

@@ -21,13 +21,6 @@ echo "# Running central migrations and seeder #"
 php artisan migrate
 php artisan hems:populate-tables
 
-echo "# Preparing OpenAPI #"
-
-php artisan openapi:generate
-mv storage/app/docs/openapi.json public/openapi/openapi.json
-php artisan openapi:generate client
-mv storage/app/docs/openapi.json public/openapi/client/openapi.json
-
 # Check to see if a tenant already exists or not. This will prevent multiple tenants from being created in
 # the same database and seeded multiple times.
 num_tenants=`echo "$(php artisan tenant:list | wc -l)-1" | bc`

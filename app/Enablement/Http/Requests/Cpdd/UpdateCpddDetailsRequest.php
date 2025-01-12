@@ -5,15 +5,11 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Requests\Cpdd;
 
 use App\Enums\ReferralHubs\ReferralHubFeeType;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateCpddDetailsRequest extends FormRequest implements HasOpenApiSchema
+class UpdateCpddDetailsRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

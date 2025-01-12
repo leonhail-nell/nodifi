@@ -10,16 +10,12 @@ use App\Enums\YesNo;
 use App\Models\Application\Expense;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class ExpenseData extends Data implements HasOpenApiSchema
+class ExpenseData extends Data
 {
-    use ResolvesOpenApiSchema;
-
     public function __construct(
         public string $id,
         public ?KindData $kind,

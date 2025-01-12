@@ -4,25 +4,13 @@ declare(strict_types=1);
 
 namespace App\Leads\Http\Controllers\Api;
 
-use App\Enums\ClientApi\Scope;
 use App\Http\Controllers\Controller;
 use App\Leads\Actions\CreateLead;
 use App\Leads\Data\LeadResponse;
 use App\Leads\Http\Requests\Api\Embr\CreateLeadRequest;
-use App\OpenApi\Attributes\Authentication;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
-use Illuminate\Http as Http;
 
 class CreateEmbrLeadController extends Controller
 {
-    #[Operation('Create EMBR LeadData Record')]
-    #[Tag('Leads')]
-    #[Authentication(scopes: [Scope::SubmitLeads->value])]
-    #[Request(CreateLeadRequest::class)]
-    #[Response(schema: LeadResponse::class, status: Http\Response::HTTP_CREATED)]
     public function __invoke(CreateLeadRequest $leadRequest, CreateLead $action)
     {
         return LeadResponse::from(

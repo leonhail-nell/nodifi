@@ -7,16 +7,12 @@ namespace App\ApplicationForms\Enquiry\Requests;
 use App\ApplicationForms\Rules\Ruleset;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class CreatePrimaryBorrowerRequest extends FormRequest implements HasOpenApiSchema
+class CreatePrimaryBorrowerRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

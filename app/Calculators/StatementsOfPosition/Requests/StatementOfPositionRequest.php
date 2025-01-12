@@ -4,14 +4,10 @@ declare(strict_types=1);
 
 namespace App\Calculators\StatementsOfPosition\Requests;
 
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StatementOfPositionRequest extends FormRequest implements HasOpenApiSchema
+class StatementOfPositionRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function authorize(): bool
     {
         return true;

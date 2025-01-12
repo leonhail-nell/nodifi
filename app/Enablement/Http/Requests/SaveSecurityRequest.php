@@ -12,17 +12,13 @@ use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\State;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use App\Rules\AustralianPhone;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class SaveSecurityRequest extends FormRequest implements HasOpenApiSchema
+class SaveSecurityRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

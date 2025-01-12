@@ -12,23 +12,14 @@ use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveInvestmentProper
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateAssetData;
 use App\ApplicationForms\Data\Models\UpdateIncomeData;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class UpdateInvestmentPropertyController
 {
     use GetsAssignedParties;
 
-    #[Operation('Update Investment Property')]
-    #[Tag(ApiGroup::ApplicationFormsAssetsAndLiabilities->value)]
-    #[Request(SaveInvestmentPropertyRequest::class)]
-    #[Response(InvestmentPropertyFormData::class)]
     public function __invoke(
         SaveInvestmentPropertyRequest $request,
         Application $application,

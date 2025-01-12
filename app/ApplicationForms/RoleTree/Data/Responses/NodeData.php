@@ -6,13 +6,9 @@ namespace App\ApplicationForms\RoleTree\Data\Responses;
 
 use App\Data\Data;
 use App\Data\KindData;
-use App\Data\PartMetaData;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
-use App\OpenApi\Builders\PropertiesBuilder;
-use App\OpenApi\OpenApi;
-use App\OpenApi\Values\Schema;
 use RuntimeException;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
@@ -48,18 +44,6 @@ class NodeData extends Data
             entity: $entity,
             children: NodeData::collection($part->child->childParts),
             meta: MetaData::fromPart($part),
-        );
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(
-            class_basename(static::class),
-            function (PropertiesBuilder $builder) {
-                $builder->body('id')->example('890435376814149632');
-                $builder->body('kind')->schema(KindData::class);
-                $builder->body('meta')->schema(PartMetaData::class)->optional();
-            }
         );
     }
 }

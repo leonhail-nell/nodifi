@@ -16,18 +16,14 @@ use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\State;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\Abn;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
-class SaveIncomeRequest extends FormRequest implements HasOpenApiSchema
+class SaveIncomeRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function asTraveller(Income $income): IncomeFormTraveller
     {
         return new IncomeFormTraveller(

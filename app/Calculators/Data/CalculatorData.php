@@ -8,8 +8,6 @@ use App\Calculators\Enums\AggregationMethod;
 use App\Calculators\Enums\CalculatorType;
 use App\Data\Data;
 use App\Models as Models;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
@@ -17,10 +15,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
 
 #[TypeScript]
-class CalculatorData extends Data implements HasOpenApiSchema
+class CalculatorData extends Data
 {
-    use ResolvesOpenApiSchema;
-
     public function __construct(
         public string $id,
         public CalculatorType $type,

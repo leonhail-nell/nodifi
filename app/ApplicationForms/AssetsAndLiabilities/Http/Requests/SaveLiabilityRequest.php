@@ -6,15 +6,11 @@ namespace App\ApplicationForms\AssetsAndLiabilities\Http\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
 use App\Nodifi\Enum\Kinds;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
-class SaveLiabilityRequest extends FormRequest implements HasOpenApiSchema
+class SaveLiabilityRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

@@ -6,20 +6,12 @@ namespace App\Enablement\Http\Controllers\Bid;
 
 use App\ApplicationForms\Data\Models\UpdateBidLenderData;
 use App\Enablement\Http\Requests\Bid\UpdateSecondaryLenderRequest;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\BidLender;
-use App\OpenApi\Attributes;
 use Gate;
-use Illuminate\Http\Response;
 
 class UpdateSecondaryLenderController
 {
-    #[Attributes\Operation(
-        name: 'Update Bid secondary lender',
-    )]
-    #[Attributes\Tag(ApiGroup::Enablement->value)]
-    #[Attributes\Response(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, UpdateSecondaryLenderRequest $request)
     {
         Gate::allowIf(

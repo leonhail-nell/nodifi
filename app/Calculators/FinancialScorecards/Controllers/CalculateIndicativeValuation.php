@@ -10,15 +10,10 @@ use App\Calculators\FinancialScorecards\Data\Period;
 use App\Calculators\FinancialScorecards\Requests\IndicativeValuationRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
-use App\OpenApi\Attributes;
 use Illuminate\Http\Response;
 
 class CalculateIndicativeValuation
 {
-    #[Attributes\Operation('Calculate business indicative valuation')]
-    #[Attributes\Tag('Calculators')]
-    #[Attributes\Request(IndicativeValuationRequest::class)]
-    #[Attributes\Response(BusinessValuationData::class, isCollection: true)]
     public function __invoke(
         IndicativeValuationRequest $request,
         Application $application,

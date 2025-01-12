@@ -8,18 +8,14 @@ use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\PaymentTerm;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Brick\Math\BigDecimal;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
-class CalculateStructuredPaymentsRequest extends FormRequest implements HasOpenApiSchema
+class CalculateStructuredPaymentsRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function authorize(): bool
     {
         return true;

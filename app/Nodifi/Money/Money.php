@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Money;
 
-use App\Data\MoneyData;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Contracts\AnnualisedFrequency;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Concerns\DecoratesMoney;
 use App\Nodifi\Support\NormalisePaymentFrequency;
-use App\OpenApi\Contracts\HasOpenApiSchema;
-use App\OpenApi\Values\Schema;
 use Brick\Math\BigDecimal;
 use Brick\Math\BigNumber;
 use Brick\Math\RoundingMode;
@@ -26,7 +23,7 @@ use RuntimeException;
  *
  * @method static \App\Nodifi\Money\Money make(\App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null $amount, \Brick\Math\RoundingMode $roundingMode = RoundingMode::HALF_EVEN)
  */
-class Money extends AbstractMoney implements HasOpenApiSchema
+class Money extends AbstractMoney
 {
     use DecoratesMoney;
     use Makeable;
@@ -55,11 +52,6 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         RoundingMode $roundingMode = RoundingMode::HALF_EVEN,
     ): ?self {
         return filled($amount) ? self::make($amount, $roundingMode) : null;
-    }
-
-    public static function openApiSchema(): Schema
-    {
-        return MoneyData::openApiSchema();
     }
 
     public function add(Money ...$addends): Money

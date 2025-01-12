@@ -6,20 +6,11 @@ namespace App\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\RoleTree\Data\Responses\PersonEntityData;
 use App\ApplicationForms\RoleTree\Requests\GetPeopleRequest;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class GetPeopleController
 {
-    #[Operation('Get Attachable People')]
-    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
-    #[Request(GetPeopleRequest::class)]
-    #[Response(PersonEntityData::class)]
     public function __invoke(
         GetPeopleRequest $request,
         Application $application,

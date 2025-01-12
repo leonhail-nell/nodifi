@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\AccountSettings\Integrations\Controllers;
 
-use App\Enums\ApiGroup;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\Lender;
@@ -12,8 +11,7 @@ use App\Models\Application\LenderQuoteAlgorithm;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class)
-    ->group(ApiGroup::AccountSettings->value);
+uses(TenantedTestCase::class);
 
 use function Pest\Laravel\getJson;
 

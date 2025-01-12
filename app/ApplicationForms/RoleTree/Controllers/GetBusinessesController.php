@@ -6,20 +6,11 @@ namespace App\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\RoleTree\Data\Responses\BusinessEntityData;
 use App\ApplicationForms\RoleTree\Requests\GetBusinessesRequest;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class GetBusinessesController
 {
-    #[Operation('Get Attachable Businesses')]
-    #[Tag(ApiGroup::ApplicationFormsRoleTree->value)]
-    #[Request(GetBusinessesRequest::class)]
-    #[Response(BusinessEntityData::class)]
     public function __invoke(
         GetBusinessesRequest $request,
         Application $application,

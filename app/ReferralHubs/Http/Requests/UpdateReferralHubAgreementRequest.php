@@ -6,15 +6,11 @@ namespace App\ReferralHubs\Http\Requests;
 
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
-use App\OpenApi\Concerns\ResolvesOpenApiParameters;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateReferralHubAgreementRequest extends FormRequest implements HasOpenApiSchema
+class UpdateReferralHubAgreementRequest extends FormRequest
 {
-    use ResolvesOpenApiParameters;
-
     public function rules()
     {
         return [

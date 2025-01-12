@@ -10,17 +10,14 @@ use App\Http\Requests\Contracts\HasApplicationFilters;
 use App\Http\Requests\Contracts\HasPagination;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\OpenApi\Concerns\ResolvesOpenApiParameters;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\UserAccessible;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class ListReferralsRequest extends FormRequest implements HasApplicationFilters, HasOpenApiSchema, HasPagination
+class ListReferralsRequest extends FormRequest implements HasApplicationFilters, HasPagination
 {
     use FiltersApplications;
     use Paginatable;
-    use ResolvesOpenApiParameters;
 
     public function rules(): array
     {

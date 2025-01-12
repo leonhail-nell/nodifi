@@ -9,31 +9,12 @@ use App\Enums\Kind;
 use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\Person;
-use App\OpenApi\Builders\PropertiesBuilder;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
-use App\OpenApi\OpenApi;
-use App\OpenApi\Values\Schema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
+class StoreCalculatorRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
-            $builder->resolve(static::class);
-
-            $builder->body('input')->example(json_encode([
-                'some' => 'data',
-                'for' => 'persistence',
-            ]));
-        });
-    }
-
     public function authorize(): bool
     {
         return true;

@@ -4,15 +4,11 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Spatie\LaravelData\Data as LaravelData;
 use Spatie\LaravelData\Optional;
 
-abstract class Data extends LaravelData implements HasOpenApiSchema
+abstract class Data extends LaravelData
 {
-    use ResolvesOpenApiSchema;
-
     public static function tryFrom(mixed $value): ?static
     {
         return is_null($value) ? null : static::from($value);

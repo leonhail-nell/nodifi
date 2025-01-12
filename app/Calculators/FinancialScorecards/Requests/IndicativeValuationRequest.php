@@ -4,15 +4,11 @@ declare(strict_types=1);
 
 namespace App\Calculators\FinancialScorecards\Requests;
 
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
-class IndicativeValuationRequest extends FormRequest implements HasOpenApiSchema
+class IndicativeValuationRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function authorize(): bool
     {
         return true;

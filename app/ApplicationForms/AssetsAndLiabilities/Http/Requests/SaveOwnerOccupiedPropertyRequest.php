@@ -5,14 +5,10 @@ declare(strict_types=1);
 namespace App\ApplicationForms\AssetsAndLiabilities\Http\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 
-class SaveOwnerOccupiedPropertyRequest extends FormRequest implements HasOpenApiSchema
+class SaveOwnerOccupiedPropertyRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

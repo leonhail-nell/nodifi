@@ -7,16 +7,12 @@ namespace App\ApplicationForms\References\Requests;
 use App\ApplicationForms\Rules\Ruleset;
 use App\Nodifi\Enum\Kinds\Reference;
 use App\Nodifi\Enum\Values\Relationship;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\RequiredIf;
 
-class UpdateReferenceRequest extends FormRequest implements HasOpenApiSchema
+class UpdateReferenceRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

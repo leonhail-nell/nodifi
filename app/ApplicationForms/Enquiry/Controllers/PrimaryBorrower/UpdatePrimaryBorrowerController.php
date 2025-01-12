@@ -7,21 +7,12 @@ namespace App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower;
 use App\ApplicationForms\Data\Responses\BusinessData;
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryBorrower;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
-use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class UpdatePrimaryBorrowerController extends Controller
 {
-    #[Operation('Update Primary Borrower')]
-    #[Tag(ApiGroup::ApplicationFormsEnquiry->value)]
-    #[Request(UpdatePrimaryBorrowerRequest::class)]
-    #[Response(BusinessData::class)]
     public function __invoke(
         UpdatePrimaryBorrowerRequest $request,
         Application $application,

@@ -13,15 +13,12 @@ use App\ApplicationForms\Data\Models\UpdateLiabilityData;
 use App\ApplicationForms\Rules\Ruleset;
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Kinds;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
-class SaveAssetRequest extends FormRequest implements HasOpenApiSchema
+class SaveAssetRequest extends FormRequest
 {
     use GetsAssignedParties;
-    use ResolvesOpenApiSchema;
 
     public function rules()
     {

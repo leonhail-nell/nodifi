@@ -7,16 +7,12 @@ namespace App\Enablement\Http\Requests\Bid;
 use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\PaymentTerm;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateSecondaryLenderRequest extends FormRequest implements HasOpenApiSchema
+class UpdateSecondaryLenderRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         $isUnsecured = $this->application->loan->isUnsecured();

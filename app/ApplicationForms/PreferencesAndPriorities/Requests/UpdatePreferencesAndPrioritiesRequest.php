@@ -10,16 +10,13 @@ use App\Enums\LoanTerm;
 use App\Enums\Settlement;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
-class UpdatePreferencesAndPrioritiesRequest extends FormRequest implements HasOpenApiSchema
+class UpdatePreferencesAndPrioritiesRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
     use ValidatesApplicationRequests;
 
     public function rules()

@@ -8,16 +8,12 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\LoanType;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class ChangeApplicationTypeRequest extends FormRequest implements HasOpenApiSchema
+class ChangeApplicationTypeRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

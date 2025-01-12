@@ -6,15 +6,11 @@ namespace App\ApplicationForms\Incomes\Requests;
 
 use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\ReportingPeriod;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
-class CreateOrUpdateBusinessIncomeRequest extends FormRequest implements HasOpenApiSchema
+class CreateOrUpdateBusinessIncomeRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules(): array
     {
         return [

@@ -8,21 +8,9 @@ use App\Calculators\WALE\Data\Input;
 use App\Calculators\WALE\Requests\WaleCalculatorRequest;
 use App\Documents\Documents;
 use App\Documents\WeightedAverageLeaseExpiry;
-use App\Enums\ApiGroup;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class DownloadWaleController
 {
-    #[Operation('Download Weighted Average Lease Expiry Calculator')]
-    #[Tag(ApiGroup::Tools->value)]
-    #[Request(WaleCalculatorRequest::class)]
-    #[Response(
-        description: 'A download response containing the PDF.',
-        type: 'application/pdf'
-    )]
     public function __invoke(
         WaleCalculatorRequest $request,
         Documents $documents,

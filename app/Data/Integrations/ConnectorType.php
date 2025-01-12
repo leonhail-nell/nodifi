@@ -7,18 +7,14 @@ namespace App\Data\Integrations;
 use App\Enums\LenderFeature;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\ConnectorType as ConnectorTypeModel;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Support\Str;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
 
 #[TypeScript]
-class ConnectorType extends Data implements HasOpenApiSchema
+class ConnectorType extends Data
 {
-    use ResolvesOpenApiSchema;
-
     public function __construct(
         public string $id,
         public ?string $lenderSlug,

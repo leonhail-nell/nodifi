@@ -7,24 +7,15 @@ namespace App\ApplicationForms\CommercialScenarios\Controllers;
 use App\ApplicationForms\CommercialScenarios\Actions\CalculateDebtServicingRatios;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios\DebtServicingRatioOutput;
 use App\ApplicationForms\CommercialScenarios\Requests\DebtServicingRatioRequest;
-use App\Enums\ApiGroup;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Support\PartTree\PartTree;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 
 class CalculateDebtServicingRatiosController extends Controller
 {
-    #[Operation('Get Debt Servicing Ratio Calculations')]
-    #[Tag(ApiGroup::ApplicationFormsCommercialScenarios->value)]
-    #[Request(DebtServicingRatioRequest::class)]
-    #[Response(DebtServicingRatioOutput::class)]
     public function __invoke(
         CalculateDebtServicingRatios $calculateDebtServicingRatios,
         Application $application,

@@ -14,18 +14,14 @@ use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Enum\Values\Visa;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use App\Rules\AustralianPhone;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rules\Enum;
 
-class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
+class UpdatePersonRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         $now = Date::now()->timestamp;

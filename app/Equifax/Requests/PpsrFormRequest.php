@@ -7,15 +7,11 @@ namespace App\Equifax\Requests;
 use App\Equifax\Enums\CollateralClass;
 use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\SerialNumberType;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class PpsrFormRequest extends FormRequest implements HasOpenApiSchema
+class PpsrFormRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function rules()
     {
         return [

@@ -5,15 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Requests\Api\Quotes;
 
 use App\Http\Requests\Pages\ListApplicationsRequest;
-use App\OpenApi\Concerns\ResolvesOpenApiParameters;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\UserAccessible;
 use Illuminate\Validation\Rule;
 
-class ListQuotesRequest extends ListApplicationsRequest implements HasOpenApiSchema
+class ListQuotesRequest extends ListApplicationsRequest
 {
-    use ResolvesOpenApiParameters;
-
     private UserAccessible $userAccessible;
 
     public function __construct()

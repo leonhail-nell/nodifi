@@ -8,40 +8,13 @@ use App\Leads\Data\LeadData;
 use App\Leads\Enum\Embr\CreditRating;
 use App\Leads\Enum\Embr\EmploymentStatus;
 use App\Models\Application\Group;
-use App\OpenApi\Builders\PropertiesBuilder;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
-use App\OpenApi\OpenApi;
-use App\OpenApi\Values\Schema;
 use App\Rules\MobilePhone;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
+class CreateLeadRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
-    public static function openApiSchema(): Schema
-    {
-        return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
-            $builder->resolve(static::class);
-
-            $builder->body('first_name')->example('Jane');
-            $builder->body('last_name')->example('Smith');
-            $builder->body('mobile')->example('0423 456 789');
-            $builder->body('email')->example('doc.brown@october1985.test');
-            $builder->body('city')->example('Netley');
-            $builder->body('state')->example('South Australia');
-            $builder->body('postcode')->string()->example('5037');
-            $builder->body('vehicle_make')->example('DeLorean')->optional();
-            $builder->body('vehicle_model')->example('DMC-12')->optional();
-            $builder->body('vehicle_type')->example('')->optional();
-            $builder->body('borrow_amount')->example(50000);
-            $builder->body('submission_ip')->example('127.0.0.1');
-        });
-    }
-
     public function rules(): array
     {
         return [

@@ -7,15 +7,11 @@ namespace App\Calculators\FinancialScorecards\Requests;
 use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Calculators\Requests\CalculatorInputRequest;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 
-class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpenApiSchema
+class FinancialScorecardRequest extends CalculatorInputRequest
 {
-    use ResolvesOpenApiSchema;
-
     public function authorize(): bool
     {
         return true;

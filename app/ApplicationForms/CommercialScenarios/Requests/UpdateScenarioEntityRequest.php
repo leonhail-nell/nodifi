@@ -11,8 +11,6 @@ use App\Models\Application\CommercialScenarioEntity;
 use App\Models\Application\CommercialScenarioFacility;
 use App\Models\Application\CommercialScenarioSecurity;
 use App\Nodifi\Money\Money;
-use App\OpenApi\Concerns\ResolvesOpenApiParameters;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\BelongsToApplication;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
@@ -20,10 +18,8 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 use Illuminate\Validation\ValidationException;
 
-class UpdateScenarioEntityRequest extends FormRequest implements HasOpenApiSchema
+class UpdateScenarioEntityRequest extends FormRequest
 {
-    use ResolvesOpenApiParameters;
-
     public function rules()
     {
         return [

@@ -6,16 +6,12 @@ namespace App\ApplicationForms\Enquiry\Requests;
 
 use App\Enums\CommercialLending\ConductRating;
 use App\Models\Application\Lender;
-use App\OpenApi\Concerns\ResolvesOpenApiSchema;
-use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
-class UpdateEnquiryRequest extends FormRequest implements HasOpenApiSchema
+class UpdateEnquiryRequest extends FormRequest
 {
-    use ResolvesOpenApiSchema;
-
     public const OTHER_LENDER_VALUE = 'other';
 
     public function rules()

@@ -7,23 +7,14 @@ namespace App\ApplicationForms\People\Controllers;
 use App\ApplicationForms\People\Actions\CreateOrUpdateAddressDetails;
 use App\ApplicationForms\People\Data\Responses\OccupancyData;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
-use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Response;
-use App\OpenApi\Attributes\Tag;
 use Illuminate\Http\Response as HttpResponse;
 
 class UpdateAddressController extends Controller
 {
-    #[Operation('Update Address')]
-    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
-    #[Request(UpdateAddressRequest::class)]
-    #[Response(OccupancyData::class)]
     public function __invoke(
         UpdateAddressRequest $request,
         Application $application,

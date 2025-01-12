@@ -7,20 +7,13 @@ namespace App\ApplicationForms\People\Controllers;
 use App\ApplicationForms\Actions\SaveOccupancyForPerson;
 use App\ApplicationForms\Data\Models\UpdateOccupancyData;
 use App\ApplicationForms\People\Requests\CopyAddressHistoryRequest;
-use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
-use App\OpenApi\Attributes\Operation;
-use App\OpenApi\Attributes\Request;
-use App\OpenApi\Attributes\Tag;
 use Illuminate\Validation\ValidationException;
 
 class CopyAddressHistoryController
 {
-    #[Operation('Copy Address History')]
-    #[Tag(ApiGroup::ApplicationFormsPeople->value)]
-    #[Request(CopyAddressHistoryRequest::class)]
     public function __invoke(
         SaveOccupancyForPerson $saveOccupancy,
         CopyAddressHistoryRequest $request,
