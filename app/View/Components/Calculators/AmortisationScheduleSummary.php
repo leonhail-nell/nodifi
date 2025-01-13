@@ -31,7 +31,7 @@ class AmortisationScheduleSummary extends Component
                 ? preg_replace('/[^0-9]+/', '', Str::of($externalReference)->after(' ')->toString())
                 : '-',
             'product' => $input->type->toLabel(),
-            'amountFinanced' => $input->totalFinancedAmount->toDollars(),
+            'amountFinanced' => $input->financedAmountExBrokerage->toDollars(),
             'showBalloon' => $input->type !== AmortisationCalculatorType::InsurancePremiumFunding,
             'balloon' => $input->balloonAmount->toDollars(),
             'clientName' => $this->application->name ?? '-',
