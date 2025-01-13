@@ -1,7 +1,7 @@
 import { NavigationSidebar } from '@/components';
 import { useApplication, useNode } from '@/hooks';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
-import { applicationPath } from '@/utils';
+import { resolveApplicationPath } from '@/utils';
 import { Stack } from '@mui/material';
 import { createContext, useContext } from 'react';
 import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
@@ -30,8 +30,8 @@ export const NavigationProvider = () => {
     throw new Error('Applicant Type is required.');
   }
 
-  if (applicationIsSuccess && !pathname.includes(applicationPath(application))) {
-    return <Navigate to={`/v2/applications/${applicationGuid}/${applicationPath(application)}`} replace />;
+  if (applicationIsSuccess && !pathname.includes(resolveApplicationPath(application))) {
+    return <Navigate to={`/v2/applications/${applicationGuid}/${resolveApplicationPath(application)}`} replace />;
   }
 
   return (

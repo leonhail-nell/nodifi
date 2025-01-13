@@ -14,7 +14,7 @@ import {
 } from '@/components';
 import { useApplication, useApplicationDetails } from '@/hooks';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
-import { applicationPath } from '@/utils';
+import { resolveApplicationPath } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -27,21 +27,21 @@ export const ApplicationDetails = () => {
 
   const handlePersonEdit = useCallback(
     (id: string) => {
-      return navigate(`../${applicationPath(applicationData)}/people/${id}`);
+      return navigate(`../${resolveApplicationPath(applicationData)}/people/${id}`);
     },
     [applicationData, navigate]
   );
 
   const handleExpensesEdit = useCallback(() => {
-    return navigate(`../${applicationPath(applicationData)}/expenses`);
+    return navigate(`../${resolveApplicationPath(applicationData)}/expenses`);
   }, [applicationData, navigate]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
-    return navigate(`../${applicationPath(applicationData)}/assets-and-liabilities`);
+    return navigate(`../${resolveApplicationPath(applicationData)}/assets-and-liabilities`);
   }, [applicationData, navigate]);
 
   const handleReferencesEdit = useCallback(() => {
-    return navigate(`../${applicationPath(applicationData)}/references`);
+    return navigate(`../${resolveApplicationPath(applicationData)}/references`);
   }, [applicationData, navigate]);
 
   const sections = useMemo(() => {

@@ -1,8 +1,8 @@
 import { ActionsMenu } from '@/components';
 import { DateFormat } from '@/constants';
-import { useApplication, useCreditPapers, useDeleteCreditPaper } from '@/hooks';
+import { useApplication, useCreditPapers, useDeleteCreditPaper, useIncludesApplicationPath } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { applicationPath } from '@/utils';
+import { resolveApplicationPath } from '@/utils';
 import { DeleteOutlined, DownloadOutlined, EditOutlined, VisibilityOutlined } from '@mui/icons-material';
 import {
   Chip,
@@ -17,7 +17,7 @@ import {
   Typography,
 } from '@mui/material';
 import { format } from 'date-fns';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const CreditPapersTable = () => {
@@ -27,6 +27,7 @@ export const CreditPapersTable = () => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
   const { mutate: deleteCreditPaper } = useDeleteCreditPaper();
+  const includesApplicationPath = useIncludesApplicationPath();
 
   const navigate = useNavigate();
   const notification = useNotifications();
@@ -40,12 +41,16 @@ export const CreditPapersTable = () => {
     isSuccess,
   } = useCreditPapers(page, rowsPerPage, application, { useErrorBoundary: true });
 
+  const basePath = useMemo(() => {
+    return includesApplicationPath ? '.' : `../${resolveApplicationPath(applicationData)}/credit-papers`;
+  }, [applicationData, includesApplicationPath]);
+
   const handleClickRow = (creditPaper: string, isDraft: boolean) => {
     if (isDraft) {
-      return navigate(`../${applicationPath(applicationData)}/credit-papers/${creditPaper}/edit`);
+      return navigate(`${basePath}/${creditPaper}/edit`);
     }
 
-    navigate(`./${creditPaper}`);
+    navigate(`${basePath}/${creditPaper}`);
   };
 
   const handleDeleteCreditPaper = useCallback(
@@ -73,12 +78,12 @@ export const CreditPapersTable = () => {
         {
           icon: VisibilityOutlined,
           title: 'View',
-          onClick: () => navigate(`./${creditPaper}`),
+          onClick: () => navigate(`${basePath}/${creditPaper}`),
         },
         {
           icon: DownloadOutlined,
           title: 'Download',
-          onClick: () => navigate(`./${creditPaper}`),
+          onClick: () => navigate(`${basePath}/${creditPaper}`),
         },
         {
           icon: DeleteOutlined,
@@ -87,7 +92,7 @@ export const CreditPapersTable = () => {
         },
       ];
     },
-    [handleDeleteCreditPaper, navigate]
+    [basePath, handleDeleteCreditPaper, navigate]
   );
 
   const referenceActionsDraft = useCallback(
@@ -96,7 +101,7 @@ export const CreditPapersTable = () => {
         {
           icon: EditOutlined,
           title: 'Edit',
-          onClick: () => navigate(`../${applicationPath(applicationData)}/credit-papers/${creditPaper}/edit`),
+          onClick: () => navigate(`${basePath}/${creditPaper}/edit`),
         },
         {
           icon: DeleteOutlined,
@@ -105,7 +110,7 @@ export const CreditPapersTable = () => {
         },
       ];
     },
-    [handleDeleteCreditPaper, navigate, applicationData]
+    [navigate, basePath, handleDeleteCreditPaper]
   );
 
   return (

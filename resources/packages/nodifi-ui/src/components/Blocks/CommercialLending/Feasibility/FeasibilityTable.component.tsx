@@ -1,9 +1,17 @@
 import { DeleteDialog, FeasibilityIndexFilter, FeasibilityRow, SearchField } from '@/components';
-import { Modal } from '@/constants';
-import { useDeleteCalculator, useModal, usePaginatedBusinessesCalculator, usePaginatedPeopleCalculator } from '@/hooks';
+import { CalculatorTypeSlug, Modal } from '@/constants';
+import {
+  useApplication,
+  useDeleteCalculator,
+  useIncludesApplicationPath,
+  useModal,
+  usePaginatedBusinessesCalculator,
+  usePaginatedPeopleCalculator,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
 import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
-import { FilterList } from '@mui/icons-material';
+import { resolveApplicationPath } from '@/utils/common/resolveApplicationPath';
+import { DeleteOutlined, EditOutlined, FilterList } from '@mui/icons-material';
 import {
   Box,
   Button,
@@ -20,7 +28,7 @@ import {
   Typography,
 } from '@mui/material';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export type FeasibilityFilters = {
   tool?: TypeOfCalculatorsEnumsCalculatorType;
@@ -34,6 +42,9 @@ const FeasibilityTabs = {
 
 export const FeasibilityTable = () => {
   const { application } = useParams();
+  const navigate = useNavigate();
+  const includesApplicationPath = useIncludesApplicationPath();
+  const { data: applicationData } = useApplication(application);
   const [businessPage, setBusinessPage] = useState(1);
   const [businessRowsPerPage, setBusinessRowsPerPage] = useState(25);
   const {
@@ -194,6 +205,34 @@ export const FeasibilityTable = () => {
     [isPeoplePageTab, setPeopleRowsPerPage, setBusinessRowsPerPage]
   );
 
+  const basePath = useMemo(() => {
+    return includesApplicationPath ? './tools' : `../${resolveApplicationPath(applicationData)}/feasibility/tools`;
+  }, [applicationData, includesApplicationPath]);
+
+  const handleClickRow = useCallback(
+    (calculator: App.Calculators.Data.CalculatorData) =>
+      navigate(`${basePath}/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`),
+    [basePath, navigate]
+  );
+
+  const rowActions = useCallback(
+    (calculator: App.Calculators.Data.CalculatorData) => {
+      return [
+        {
+          icon: EditOutlined,
+          title: 'Edit',
+          onClick: () => navigate(`${basePath}/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`),
+        },
+        {
+          icon: DeleteOutlined,
+          title: 'Archive',
+          onClick: () => handleClickDelete?.(calculator.id),
+        },
+      ];
+    },
+    [basePath, handleClickDelete, navigate]
+  );
+
   return (
     <>
       <Tabs onChange={handleChangeTab} value={tabValue} sx={{ borderBottom: 1, borderColor: 'divider' }}>
@@ -235,7 +274,7 @@ export const FeasibilityTable = () => {
           <TableBody>
             {filteredByTool?.length ? (
               filteredByTool.map((entity, index) => (
-                <FeasibilityRow key={index} entity={entity} onClickDelete={handleClickDelete} />
+                <FeasibilityRow key={index} entity={entity} onClickRow={handleClickRow} actions={rowActions} />
               ))
             ) : (
               <TableRow>

@@ -1,7 +1,7 @@
 import { CreditPapersTable, PageContainer, PageContent, PageContentActions } from '@/components';
 import { useApplication, useCreateCreditPaper } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { applicationPath } from '@/utils';
+import { resolveApplicationPath } from '@/utils';
 import { Add } from '@mui/icons-material';
 import { Button } from '@mui/material';
 import { useCallback } from 'react';
@@ -22,7 +22,7 @@ export const CreditPapers = () => {
         },
         {
           onSuccess: (creditPaper) =>
-            navigate(`../${applicationPath(application)}/credit-papers/${creditPaper.id}/edit`),
+            navigate(`../${resolveApplicationPath(application)}/credit-papers/${creditPaper.id}/edit`),
           onError: () =>
             addNotification({
               title: 'Failed to create credit paper',

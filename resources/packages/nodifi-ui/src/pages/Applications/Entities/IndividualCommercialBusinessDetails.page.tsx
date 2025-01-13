@@ -9,7 +9,7 @@ import {
   SectionHeader,
 } from '@/components';
 import { useApplication, useGetIndividualBusinessDetails } from '@/hooks';
-import { applicationPath } from '@/utils';
+import { resolveApplicationPath } from '@/utils';
 import { Stack } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -28,7 +28,7 @@ export const IndividualCommercialBusinessDetails = ({
 
   const handleDetailsEdit = useCallback(() => {
     return navigate(
-      `../../../../${applicationPath(applicationData)}/discovery/role-tree/${structure}/${node.id}/details`
+      `../../../../${resolveApplicationPath(applicationData)}/discovery/role-tree/${structure}/${node.id}/details`
     );
   }, [navigate, applicationData, structure, node.id]);
 

@@ -15,7 +15,9 @@ export const useDeleteCalculator = () => {
     mutationFn: ({ application, calculator }: DeleteCalculatorParams) =>
       client.delete(`applications/${application}/forms/calculators/${calculator}`),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'forms', 'feasibility'],
+      });
     },
   });
 };

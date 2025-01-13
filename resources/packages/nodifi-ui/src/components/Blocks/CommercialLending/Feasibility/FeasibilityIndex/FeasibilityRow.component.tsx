@@ -1,15 +1,17 @@
-import { CalculatorRow, StyledTableRow } from '@/components';
+import { ActionsProps, CalculatorRow, StyledTableRow } from '@/components';
 import { TableCell, Typography } from '@mui/material';
 import { Fragment } from 'react';
 
 export const FeasibilityRow = ({
   entity,
-  onClickDelete,
+  actions,
+  onClickRow,
 }: {
   entity:
     | App.ApplicationForms.Feasibility.Data.BusinessCalculatorData
     | App.ApplicationForms.Feasibility.Data.PersonCalculatorData;
-  onClickDelete?: (calculator: string) => void;
+  onClickRow: (calculator: App.Calculators.Data.CalculatorData) => void;
+  actions: (calculator: App.Calculators.Data.CalculatorData) => ActionsProps[];
 }) => {
   return (
     <Fragment>
@@ -20,7 +22,7 @@ export const FeasibilityRow = ({
       </StyledTableRow>
 
       {entity.calculators.map((calculator) => (
-        <CalculatorRow key={calculator.id} calculator={calculator} onClickDelete={onClickDelete} />
+        <CalculatorRow key={calculator.id} calculator={calculator} onClickRow={onClickRow} actions={actions} />
       ))}
     </Fragment>
   );

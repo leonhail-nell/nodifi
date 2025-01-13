@@ -27,6 +27,7 @@ export * from './useEquifaxProducts';
 export * from './useFeatureAccess';
 export * from './useGetTheme';
 export * from './useGlassesGuide';
+export * from './useIncludesApplicationPath';
 export * from './useIndividualDetails';
 export * from './useIsRoute';
 export * from './useLayoutContext';

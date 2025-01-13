@@ -12,6 +12,7 @@ export * from './discovery';
 export * from './enablement';
 export * from './equifax';
 export * from './expenses';
+export * from './feasibility';
 export * from './financialScorecard';
 export * from './groupLogo';
 export * from './income';

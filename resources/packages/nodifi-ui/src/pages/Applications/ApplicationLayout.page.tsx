@@ -8,7 +8,7 @@ import {
   PrimaryEntityRequiredPrompt,
 } from '@/components';
 import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '@/hooks';
-import { applicationPath } from '@/utils';
+import { resolveApplicationPath } from '@/utils';
 import { Stack } from '@mui/material';
 import { ReactElement } from 'react';
 import { Outlet, useParams } from 'react-router-dom';
@@ -47,7 +47,7 @@ export const ApplicationLayout = (): ReactElement => {
           <Stack alignContent={'center'} justifyContent={'center'} width={350}>
             <PrimaryEntityRequiredPrompt
               description={'Please add a primary entity prior to viewing the application.'}
-              linkTo={`./${applicationPath(applicationData)}/enquiry/primary-entity/create`}
+              linkTo={`./${resolveApplicationPath(applicationData)}/enquiry/primary-entity/create`}
             />
           </Stack>
         </Stack>
