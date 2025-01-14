@@ -70,7 +70,9 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
             Group::factory()
                 ->withReferralAgreementExecutor(['mycrm_id' => '123456'])
                 ->withBrokerDetails()
-                ->create(),
+                ->create([
+                    'email' => 'hub@example.com',
+                ]),
             function (Group $group) {
                 $group->users->first()->defaultGroup()->associate($group);
             },
@@ -78,20 +80,70 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
 
         $referrer = Group::factory()
             ->withBrokerDetails()
-            ->create();
+            ->create([
+                'email' => 'referrer@example.com',
+            ]);
 
         expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer))
             ->currentDate->toBe('01/12/2024')
-            ->brokerEntityName->toBe('Vianca Industrial Group LTD')
-            ->brokerAbn->toBe('15624191082')
-            ->brokerAddress->toBe('Richmond QLD 4000')
-            ->brokerState->toBe('Queensland')
-            ->isBrokerCreditLicenseHolder->toBeFalse()
-            ->brokerCreditRepNumber->toBe('123456')
+            ->referralHubEntityName->toBe('Vianca Industrial Group LTD')
+            ->referralHubAbn->toBe('15624191082')
+            ->referralHubAddress->toBe('Richmond QLD 4000')
+            ->referralHubEmailAddress->toBe('hub@example.com')
+            ->referralHubState->toBe('Queensland')
+            ->isReferralHubCreditLicenseHolder->toBeFalse()
+            ->referralHubCreditRepNumber->toBe('123456')
             ->referrerEntityName->toBe('Vianca Industrial Group LTD')
             ->referrerLegalName->toBe('Vianca Industrial Group LTD')
             ->referrerAbn->toBe('15624191082')
             ->referrerAddress->toBe('Richmond QLD 4000')
+            ->referrerEmail->toBe('referrer@example.com')
+            ->referrerBusiness->toBe('business');
+    });
+
+    it('uses the first agreement executors email address as a fallback', function () {
+        Date::setTestNow('2024-12-01');
+
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+        ]);
+
+        $broker = tap(
+            Group::factory()
+                ->withReferralAgreementExecutor(['mycrm_id' => '123456'])
+                ->withBrokerDetails()
+                ->create([
+                    'email' => 'hub@example.com',
+                ]),
+            function (Group $group) {
+                $group->users->first()->defaultGroup()->associate($group);
+            },
+        );
+
+        $referrer = Group::factory()
+            ->withReferralAgreementExecutor([
+                'email' => 'executor@example.com',
+            ])
+            ->withBrokerDetails()
+            ->create([
+                'email' => null,
+            ]);
+
+        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer))
+            ->currentDate->toBe('01/12/2024')
+            ->referralHubEntityName->toBe('Vianca Industrial Group LTD')
+            ->referralHubAbn->toBe('15624191082')
+            ->referralHubAddress->toBe('Richmond QLD 4000')
+            ->referralHubEmailAddress->toBe('hub@example.com')
+            ->referralHubState->toBe('Queensland')
+            ->isReferralHubCreditLicenseHolder->toBeFalse()
+            ->referralHubCreditRepNumber->toBe('123456')
+            ->referrerEntityName->toBe('Vianca Industrial Group LTD')
+            ->referrerLegalName->toBe('Vianca Industrial Group LTD')
+            ->referrerAbn->toBe('15624191082')
+            ->referrerAddress->toBe('Richmond QLD 4000')
+            ->referrerEmail->toBe('executor@example.com')
             ->referrerBusiness->toBe('business');
     });
 });

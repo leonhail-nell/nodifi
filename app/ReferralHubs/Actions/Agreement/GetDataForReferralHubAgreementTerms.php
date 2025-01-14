@@ -34,19 +34,19 @@ class GetDataForReferralHubAgreementTerms
 
         $data = [
             'currentDate' => Date::now()->format('d/m/Y'),
-            'brokerEntityName' => $broker->name,
-            'brokerAbn' => $broker->abn,
-            'brokerAddress' => $broker->formatAddressLocality(),
-            'brokerEmailAddress' => $broker->email,
-            'brokerState' => $broker->state?->full(),
-            'isBrokerCreditLicenseHolder' => ! $creditLicense->isOrgCreditRepresentative,
-            'brokerCreditRepNumber' => $creditLicense->orgCreditRepresentativeNumber,
+            'referralHubEntityName' => $broker->name,
+            'referralHubAbn' => $broker->abn,
+            'referralHubAddress' => $broker->formatAddressLocality(),
+            'referralHubEmailAddress' => $broker->email,
+            'referralHubState' => $broker->state?->full(),
+            'isReferralHubCreditLicenseHolder' => ! $creditLicense->isOrgCreditRepresentative,
+            'referralHubCreditRepNumber' => $creditLicense->orgCreditRepresentativeNumber,
             'referrerEntityName' => $referrer->name,
             'referrerLegalName' => $referrer->legal_name ?: $referrer->name,
             'referrerAbn' => $referrer->abn,
             'referrerAddress' => $referrer->formatAddressLocality(),
             'referrerEmail' => $referrer->email ?: $referrer->referralAgreementExecutorEmailAddresses()
-                ->pluck('email')
+                ->pluck('address')
                 ->first(),
             'referrerBusiness' => $this->formatReferrersBusiness($referrer->broker_type),
         ];
