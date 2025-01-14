@@ -193,7 +193,7 @@ class Application extends NodifiApplication
     public function amortisationReport(): ?AmortisationReport
     {
         return once(function (): ?AmortisationReport {
-            if ($calculator = $this->calculators->first->isAmortisationCalculator()) {
+            if (($calculator = $this->calculators->first->isAmortisationCalculator())?->input?->term > 0) {
                 return new AmortisationReport($calculator);
             }
 

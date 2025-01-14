@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Enums\Crm;
 use App\Enums\ReferralType;
 use App\Enums\YesNo;
+use App\Lodata\Models as LodataModels;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Calculation;
@@ -1144,6 +1146,28 @@ it('calculates the purchase payout amount', function () {
 
     expect($applicationWithPurchases->purchase_payout_amount->toFloat())->toBe(600.6);
     expect($applicationWithoutPurchases->purchase_payout_amount->toFloat())->toBe(0.0);
+});
+
+it('returns the amortisation report', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->has(Calculator::factory()->amortisation())
+        ->create();
+
+    $application = LodataModels\Application::find($application->id);
+
+    expect($application->amortisationReport())->toBeInstanceOf(AmortisationReport::class);
+});
+
+it('does not return an amortisation report if the term is 0', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->has(Calculator::factory()->amortisation(term: '0'))
+        ->create();
+
+    $application = LodataModels\Application::find($application->id);
+
+    expect($application->amortisationReport())->toBeNull();
 });
 
 /**
