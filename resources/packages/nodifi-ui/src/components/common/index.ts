@@ -11,6 +11,7 @@ export * from './DeleteDialog';
 export * from './ErrorBoundary';
 export * from './ErrorDialog';
 export * from './FileNotAvailable';
+export * from './FormulaDrawer';
 export * from './IconTile';
 export * from './ItemSelector';
 export * from './KeyValue';

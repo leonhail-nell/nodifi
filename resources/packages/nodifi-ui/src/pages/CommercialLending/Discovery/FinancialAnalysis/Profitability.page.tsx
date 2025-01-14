@@ -2,6 +2,7 @@ import {
   AnalysisTableHeader,
   CheckboxField,
   EbitdaChart,
+  FormulaDrawer,
   GrossProfitMarginChart,
   NetProfitMarginChart,
   PageActions,
@@ -9,17 +10,20 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleProps,
   ReturnOnTotalAssetsChart,
   ReturnOnTotalEquityChart,
   RevenueGrowthChart,
   StyledTableRow,
   TextEditorField,
 } from '@/components';
-import { useBusiness, useFinancialAnalysis, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
+import { Modal } from '@/constants';
+import { useBusiness, useFinancialAnalysis, useModal, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
 import { CalculatorsFinancialScorecardsEnumsDataType } from '@/types/enums';
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -115,12 +119,23 @@ export const ProfitabilityTable = ({
 export const Profitability = () => {
   const navigate = useNavigate();
   const { application, node: nodeId } = useParams();
+  const [openFormulas] = useModal(Modal.FormulaDrawer);
   const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { control, watch, handleSubmit } = useFormContext<EditFinancialAnalysisSchemaType>();
   const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
+  const pageActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        label: 'View Formulas',
+        onClick: openFormulas,
+        icon: HelpOutlineOutlinedIcon,
+        variant: 'text',
+      },
+    ];
+  }, [openFormulas]);
   const calculator = useMemo(
     () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
     [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
@@ -157,7 +172,7 @@ export const Profitability = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Profitability'} />
+        <PageTitle title={'Profitability'} actions={pageActions} />
       </PageHeader>
 
       <PageContent>
@@ -254,6 +269,8 @@ export const Profitability = () => {
           </Stack>
         </Stack>
       </PageContent>
+
+      <FormulaDrawer />
 
       <PageActions
         primaryAction={{

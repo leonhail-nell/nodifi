@@ -1,7 +1,16 @@
-import { DebtServicingExerciseTable, FieldWrapper, ServiceRatiosTable, ToggleButtonField } from '@/components';
+import {
+  DebtServicingExerciseTable,
+  FieldWrapper,
+  FormulaDrawer,
+  ServiceRatiosTable,
+  ToggleButtonField,
+} from '@/components';
+import { Modal } from '@/constants';
+import { useModal } from '@/hooks';
 import { EditScenarioSchemaType } from '@/schemas';
 import { EnumsCommercialLendingDebtServicingMethod } from '@/types/enums';
-import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
+import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 
 interface DebtServicingRatiosProps {
@@ -18,13 +27,19 @@ export const DebtServicingRatios = ({
   hasSummarisedFinancials = false,
 }: DebtServicingRatiosProps) => {
   const { control, watch } = useFormContext<EditScenarioSchemaType>();
+  const [openFormulas] = useModal(Modal.FormulaDrawer);
   const debtServicingMethod = watch('debtServicingMethod');
   const selectedScorecards = watch('debtServicingBusinesses');
 
   return (
     <Stack spacing={3}>
       <Stack spacing={1}>
-        <Typography variant="h2">Debt Servicing Ratios</Typography>
+        <Stack direction="row" justifyContent={'space-between'}>
+          <Typography variant="h2">Debt Servicing Ratios</Typography>
+          <Button variant="text" onClick={openFormulas} startIcon={<HelpOutlineOutlinedIcon />}>
+            View Formulas
+          </Button>
+        </Stack>
 
         {hasSummarisedFinancials && (
           <FieldWrapper
@@ -95,6 +110,8 @@ export const DebtServicingRatios = ({
       />
 
       <ServiceRatiosTable label={'Proposed'} serviceRatio={debtRatios?.proposedServicingRatios} />
+
+      <FormulaDrawer />
     </Stack>
   );
 };

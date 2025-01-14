@@ -1,5 +1,17 @@
-import { FinancialScorecardForm, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import { useFinancialScorecardForm } from '@/hooks';
+import {
+  FinancialScorecardForm,
+  FormulaDrawer,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  PageTitleProps,
+} from '@/components';
+import { Modal } from '@/constants';
+import { useFinancialScorecardForm, useModal } from '@/hooks';
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
+import { useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -11,11 +23,23 @@ export const FinancialData = () => {
   const { getValues } = methods;
 
   const aggregationMethod = getValues('aggregationMethod');
+  const [openFormulas] = useModal(Modal.FormulaDrawer);
+
+  const pageActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        label: 'View Formulas',
+        onClick: openFormulas,
+        icon: HelpOutlineOutlinedIcon,
+        variant: 'text',
+      },
+    ];
+  }, [openFormulas]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title="Financial Scorecard" />
+        <PageTitle title="Financial Scorecard" actions={pageActions} />
       </PageHeader>
 
       <PageContent>
@@ -23,6 +47,8 @@ export const FinancialData = () => {
           <FinancialScorecardForm method={aggregationMethod} />
         </FormProvider>
       </PageContent>
+
+      <FormulaDrawer />
 
       <PageActions
         primaryAction={{ text: 'Save', onClick: store }}

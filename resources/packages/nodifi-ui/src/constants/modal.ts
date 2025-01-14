@@ -49,4 +49,5 @@ export const Modal = {
   QuoteUpdateLoanDetailsDrawer: 'quote-update-loan-drawer',
   BugFeedbackDialog: 'bug-feedback-dialog',
   ConfigurePrintApplicationForBusinessApplicantDialog: 'configure-print-application-for-business-applicant-dialog',
+  FormulaDrawer: 'formula-drawer',
 } as const;

@@ -25,6 +25,7 @@ export * from './useDownload';
 export * from './useEmbed';
 export * from './useEquifaxProducts';
 export * from './useFeatureAccess';
+export * from './useFormulas';
 export * from './useGetTheme';
 export * from './useGlassesGuide';
 export * from './useIncludesApplicationPath';

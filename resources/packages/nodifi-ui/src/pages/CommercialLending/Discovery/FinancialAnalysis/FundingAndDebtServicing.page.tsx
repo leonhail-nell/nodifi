@@ -4,19 +4,23 @@ import {
   DebtToAssetsChart,
   DebtToEbitdaChart,
   DebtToEquityChart,
+  FormulaDrawer,
   InterestCoverChart,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleProps,
   StyledTableRow,
   TextEditorField,
 } from '@/components';
-import { useBusiness, useFinancialAnalysis, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
+import { Modal } from '@/constants';
+import { useBusiness, useFinancialAnalysis, useModal, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import {
   Box,
   FormControlLabel,
@@ -114,11 +118,22 @@ export const ExistingServicingRatiosTable = ({
 export const FundingAndDebtServicing = () => {
   const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
+  const [openFormulas] = useModal(Modal.FormulaDrawer);
   const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
   const navigate = useNavigate();
+  const pageActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        label: 'View Formulas',
+        onClick: openFormulas,
+        icon: HelpOutlineOutlinedIcon,
+        variant: 'text',
+      },
+    ];
+  }, [openFormulas]);
   const calculator = useMemo(
     () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
     [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
@@ -157,7 +172,7 @@ export const FundingAndDebtServicing = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Funding and Debt Servicing'} />
+        <PageTitle title={'Funding and Debt Servicing'} actions={pageActions} />
       </PageHeader>
 
       <PageContent>
@@ -223,6 +238,8 @@ export const FundingAndDebtServicing = () => {
           />
         </Stack>
       </PageContent>
+
+      <FormulaDrawer />
 
       <PageActions
         primaryAction={{

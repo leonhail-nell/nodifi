@@ -1,18 +1,22 @@
 import {
   AnalysisTableHeader,
+  FormulaDrawer,
   MaskedNumberField,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleProps,
   StyledTableRow,
   TextEditorField,
 } from '@/components';
+import { Modal } from '@/constants';
 import {
   useBusiness,
   useFinancialAnalysis,
   useIndicativeValuation,
+  useModal,
   useNode,
   useRoleTree,
   useUpdateFinancialAnalysis,
@@ -21,6 +25,7 @@ import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
 import { formatCurrency } from '@/utils';
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
 import debounce from 'lodash/debounce';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
@@ -149,12 +154,23 @@ export const BusinessValueTable = ({
 export const BusinessValue = () => {
   const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
+  const [openFormulas] = useModal(Modal.FormulaDrawer);
   const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
   const navigate = useNavigate();
   const { mutate: updateIndicativeValuation, isLoading } = useIndicativeValuation();
+  const pageActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        label: 'View Formulas',
+        onClick: openFormulas,
+        icon: HelpOutlineOutlinedIcon,
+        variant: 'text',
+      },
+    ];
+  }, [openFormulas]);
   const calculator = useMemo(
     () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
     [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
@@ -238,7 +254,7 @@ export const BusinessValue = () => {
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Business Value'} />
+        <PageTitle title={'Business Value'} actions={pageActions} />
       </PageHeader>
 
       <PageContent>
@@ -260,6 +276,8 @@ export const BusinessValue = () => {
           />
         </Stack>
       </PageContent>
+
+      <FormulaDrawer />
 
       <PageActions
         primaryAction={{
