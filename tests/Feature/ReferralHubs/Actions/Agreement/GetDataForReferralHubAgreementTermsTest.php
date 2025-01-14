@@ -146,4 +146,48 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
             ->referrerEmail->toBe('executor@example.com')
             ->referrerBusiness->toBe('business');
     });
+
+    it('does not validate the credit rep number if the org holds a credit license', function () {
+        Date::setTestNow('2024-12-01');
+
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        ]);
+
+        $broker = tap(
+            Group::factory()
+                ->withReferralAgreementExecutor(['mycrm_id' => '123456'])
+                ->withBrokerDetails()
+                ->create([
+                    'email' => 'hub@example.com',
+                ]),
+            function (Group $group) {
+                $group->users->first()->defaultGroup()->associate($group);
+            },
+        );
+
+        $referrer = Group::factory()
+            ->withReferralAgreementExecutor()
+            ->withBrokerDetails()
+            ->create([
+                'email' => 'referrer@example.com',
+            ]);
+
+        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer))
+            ->currentDate->toBe('01/12/2024')
+            ->referralHubEntityName->toBe('Vianca Industrial Group LTD')
+            ->referralHubAbn->toBe('15624191082')
+            ->referralHubAddress->toBe('Richmond QLD 4000')
+            ->referralHubEmailAddress->toBe('hub@example.com')
+            ->referralHubState->toBe('Queensland')
+            ->isReferralHubCreditLicenseHolder->toBeTrue()
+            ->referralHubCreditRepNumber->toBeEmpty()
+            ->referrerEntityName->toBe('Vianca Industrial Group LTD')
+            ->referrerLegalName->toBe('Vianca Industrial Group LTD')
+            ->referrerAbn->toBe('15624191082')
+            ->referrerAddress->toBe('Richmond QLD 4000')
+            ->referrerEmail->toBe('referrer@example.com')
+            ->referrerBusiness->toBe('business');
+    });
 });

@@ -16,7 +16,7 @@ class Ruleset
             'referralHubEmailAddress' => ['required', 'email'],
             'referralHubState' => ['required'],
             'isReferralHubCreditLicenseHolder' => ['required'],
-            'referralHubCreditRepNumber' => ['required_if:isReferralHubCreditLicenseHolder,true'],
+            'referralHubCreditRepNumber' => ['required_if:isReferralHubCreditLicenseHolder,false'],
             'referrerEntityName' => ['required'],
             'referrerLegalName' => ['required'],
             'referrerAbn' => ['required'],
