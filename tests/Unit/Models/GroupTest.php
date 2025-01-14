@@ -220,3 +220,23 @@ it('identifies if group is manheim', function () {
 
     expect($group->isManheim())->toBeTrue();
 });
+
+it('will return collection of states from associated users', function () {
+    $group = Group::factory()->create([
+        'name' => 'My Hub',
+        'slug' => 'my-hubm',
+        'state' => AuState::NSW,
+    ]);
+
+    User::factory()->hasAttached($group)->create(['state' => AuState::NSW]);
+    User::factory()->hasAttached($group)->create(['state' => AuState::VIC]);
+    User::factory()->hasAttached($group)->create(['state' => AuState::QLD]);
+
+    expect($group->operatingStates())
+        ->toHaveCount(3)
+        ->toMatchArray([
+            AuState::NSW,
+            AuState::VIC,
+            AuState::QLD,
+        ]);
+});

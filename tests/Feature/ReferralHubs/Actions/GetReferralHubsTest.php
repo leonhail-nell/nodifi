@@ -461,4 +461,48 @@ describe(GetReferralHubs::class, function () {
             ->toHaveCount(3)
             ->each(fn ($hub) => $hub->id->not->toBe($coPilot->id));
     });
+
+    it('will filter by multiple user states if operating for a group', function () {
+        User::factory()
+            ->hasAttached($this->user->defaultGroup)
+            ->create([
+                'state' => AuState::QLD,
+                'default_group_id' => $this->user->defaultGroup->id,
+            ]);
+
+        User::factory()
+            ->hasAttached($this->user->defaultGroup)
+            ->create([
+                'state' => AuState::SA,
+                'default_group_id' => $this->user->defaultGroup->id,
+            ]);
+
+        User::factory()
+            ->hasAttached($this->user->defaultGroup)
+            ->create([
+                'state' => AuState::SA,
+                'default_group_id' => $this->user->defaultGroup->id,
+            ]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::SA]]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::VIC]]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::QLD]]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['states' => [AuState::QLD, AuState::VIC]]);
+
+        expect(app(GetReferralHubs::class)->__invoke(
+            user: $this->user,
+            state: null
+        ))->toHaveCount(3);
+    });
 });

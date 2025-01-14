@@ -310,6 +310,20 @@ class Group extends Model implements LodataReadonly
         $query->whereColumn('enterprise_id', '=', 'mycrm_id');
     }
 
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Enums\AuState>
+     */
+    public function operatingStates(): Collection
+    {
+        return $this
+            ->users
+            ->pluck('state')
+            ->map(AuState::tryFrom(...))
+            ->pushWhen(filled($this->state), $this->state)
+            ->filter()
+            ->unique();
+    }
+
     public function formatAddressLocality(): string
     {
         $locality = Str::of(collect([$this->suburb, $this->state?->value, $this->postcode])->join(' '))

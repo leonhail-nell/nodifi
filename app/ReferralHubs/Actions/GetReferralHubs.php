@@ -7,6 +7,7 @@ namespace App\ReferralHubs\Actions;
 use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Exceptions\UserException;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\User;
 use Illuminate\Contracts\Pagination\Paginator;
@@ -29,11 +30,6 @@ class GetReferralHubs
             UserException::hasNoDefaultGroup($user)
         );
 
-        // Scope the referral hubs to the user's state if not provided in the request
-        if (is_null($state)) {
-            $state = $user->state ?: $user->defaultGroup->state;
-        }
-
         return ReferralHub::orderBy('name')
             // By default, only show referral hubs that are open to receiving referrals (unless agreement already exists)
             ->acceptingReferrals($user->defaultGroup)
@@ -44,7 +40,14 @@ class GetReferralHubs
                 fn (Builder $query) => $query->where('only_enterprise_accessible', false)
             )
             ->when($loanType, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanType))
-            ->when($state, fn (Builder $query) => $query->whereJsonContains('states', $state))
+            ->when($state,
+                fn (Builder $query) => $query->whereJsonContains('states', $state),
+                fn (Builder $query) => $query->where(function (Builder $query) use ($user) {
+                    $user->defaultGroup->operatingStates()->each(
+                        fn (AuState $state) => $query->orWhereJsonContains('states', $state)
+                    );
+                })
+            )
             ->when($hasAgreement, fn (Builder $query) => $query->withActiveAgreementForGroup($user->defaultGroup))
             ->when($loanTypes, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanTypes))
             ->when($name, fn (Builder $query) => $query->where('name', 'like', '%'.$name.'%'))
