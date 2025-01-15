@@ -11,7 +11,7 @@
 
         <table class="table table-sm">
             <tr>
-                <th style="width: 6%">Facility</th>
+                <th style="width: 50px">Facility</th>
                 <th style="width: 13%">Product</th>
                 <th style="width: 13%">Lender</th>
                 <th style="width: 14%" class="text-right">Existing Loan</th>
@@ -40,7 +40,7 @@
         <table class="table">
             @foreach($entity->securitiesWithPrettyKeys() as $security)
                 <tr>
-                    <td>{{ $security->key }}</td>
+                    <td style="width: 55px">{{ $security->key }}</td>
                     <td>{{ $security->description }}</td>
                 </tr>
             @endforeach
