@@ -190,12 +190,8 @@ export const CreditPaperWizard = (): ReactElement => {
   }, [application, completeCreditPaper, creditPaperId, navigate, addNotification, handleUpdateCreditPaper]);
 
   const handleBack = useCallback(() => {
-    if (stepper.isFirst) {
-      navigate('../../');
-    }
-
     stepper.goToPrevious();
-  }, [navigate, stepper]);
+  }, [stepper]);
 
   const handleNext = useCallback(() => {
     handleUpdateCreditPaper(() => stepper.goToNext());
@@ -250,13 +246,15 @@ export const CreditPaperWizard = (): ReactElement => {
             onClick: () => handleUpdateCreditPaper(),
           },
         })}
-        tertiaryAction={{
-          text: 'Back',
-          buttonProps: {
-            variant: 'light',
+        {...(!stepper.isFirst && {
+          tertiaryAction: {
+            text: 'Back',
+            buttonProps: {
+              variant: 'light',
+            },
+            onClick: handleBack,
           },
-          onClick: handleBack,
-        }}
+        })}
       />
     </PageContainer>
   );
