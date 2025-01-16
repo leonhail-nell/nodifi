@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Date;
 
 class PrivacyDisclosureObserver
 {
-    public function created(PrivacyDisclosure $privacyDisclosure): void
+    public function creating(PrivacyDisclosure $privacyDisclosure): void
     {
         $privacyDisclosure->status ??= PrivacyDisclosureStatus::Current;
         $privacyDisclosure->expires_at ??= Date::today()->addDays(PrivacyDisclosure::EXPIRATION_DAYS);

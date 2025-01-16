@@ -15,6 +15,8 @@ it('sets privacy disclosure defaults', function () {
 
     $disclosure = PrivacyDisclosure::factory()->create();
 
+    $disclosure->fresh();
+
     $this->assertSame(PrivacyDisclosureStatus::Current, $disclosure->status);
     $this->assertSame('2023-09-07', $disclosure->expires_at->toDateString());
 });
