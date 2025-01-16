@@ -6,6 +6,7 @@ namespace App\Observers\Application;
 
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
+use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
@@ -50,6 +51,13 @@ class ApplicationObserver
             && ! filled($application->settlement_date)
         ) {
             $application->settlement_date = Date::now()->toImmutable();
+        }
+
+        if ($application->isDirty('status')
+            && $application->isClosed()
+            && ! is_null($application->lead)
+        ) {
+            CreateEngagementForApplication::dispatch($application->lead)->afterCommit();
         }
     }
 }
