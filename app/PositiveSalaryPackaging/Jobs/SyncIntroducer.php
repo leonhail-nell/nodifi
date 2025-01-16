@@ -23,7 +23,10 @@ class SyncIntroducer extends PspJob implements ShouldQueue
         throw_unless(filled($ownerId), new RuntimeException('No default owner found in config'));
 
         $accountRecordTypeId = data_get($salesforce->query("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Account'"), 'records.0.Id');
-        throw_unless(filled($accountRecordTypeId), new RuntimeException('No Assister Referrer RecordType found.'));
+        throw_unless(filled($accountRecordTypeId), new RuntimeException('No Assister Referrer Account RecordType found.'));
+
+        $contactRecordTypeId = data_get($salesforce->query("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Contact'"), 'records.0.Id');
+        throw_unless(filled($accountRecordTypeId), new RuntimeException('No Assister Referrer Contact RecordType found.'));
 
         $introducerAccountId = data_get($salesforce->query("SELECT Id FROM Account WHERE AFXID__c = '{$this->introducer->default_group_id}'"), 'records.0.Id');
         $introducerContactId = data_get($salesforce->query("SELECT Id FROM Contact WHERE AFXID__c = '{$this->introducer->id}'"), 'records.0.Id');
@@ -60,6 +63,7 @@ class SyncIntroducer extends PspJob implements ShouldQueue
             'MobilePhone' => $this->introducer->phone,
             'OwnerId' => $ownerId,
             'AFXID__c' => $this->introducer->id,
+            'RecordTypeId' => $contactRecordTypeId,
         ];
 
         Log::info('Syncing Introducer Contact', $contactData);

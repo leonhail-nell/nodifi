@@ -226,6 +226,22 @@ describe(PushLeadToPSP::class, function () {
                 ],
             ]);
 
+            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Contact'")->andReturn([
+                'totalSize' => 1,
+                'done' => true,
+                'records' => [
+                    [
+                        'attributes' => [
+                            'type' => 'Contact',
+                            'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAC',
+                        ],
+                        'Id' => '0059200000B4ZbxAAC',
+                        'Name' => 'Assister - Referrer',
+                        'SobjectType' => 'Conntact',
+                    ],
+                ],
+            ]);
+
             $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE AFXID__c = '12345'")->andReturn([
                 'records' => [
                     'totalSize' => 0,
@@ -259,6 +275,7 @@ describe(PushLeadToPSP::class, function () {
                     'Email' => 'distinguished.introducer@ultimo.finance',
                     'MobilePhone' => '0411111112',
                     'AFXID__c' => '885043203943370752',
+                    'RecordTypeId' => '0059200000B4ZbxAAC',
                 ],
             ])->andReturn([
                 'id' => 'contact123',
@@ -397,6 +414,22 @@ describe(PushLeadToPSP::class, function () {
                 ],
             ]);
 
+            $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE Name = 'Assister - Referrer' AND sObjectType = 'Contact'")->andReturn([
+                'totalSize' => 1,
+                'done' => true,
+                'records' => [
+                    [
+                        'attributes' => [
+                            'type' => 'Contact',
+                            'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAC',
+                        ],
+                        'Id' => '0059200000B4ZbxAAC',
+                        'Name' => 'Assister - Referrer',
+                        'SobjectType' => 'Conntact',
+                    ],
+                ],
+            ]);
+
             $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE AFXID__c = '12345'")->andReturn([
                 'totalSize' => 1,
                 'done' => true,
@@ -453,6 +486,7 @@ describe(PushLeadToPSP::class, function () {
                     'Email' => 'existing.introducer@ultimo.finance',
                     'MobilePhone' => '0411111112',
                     'AFXID__c' => '885043203943370752',
+                    'RecordTypeId' => '0059200000B4ZbxAAC',
                 ],
             ])->andReturn([
                 'id' => 'contact123',
