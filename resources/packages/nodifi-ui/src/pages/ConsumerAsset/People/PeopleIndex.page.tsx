@@ -28,9 +28,9 @@ import { useNotifications } from '@/providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema, idInformationSchema } from '@/schemas';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { RemoveCircleOutline, ShuffleOutlined } from '@mui/icons-material';
+import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
+import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
 import { Box, Button, Stack } from '@mui/material';
-import { grey } from '@mui/material/colors';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -62,7 +62,7 @@ const PeopleActions = ({
         alignItems={'self-start'}
         padding={1}
         border={'solid'}
-        borderColor={grey[300]}
+        borderColor={(theme) => theme.palette.grey[300]}
         borderRadius={1}
         sx={{ borderWidth: 1 }}
       >

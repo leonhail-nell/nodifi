@@ -1,5 +1,6 @@
 import { SMS_MAGIC_MAX_CHARACTERS_PER_SMS } from '@/constants';
-import { Send, SmsFailedOutlined } from '@mui/icons-material';
+import Send from '@mui/icons-material/Send';
+import SmsFailedOutlined from '@mui/icons-material/SmsFailedOutlined';
 import { Button, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 

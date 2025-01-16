@@ -1,6 +1,6 @@
 import { LinkMenuState, TextEditorLinkMenu, useTextEditorFieldContext } from '@/components';
 import { TextEditorActionButtonOptions } from '@/types';
-import { Link } from '@mui/icons-material';
+import Link from '@mui/icons-material/Link';
 import { ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
 

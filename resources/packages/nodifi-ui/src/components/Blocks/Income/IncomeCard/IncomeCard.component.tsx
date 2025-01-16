@@ -1,11 +1,11 @@
-import { SvgIconComponent } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
 import { createElement } from 'react';
 
 type IncomeCardProps = {
   title: string;
   value: string;
-  icon: SvgIconComponent;
+  icon: typeof SvgIcon;
 };
 
 export const IncomeCard = ({ title, value, icon }: IncomeCardProps) => {

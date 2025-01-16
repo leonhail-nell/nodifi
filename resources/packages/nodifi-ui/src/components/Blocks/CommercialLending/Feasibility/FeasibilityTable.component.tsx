@@ -10,8 +10,10 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
-import { resolveApplicationPath } from '@/utils/common/resolveApplicationPath';
-import { DeleteOutlined, EditOutlined, FilterList } from '@mui/icons-material';
+import { resolveApplicationPath } from '@/utils';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import EditOutlined from '@mui/icons-material/EditOutlined';
+import FilterList from '@mui/icons-material/FilterList';
 import {
   Box,
   Button,

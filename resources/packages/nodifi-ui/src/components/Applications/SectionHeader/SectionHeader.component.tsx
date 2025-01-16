@@ -1,4 +1,4 @@
-import { EditOutlined } from '@mui/icons-material';
+import EditOutlined from '@mui/icons-material/EditOutlined';
 import { Box, Divider, IconButton, Stack, StackProps, Typography } from '@mui/material';
 import { memo } from 'react';
 

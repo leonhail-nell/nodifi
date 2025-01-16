@@ -1,4 +1,4 @@
-import { ErrorOutlineOutlined } from '@mui/icons-material';
+import ErrorOutlineOutlined from '@mui/icons-material/ErrorOutlineOutlined';
 import { Stack, Typography } from '@mui/material';
 
 export const FileNotAvailable = () => {

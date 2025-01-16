@@ -1,6 +1,7 @@
 import { AccordionSelectorItem, AccordionSelectorProps, ItemSelector, ItemSelectorProps, Motion } from '@/components';
 import { filterAccordionItems } from '@/utils';
-import { ChevronRight, ExpandMore } from '@mui/icons-material';
+import ChevronRight from '@mui/icons-material/ChevronRight';
+import ExpandMore from '@mui/icons-material/ExpandMore';
 import {
   Box,
   Collapse,

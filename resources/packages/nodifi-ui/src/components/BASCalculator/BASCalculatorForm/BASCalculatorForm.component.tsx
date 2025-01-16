@@ -3,7 +3,8 @@ import { defaultFiscalQuarter, quarterOptions } from '@/constants';
 import { useBASCalculator, useDebounce, useGetCalculatorApplicants } from '@/hooks';
 import { BusinessActivityStatementFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
-import { Add, RemoveCircleOutline } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import {
   Autocomplete,
   Box,

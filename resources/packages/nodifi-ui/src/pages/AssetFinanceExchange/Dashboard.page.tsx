@@ -7,7 +7,7 @@ import {
   ReferralsTable,
 } from '@/components';
 import { useGetReferralHubs } from '@/hooks';
-import { DashboardOutlined } from '@mui/icons-material';
+import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
 import { Stack } from '@mui/material';
 
 export const DashboardIndex = () => {

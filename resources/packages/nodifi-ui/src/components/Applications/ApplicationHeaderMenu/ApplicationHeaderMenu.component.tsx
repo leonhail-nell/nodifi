@@ -7,7 +7,10 @@ import {
   usePrintIndividualApplication,
 } from '@/hooks';
 import { EnablementEnumsComplianceDocumentType, NodifiEnumApplicantType } from '@/types/enums';
-import { BugReportOutlined, DescriptionOutlined, PrintOutlined, SwapHoriz } from '@mui/icons-material';
+import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
+import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+import PrintOutlined from '@mui/icons-material/PrintOutlined';
+import SwapHoriz from '@mui/icons-material/SwapHoriz';
 import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem } from '@mui/material';
 import { MouseEvent, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

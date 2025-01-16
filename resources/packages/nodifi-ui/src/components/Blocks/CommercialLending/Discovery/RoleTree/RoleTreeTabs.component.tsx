@@ -1,6 +1,6 @@
 import { ConsolidatedGroupTab } from '@/constants';
 import { NodifiEnumKindsPart } from '@/types/enums';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { TabList } from '@mui/lab';
 import { Button, Stack, Tab } from '@mui/material';
 import { truncate } from 'lodash';

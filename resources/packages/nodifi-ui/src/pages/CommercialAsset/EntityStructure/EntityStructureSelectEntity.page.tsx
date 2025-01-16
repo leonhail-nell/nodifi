@@ -7,7 +7,8 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { BusinessOutlined, PeopleOutline } from '@mui/icons-material';
+import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
+import PeopleOutline from '@mui/icons-material/PeopleOutline';
 import { Link } from 'react-router-dom';
 
 type EntityStructureSelectEntityProps = {

@@ -14,7 +14,11 @@ import {
   NodifiBrokerBibleEnumsApplicationType,
   NodifiBrokerBibleEnumsLoanType,
 } from '@/types/enums';
-import { Business, CarRental, Note, Person, Work } from '@mui/icons-material';
+import Business from '@mui/icons-material/Business';
+import CarRental from '@mui/icons-material/CarRental';
+import Note from '@mui/icons-material/Note';
+import Person from '@mui/icons-material/Person';
+import Work from '@mui/icons-material/Work';
 import { Box, Stack, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 

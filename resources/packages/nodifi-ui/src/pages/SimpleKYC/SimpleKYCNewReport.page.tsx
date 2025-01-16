@@ -10,8 +10,13 @@ import { LoadingStatus, ReportOptions, SortOrder, TypeOfReportOptions, TypeOfSor
 import { useGenerateSimpleKYC, useGetIndividualSimpleKYC, useSimpleKYCSearch } from '@/hooks';
 import { SimpleKYSearchCData } from '@/pages';
 import { useSimpleKYCContext } from '@/providers';
-import { ArrowDownward, ArrowUpward, ChevronLeft, ChevronRight } from '@mui/icons-material';
-import { TabContext, TabList, TabPanel } from '@mui/lab';
+import ArrowDownward from '@mui/icons-material/ArrowDownward';
+import ArrowUpward from '@mui/icons-material/ArrowUpward';
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
+import ChevronRight from '@mui/icons-material/ChevronRight';
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
 import {
   Box,
   Button,

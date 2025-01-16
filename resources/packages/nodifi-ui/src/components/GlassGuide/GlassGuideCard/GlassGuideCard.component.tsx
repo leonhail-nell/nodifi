@@ -8,7 +8,7 @@ import {
 import { MaskedNumberField } from '@/components/Forms/MaskedNumberField';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { InfoOutlined } from '@mui/icons-material';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { Box, Button, InputAdornment, Stack, Typography } from '@mui/material';
 import { debounce } from 'lodash';
 import { useForm } from 'react-hook-form';

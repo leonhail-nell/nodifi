@@ -1,7 +1,7 @@
 import { FieldWrapper } from '@/components';
 import { LoginFormSchemaType, loginFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Info } from '@mui/icons-material';
+import Info from '@mui/icons-material/Info';
 import { Alert, AlertTitle, Button, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

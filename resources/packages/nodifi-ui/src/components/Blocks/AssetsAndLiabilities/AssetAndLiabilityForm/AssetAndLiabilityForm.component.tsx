@@ -1,7 +1,7 @@
 import { CheckButton, CheckButtonField, FieldWrapper, LayoutGrid } from '@/components';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';

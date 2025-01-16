@@ -8,7 +8,7 @@ import {
   StatusFilterOptions,
   StatusFilterOptionsType,
 } from '@/constants';
-import { FilterList } from '@mui/icons-material';
+import FilterList from '@mui/icons-material/FilterList';
 import { Button, FormControl, MenuItem, Popover, Select, Stack, ToggleButton, Typography } from '@mui/material';
 import { MouseEvent, ReactElement, useCallback, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';

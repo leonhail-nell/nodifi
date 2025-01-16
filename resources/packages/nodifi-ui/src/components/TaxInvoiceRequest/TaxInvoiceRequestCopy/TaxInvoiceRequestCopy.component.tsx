@@ -1,7 +1,7 @@
 import { StyledCard } from '@/components/Cards';
 import { TaxInvoiceRequestInvoiceTo } from '@/features';
 import { useCopy } from '@/hooks';
-import { ContentCopy } from '@mui/icons-material';
+import ContentCopy from '@mui/icons-material/ContentCopy';
 import { Box, Button, List, ListItem, Stack, Typography } from '@mui/material';
 import { useRef } from 'react';
 import { TaxInvoiceRequestCopyProps } from './TaxInvoiceRequestCopy.types';

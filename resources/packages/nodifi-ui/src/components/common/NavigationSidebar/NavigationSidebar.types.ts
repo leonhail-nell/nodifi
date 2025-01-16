@@ -1,7 +1,7 @@
-import { SvgIconComponent } from '@mui/icons-material';
+import SvgIcon from '@mui/material/SvgIcon';
 
 export type ListItemType = {
   route: string;
   title: string;
-  icon?: SvgIconComponent;
+  icon?: typeof SvgIcon;
 };

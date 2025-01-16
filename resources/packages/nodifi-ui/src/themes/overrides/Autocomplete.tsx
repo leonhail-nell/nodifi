@@ -1,4 +1,4 @@
-import { ExpandMore } from '@mui/icons-material';
+import ExpandMore from '@mui/icons-material/ExpandMore';
 import { Autocomplete as MuiAutocomplete, Theme } from '@mui/material';
 import { ComponentPropsWithoutRef } from 'react';
 

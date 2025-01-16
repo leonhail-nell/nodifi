@@ -1,4 +1,4 @@
-import { Check, SvgIconComponent } from '@mui/icons-material';
+import Check from '@mui/icons-material/Check';
 import {
   ListItem,
   ListItemButton,
@@ -9,11 +9,12 @@ import {
   Typography,
   styled,
 } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
 
 export interface NavigationItemProps extends Omit<ListItemProps, 'onClick'> {
   title: string;
   onClick?: ListItemButtonProps['onClick'];
-  icon?: SvgIconComponent;
+  icon?: typeof SvgIcon;
   isActive?: boolean;
   isComplete?: boolean;
 }

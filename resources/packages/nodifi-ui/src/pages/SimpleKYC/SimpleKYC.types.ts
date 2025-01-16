@@ -1,4 +1,4 @@
-import { SvgIconComponent } from '@mui/icons-material';
+import SvgIcon from '@mui/material/SvgIcon';
 
 export interface SimpleKYCStatus {
   name: string;
@@ -30,7 +30,7 @@ export interface SimpleKYCMenuProps {
 }
 
 export interface SimpleKYCMenuItem {
-  icon: SvgIconComponent | null;
+  icon: typeof SvgIcon | null;
   text: string;
   onClick: () => void;
 }

@@ -8,7 +8,7 @@ import {
 
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
-import { DeleteOutlineSharp } from '@mui/icons-material';
+import DeleteOutlineSharp from '@mui/icons-material/DeleteOutlineSharp';
 import {
   Button,
   Table,

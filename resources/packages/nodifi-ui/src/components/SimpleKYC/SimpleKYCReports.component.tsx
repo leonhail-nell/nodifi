@@ -1,10 +1,12 @@
-import { Motion, PageContainer, PageHeader, PageTitle, PageTitleProps, SearchField } from '@/components';
-import { SimpleKYCMenu } from '@/components/SimpleKYC';
+import { Motion, PageContainer, PageHeader, PageTitle, PageTitleProps, SearchField, SimpleKYCMenu } from '@/components';
 import { LoadingStatus, SortOrder, TypeOfSortOrder } from '@/constants';
 import { SimpleKYCQuery, useSimpleKYC } from '@/hooks';
 import { SimpleKYCData, SimpleKYCResponseMeta } from '@/pages/SimpleKYC';
 import { useSimpleKYCContext } from '@/providers';
-import { Add, ArrowDownward, ArrowUpward, Sync } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import ArrowDownward from '@mui/icons-material/ArrowDownward';
+import ArrowUpward from '@mui/icons-material/ArrowUpward';
+import Sync from '@mui/icons-material/Sync';
 import {
   Button,
   Chip,

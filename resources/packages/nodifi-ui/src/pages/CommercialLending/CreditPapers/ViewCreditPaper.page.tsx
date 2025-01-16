@@ -1,6 +1,6 @@
 import { NavigationBack, PageHeader, PageTitle, PageTitleProps, PdfEmbed } from '@/components';
 import { useCreditPaper } from '@/hooks';
-import { DownloadOutlined } from '@mui/icons-material';
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Box } from '@mui/material';
 import { format } from 'date-fns';
 import { useMemo } from 'react';

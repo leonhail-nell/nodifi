@@ -6,7 +6,10 @@ import {
   NodifiBrokerBibleEnumsLoanType,
   NodifiEnumValuesAppLoanType,
 } from '@/types/enums';
-import { CurrencyExchange, DesignServices, Healing, HomeWork } from '@mui/icons-material';
+import CurrencyExchange from '@mui/icons-material/CurrencyExchange';
+import DesignServices from '@mui/icons-material/DesignServices';
+import Healing from '@mui/icons-material/Healing';
+import HomeWork from '@mui/icons-material/HomeWork';
 import { Box, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 

@@ -1,6 +1,6 @@
 import { FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
 import { TopSixLenderSchemaType } from '@/schemas';
-import { WarningAmber } from '@mui/icons-material';
+import WarningAmber from '@mui/icons-material/WarningAmber';
 import { LoadingButton } from '@mui/lab';
 import { Autocomplete, Box, FormHelperText, Stack, TextField, Typography } from '@mui/material';
 import { useMemo } from 'react';

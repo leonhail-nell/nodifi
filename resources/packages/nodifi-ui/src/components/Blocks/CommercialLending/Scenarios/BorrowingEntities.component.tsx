@@ -1,5 +1,5 @@
 import { StyledTableRow } from '@/components';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { LoadingButton, LoadingButtonProps } from '@mui/lab';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 

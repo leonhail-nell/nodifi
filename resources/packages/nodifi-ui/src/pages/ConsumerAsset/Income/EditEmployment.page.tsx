@@ -14,7 +14,7 @@ import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DeleteOutlined } from '@mui/icons-material';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { t } from 'i18next';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

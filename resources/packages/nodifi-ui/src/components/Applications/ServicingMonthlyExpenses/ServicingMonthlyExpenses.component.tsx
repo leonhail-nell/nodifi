@@ -6,7 +6,7 @@ import {
   TableRowCollapse,
 } from '@/components';
 import { useGetServicingDetails } from '@/hooks';
-import { ExpandMoreOutlined } from '@mui/icons-material';
+import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import {
   Box,
   IconButton,

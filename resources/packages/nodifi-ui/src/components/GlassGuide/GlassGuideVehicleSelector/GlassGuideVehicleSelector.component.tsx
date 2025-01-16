@@ -1,4 +1,4 @@
-import { Search } from '@mui/icons-material';
+import Search from '@mui/icons-material/Search';
 import { Box, InputAdornment, List, ListItem, ListItemButton, TextField } from '@mui/material';
 import { useMemo, useState } from 'react';
 

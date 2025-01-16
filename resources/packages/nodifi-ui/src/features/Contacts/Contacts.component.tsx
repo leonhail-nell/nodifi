@@ -10,7 +10,7 @@ import {
 } from '@/components';
 import { LMGStaff } from '@/constants';
 import { KeyOfLMGStaff } from '@/types';
-import { OpenInNew } from '@mui/icons-material';
+import OpenInNew from '@mui/icons-material/OpenInNew';
 import { Box, Typography } from '@mui/material';
 import { ReactElement } from 'react';
 import { Link } from 'react-router-dom';

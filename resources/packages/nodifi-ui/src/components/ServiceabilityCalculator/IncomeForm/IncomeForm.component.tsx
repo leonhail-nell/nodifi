@@ -1,7 +1,7 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
 import { MAX_QUOTABLE_VALUE } from '@/constants';
 import { ServiceabilityCalculatorSchemaType } from '@/schemas';
-import { InfoOutlined } from '@mui/icons-material';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 

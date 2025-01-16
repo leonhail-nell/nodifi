@@ -11,7 +11,8 @@ import { useCreateReferral, useGetGroupReferrers, useGetReferralPartners } from 
 import { useNotifications } from '@/providers';
 import { CreateReferralSchemaType, createReferralSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ForwardToInbox, Send } from '@mui/icons-material';
+import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
+import Send from '@mui/icons-material/Send';
 import { Divider } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

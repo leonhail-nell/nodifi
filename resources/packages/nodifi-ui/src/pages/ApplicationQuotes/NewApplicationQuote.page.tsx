@@ -16,7 +16,8 @@ import {
   NodifiEnumValuesAppLoanType,
   TypeOfEnablementQuotesEnumsApplicationQuoteType,
 } from '@/types/enums';
-import { Calculate, Compare } from '@mui/icons-material';
+import Calculate from '@mui/icons-material/Calculate';
+import Compare from '@mui/icons-material/Compare';
 import { Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

@@ -1,4 +1,4 @@
-import { ChevronRight } from '@mui/icons-material';
+import ChevronRight from '@mui/icons-material/ChevronRight';
 import { AppBar, Button, ButtonProps, Toolbar } from '@mui/material';
 import { memo } from 'react';
 import { PageActionsMobileProps } from './PageActionsMobile.types';

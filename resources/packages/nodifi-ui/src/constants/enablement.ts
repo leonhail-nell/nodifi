@@ -9,17 +9,15 @@ import {
   TypeOfEnablementEnumsIndividualDetailsStatus,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@/types/enums';
-import {
-  BalanceOutlined,
-  CalculateOutlined,
-  DescriptionOutlined,
-  FolderOpenOutlined,
-  LanOutlined,
-  Notes,
-  RequestQuoteOutlined,
-  Wallet,
-} from '@mui/icons-material';
-import { ChipProps } from '@mui/material';
+import BalanceOutlined from '@mui/icons-material/BalanceOutlined';
+import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
+import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
+import LanOutlined from '@mui/icons-material/LanOutlined';
+import Notes from '@mui/icons-material/Notes';
+import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
+import Wallet from '@mui/icons-material/Wallet';
+import { ChipProps } from '@mui/material/Chip';
 
 export const TargetMarketDeterminationLink = 'https://nodifi.app.box.com/s/yxwbuombboifh3hc08tvx5lb6br3boc7';
 

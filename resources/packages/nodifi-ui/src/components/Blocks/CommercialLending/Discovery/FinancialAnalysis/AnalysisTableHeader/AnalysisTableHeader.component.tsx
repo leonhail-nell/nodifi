@@ -1,5 +1,5 @@
 import { FinancialAnalysisTableData } from '@/types';
-import { MoreTime } from '@mui/icons-material';
+import MoreTime from '@mui/icons-material/MoreTime';
 import { TableCell, TableHead, TableRow, Tooltip } from '@mui/material';
 
 export interface AnalysisHeaderProps {

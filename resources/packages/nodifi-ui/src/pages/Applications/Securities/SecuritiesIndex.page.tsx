@@ -7,7 +7,8 @@ import {
   TableRowCollapse,
 } from '@/components';
 import { useGetSecurities } from '@/hooks';
-import { Add, KeyboardArrowDown } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
 import {
   Box,
   Button,

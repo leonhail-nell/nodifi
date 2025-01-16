@@ -14,7 +14,7 @@ import {
   TypeOfEnumsQuoteAssetTypeLeisure,
   TypeOfEnumsQuoteAssetTypeOtherEquipment,
 } from '@/types/enums';
-import { Search } from '@mui/icons-material';
+import Search from '@mui/icons-material/Search';
 import { Autocomplete, Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';

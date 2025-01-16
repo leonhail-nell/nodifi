@@ -5,7 +5,7 @@ import {
   NodifiEnumValuesIncomeSituation,
   TypeOfNodifiEnumValuesIncomeSituation,
 } from '@/types/enums';
-import { ExpandMoreOutlined } from '@mui/icons-material';
+import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { IconButton, Stack, TableCell, Typography } from '@mui/material';
 import { format } from 'date-fns';
 import { MouseEvent, memo, useCallback, useState } from 'react';

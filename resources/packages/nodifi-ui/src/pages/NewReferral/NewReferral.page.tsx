@@ -1,5 +1,6 @@
 import { LayoutGrid, NavigationCard, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import { PostAddOutlined, SendOutlined } from '@mui/icons-material';
+import PostAddOutlined from '@mui/icons-material/PostAddOutlined';
+import SendOutlined from '@mui/icons-material/SendOutlined';
 import { Link } from 'react-router-dom';
 
 export const NewReferralPage = () => {

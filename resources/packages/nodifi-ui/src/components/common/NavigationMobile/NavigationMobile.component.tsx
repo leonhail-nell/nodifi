@@ -1,5 +1,5 @@
 import { LenderResultsLogo } from '@/constants';
-import { ChevronLeft } from '@mui/icons-material';
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import { AppBar, Box, Button, Toolbar } from '@mui/material';
 import { NavigationMobileProps } from './NavigationMobile.types';
 

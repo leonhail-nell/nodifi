@@ -12,7 +12,7 @@ import { Modal } from '@/constants';
 import { useModal, useReference } from '@/hooks';
 import { ReferenceEditorSchemaType } from '@/schemas';
 import { NodifiEnumKindsReference } from '@/types/enums';
-import { DeleteForever } from '@mui/icons-material';
+import DeleteForever from '@mui/icons-material/DeleteForever';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 

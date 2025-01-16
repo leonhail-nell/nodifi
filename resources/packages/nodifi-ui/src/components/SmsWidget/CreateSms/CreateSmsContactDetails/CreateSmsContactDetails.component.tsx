@@ -2,7 +2,7 @@ import { LayoutGrid } from '@/components';
 import { AustralianMobilePatterns } from '@/constants';
 import { CreateSmsSchemaType } from '@/schemas';
 import { isValidAustralianMobileNumberPrefix } from '@/utils';
-import { KeyboardReturn } from '@mui/icons-material';
+import KeyboardReturn from '@mui/icons-material/KeyboardReturn';
 import {
   Autocomplete,
   FilterOptionsState,

@@ -1,11 +1,11 @@
-import { SvgIconComponent } from '@mui/icons-material';
 import { LoadingButtonProps } from '@mui/lab';
 import { ButtonGroup } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
 import { ComponentPropsWithoutRef } from 'react';
 
 type Actions = {
   title: string;
-  icon?: SvgIconComponent;
+  icon?: typeof SvgIcon;
   onClick?: () => void;
   disabled?: boolean;
 };

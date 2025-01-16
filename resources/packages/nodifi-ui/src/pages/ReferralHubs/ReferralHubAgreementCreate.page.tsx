@@ -24,7 +24,7 @@ import {
 } from '@/hooks';
 import { referralHubAgreementSchema, type ReferralHubAgreementSchemaType } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DownloadOutlined } from '@mui/icons-material';
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';

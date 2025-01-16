@@ -1,4 +1,4 @@
-import { ChevronRight } from '@mui/icons-material';
+import ChevronRight from '@mui/icons-material/ChevronRight';
 import { Box, Divider, ListItem, ListItemButton, ListItemIcon, ListItemText, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { ItemSelectorItem, ItemSelectorProps } from './ItemSelector.types';

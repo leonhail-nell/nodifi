@@ -1,5 +1,6 @@
 import { FieldWrapper, Motion } from '@/components';
-import { ExpandMore, Search } from '@mui/icons-material';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import Search from '@mui/icons-material/Search';
 import {
   Collapse,
   Divider,

@@ -2,7 +2,8 @@ import { BaseDrawer, FieldWrapper, GenerateQuotePdfDrawerProps, QuoteResultsTabl
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { QuoteFormSchemaType } from '@/schemas';
-import { Add, SaveAsOutlined } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import SaveAsOutlined from '@mui/icons-material/SaveAsOutlined';
 import { Box, TextField, Typography } from '@mui/material';
 import { useIsMutating } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';

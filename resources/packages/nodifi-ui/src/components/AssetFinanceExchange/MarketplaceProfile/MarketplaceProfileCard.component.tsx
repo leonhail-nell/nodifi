@@ -1,7 +1,8 @@
 import { LayoutGrid, Logo, StyledCard } from '@/components';
 import { MarketplaceEditProfileSchemaType } from '@/schemas';
 import { formatPhoneWithPattern } from '@/utils';
-import { MailOutline, Phone } from '@mui/icons-material';
+import MailOutline from '@mui/icons-material/MailOutline';
+import Phone from '@mui/icons-material/Phone';
 import { Stack, Typography } from '@mui/material';
 
 export const MarketplaceProfileCard = ({

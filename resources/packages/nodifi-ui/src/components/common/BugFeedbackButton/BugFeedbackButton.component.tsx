@@ -1,4 +1,4 @@
-import { BugReportOutlined } from '@mui/icons-material';
+import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import { ListItem, ListItemButton, ListItemIcon, ListItemProps, ListItemText, Typography, styled } from '@mui/material';
 
 export const BugFeedbackListItem = styled(ListItem)(({ theme }) => ({

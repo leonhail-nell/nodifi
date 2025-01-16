@@ -1,5 +1,5 @@
 import { TypeOfNodifiEnumValuesApplicationStage, TypeOfNodifiEnumValuesApplicationStatus } from '@/types/enums';
-import { EditOutlined } from '@mui/icons-material';
+import EditOutlined from '@mui/icons-material/EditOutlined';
 import { IconButton, Stack, Typography } from '@mui/material';
 import { MouseEvent } from 'react';
 

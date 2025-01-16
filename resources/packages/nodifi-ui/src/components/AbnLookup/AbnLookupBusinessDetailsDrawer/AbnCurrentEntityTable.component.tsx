@@ -1,5 +1,6 @@
 import { getAbnCurrentEntityTable } from '@/utils';
-import { ContentCopy, TaskAlt } from '@mui/icons-material';
+import ContentCopy from '@mui/icons-material/ContentCopy';
+import TaskAlt from '@mui/icons-material/TaskAlt';
 import { Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
 

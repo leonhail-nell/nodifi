@@ -1,6 +1,7 @@
 import { SmsStatusText } from '@/constants';
 import { SMSEnumsSmsStatus, TypeOfSMSEnumsSmsStatus } from '@/types/enums';
-import { ErrorOutline, Send } from '@mui/icons-material';
+import ErrorOutline from '@mui/icons-material/ErrorOutline';
+import Send from '@mui/icons-material/Send';
 import { Stack, Typography } from '@mui/material';
 
 export interface SmsStatusLabelProps {

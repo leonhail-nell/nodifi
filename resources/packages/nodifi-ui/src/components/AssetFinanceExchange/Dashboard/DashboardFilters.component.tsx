@@ -2,7 +2,7 @@ import { FieldWrapper } from '@/components';
 import { ApplicationStatusFilterOptions, DashboardFilterFields, DateFormat } from '@/constants';
 import { useAccessibleUsers } from '@/hooks';
 import { DashboardFiltersType } from '@/types';
-import { FilterList } from '@mui/icons-material';
+import FilterList from '@mui/icons-material/FilterList';
 import { Autocomplete, Button, MenuItem, Popover, Select, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { format } from 'date-fns';

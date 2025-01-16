@@ -27,7 +27,7 @@ import {
 import { useNotifications } from '@/providers';
 import { CalculatorsEnumsCalculatorType, KeyOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { toPascalCase } from '@/utils';
-import { Delete } from '@mui/icons-material';
+import Delete from '@mui/icons-material/Delete';
 import { Stack, Typography } from '@mui/material';
 import { ReactNode, useCallback, useMemo, useState } from 'react';
 import { FormProvider } from 'react-hook-form';

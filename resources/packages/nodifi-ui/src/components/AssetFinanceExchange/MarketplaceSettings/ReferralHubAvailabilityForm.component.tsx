@@ -2,7 +2,7 @@ import { FieldWrapper, LayoutGrid } from '@/components';
 import { referralHubAvailabilityOptions } from '@/constants';
 import { useGetOwnedReferralHub } from '@/hooks';
 import { ReferralHubAvailabilityFormSchemaType } from '@/schemas';
-import { WarningAmber } from '@mui/icons-material';
+import WarningAmber from '@mui/icons-material/WarningAmber';
 import { Alert, AlertTitle, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 

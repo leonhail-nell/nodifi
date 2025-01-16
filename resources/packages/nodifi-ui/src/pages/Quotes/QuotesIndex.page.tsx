@@ -2,7 +2,8 @@ import { DeleteQuoteDialog, PageContainer, PageHeader, PageTitle, SearchField } 
 import { DateFormat } from '@/constants';
 import { useCurrentUser, useDeleteQuote, useGetQuotes } from '@/hooks';
 import { useIntersectionObserver } from '@/hooks/common/useIntersectionObserver';
-import { Add, DeleteForever } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import DeleteForever from '@mui/icons-material/DeleteForever';
 import {
   Box,
   Stack,
@@ -14,7 +15,6 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { grey } from '@mui/material/colors';
 import currency from 'currency.js';
 import { format, parseISO } from 'date-fns';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
@@ -93,7 +93,7 @@ export const QuotesIndex = () => {
         />
         <TableContainer sx={{ flex: 1 }}>
           <Table data-testid="quotes-table" stickyHeader>
-            <TableHead sx={{ backgroundColor: grey[100] }}>
+            <TableHead sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
               <TableRow>
                 <TableCell>Name</TableCell>
                 <TableCell>Loan Type</TableCell>

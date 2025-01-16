@@ -3,7 +3,9 @@ import { DateFormat, NodifiIntegrations } from '@/constants';
 import { useApplications, useArchiveApplication, useEmbed, useFeatureAccess } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EnumsApplicationsApplicationList } from '@/types/enums';
-import { Add, DeleteOutlineSharp, Settings } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import DeleteOutlineSharp from '@mui/icons-material/DeleteOutlineSharp';
+import Settings from '@mui/icons-material/Settings';
 import {
   Button,
   Table,

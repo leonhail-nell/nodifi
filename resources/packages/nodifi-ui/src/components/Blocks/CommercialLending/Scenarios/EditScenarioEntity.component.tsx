@@ -4,7 +4,9 @@ import { useAvailableBusinesses, useCommercialLenders } from '@/hooks';
 import { EditScenarioEntitySchemaType } from '@/schemas';
 import { EnumsCommercialLendingProduct } from '@/types/enums';
 import { createId, formatCurrency, removeNonNumeric } from '@/utils';
-import { Add, AddCircleOutlineOutlined, DeleteOutline } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import AddCircleOutlineOutlined from '@mui/icons-material/AddCircleOutlineOutlined';
+import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import {
   Autocomplete,
   Box,

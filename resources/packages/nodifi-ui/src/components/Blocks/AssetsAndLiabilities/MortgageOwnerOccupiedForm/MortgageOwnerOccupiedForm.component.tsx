@@ -8,7 +8,7 @@ import {
 } from '@/components';
 import { MAX_LIABILITIES } from '@/constants';
 import { AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType } from '@/schemas';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';

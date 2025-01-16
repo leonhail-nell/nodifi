@@ -2,7 +2,8 @@ import { IndividualDetailsStatusVariant } from '@/constants';
 import { useIndividualDetails } from '@/hooks';
 import { NodifiEnumApplicantType, TypeOfNodifiEnumApplicantType } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
-import { MailOutline, Phone } from '@mui/icons-material';
+import MailOutline from '@mui/icons-material/MailOutline';
+import Phone from '@mui/icons-material/Phone';
 import { Chip, Divider, Stack, Typography } from '@mui/material';
 
 export interface IndividualDetailsProps {

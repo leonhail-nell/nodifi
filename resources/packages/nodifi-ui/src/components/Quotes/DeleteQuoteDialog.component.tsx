@@ -1,4 +1,5 @@
-import { DeleteForever, WarningAmber } from '@mui/icons-material';
+import DeleteForever from '@mui/icons-material/DeleteForever';
+import WarningAmber from '@mui/icons-material/WarningAmber';
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, Stack, Typography } from '@mui/material';
 
 export const DeleteQuoteDialog = ({

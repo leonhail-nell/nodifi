@@ -1,17 +1,15 @@
-import {
-  AccountBalanceOutlined,
-  AnalyticsOutlined,
-  AttachMoneyOutlined,
-  BalanceOutlined,
-  BusinessOutlined,
-  DescriptionOutlined,
-  EditNoteOutlined,
-  ExploreOutlined,
-  FactCheckOutlined,
-  HouseOutlined,
-  PeopleOutline,
-  ReceiptOutlined,
-} from '@mui/icons-material';
+import AccountBalanceOutlined from '@mui/icons-material/AccountBalanceOutlined';
+import AnalyticsOutlined from '@mui/icons-material/AnalyticsOutlined';
+import AttachMoneyOutlined from '@mui/icons-material/AttachMoneyOutlined';
+import BalanceOutlined from '@mui/icons-material/BalanceOutlined';
+import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
+import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+import EditNoteOutlined from '@mui/icons-material/EditNoteOutlined';
+import ExploreOutlined from '@mui/icons-material/ExploreOutlined';
+import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
+import HouseOutlined from '@mui/icons-material/HouseOutlined';
+import PeopleOutline from '@mui/icons-material/PeopleOutline';
+import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
 
 export const IndividualNavigationItems = [
   {

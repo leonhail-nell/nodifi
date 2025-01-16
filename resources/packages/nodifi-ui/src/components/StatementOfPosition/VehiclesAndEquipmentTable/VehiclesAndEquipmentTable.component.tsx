@@ -2,7 +2,8 @@ import { CalculatorTableContainer, CurrencyField, FieldWrapper, StatementOfPosit
 import { defaultStatementOfPositionItem } from '@/constants';
 import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
-import { AddOutlined, DeleteOutlineSharp } from '@mui/icons-material';
+import AddOutlined from '@mui/icons-material/AddOutlined';
+import DeleteOutlineSharp from '@mui/icons-material/DeleteOutlineSharp';
 import { Button, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';

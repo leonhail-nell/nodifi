@@ -1,6 +1,7 @@
 import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
 import { useFeatureAccess } from '@/hooks';
-import { GroupsOutlined, IntegrationInstructionsOutlined } from '@mui/icons-material';
+import GroupsOutlined from '@mui/icons-material/GroupsOutlined';
+import IntegrationInstructionsOutlined from '@mui/icons-material/IntegrationInstructionsOutlined';
 import { Stack } from '@mui/material';
 import { Link } from 'react-router-dom';
 

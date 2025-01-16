@@ -2,7 +2,7 @@ import { CreditPapersTable, PageContainer, PageContent, PageContentActions } fro
 import { useApplication, useCreateCreditPaper } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { resolveApplicationPath } from '@/utils';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Button } from '@mui/material';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

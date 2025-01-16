@@ -2,7 +2,7 @@ import { AmortisationCalculatorAction, KeyValue, LayoutGrid } from '@/components
 import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { itemExists } from '@/utils';
-import { CreateOutlined } from '@mui/icons-material';
+import CreateOutlined from '@mui/icons-material/CreateOutlined';
 import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { Control } from 'react-hook-form';

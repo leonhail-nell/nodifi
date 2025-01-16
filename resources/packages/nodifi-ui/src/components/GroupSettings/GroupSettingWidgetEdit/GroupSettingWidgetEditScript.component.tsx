@@ -1,4 +1,4 @@
-import { ContentCopy } from '@mui/icons-material';
+import ContentCopy from '@mui/icons-material/ContentCopy';
 import { Box, Button, ClickAwayListener, FormLabel, Paper, Stack, TextField, Tooltip } from '@mui/material';
 import { useCallback, useState } from 'react';
 

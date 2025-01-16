@@ -1,4 +1,5 @@
-import { CancelOutlined, EditOutlined } from '@mui/icons-material';
+import CancelOutlined from '@mui/icons-material/CancelOutlined';
+import EditOutlined from '@mui/icons-material/EditOutlined';
 import { Button, ButtonProps, Stack, Typography } from '@mui/material';
 
 export interface EquifaxReportErrorProps extends App.Equifax.Data.Responses.FailedEquifaxData {

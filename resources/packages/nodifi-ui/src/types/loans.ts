@@ -1,12 +1,12 @@
 import { ApplicantType, LoanType } from '@/constants';
-import { SvgIconComponent } from '@mui/icons-material';
+import SvgIcon from '@mui/material/SvgIcon';
 import { TypeOfNodifiBrokerBibleEnumsApplicationType } from './enums';
 
 export type LoanMapType = {
   [key in TypeOfNodifiBrokerBibleEnumsApplicationType]?: {
     loanType: TypeOfLoanType;
     applicantType: TypeOfApplicantType;
-    icon: SvgIconComponent;
+    icon: typeof SvgIcon;
   };
 };
 

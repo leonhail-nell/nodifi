@@ -1,5 +1,5 @@
 import { NavigationBack, NavigationCard, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import { BusinessCenterOutlined } from '@mui/icons-material';
+import BusinessCenterOutlined from '@mui/icons-material/BusinessCenterOutlined';
 import { Link } from 'react-router-dom';
 
 export const GenerateDocument = () => {

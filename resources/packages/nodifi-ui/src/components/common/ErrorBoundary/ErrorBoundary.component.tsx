@@ -1,4 +1,4 @@
-import { ErrorOutlined } from '@mui/icons-material';
+import ErrorOutlined from '@mui/icons-material/ErrorOutlined';
 import { Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';

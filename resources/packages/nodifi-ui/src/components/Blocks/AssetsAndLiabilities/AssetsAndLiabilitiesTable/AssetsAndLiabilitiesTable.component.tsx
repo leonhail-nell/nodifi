@@ -1,6 +1,6 @@
 import { AssetsAndLiabilitiesTableCategory, KeyValue, StyledTableRow } from '@/components';
 import { AssetsAndLiabilitiesTableColumnConfig, AssetsAndLiabilitiesTableSections } from '@/constants';
-import { UnfoldMore } from '@mui/icons-material';
+import UnfoldMore from '@mui/icons-material/UnfoldMore';
 import {
   Button,
   Stack,

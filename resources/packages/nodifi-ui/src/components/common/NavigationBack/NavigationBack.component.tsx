@@ -1,4 +1,4 @@
-import { ChevronLeft } from '@mui/icons-material';
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import { Button, ButtonProps, Stack, StackProps } from '@mui/material';
 import { Link, To } from 'react-router-dom';
 

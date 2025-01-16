@@ -1,11 +1,11 @@
 import { ModalActions } from '@/types';
-import { SvgIconComponent } from '@mui/icons-material';
 import { LoadingButtonProps } from '@mui/lab';
 import { AppBarProps, ButtonProps, SxProps, Theme } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
 import { ReactNode } from 'react';
 
 export type ActionProps = {
-  icon?: SvgIconComponent;
+  icon?: typeof SvgIcon;
   text: string;
   onClick: () => void;
 };

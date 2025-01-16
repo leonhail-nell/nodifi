@@ -8,7 +8,7 @@ import {
   ReferenceItem,
 } from '@/components';
 import { useReferences } from '@/hooks';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';

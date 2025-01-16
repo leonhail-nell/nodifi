@@ -1,6 +1,7 @@
 import { Contact, LayoutGrid, SearchField } from '@/components';
 import { IndividualContactsData, IndividualContactsProps } from '@/pages';
-import { EmailOutlined, LocalPhoneOutlined } from '@mui/icons-material';
+import EmailOutlined from '@mui/icons-material/EmailOutlined';
+import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import { Divider, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 

@@ -1,7 +1,9 @@
 import { ActionsMenu, SplitButton, StyledTableRow } from '@/components';
 import { DateFormat } from '@/constants';
 import { NodifiEnumValuesOccupancySituation } from '@/types/enums';
-import { Add, Delete, Edit } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import Delete from '@mui/icons-material/Delete';
+import Edit from '@mui/icons-material/Edit';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useMemo } from 'react';

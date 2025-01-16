@@ -1,4 +1,3 @@
-import { SvgIconComponent } from '@mui/icons-material';
 import { LoadingButton, LoadingButtonProps } from '@mui/lab';
 import {
   Box,
@@ -13,6 +12,7 @@ import {
   Typography,
   TypographyProps,
 } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
 import { ElementType, MouseEvent, ReactElement, ReactNode, isValidElement } from 'react';
 
 export interface PageTitleProps {
@@ -24,8 +24,8 @@ export interface PageTitleProps {
     | ReactElement
     | {
         label: string;
-        icon?: SvgIconComponent;
-        endIcon?: SvgIconComponent;
+        icon?: typeof SvgIcon;
+        endIcon?: typeof SvgIcon;
         variant?: ButtonProps['variant'];
         onClick?: (e: MouseEvent<HTMLElement>) => void;
         component?: ButtonProps['component'];
@@ -37,7 +37,7 @@ export interface PageTitleProps {
       }[];
   subaction?: ReactNode;
   iconButton?: {
-    icon: SvgIconComponent;
+    icon: typeof SvgIcon;
     props?: IconButtonProps;
   };
   statusChip?: {

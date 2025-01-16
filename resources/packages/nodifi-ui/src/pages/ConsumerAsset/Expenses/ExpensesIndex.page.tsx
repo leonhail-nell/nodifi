@@ -21,7 +21,7 @@ import { useNotifications } from '@/providers';
 import { ExpensesSchemaType, expensesSchema } from '@/schemas';
 import { ApplicationFormNavigationButtonProps } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Map } from '@mui/icons-material';
+import Map from '@mui/icons-material/Map';
 import { Button, Stack, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

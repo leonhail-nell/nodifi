@@ -1,7 +1,7 @@
 import { FieldWrapper, ToggleButtonField } from '@/components';
 import { TargetMarketDeterminationLink } from '@/constants';
 import { BidPreferenceSchemaType } from '@/schemas';
-import { InfoOutlined } from '@mui/icons-material';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { Box, Grid, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 

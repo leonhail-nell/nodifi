@@ -2,7 +2,9 @@ import { ActionsMenu, DeleteDialog, PageContentActions, StyledTableRow } from '@
 import { Modal, MuiColours } from '@/constants';
 import { useApplicationQuotes, useDeleteApplicationQuote, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { Add, Delete, Edit } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import Delete from '@mui/icons-material/Delete';
+import Edit from '@mui/icons-material/Edit';
 import { Button, Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

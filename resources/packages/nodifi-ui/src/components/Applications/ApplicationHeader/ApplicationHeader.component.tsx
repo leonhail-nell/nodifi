@@ -3,7 +3,7 @@ import { BugFeedbackDialog } from '@/components/common/BugFeedbackDialog/BugFeed
 import { Modal } from '@/constants';
 import { useApplication, useGetLenderFlow, useModal, useSubmitToLender } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { ArrowDropDown } from '@mui/icons-material';
+import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import { Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';

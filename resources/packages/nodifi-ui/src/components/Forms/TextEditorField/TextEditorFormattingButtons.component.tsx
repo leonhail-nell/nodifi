@@ -1,7 +1,8 @@
 import { useTextEditorFieldContext } from '@/components';
 import { TextEditorAlignmentOptions } from '@/constants';
 import { TextEditorActionButtonOptions } from '@/types';
-import { FormatListBulleted, FormatListNumbered } from '@mui/icons-material';
+import FormatListBulleted from '@mui/icons-material/FormatListBulleted';
+import FormatListNumbered from '@mui/icons-material/FormatListNumbered';
 import { Menu, MenuItem, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 

@@ -10,7 +10,7 @@ import {
 import { Modal } from '@/constants';
 import { useDeleteReference, useModal, useReferences } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

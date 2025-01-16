@@ -1,4 +1,4 @@
-import { InfoOutlined } from '@mui/icons-material';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { FormControl, FormControlProps, FormHelperText, FormLabel, Stack, Tooltip } from '@mui/material';
 import { ReactNode } from 'react';
 import { Counter } from './FieldWrapperCounter.component';

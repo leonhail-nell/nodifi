@@ -1,6 +1,6 @@
 import { Motion } from '@/components';
 import { useSimpleKYCContext } from '@/providers';
-import { Sync } from '@mui/icons-material';
+import Sync from '@mui/icons-material/Sync';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
 
 export const SimpleKYCLoadingScreen = () => {

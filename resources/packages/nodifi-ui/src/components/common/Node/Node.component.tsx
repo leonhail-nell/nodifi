@@ -5,7 +5,10 @@ import {
   TypeOfEnablementEnumsIndividualDetailsStatus,
 } from '@/types/enums';
 import { NODE_HEIGHT, NODE_WIDTH, formatAbn, formatAcn, formatPhoneWithPattern } from '@/utils';
-import { BallotOutlined, ChevronLeft, DeleteOutline, PrivacyTipOutlined } from '@mui/icons-material';
+import BallotOutlined from '@mui/icons-material/BallotOutlined';
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
+import DeleteOutline from '@mui/icons-material/DeleteOutline';
+import PrivacyTipOutlined from '@mui/icons-material/PrivacyTipOutlined';
 import { IconButton, Stack, Tooltip, Typography, styled } from '@mui/material';
 import { ReactNode } from 'react';
 

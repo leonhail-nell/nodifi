@@ -1,7 +1,8 @@
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { formatAbn, formatAcn } from '@/utils';
-import { Edit, Shuffle } from '@mui/icons-material';
+import Edit from '@mui/icons-material/Edit';
+import Shuffle from '@mui/icons-material/Shuffle';
 import { Button, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';

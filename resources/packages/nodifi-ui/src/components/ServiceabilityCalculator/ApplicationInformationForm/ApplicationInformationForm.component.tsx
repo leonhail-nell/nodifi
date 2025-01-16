@@ -5,7 +5,7 @@ import {
   NodifiServiceabilityEnumRelationshipStatus,
   NodifiServiceabilityEnumResidentialStatus,
 } from '@/types/enums';
-import { InfoOutlined } from '@mui/icons-material';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { Autocomplete, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 

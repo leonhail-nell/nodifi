@@ -1,6 +1,7 @@
 import { NavigationCard } from '@/components';
 import { LoanPurposeStepProps } from '@/pages';
-import { Business, Person } from '@mui/icons-material';
+import Business from '@mui/icons-material/Business';
+import Person from '@mui/icons-material/Person';
 import { Stack } from '@mui/material';
 
 export const LoanPurposeStep = ({ onClickPersonal, onClickBusiness }: LoanPurposeStepProps) => {

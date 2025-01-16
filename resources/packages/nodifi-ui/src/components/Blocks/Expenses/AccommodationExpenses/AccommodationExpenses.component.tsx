@@ -1,5 +1,5 @@
 import { StyledTableRow } from '@/components';
-import { Edit } from '@mui/icons-material';
+import Edit from '@mui/icons-material/Edit';
 import {
   IconButton,
   Table,

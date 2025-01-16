@@ -1,7 +1,7 @@
 import { NavigationBack, PageContainer, PageContent } from '@/components';
 import { HTTP_STATUS } from '@/constants';
 import { ValidationErrorResponse } from '@/types';
-import { ErrorOutlined } from '@mui/icons-material';
+import ErrorOutlined from '@mui/icons-material/ErrorOutlined';
 import { List, ListItem, Stack, Typography } from '@mui/material';
 import { AxiosError } from 'axios';
 import { startCase } from 'lodash';

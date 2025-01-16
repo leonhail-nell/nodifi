@@ -15,7 +15,7 @@ import { useDeleteKeyContact, useEditKeyContact, useKeyContact, useModal } from 
 import { useNotifications } from '@/providers';
 import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Delete } from '@mui/icons-material';
+import Delete from '@mui/icons-material/Delete';
 import { Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

@@ -1,4 +1,4 @@
-import { Close } from '@mui/icons-material';
+import Close from '@mui/icons-material/Close';
 import { IconButton, Stack, Typography, TypographyProps } from '@mui/material';
 
 export const BaseDialogHeader = ({

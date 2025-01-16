@@ -1,4 +1,4 @@
-import { ExpandMore } from '@mui/icons-material';
+import ExpandMore from '@mui/icons-material/ExpandMore';
 import { Box, BoxProps, Divider, Stack, Typography } from '@mui/material';
 import { marked } from 'marked';
 import { Ref, memo } from 'react';

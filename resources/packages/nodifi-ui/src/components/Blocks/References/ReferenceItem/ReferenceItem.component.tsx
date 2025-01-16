@@ -1,5 +1,8 @@
 import { ReferenceItemProps } from '@/components';
-import { AlternateEmail, Domain, PhoneAndroid, PlaceOutlined } from '@mui/icons-material';
+import AlternateEmail from '@mui/icons-material/AlternateEmail';
+import Domain from '@mui/icons-material/Domain';
+import PhoneAndroid from '@mui/icons-material/PhoneAndroid';
+import PlaceOutlined from '@mui/icons-material/PlaceOutlined';
 import { Stack, Typography } from '@mui/material';
 
 export const ReferenceItem = ({

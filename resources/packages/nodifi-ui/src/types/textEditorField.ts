@@ -1,4 +1,4 @@
-import { SvgIconComponent } from '@mui/icons-material';
+import SvgIcon from '@mui/material/SvgIcon';
 import { Level } from '@tiptap/extension-heading';
 import { MouseEvent } from 'react';
 
@@ -12,13 +12,13 @@ export type TextEditorHeadingOptions = {
 export type TextEditorAlignOptions = {
   label: string;
   value: string;
-  icon: SvgIconComponent;
+  icon: typeof SvgIcon;
 };
 
 export type TextEditorActionButtonOptions = {
   name: string;
   isActive: () => boolean | undefined;
   command: (event?: MouseEvent<HTMLElement>) => void;
-  icon: () => SvgIconComponent | undefined;
+  icon: () => typeof SvgIcon | undefined;
   disabled?: boolean;
 };

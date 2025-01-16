@@ -10,7 +10,7 @@ import {
 import { TargetMarketDeterminationLink } from '@/constants';
 import { EditCpdDocumentSchemaType } from '@/schemas';
 import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
-import { InfoOutlined } from '@mui/icons-material';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { Alert, AlertTitle, Box, Grid, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 

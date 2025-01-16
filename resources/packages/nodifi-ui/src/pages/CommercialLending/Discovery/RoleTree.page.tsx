@@ -4,7 +4,7 @@ import { useDeleteNode, useModal, useNode } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { getNodeTitle } from '@/utils';
-import { Shuffle } from '@mui/icons-material';
+import Shuffle from '@mui/icons-material/Shuffle';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';

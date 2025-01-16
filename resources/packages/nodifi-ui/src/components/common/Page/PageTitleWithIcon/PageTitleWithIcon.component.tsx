@@ -1,7 +1,7 @@
-import { SvgIconComponent } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
 
-export const PageTitleWithIcon = ({ icon, title }: { icon: SvgIconComponent; title: string }) => {
+export const PageTitleWithIcon = ({ icon, title }: { icon: typeof SvgIcon; title: string }) => {
   const Icon = icon;
 
   return (

@@ -1,5 +1,6 @@
 import { IncomeCard } from '@/components';
-import { AttachMoney, HistoryOutlined } from '@mui/icons-material';
+import AttachMoney from '@mui/icons-material/AttachMoney';
+import HistoryOutlined from '@mui/icons-material/HistoryOutlined';
 import { Stack } from '@mui/material';
 
 type IncomeSummaryProps = {

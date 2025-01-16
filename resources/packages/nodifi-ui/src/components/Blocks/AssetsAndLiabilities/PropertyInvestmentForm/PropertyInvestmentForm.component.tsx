@@ -10,7 +10,7 @@ import {
 import { MAX_LIABILITIES } from '@/constants';
 import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas';
 import { NodifiEnumKindsLiability } from '@/types/enums';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';

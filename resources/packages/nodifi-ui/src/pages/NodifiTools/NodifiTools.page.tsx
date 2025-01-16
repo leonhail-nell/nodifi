@@ -1,15 +1,13 @@
 import { BrokerHubCards, LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
 import { NodifiIntegrations } from '@/constants';
 import { useEmbed, useFeatureAccess } from '@/hooks';
-import {
-  AccountTree,
-  Calculate,
-  DirectionsCar,
-  ManageAccounts,
-  MapsHomeWork,
-  RequestQuote,
-  Search,
-} from '@mui/icons-material';
+import AccountTree from '@mui/icons-material/AccountTree';
+import Calculate from '@mui/icons-material/Calculate';
+import DirectionsCar from '@mui/icons-material/DirectionsCar';
+import ManageAccounts from '@mui/icons-material/ManageAccounts';
+import MapsHomeWork from '@mui/icons-material/MapsHomeWork';
+import RequestQuote from '@mui/icons-material/RequestQuote';
+import Search from '@mui/icons-material/Search';
 import { Box, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 

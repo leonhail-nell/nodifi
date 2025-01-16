@@ -7,7 +7,7 @@ import {
 } from '@/constants';
 import { useModal } from '@/hooks';
 import { useGetIntegrations } from '@/hooks/AccountSettings/useGetIntegrations';
-import { Info } from '@mui/icons-material';
+import Info from '@mui/icons-material/Info';
 import {
   Alert,
   Box,

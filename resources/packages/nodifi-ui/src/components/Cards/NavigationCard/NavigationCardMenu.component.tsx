@@ -1,5 +1,5 @@
 import { NavigationCardMenuItem, NavigationCardMenuProps } from '@/components';
-import { MoreVert } from '@mui/icons-material';
+import MoreVert from '@mui/icons-material/MoreVert';
 import { Box, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, MenuList } from '@mui/material';
 import { MouseEvent, useState } from 'react';
 

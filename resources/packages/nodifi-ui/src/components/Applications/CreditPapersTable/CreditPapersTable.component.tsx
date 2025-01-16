@@ -3,7 +3,10 @@ import { DateFormat } from '@/constants';
 import { useApplication, useCreditPapers, useDeleteCreditPaper, useIncludesApplicationPath } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { resolveApplicationPath } from '@/utils';
-import { DeleteOutlined, DownloadOutlined, EditOutlined, VisibilityOutlined } from '@mui/icons-material';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
+import EditOutlined from '@mui/icons-material/EditOutlined';
+import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
 import {
   Chip,
   Stack,

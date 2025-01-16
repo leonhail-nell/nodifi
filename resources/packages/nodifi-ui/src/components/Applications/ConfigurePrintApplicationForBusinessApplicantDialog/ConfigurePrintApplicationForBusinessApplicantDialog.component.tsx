@@ -9,7 +9,7 @@ import {
 } from '@/hooks';
 import { configurePrintApplicationForBusinessSchema, ConfigurePrintApplicationForBusinessSchemaType } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ExpandMore } from '@mui/icons-material';
+import ExpandMore from '@mui/icons-material/ExpandMore';
 import {
   Accordion,
   AccordionDetails,

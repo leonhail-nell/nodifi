@@ -2,7 +2,9 @@ import { CalculatorTableContainer, IntegrationSettingsDescription, IntegrationSe
 import { IntegrationSettingsApplicationType, LenderLogosFromSlug, OtherLenderConnectorsLogo } from '@/constants';
 import { IntegrationSettingSchemaType } from '@/schemas';
 import { TypeOfIntegrationSettingsApplicationType } from '@/types';
-import { Check, Close, ErrorOutline } from '@mui/icons-material';
+import Check from '@mui/icons-material/Check';
+import Close from '@mui/icons-material/Close';
+import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, Box, Chip, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { memo, useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';

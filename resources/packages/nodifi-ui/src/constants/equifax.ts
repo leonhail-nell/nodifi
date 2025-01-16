@@ -13,7 +13,10 @@ import {
   EquifaxEnumsStreetType,
   KeyOfEquifaxEnumsStreetType,
 } from '@/types/enums';
-import { BusinessOutlined, DirectionsCarOutlined, FindInPage, Star } from '@mui/icons-material';
+import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
+import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined';
+import FindInPage from '@mui/icons-material/FindInPage';
+import Star from '@mui/icons-material/Star';
 
 export const EQUIFAX_FILTER_REPORT_DEFAULT_VALUE = 'All Reports';
 export const EQUIFAX_FILTER_USER_DEFAULT_VALUE = 'All Users';

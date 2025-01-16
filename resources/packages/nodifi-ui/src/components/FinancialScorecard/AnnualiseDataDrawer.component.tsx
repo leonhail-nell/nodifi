@@ -3,7 +3,7 @@ import { AnnualisedDataCommentsFields, BaseDrawer, CurrencyField, FieldWrapper, 
 import { useAnnualiseFinancialScorecard, useDebounce } from '@/hooks';
 import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
-import { RestoreOutlined } from '@mui/icons-material';
+import RestoreOutlined from '@mui/icons-material/RestoreOutlined';
 import {
   IconButton,
   Stack,

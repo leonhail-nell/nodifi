@@ -1,7 +1,8 @@
 import { LayoutGrid } from '@/components';
 import { BusinessContactsProps } from '@/pages';
-import { EmailOutlined, LocalPhoneOutlined } from '@mui/icons-material';
+import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import { Accordion, AccordionDetails, AccordionSummary, Stack, Typography } from '@mui/material';
 import { SyntheticEvent, useState } from 'react';
 

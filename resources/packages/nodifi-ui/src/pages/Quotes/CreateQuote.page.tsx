@@ -9,7 +9,10 @@ import {
   PageTitle,
 } from '@/components';
 import { useCurrentUser, useDeleteQuote, useGetQuotes } from '@/hooks';
-import { Delete, Edit, Person, Quiz } from '@mui/icons-material';
+import Delete from '@mui/icons-material/Delete';
+import Edit from '@mui/icons-material/Edit';
+import Person from '@mui/icons-material/Person';
+import Quiz from '@mui/icons-material/Quiz';
 import { Stack } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';

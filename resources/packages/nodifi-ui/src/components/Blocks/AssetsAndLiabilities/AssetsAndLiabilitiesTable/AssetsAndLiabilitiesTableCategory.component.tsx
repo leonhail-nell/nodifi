@@ -6,7 +6,7 @@ import {
   TypeOfAssetsAndLiabilitiesTableSections,
 } from '@/constants';
 import { itemExists } from '@/utils';
-import { ExpandMoreOutlined } from '@mui/icons-material';
+import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { Chip, IconButton, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 
 type AssetsAndLiabilitiesTableCategoryProps = {

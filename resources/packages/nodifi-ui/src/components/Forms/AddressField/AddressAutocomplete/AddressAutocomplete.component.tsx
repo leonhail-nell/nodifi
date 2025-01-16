@@ -1,5 +1,5 @@
 import { useAddressAutocomplete, useAddressDetails, useDebounce } from '@/hooks';
-import { Search } from '@mui/icons-material';
+import Search from '@mui/icons-material/Search';
 import { Autocomplete, Box, InputAdornment, Paper, Stack, TextField } from '@mui/material';
 import { HTMLAttributes, SyntheticEvent, useCallback, useState } from 'react';
 

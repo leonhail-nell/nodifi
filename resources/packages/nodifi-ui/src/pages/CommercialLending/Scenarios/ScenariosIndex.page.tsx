@@ -10,7 +10,10 @@ import {
 } from '@/components';
 import { useCreateScenario, useDeleteScenario, useDuplicateScenario, usePaginatedScenarios } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { Add, ContentCopyOutlined, DeleteOutlined, EditOutlined } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import EditOutlined from '@mui/icons-material/EditOutlined';
 import {
   Stack,
   Table,

@@ -24,7 +24,7 @@ import { useNotifications } from '@/providers';
 import { EditScenarioSchemaType, editScenarioSchema } from '@/schemas';
 import { EnumsCommercialLendingDebtServicingMethod } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DeleteOutlined } from '@mui/icons-material';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Stack, TextField } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';

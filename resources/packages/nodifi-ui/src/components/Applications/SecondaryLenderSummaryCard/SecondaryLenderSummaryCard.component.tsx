@@ -1,6 +1,6 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo, StyledCard } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
-import { Edit } from '@mui/icons-material';
+import Edit from '@mui/icons-material/Edit';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 

@@ -15,7 +15,7 @@ import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
 import { useEquifaxGetBeneficialOwnership } from '@/hooks';
 import { EquifaxEnumsStatus } from '@/types/enums';
 import { formatAcn } from '@/utils';
-import { DownloadOutlined } from '@mui/icons-material';
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

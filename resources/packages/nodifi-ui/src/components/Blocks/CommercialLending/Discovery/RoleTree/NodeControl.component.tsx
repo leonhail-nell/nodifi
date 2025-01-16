@@ -1,7 +1,7 @@
 import { Motion, NodeMenu } from '@/components';
 import { useMenu } from '@/hooks';
 import { TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
-import { AddCircleOutline } from '@mui/icons-material';
+import AddCircleOutline from '@mui/icons-material/AddCircleOutline';
 import { Box, BoxProps } from '@mui/material';
 
 export interface NodeControlProps {

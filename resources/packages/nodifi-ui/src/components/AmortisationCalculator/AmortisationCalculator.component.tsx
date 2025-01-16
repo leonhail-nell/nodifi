@@ -30,7 +30,11 @@ import {
 import { EnumsFinancialMethod, EnumsLenderSlug } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AddOutlined, CalendarMonth, DeleteOutlined, Notes, Tune } from '@mui/icons-material';
+import AddOutlined from '@mui/icons-material/AddOutlined';
+import CalendarMonth from '@mui/icons-material/CalendarMonth';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import Notes from '@mui/icons-material/Notes';
+import Tune from '@mui/icons-material/Tune';
 import {
   Alert,
   Box,

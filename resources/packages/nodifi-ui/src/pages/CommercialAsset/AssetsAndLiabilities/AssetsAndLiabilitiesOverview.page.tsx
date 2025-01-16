@@ -11,7 +11,7 @@ import {
 import { useBusinessAssetsAndLiabilities, useNode } from '@/hooks';
 import { usePersonAssetsAndLiabilities } from '@/hooks/ConsumerAsset/AssetsAndLiabilities/usePersonAssetsAndLiabilities';
 import { NodifiEnumKindsPerson } from '@/types/enums';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

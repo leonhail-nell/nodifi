@@ -18,7 +18,7 @@ import {
   IndividualIncomeRentalAssetDetailsFormSchemaType,
 } from '@/schemas';
 import { NodifiEnumKindsLiability, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Button, Stack, ToggleButton, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';

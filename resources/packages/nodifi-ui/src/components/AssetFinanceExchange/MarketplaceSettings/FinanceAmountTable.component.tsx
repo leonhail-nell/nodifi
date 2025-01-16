@@ -1,6 +1,7 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper } from '@/components';
 import { ReferralFeePricingFormSchemaType } from '@/schemas';
-import { AddOutlined, RemoveOutlined } from '@mui/icons-material';
+import AddOutlined from '@mui/icons-material/AddOutlined';
+import RemoveOutlined from '@mui/icons-material/RemoveOutlined';
 import {
   Button,
   FormHelperText,

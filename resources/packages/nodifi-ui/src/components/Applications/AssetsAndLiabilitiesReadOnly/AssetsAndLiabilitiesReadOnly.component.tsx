@@ -1,5 +1,5 @@
 import { AssetsAndLiabilitiesTable } from '@/components';
-import { PeopleOutlined } from '@mui/icons-material';
+import PeopleOutlined from '@mui/icons-material/PeopleOutlined';
 import { Stack, StackProps, Tab, Tabs, Typography } from '@mui/material';
 import { ReactNode, memo, useEffect, useState } from 'react';
 

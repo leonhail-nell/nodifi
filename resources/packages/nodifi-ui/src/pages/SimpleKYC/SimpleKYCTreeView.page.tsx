@@ -1,7 +1,7 @@
 import { PageContainer, PageHeader, PageTitle, PageTitleProps, SimpleKYCLoadingScreen } from '@/components';
 import { useGetIndividualSimpleKYC } from '@/hooks';
 import { useSimpleKYCContext } from '@/providers';
-import { Download } from '@mui/icons-material';
+import Download from '@mui/icons-material/Download';
 import { Box, Stack } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';

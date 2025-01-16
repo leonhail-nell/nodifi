@@ -2,7 +2,7 @@ import { KeyValue, LayoutGrid, LayoutGridItem, Logo, StyledCard } from '@/compon
 import { LenderLogosFromSlug } from '@/constants';
 import { NodifiEnumValuesAppLoanType } from '@/types/enums';
 import { booleanToYesNoString, itemExists } from '@/utils';
-import { Edit } from '@mui/icons-material';
+import Edit from '@mui/icons-material/Edit';
 import { Button, Divider, Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 

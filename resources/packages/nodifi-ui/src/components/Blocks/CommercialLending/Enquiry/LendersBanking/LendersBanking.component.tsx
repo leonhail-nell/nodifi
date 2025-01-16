@@ -2,7 +2,7 @@ import { FieldWrapper, LayoutGrid, LayoutGridItem, LenderOptionType, MaskedNumbe
 import { conductRatingOptions } from '@/constants';
 import { useCommercialLenders } from '@/hooks';
 import { LendersBankingSchemaType } from '@/schemas';
-import { KeyboardReturn } from '@mui/icons-material';
+import KeyboardReturn from '@mui/icons-material/KeyboardReturn';
 import {
   Autocomplete,
   FilterOptionsState,

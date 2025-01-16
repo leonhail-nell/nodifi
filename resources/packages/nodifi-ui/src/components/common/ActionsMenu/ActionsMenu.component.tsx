@@ -1,5 +1,5 @@
 import { TypeOfMuiColours } from '@/constants';
-import { MoreVert, SvgIconComponent } from '@mui/icons-material';
+import MoreVert from '@mui/icons-material/MoreVert';
 import {
   Box,
   BoxProps,
@@ -12,12 +12,13 @@ import {
   SvgIconProps,
   Typography,
 } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
 import { MouseEvent, memo, useCallback, useState } from 'react';
 
 export interface ActionsProps {
   title: string;
   color?: TypeOfMuiColours;
-  icon?: SvgIconComponent;
+  icon?: typeof SvgIcon;
   onClick: () => void;
 }
 

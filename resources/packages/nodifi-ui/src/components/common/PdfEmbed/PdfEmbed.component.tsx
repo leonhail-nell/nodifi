@@ -1,4 +1,4 @@
-import { DownloadOutlined } from '@mui/icons-material';
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Button, Link, Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
 

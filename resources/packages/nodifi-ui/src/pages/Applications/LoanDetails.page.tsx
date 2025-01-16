@@ -1,7 +1,8 @@
 import { EditLoanDetailsDrawer, FundingPositionTables, PageLoader, PrimaryLenderDetails } from '@/components';
 import { Modal } from '@/constants';
 import { useGetLoanSpecificDetails, useModal } from '@/hooks';
-import { Calculate, Edit } from '@mui/icons-material';
+import Calculate from '@mui/icons-material/Calculate';
+import Edit from '@mui/icons-material/Edit';
 import { Button, Stack } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 

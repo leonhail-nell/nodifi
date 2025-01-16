@@ -1,6 +1,6 @@
 import { PageContainer, PageHeader, PageTitle } from '@/components';
 import { useApplicants, useApplication } from '@/hooks';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';

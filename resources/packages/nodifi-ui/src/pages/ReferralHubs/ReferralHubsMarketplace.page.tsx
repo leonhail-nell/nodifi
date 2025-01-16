@@ -1,7 +1,7 @@
 import { PageContainer, PageContent, PageHeader, PageTitleWithIcon, ReferralHubsMarketplaceList } from '@/components';
 import { AssetFinanceExchangeLogo } from '@/constants';
 import { useEmbed } from '@/hooks';
-import { HubOutlined } from '@mui/icons-material';
+import HubOutlined from '@mui/icons-material/HubOutlined';
 import { Box, Stack, Typography } from '@mui/material';
 
 export const ReferralHubsMarketplace = () => {

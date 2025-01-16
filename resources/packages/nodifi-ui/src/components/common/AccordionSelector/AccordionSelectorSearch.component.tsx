@@ -1,4 +1,4 @@
-import { Search } from '@mui/icons-material';
+import Search from '@mui/icons-material/Search';
 import { Box, InputAdornment, TextField } from '@mui/material';
 import { ChangeEvent } from 'react';
 

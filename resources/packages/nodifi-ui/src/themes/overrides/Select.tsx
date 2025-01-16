@@ -1,4 +1,4 @@
-import { ExpandMore } from '@mui/icons-material';
+import ExpandMore from '@mui/icons-material/ExpandMore';
 import { Theme } from '@mui/material/styles';
 
 declare module '@mui/material/InputBase' {

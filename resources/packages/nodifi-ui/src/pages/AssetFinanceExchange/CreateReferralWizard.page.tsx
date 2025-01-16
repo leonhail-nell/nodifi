@@ -19,7 +19,10 @@ import {
   TypeOfEnumsReferralType,
 } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ChevronLeft, ChevronRight, ForwardToInbox, Send } from '@mui/icons-material';
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
+import ChevronRight from '@mui/icons-material/ChevronRight';
+import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
+import Send from '@mui/icons-material/Send';
 import { t } from 'i18next';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

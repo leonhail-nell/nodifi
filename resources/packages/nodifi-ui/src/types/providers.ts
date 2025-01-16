@@ -1,7 +1,8 @@
 import { Modal } from '@/constants';
 import { Theme } from '@emotion/react';
-import { SvgIconComponent } from '@mui/icons-material';
-import { ButtonProps, SxProps } from '@mui/material';
+import { type SxProps } from '@mui/material';
+import { type ButtonProps } from '@mui/material/Button';
+import SvgIcon from '@mui/material/SvgIcon';
 import { ReactNode } from 'react';
 
 export interface LayoutProviderContext {
@@ -34,7 +35,7 @@ export type Modal = {
 };
 
 export type ModalActions = {
-  icon?: SvgIconComponent;
+  icon?: typeof SvgIcon;
   text: string;
   onClick: () => void;
   sx?: SxProps<Theme>;

@@ -1,14 +1,12 @@
-import {
-  BusinessOutlined,
-  CalculateOutlined,
-  CorporateFareOutlined,
-  DirectionsCarOutlined,
-  FeedOutlined,
-  FormatListBulletedOutlined,
-  MapsHomeWorkOutlined,
-  MonetizationOnOutlined,
-  SearchOutlined,
-} from '@mui/icons-material';
+import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
+import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
+import CorporateFareOutlined from '@mui/icons-material/CorporateFareOutlined';
+import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined';
+import FeedOutlined from '@mui/icons-material/FeedOutlined';
+import FormatListBulletedOutlined from '@mui/icons-material/FormatListBulletedOutlined';
+import MapsHomeWorkOutlined from '@mui/icons-material/MapsHomeWorkOutlined';
+import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
+import SearchOutlined from '@mui/icons-material/SearchOutlined';
 
 export const CRMTools = [
   {

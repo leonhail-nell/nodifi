@@ -7,7 +7,7 @@ import {
   PageTitle,
   PageTitleProps,
 } from '@/components';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { ReactElement, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 

@@ -10,7 +10,7 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import { useFinancialScorecardForm, useModal } from '@/hooks';
-import { DeleteOutline } from '@mui/icons-material';
+import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';

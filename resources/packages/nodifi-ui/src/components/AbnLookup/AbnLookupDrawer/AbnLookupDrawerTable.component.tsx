@@ -2,7 +2,7 @@ import { KeyValue, LayoutGrid, Motion, StyledTableRow, TableRowCollapse } from '
 import { AbnPageOptions } from '@/constants';
 import { useAbnSearch } from '@/hooks';
 import { ParseNameSearchResultsInterface, abnEntityDetails, formatAbn, formatAcn } from '@/utils';
-import { ExpandMoreOutlined } from '@mui/icons-material';
+import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import {
   Box,
   Chip,

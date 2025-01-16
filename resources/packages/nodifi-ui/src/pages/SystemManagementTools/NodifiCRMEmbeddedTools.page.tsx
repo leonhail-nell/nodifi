@@ -1,13 +1,11 @@
 import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
 import { useFeatureAccess } from '@/hooks';
-import {
-  AddModeratorOutlined,
-  DescriptionOutlined,
-  GroupsOutlined,
-  IntegrationInstructionsOutlined,
-  SettingsOutlined,
-  StorefrontOutlined,
-} from '@mui/icons-material';
+import AddModeratorOutlined from '@mui/icons-material/AddModeratorOutlined';
+import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+import GroupsOutlined from '@mui/icons-material/GroupOutlined';
+import IntegrationInstructionsOutlined from '@mui/icons-material/IntegrationInstructionsOutlined';
+import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
+import StorefrontOutlined from '@mui/icons-material/StorefrontOutlined';
 import { Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 

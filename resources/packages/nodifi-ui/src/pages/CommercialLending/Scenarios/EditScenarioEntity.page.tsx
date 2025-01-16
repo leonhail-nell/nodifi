@@ -14,7 +14,7 @@ import { useNotifications } from '@/providers';
 import { EditScenarioEntitySchemaType, editScenarioEntitySchema } from '@/schemas';
 import { createId } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { DeleteOutlined } from '@mui/icons-material';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

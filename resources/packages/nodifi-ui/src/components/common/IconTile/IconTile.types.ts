@@ -1,9 +1,9 @@
-import { SvgIconComponent } from '@mui/icons-material';
 import { BoxProps } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
 import { ResponsiveStyleValue } from '@mui/system';
 
 export interface IconTileProps extends BoxProps {
-  icon: SvgIconComponent;
+  icon: typeof SvgIcon;
   bgColour?: ResponsiveStyleValue<string>;
   iconColour?: ResponsiveStyleValue<string>;
 }

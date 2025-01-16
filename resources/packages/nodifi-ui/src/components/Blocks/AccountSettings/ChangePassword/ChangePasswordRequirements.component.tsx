@@ -1,6 +1,7 @@
 import { ChangePasswordSchemaType } from '@/schemas';
 import { passwordRequirements } from '@/utils';
-import { CheckCircleOutline, HighlightOff } from '@mui/icons-material';
+import CheckCircleOutline from '@mui/icons-material/CheckCircleOutline';
+import HighlightOff from '@mui/icons-material/HighlightOff';
 import { FormLabel, LinearProgress, Stack, Typography } from '@mui/material';
 import { passwordStrength } from 'check-password-strength';
 import { useMemo } from 'react';

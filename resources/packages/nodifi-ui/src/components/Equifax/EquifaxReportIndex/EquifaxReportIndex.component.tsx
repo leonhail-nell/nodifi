@@ -11,7 +11,9 @@ import { useEquifaxReports, useModal } from '@/hooks';
 import { EquifaxFilters, EquifaxReportHistoryQuery } from '@/types';
 import { EquifaxEnumsReportType, EquifaxEnumsStatus, TypeOfEquifaxEnumsStatus } from '@/types/enums';
 import { isKeywordPresent } from '@/utils';
-import { FileOpenOutlined, FilterList, Sync } from '@mui/icons-material';
+import FileOpenOutlined from '@mui/icons-material/FileOpenOutlined';
+import FilterList from '@mui/icons-material/FilterList';
+import Sync from '@mui/icons-material/Sync';
 import {
   Box,
   Button,

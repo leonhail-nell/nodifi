@@ -1,4 +1,4 @@
-import { BaseDialog } from '@/index';
+import { BaseDialog } from '@/components';
 import { Stack, Typography } from '@mui/material';
 import { useBlocker } from 'react-router-dom';
 

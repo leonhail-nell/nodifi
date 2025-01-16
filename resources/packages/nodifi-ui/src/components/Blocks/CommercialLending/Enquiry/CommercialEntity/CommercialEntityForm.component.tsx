@@ -2,7 +2,8 @@ import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField } f
 import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
 import { CommercialEntitySchemaType } from '@/schemas';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
-import { SearchOutlined, WarningAmber } from '@mui/icons-material';
+import SearchOutlined from '@mui/icons-material/SearchOutlined';
+import WarningAmber from '@mui/icons-material/WarningAmber';
 import { Alert, AlertTitle, Autocomplete, Button, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';

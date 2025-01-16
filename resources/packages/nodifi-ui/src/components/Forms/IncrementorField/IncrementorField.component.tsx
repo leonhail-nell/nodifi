@@ -1,5 +1,6 @@
 import { isNumber } from '@/utils';
-import { Add, Remove } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import Remove from '@mui/icons-material/Remove';
 import { IconButton, TextField } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, FieldPath, FieldValues } from 'react-hook-form';
