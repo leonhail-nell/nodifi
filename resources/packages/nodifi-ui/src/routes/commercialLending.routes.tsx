@@ -5,7 +5,7 @@ import { Navigate, RouteObject } from 'react-router-dom';
 export const commercialLendingRoutes = (): RouteObject[] => {
   return [
     {
-      path: 'commercial-lending',
+      path: 'commercial',
       errorElement: <ApplicationErrorBoundary />,
       children: [
         {

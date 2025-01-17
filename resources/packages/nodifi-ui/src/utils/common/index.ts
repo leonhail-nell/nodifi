@@ -44,7 +44,6 @@ export * from './passwordRequirements';
 export * from './queryKeys';
 export * from './referenceKindFrom';
 export * from './removeNonNumeric';
-export * from './resolveApplicationPath';
 export * from './toPascalCase';
 export * from './transformNumberToCurrency';
 export * from './updateDocumentTitle';

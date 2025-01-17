@@ -10,7 +10,6 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
-import { resolveApplicationPath } from '@/utils';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import FilterList from '@mui/icons-material/FilterList';
@@ -208,7 +207,7 @@ export const FeasibilityTable = () => {
   );
 
   const basePath = useMemo(() => {
-    return includesApplicationPath ? './tools' : `../${resolveApplicationPath(applicationData)}/feasibility/tools`;
+    return includesApplicationPath ? './tools' : `../${applicationData?.applicationFormType}/feasibility/tools`;
   }, [applicationData, includesApplicationPath]);
 
   const handleClickRow = useCallback(

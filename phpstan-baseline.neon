@@ -4036,11 +4036,6 @@ parameters:
 			path: app/Enablement/Data/Responses/FundingInsuranceData.php
 
 		-
-			message: "#^Parameter \\$toType of callable App\\\\Enablement\\\\Actions\\\\ChangeApplicationType expects App\\\\Nodifi\\\\Enum\\\\ApplicantType, App\\\\Nodifi\\\\Enum\\\\ApplicantType\\|null given\\.$#"
-			count: 1
-			path: app/Enablement/Http/Controllers/ChangeApplicationTypeController.php
-
-		-
 			message: "#^Cannot access property \\$email on App\\\\User\\|null\\.$#"
 			count: 2
 			path: app/Enablement/Http/Controllers/EnablementPageController.php

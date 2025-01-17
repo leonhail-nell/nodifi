@@ -25,7 +25,7 @@ const ConsolidatedGroupList = () => {
   const { application } = useNavigationContext();
 
   const createPath = useCallback((route: string) => {
-    return `commercial-lending/discovery/role-tree/consolidated-group/${route}`;
+    return `commercial/discovery/role-tree/consolidated-group/${route}`;
   }, []);
 
   if (!application) {
@@ -106,7 +106,7 @@ const NodeList = ({ nodeId, entityParentKindId, structureId }: NodeListProps) =>
   const createPath = useCallback(
     (route: string) => {
       if (isCommercial) {
-        return `commercial-lending/discovery/role-tree/${structureId}/${nodeId}/${route}`;
+        return `commercial/discovery/role-tree/${structureId}/${nodeId}/${route}`;
       }
 
       return `business/entity-structure/role-tree/${structureId}/${nodeId}/${route}`;

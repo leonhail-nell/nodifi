@@ -2,7 +2,6 @@ import { ActionsMenu } from '@/components';
 import { DateFormat } from '@/constants';
 import { useApplication, useCreditPapers, useDeleteCreditPaper, useIncludesApplicationPath } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { resolveApplicationPath } from '@/utils';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import EditOutlined from '@mui/icons-material/EditOutlined';
@@ -45,7 +44,7 @@ export const CreditPapersTable = () => {
   } = useCreditPapers(page, rowsPerPage, application, { useErrorBoundary: true });
 
   const basePath = useMemo(() => {
-    return includesApplicationPath ? '.' : `../${resolveApplicationPath(applicationData)}/credit-papers`;
+    return includesApplicationPath ? '.' : `../${applicationData?.applicationFormType}/credit-papers`;
   }, [applicationData, includesApplicationPath]);
 
   const handleClickRow = (creditPaper: string, isDraft: boolean) => {

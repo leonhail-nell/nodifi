@@ -9,6 +9,7 @@ import { useApplicationQuotes } from './useApplicationQuotes.mock';
 import { useAssetsAndLiabilities } from './useAssetsAndLiabilities.mock';
 import { useBASCalculator } from './useBASCalculator.mock';
 import { useBrokerHub } from './useBrokerHub.mock';
+import { useChangeApplicationType } from './useChangeApplicationType.mock';
 import { useCommercialEntities } from './useCommercialEntities.mock';
 import { useCommercialLenders } from './useCommercialLenders.mock';
 import { useCopyableAddressHistories } from './useCopyableAddressHistories.mock';
@@ -21,6 +22,7 @@ import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBroke
 import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.mock';
 import { useEnquiry } from './useEnquiry.mock';
 import { useEquifax } from './useEquifax.mock';
+import { useGetApplicationType } from './useGetApplicationType.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
@@ -46,11 +48,11 @@ import { useReferences } from './useReferences.mock';
 import { useRoleTree } from './useRoleTree.mock';
 import { useServiceabilityCalculator } from './useServiceabilityCalculator.mock';
 import { useSimpleKYC } from './useSimpleKYC.mock';
+import { useStructure } from './useStructure.mock';
 import { useSuggestedTarget } from './useSuggestedTarget.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
 import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
-import { useStructure } from './useStructure.mock';
 
 export const handlers = [
   ...useApplication,
@@ -106,4 +108,6 @@ export const handlers = [
   ...useCreditPapers,
   ...useGetIndividualBusinessDetails,
   ...useStructure,
+  ...useGetApplicationType,
+  ...useChangeApplicationType,
 ];

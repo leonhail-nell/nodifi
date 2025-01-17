@@ -5,27 +5,15 @@ import { Navigate, useParams } from 'react-router-dom';
 export const ApplicationLoader = () => {
   const { application: applicationGuid } = useParams();
   const { isLoading } = useApplication(applicationGuid);
-  const { isIndividualForBusiness, isIndividualNotForBusiness, isBusiness, isCommercial } = useApplicationType();
+  const { isCommercial } = useApplicationType();
 
   if (isLoading) {
     return <PageLoader isLoading />;
   }
 
-  if (isIndividualForBusiness) {
-    return <Navigate to={'./individual/people'} />;
-  }
-
-  if (isIndividualNotForBusiness) {
-    return <Navigate to={'./individual'} />;
-  }
-
-  if (isBusiness) {
-    return <Navigate to={'./business'} />;
-  }
-
   if (isCommercial) {
-    return <Navigate to={'./commercial-lending/enquiry'} />;
+    return <Navigate to={'./entities'} />;
   }
 
-  throw new Error('Unsupported application type.');
+  return <Navigate to={'./loan-details'} />;
 };

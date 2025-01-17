@@ -8,9 +8,9 @@ import {
   PrimaryEntityRequiredPrompt,
 } from '@/components';
 import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '@/hooks';
-import { resolveApplicationPath } from '@/utils';
+import { EnumsApplicationsApplicationFormType } from '@/types/enums';
 import { Stack } from '@mui/material';
-import { ReactElement } from 'react';
+import { ReactElement, useMemo } from 'react';
 import { Outlet, useParams } from 'react-router-dom';
 
 export const ApplicationLayout = (): ReactElement => {
@@ -18,6 +18,14 @@ export const ApplicationLayout = (): ReactElement => {
   const { data: applicationData, isLoading } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
   const { isRoute } = useBusinessOrCommercialLayoutRoute();
+
+  const addPrimaryEntityPath = useMemo(
+    () =>
+      applicationData?.applicationFormType === EnumsApplicationsApplicationFormType.Commercial
+        ? '/enquiry/primary-entity/create'
+        : '/entity-structure/add-primary-borrower',
+    [applicationData?.applicationFormType]
+  );
 
   if (isLoading) {
     return <PageLoader isLoading />;
@@ -47,7 +55,7 @@ export const ApplicationLayout = (): ReactElement => {
           <Stack alignContent={'center'} justifyContent={'center'} width={350}>
             <PrimaryEntityRequiredPrompt
               description={'Please add a primary entity prior to viewing the application.'}
-              linkTo={`./${resolveApplicationPath(applicationData)}/enquiry/primary-entity/create`}
+              linkTo={`./${applicationData?.applicationFormType}${addPrimaryEntityPath}`}
             />
           </Stack>
         </Stack>

@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\LoanType;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -14,7 +15,8 @@ uses(TenantedTestCase::class);
 
 it('returns application type data', function (
     string $factoryMethod,
-    callable $type,
+    callable $applicationFormType,
+    callable $loanType,
     bool $isForBusinessUse,
 ) {
     $application = Application::factory()->{$factoryMethod}()->create([
@@ -28,30 +30,34 @@ it('returns application type data', function (
     ]))
         ->assertOk()
         ->assertJson([
-            'type' => $type(),
+            'applicationFormType' => $applicationFormType(),
+            'loanType' => $loanType(),
             'isForBusinessUse' => $isForBusinessUse,
         ]);
 })->with([
     'Consumer Individual' => [
         'consumerIndividual',
-        fn () => (string) ApplicantType::person(),
+        fn () => ApplicationFormType::Individual->value,
+        fn () => LoanType::assetFinance(),
         false,
     ],
     'Commercial Individual' => [
         'commercialIndividual',
-        fn () => (string) ApplicantType::person(),
+        fn () => ApplicationFormType::Individual->value,
+        fn () => LoanType::assetFinance(),
         true,
     ],
     'Commerical Entity' => [
         'commercialEntity',
-        fn () => (string) ApplicantType::business(),
+        fn () => ApplicationFormType::Business->value,
+        fn () => LoanType::assetFinance(),
         true,
     ],
 ]);
 
 it('resolves applicant type when there is no application structure', function () {
     $application = Application::factory()->create([
-        'type' => (string) ApplicationType::consumerIndividual(),
+        'type' => ApplicationType::consumerIndividual(),
         'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
     ]);
 
@@ -62,7 +68,8 @@ it('resolves applicant type when there is no application structure', function ()
     ]))
         ->assertOk()
         ->assertJson([
-            'type' => ApplicantType::person(),
+            'applicationFormType' => ApplicationFormType::Individual->value,
+            'loanType' => null,
             'isForBusinessUse' => false,
         ]);
 });

@@ -57,6 +57,11 @@ final class RestructureToBusinessApplication
             $this->application->parts()->delete();
         }
 
+        // Update application type.
+        $this->application->forceFill([
+            'type' => null,
+        ])->save();
+
         // Update loan.
         $this->application->refresh()->loan?->forceFill([
             'kind_id' => Kinds\Loan::company(),

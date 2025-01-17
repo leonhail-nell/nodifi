@@ -1,24 +1,33 @@
+import {
+  ChangeApplicationStatusDialog,
+  ChangeApplicationTypeDialog,
+  ConfigurePrintApplicationForBusinessApplicant,
+  SendFactFindDialog,
+  SendPrivacyPolicyAndCreditGuideDialog,
+} from '@/components';
 import { Modal } from '@/constants';
 import {
   useApplication,
+  useApplicationType,
   useFeatureAccess,
   useModal,
   usePrintApplication,
   usePrintIndividualApplication,
 } from '@/hooks';
-import { EnablementEnumsComplianceDocumentType, NodifiEnumApplicantType } from '@/types/enums';
+import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@/types/enums';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
 import SwapHoriz from '@mui/icons-material/SwapHoriz';
-import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem } from '@mui/material';
-import { MouseEvent, useCallback } from 'react';
+import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, MenuItemProps } from '@mui/material';
+import { MouseEvent, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ChangeApplicationStatusDialog } from '../ChangeApplicationStatusDialog';
-import { ChangeApplicationTypeDialog } from '../ChangeApplicationTypeDialog';
-import { ConfigurePrintApplicationForBusinessApplicant } from '../ConfigurePrintApplicationForBusinessApplicantDialog';
-import { SendFactFindDialog } from '../SendFactFindDialog';
-import { SendPrivacyPolicyAndCreditGuideDialog } from '../SendPrivacyPolicyAndCreditGuideDialog';
+
+type ApplicationHeaderMenuAction = Pick<MenuItemProps, 'onClick' | 'disabled' | 'divider'> & {
+  label: string;
+  icon: JSX.Element;
+  listItemSx?: MenuItemProps['sx'];
+};
 
 export const ApplicationHeaderMenu = ({
   anchor,
@@ -29,6 +38,7 @@ export const ApplicationHeaderMenu = ({
 }) => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
+  const { isCommercial } = useApplicationType();
   const { mutateAsync: printApplication, isLoading: isGeneratingPdf } = usePrintApplication(application);
   const { mutateAsync: printIndividualApplication, isLoading: isPrintingIndividualPdf } =
     usePrintIndividualApplication(application);
@@ -118,6 +128,114 @@ export const ApplicationHeaderMenu = ({
     [navigate, handleClose]
   );
 
+  const applicationHeaderMenuActions: ApplicationHeaderMenuAction[] = useMemo(() => {
+    if (isCommercial) {
+      return [
+        {
+          label: applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q',
+          onClick: handleSendPrivacyAndCreditGuide,
+          icon: <DescriptionOutlined />,
+        },
+        ...(applicationData?.crm !== EnumsCrm.MyCRM
+          ? [
+              {
+                label: 'Change Application Type',
+                onClick: handleChangeApplicationType,
+                icon: <SwapHoriz />,
+              },
+            ]
+          : []),
+        {
+          label: 'Bugs and Feedback',
+          onClick: handleOpenBugFeedbackDialog,
+          icon: <BugReportOutlined color={'info'} />,
+          listItemSx: {
+            '& .MuiListItemText-primary': {
+              color: (theme) => theme.palette.info.main,
+            },
+          },
+        },
+      ];
+    }
+
+    return [
+      {
+        label: 'Send Fact Find',
+        onClick: handleSendFactFind,
+        icon: <DescriptionOutlined />,
+      },
+      {
+        label: applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q',
+        onClick: handleSendPrivacyAndCreditGuide,
+        icon: <DescriptionOutlined />,
+      },
+      ...(isAccessible('enablementV2') &&
+      applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd
+        ? [
+            {
+              label: 'Generate CPD Document',
+              onClick: handleGenerateCpdd,
+              icon: <DescriptionOutlined />,
+            },
+          ]
+        : []),
+      ...(isAccessible('enablementV2') &&
+      applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid
+        ? [
+            {
+              label: 'Send BID Document',
+              onClick: handleSendBid,
+              icon: <DescriptionOutlined />,
+            },
+          ]
+        : []),
+      {
+        label: 'Print Application',
+        onClick: handlePrintApplication,
+        icon: isGeneratingPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />,
+        disabled: isGeneratingPdf,
+      },
+      {
+        label: 'Print Application - New',
+        onClick: handleNewPrintApplication,
+        icon: isPrintingIndividualPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />,
+        disabled: isPrintingIndividualPdf,
+        divider: true,
+      },
+      {
+        label: 'Change Application Type',
+        onClick: handleChangeApplicationType,
+        icon: <SwapHoriz />,
+      },
+      {
+        label: 'Bugs and Feedback',
+        onClick: handleOpenBugFeedbackDialog,
+        icon: <BugReportOutlined color={'info'} />,
+        listItemSx: {
+          '& .MuiListItemText-primary': {
+            color: (theme) => theme.palette.info.main,
+          },
+        },
+      },
+    ];
+  }, [
+    applicationData?.complianceDocumentType,
+    applicationData?.crm,
+    applicationData?.isCommercial,
+    handleChangeApplicationType,
+    handleGenerateCpdd,
+    handleNewPrintApplication,
+    handleOpenBugFeedbackDialog,
+    handlePrintApplication,
+    handleSendBid,
+    handleSendFactFind,
+    handleSendPrivacyAndCreditGuide,
+    isAccessible,
+    isCommercial,
+    isGeneratingPdf,
+    isPrintingIndividualPdf,
+  ]);
+
   return (
     <>
       <Menu
@@ -132,71 +250,18 @@ export const ApplicationHeaderMenu = ({
           },
         }}
       >
-        <MenuItem onClick={handleSendFactFind}>
-          <ListItemIcon>
-            <DescriptionOutlined />
-          </ListItemIcon>
-          <ListItemText>Send Fact Find</ListItemText>
-        </MenuItem>
-        <MenuItem onClick={handleSendPrivacyAndCreditGuide}>
-          <ListItemIcon>
-            <DescriptionOutlined />
-          </ListItemIcon>
-          <ListItemText>{applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q'}</ListItemText>
-        </MenuItem>
-        {isAccessible('enablementV2') &&
-          applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd && (
-            <MenuItem onClick={handleGenerateCpdd}>
-              <ListItemIcon>
-                <DescriptionOutlined />
-              </ListItemIcon>
-              <ListItemText>Generate CPD Document</ListItemText>
-            </MenuItem>
-          )}
-        {isAccessible('enablementV2') &&
-          applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid && (
-            <MenuItem onClick={handleSendBid}>
-              <ListItemIcon>
-                <DescriptionOutlined />
-              </ListItemIcon>
-              <ListItemText>Send BID Document</ListItemText>
-            </MenuItem>
-          )}
-        <MenuItem onClick={handlePrintApplication} disabled={isGeneratingPdf}>
-          <ListItemIcon>
-            {isGeneratingPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />}
-          </ListItemIcon>
-          <ListItemText>Print Application</ListItemText>
-        </MenuItem>
-        <MenuItem onClick={handleNewPrintApplication} divider disabled={isPrintingIndividualPdf}>
-          <ListItemIcon>
-            {isPrintingIndividualPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />}
-          </ListItemIcon>
-          <ListItemText>Print Application - New</ListItemText>
-        </MenuItem>
-        <MenuItem onClick={handleChangeApplicationType}>
-          <ListItemIcon>
-            <SwapHoriz />
-          </ListItemIcon>
-          <ListItemText>Change Application Type</ListItemText>
-        </MenuItem>
-        <MenuItem onClick={handleOpenBugFeedbackDialog}>
-          <ListItemIcon>
-            <BugReportOutlined color={'info'} />
-          </ListItemIcon>
-          <ListItemText
-            sx={{
-              '& .MuiListItemText-primary': {
-                color: (theme) => theme.palette.info.main,
-              },
-            }}
-          >
-            Bugs and Feedback
-          </ListItemText>
-        </MenuItem>
+        {applicationHeaderMenuActions.map((action, index) => (
+          <MenuItem key={index} onClick={action.onClick} disabled={action.disabled} divider={action.divider}>
+            <ListItemIcon>{action.icon}</ListItemIcon>
+            <ListItemText sx={action.listItemSx}>{action.label}</ListItemText>
+          </MenuItem>
+        ))}
       </Menu>
 
-      <ChangeApplicationTypeDialog open={isChangeApplicationTypeOpen} />
+      <ChangeApplicationTypeDialog
+        isMyCRMContext={applicationData?.crm == EnumsCrm.MyCRM}
+        open={isChangeApplicationTypeOpen}
+      />
       <ChangeApplicationStatusDialog />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />

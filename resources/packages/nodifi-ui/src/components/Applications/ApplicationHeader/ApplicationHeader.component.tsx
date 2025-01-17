@@ -1,7 +1,7 @@
 import { ApplicationHeaderMenu, ApplicationStatusStage, ApplicationType, PageTitle } from '@/components';
 import { BugFeedbackDialog } from '@/components/common/BugFeedbackDialog/BugFeedbackDialog.component';
 import { Modal } from '@/constants';
-import { useApplication, useGetLenderFlow, useModal, useSubmitToLender } from '@/hooks';
+import { useApplication, useGetLenderFlow, useModal, useRoleTree, useSubmitToLender } from '@/hooks';
 import { useNotifications } from '@/providers';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import { Stack } from '@mui/material';
@@ -15,6 +15,7 @@ export interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
 export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderProps): ReactElement => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const { data: applicationData } = useApplication(application);
+  const { data: roleTreeData } = useRoleTree(application);
   const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
   const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(application);
   const { addNotification } = useNotifications();
@@ -56,10 +57,10 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {
-      navigate(`/v2/applications/${application}`);
+      navigate(`/v2/applications/${application}/${applicationData?.applicationFormType}`);
       handleClose(e);
     },
-    [navigate, application, handleClose]
+    [navigate, application, applicationData?.applicationFormType, handleClose]
   );
 
   const handleEditStatus = useCallback(
@@ -99,11 +100,16 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     ]
   );
 
+  const title = useMemo(
+    () => (roleTreeData?.consolidatedGroupName ? roleTreeData?.consolidatedGroupName : applicationData?.name),
+    [applicationData?.name, roleTreeData?.consolidatedGroupName]
+  );
+
   return (
     <Stack>
       <Stack {...rest}>
         <PageTitle
-          title={applicationData?.name}
+          title={title}
           subtitle={<ApplicationType applicationType={applicationData?.applicationType} />}
           actions={applicationActionsMap}
           subaction={

@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use App\Enablement\Actions\ChangeApplicationType;
+use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part as KindsPart;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -29,7 +29,7 @@ it('does not change the application type and loan type if the application are al
 
     app(ChangeApplicationType::class)->__invoke(
         application: $application,
-        toType: ApplicantType::person(),
+        type: ApplicationFormType::Individual,
         isForBusinessUse: false,
         loanType: LoanType::unsecured(),
         primaryPerson: $application->primaryApplicant(),
@@ -58,7 +58,7 @@ it('changes the application type', function (
 
     app(ChangeApplicationType::class)->__invoke(
         application: $application,
-        toType: $applicantType(),
+        type: $applicantType(),
         isForBusinessUse: $isForBusinessUse,
         loanType: LoanType::assetFinance(),
         primaryPerson: $primaryPerson,
@@ -72,7 +72,7 @@ it('changes the application type', function (
 })->with([
     'consumer individual to sole trader' => [
         'consumerIndividual',
-        fn () => ApplicantType::person(),
+        fn () => ApplicationFormType::Individual,
         true,
         fn () => ApplicationType::commercialSoleTrader(),
         fn () => Kinds\Loan::soleTrader(),
@@ -80,7 +80,7 @@ it('changes the application type', function (
     ],
     'consumer individual to commerical company' => [
         'consumerIndividual',
-        fn () => ApplicantType::business(),
+        fn () => ApplicationFormType::Business,
         true,
         fn () => ApplicationType::commercialCompany(),
         fn () => Kinds\Loan::company(),
@@ -88,7 +88,7 @@ it('changes the application type', function (
     ],
     'commercial company to sole trader' => [
         'commercialEntity',
-        fn () => ApplicantType::person(),
+        fn () => ApplicationFormType::Individual,
         true,
         fn () => ApplicationType::commercialSoleTrader(),
         fn () => Kinds\Loan::soleTrader(),
@@ -96,7 +96,7 @@ it('changes the application type', function (
     ],
     'commercial company to consumer individual' => [
         'commercialEntity',
-        fn () => ApplicantType::person(),
+        fn () => ApplicationFormType::Individual,
         false,
         fn () => ApplicationType::consumerIndividual(),
         fn () => Kinds\Loan::individual(),
@@ -104,7 +104,7 @@ it('changes the application type', function (
     ],
     'chattell mortgage to commercial company' => [
         'commercialIndividual',
-        fn () => ApplicantType::business(),
+        fn () => ApplicationFormType::Business,
         true,
         fn () => ApplicationType::commercialCompany(),
         fn () => Kinds\Loan::company(),
@@ -112,11 +112,19 @@ it('changes the application type', function (
     ],
     'chattell mortgage to consumer individual' => [
         'commercialIndividual',
-        fn () => ApplicantType::person(),
+        fn () => ApplicationFormType::Individual,
         false,
         fn () => ApplicationType::consumerIndividual(),
         fn () => Kinds\Loan::individual(),
         1,
+    ],
+    'commercial company to commercial' => [
+        'commercialEntity',
+        fn () => ApplicationFormType::Commercial,
+        false,
+        fn () => ApplicationType::commercialLending(),
+        fn () => Kinds\Loan::company(),
+        4,
     ],
 ]);
 
@@ -125,7 +133,7 @@ it('will attach a secondary person with a role of non borrowing spouse when chan
 
     app(ChangeApplicationType::class)->__invoke(
         application: $application,
-        toType: ApplicantType::person(),
+        type: ApplicationFormType::Individual,
         isForBusinessUse: false,
         loanType: LoanType::assetFinance(),
         primaryPerson: $application->primaryApplicant(),
@@ -142,7 +150,7 @@ it('will attach a secondary person with a role of applicant when changing the ap
 
     app(ChangeApplicationType::class)->__invoke(
         application: $application,
-        toType: ApplicantType::person(),
+        type: ApplicationFormType::Individual,
         isForBusinessUse: false,
         loanType: LoanType::assetFinance(),
         primaryPerson: $application->primaryApplicant(),
@@ -159,7 +167,7 @@ it('will create a new secondary person with a role of non borrowing spouse when 
 
     app(ChangeApplicationType::class)->__invoke(
         application: $application,
-        toType: ApplicantType::person(),
+        type: ApplicationFormType::Individual,
         isForBusinessUse: false,
         loanType: LoanType::assetFinance(),
         primaryPerson: $application->primaryApplicant(),
@@ -176,7 +184,7 @@ it('will not create a secondary person when the application is for business use'
 
     app(ChangeApplicationType::class)->__invoke(
         application: $application,
-        toType: ApplicantType::person(),
+        type: ApplicationFormType::Individual,
         isForBusinessUse: true,
         loanType: LoanType::assetFinance(),
         primaryPerson: $application->primaryApplicant(),

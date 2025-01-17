@@ -1,5 +1,10 @@
 import { applicationRoutes } from '@/routes';
-import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { application } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
@@ -24,6 +29,7 @@ export const createCreditPaper = () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialLending,
           applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
           isCommercial: true,
           loan: {
             ...application.get.loan,

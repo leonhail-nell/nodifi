@@ -16,11 +16,11 @@ export const useApplicationTabs = (): ApplicationTab[] => {
     return CommercialTabs;
   }
 
-  if (isBusiness || isIndividualForBusiness) {
+  if (isBusiness) {
     return BusinessTabs;
   }
 
-  if (isIndividualNotForBusiness) {
+  if (isIndividualNotForBusiness || isIndividualForBusiness) {
     return IndividualTabs;
   }
 

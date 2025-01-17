@@ -26,4 +26,9 @@ final readonly class RestructureApplication
     {
         return RestructureToBusinessApplication::make($this->application);
     }
+
+    public function commercial(): RestructureToCommercialApplication
+    {
+        return RestructureToCommercialApplication::make($this->application);
+    }
 }

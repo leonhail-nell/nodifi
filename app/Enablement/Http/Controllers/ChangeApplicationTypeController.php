@@ -6,9 +6,9 @@ namespace App\Enablement\Http\Controllers;
 
 use App\Enablement\Actions\ChangeApplicationType;
 use App\Enablement\Http\Requests\ChangeApplicationTypeRequest;
+use App\Enums\Applications\ApplicationFormType;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\LoanType;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +25,7 @@ class ChangeApplicationTypeController extends Controller
 
         DB::transaction(fn () => $changeApplicationType(
             application: $application,
-            toType: ApplicantType::tryFrom($request->input('type')),
+            type: $request->enum('type', ApplicationFormType::class),
             isForBusinessUse: $request->boolean('isForBusinessUse'),
             loanType: LoanType::from($request->input('loanType')),
             primaryPerson: $application->people()->find($request->input('primaryPerson')),

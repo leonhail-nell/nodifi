@@ -2,7 +2,12 @@ import { ApplicationErrorBoundary } from '@/components';
 import { entityTypeOptions } from '@/constants';
 import { NavigationProvider } from '@/providers';
 import { ApplicationLoader, commercialLendingRoutes } from '@/routes';
-import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { application, enquiry, entities, primaryEntity } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
@@ -27,7 +32,7 @@ describe('Enquiry', () => {
           ],
         },
       ],
-      initialRoute: `/v2/applications/${application.get.guid}/commercial-lending/enquiry`,
+      initialRoute: `/v2/applications/${application.get.guid}/commercial/enquiry`,
     });
 
     cy.worker([
@@ -36,6 +41,7 @@ describe('Enquiry', () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialLending,
           applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
           isCommercial: true,
           loan: {
             ...application.get.loan,

@@ -27,15 +27,15 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
   const methods = useForm<SetPeopleSchemaType>({
     resolver: zodResolver(setPeopleSchema),
     defaultValues: {
-      primaryPerson: null,
-      secondaryPerson: null,
-      secondaryPersonRole: null,
+      primaryPerson: '',
+      secondaryPerson: '',
+      secondaryPersonRole: '',
     },
     mode: 'onBlur',
     ...(isSuccess &&
       peopleData?.length > 0 && {
         values: {
-          primaryPerson: peopleData[0]?.id,
+          primaryPerson: peopleData[0]?.id ?? '',
         },
       }),
   });

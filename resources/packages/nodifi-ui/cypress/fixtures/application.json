@@ -10,6 +10,7 @@
     "type": "Consumer Asset",
     "applicationType": "Consumer - Individual",
     "applicantType": "people",
+    "applicationFormType": "individual",
     "isCommercial": false,
     "target": null,
     "referralType": "Co-Pilot",

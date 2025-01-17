@@ -1,12 +1,6 @@
 import { PasswordRequiremetTypes } from '@/types';
 import { NodifiEnumValuesState } from '@/types/enums';
 
-export const ApplicationPath = {
-  individual: 'individual',
-  business: 'business',
-  commercialLending: 'commercial-lending',
-} as const;
-
 export const LoadingStatus = {
   Idle: 'idle',
   Loading: 'loading',

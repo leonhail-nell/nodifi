@@ -46,27 +46,27 @@ export const IndividualNavigationItems = [
 
 export const CommercialLendingNavigationItems = [
   {
-    route: 'commercial-lending/enquiry',
+    route: 'commercial/enquiry',
     title: 'Enquiry',
     icon: EditNoteOutlined,
   },
   {
-    route: 'commercial-lending/discovery',
+    route: 'commercial/discovery',
     title: 'Discovery',
     icon: ExploreOutlined,
   },
   {
-    route: 'commercial-lending/feasibility',
+    route: 'commercial/feasibility',
     title: 'Feasibility',
     icon: BalanceOutlined,
   },
   {
-    route: 'commercial-lending/scenarios',
+    route: 'commercial/scenarios',
     title: 'Scenarios',
     icon: AccountBalanceOutlined,
   },
   {
-    route: 'commercial-lending/credit-papers',
+    route: 'commercial/credit-papers',
     title: 'Credit Papers',
     icon: DescriptionOutlined,
   },

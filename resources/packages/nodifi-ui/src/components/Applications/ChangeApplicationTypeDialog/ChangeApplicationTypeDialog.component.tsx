@@ -1,27 +1,47 @@
 import { BaseDialog, FieldWrapper, SetPeopleDialog, ToggleButtonField } from '@/components';
 import { Modal } from '@/constants';
-import { useChangeApplicationType, useModal } from '@/hooks';
-import { useGetApplicationType } from '@/hooks/Applications/useGetApplicationType';
+import { useChangeApplicationType, useGetApplicationType, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { ChangeApplicationTypeSchemaType, SetPeopleSchemaType, changeApplicationTypeSchema } from '@/schemas';
-import { NodifiEnumApplicantType, NodifiEnumValuesAppLoanType, NodifiEnumValuesLoanType } from '@/types/enums';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumValuesAppLoanType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, MenuItem, Select, ToggleButton, Typography } from '@mui/material';
 import { t } from 'i18next';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
-export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean }) => {
+type ChangeApplicationTypeProps = {
+  isMyCRMContext?: boolean;
+  open: boolean;
+};
+
+export const ChangeApplicationTypeDialog = ({ isMyCRMContext, open = false }: ChangeApplicationTypeProps) => {
   const { application } = useParams();
+  const navigate = useNavigate();
   const { data, isSuccess } = useGetApplicationType(application, open);
   const { addNotification } = useNotifications();
-  const changeApplicationType = useChangeApplicationType();
+  const { mutate: changeApplicationType, isLoading } = useChangeApplicationType({
+    onSuccess: () =>
+      addNotification({
+        title: `Changes have been saved.`,
+        severity: 'success',
+      }),
+    onError: () =>
+      addNotification({
+        title: 'Error changing application type',
+        severity: 'error',
+      }),
+  });
 
   const methods = useForm<ChangeApplicationTypeSchemaType>({
     resolver: zodResolver(changeApplicationTypeSchema),
     defaultValues: {
-      type: NodifiEnumApplicantType.Business,
+      type: EnumsApplicationsApplicationFormType.Business,
       loanType: NodifiEnumValuesLoanType.AssetFinance,
       isForBusinessUse: false,
     },
@@ -29,7 +49,7 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
     ...(isSuccess && data
       ? {
           values: {
-            type: data.type,
+            type: data.applicationFormType ?? EnumsApplicationsApplicationFormType.Business,
             loanType: data.loanType,
             isForBusinessUse: data.isForBusinessUse,
           },
@@ -53,19 +73,41 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
 
   const handleApplicationTypeChange = useCallback(
     (value: string | null) => {
-      if (value === NodifiEnumApplicantType.Business) {
+      if (value === EnumsApplicationsApplicationFormType.Business) {
         setValue('isForBusinessUse', true, {
           shouldValidate: true,
         });
+      }
+
+      if (
+        value === EnumsApplicationsApplicationFormType.Individual ||
+        value === EnumsApplicationsApplicationFormType.Business
+      ) {
+        setValue('loanType', NodifiEnumValuesLoanType.AssetFinance);
       }
     },
     [setValue]
   );
 
+  const showWarning = useMemo(() => {
+    const isSameApplicationType = data?.applicationFormType === typeValue;
+    const isChangingBetweenBusinessAndCommercial =
+      (data?.applicationFormType === EnumsApplicationsApplicationFormType.Business &&
+        typeValue === EnumsApplicationsApplicationFormType.Commercial) ||
+      (data?.applicationFormType === EnumsApplicationsApplicationFormType.Commercial &&
+        typeValue === EnumsApplicationsApplicationFormType.Business);
+
+    if (isSameApplicationType || isChangingBetweenBusinessAndCommercial) {
+      return false;
+    }
+
+    return true;
+  }, [data?.applicationFormType, typeValue]);
+
   const handleSubmitApplicationType = useCallback(
     (people?: SetPeopleSchemaType) => {
       handleSubmit((data) => {
-        changeApplicationType.mutate(
+        changeApplicationType(
           {
             application,
             data: {
@@ -76,29 +118,32 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
             },
           },
           {
-            onSuccess: () => {
-              addNotification({
-                title: `Changes have been saved.`,
-                severity: 'success',
-              });
-            },
-            onError: () => {
-              addNotification({
-                title: 'Error changing application type',
-                severity: 'error',
-              });
+            onSuccess: (_d, { data: { type } }) => {
+              if (type === EnumsApplicationsApplicationFormType.Commercial) {
+                navigate(`./entities`);
+                return;
+              }
+
+              navigate('./loan-details');
             },
           }
         );
       })();
-      close();
     },
-    [application, changeApplicationType, addNotification, handleSubmit, close]
+    [handleSubmit, changeApplicationType, application, navigate]
   );
 
   const handleUpdateApplicationType = useCallback(() => {
-    typeValue === NodifiEnumApplicantType.Business ? handleSubmitApplicationType() : openSetPeopleDialog();
+    typeValue === EnumsApplicationsApplicationFormType.Individual
+      ? openSetPeopleDialog()
+      : handleSubmitApplicationType();
   }, [typeValue, handleSubmitApplicationType, openSetPeopleDialog]);
+
+  const applicationTypeOptions = isMyCRMContext
+    ? Object.values(EnumsApplicationsApplicationFormType).filter(
+        (type) => type !== EnumsApplicationsApplicationFormType.Commercial
+      )
+    : Object.values(EnumsApplicationsApplicationFormType);
 
   return (
     <BaseDialog
@@ -109,7 +154,7 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
         buttonProps: {
           variant: 'contained',
           color: 'primary',
-          loading: changeApplicationType.isLoading,
+          loading: isLoading,
           disabled: !isDirty,
         },
       }}
@@ -144,9 +189,9 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
                   handleApplicationTypeChange(e.target.value);
                 }}
               >
-                {Object.values(NodifiEnumApplicantType).map((type) => (
+                {applicationTypeOptions.map((type) => (
                   <MenuItem key={type} value={type}>
-                    {t(type, { ns: 'applicantType' })}
+                    {t(`applicationFormType.${type}`, { ns: 'changeApplicationTypeDialog' })}
                   </MenuItem>
                 ))}
               </Select>
@@ -154,7 +199,7 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
           />
         )}
       />
-      {typeValue === NodifiEnumApplicantType.Person && (
+      {typeValue === EnumsApplicationsApplicationFormType.Individual && (
         <FieldWrapper
           fieldId="forBusiness"
           label="Is this for at least 50% business use?"
@@ -168,32 +213,37 @@ export const ChangeApplicationTypeDialog = ({ open = false }: { open: boolean })
           )}
         />
       )}
-      <FieldWrapper
-        fieldId="loanType"
-        label="Loan Type"
-        error={!!errors.loanType}
-        errorMessage={errors.loanType?.message}
-        renderField={() => (
-          <ToggleButtonField id={'loanType'} name={'loanType'} control={control} exclusive>
-            <ToggleButton value={NodifiEnumValuesLoanType.AssetFinance}>
-              {isForBusinessUseValue
-                ? t(NodifiEnumValuesAppLoanType.CommercialAsset, { ns: 'appLoanType' })
-                : t(NodifiEnumValuesAppLoanType.ConsumerAsset, { ns: 'appLoanType' })}
-            </ToggleButton>
-            <ToggleButton value={NodifiEnumValuesLoanType.Unsecured}>
-              {isForBusinessUseValue
-                ? t(NodifiEnumValuesAppLoanType.BusinessFunding, { ns: 'appLoanType' })
-                : t(NodifiEnumValuesAppLoanType.PersonalLoan, { ns: 'appLoanType' })}
-            </ToggleButton>
-          </ToggleButtonField>
-        )}
-      />
-      <Alert severity="warning">
-        <Typography variant="body2">
-          Warning. Changing to {typeValue} will remove the roles from the individuals on the application. These can be
-          re-added by selecting an existing person.
-        </Typography>
-      </Alert>
+      {typeValue !== EnumsApplicationsApplicationFormType.Commercial && (
+        <FieldWrapper
+          fieldId="loanType"
+          label="Loan Type"
+          error={!!errors.loanType}
+          errorMessage={errors.loanType?.message}
+          renderField={() => (
+            <ToggleButtonField id={'loanType'} name={'loanType'} control={control} exclusive>
+              <ToggleButton value={NodifiEnumValuesLoanType.AssetFinance}>
+                {isForBusinessUseValue
+                  ? t(NodifiEnumValuesAppLoanType.CommercialAsset, { ns: 'appLoanType' })
+                  : t(NodifiEnumValuesAppLoanType.ConsumerAsset, { ns: 'appLoanType' })}
+              </ToggleButton>
+              <ToggleButton value={NodifiEnumValuesLoanType.Unsecured}>
+                {isForBusinessUseValue
+                  ? t(NodifiEnumValuesAppLoanType.BusinessFunding, { ns: 'appLoanType' })
+                  : t(NodifiEnumValuesAppLoanType.PersonalLoan, { ns: 'appLoanType' })}
+              </ToggleButton>
+            </ToggleButtonField>
+          )}
+        />
+      )}
+      {showWarning && (
+        <Alert severity="warning">
+          <Typography variant="body2">
+            Warning. Changing to {t(`applicationFormType.${typeValue}`, { ns: 'changeApplicationTypeDialog' })} will
+            remove the roles from the individuals on the application. These can be re-added by selecting an existing
+            person.
+          </Typography>
+        </Alert>
+      )}
       <SetPeopleDialog onSubmit={handleSubmitApplicationType} isForBusinessUse={isForBusinessUseValue} />
     </BaseDialog>
   );

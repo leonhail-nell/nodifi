@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\ApplicationFormType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -27,6 +28,7 @@ it('restructures an empty application that has not been persisted to individual'
 
     expect($application->refresh())
         ->applicant_type->toBe(ApplicantType::person())
+        ->application_form_type->toBe(ApplicationFormType::Individual)
         ->loan->finance_for_business_purposes->toBe(YesNo::No->value)
         ->loan->loan_type->toBe(LoanType::assetFinance()->value)
         ->type->value->toBe(ApplicationType::consumerIndividualNonBorrowingSpouse()->value)
@@ -39,6 +41,7 @@ it('does not change an individual application if no changes are given', function
 
     expect(RestructureApplication::make($application)->individual()->save())
         ->applicant_type->toBe(ApplicantType::person())
+        ->application_form_type->toBe(ApplicationFormType::Individual)
         ->loan->finance_for_business_purposes->toBe(YesNo::No->value)
         ->loan->loan_type->toBe(LoanType::assetFinance()->value)
         ->type->value->toBe(ApplicationType::consumerIndividual()->value)
@@ -53,6 +56,7 @@ it('does not change an individual application with a secondary person if no chan
 
     expect(RestructureApplication::make($application)->individual()->save())
         ->applicant_type->toBe(ApplicantType::person())
+        ->application_form_type->toBe(ApplicationFormType::Individual)
         ->loan->finance_for_business_purposes->toBe(YesNo::No->value)
         ->loan->loan_type->toBe(LoanType::assetFinance()->value)
         ->type->value->toBe(ApplicationType::consumerJoint()->value)
@@ -67,6 +71,7 @@ it('does not change an individual application with a non-borrowing spouse if no 
 
     expect(RestructureApplication::make($application)->individual()->save())
         ->applicant_type->toBe(ApplicantType::person())
+        ->application_form_type->toBe(ApplicationFormType::Individual)
         ->loan->finance_for_business_purposes->toBe(YesNo::No->value)
         ->loan->loan_type->toBe(LoanType::assetFinance()->value)
         ->type->value->toBe(ApplicationType::consumerIndividualNonBorrowingSpouse()->value)
@@ -176,6 +181,15 @@ it('restructures an existing application structure to an individual application 
     ],
     'business to individual unsecured consumer' => [
         'commercialSoleTrader',
+        true,
+        false,
+        fn () => ApplicantType::person(),
+        fn () => YesNo::No,
+        fn () => LoanType::unsecured(),
+        fn () => ApplicationType::consumerIndividual(),
+    ],
+    'commercial to individual unsecured consumer' => [
+        'commercialLending',
         true,
         false,
         fn () => ApplicantType::person(),
@@ -295,6 +309,15 @@ it('restructures an existing application structure to a joint individual applica
     ],
     'individual to individual unsecured consumer' => [
         'commercialSoleTrader',
+        true,
+        false,
+        fn () => ApplicantType::person(),
+        fn () => YesNo::No,
+        fn () => LoanType::unsecured(),
+        fn () => ApplicationType::consumerJoint(),
+    ],
+    'commercialLending to individual unsecured consumer' => [
+        'commercialLending',
         true,
         false,
         fn () => ApplicantType::person(),
@@ -502,6 +525,95 @@ it('restructures all application structures to a business application', function
         false,
         fn () => LoanType::unsecured(),
         fn () => ApplicationType::commercialCompany(),
+        4,
+    ],
+    'commercialLending to unsecured' => [
+        'commercialLending',
+        false,
+        fn () => LoanType::unsecured(),
+        fn () => ApplicationType::commercialCompany(),
+        0,
+    ],
+]);
+
+it('restructures all application structures to a commercial application', function (
+    string $factory,
+    bool $isSecured,
+    LoanType $expectedLoanType,
+    ApplicationType $expectedStructure,
+    int $expectedParts,
+) {
+    $application = Application::factory()->{$factory}()->create();
+
+    RestructureApplication::make($application)
+        ->commercial()
+        ->save();
+
+    expect($application->refresh())
+        ->applicant_type->toBe(ApplicantType::business())
+        ->loan->finance_for_business_purposes->toBe(YesNo::Yes->value)
+        ->loan->loan_type->toBe($expectedLoanType->value)
+        ->type->value->toBe($expectedStructure->value)
+        ->primaryApplicant()->toBeNull()
+        ->secondaryPerson()->toBeNull();
+
+    expect(PartTree::make($application))
+        ->parts()->toHaveCount($expectedParts);
+})->with([
+    'consumer individual to commercial' => [
+        'consumerIndividual',
+        true,
+        fn () => LoanType::unknown(),
+        fn () => ApplicationType::commercialLending(),
+        0,
+    ],
+    'consumer individual to commercial' => [
+        'consumerIndividual',
+        false,
+        fn () => LoanType::unknown(),
+        fn () => ApplicationType::commercialLending(),
+        0,
+    ],
+    'sole trader to commercial' => [
+        'commercialIndividual',
+        true,
+        fn () => LoanType::unknown(),
+        fn () => ApplicationType::commercialLending(),
+        0,
+    ],
+    'sole trader to commercial' => [
+        'commercialIndividual',
+        false,
+        fn () => LoanType::unknown(),
+        fn () => ApplicationType::commercialLending(),
+        0,
+    ],
+    'commercial company to commercial' => [
+        'commercialEntity',
+        true,
+        fn () => LoanType::unknown(),
+        fn () => ApplicationType::commercialLending(),
+        4,
+    ],
+    'commercial company to commercial' => [
+        'commercialEntity',
+        false,
+        fn () => LoanType::unknown(),
+        fn () => ApplicationType::commercialLending(),
+        4,
+    ],
+    'commercial trust to commercial' => [
+        'commercialTrustCompanyTrustee',
+        true,
+        fn () => LoanType::unknown(),
+        fn () => ApplicationType::commercialLending(),
+        4,
+    ],
+    'commercial trust to commercial' => [
+        'commercialTrustCompanyTrustee',
+        false,
+        fn () => LoanType::unknown(),
+        fn () => ApplicationType::commercialLending(),
         4,
     ],
 ]);

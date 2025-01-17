@@ -11,7 +11,6 @@ import {
   SectionHeader,
 } from '@/components';
 import { useApplication, useGetIndividualBusinessDetails } from '@/hooks';
-import { resolveApplicationPath } from '@/utils';
 import { Stack } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -30,19 +29,19 @@ export const IndividualBusinessDetails = ({
 
   const handleDetailsEdit = useCallback(() => {
     return navigate(
-      `../../../../${resolveApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/details`
+      `../../../../${applicationData?.applicationFormType}/entity-structure/role-tree/${structure}/${node.id}/details`
     );
   }, [navigate, applicationData, structure, node.id]);
 
   const handleFinancialsEdit = useCallback(() => {
     return navigate(
-      `../../../../${resolveApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/income`
+      `../../../../${applicationData?.applicationFormType}/entity-structure/role-tree/${structure}/${node.id}/income`
     );
   }, [navigate, applicationData, structure, node.id]);
 
   const handleAssetsLiabilitiesEdit = useCallback(() => {
     return navigate(
-      `../../../../${resolveApplicationPath(applicationData)}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
+      `../../../../${applicationData?.applicationFormType}/entity-structure/role-tree/${structure}/${node.id}/assets-and-liabilities`
     );
   }, [navigate, applicationData, structure, node.id]);
 

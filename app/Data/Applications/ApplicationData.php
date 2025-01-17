@@ -7,6 +7,8 @@ namespace App\Data\Applications;
 use App\Data\Data;
 use App\Data\MoneyData;
 use App\Enablement\Enums\ComplianceDocumentType;
+use App\Enums\Applications\ApplicationFormType;
+use App\Enums\Crm;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -56,6 +58,8 @@ class ApplicationData extends Data
         public MoneyData $totalMonthlySurplus,
         public string $notes,
         public ?DateTimeImmutable $actualEarlyPayoutDate,
+        public ?Crm $crm,
+        public ApplicationFormType $applicationFormType,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -103,6 +107,8 @@ class ApplicationData extends Data
             ),
             $application->notes ?: '',
             $application->actual_early_payout_date ?: null,
+            $application->group?->crm,
+            $application->application_form_type ?? ApplicationFormType::Individual,
         );
     }
 }

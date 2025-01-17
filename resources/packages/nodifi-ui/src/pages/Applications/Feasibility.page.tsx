@@ -7,7 +7,7 @@ export const Feasibility = () => {
   return (
     <Stack spacing={2}>
       <PageContentActions marginTop={2}>
-        <Link to={'../commercial-lending/feasibility/tools'}>
+        <Link to={'../commercial/feasibility/tools'}>
           <Button variant={'contained'} startIcon={<Add />}>
             Tool
           </Button>

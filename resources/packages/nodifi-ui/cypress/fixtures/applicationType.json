@@ -1,0 +1,47 @@
+{
+  "get": {
+    "business": {
+      "secured": {
+        "applicationFormType": "business",
+        "loanType": "Asset Finance",
+        "isForBusinessUse": true
+      },
+      "unsecured": {
+        "applicationFormType": "business",
+        "loanType": "Unsecured",
+        "isForBusinessUse": true
+      }
+    },
+    "individual": {
+      "isForBusiness": {
+        "secured": {
+          "applicationFormType": "individual",
+          "loanType": "Asset Finance",
+          "isForBusinessUse": true
+        },
+        "unsecured": {
+          "applicationFormType": "individual",
+          "loanType": "Unsecured",
+          "isForBusinessUse": true
+        }
+      },
+      "notForBusiness": {
+        "secured": {
+          "applicationFormType": "individual",
+          "loanType": "Asset Finance",
+          "isForBusinessUse": false
+        },
+        "unsecured": {
+          "applicationFormType": "individual",
+          "loanType": "Unsecured",
+          "isForBusinessUse": false
+        }
+      }
+    },
+    "commercial": {
+      "applicationFormType": "commercial",
+      "loanType": "Unknown",
+      "isForBusinessUse": true
+    }
+  }
+}

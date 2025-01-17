@@ -10,6 +10,7 @@ export * from './useDeleteSecurity';
 export * from './useDownloadCpdd';
 export * from './useEntitiesLayoutRoute';
 export * from './useGetApplicationFiles';
+export * from './useGetApplicationType';
 export * from './useGetBidDetails';
 export * from './useGetBidSecondaryLender';
 export * from './useGetCpddDetails';

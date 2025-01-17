@@ -2,7 +2,12 @@ import { ApplicationErrorBoundary } from '@/components';
 import { entityTypeOptions } from '@/constants';
 import { NavigationProvider } from '@/providers';
 import { ApplicationLoader, commercialLendingRoutes } from '@/routes';
-import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { application, enquiry, entities, lenders, primaryEntity, roleTree } from '@cy/fixtures';
 import { orderBy } from 'lodash';
 import { HttpResponse, http } from 'msw';
@@ -28,7 +33,7 @@ describe('Commercial application', () => {
           ],
         },
       ],
-      initialRoute: `/v2/applications/${application.get.guid}/commercial-lending/enquiry`,
+      initialRoute: `/v2/applications/${application.get.guid}/commercial/enquiry`,
     });
   });
 
@@ -43,6 +48,7 @@ describe('Commercial application', () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialLending,
           applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
           isCommercial: true,
           loan: {
             ...application.get.loan,

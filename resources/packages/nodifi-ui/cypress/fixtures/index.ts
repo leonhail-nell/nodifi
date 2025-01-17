@@ -4,6 +4,7 @@ import accessibleUsers from './accessibleUsers.json';
 import addresses from './addresses.json';
 import applicants from './applicants.json';
 import application from './application.json';
+import applicationType from './applicationType.json';
 import assetsAndLiabilities from './assetsAndLiabilities.json';
 import basCalculator from './basCalculator.json';
 import brokerHub from './brokerHub.json';
@@ -47,6 +48,7 @@ export {
   addresses,
   applicants,
   application,
+  applicationType,
   assetsAndLiabilities,
   basCalculator,
   brokerHub,

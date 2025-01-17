@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Requests;
 
+use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Person;
-use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\LoanType;
-use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -19,7 +18,7 @@ class ChangeApplicationTypeRequest extends FormRequest
         return [
             'type' => [
                 'required',
-                new AcceptedEnum(ApplicantType::class),
+                Rule::enum(ApplicationFormType::class),
             ],
             'loanType' => [
                 'required',
@@ -29,7 +28,7 @@ class ChangeApplicationTypeRequest extends FormRequest
                 ]),
             ],
             'isForBusinessUse' => [
-                'required_if:type,'.ApplicantType::person()->value,
+                'required_if:type,'.ApplicationFormType::Individual->value,
                 'nullable',
                 'boolean',
             ],

@@ -1,5 +1,10 @@
 import { applicationRoutes } from '@/routes';
-import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { application, business, structure } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
@@ -23,6 +28,7 @@ describe('Business application details', () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialLending,
           applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
           isCommercial: true,
           loan: {
             ...application.get.loan,
@@ -191,6 +197,7 @@ describe('Business application details', () => {
         return HttpResponse.json({
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialLending,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
           applicantType: NodifiEnumApplicantType.Business,
           isCommercial: true,
           loan: {
@@ -215,5 +222,33 @@ describe('Business application details', () => {
     cy.get('span').contains('Documents').should('exist');
 
     cy.contains('h2', 'No Primary Entity Set').should('exist');
+  });
+
+  it('uses consolidated group name as the page title when it exists', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          applicationType: NodifiEnumValuesApplicationType.CommercialLending,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
+          applicantType: NodifiEnumApplicantType.Business,
+          isCommercial: true,
+          loan: {
+            ...application.get.loan,
+            loanType: NodifiEnumValuesLoanType.Unknown,
+          },
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
+        return HttpResponse.json({
+          hasConsolidatedGroup: true,
+          consolidatedGroupName: 'My first consolidated group',
+          financialScorecardId: '',
+          structures: [],
+        });
+      }),
+    ]);
+
+    cy.contains('My first consolidated group').should('exist');
   });
 });

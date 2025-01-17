@@ -1,8 +1,8 @@
-import { NodifiEnumApplicantType, NodifiEnumValuesLoanType } from '@/types/enums';
+import { EnumsApplicationsApplicationFormType, NodifiEnumValuesLoanType } from '@/types/enums';
 import { z } from 'zod';
 
 export const changeApplicationTypeSchema = z.object({
-  type: z.nativeEnum(NodifiEnumApplicantType).nullable(),
+  type: z.nativeEnum(EnumsApplicationsApplicationFormType),
   loanType: z.nativeEnum(NodifiEnumValuesLoanType).nullable(),
   isForBusinessUse: z.boolean(),
 });

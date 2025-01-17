@@ -2,7 +2,12 @@ import { ApplicationErrorBoundary } from '@/components';
 import { referenceTypes } from '@/constants';
 import { NavigationProvider } from '@/providers';
 import { ApplicationLoader, businessApplicationRoutes } from '@/routes';
-import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { application, references, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
@@ -39,6 +44,7 @@ describe('Business application', () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialCompany,
           applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Business,
           isCommercial: true,
           loan: {
             ...application.get.loan,

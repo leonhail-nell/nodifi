@@ -1,5 +1,6 @@
 import {
   EnablementQuotesEnumsClientRecommendationReason,
+  EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumKindsAsset,
   NodifiEnumKindsExpense,
@@ -240,6 +241,13 @@ export default {
     [NodifiEnumValuesAppLoanType.CommercialAsset]: 'Equipment Finance',
     [NodifiEnumValuesAppLoanType.BusinessFunding]: 'Business Funding',
   },
+  changeApplicationTypeDialog: {
+    applicationFormType: {
+      [EnumsApplicationsApplicationFormType.Individual]: 'Individual',
+      [EnumsApplicationsApplicationFormType.Business]: 'Business',
+      [EnumsApplicationsApplicationFormType.Commercial]: 'Commercial',
+    },
+  },
   enablementApplicationType: {
     [NodifiEnumValuesApplicationType.ConsumerIndividual]: {
       type: 'Individual Application',
@@ -278,7 +286,7 @@ export default {
       description: '',
     },
     [NodifiEnumValuesApplicationType.CommercialLending]: {
-      type: 'Business Application',
+      type: 'Commercial Application',
       description: '',
     },
   },

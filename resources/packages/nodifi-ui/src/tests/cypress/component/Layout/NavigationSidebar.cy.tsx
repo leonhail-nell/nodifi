@@ -1,5 +1,10 @@
 import { applicationRoutes } from '@/routes';
-import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { application } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
@@ -7,7 +12,7 @@ describe('Navigation Sidebar', () => {
   beforeEach(() => {
     cy.mountRouterComponent({
       routeObject: applicationRoutes,
-      initialRoute: `/v2/applications/${application.get.guid}`,
+      initialRoute: `/v2/applications/${application.get.guid}/${application.get.applicationFormType}`,
     });
   });
 
@@ -22,6 +27,7 @@ describe('Navigation Sidebar', () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.ConsumerIndividual,
           applicantType: NodifiEnumApplicantType.Person,
+          applicationFormType: EnumsApplicationsApplicationFormType.Individual,
           isCommercial: false,
           loan: {
             ...application.get.loan,
@@ -47,6 +53,7 @@ describe('Navigation Sidebar', () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialCompany,
           applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Business,
           isCommercial: true,
           loan: {
             ...application.get.loan,
@@ -67,6 +74,7 @@ describe('Navigation Sidebar', () => {
           ...application.get,
           applicationType: NodifiEnumValuesApplicationType.CommercialLending,
           applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
           isCommercial: true,
           loan: {
             ...application.get.loan,

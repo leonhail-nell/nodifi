@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Application as LenderApplication;
 use App\Enablement\Enums\IndividualDetailsStatus;
+use App\Enums\Applications\ApplicationFormType;
 use App\Enums\ReferralType;
 use App\Events\Application\UpdatedWebhook;
 use App\Http\Controllers\SalesforceDataController;
@@ -59,6 +60,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $purchase_deposit
  * @property-read \App\Nodifi\Money\Money $purchase_trade_in_amount
  * @property-read \App\Nodifi\Money\Money $purchase_payout_amount
+ * @property-read \App\Enums\Applications\ApplicationFormType $application_form_type
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -1435,6 +1437,23 @@ class Application extends Model
     {
         return $this->status?->isDraft()
             && $this->stage?->isNew();
+    }
+
+    public function applicationFormType(): Attribute
+    {
+        return Attribute::get(
+            function () {
+                if ($this->type === ApplicationType::commercialLending()) {
+                    return ApplicationFormType::Commercial;
+                }
+
+                return match ($this->applicant_type) {
+                    ApplicantType::person() => ApplicationFormType::Individual,
+                    ApplicantType::business() => ApplicationFormType::Business,
+                    default => null,
+                };
+            }
+        );
     }
 
     protected function associatedReferralHubAgreement(): Attribute

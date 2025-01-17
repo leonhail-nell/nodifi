@@ -110,6 +110,11 @@ final class RestructureToIndividualApplication
         // Tear down application structure.
         $this->application->parts()->delete();
 
+        // Update application type.
+        $this->application->forceFill([
+            'type' => null,
+        ])->save();
+
         // Update loan.
         $this->application->refresh()->loan?->forceFill([
             'kind_id' => $this->isCommercial

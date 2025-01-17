@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -30,7 +30,7 @@ it('changes the application type', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual->value,
             'isForBusinessUse' => true,
             'loanType' => LoanType::unsecured(),
         ],
@@ -51,7 +51,7 @@ it('only requires the business use and loan type parameter when needed', functio
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::business(),
+            'type' => ApplicationFormType::Business,
             'loanType' => LoanType::unsecured(),
         ],
     )->assertNoContent();
@@ -91,7 +91,7 @@ it('requires for business use for individual applications', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'loanType' => LoanType::unsecured(),
         ],
     )
@@ -115,7 +115,7 @@ it('forbids changing application type when application is closed', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'loanType' => LoanType::unsecured(),
             'isForBusinessUse' => true,
         ],
@@ -138,7 +138,7 @@ it('can change secondary applicant into primary applicant', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'loanType' => LoanType::unsecured(),
             'isForBusinessUse' => false,
             'primaryPerson' => $secondary->id,
@@ -166,7 +166,7 @@ it('can change secondary applicant into non-borrowing spouse', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'loanType' => LoanType::unsecured(),
             'isForBusinessUse' => false,
             'primaryPerson' => $primary->id,
@@ -191,7 +191,7 @@ it('requires loan type', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'isForBusinessUse' => true,
         ],
     )
@@ -211,7 +211,7 @@ it('requires a valid loan type', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'isForBusinessUse' => true,
             'loanType' => null,
         ],
@@ -234,7 +234,7 @@ it('creates a new primary applicant', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'isForBusinessUse' => true,
             'loanType' => LoanType::assetFinance(),
             'primaryPerson' => null,
@@ -261,7 +261,7 @@ it('requires secondary applicant role', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'isForBusinessUse' => true,
             'loanType' => LoanType::assetFinance(),
             'primaryPerson' => $primary->id,
@@ -287,7 +287,7 @@ it('removes primary and secondary applicants for business application', function
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::business(),
+            'type' => ApplicationFormType::Business,
             'isForBusinessUse' => true,
             'loanType' => LoanType::assetFinance(),
             'primaryPerson' => $primary->id,
@@ -315,7 +315,7 @@ it('can create new people for application', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'isForBusinessUse' => false,
             'loanType' => LoanType::assetFinance(),
             'primaryPerson' => null,
@@ -339,7 +339,7 @@ it('requires valid primary person', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'isForBusinessUse' => false,
             'loanType' => LoanType::unsecured(),
             'primaryPerson' => 'Hoo ha!',
@@ -361,7 +361,7 @@ it('only requires secondary person role when it is needed', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => (string) ApplicantType::person(),
+            'type' => ApplicationFormType::Individual,
             'isForBusinessUse' => true,
             'loanType' => LoanType::assetFinance(),
             'primaryPerson' => null,
@@ -371,4 +371,28 @@ it('only requires secondary person role when it is needed', function () {
     )->assertNoContent();
 
     assertEquals($application->refresh()->people->count(), 1);
+});
+
+it('can change application from individual to commercial application', function () {
+    $application = Application::factory()->commercialIndividual()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => ApplicationFormType::Commercial,
+            'isForBusinessUse' => true,
+            'loanType' => LoanType::assetFinance(),
+            'primaryPerson' => null,
+            'secondaryPerson' => null,
+            'secondaryPersonRole' => null,
+        ],
+    )->assertNoContent();
+
+    assertEquals($application->refresh()->applicationType(), ApplicationType::commercialLending()->value);
 });

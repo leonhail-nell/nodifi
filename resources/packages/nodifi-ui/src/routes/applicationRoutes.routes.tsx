@@ -41,16 +41,12 @@ export const applicationRoutes = (): RouteObject[] => [
     errorElement: <ApplicationErrorBoundary />,
     children: [
       {
+        index: true,
+        element: <ApplicationLoader />,
+      },
+      {
         element: <NavigationProvider />,
-        children: [
-          {
-            index: true,
-            element: <ApplicationLoader />,
-          },
-          ...commercialLendingRoutes(),
-          ...individualApplicationRoutes(),
-          ...businessApplicationRoutes(),
-        ],
+        children: [...commercialLendingRoutes(), ...individualApplicationRoutes(), ...businessApplicationRoutes()],
       },
       {
         element: <ApplicationLayout />,

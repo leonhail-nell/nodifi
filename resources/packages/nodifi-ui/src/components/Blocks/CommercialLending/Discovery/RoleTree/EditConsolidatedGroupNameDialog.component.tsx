@@ -1,9 +1,11 @@
-import { BaseDialog, BaseDialogProps } from '@/components';
+import { BaseDialog, BaseDialogProps, FieldWrapper } from '@/components';
 import { useUpdateRoleTree } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { EditConsolidatedGroupNameSchemaType, editConsolidatedGroupNameSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, TextField, Typography } from '@mui/material';
 import { useForm } from 'react-hook-form';
-import { useParams, useRevalidator } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 export interface EditConsolidatedGroupNameDialogProps extends BaseDialogProps {
   title: string;
@@ -19,24 +21,25 @@ export const EditConsolidatedGroupNameDialog = ({
   onClose,
   ...rest
 }: EditConsolidatedGroupNameDialogProps) => {
-  const { register, handleSubmit } = useForm<{ name: string }>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<EditConsolidatedGroupNameSchemaType>({
     defaultValues: {
       name,
     },
+    resolver: zodResolver(editConsolidatedGroupNameSchema),
   });
   const { mutate: updateRoleTree, isLoading: updateRoleTreeIsLoading } = useUpdateRoleTree();
   const { application } = useParams();
   const notifications = useNotifications();
-  const revalidator = useRevalidator();
 
   const handleSave = () => {
     handleSubmit((data) => {
       updateRoleTree(
         { application, consolidatedGroupName: data.name },
         {
-          onSuccess: () => {
-            revalidator.revalidate();
-          },
           onError: () => {
             notifications.addNotification({
               description: 'Error updating consolidated group name',
@@ -79,7 +82,13 @@ export const EditConsolidatedGroupNameDialog = ({
           <Typography>This name is used to group unrelated entities together.</Typography>
         </Stack>
 
-        <TextField fullWidth {...register('name')} />
+        <FieldWrapper
+          fieldId={'name'}
+          label="Name"
+          error={!!errors.name}
+          errorMessage={errors.name?.message}
+          renderField={(error, id) => <TextField id={id} error={error} fullWidth {...register('name')} />}
+        />
       </Stack>
     </BaseDialog>
   );
