@@ -1,12 +1,5 @@
-import { nodifiToolsRoutes } from '@/routes';
-
 describe('ServiceabilityCalculatorFormWrapper', () => {
-  beforeEach(() =>
-    cy.mountRouterComponent({
-      routeObject: nodifiToolsRoutes,
-      initialRoute: '/servicing-calculator',
-    })
-  );
+  beforeEach(() => cy.navigateTo('/servicing-calculator'));
 
   it('renders and contains correct fields', () => {
     cy.contains('Number of Applicants').should('exist');

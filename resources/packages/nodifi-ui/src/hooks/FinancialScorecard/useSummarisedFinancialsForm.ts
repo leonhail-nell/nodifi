@@ -47,11 +47,11 @@ export const useSummarisedFinancialsForm = () => {
     },
     ...(isSuccess && data
       ? {
-          values: {
-            method: data.aggregationMethod || CalculatorsEnumsAggregationMethod.Automatic,
-            businesses: data.aggregateChildren,
-          },
-        }
+        values: {
+          method: data.aggregationMethod || CalculatorsEnumsAggregationMethod.Automatic,
+          businesses: data.aggregateChildren,
+        },
+      }
       : {}),
   });
 
@@ -59,31 +59,31 @@ export const useSummarisedFinancialsForm = () => {
 
   const store = useCallback(
     () =>
-      handleSubmit((values) => {
+      handleSubmit((values) =>
         roleTree?.financialScorecardId
           ? editCalculatorMutation(
-              {
-                application,
-                calculator: roleTree.financialScorecardId,
-                data: transformToScorecardDataRequest(values),
+            {
+              application,
+              calculator: roleTree.financialScorecardId,
+              data: transformToScorecardDataRequest(values),
+            },
+            {
+              onSuccess: () => {
+                navigate('../consolidated-group');
+                close();
               },
-              {
-                onSuccess: () => {
-                  navigate('../consolidated-group');
-                  close();
-                },
-              }
-            )
+            }
+          )
           : createCalculatorMutation(
-              { application, data: transformToScorecardDataRequest(values) },
-              {
-                onSuccess: () => {
-                  navigate('../consolidated-group');
-                  close();
-                },
-              }
-            );
-      })(),
+            { application, data: transformToScorecardDataRequest(values) },
+            {
+              onSuccess: () => {
+                navigate('../consolidated-group');
+                close();
+              },
+            }
+          )
+      )(),
     [application, createCalculatorMutation, handleSubmit, navigate, close, editCalculatorMutation, roleTree]
   );
 

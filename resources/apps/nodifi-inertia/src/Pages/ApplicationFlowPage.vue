@@ -3,7 +3,7 @@ import { ReactWrapper } from '@/Components';
 import { NodifiEnumValuesApplicationType, type ApplicationLayoutSettingsProvide } from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import { ApplicationFlow } from 'nodifi-ui';
-import 'nodifi-ui/build/style.css';
+import 'nodifi-ui/build/nodifi-ui.css';
 import { computed, inject, onMounted, onUnmounted } from 'vue';
 
 const injector = inject<ApplicationLayoutSettingsProvide>('updateApplicationLayoutSettings');
@@ -48,6 +48,7 @@ const appType = computed(() => {
 </script>
 
 <template>
+
   <Head :title="`${appType} Application`" />
 
   <ReactWrapper :token="nodifiCloudAccessToken" :component="ApplicationFlow" :router="true" />

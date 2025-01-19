@@ -1,5 +1,3 @@
-import './commands';
-
 export const autocomplete = (name: string, options: { label: string; value: string }[] | string[]) => {
   const selector = `[name="${name}"]`;
 

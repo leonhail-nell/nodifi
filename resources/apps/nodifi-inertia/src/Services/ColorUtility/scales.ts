@@ -1,4 +1,3 @@
-/* eslint-disable functional/no-let */
 import { DEFAULT_STOP, DEFAULT_STOPS } from './constants';
 
 export function createSaturationScale(tweak = 0, stop: number = DEFAULT_STOP) {

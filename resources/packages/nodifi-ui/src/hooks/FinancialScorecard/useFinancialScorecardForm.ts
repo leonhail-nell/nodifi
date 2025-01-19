@@ -73,25 +73,25 @@ export const useFinancialScorecardForm = () => {
     },
     ...(isSuccess && data
       ? {
-          values: {
-            type: CalculatorsEnumsCalculatorType.FinancialScorecard,
-            parties: data?.parties || [],
-            aggregationMethod: data?.aggregationMethod,
-            input: {
-              selectedBusiness:
-                data?.parties?.at(0) ??
-                (data?.isAggregable ? { id: '', kind: { id: '', name: '' }, name: 'Consolidated Group' } : undefined),
-              businessId: data?.parties?.at(0)?.id || data?.id,
-              businessName: data?.parties?.at(0)?.name || '',
-              numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
-              periodType: data?.input?.periodType || CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
-              periods: data?.input?.periods?.map((period) => transformPeriodResponseData(period)) || [],
-              collectedPeriods: collectedPeriods,
-              description: data?.input?.description,
-              toYear: data?.input?.toYear || getYear(new Date()).toString(),
-            },
+        values: {
+          type: CalculatorsEnumsCalculatorType.FinancialScorecard,
+          parties: data?.parties || [],
+          aggregationMethod: data?.aggregationMethod,
+          input: {
+            selectedBusiness:
+              data?.parties?.at(0) ??
+              (data?.isAggregable ? { id: '', kind: { id: '', name: '' }, name: 'Consolidated Group' } : undefined),
+            businessId: data?.parties?.at(0)?.id || data?.id,
+            businessName: data?.parties?.at(0)?.name || '',
+            numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
+            periodType: data?.input?.periodType || CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
+            periods: data?.input?.periods?.map((period) => transformPeriodResponseData(period)) || [],
+            collectedPeriods: collectedPeriods,
+            description: data?.input?.description,
+            toYear: data?.input?.toYear || getYear(new Date()).toString(),
           },
-        }
+        },
+      }
       : {}),
     mode: 'onChange',
   });
@@ -100,29 +100,29 @@ export const useFinancialScorecardForm = () => {
 
   const store = useCallback(
     () =>
-      handleSubmit((data) => {
+      handleSubmit((data) =>
         business?.financialScorecardId || roleTree?.financialScorecardId
           ? editCalculatorMutation(
-              { application, calculator: business?.financialScorecardId ?? roleTree?.financialScorecardId, data },
-              {
-                onSuccess: () =>
-                  addNotification({
-                    title: 'Saved Successfully',
-                    severity: 'success',
-                  }),
-              }
-            )
+            { application, calculator: business?.financialScorecardId ?? roleTree?.financialScorecardId, data },
+            {
+              onSuccess: () =>
+                addNotification({
+                  title: 'Saved Successfully',
+                  severity: 'success',
+                }),
+            }
+          )
           : createCalculatorMutation(
-              { application, data },
-              {
-                onSuccess: () =>
-                  addNotification({
-                    title: 'Saved Successfully',
-                    severity: 'success',
-                  }),
-              }
-            );
-      })(),
+            { application, data },
+            {
+              onSuccess: () =>
+                addNotification({
+                  title: 'Saved Successfully',
+                  severity: 'success',
+                }),
+            }
+          )
+      )(),
     [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, handleSubmit, addNotification]
   );
 

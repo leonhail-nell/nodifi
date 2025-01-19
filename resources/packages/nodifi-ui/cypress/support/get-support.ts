@@ -1,5 +1,3 @@
-import './commands';
-
 export const getByName = (name: string) => {
   const selector = `[name="${name}"]`;
 

@@ -1,5 +1,4 @@
-import { LoadingButtonProps } from '@mui/lab';
-import { ButtonGroup } from '@mui/material';
+import { ButtonGroup, ButtonProps } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ComponentPropsWithoutRef } from 'react';
 
@@ -12,6 +11,6 @@ type Actions = {
 
 export interface SplitButtonProps extends ComponentPropsWithoutRef<typeof ButtonGroup> {
   buttonText: string;
-  buttonProps?: LoadingButtonProps;
+  buttonProps?: ButtonProps;
   actions?: Actions[];
 }

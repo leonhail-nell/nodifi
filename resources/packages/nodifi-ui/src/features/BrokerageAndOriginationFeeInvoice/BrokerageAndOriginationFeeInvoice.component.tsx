@@ -81,8 +81,13 @@ export const BrokerageAndOriginationFeeInvoice = ({
             priceIncGst: String(maskitoParseNumber(data.brokerageAndOriginationFeeInvoiceForm.priceIncGst)),
           };
 
-          type === 'Preview' && onClickPreview(payload);
-          type === 'Download' && onClickDownload(payload);
+          if (type === 'Preview') {
+            onClickPreview(payload);
+          }
+
+          if (type === 'Download') {
+            onClickDownload(payload);
+          }
         },
         (error) => console.log(error)
       )();

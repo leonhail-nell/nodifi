@@ -1,4 +1,4 @@
-import './commands';
+import 'cypress-real-events';
 
 export type DragType = {
   from: string;

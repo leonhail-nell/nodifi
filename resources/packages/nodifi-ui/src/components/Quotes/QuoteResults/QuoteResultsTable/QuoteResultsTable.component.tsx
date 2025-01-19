@@ -179,7 +179,10 @@ export function QuoteResultsTable({
                     key={idx}
                     onClick={() => {
                       handleClick(row.lenderAlgoSlug || String(idx));
-                      onClickRow && onClickRow(row);
+
+                      if (onClickRow) {
+                        onClickRow(row);
+                      }
                     }}
                   >
                     {selectable && (

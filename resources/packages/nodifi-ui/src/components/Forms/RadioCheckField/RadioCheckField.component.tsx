@@ -1,5 +1,4 @@
-import { RadioCheckFieldProps } from '@/components/Forms';
-import { ButtonBase, FormControlLabel, Radio, styled } from '@mui/material';
+import { ButtonBase, FormControlLabel, FormControlLabelProps, Radio, styled } from '@mui/material';
 import { forwardRef } from 'react';
 
 const StyledFormControlLabel = styled(FormControlLabel)(({ theme, checked }) => ({
@@ -27,8 +26,8 @@ const StyleRadio = styled(Radio)(({ theme }) => ({
   color: theme.palette.grey[300],
 }));
 
-export const RadioCheckField = forwardRef<HTMLDivElement, RadioCheckFieldProps>(
-  ({ value, label, checked, ...rest }: RadioCheckFieldProps, ref) => {
+export const RadioCheckField = forwardRef<HTMLDivElement, Omit<FormControlLabelProps, 'control'>>(
+  ({ value, label, checked, ...rest }: Omit<FormControlLabelProps, 'control'>, ref) => {
     return (
       <ButtonBase sx={{ width: '100%', height: '100%' }} centerRipple>
         <StyledFormControlLabel

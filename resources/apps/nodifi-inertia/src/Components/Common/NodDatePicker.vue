@@ -20,7 +20,6 @@ withDefaults(defineProps<VueDatePickerProps>(), {
   transitions: true,
   formatLocale: undefined,
   utc: false,
-  ariaLabels: () => ({}),
   offset: 10,
   hideNavigation: () => [],
   timezone: undefined,
@@ -185,31 +184,17 @@ function handleClickIcon() {
 </script>
 
 <template>
-  <VueDatePicker
-    ref="calendarRef"
-    v-bind="$props"
-    id="nodifi-datepicker"
-    @update:model-value="$emit('update:model-value', $event)"
-    @text-submit="$emit('text-submit', $event)"
-    @closed="$emit('closed', $event)"
-    @cleared="$emit('cleared', $event)"
-    @open="$emit('open', $event)"
-    @focus="$emit('focus', $event)"
-    @blur="$emit('blur', $event)"
+  <VueDatePicker ref="calendarRef" v-bind="$props" id="nodifi-datepicker"
+    @update:model-value="$emit('update:model-value', $event)" @text-submit="$emit('text-submit', $event)"
+    @closed="$emit('closed', $event)" @cleared="$emit('cleared', $event)" @open="$emit('open', $event)"
+    @focus="$emit('focus', $event)" @blur="$emit('blur', $event)"
     @internal-model-change="$emit('internal-model-change', $event)"
-    @recalculate-position="$emit('recalculate-position', $event)"
-    @flow-step="$emit('flow-step', $event)"
-    @update-month-year="$emit('update-month-year', $event)"
-    @invalid-select="$emit('invalid-select', $event)"
-    @invalid-fixed-range="$emit('invalid-fixed-range', $event)"
-    @tooltip-open="$emit('tooltip-open', $event)"
-    @tooltip-close="$emit('tooltip-close', $event)"
-    @time-picker-open="$emit('time-picker-open', $event)"
-    @time-picker-close="$emit('time-picker-close', $event)"
-    @am-pm-change="$emit('am-pm-change', $event)"
-    @range-start="$emit('range-start', $event)"
-    @range-end="$emit('range-end', $event)"
-  >
+    @recalculate-position="$emit('recalculate-position', $event)" @flow-step="$emit('flow-step', $event)"
+    @update-month-year="$emit('update-month-year', $event)" @invalid-select="$emit('invalid-select', $event)"
+    @invalid-fixed-range="$emit('invalid-fixed-range', $event)" @tooltip-open="$emit('tooltip-open', $event)"
+    @tooltip-close="$emit('tooltip-close', $event)" @time-picker-open="$emit('time-picker-open', $event)"
+    @time-picker-close="$emit('time-picker-close', $event)" @am-pm-change="$emit('am-pm-change', $event)"
+    @range-start="$emit('range-start', $event)" @range-end="$emit('range-end', $event)">
     <template #input-icon>
       <CalendarIcon class="nd-h-5 nd-w-5 nd-ml-4" @click="handleClickIcon" />
     </template>

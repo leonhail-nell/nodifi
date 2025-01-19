@@ -1,4 +1,3 @@
-import { applicationRoutes } from '@/routes';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -9,20 +8,7 @@ import { application } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Create commercial application', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: applicationRoutes,
-      initialRoute: '/credit-paper/create',
-    });
-  });
-
   it('can create a commercial application', () => {
-    createCreditPaper();
-  });
-});
-
-export const createCreditPaper = () => {
-  return cy.wrap(<></>).then(() => {
     cy.worker([
       http.post('http://localhost/applications', () => {
         return HttpResponse.json({
@@ -39,10 +25,12 @@ export const createCreditPaper = () => {
       }),
     ]);
 
+    cy.navigateTo('/credit-paper/create');
+
     cy.contains('New Credit Paper').should('exist');
     cy.contains('Application Owner').should('exist');
     cy.contains('Owner').should('exist');
     cy.contains('Group').should('exist');
     cy.contains('Create Application').should('exist');
   });
-};
+});

@@ -1,12 +1,5 @@
-import { nodifiToolsRoutes } from '@/routes';
-
 describe('Glass Guide', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: nodifiToolsRoutes,
-      initialRoute: '/glass-guide',
-    });
-  });
+  beforeEach(() => cy.navigateTo('/glass-guide'));
 
   it('renders glass guide component with correct fields', () => {
     cy.contains('Year').should('exist');

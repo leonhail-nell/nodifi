@@ -133,7 +133,12 @@ export const EditQuoteTemplate = ({
   }, [quoteTemplate]);
 
   const handleSave = async () => {
-    isForBusiness ? setValue('type', 'business') : setValue('type', 'personal');
+    if (isForBusiness) {
+      setValue('type', 'business')
+    } else {
+      setValue('type', 'personal');
+    }
+
     trigger();
     handleSubmit(saveTemplate, (errors) => console.log(errors))();
   };

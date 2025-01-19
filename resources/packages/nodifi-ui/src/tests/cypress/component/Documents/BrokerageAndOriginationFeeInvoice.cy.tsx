@@ -1,20 +1,10 @@
-import { applicationRoutes } from '@/routes';
 import { application, currentUser, lenders } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Brokerage and Origination Fee Invoice', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: applicationRoutes,
-      initialRoute: `/v2/applications/${application.get.guid}/generate-documents/brokerage-origination-fee-invoice`,
-    });
-
-    cy.window().then((win) => {
-      cy.stub(win, 'open').as('windowOpen');
-    });
-  });
-
   it('configures a brokerage or origination invoice', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/generate-documents/brokerage-origination-fee-invoice`);
+
     cy.worker([
       http.get('http://localhost/users/current-user', () => {
         return HttpResponse.json({
@@ -26,6 +16,10 @@ describe('Brokerage and Origination Fee Invoice', () => {
         });
       }),
     ]);
+
+    cy.window().then((win) => {
+      cy.stub(win, 'open').as('windowOpen');
+    });
 
     cy.getByData('page-loader').should('not.exist');
 

@@ -1,5 +1,3 @@
-import './commands';
-
 export const radioByName = (name: string, options: string[]) => {
   cy.getByName(name).as(`radio-${name}`);
 

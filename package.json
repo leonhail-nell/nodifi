@@ -12,7 +12,6 @@
     "typecheck": "yarn generate && yarn workspace nodifi-ui typecheck && yarn workspace nodifi-ui build && yarn workspace nodifi-inertia typecheck",
     "build:nodifi-inertia": "yarn workspace nodifi-inertia build",
     "build:nodifi-ui": "yarn workspace nodifi-ui build",
-    "app:nodifi": "yarn workspace nodifi-inertia dev && yarn workspace nodifi-ui watch",
-    "app:storybook": "yarn workspace nodifi-ui storybook"
+    "app:nodifi": "yarn workspace nodifi-inertia dev && yarn workspace nodifi-ui watch"
   }
 }

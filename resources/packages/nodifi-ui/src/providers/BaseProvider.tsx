@@ -15,7 +15,8 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactNode, createContext, useState } from 'react';
-import '../i18n';
+import { I18nextProvider } from 'react-i18next';
+import i18next from '../i18n';
 import { AuthTokenProvider } from './AuthTokenProvider';
 
 interface BaseProvidersInterface {
@@ -52,13 +53,14 @@ export const BaseProvider = ({ apiUrl, token, children, afx }: BaseProvidersInte
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <HttpClientProvider client={nodifiClient}>
         <QueryClientProvider client={queryClient}>
-          {/* <ReactQueryDevtools initialIsOpen={false} /> */}
           <ThemeProvider afx={afx}>
-            <NotificationsProvider>
-              <LayoutProvider>
-                <AuthTokenProvider authToken={authToken}>{children}</AuthTokenProvider>
-              </LayoutProvider>
-            </NotificationsProvider>
+            <I18nextProvider i18n={i18next}>
+              <NotificationsProvider>
+                <LayoutProvider>
+                  <AuthTokenProvider authToken={authToken}>{children}</AuthTokenProvider>
+                </LayoutProvider>
+              </NotificationsProvider>
+            </I18nextProvider>
           </ThemeProvider>
         </QueryClientProvider>
       </HttpClientProvider>

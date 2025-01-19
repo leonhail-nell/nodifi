@@ -1,11 +1,21 @@
 import { StyledTableRow } from '@/components';
 import Add from '@mui/icons-material/Add';
-import { LoadingButton, LoadingButtonProps } from '@mui/lab';
-import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { LoadingButton } from '@mui/lab';
+import {
+  ButtonProps,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from '@mui/material';
 
 interface BorrowingEntitiesProps {
   borrowingEntities?: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData['entities'];
-  addBorrowingEntityButtonProps?: Omit<LoadingButtonProps, 'startIcon' | 'variant'>;
+  addBorrowingEntityButtonProps?: Omit<ButtonProps, 'startIcon' | 'variant'>;
   onClickBorrowingEntity?: (
     entity: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData
   ) => void;

@@ -48,17 +48,17 @@ export const useStatementOfPositionForm = () => {
     },
     ...(isSuccess && data
       ? {
-          values: {
-            type: CalculatorsEnumsCalculatorType.StatementOfPosition,
+        values: {
+          type: CalculatorsEnumsCalculatorType.StatementOfPosition,
+          parties: data?.parties || [],
+          input: {
+            ...data.input,
+            name: data.input.name || '',
             parties: data?.parties || [],
-            input: {
-              ...data.input,
-              name: data.input.name || '',
-              parties: data?.parties || [],
-              description: data.input.description || '',
-            },
+            description: data.input.description || '',
           },
-        }
+        },
+      }
       : {}),
     mode: 'onChange',
   });
@@ -77,7 +77,7 @@ export const useStatementOfPositionForm = () => {
           return;
         }
 
-        calculator
+        return calculator
           ? editCalculatorMutation({ application, calculator, data }, { onSuccess: () => navigate('../../../') })
           : createCalculatorMutation({ application, data }, { onSuccess: () => navigate('../../../') });
       })(),

@@ -1,14 +1,7 @@
-import { nodifiToolsRoutes } from '@/routes';
-
 describe('AbnLookupFeature', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: nodifiToolsRoutes,
-      initialRoute: '/abr/search/abn',
-    });
-  });
-
   it('it can search for an ABN by business name', () => {
+    cy.navigateTo('/abr/search/abn');
+
     cy.getByData('searchField').should('have.value', '');
     cy.contains(
       'h5',

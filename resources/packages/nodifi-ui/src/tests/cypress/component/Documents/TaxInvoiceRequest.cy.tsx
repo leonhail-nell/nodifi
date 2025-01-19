@@ -1,13 +1,7 @@
-import { applicationRoutes } from '@/routes';
 import { application } from '@cy/fixtures';
 
 describe('TaxInvoiceRequest', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: applicationRoutes,
-      initialRoute: `/v2/applications/${application.get.guid}/generate-documents/tax-invoice-request`,
-    });
-  });
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/generate-documents/tax-invoice-request`));
 
   it('renders with customer selected', () => {
     cy.contains('User').click().focused().click();

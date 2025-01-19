@@ -78,9 +78,7 @@ describe('useStepper', () => {
   it('returns name of next step', () => {
     const { result } = renderHook(() => useStepper(steps));
 
-    act(() => {
-      result.current.next;
-    });
+    act(() => result.current.next);
 
     expect(result.current.next).toBe('step2');
   });

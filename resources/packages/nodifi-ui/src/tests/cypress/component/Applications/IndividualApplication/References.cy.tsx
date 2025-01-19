@@ -1,33 +1,8 @@
-import { ApplicationErrorBoundary } from '@/components';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, individualApplicationRoutes } from '@/routes';
 import { application, references } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('References', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...individualApplicationRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/individual/references`,
-    });
-  });
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/references`));
 
   it('can add a reference', () => {
     const addAddress = () => {

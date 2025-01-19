@@ -1,14 +1,7 @@
-import { nodifiToolsRoutes } from '@/routes';
-
 describe('MyCRM Tools', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: nodifiToolsRoutes,
-      initialRoute: '/tools',
-    });
-  });
-
   it('renders all nodifi tools navigation cards', () => {
+    cy.navigateTo('/tools');
+
     cy.getByData('glassGuide').should('exist');
     cy.getByData('abnLookup').should('exist');
     cy.getByData('servicingCalculator').should('exist');

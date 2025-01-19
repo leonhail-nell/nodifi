@@ -2,7 +2,7 @@
 import { ReactWrapper } from '@/Components';
 import { Head } from '@inertiajs/vue3';
 import { AssetFinanceExchange } from 'nodifi-ui';
-import 'nodifi-ui/build/style.css';
+import 'nodifi-ui/build/nodifi-ui.css';
 
 defineProps<{
   nodifiCloudAccessToken: string;
@@ -10,6 +10,7 @@ defineProps<{
 </script>
 
 <template>
+
   <Head title="New Referral" />
 
   <ReactWrapper :token="nodifiCloudAccessToken" :component="AssetFinanceExchange" :router="true" />

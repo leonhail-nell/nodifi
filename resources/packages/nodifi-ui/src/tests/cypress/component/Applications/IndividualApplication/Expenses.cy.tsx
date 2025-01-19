@@ -1,41 +1,16 @@
-import { ApplicationErrorBoundary } from '@/components';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, individualApplicationRoutes } from '@/routes';
 import { application, expenses } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Expenses', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...individualApplicationRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/individual/expenses`,
-    });
-
+  it('can fill out the expenses form', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/expenses/living`, () => {
         return HttpResponse.json(expenses.initial);
       }),
     ]);
-  });
 
-  it('can fill out the expenses form', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/expenses`);
+
     cy.contains('h2', 'Expenses').should('exist');
     cy.contains('Monthly Household Living Expenses').should('exist');
 

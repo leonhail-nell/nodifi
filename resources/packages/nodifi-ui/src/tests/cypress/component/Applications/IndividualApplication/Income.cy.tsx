@@ -1,35 +1,10 @@
-import { ApplicationErrorBoundary } from '@/components';
 import { EmploymentJobStatusOptions, PeopleFrequencyOptions, stateOptions } from '@/constants';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, individualApplicationRoutes } from '@/routes';
 import { application, incomes, person } from '@cy/fixtures';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 
 describe('Income Step', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...individualApplicationRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/individual/income/${person.get.id}`,
-    });
-  });
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/income/${person.get.id}`));
 
   it('can load the income step', () => {
     cy.contains('Income').should('exist');

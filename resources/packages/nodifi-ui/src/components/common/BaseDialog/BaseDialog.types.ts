@@ -1,5 +1,4 @@
 import { ModalActions } from '@/types';
-import { LoadingButtonProps } from '@mui/lab';
 import { ButtonProps, Dialog, SxProps, Theme, TypographyProps } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ComponentPropsWithoutRef, ReactNode } from 'react';
@@ -17,7 +16,7 @@ export interface BaseDialogProps extends ComponentPropsWithoutRef<typeof Dialog>
   titleProps?: TypographyProps;
   actionsSx?: SxProps<Theme>;
   actions?: ModalActions[];
-  primaryAction?: Action & { buttonProps?: LoadingButtonProps };
+  primaryAction?: Action & { buttonProps?: ButtonProps };
   secondaryAction?: Action & { buttonProps?: ButtonProps };
   tertiaryAction?: Action & { buttonProps?: ButtonProps };
 }

@@ -1,7 +1,4 @@
-import { ApplicationErrorBoundary } from '@/components';
 import { entityTypeOptions } from '@/constants';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, commercialLendingRoutes } from '@/routes';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -14,34 +11,6 @@ import { HttpResponse, http } from 'msw';
 
 describe('Commercial application', () => {
   beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...commercialLendingRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/commercial/enquiry`,
-    });
-  });
-
-  it.only('can complete a commercial application', () => {
-    // STEP: ENQUIRY STEP
-    const commercialRoleContacts = orderBy(enquiry.get.keyContacts, 'commercialRole', 'asc');
-    const personalDetailsContacts = orderBy(enquiry.get.keyContacts, 'personalDetails.fullName', 'asc');
-
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({
@@ -57,6 +26,14 @@ describe('Commercial application', () => {
         });
       }),
     ]);
+  });
+
+  it('can complete a commercial application', () => {
+    // STEP: ENQUIRY STEP
+    const commercialRoleContacts = orderBy(enquiry.get.keyContacts, 'commercialRole', 'asc');
+    const personalDetailsContacts = orderBy(enquiry.get.keyContacts, 'personalDetails.fullName', 'asc');
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/commercial/enquiry`);
 
     cy.getByData('key-contacts-table').within(() => {
       cy.get('tbody')
@@ -209,7 +186,9 @@ describe('Commercial application', () => {
       .should('have.length', 6);
 
     cy.clickByData('primaryAction');
+  });
 
+  it('can complete the discovery step', () => {
     // STEP: DISCOVERY STEP
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {

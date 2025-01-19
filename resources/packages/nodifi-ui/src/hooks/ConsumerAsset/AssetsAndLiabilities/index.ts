@@ -1,6 +1,6 @@
 export * from './useAsset';
-export * from './useAssetWithLiability';
 export * from './useAssetsAndLiabilities';
+export * from './useAssetWithLiability';
 export * from './useBusinessAssetsAndLiabilities';
 export * from './useCreateAsset';
 export * from './useCreateAssetWithLiability';

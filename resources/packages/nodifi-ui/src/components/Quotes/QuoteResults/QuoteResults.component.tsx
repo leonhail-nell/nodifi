@@ -281,7 +281,11 @@ export const QuoteResults = ({
                 ...row,
                 paymentTerms: getValues('loanRequirements.paymentTerms'),
               });
-              !isApplicationQuote && openBasicTerms();
+
+              if (!isApplicationQuote) {
+                openBasicTerms();
+              }
+
               onClickResult?.(row);
             }}
           />

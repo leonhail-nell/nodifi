@@ -1,4 +1,4 @@
-import { LoadingButton, LoadingButtonProps } from '@mui/lab';
+import { LoadingButton } from '@mui/lab';
 import {
   Box,
   BoxProps,
@@ -32,7 +32,7 @@ export interface PageTitleProps {
         disabled?: ButtonProps['disabled'];
         href?: string;
         download?: string;
-        loading?: LoadingButtonProps['loading'];
+        loading?: ButtonProps['loading'];
         tooltip?: string | null;
       }[];
   subaction?: ReactNode;

@@ -1,16 +1,10 @@
-import { nodifiToolsRoutes } from '@/routes';
 import { format, getYear, setDay, setMonth, setYear } from 'date-fns';
 
 describe('YTDPayCalculator', () => {
   const currentYear = getYear(new Date()) - 1;
   const payPeriodEnding = format(setYear(setMonth(setDay(new Date(), 30), 6), currentYear), 'dd/MM/yyyy');
 
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: nodifiToolsRoutes,
-      initialRoute: '/ytd-calculator',
-    });
-  });
+  beforeEach(() => cy.navigateTo('/ytd-calculator'));
 
   it('display ytd calculator page', () => {
     cy.contains('Year to Date Pay Calculator').should('exist');

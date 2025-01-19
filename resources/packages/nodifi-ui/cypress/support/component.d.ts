@@ -1,7 +1,7 @@
-import { ContainerProps } from '@mui/material';
 import { mount } from 'cypress/react18';
 import { HttpHandler } from 'msw';
-import { RouteObject } from 'react-router-dom';
+import { RouteObject, RouterNavigateOptions, To } from 'react-router-dom';
+import { mountRouterComponentWithContainerType } from './component-support';
 import { DragType } from './drag-support';
 
 // Augment the Cypress namespace to include type definitions for
@@ -9,6 +9,10 @@ import { DragType } from './drag-support';
 // Alternatively, can be defined in cypress/support/component.d.ts
 // with a <reference path="./component" /> at the top of your spec.
 declare global {
+  interface Window {
+    routerHistory: { navigate: (to: To | null, opts?: RouterNavigateOptions) => Promise<void> };
+    Cypress: Cypress.Cypress;
+  }
   namespace Cypress {
     interface Chainable {
       mount: typeof mount;
@@ -24,25 +28,13 @@ declare global {
       clickByName: (name: string) => Chainable;
       clickByData: (name: string) => Chainable;
       clickButton: (name: string) => Chainable;
-      mountRouterComponent: ({
-        routeObject,
-        initialRoute,
-      }: {
-        routeObject: () => RouteObject[];
-        initialRoute: string;
-      }) => Chainable;
       mountRouterComponentWithContainer: ({
-        routeObject,
-        initialRoute,
         containerProps,
-      }: {
-        routeObject: () => RouteObject[];
-        initialRoute: string;
-        containerProps: ContainerProps;
-      }) => Chainable;
+      }: mountRouterComponentWithContainerType) => Chainable;
       waitForRipple: () => Chainable;
       waitForSelected: () => Chainable;
       letItCook: (timeout?: number) => Chainable;
+      navigateTo: (route: string) => Chainable;
     }
   }
 }

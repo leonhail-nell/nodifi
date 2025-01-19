@@ -1,12 +1,5 @@
-import { simpleKYCRoutes } from '@/routes';
-
 describe('SimpleKYC', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: simpleKYCRoutes,
-      initialRoute: '/simplekyc',
-    });
-  });
+  beforeEach(() => cy.navigateTo('/simplekyc'));
 
   it('Renders results table page', () => {
     cy.contains('Boachin Pty Ltd').should('exist');

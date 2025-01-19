@@ -42,7 +42,10 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
             disabled: !vehicle,
           },
           onClick: () => {
-            vehicle && handleSelectVehicle(vehicle);
+            if (vehicle) {
+              handleSelectVehicle(vehicle);
+            }
+
             close();
           },
         }}

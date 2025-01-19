@@ -1,12 +1,5 @@
-import { quotesRoutes } from '@/routes';
-
 describe('Quotes', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: quotesRoutes,
-      initialRoute: '/quotes',
-    });
-  });
+  beforeEach(() => cy.navigateTo('/quotes'));
 
   it('renders with a list of quotes', () => {
     cy.getByData('quotes-table').should('exist');

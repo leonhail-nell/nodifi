@@ -8,6 +8,7 @@ export default defineConfig({
   component: {
     specPattern: '**/*.cy.tsx',
     experimentalSingleTabRunMode: true,
+    devServerPublicPathRoute: '',
     devServer: {
       framework: 'react',
       bundler: 'vite',
@@ -21,7 +22,7 @@ export default defineConfig({
           istanbul({
             include: 'src/*',
             exclude: ['node_modules', 'cypress/'],
-            extension: ['.js', '.jsx', '.ts', '.tsx'],
+            extension: ['.ts', '.tsx'],
             requireEnv: false,
             forceBuildInstrument: true,
           }),
@@ -48,7 +49,7 @@ export default defineConfig({
     },
   },
   retries: {
-    runMode: 2,
+    runMode: 1,
     openMode: 0,
   },
 });

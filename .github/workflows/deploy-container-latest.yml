@@ -38,7 +38,7 @@ jobs:
       # The environment needs to be set to `prod` here because the container needs to be built
       # with a production context as it should then be promoted to a production context,
       # even though it will be deployed to a staging environment in the next job.
-      environment: 'prod'
+      environment: "prod"
       tag: ${{ needs.generate-release-name.outputs.release }}
       push: true
     secrets: inherit
@@ -49,7 +49,7 @@ jobs:
       - generate-release-name
       - build
     with:
-      environment: 'stg'
+      environment: "stg"
       tag: ${{ needs.generate-release-name.outputs.release }}
     secrets: inherit
 
@@ -59,7 +59,7 @@ jobs:
       - generate-release-name
       - build
     with:
-      environment: 'stg-mycrm'
+      environment: "stg-mycrm"
       tag: ${{ needs.generate-release-name.outputs.release }}
     secrets: inherit
 
@@ -69,7 +69,7 @@ jobs:
       - generate-release-name
       - build
     with:
-      environment: 'stg-nodificrm'
+      environment: "stg-nodificrm"
       tag: ${{ needs.generate-release-name.outputs.release }}
     secrets: inherit
 
@@ -81,7 +81,7 @@ jobs:
       - deploy-staging-mycrm
       - deploy-staging-nodificrm
     with:
-      environment: 'prod'
+      environment: "prod"
       tag: ${{ needs.generate-release-name.outputs.release }}
     secrets: inherit
 
@@ -124,7 +124,7 @@ jobs:
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 22
       - run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
           npm install -g yarn

@@ -1,34 +1,11 @@
-import { ApplicationErrorBoundary } from '@/components';
 import { CustomerPriorityOptions, frequencyOptions, settlementOptions, termOptions } from '@/constants';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, individualApplicationRoutes } from '@/routes';
 import { application, preferencesAndPriorities } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Preferences and Priorities Step', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...individualApplicationRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/individual/preferences-and-priorities`,
-    });
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/preferences-and-priorities`));
 
+  it('can fill in the preferences form', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/preferences-and-priorities`, () => {
         return HttpResponse.json(preferencesAndPriorities.initial);
@@ -36,9 +13,7 @@ describe('Preferences and Priorities Step', () => {
     ]);
 
     cy.getByData('page-loader').should('not.exist');
-  });
 
-  it('can fill in the preferences form', () => {
     cy.contains('Preferences and Priorities').should('exist');
 
     cy.getByName('initialPreferences.preferredLoanAmount').clear().type('50,000.00');
@@ -75,11 +50,15 @@ describe('Preferences and Priorities Step', () => {
 
     cy.getByName('initialPreferences.lenderReason').clear().type('I like Plenti');
     cy.getByName('initialPreferences.lenderReason').should('have.value', 'I like Plenti');
-
-    cy.clickByData('primaryAction');
   });
 
   it('can fill in the priorities form', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/preferences-and-priorities`, () => {
+        return HttpResponse.json(preferencesAndPriorities.initial);
+      }),
+    ]);
+
     cy.contains('Preferences and Priorities').should('exist');
 
     cy.clickByData('primaryAction');

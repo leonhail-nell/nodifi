@@ -11,9 +11,9 @@ import {
   PageTitle,
 } from '@/components';
 import { NodifiIntegrations } from '@/constants';
-import { ServiceabilityCalculatorHandle, ServiceabilityCalculatorProps } from '@/features';
 import { useEmbed, useServiceabilityCalculator } from '@/hooks';
-import { serviceabilityCalculatorSchema } from '@/schemas';
+import { serviceabilityCalculatorSchema, ServiceabilityCalculatorSchemaType } from '@/schemas';
+import { FormHandle } from '@/types';
 import {
   EnumsAuState,
   NodifiServiceabilityEnumRelationshipStatus,
@@ -28,7 +28,7 @@ import { forwardRef, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
-export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandle, ServiceabilityCalculatorProps>(
+export const ServiceabilityCalculator = forwardRef<FormHandle<ServiceabilityCalculatorSchemaType>, object>(
   () => {
     const methods = useForm({
       resolver: zodResolver(serviceabilityCalculatorSchema),

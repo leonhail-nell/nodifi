@@ -184,7 +184,10 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
               isOptionEqualToValue={(option, value) => option.id === value.id}
               onChange={(_, selected) => {
                 setValue('businessId', selected?.id ?? '');
-                selected?.id && clearErrors('businessId');
+
+                if (selected?.id) {
+                  clearErrors('businessId');
+                }
               }}
               renderInput={(params) => <TextField {...params} error={error} />}
             />

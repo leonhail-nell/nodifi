@@ -1,5 +1,3 @@
-import { ServiceabilityCalculatorSchemaType } from '@/schemas';
-import { FormHandle } from '@/types';
 import {
   EnumsAuState,
   KeyOfEnumsAuState,
@@ -11,10 +9,6 @@ import {
   TypeOfNodifiServiceabilityEnumRelationshipStatus,
   TypeOfNodifiServiceabilityEnumResidentialStatus,
 } from '@/types/enums';
-
-export interface ServiceabilityCalculatorProps {}
-
-export interface ServiceabilityCalculatorHandle extends FormHandle<ServiceabilityCalculatorSchemaType> {}
 
 export type SerivicingCalculatorFormType = {
   applicants: string;

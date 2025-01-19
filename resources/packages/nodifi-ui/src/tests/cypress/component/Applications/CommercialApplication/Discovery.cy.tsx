@@ -1,6 +1,3 @@
-import { ApplicationErrorBoundary } from '@/components';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, commercialLendingRoutes } from '@/routes';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -11,29 +8,7 @@ import { application, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Discovery', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...commercialLendingRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/commercial/discovery`,
-    });
-
+  it('can renders the discovery step', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({
@@ -52,9 +27,9 @@ describe('Discovery', () => {
         return HttpResponse.json(roleTree.get);
       }),
     ]);
-  });
 
-  it('can renders the discovery step', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/commercial/discovery`);
+
     cy.contains('h6', 'Primary Entity').should('exist');
   });
 });

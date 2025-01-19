@@ -1,15 +1,9 @@
-import { applicationRoutes } from '@/routes';
 import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
 import { application, applicationType } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Change Application Type', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => applicationRoutes(),
-      initialRoute: `/v2/applications/${application.get.guid}/loan-details`,
-    });
-  });
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`));
 
   it('loads individual not for business secured application with correct options selected', () => {
     cy.worker([

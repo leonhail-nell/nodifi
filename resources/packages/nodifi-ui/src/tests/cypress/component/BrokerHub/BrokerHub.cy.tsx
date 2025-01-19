@@ -1,15 +1,7 @@
-import { brokerHubRoutes } from '@/routes';
-
 describe('BrokerHub', () => {
-  beforeEach(() => {
-    cy.mountRouterComponentWithContainer({
-      routeObject: brokerHubRoutes,
-      initialRoute: '/broker-hub',
-      containerProps: { sx: { display: 'flex', height: '100vh' } },
-    });
-  });
-
   it('renders with lender data', () => {
+    cy.navigateTo('/broker-hub');
+
     cy.get('#assetFinanceLink').click();
 
     cy.contains('Please select a loan to view:').should('exist');
@@ -38,6 +30,8 @@ describe('BrokerHub', () => {
   });
 
   it('renders lender resources and can search lenders and contacts', () => {
+    cy.navigateTo('/broker-hub');
+
     cy.getByData('lenderResoucesLink').click();
     cy.get('.lender-logo').should('have.length', 36);
 
@@ -53,11 +47,7 @@ describe('BrokerHub', () => {
   });
 
   it('hide the back to broker hub button when access to saleforce canvas', () => {
-    cy.mountRouterComponentWithContainer({
-      routeObject: brokerHubRoutes,
-      initialRoute: '/broker-hub/lender-resources?embed="salesforce"',
-      containerProps: { sx: { display: 'flex', height: '100vh' } },
-    });
+    cy.navigateTo('/broker-hub/lender-resources?embed="salesforce"');
 
     cy.getByData('NavigationBackButton').should('not.exist');
   });

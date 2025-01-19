@@ -2,7 +2,7 @@
 import { ReactWrapper } from '@/Components';
 import { Head } from '@inertiajs/vue3';
 import { Application } from 'nodifi-ui';
-import 'nodifi-ui/build/style.css';
+import 'nodifi-ui/build/nodifi-ui.css';
 
 defineProps<{
   token: string;
@@ -10,6 +10,7 @@ defineProps<{
 </script>
 
 <template>
+
   <Head title="Enablement" />
 
   <ReactWrapper :token="token" :component="Application" :router="true" />

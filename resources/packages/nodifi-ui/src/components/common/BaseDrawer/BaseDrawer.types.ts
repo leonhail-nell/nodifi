@@ -1,5 +1,4 @@
 import { ModalActions } from '@/types';
-import { LoadingButtonProps } from '@mui/lab';
 import { ButtonProps, Drawer, SxProps, Theme } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ComponentPropsWithoutRef, ReactNode } from 'react';
@@ -16,7 +15,7 @@ export interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer>
   title?: string;
   actionsSx?: SxProps<Theme>;
   actions?: ModalActions[];
-  primaryAction?: Action & { buttonProps?: LoadingButtonProps };
+  primaryAction?: Action & { buttonProps?: ButtonProps };
   secondaryAction?: Action & { buttonProps?: ButtonProps };
   tertiaryAction?: Action & { buttonProps?: ButtonProps };
   disableContentPadding?: boolean;

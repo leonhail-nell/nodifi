@@ -1,35 +1,10 @@
-import { ApplicationErrorBoundary } from '@/components';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, individualApplicationRoutes } from '@/routes';
 import { application, assetsAndLiabilities, person } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Assets and Liabilities', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...individualApplicationRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`,
-    });
-  });
-
   it('can add an asset', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+
     cy.getByData('page-loader').should('not.exist');
 
     cy.clickButton('Add');

@@ -1,40 +1,43 @@
+import { application } from '@cy/fixtures';
 import { Container, ContainerProps } from '@mui/material';
 import { RouteObject, RouterProvider } from 'react-router-dom';
-import { useRouter } from '../../src/hooks';
-import { BaseProvider } from '../../src/providers';
-import './commands';
+import { useRouter } from '../../src/hooks/common/useRouter';
+import { BaseProvider } from '../../src/providers/BaseProvider';
+import { applicationRoutes } from '../../src/routes/applicationRoutes.routes';
+import { brokerHubRoutes } from '../../src/routes/brokerHub.routes';
+import { equifaxRoutes } from '../../src/routes/equifax.routes';
+import { nodifiToolsRoutes } from '../../src/routes/nodifiTools.routes';
+import { quotesRoutes } from '../../src/routes/quotes.routes';
+import { simpleKYCRoutes } from '../../src/routes/simpleKYC.routes';
 
-export const mountRouterComponent = ({
-  routeObject,
-  initialRoute,
-}: {
-  routeObject: () => RouteObject[];
-  initialRoute: string;
-}) => {
-  const Component = () => {
-    const router = useRouter(routeObject(), [initialRoute], true);
 
-    return (
-      <BaseProvider apiUrl={'http://localhost/'} token={''}>
-        <RouterProvider router={router} />
-      </BaseProvider>
-    );
-  };
 
-  return cy.mount(<Component />);
+export type mountRouterComponentWithContainerType = {
+  routeObject?: () => RouteObject[];
+  initialRoute?: string;
+  containerProps?: ContainerProps;
 };
 
-export const mountRouterComponentWithContainer = ({
-  routeObject,
-  initialRoute,
-  containerProps,
-}: {
-  routeObject: () => RouteObject[];
-  initialRoute: string;
-  containerProps: ContainerProps;
-}) => {
+export const mountRouterComponentWithContainer = ({ containerProps }: mountRouterComponentWithContainerType) => {
   const Component = () => {
-    const router = useRouter(routeObject(), [initialRoute], true);
+    const router = useRouter(
+      [
+        ...applicationRoutes(),
+        ...brokerHubRoutes(),
+        ...equifaxRoutes(),
+        ...quotesRoutes(),
+        ...simpleKYCRoutes(),
+        ...nodifiToolsRoutes(),
+      ],
+      [`/v2/applications/${application.get.guid}`],
+      true
+    );
+
+    if (window.Cypress) {
+      window.routerHistory = {
+        navigate: router.navigate.bind(router), // Bind `navigate` to the router instance
+      };
+    }
 
     return (
       <BaseProvider apiUrl={'http://localhost/'} token={''}>
@@ -44,7 +47,7 @@ export const mountRouterComponentWithContainer = ({
   };
 
   return cy.mount(
-    <Container {...containerProps}>
+    <Container {...containerProps} disableGutters>
       <Component />
     </Container>
   );

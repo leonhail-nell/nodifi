@@ -61,12 +61,12 @@ export const useBusinessActivityStatementForm = () => {
     },
     ...(isSuccess && data
       ? {
-          values: {
-            type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
-            parties: data?.parties || [],
-            input: data?.input,
-          },
-        }
+        values: {
+          type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
+          parties: data?.parties || [],
+          input: data?.input,
+        },
+      }
       : {}),
     mode: 'onChange',
   });
@@ -85,7 +85,7 @@ export const useBusinessActivityStatementForm = () => {
           return;
         }
 
-        calculator
+        return calculator
           ? editCalculatorMutation({ application, calculator, data }, { onSuccess: () => navigate('../../../') })
           : createCalculatorMutation({ application, data }, { onSuccess: () => navigate('../../../') });
       })(),

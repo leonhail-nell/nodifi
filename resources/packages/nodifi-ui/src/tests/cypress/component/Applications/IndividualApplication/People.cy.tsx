@@ -1,35 +1,10 @@
-import { ApplicationErrorBoundary } from '@/components';
 import { PeopleFrequencyOptions, stateOptions } from '@/constants';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, individualApplicationRoutes } from '@/routes';
 import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@/types/enums';
 import { addresses, application, person } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('People Step', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...individualApplicationRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/individual/people`,
-    });
-  });
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/people`));
 
   it('can add a person', () => {
     cy.getByName('personalDetails.firstName').clear().type('Michael');

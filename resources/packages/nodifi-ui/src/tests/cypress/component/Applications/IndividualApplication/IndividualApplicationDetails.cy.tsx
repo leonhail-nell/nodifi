@@ -1,4 +1,3 @@
-import { applicationRoutes } from '@/routes';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -6,15 +5,10 @@ import {
   NodifiEnumValuesLoanType,
 } from '@/types/enums';
 import { application, applicationType } from '@cy/fixtures';
-import { HttpResponse, http } from 'msw';
+import { http, HttpResponse } from 'msw';
 
 describe('Individual application details', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => applicationRoutes(),
-      initialRoute: `/v2/applications/${application.get.guid}/loan-details`,
-    });
-  });
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`));
 
   it('can view individual application and navigate between different tabs', () => {
     cy.get('span').contains('Loan Details').should('exist');

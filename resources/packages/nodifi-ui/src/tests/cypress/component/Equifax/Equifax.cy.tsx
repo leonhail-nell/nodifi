@@ -4,16 +4,10 @@ import {
   EquifaxStateOptions,
   EquifaxStreetTypeOptions,
 } from '@/constants';
-import { equifaxRoutes } from '@/routes';
 import { EquifaxEnumsFormRequestPermissionType } from '@/types/enums';
 
 describe('Equifax', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: equifaxRoutes,
-      initialRoute: '/equifax',
-    });
-  });
+  beforeEach(() => cy.navigateTo('/equifax'));
 
   const enableEquifax = () => {
     cy.clickButton('Enable Equifax');
@@ -69,7 +63,7 @@ describe('Equifax', () => {
     cy.getByName('scoreSeekerOptions.scorecardId').eq(0).should('not.be.disabled');
   });
 
-  it.only('it can submit score-seeker report', () => {
+  it('it can submit score-seeker report', () => {
     enableEquifax();
 
     cy.clickByData('equifax-report-card-Score Seeker');

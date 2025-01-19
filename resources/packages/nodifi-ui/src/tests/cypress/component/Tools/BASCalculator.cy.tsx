@@ -1,14 +1,7 @@
-import { nodifiToolsRoutes } from '@/routes';
-
 describe('BASCalculator', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: nodifiToolsRoutes,
-      initialRoute: '/bas-calculator',
-    });
-  });
-
   it('it can can calculate GST on Sales and Sales Net of GST', () => {
+    cy.navigateTo('/bas-calculator');
+
     cy.contains('h2', 'BAS Profit Calculator').should('exist');
     cy.contains('Total Sales (ex GST)').should('exist');
     cy.contains('Expenses').should('exist');

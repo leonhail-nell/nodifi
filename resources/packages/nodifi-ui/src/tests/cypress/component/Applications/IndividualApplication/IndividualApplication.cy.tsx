@@ -1,4 +1,4 @@
-import { ApplicationErrorBoundary, incomeTypes } from '@/components';
+import { incomeTypes } from '@/components';
 import {
   AssetsAndLiabilitiesTypes,
   CustomerPriorityOptions,
@@ -10,45 +10,20 @@ import {
   stateOptions,
   termOptions,
 } from '@/constants';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, individualApplicationRoutes } from '@/routes';
 import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@/types/enums';
 import { addresses, application, expenses, incomes, person, preferencesAndPriorities, references } from '@cy/fixtures';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 
 describe('Individual application', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...individualApplicationRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/individual/preferences-and-priorities`,
-    });
-  });
-
-  it.only('can complete an individual application', () => {
-    // STEP: PREFERENCES AND PRIORITIES STEP
+  it('can complete the preferences and priorities step', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/preferences-and-priorities`, () => {
         return HttpResponse.json(preferencesAndPriorities.initial);
       }),
     ]);
+    // STEP: PREFERENCES AND PRIORITIES STEP
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/preferences-and-priorities`);
 
     cy.getByData('page-loader').should('not.exist');
 
@@ -143,10 +118,17 @@ describe('Individual application', () => {
     });
 
     cy.getByName('customerPriorities.otherCustomerPriorities').clear().type('I like Plenti');
+  });
 
-    cy.clickByData('primaryAction');
+  it('can complete the people step', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/preferences-and-priorities`, () => {
+        return HttpResponse.json(preferencesAndPriorities.initial);
+      }),
+    ]);
 
-    // STEP: PEOPLE STEP
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/people`);
+
     cy.getByName('personalDetails.firstName').clear().type('Michael');
     cy.getByName('personalDetails.middleName').clear().type('Frontend Enthusiast');
     cy.getByName('personalDetails.lastName').clear().type('Dyrynda');
@@ -285,12 +267,18 @@ describe('Individual application', () => {
       cy.contains('Current').should('exist');
       cy.contains('1 Main Street, Adelaide, Western Australia, 5000').should('exist');
     });
+  });
 
-    // Complete People step
-    // completePeopleStep();
-    cy.clickByData('primaryAction');
-
+  it('can complete the income step', () => {
     // STEP: INCOME STEP
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/income`);
+
     cy.getByData('page-loader').should('not.exist');
 
     cy.contains('Income').should('exist');
@@ -542,12 +530,12 @@ describe('Individual application', () => {
       cy.contains('p', 'Work Allowance').should('not.exist');
       cy.contains('p', 'On Probation').should('not.exist');
     });
+  });
 
-    // Complete Income step
-    // completeIncomeStep();
-    cy.clickByData('primaryAction');
-
+  it('can complete the assets and liabilities step', () => {
     // STEP: ASSETS AND LIABILITIES STEP
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities`);
+
     cy.contains('h2', 'Assets & Liabilities').should('be.visible');
 
     const paths = new Set<string>();
@@ -559,8 +547,10 @@ describe('Individual application', () => {
       startButton = 'Add',
       backButton = 'NavigationBackButton',
     }: {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       level: any[];
       parentLabel?: string | null;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       assertion: () => Cypress.Chainable<any>;
       startButton?: string;
       backButton?: string;
@@ -611,16 +601,18 @@ describe('Individual application', () => {
     });
 
     paths.clear();
+  });
 
-    cy.clickByData('primaryAction');
-
-    // STEP: EXPENSES STEP
+  it('can complete the expenses step', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/expenses/living`, () => {
         return HttpResponse.json(expenses.initial);
       }),
     ]);
 
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/expenses`);
+
+    // STEP: EXPENSES STEP
     cy.contains('h2', 'Expenses').should('exist');
     cy.contains('Monthly Household Living Expenses').should('exist');
 
@@ -651,7 +643,9 @@ describe('Individual application', () => {
     cy.contains('$ 1,000').should('exist');
 
     cy.clickByData('primaryAction');
+  });
 
+  it('can complete the references step', () => {
     // STEP: REFERENCES STEP
     const addAddress = () => {
       cy.contains('Show Manual Address').click();
@@ -668,6 +662,7 @@ describe('Individual application', () => {
         return HttpResponse.json(references.initial);
       }),
     ]);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/references`);
 
     cy.getByData('page-loader').should('not.exist');
 

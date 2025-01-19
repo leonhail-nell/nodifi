@@ -5,7 +5,7 @@ import { handlers } from '../mocks';
 import { autocomplete } from './autocomplete-support';
 import { clickButton, clickByData, clickByName } from './click-support';
 import { worker } from './component';
-import { mountRouterComponent, mountRouterComponentWithContainer } from './component-support';
+import { mountRouterComponentWithContainer } from './component-support';
 import { containsExact } from './contains-support';
 import { drag } from './drag-support';
 import { getByData, getByName } from './get-support';
@@ -56,6 +56,13 @@ Cypress.Commands.add('letItCook', (timeout: number = 1000) => {
   return cy.wait(timeout);
 });
 
+Cypress.Commands.add('navigateTo', (route: string) => {
+  cy.window().then((win) => {
+    const reactRouterHistory = win.routerHistory;
+    reactRouterHistory?.navigate(route);
+  });
+});
+
 Cypress.Commands.add('drag', drag);
 Cypress.Commands.add('autocomplete', autocomplete);
 Cypress.Commands.add('radioByName', radioByName);
@@ -66,5 +73,4 @@ Cypress.Commands.add('containsExact', containsExact);
 Cypress.Commands.add('clickByName', clickByName);
 Cypress.Commands.add('clickByData', clickByData);
 Cypress.Commands.add('clickButton', clickButton);
-Cypress.Commands.add('mountRouterComponent', mountRouterComponent);
 Cypress.Commands.add('mountRouterComponentWithContainer', mountRouterComponentWithContainer);

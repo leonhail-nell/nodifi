@@ -1,7 +1,4 @@
-import { ApplicationErrorBoundary } from '@/components';
 import { referenceTypes } from '@/constants';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, businessApplicationRoutes } from '@/routes';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -13,31 +10,6 @@ import { HttpResponse, http } from 'msw';
 
 describe('Business application', () => {
   beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...businessApplicationRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/business/entity-structure`,
-    });
-  });
-
-  it.only('can complete a business application', () => {
-    // STEP: ENTITY STRUCTURE STEP
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({
@@ -56,10 +28,19 @@ describe('Business application', () => {
         return HttpResponse.json(roleTree.get);
       }),
     ]);
+  });
+
+  it('can complete the entity structure step', () => {
+    // STEP: ENTITY STRUCTURE STEP
+    cy.navigateTo(`/v2/applications/${application.get.guid}/business/entity-structure`);
 
     cy.contains('h6', 'Primary Entity').should('exist');
+  });
 
+  it('can complete the references step', () => {
     // STEP: REFERENCES STEP
+    cy.navigateTo(`/v2/applications/${application.get.guid}/business/references`);
+
     cy.contains('p', 'References').click();
     const addAddress = () => {
       cy.contains('Show Manual Address').click();

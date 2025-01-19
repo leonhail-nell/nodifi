@@ -1,5 +1,4 @@
 import '@cypress/code-coverage/support';
-import 'cypress-real-events';
 import '../../src/globals.css';
 import './commands';
 
@@ -9,6 +8,17 @@ Cypress.config('viewportWidth', 1280);
 Cypress.config('viewportHeight', 800);
 
 export const worker = setupWorker();
+
+beforeEach(() => {
+  cy.mountRouterComponentWithContainer({
+    containerProps: {
+      sx: {
+        maxWidth: '100vw !important',
+        height: '100vh',
+      },
+    },
+  });
+});
 
 Cypress.on('test:before:run:async', async () => {
   await worker.start();

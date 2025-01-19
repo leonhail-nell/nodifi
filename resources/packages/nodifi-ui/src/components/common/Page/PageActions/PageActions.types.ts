@@ -1,5 +1,4 @@
 import { ModalActions } from '@/types';
-import { LoadingButtonProps } from '@mui/lab';
 import { AppBarProps, ButtonProps, SxProps, Theme } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ReactNode } from 'react';
@@ -15,7 +14,7 @@ export interface PageActionsProps extends AppBarProps {
   title?: string;
   actionsSx?: SxProps<Theme>;
   actions?: ModalActions[];
-  primaryAction?: ActionProps & { buttonProps?: LoadingButtonProps };
+  primaryAction?: ActionProps & { buttonProps?: ButtonProps };
   secondaryAction?: ActionProps & { buttonProps?: ButtonProps };
   tertiaryAction?: ActionProps & { buttonProps?: ButtonProps };
 }

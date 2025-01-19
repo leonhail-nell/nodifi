@@ -134,9 +134,11 @@ export const ChangeApplicationTypeDialog = ({ isMyCRMContext, open = false }: Ch
   );
 
   const handleUpdateApplicationType = useCallback(() => {
-    typeValue === EnumsApplicationsApplicationFormType.Individual
-      ? openSetPeopleDialog()
-      : handleSubmitApplicationType();
+    if (typeValue === EnumsApplicationsApplicationFormType.Individual) {
+      openSetPeopleDialog();
+    } else {
+      handleSubmitApplicationType();
+    }
   }, [typeValue, handleSubmitApplicationType, openSetPeopleDialog]);
 
   const applicationTypeOptions = isMyCRMContext

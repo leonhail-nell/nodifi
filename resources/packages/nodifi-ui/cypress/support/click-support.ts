@@ -1,5 +1,3 @@
-import './commands';
-
 export const clickByName = (name: string) => {
   return cy.getByName(name).scrollIntoView().should('be.visible').should('not.be.disabled').click();
 };

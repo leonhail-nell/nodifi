@@ -55,7 +55,10 @@ export const BugFeedbackDialog = () => {
   const openInNewTab = useCallback(
     (url?: string) => {
       close();
-      url && window.open(url, '_blank', 'noreferrer');
+
+      if (url) {
+        window.open(url, '_blank', 'noreferrer');
+      }
     },
     [close]
   );

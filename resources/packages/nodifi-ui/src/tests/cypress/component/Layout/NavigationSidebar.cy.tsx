@@ -1,4 +1,3 @@
-import { applicationRoutes } from '@/routes';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -9,16 +8,7 @@ import { application } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Navigation Sidebar', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: applicationRoutes,
-      initialRoute: `/v2/applications/${application.get.guid}/${application.get.applicationFormType}`,
-    });
-  });
-
-  afterEach(() => {
-    cy.resetWorker();
-  });
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/${application.get.applicationFormType}`));
 
   it('shows the correct sidebar for a consumer asset application', () => {
     cy.worker([

@@ -1,7 +1,4 @@
-import { ApplicationErrorBoundary } from '@/components';
 import { entityTypeOptions } from '@/constants';
-import { NavigationProvider } from '@/providers';
-import { ApplicationLoader, commercialLendingRoutes } from '@/routes';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -12,29 +9,7 @@ import { application, enquiry, entities, primaryEntity } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Enquiry', () => {
-  beforeEach(() => {
-    cy.mountRouterComponent({
-      routeObject: () => [
-        {
-          path: `v2/applications/:application`,
-          errorElement: <ApplicationErrorBoundary />,
-          children: [
-            {
-              element: <NavigationProvider />,
-              children: [
-                {
-                  index: true,
-                  element: <ApplicationLoader />,
-                },
-                ...commercialLendingRoutes(),
-              ],
-            },
-          ],
-        },
-      ],
-      initialRoute: `/v2/applications/${application.get.guid}/commercial/enquiry`,
-    });
-
+  it('can add a primary borrower', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({
@@ -50,9 +25,9 @@ describe('Enquiry', () => {
         });
       }),
     ]);
-  });
 
-  it('can add a primary borrower', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/commercial/enquiry`);
+
     cy.getByData('page-loader').should('not.exist');
 
     cy.letItCook();

@@ -1,4 +1,3 @@
-import { applicationRoutes } from '@/routes';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -8,18 +7,8 @@ import {
 import { application, business, structure } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
-describe('Business application details', () => {
-  beforeEach(() => {
-    cy.mountRouterComponentWithContainer({
-      routeObject: () => applicationRoutes(),
-      initialRoute: `/v2/applications/${application.get.guid}/entities`,
-      containerProps: {
-        sx: {
-          height: '100vh',
-        },
-      },
-    });
-  });
+describe('Commercial application details', () => {
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/entities`));
 
   it('can view business application and navigate between different tabs', () => {
     cy.worker([
