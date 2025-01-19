@@ -38,6 +38,7 @@ class ReferralHub extends Model
         'email' => 'string',
         'description' => 'string',
         'enterprise_ids' => 'array',
+        'requires_credit_licensing' => 'boolean',
     ];
 
     protected $guarded = [];

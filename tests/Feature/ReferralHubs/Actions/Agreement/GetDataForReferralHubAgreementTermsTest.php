@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Enums\CreditLicenseSource;
 use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubFee;
 use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\ReferralHubs\Actions\Agreement\GetDataForReferralHubAgreementTerms;
+use App\User;
 use Illuminate\Validation\ValidationException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -14,12 +18,29 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
+beforeEach(function () {
+    $this->hub = ReferralHub::factory()
+        ->has(ReferralHubFee::factory()->novatedLease()->percentage()->withPercentageFees(), 'fees')
+        ->for(Group::factory()->withReferralAgreementExecutor(['mycrm_id' => '123456'])->withBrokerDetails()->create([
+            'email' => 'hub@example.com',
+        ]))
+        ->open()
+        ->create();
+
+    $this->referrer = tap(Group::factory()->withBrokerDetails()->create(['email' => 'referrer@example.com']), function (Group $group) {
+        $group->users()->saveMany([
+            User::factory()->referralAgreementExecutor()->create([
+                'default_group_id' => $group->id,
+            ]),
+        ]);
+    });
+});
+
 describe(GetDataForReferralHubAgreementTerms::class, function () {
     it('throws when no primary broker for the referral hub exists', function () {
-        $broker = Group::factory()->create();
-        $referrer = Group::factory()->create();
+        $this->hub->group->users()->delete();
 
-        app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer);
+        app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer);
     })->expectException(RuntimeException::class);
 
     it('will call mycrm for the credit license information', function () {
@@ -28,15 +49,9 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
             GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
-        $broker = tap(Group::factory()->withReferralAgreementExecutor(['mycrm_id' => '123456'])->create(), function (Group $group) {
-            $group->users->first()->defaultGroup()->associate($group);
-        });
-
-        $referrer = Group::factory()->create();
-
         // Swallow the Exception because we only care about testing the Saloon connector
         try {
-            app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer);
+            app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer);
         } catch (Exception) {
         }
 
@@ -49,13 +64,11 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
             GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
-        $broker = tap(Group::factory()->withReferralAgreementExecutor(['mycrm_id' => '123456'])->create(), function (Group $group) {
-            $group->users->first()->defaultGroup()->associate($group);
-        });
+        $this->hub->group->update([
+            'email' => null,
+        ]);
 
-        $referrer = Group::factory()->create();
-
-        app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer);
+        app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer);
     })->expectException(ValidationException::class);
 
     it('will return validated referral hub agreement terms data', function () {
@@ -66,33 +79,15 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
             GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
-        $broker = tap(
-            Group::factory()
-                ->withReferralAgreementExecutor(['mycrm_id' => '123456'])
-                ->withBrokerDetails()
-                ->create([
-                    'email' => 'hub@example.com',
-                ]),
-            function (Group $group) {
-                $group->users->first()->defaultGroup()->associate($group);
-            },
-        );
-
-        $referrer = Group::factory()
-            ->withBrokerDetails()
-            ->create([
-                'email' => 'referrer@example.com',
-            ]);
-
-        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer))
+        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer))
             ->currentDate->toBe('01/12/2024')
+            ->requiresCreditLicenseChecks->toBeTrue()
             ->referralHubEntityName->toBe('Vianca Industrial Group LTD')
             ->referralHubAbn->toBe('15624191082')
             ->referralHubAddress->toBe('Richmond QLD 4000')
             ->referralHubEmailAddress->toBe('hub@example.com')
             ->referralHubState->toBe('Queensland')
             ->isReferralHubCreditLicenseHolder->toBeFalse()
-            ->referralHubCreditRepNumber->toBe('123456')
             ->referrerEntityName->toBe('Vianca Industrial Group LTD')
             ->referrerLegalName->toBe('Vianca Industrial Group LTD')
             ->referrerAbn->toBe('15624191082')
@@ -109,36 +104,23 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
             GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
-        $broker = tap(
-            Group::factory()
-                ->withReferralAgreementExecutor(['mycrm_id' => '123456'])
-                ->withBrokerDetails()
-                ->create([
-                    'email' => 'hub@example.com',
-                ]),
-            function (Group $group) {
-                $group->users->first()->defaultGroup()->associate($group);
-            },
-        );
+        $this->referrer->update([
+            'email' => null,
+        ]);
 
-        $referrer = Group::factory()
-            ->withReferralAgreementExecutor([
-                'email' => 'executor@example.com',
-            ])
-            ->withBrokerDetails()
-            ->create([
-                'email' => null,
-            ]);
+        $this->referrer->users->first()->update([
+            'email' => 'executor@example.com',
+        ]);
 
-        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer))
+        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer))
             ->currentDate->toBe('01/12/2024')
+            ->requiresCreditLicenseChecks->toBeTrue()
             ->referralHubEntityName->toBe('Vianca Industrial Group LTD')
             ->referralHubAbn->toBe('15624191082')
             ->referralHubAddress->toBe('Richmond QLD 4000')
             ->referralHubEmailAddress->toBe('hub@example.com')
             ->referralHubState->toBe('Queensland')
             ->isReferralHubCreditLicenseHolder->toBeFalse()
-            ->referralHubCreditRepNumber->toBe('123456')
             ->referrerEntityName->toBe('Vianca Industrial Group LTD')
             ->referrerLegalName->toBe('Vianca Industrial Group LTD')
             ->referrerAbn->toBe('15624191082')
@@ -155,39 +137,46 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
             GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
         ]);
 
-        $broker = tap(
-            Group::factory()
-                ->withReferralAgreementExecutor(['mycrm_id' => '123456'])
-                ->withBrokerDetails()
-                ->create([
-                    'email' => 'hub@example.com',
-                ]),
-            function (Group $group) {
-                $group->users->first()->defaultGroup()->associate($group);
-            },
-        );
-
-        $referrer = Group::factory()
-            ->withReferralAgreementExecutor()
-            ->withBrokerDetails()
-            ->create([
-                'email' => 'referrer@example.com',
-            ]);
-
-        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer))
+        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer))
             ->currentDate->toBe('01/12/2024')
+            ->requiresCreditLicenseChecks->toBeTrue()
             ->referralHubEntityName->toBe('Vianca Industrial Group LTD')
             ->referralHubAbn->toBe('15624191082')
             ->referralHubAddress->toBe('Richmond QLD 4000')
             ->referralHubEmailAddress->toBe('hub@example.com')
             ->referralHubState->toBe('Queensland')
             ->isReferralHubCreditLicenseHolder->toBeTrue()
-            ->referralHubCreditRepNumber->toBeEmpty()
             ->referrerEntityName->toBe('Vianca Industrial Group LTD')
             ->referrerLegalName->toBe('Vianca Industrial Group LTD')
             ->referrerAbn->toBe('15624191082')
             ->referrerAddress->toBe('Richmond QLD 4000')
             ->referrerEmail->toBe('referrer@example.com')
             ->referrerBusiness->toBe('business');
+    });
+
+    it('does not require credit license validation if the hub does not require a credit license', function () {
+        Date::setTestNow('2024-12-01');
+
+        $this->hub->group->update([
+            'credit_license_source' => CreditLicenseSource::Other->value,
+        ]);
+
+        expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer))
+            ->currentDate->toBe('01/12/2024')
+            ->requiresCreditLicenseChecks->toBeFalse()
+            ->referralHubEntityName->toBe('Vianca Industrial Group LTD')
+            ->referralHubAbn->toBe('15624191082')
+            ->referralHubAddress->toBe('Richmond QLD 4000')
+            ->referralHubEmailAddress->toBe('hub@example.com')
+            ->referralHubState->toBe('Queensland')
+            ->isReferralHubCreditLicenseHolder->toBeNull()
+            ->referrerEntityName->toBe('Vianca Industrial Group LTD')
+            ->referrerLegalName->toBe('Vianca Industrial Group LTD')
+            ->referrerAbn->toBe('15624191082')
+            ->referrerAddress->toBe('Richmond QLD 4000')
+            ->referrerEmail->toBe('referrer@example.com')
+            ->referrerBusiness->toBe('business');
+
+        Saloon::assertNothingSent();
     });
 });

@@ -159,6 +159,7 @@ class InitPageService extends Service
                     'service_plan_code',
                     'service_plan_name',
                     'broker_type',
+                    'credit_license_source',
                 ],
             ],
             [
@@ -182,6 +183,7 @@ class InitPageService extends Service
                     'service_plan_code',
                     'service_plan_name',
                     'broker_type',
+                    'credit_license_source',
                 ],
             ],
             [

@@ -5,6 +5,7 @@ namespace Database\Factories\Application;
 use App\Data\Groups\GroupSettingsData;
 use App\Enums\AuState;
 use App\Enums\BrokerType;
+use App\Enums\CreditLicenseSource;
 use App\Enums\Crm;
 use App\Models\Application\Group;
 use App\Models\Application\Theme;
@@ -23,6 +24,7 @@ class GroupFactory extends Factory
             'slug' => $this->faker->slug(),
             'active_theme_id' => Theme::factory(),
             'broker_type' => BrokerType::Other,
+            'credit_license_source' => CreditLicenseSource::Default,
         ];
     }
 

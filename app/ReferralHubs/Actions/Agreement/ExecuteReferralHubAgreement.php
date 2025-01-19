@@ -56,7 +56,7 @@ class ExecuteReferralHubAgreement
                 'group_id' => $user->defaultGroup->id,
                 'referral_hub_agreement_terms_id' => $terms->id,
                 'rendered_terms' => $terms->rendered(
-                    broker: $referralHub->group,
+                    broker: $referralHub,
                     referrer: $user->defaultGroup
                 ),
                 'created_by_id' => $user->id,

@@ -30,7 +30,7 @@ class ReferralHubAgreementTerms extends Model
         return $this->hasMany(ReferralHubAgreement::class);
     }
 
-    public function rendered(Group $broker, Group $referrer): string
+    public function rendered(ReferralHub $broker, Group $referrer): string
     {
         return Blade::render(
             $this->content,

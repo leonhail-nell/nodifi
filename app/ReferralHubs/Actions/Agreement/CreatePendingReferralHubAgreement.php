@@ -28,7 +28,7 @@ class CreatePendingReferralHubAgreement
             'group_id' => $group->id,
             'referral_hub_agreement_terms_id' => $terms->id,
             'rendered_terms' => $terms->rendered(
-                broker: $referralHub->group,
+                broker: $referralHub,
                 referrer: $group,
             ),
             'created_by_id' => $user->id,

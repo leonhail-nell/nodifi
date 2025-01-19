@@ -19,6 +19,7 @@ class Schema extends BaseSchema
             'service-plan-code',
             'service-plan-name',
             'broker-type',
+            'credit-license-source',
         ]);
     }
 

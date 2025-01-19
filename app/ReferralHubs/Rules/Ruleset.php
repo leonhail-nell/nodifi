@@ -9,14 +9,14 @@ class Ruleset
     public static function agreement(): array
     {
         return [
+            'requiresCreditLicenseChecks' => ['required'],
             'currentDate' => ['required', 'date_format:d/m/Y'],
             'referralHubEntityName' => ['required'],
             'referralHubAbn' => ['required'],
             'referralHubAddress' => ['required'],
             'referralHubEmailAddress' => ['required', 'email'],
             'referralHubState' => ['required'],
-            'isReferralHubCreditLicenseHolder' => ['required'],
-            'referralHubCreditRepNumber' => ['required_if:isReferralHubCreditLicenseHolder,false'],
+            'isReferralHubCreditLicenseHolder' => ['required_if:requiresCreditLicenseChecks,true'],
             'referrerEntityName' => ['required'],
             'referrerLegalName' => ['required'],
             'referrerAbn' => ['required'],

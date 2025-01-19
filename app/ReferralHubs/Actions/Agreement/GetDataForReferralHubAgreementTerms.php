@@ -6,6 +6,7 @@ namespace App\ReferralHubs\Actions\Agreement;
 
 use App\Enums\BrokerType;
 use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
 use App\MyCRM\Connector\MyCRMConnector;
 use App\ReferralHubs\Rules\Ruleset;
 use Illuminate\Support\Facades\Cache;
@@ -18,29 +19,31 @@ class GetDataForReferralHubAgreementTerms
     /**
      * @throws \RuntimeException
      */
-    public function __invoke(Group $broker, Group $referrer): array
+    public function __invoke(ReferralHub $broker, Group $referrer): array
     {
         throw_if(
             /** @var \App\User|null $primaryBroker */
-            is_null($primaryBroker = $broker->referralAgreementExecutors()->first()),
+            is_null($primaryBroker = $broker->group->referralAgreementExecutors()->first()),
             new RuntimeException(sprintf('Referral Hub Group `%s` does not have a primary broker to look up credit license information', $broker->id))
         );
 
-        $creditLicense = Cache::remember('credit-license-'.$primaryBroker->mycrm_id, 300, function () use ($primaryBroker) {
-            return MyCRMConnector::onBehalfOfUser($primaryBroker->mycrm_id)
-                ->creditLicense()
-                ->get((int) $primaryBroker->mycrm_id);
-        });
+        $creditLicense = $broker->group->requiresCreditLicenseChecks()
+            ? Cache::remember('credit-license-'.$primaryBroker->mycrm_id, 300, function () use ($primaryBroker) {
+                return MyCRMConnector::onBehalfOfUser($primaryBroker->mycrm_id)
+                    ->creditLicense()
+                    ->get((int) $primaryBroker->mycrm_id);
+            })
+            : null;
 
         $data = [
             'currentDate' => Date::now()->format('d/m/Y'),
-            'referralHubEntityName' => $broker->name,
-            'referralHubAbn' => $broker->abn,
-            'referralHubAddress' => $broker->formatAddressLocality(),
-            'referralHubEmailAddress' => $broker->email,
-            'referralHubState' => $broker->state?->full(),
-            'isReferralHubCreditLicenseHolder' => ! $creditLicense->isOrgCreditRepresentative,
-            'referralHubCreditRepNumber' => $creditLicense->orgCreditRepresentativeNumber,
+            'requiresCreditLicenseChecks' => $broker->group->requiresCreditLicenseChecks(),
+            'referralHubEntityName' => $broker->group->name,
+            'referralHubAbn' => $broker->group->abn,
+            'referralHubAddress' => $broker->group->formatAddressLocality(),
+            'referralHubEmailAddress' => $broker->group->email,
+            'referralHubState' => $broker->group->state?->full(),
+            'isReferralHubCreditLicenseHolder' => $creditLicense ? ! $creditLicense->isOrgCreditRepresentative : null,
             'referrerEntityName' => $referrer->name,
             'referrerLegalName' => $referrer->legal_name ?: $referrer->name,
             'referrerAbn' => $referrer->abn,

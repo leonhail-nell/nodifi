@@ -37,7 +37,7 @@ class ReferralHubAgreementMetaData extends Data
             terms: ReferralHubAgreementTermsData::fromReferralHubAgreementTerms(
                 $terms->name,
                 $agreement && $agreement->rendered_terms ? $agreement->rendered_terms : $terms->rendered(
-                    broker: $referralHub->group,
+                    broker: $referralHub,
                     referrer: $user->defaultGroup
                 )
             ),

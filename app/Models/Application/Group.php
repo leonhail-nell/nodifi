@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Data\Groups\GroupSettingsData;
 use App\Enums\AuState;
 use App\Enums\BrokerType;
+use App\Enums\CreditLicenseSource;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Lodata\LodataReadonly;
@@ -84,6 +85,7 @@ class Group extends Model implements LodataReadonly
         'service_plan_name',
         'broker_type',
         'email',
+        'credit_license_source',
     ];
 
     protected $hidden = [
@@ -118,6 +120,7 @@ class Group extends Model implements LodataReadonly
         'enterprise_id' => 'string',
         'state' => AuState::class,
         'broker_type' => BrokerType::class,
+        'credit_license_source' => CreditLicenseSource::class,
     ];
 
     public static function foreignKeyName()
@@ -336,5 +339,10 @@ class Group extends Model implements LodataReadonly
     public function isManheim(): bool
     {
         return $this->slug === 'manheim';
+    }
+
+    public function requiresCreditLicenseChecks(): bool
+    {
+        return $this->credit_license_source !== CreditLicenseSource::Other;
     }
 }

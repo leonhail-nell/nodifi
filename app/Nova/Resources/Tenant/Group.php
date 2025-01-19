@@ -6,6 +6,7 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
 use App\Enums\BrokerType;
+use App\Enums\CreditLicenseSource;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Models\Application as Models;
@@ -112,6 +113,13 @@ class Group extends Resource
             Email::make('Email'),
 
             Panel::make('Settings', [
+                Select::make('Credit License Source')
+                    ->options(array_flip(CreditLicenseSource::options()))
+                    ->default(CreditLicenseSource::Default->value)
+                    ->required()
+                    ->creationRules('required')
+                    ->updateRules('required'),
+
                 Boolean::make(
                     name: 'Should Create Engagement?',
                     resolveCallback: function (?string $value, Models\Group $group, string $attribute) {
