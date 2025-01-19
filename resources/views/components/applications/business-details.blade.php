@@ -10,14 +10,11 @@
     </div>
 
     <div class="row">
-        <div class="col-2 mt-2">
+        <div class="col-12 mt-2">
             <div class="strong one-line">Company</div>
-            <div class="one-line text-muted">ABN: {{ $abn }}</div>
-        </div>
-
-        <div class="col-10 mt-2">
-            <div class="strong one-line">&nbsp;</div>
-            <div class="one-line text-muted">ACN: {{ $acn }}</div>
+            <span class="one-line text-muted">ABN: {{ $abn }}</span>
+            <span class="strong one-line">&nbsp;</span>
+            <span class="one-line text-muted">ACN: {{ $acn }}</span>
         </div>
     </div>
 

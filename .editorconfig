@@ -11,6 +11,6 @@ trim_trailing_whitespace = true
 [*.md]
 trim_trailing_whitespace = false
 
-[*.{yml,js,json,cjs,ts,vue,tsx,jsx}]
+[*.{yml,yaml,js,json,cjs,ts,vue,tsx,jsx}]
 indent_style = space
 indent_size = 2
