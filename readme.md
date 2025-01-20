@@ -1,4 +1,3 @@
-
 # Getting Started
 
 ## About
@@ -7,17 +6,18 @@ The Nodifi Codebase
 
 ### Prerequisites
 
--   [Node.js](https://nodejs.org/en/) - Javascript runtime
--   [Yarn](https://yarnpkg.com/en/) - Dependency management
--   [Composer](https://getcomposer.org/) - Dependency management
--   [PHP](https://www.php.net/) - PHP Runtime
--   [MySQL](https://www.mysql.com/) - Database
+- [Node.js](https://nodejs.org/en/) - Javascript runtime
+- [Yarn](https://yarnpkg.com/en/) - Dependency management
+- [Composer](https://getcomposer.org/) - Dependency management
+- [PHP](https://www.php.net/) - PHP Runtime
+- [MySQL](https://www.mysql.com/) - Database
 
 ### Suggested Environment
--   [NVM](https://github.com/nvm-sh/nvm) - Node Verision Manager
+
+- [NVM](https://github.com/nvm-sh/nvm) - Node Verision Manager
     - Note, if you are using Herd, this will be included already and handle version switching based on `.nvmrc` files automatically
--   [Herd](https://herd.laravel.com/) - Local PHP Environment
--   [DBEngin](https://dbngin.com/) - Multi database server tool
+- [Herd](https://herd.laravel.com/) - Local PHP Environment
+- [DBEngin](https://dbngin.com/) - Multi database server tool
     - Note, if you are using Herd Pro (paid), service management is built in
 
 ### Installation
@@ -33,7 +33,7 @@ The Nodifi Codebase
 3. Generate app key
    `php artisan key:generate`
 4. Ensure telescope temporary database exists
-`touch database/telescope.sqlite`
+   `touch database/telescope.sqlite`
 5. Create database in your DB tool of choice or CLI
    `mysqladmin create dat_central`
 6. Migrate central database
@@ -41,6 +41,7 @@ The Nodifi Codebase
    `php artisan passport:keys`
    `php artisan migrate`
 8. Create initial tenant
+
 ```
 php artisan tinker
 
@@ -49,10 +50,11 @@ $tenant->createDomain([
 	'domain' => 'app.nodifi.local',
 ]);
 ```
+
 9. Migrate and seed your newly created tenant (the tenant specific seeder will create some base groups and users for you)
-`php artisan tenants:migrate`
-`php artisan tenants:seed`
-`php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"`
+   `php artisan tenants:migrate`
+   `php artisan tenants:seed`
+   `php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"`
 
 #### IDE Helpers
 
@@ -64,48 +66,36 @@ If you find you are missing completion of model properties, facade methods, etc.
 
 - [`barryvdh/laravel-ide-helper`](https://github.com/barryvdh/laravel-ide-helper)
 
-### Frontend
+#### Frontend
 
 1. Install dependencies
    `yarn`
 
-#### Frontend (Vue3 + Inertia)
+2. Build packages
+   `yarn build:nodifi-ui`
 
-1. Start dev server
-   `yarn dev`
-2. Visit in your browser
-   `https://nodifi-data.test/`
+3. Using Herd or Valet link the nodifi-data directory to a domain
+   `https://herd.laravel.com/docs/macos/getting-started/sites#creating-your-first-site`
+   `https://laravel.com/docs/11.x/valet#the-link-command`
 
-#### Frontend (React UI)
+4. Start dev server and watch packages
+   `yarn app:nodifi`
 
-1. Build the project
-   `yarn react-ui:build`
+#### Workspaces
 
-#### Development
-
-The components found in the `React-UI` frontend can be imported into our `Vue3 + Inertia` frontend or other platforms.
-You can `--watch` and hot-reload with Vite for developing locally on both projects at the same time.
-
-1. Watch for changed files
-   `yarn react-ui:watch`
-2. Import components from `React-UI`
-   `import { MyComponent } from '@react-ui`
-
-#### Installing New Dependencies
-
-Your can use workspaces to install new dependencies to each frontend project and yarn will organise and handle where these dependancies get installed.
+You can use workspaces to install new dependencies to each frontend project and yarn will organise and handle where these dependancies get installed.
 
 1. Install new dependency from root directory
-   `yarn workspace react-ui add @mui/material`
+   `yarn workspace nodifi-ui add @mui/material`
    `yarn workspace nodifi-data add tailwindcss`
 
-#### Running Scripts (Workspaces)
-
-1. Run certain scripts using workspaces
+2. Run certain scripts using workspaces
    `yarn workspace react-ui build`
    `yarn workspace nodifi-data build`
 
-## Testing
+### Testing
+
+#### Backend testing
 
 1. Create .env.testing from 1Password
    `op item get .env.testing --fields label=notesPlain >> .env.testing`
@@ -114,7 +104,20 @@ Your can use workspaces to install new dependencies to each frontend project and
 3. You can run specific tests for your feature passing standard PHPUnit arguments
    `composer test tests\Feature\MyTest.php`
 
-## External Services (Docker)
+#### Frontend testing
+
+1. Component testing with Cypress
+   `yarn workspace nodifi-ui cypress:component`
+
+2. Component testing with GUI
+   `cd resources/packages/nodifi-ui`
+   `npx cypress open`
+
+3. Unit test with Vitest
+   `yarn workspace nodifi-ui test`
+   `yarn workspace nodifi-inertia test`
+
+### External Services (Docker)
 
 We use some external services for certain functionality, for example PDF generation is performed via Gotenberg.
 
@@ -127,4 +130,3 @@ For example:
 ```bash
 LOCAL_NODIFI_DOMAIN=app.nodifi-data.test docker compose up
 ```
-
