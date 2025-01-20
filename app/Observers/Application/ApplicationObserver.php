@@ -17,7 +17,7 @@ class ApplicationObserver
     public function created(Application $application): void
     {
         if (is_null($application->box)) {
-            CreateFoldersForApplication::dispatch($application);
+            CreateFoldersForApplication::dispatch($application)->afterCommit();
         }
     }
 
@@ -30,8 +30,8 @@ class ApplicationObserver
         }
 
         if ($application->isDirty() && $application->shouldUpdateNodifiCrm()) {
-            SyncApplicationToNodifiCrm::dispatch($application);
-            SyncTRODataToNodifiCrm::dispatch($application);
+            SyncApplicationToNodifiCrm::dispatch($application)->afterCommit();
+            SyncTRODataToNodifiCrm::dispatch($application)->afterCommit();
         }
     }
 
