@@ -21,7 +21,7 @@ RUN apt-get update && \
 
 # This stage installs and builds all the Javascript code after
 # copying the previously generated type files.
-FROM node:18 AS node_build
+FROM node:22 AS node_build
 
 ARG NPM_TOKEN
 ARG VITE_S3_URL
