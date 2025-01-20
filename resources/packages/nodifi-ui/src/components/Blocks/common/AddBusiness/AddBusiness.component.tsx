@@ -123,8 +123,6 @@ export const AddBusiness = ({
         </Stack>
       ) : (
         <Stack spacing={2}>
-          <Typography variant="h4">New Entity</Typography>
-
           <CommercialEntityForm isTrust={isTrust} onClickSearch={open} />
 
           <AbnLookupDrawer onSelected={handleSelectAbn} />

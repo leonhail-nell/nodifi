@@ -32,7 +32,9 @@ export const useAddPrimaryBorrower = () => {
   return useMutation({
     mutationFn: ({ application, data }: AddBusinessRequest) =>
       client.post(`applications/${application}/forms/commercial-asset/primary-borrower`, data),
-    onSuccess: (_, { application }) =>
-      queryClient.invalidateQueries(['applications', application, 'forms', 'role-tree']),
+    onSuccess: (_, { application }) => {
+      queryClient.invalidateQueries(['applications', application, 'forms', 'enquiry']);
+      queryClient.invalidateQueries(['applications', application, 'forms', 'role-tree']);
+    },
   });
 };

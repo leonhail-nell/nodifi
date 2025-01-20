@@ -180,7 +180,7 @@ describe('Commercial application details', () => {
     cy.contains('Your application file folders are still being set up.').should('exist');
   });
 
-  it('still shows tab navigation when there is no primary borrower', () => {
+  it('still shows tab navigation when there is no primary entity', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({

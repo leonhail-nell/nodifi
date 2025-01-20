@@ -1,4 +1,4 @@
-import { AddKeyContact, EditKeyContact, EnquiryIndex, PrimaryEntity } from '@/pages';
+import { AddKeyContact, AddPrimaryEntity, EditKeyContact, EnquiryIndex } from '@/pages';
 import { ReactElement } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
@@ -16,8 +16,8 @@ export const Enquiry = (): ReactElement => {
             </Route>
 
             <Route path={'primary-entity'}>
-              <Route path={'create'} element={<PrimaryEntity />} />
-              <Route path={':id/edit'} element={<PrimaryEntity />} />
+              <Route path={'create'} element={<AddPrimaryEntity />} />
+              <Route path={':id/edit'} element={<AddPrimaryEntity />} />
             </Route>
           </Route>
         </Route>

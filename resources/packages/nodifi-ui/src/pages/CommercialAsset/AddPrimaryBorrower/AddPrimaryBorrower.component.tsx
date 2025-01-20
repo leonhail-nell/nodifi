@@ -63,10 +63,10 @@ export const AddPrimaryBorrower = () => {
       },
       {
         onSuccess: () => {
-          addNotification({ title: 'Primary Borrower saved successfully', severity: 'success' });
+          addNotification({ title: 'Primary Entity saved successfully', severity: 'success' });
           navigate('../');
         },
-        onError: () => addNotification({ title: 'Primary Borrower failed to be saved', severity: 'error' }),
+        onError: () => addNotification({ title: 'Primary Entity failed to be saved', severity: 'error' }),
       }
     );
   };
@@ -89,10 +89,10 @@ export const AddPrimaryBorrower = () => {
       },
       {
         onSuccess: () => {
-          addNotification({ title: 'Primary Borrower saved successfully', severity: 'success' });
+          addNotification({ title: 'Primary Entity saved successfully', severity: 'success' });
           navigate('../../entity-structure');
         },
-        onError: () => addNotification({ title: 'Primary Borrower failed to be saved', severity: 'error' }),
+        onError: () => addNotification({ title: 'Primary Entity failed to be saved', severity: 'error' }),
       }
     );
   };
@@ -118,7 +118,7 @@ export const AddPrimaryBorrower = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Add Primary Borrower'} />
+        <PageTitle title={'Add Primary Entity'} />
       </PageHeader>
 
       <PageContent>

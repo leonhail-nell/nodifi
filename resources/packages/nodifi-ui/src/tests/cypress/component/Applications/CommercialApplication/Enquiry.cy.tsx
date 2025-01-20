@@ -9,7 +9,7 @@ import { application, enquiry, entities, primaryEntity } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Enquiry', () => {
-  it('can add a primary borrower', () => {
+  it('can add a primary entity', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({

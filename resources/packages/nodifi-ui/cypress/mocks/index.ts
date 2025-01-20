@@ -2,6 +2,7 @@ import { useAbnSearch } from './useAbnSearch.mock';
 import { useAccessibleGroups } from './useAccessibleGroups.mock';
 import { useAccessibleUsers } from './useAccessibleUsers.mock';
 import { useAccommodationExpenses } from './useAccommodationExpenses.mock';
+import { useAddPrimaryBorrower } from './useAddPrimaryBorrower.mock';
 import { useAddressAutocomplete } from './useAddressAutocomplete.mock';
 import { useApplicants } from './useApplicants.mock';
 import { useApplication } from './useApplication.mock';
@@ -95,6 +96,7 @@ export const handlers = [
   ...useCommercialLenders,
   ...useCommercialEntities,
   ...usePrimaryEntity,
+  ...useAddPrimaryBorrower,
   ...useRoleTree,
   ...usePaginatedBusinessesCalculator,
   ...usePaginatedPeopleCalculator,

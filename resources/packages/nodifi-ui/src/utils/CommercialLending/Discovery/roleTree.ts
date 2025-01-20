@@ -1,5 +1,5 @@
 import { NodeData } from '@/types';
-import { NodifiEnumKindsPart, NodifiEnumKindsPerson, NodifiEnumValuesApplicationType } from '@/types/enums';
+import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@/types/enums';
 import dagre from 'dagre';
 import { Edge, Node, Position } from 'reactflow';
 import 'reactflow/dist/style.css';
@@ -54,18 +54,9 @@ export function getNodesAndEdgesFromStructure(
 
 const getPartKindName = (structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) => {
   if (structure.kind.id === NodifiEnumKindsPart.Applicant) {
-    switch (structure.meta.applicationType) {
-      case NodifiEnumValuesApplicationType.CommercialCompany:
-      case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
-      case NodifiEnumValuesApplicationType.CommercialPartnership:
-      case NodifiEnumValuesApplicationType.CommercialSoleTrader:
-      case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-      case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
-        return 'Primary Borrower';
-      default:
-        return 'Primary Entity';
-    }
+    return 'Primary Entity';
   }
+
   if (structure.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle) {
     return structure.meta.purpose || 'Entity';
   }

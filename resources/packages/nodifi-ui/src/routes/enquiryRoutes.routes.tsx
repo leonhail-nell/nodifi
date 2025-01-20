@@ -1,5 +1,5 @@
 import { ErrorBoundary } from '@/components';
-import { AddKeyContact, EditKeyContact, EnquiryIndex, PrimaryEntity } from '@/pages';
+import { AddKeyContact, AddPrimaryEntity, EditKeyContact, EnquiryIndex } from '@/pages';
 import { updateDocumentTitle } from '@/utils';
 import { RouteObject } from 'react-router-dom';
 
@@ -32,11 +32,11 @@ export const enquiryRoutes = (): RouteObject[] => {
           children: [
             {
               path: 'create',
-              element: <PrimaryEntity />,
+              element: <AddPrimaryEntity />,
             },
             {
               path: ':id/edit',
-              element: <PrimaryEntity />,
+              element: <AddPrimaryEntity />,
             },
           ],
         },

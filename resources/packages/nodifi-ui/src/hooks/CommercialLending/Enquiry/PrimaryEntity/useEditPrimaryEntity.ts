@@ -21,6 +21,7 @@ export const useEditPrimaryEntity = () => {
       ),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'enquiry'] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'role-tree'] });
     },
   });
 };
