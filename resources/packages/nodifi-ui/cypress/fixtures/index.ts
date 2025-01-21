@@ -32,14 +32,18 @@ import primaryEntity from './primaryEntity.json';
 import privacyRecipients from './privacyRecipients.json';
 import quotes from './quotes.json';
 import references from './references.json';
+import referralHub from './referralHub.json';
+import referralHubAgreement from './referralHubAgreement.json';
+import referralHubAgreements from './referralHubAgreements.json';
+import referralHubs from './referralHubs.json';
 import roleTree from './roleTree.json';
 import securities from './securities.json';
 import servicing from './servicing.json';
 import simpleKYC from './simpleKYC.json';
+import structure from './structure.json';
 import suggestedTarget from './suggestedTarget.json';
 import theme from './theme.json';
 import ytdCalculator from './ytdCalculator.json';
-import structure from './structure.json';
 
 export {
   abnLookup,
@@ -76,12 +80,16 @@ export {
   privacyRecipients,
   quotes,
   references,
+  referralHub,
+  referralHubAgreement,
+  referralHubAgreements,
+  referralHubs,
   roleTree,
   securities,
   servicing,
   simpleKYC,
+  structure,
   suggestedTarget,
   theme,
   ytdCalculator,
-  structure,
 };

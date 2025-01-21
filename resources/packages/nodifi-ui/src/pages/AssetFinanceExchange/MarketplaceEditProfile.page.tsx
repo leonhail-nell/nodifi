@@ -10,10 +10,10 @@ import {
   PageLoader,
   PageTitle,
 } from '@/components';
-import { NodifiIntegrations } from '@/constants';
-import { useEmbed, useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '@/hooks';
+import { useCurrentUser, useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { MarketplaceEditProfileSchemaType, marketplaceEditProfileSchema } from '@/schemas';
+import { EnumsCrm } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -24,7 +24,7 @@ export const MarketplaceEditProfile = () => {
   const { addNotification } = useNotifications();
   const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
   const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateOwnedReferralHub();
-  const { isContext } = useEmbed();
+    const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
 
   const methods = useForm<MarketplaceEditProfileSchemaType>({
@@ -86,7 +86,7 @@ export const MarketplaceEditProfile = () => {
         <NavigationBack
           label="Back"
           buttonProps={{ onClick: () => navigate(-1) }}
-          hide={!isContext(NodifiIntegrations.salesforce)}
+          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
         />
         <PageTitle title={'Marketplace Profile'} />
       </PageHeader>

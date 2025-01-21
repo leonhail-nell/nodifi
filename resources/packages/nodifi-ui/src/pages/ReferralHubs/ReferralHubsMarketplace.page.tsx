@@ -1,25 +1,40 @@
-import { PageContainer, PageContent, PageHeader, PageTitleWithIcon, ReferralHubsMarketplaceList } from '@/components';
-import { AssetFinanceExchangeLogo } from '@/constants';
-import { useEmbed } from '@/hooks';
+import {
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitleWithIcon,
+  ReferralHubsMarketplaceList,
+} from '@/components';
+import { AssetFinanceExchangeLogo} from '@/constants';
+import { useCurrentUser } from '@/hooks';
+import { EnumsCrm } from '@/types/enums';
 import HubOutlined from '@mui/icons-material/HubOutlined';
 import { Box, Stack, Typography } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 
 export const ReferralHubsMarketplace = () => {
-  const { isContext } = useEmbed();
+  const { data: currentUser } = useCurrentUser();
+  const navigate = useNavigate();
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        {isContext('mycrm') ? (
-          <Box component="img" width={150} src={AssetFinanceExchangeLogo} loading="lazy" />
+        <NavigationBack
+          label={'Back'}
+          buttonProps={{ onClick: () => navigate(-1) }}
+          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+        />
+        {currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM ? (
+          <Box component={'img'} width={150} src={AssetFinanceExchangeLogo} loading={'lazy'} />
         ) : (
-          <PageTitleWithIcon title="Marketplace" icon={HubOutlined} />
+          <PageTitleWithIcon title={'Marketplace'} icon={HubOutlined} />
         )}
       </PageHeader>
 
       <PageContent>
         <Stack spacing={2}>
-          {isContext('mycrm') && (
+          {currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM && (
             <>
               <Typography variant={'body2'}>
                 Manage the referral hubs your group has access to, each referral hub specialises in different referral

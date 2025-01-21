@@ -1,10 +1,10 @@
-import { NodifiIntegrations } from '@/constants';
-import { useEmbed } from '@/hooks';
+import { useCurrentUser } from '@/hooks';
 import { MyCRMEmbeddedToolsPage } from './MyCRMEmbeddedTools.page';
 import { NodifiCRMEmbeddedToolsPage } from './NodifiCRMEmbeddedTools.page';
+import { EnumsCrm } from '@/types/enums';
 
 export const SystemManagementToolsPage = () => {
-  const { isContext } = useEmbed();
+  const { data: currentUser } = useCurrentUser();
 
-  return isContext(NodifiIntegrations.mycrm) ? <MyCRMEmbeddedToolsPage /> : <NodifiCRMEmbeddedToolsPage />;
+  return currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM ? <MyCRMEmbeddedToolsPage /> : <NodifiCRMEmbeddedToolsPage />;
 };

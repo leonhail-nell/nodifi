@@ -7,10 +7,10 @@ import {
   PageTitle,
   TopSixLenders,
 } from '@/components';
-import { NodifiIntegrations } from '@/constants';
-import { useCurrentUser, useDeleteLogo, useEmbed, useLenders, useUpdateTopSixLenders, useUploadLogo } from '@/hooks';
+import { useCurrentUser, useDeleteLogo, useLenders, useUpdateTopSixLenders, useUploadLogo } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { LogoUploadSchemaType, TopSixLenderSchemaType, logoUploadSchema, topSixLenderSchema } from '@/schemas';
+import { EnumsCrm } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Divider, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -19,7 +19,6 @@ import { useNavigate } from 'react-router-dom';
 
 export const GroupSettingsPage = () => {
   const navigate = useNavigate();
-  const { isContext } = useEmbed();
   const { addNotification } = useNotifications();
 
   const { data: lenders } = useLenders();
@@ -107,7 +106,7 @@ export const GroupSettingsPage = () => {
           handleSave={handleTopSixSave}
           updatingTopSixIsLoading={updatingTopSixIsLoading}
         />
-        {isContext(NodifiIntegrations.salesforce) && (
+        {currentUser?.user?.defaultGroup?.crm === EnumsCrm.NodifiCRM && (
           <>
             <Divider />
             <LogoUpload

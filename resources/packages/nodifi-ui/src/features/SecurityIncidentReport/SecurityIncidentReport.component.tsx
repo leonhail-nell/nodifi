@@ -1,21 +1,16 @@
 import { NavigationBack, PageContainer, PageContent, PageHeader } from '@/components';
-import { NodifiIntegrations } from '@/constants';
-import { useEmbed } from '@/hooks';
-import { Stack } from '@mui/material';
+import { useCurrentUser } from '@/hooks';
+import { EnumsCrm } from '@/types/enums';
 import { useNavigate } from 'react-router-dom';
 
 export const SecurityIncidentReport = () => {
-  const { isContext } = useEmbed();
+  const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
 
   return (
     <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
-        {isContext(NodifiIntegrations.salesforce) && (
-          <Stack alignItems={'start'} width={'100%'}>
-            <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
-          </Stack>
-        )}
+        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM} />
       </PageHeader>
       <PageContent alignItems={'center'}>
         <iframe

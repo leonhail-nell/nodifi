@@ -7,8 +7,8 @@ import {
   PageTitle,
   SearchField,
 } from '@/components';
-import { NodifiIntegrations } from '@/constants';
-import { useEmbed, useGetOwnedReferralHubAgreements } from '@/hooks';
+import { useCurrentUser, useGetOwnedReferralHubAgreements } from '@/hooks';
+import { EnumsCrm } from '@/types/enums';
 import {
   Stack,
   Table,
@@ -27,7 +27,7 @@ export const ReferralHubsOwnedAgreements = () => {
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [searchTerm, setSearchTerm] = useState('');
-  const { isContext } = useEmbed();
+  const { data: currentUser } = useCurrentUser();
   const {
     data: agreements,
     total,
@@ -61,7 +61,7 @@ export const ReferralHubsOwnedAgreements = () => {
         <NavigationBack
           label="Back"
           buttonProps={{ onClick: () => navigate('../../system-management') }}
-          hide={!isContext(NodifiIntegrations.salesforce)}
+          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
         />
         <PageTitle title={`Referral Agreements`} />
       </PageHeader>

@@ -10,11 +10,11 @@ import {
   ReferralFeePricingForm,
   ReferralHubAvailabilityForm,
 } from '@/components';
-import { NodifiIntegrations, availabilityTypes } from '@/constants';
-import { useEmbed, useGetOwnedReferralHub, useUpdateReferralSettings } from '@/hooks';
+import { availabilityTypes } from '@/constants';
+import { useCurrentUser, useGetOwnedReferralHub, useUpdateReferralSettings } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { MarketplaceSettingsSchemaType, marketplaceSettingsSchema } from '@/schemas';
-import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
+import { EnumsCrm, EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { getReferralHubFeesData } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, Typography } from '@mui/material';
@@ -26,7 +26,7 @@ export const MarketplaceSettings = () => {
   const { addNotification } = useNotifications();
   const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
   const { mutate: updateReferralSettings, isLoading: isUpdating } = useUpdateReferralSettings();
-  const { isContext } = useEmbed();
+  const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
 
   const methods = useForm<MarketplaceSettingsSchemaType>({
@@ -88,7 +88,7 @@ export const MarketplaceSettings = () => {
         <NavigationBack
           label="Back"
           buttonProps={{ onClick: () => navigate(-1) }}
-          hide={!isContext(NodifiIntegrations.salesforce)}
+          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
         />
         <PageTitle title={'Marketplace Settings'} />
       </PageHeader>

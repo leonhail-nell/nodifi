@@ -8,9 +8,9 @@ describe('Brokerage and Origination Fee Invoice', () => {
     cy.worker([
       http.get('http://localhost/users/current-user', () => {
         return HttpResponse.json({
-          ...currentUser.get,
+          ...currentUser.initial,
           user: {
-            ...currentUser.get.user,
+            ...currentUser.initial.user,
             defaultGroup: {},
           },
         });

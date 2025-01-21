@@ -27,8 +27,12 @@ import { useGetApplicationType } from './useGetApplicationType.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
+import { useGetOwnedReferralHub } from './useGetOwnedReferralHub.mock';
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
 import { useGetQuotes } from './useGetQuotes.mock';
+import { useGetReferralHubAgreement } from './useGetReferralHubAgreement.mock';
+import { useGetReferralHubAgreements } from './useGetReferralHubAgreements.mock';
+import { useGetReferralHubs } from './useGetReferralHubs.mock';
 import { useGetSecurities } from './useGetSecurities.mock';
 import { useGetServicingDetails } from './useGetServicingDetails.mock';
 import { useGetTheme } from './useGetTheme.mock';
@@ -112,4 +116,8 @@ export const handlers = [
   ...useStructure,
   ...useGetApplicationType,
   ...useChangeApplicationType,
+  ...useGetOwnedReferralHub,
+  ...useGetReferralHubs,
+  ...useGetReferralHubAgreement,
+  ...useGetReferralHubAgreements,
 ];

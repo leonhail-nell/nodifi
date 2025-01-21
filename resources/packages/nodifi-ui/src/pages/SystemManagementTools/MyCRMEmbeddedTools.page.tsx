@@ -17,7 +17,7 @@ export const MyCRMEmbeddedToolsPage = () => {
       <Stack spacing={4}>
         <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
           {isAccessible('canViewGroups') && (
-            <Link to={'/system-management/group-settings'}>
+            <Link to={'/system-management/group-settings'} data-testid={'group-settings'}>
               <NavigationCard
                 id={'groupSettings'}
                 icon={GroupsOutlined}
@@ -28,7 +28,7 @@ export const MyCRMEmbeddedToolsPage = () => {
               />
             </Link>
           )}
-          <Link to={'/system-management/integrations'}>
+          <Link to={'/system-management/integrations'} data-testid={'lender-integrations'}>
             <NavigationCard
               id={'lenderIntegrationSettings'}
               icon={IntegrationInstructionsOutlined}

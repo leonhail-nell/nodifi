@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
+use App\Models\Application\ReferralHub;
+use Illuminate\Testing\TestResponse;
+use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -68,10 +72,28 @@ it('returns broker group banking details', function () {
                     'customerDiscountRate' => null,
                     'target' => 'Submit as Tick n Flick',
                 ],
+                'crm' => Crm::MyCRM->value,
+                'isHubOwner' => false,
                 'canUseEquifax' => false,
                 'accountName' => 'Testy Trust Account',
                 'bsbNumber' => '123456',
                 'accountNumber' => '11111111',
             ],
         ]);
+});
+
+it('returns whether the user default group is associated to a referral hub', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $user->defaultGroup
+        ->referralHub()
+        ->save(ReferralHub::factory()->make());
+
+    $this
+        ->getJson(route('api.v2.users.current-user'), $this->authenticateAs($user->refresh()))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->user->defaultGroup->isHubOwner->toBeTrue();
+        });
 });

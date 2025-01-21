@@ -6,11 +6,14 @@ import GroupsOutlined from '@mui/icons-material/GroupOutlined';
 import IntegrationInstructionsOutlined from '@mui/icons-material/IntegrationInstructionsOutlined';
 import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
 import StorefrontOutlined from '@mui/icons-material/StorefrontOutlined';
+import HubOutlined from '@mui/icons-material/HubOutlined';
 import { Stack, Typography } from '@mui/material';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
 export const NodifiCRMEmbeddedToolsPage = () => {
-  const { isAccessible } = useFeatureAccess();
+  const { isAccessible, currentUser } = useFeatureAccess();
+  const isHubOwner = useMemo(() => !!currentUser?.user?.defaultGroup?.isHubOwner, [currentUser]);
 
   return (
     <PageContainer>
@@ -19,49 +22,77 @@ export const NodifiCRMEmbeddedToolsPage = () => {
       </PageHeader>
 
       <Stack spacing={4}>
-        {isAccessible('canExecuteReferralHubAgreement') && (
-          <Stack spacing={1}>
-            <Typography variant="h4">Asset Finance Exchange</Typography>
+        <Stack spacing={1}>
+          <Typography variant="h4">Asset Finance Exchange</Typography>
+
+          {isHubOwner && isAccessible('canExecuteReferralHubAgreement') ? (
             <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-              <Link to={'/marketplace/owned'}>
+              <Link to={'/marketplace'} data-testid={'marketplace'}>
                 <NavigationCard
-                  id={'referralAggrements'}
-                  icon={DescriptionOutlined}
-                  type="vertical"
-                  title="Referral Agreements"
-                  description="View referral agreements which have been created with partners on the Asset Finance Exchange."
+                  id={'referralMarketPlace'}
+                  icon={HubOutlined}
+                  type={'vertical'}
+                  title={'Marketplace'}
+                  description={'View and create referral agreements with other partners on the Asset Finance Exchange.'}
                   sx={{ height: '100%' }}
                 />
               </Link>
-              <Link to={'/marketplace/owned/settings'}>
+              <Link to={'/marketplace/owned'} data-testid={'agreements'}>
+                <NavigationCard
+                  id={'referralAgreements'}
+                  icon={DescriptionOutlined}
+                  type={'vertical'}
+                  title={'Referral Agreements'}
+                  description={
+                    'View referral agreements which have been created with partners on the Asset Finance Exchange.'
+                  }
+                  sx={{ height: '100%' }}
+                />
+              </Link>
+              <Link to={'/marketplace/owned/settings'} data-testid={'hub-settings'}>
                 <NavigationCard
                   id={'marketPlaceSettings'}
                   icon={SettingsOutlined}
-                  type="vertical"
-                  title="Settings"
-                  description="Manage referral hub availability and visibility along with the default pricing for new agreements."
+                  type={'vertical'}
+                  title={'Settings'}
+                  description={
+                    'Manage referral hub availability and visibility along with the default pricing for new agreements.'
+                  }
                   sx={{ height: '100%' }}
                 />
               </Link>
-              <Link to={'/marketplace/owned/profile'}>
+              <Link to={'/marketplace/owned/profile'} data-testid={'hub-profile'}>
                 <NavigationCard
                   id={'marketPlaceProfile'}
                   icon={StorefrontOutlined}
-                  type="vertical"
-                  title="Profile"
-                  description="Manage the details shown to partners viewing the Asset Finance Exchange"
+                  type={'vertical'}
+                  title={'Profile'}
+                  description={'Manage the details shown to partners viewing the Asset Finance Exchange'}
                   sx={{ height: '100%' }}
                 />
               </Link>
             </LayoutGrid>
-          </Stack>
-        )}
+          ) : (
+            <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+              <Link to={'/marketplace'} data-testid={'marketplace'}>
+                <NavigationCard
+                  id={'referralMarketPlace'}
+                  icon={HubOutlined}
+                  type={'vertical'}
+                  title={'Marketplace'}
+                  description={'View and create referral agreements with other partners on the Asset Finance Exchange.'}
+                  sx={{ height: '100%' }}
+                />
+              </Link>
+            </LayoutGrid>
+          )}
+        </Stack>
 
         <Stack spacing={1}>
           <Typography variant="h4">Other</Typography>
           <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
             {isAccessible('canViewGroups') && (
-              <Link to={'/system-management/group-settings'}>
+              <Link to={'/system-management/group-settings'} data-testid={'group-settings'}>
                 <NavigationCard
                   id={'groupSettings'}
                   icon={GroupsOutlined}
@@ -72,7 +103,7 @@ export const NodifiCRMEmbeddedToolsPage = () => {
                 />
               </Link>
             )}
-            <Link to={'/system-management/integrations'}>
+            <Link to={'/system-management/integrations'} data-testid={'integration-settings'}>
               <NavigationCard
                 id={'lenderIntegrationSettings'}
                 icon={IntegrationInstructionsOutlined}
@@ -88,7 +119,7 @@ export const NodifiCRMEmbeddedToolsPage = () => {
         <Stack spacing={1}>
           <Typography variant="h4">Incident Reporting</Typography>
           <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-            <Link to={'/report-incident'}>
+            <Link to={'/report-incident'} data-testid={'incident-reporting'}>
               <NavigationCard
                 id={'incidentReporting'}
                 icon={AddModeratorOutlined}

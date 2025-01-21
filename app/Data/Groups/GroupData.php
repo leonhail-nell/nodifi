@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data\Groups;
 
 use App\Data\Data;
+use App\Enums\Crm;
 use App\Models\Application\Group;
 use Illuminate\Support\Facades\Storage;
 use Spatie\LaravelData\Attributes\MapInputName;
@@ -34,6 +35,8 @@ class GroupData extends Data
         /** @var array<string> */
         public readonly array $topSixLenders,
         public readonly ?GroupWidgetData $widget,
+        public readonly ?Crm $crm,
+        public readonly bool $isHubOwner,
         public readonly bool $canUseEquifax,
         public readonly ?string $accountName = '',
         public readonly ?string $bsbNumber = '',
@@ -58,6 +61,8 @@ class GroupData extends Data
             self::getLogoUrl($group->settings->theme->logoPath),
             $group->settings->lenders->topSix,
             $group->settings->widget,
+            $group->crm,
+            filled($group->referralHub),
             $group->settings->canUseEquifax,
             $group->account_name,
             $group->bsb_number,

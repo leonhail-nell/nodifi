@@ -9,6 +9,7 @@ import { equifaxRoutes } from '../../src/routes/equifax.routes';
 import { nodifiToolsRoutes } from '../../src/routes/nodifiTools.routes';
 import { quotesRoutes } from '../../src/routes/quotes.routes';
 import { simpleKYCRoutes } from '../../src/routes/simpleKYC.routes';
+import { systemManagementRoutes } from '../../src/routes/systemManagementRoutes.routes';
 
 
 
@@ -25,9 +26,10 @@ export const mountRouterComponentWithContainer = ({ containerProps }: mountRoute
         ...applicationRoutes(),
         ...brokerHubRoutes(),
         ...equifaxRoutes(),
+        ...nodifiToolsRoutes(),
         ...quotesRoutes(),
         ...simpleKYCRoutes(),
-        ...nodifiToolsRoutes(),
+        ...systemManagementRoutes(),
       ],
       [`/v2/applications/${application.get.guid}`],
       true
