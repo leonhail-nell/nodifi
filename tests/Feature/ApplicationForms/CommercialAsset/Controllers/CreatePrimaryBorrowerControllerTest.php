@@ -6,12 +6,14 @@ namespace Tests\Feature\ApplicationForms\CommercialAsset\Controllers;
 
 use App\ApplicationForms\CommercialAsset\PrimaryBorrower\Http\Controllers\CreatePrimaryBorrowerController;
 use App\ApplicationForms\Data\Responses\BusinessData;
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
+use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -44,6 +46,8 @@ describe(CreatePrimaryBorrowerController::class, function () {
     });
 
     it('creates primary borrower', function () {
+        Event::fake();
+
         postJson(
             route('api.v2.applications.forms.commercial-asset.primary-borrower.store', [
                 'application' => $this->application->guid,
@@ -73,9 +77,13 @@ describe(CreatePrimaryBorrowerController::class, function () {
         )
             ->assertCreated()
             ->assertJsonStructure(BusinessData::structure());
+
+        Event::assertDispatched(BusinessAddedToRoleTree::class);
     });
 
     it('creates primary borrower #2', function () {
+        Event::fake();
+
         $this->application->businesses()->save(
             Business::factory()->primaryCompanyBusiness()->withAddress()->create(),
         );
@@ -89,9 +97,13 @@ describe(CreatePrimaryBorrowerController::class, function () {
             ]
         )
             ->assertUnprocessable();
+
+        Event::assertNotDispatched(BusinessAddedToRoleTree::class);
     });
 
     it('creates primary borrower using existing business', function () {
+        Event::fake();
+
         $this->application->businesses()->save(
             $business = Business::factory()->create(),
         );
@@ -109,5 +121,7 @@ describe(CreatePrimaryBorrowerController::class, function () {
         )
             ->assertCreated()
             ->assertJsonStructure(BusinessData::structure());
+
+        Event::assertDispatched(BusinessAddedToRoleTree::class);
     });
 });
