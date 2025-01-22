@@ -21,8 +21,10 @@ class MyCrmApplicationController
     {
         abort_unless($request->headers->contains('Accept', 'application/schema+json'), Response::HTTP_NOT_FOUND);
 
-        return response()
-            ->json(Storage::disk('schemas')->get('mycrm/application.json'), Response::HTTP_OK, ['Content-Type' => 'application/schema+json']);
+        return response()->json(
+            data: Storage::disk('schemas')->json('mycrm/application.json'),
+            headers: ['Content-Type' => 'application/schema+json']
+        );
     }
 
     public function show(Request $request, Application $application)

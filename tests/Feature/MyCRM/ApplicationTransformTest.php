@@ -10,6 +10,7 @@ use App\Models\Application\Purchase;
 use App\Nodifi\CalculationEngine;
 use App\User;
 use DateTime;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -355,9 +356,16 @@ class ApplicationTransformTest extends TenantedTestCase
     {
         Passport::actingAs($this->resolveActor('admin'));
 
-        $response = $this->getJson(route('mycrm.application.schema'), ['Accept' => 'application/schema+json']);
-
-        $response->assertOk();
+        $this
+            ->getJson(
+                route('mycrm.application.schema'),
+                ['Accept' => 'application/schema+json']
+            )
+            ->tap(fn ($r) => $this->assertSame(
+                json_encode(Storage::disk('schemas')->json('mycrm/application.json')),
+                $r->content()
+            ))
+            ->assertOk();
     }
 
     /** @test */
