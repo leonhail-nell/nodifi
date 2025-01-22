@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Enablement\Actions;
 
 use App\Enablement\Data\CreditGuideData;
-use App\Models\Application\Application;
 use App\MyCRM\Connector\MyCRMConnector;
 use App\MyCRM\Data\CreditLicense;
 use App\User;
@@ -27,7 +26,7 @@ class GetCreditGuideData
         'address' => 'Licensee Address',
     ];
 
-    public function __invoke(Application $application, User $loanWriter): CreditGuideData
+    public function __invoke(User $loanWriter): CreditGuideData
     {
         abort_if(
             is_null($loanWriter->mycrm_id),
@@ -38,17 +37,14 @@ class GetCreditGuideData
         $connector = MyCRMConnector::onBehalfOfUser($myCrmId = $loanWriter->mycrm_id);
         $creditLicense = $connector->creditLicense()->get((int) $myCrmId);
 
-        $topLenders = $connector->topLenders()->get((int) $myCrmId);
-        $licenseeLenders = $topLenders->licenseeInfo->topLenderList;
+        $licenseTopLendersResponse = $connector->topLenders()->get((int) $myCrmId);
+        $licenseTopLenders = $licenseTopLendersResponse->licenseeInfo->topLenderList;
 
-        $this->validateLicenseeData($creditLicense, $licenseeLenders, $application);
+        $this->validate($creditLicense, $licenseTopLenders, $loanWriter);
 
-        /** @var User $creditRepEmployee */
-        $creditRepEmployee = $application->loan_writer;
-
-        /** @var \App\Models\Application\Group $creditRep */
-        $creditRep = $creditRepEmployee->defaultGroup;
-        $creditRepLenders = $creditRep->settings->lenders->topSix;
+        /** @var \App\Models\Application\Group $group */
+        $group = $loanWriter->defaultGroup;
+        $groupTopSix = $group->settings->lenders->topSix;
 
         return new CreditGuideData(
             currentDate: Date::now()->format('d-m-Y'),
@@ -62,41 +58,40 @@ class GetCreditGuideData
             licenseeAcl: $creditLicense->creditLicenseNumber,
             licenseePhone: $creditLicense->phone,
             licenseeAddress: $creditLicense->address,
-            licenseeLender1: $licenseeLenders[0]?->lenderName,
-            licenseeLender2: $licenseeLenders[1]?->lenderName,
-            licenseeLender3: $licenseeLenders[2]?->lenderName,
-            licenseeLender4: $licenseeLenders[3]?->lenderName,
-            licenseeLender5: $licenseeLenders[4]?->lenderName,
-            licenseeLender6: $licenseeLenders[5]?->lenderName,
-            creditRepName: $creditRep->name,
-            creditRepAbn: $creditRep->abn,
+            licenseeLender1: $licenseTopLenders[0]?->lenderName,
+            licenseeLender2: $licenseTopLenders[1]?->lenderName,
+            licenseeLender3: $licenseTopLenders[2]?->lenderName,
+            licenseeLender4: $licenseTopLenders[3]?->lenderName,
+            licenseeLender5: $licenseTopLenders[4]?->lenderName,
+            licenseeLender6: $licenseTopLenders[5]?->lenderName,
+            creditRepName: $group->name,
+            creditRepAbn: $group->abn,
             creditRepCrn: $creditLicense->orgCreditRepresentativeNumber,
-            creditRepPhone: $creditRep->phone,
-            creditRepAddressLine1: $creditRep->address,
-            creditRepAddressLine2: $creditRep->formatAddressLocality(),
-            creditRepEmployeeName: $creditRepEmployee->name,
-            creditRepEmployeeAbn: $creditRepEmployee->contractor_abn,
+            creditRepPhone: $group->phone,
+            creditRepAddressLine1: $group->address,
+            creditRepAddressLine2: $group->formatAddressLocality(),
+            creditRepEmployeeName: $loanWriter->name,
+            creditRepEmployeeAbn: $loanWriter->contractor_abn,
             creditRepEmployeeCrn: $creditLicense->creditRepresentativeNumber,
-            creditRepEmployeePhone: $creditRepEmployee->phone,
-            creditRepEmployeeEmail: $creditRepEmployee->email,
-            creditRepLender1: $creditRepLenders[0] ?? null,
-            creditRepLender2: $creditRepLenders[1] ?? null,
-            creditRepLender3: $creditRepLenders[2] ?? null,
-            creditRepLender4: $creditRepLenders[3] ?? null,
-            creditRepLender5: $creditRepLenders[4] ?? null,
-            creditRepLender6: $creditRepLenders[5] ?? null,
+            creditRepEmployeePhone: $loanWriter->phone,
+            creditRepEmployeeEmail: $loanWriter->email,
+            creditRepLender1: $groupTopSix[0] ?? null,
+            creditRepLender2: $groupTopSix[1] ?? null,
+            creditRepLender3: $groupTopSix[2] ?? null,
+            creditRepLender4: $groupTopSix[3] ?? null,
+            creditRepLender5: $groupTopSix[4] ?? null,
+            creditRepLender6: $groupTopSix[5] ?? null,
         );
     }
 
-    private function validateLicenseeData(CreditLicense $creditLicense, Collection $topSixLenders, Application $application): void
+    private function validate(CreditLicense $creditLicense, Collection $topSixLenders, User $loanWriter): void
     {
         $missingFields = collect(self::REQUIRED_LICENSEE_FIELDS)
             ->filter(fn ($value, $key) => empty($creditLicense->$key));
 
         if ($missingFields->isNotEmpty() || $topSixLenders->isEmpty()) {
             Log::error('Missing required licensee data.', [
-                'application_id' => $application->guid,
-                'mycrm_id' => $application->loan_writer?->mycrm_id,
+                'mycrm_id' => $loanWriter->mycrm_id,
                 'licensee_data' => [
                     'name' => $creditLicense->name,
                     'abn' => $creditLicense->businessNumber,

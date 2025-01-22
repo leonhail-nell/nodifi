@@ -64,6 +64,7 @@
     "league/flysystem-aws-s3-v3": "^3.28.0",
     "league/iso3166": "^4.3.1",
     "markrogoyski/math-php": "^2.10",
+    "markwalet/nova-modal-response": "^0.3.1",
     "nyholm/psr7": "^1.8.1",
     "omniphx/forrest": "^2.18.2",
     "outl1ne/nova-multiselect-field": "^4.5.6",

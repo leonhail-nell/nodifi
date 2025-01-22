@@ -7,6 +7,7 @@ namespace App\Nova\Resources\Tenant;
 use App\Enums\AuState;
 use App\Models\Application\Group;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
+use App\Nova\Actions\ValidateBrokerSetup;
 use App\Nova\Resource;
 use App\User as UserModel;
 use Illuminate\Http\Request;
@@ -204,6 +205,10 @@ class User extends Resource
     {
         return [
             new DisableTwoFactor(),
+            app(ValidateBrokerSetup::class)
+                ->confirmText('Are you sure you want to validate the broker credit license?')
+                ->confirmButtonText('Validate')
+                ->cancelButtonText('Cancel'),
         ];
     }
 }

@@ -36,7 +36,7 @@ class ValidatePrivacyAndCreditGuide
         $rules = Ruleset::privacy();
 
         if ($application->isConsumer()) {
-            $data = [...$data, ...$this->getCreditGuideData->__invoke($application, $application->loan_writer)->toArray()];
+            $data = [...$data, ...$this->getCreditGuideData->__invoke($application->loan_writer)->toArray()];
             $rules = [...$rules, ...Ruleset::creditGuide()];
         }
 

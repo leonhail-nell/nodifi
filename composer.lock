@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a7c3deb4f63f32d489bcb9882e4264df",
+    "content-hash": "ef1c293fa850181b064673a731094f85",
     "packages": [
         {
             "name": "amphp/amp",
@@ -6737,6 +6737,55 @@
                 "source": "https://github.com/markrogoyski/math-php/tree/v2.10.0"
             },
             "time": "2024-04-17T00:09:51+00:00"
+        },
+        {
+            "name": "markwalet/nova-modal-response",
+            "version": "v0.3.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/markwalet/nova-modal-response.git",
+                "reference": "648e10d65331b2043c12acc25c551490c1e56210"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/markwalet/nova-modal-response/zipball/648e10d65331b2043c12acc25c551490c1e56210",
+                "reference": "648e10d65331b2043c12acc25c551490c1e56210",
+                "shasum": ""
+            },
+            "require": {
+                "laravel/framework": "^10.0 || ^11.0",
+                "laravel/nova": "^4.0 || ^5.0",
+                "php": "^8.1"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Markwalet\\NovaModalResponse\\AssetServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Markwalet\\NovaModalResponse\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "A Laravel Nova asset for Modal responses on an action.",
+            "keywords": [
+                "action",
+                "laravel",
+                "modal",
+                "nova"
+            ],
+            "support": {
+                "issues": "https://github.com/markwalet/nova-modal-response/issues",
+                "source": "https://github.com/markwalet/nova-modal-response/tree/v0.3.1"
+            },
+            "time": "2024-12-16T15:29:28+00:00"
         },
         {
             "name": "masterminds/html5",
