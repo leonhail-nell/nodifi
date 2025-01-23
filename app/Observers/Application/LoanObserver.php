@@ -39,8 +39,8 @@ class LoanObserver
     public function saved(Models\Loan $loan): void
     {
         if ($loan->isDirty() && $loan->application?->shouldUpdateNodifiCrm()) {
-            SyncApplicationToNodifiCrm::dispatch($loan->application);
-            SyncTRODataToNodifiCrm::dispatch($loan->application);
+            SyncApplicationToNodifiCrm::dispatch($loan->application)->afterCommit();
+            SyncTRODataToNodifiCrm::dispatch($loan->application)->afterCommit();
         }
     }
 }

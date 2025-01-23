@@ -21,6 +21,6 @@ class SyncLoanCalculator
             return;
         }
 
-        SyncTRODataToNodifiCrm::dispatch($event->calculator->application);
+        SyncTRODataToNodifiCrm::dispatch($event->calculator->application)->afterCommit();
     }
 }
