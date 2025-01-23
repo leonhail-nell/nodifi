@@ -216,6 +216,18 @@
         "Rebate-boq-commercial": "Customer"
     },
     {
+        "Brokerage-boq-ef-consumer": "Customer",
+        "Brokerage-boq-ef-commercial": "Customer"
+    },
+    {
+        "Origination-boq-ef-consumer": "Customer",
+        "Origination-boq-ef-commercial": "Customer"
+    },
+    {
+        "Rebate-boq-ef-consumer": "Customer",
+        "Rebate-boq-ef-commercial": "Customer"
+    },
+    {
         "Brokerage-bank-sa-consumer": "Customer",
         "Brokerage-bank-sa-commercial": "Customer"
     },
