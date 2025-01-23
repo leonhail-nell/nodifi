@@ -41,16 +41,6 @@ export const CreditPaperBusinessAndFacilityDetails = () => {
             />
 
             <FormControlLabel
-              label={'Annualised data comments'}
-              control={
-                <CheckboxField
-                  control={control}
-                  name={'businessAndFacilityDetails.consolidatedGroup.annualisedDataComments'}
-                />
-              }
-            />
-
-            <FormControlLabel
               label={'Financial Analysis'}
               control={
                 <CheckboxField

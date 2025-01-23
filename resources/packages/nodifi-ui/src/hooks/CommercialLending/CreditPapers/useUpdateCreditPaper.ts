@@ -19,7 +19,6 @@ type UpdateCreditPaperRequest = {
     };
     structure: {
       scorecard: boolean;
-      annualisedDataComments: boolean;
       financialAnalysis: boolean;
       treeStructure: boolean;
     };
@@ -79,7 +78,6 @@ const transformRequest = (data: CreditPaperWizardSchemaType): UpdateCreditPaperR
       },
       structure: {
         scorecard: !!data.businessAndFacilityDetails.consolidatedGroup?.scorecard,
-        annualisedDataComments: !!data.businessAndFacilityDetails.consolidatedGroup?.annualisedDataComments,
         financialAnalysis: !!data.businessAndFacilityDetails.consolidatedGroup?.financialAnalysis,
         treeStructure: data.businessAndFacilityDetails.roleTree,
       },

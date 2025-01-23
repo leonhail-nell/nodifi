@@ -26,7 +26,6 @@ const transformResponse = (
     businessAndFacilityDetails: {
       consolidatedGroup: {
         scorecard: data.reportData.structure.scorecard,
-        annualisedDataComments: data.reportData.structure.annualisedDataComments,
         financialAnalysis: data.reportData.structure.financialAnalysis,
       },
       roleTree: data.reportData.structure.treeStructure,

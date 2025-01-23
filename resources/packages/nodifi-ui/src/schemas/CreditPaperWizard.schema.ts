@@ -22,7 +22,6 @@ export const creditPaperWizardSchema = z.object({
     consolidatedGroup: z
       .object({
         scorecard: z.boolean(),
-        annualisedDataComments: z.boolean(),
         financialAnalysis: z.boolean(),
       })
       .nullable(),

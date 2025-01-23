@@ -49,7 +49,6 @@ export const CreditPaperWizard = (): ReactElement => {
       businessAndFacilityDetails: {
         consolidatedGroup: {
           scorecard: true,
-          annualisedDataComments: true,
           financialAnalysis: true,
         },
         roleTree: true,
