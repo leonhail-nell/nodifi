@@ -17,7 +17,7 @@ class Close
     {
         $application->update([
             'status' => $isWon ? ApplicationStatus::closedWon() : ApplicationStatus::closedLost(),
-            'stage' => $isWon ? ApplicationStage::won() : ApplicationStage::lost(),
+            'stage' => $isWon ? ApplicationStage::won() : ApplicationStage::closedLost(),
         ]);
     }
 }

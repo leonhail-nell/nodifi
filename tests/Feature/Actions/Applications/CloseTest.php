@@ -46,6 +46,6 @@ class CloseTest extends TenantedTestCase
 
         $application->refresh();
         $this->assertEquals(ApplicationStatus::closedLost(), $application->status);
-        $this->assertEquals(ApplicationStage::lost(), $application->stage);
+        $this->assertEquals(ApplicationStage::closedLost(), $application->stage);
     }
 }

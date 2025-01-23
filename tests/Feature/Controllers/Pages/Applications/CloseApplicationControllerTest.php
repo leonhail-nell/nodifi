@@ -49,7 +49,7 @@ it('closes a lost application', function () {
         ])
         ->assertRedirectToRoute('inertia.applications.drafts');
 
-    expect($application->refresh()->stage)->toEqual(ApplicationStage::lost());
+    expect($application->refresh()->stage)->toEqual(ApplicationStage::closedLost());
 });
 
 it('doesnt close an application when unauthorized', function () {
