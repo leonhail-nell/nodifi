@@ -14,6 +14,7 @@ use Laravel\Nova\Fields\MultiSelect;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Maatwebsite\LaravelNovaExcel\Actions\DownloadExcel;
 
 class LenderContact extends Resource
 {
@@ -108,6 +109,8 @@ class LenderContact extends Resource
      */
     public function actions(NovaRequest $request): array
     {
-        return [];
+        return [
+            (new DownloadExcel())->withHeadings(),
+        ];
     }
 }

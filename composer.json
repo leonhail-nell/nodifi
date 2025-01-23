@@ -63,6 +63,7 @@
     "lcobucci/jwt": "^4.3",
     "league/flysystem-aws-s3-v3": "^3.28.0",
     "league/iso3166": "^4.3.1",
+    "maatwebsite/laravel-nova-excel": "^1.3",
     "markrogoyski/math-php": "^2.10",
     "markwalet/nova-modal-response": "^0.3.1",
     "nyholm/psr7": "^1.8.1",

@@ -6,6 +6,7 @@ use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Http\Middleware\RedirectTenantNovaLoginToAppLogin;
 use App\Nova\Dashboards\Main;
 use App\Nova\Resources\Central\Lender;
+use App\Nova\Resources\Central\LenderContact;
 use App\Nova\Resources\Central\Tenant;
 use App\Nova\Resources\Tenant\Application;
 use App\Nova\Resources\Tenant\Formula;
@@ -40,6 +41,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
 
                 MenuSection::make('Lenders', [
                     MenuItem::resource(Lender::class),
+                    MenuItem::resource(LenderContact::class),
                 ])->icon('cash'),
 
                 MenuSection::make('Admin', [
