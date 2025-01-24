@@ -107,6 +107,15 @@ class ExpenseFactory extends Factory
         ]);
     }
 
+    public function livingWithParents()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::livingWithParents(),
+            'payment_frequency' => (string) Frequency::fortnightly(),
+            'payment_amount' => 250,
+        ]);
+    }
+
     public function creditCard()
     {
         return $this->state(fn () => [

@@ -34,11 +34,11 @@ class AccommodationExpenseData extends Data
     public static function fromAccommodationExpenses(?Collection $accommodationExpenses): self
     {
         return new self(
-            renterAgent: Money::make($accommodationExpenses?->first->hasKind(Expense::renterAgent())?->payment_amount),
-            renterPrivate: Money::make($accommodationExpenses?->first->hasKind(Expense::renterPrivate())?->payment_amount),
-            boarder: Money::make($accommodationExpenses?->first->hasKind(Expense::boarder())?->payment_amount),
-            employerProvided: Money::make($accommodationExpenses?->first->hasKind(Expense::employerProvided())?->payment_amount),
-            livingWithParents: Money::make($accommodationExpenses?->first->hasKind(Expense::livingWithParents())?->payment_amount),
+            renterAgent: Money::make($accommodationExpenses?->first->hasKind(Expense::renterAgent())?->monthly_amount),
+            renterPrivate: Money::make($accommodationExpenses?->first->hasKind(Expense::renterPrivate())?->monthly_amount),
+            boarder: Money::make($accommodationExpenses?->first->hasKind(Expense::boarder())?->monthly_amount),
+            employerProvided: Money::make($accommodationExpenses?->first->hasKind(Expense::employerProvided())?->monthly_amount),
+            livingWithParents: Money::make($accommodationExpenses?->first->hasKind(Expense::livingWithParents())?->monthly_amount),
         );
     }
 }

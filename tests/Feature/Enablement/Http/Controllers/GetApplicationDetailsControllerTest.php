@@ -5,11 +5,11 @@ declare(strict_types=1);
 use App\Enablement\Http\Controllers\GetApplicationDetailsController;
 use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
 
 use App\Nodifi\Enum\Values\Frequency;
-
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -26,6 +26,14 @@ describe(GetApplicationDetailsController::class, function () {
             ->create([
                 'owner_user_id' => $this->actor->id,
             ]);
+
+        $this->application->expenses()->saveMany([
+            Expense::factory()->renterAgent()->create(),
+            Expense::factory()->renterPrivate()->create(),
+            Expense::factory()->boarder()->create(),
+            Expense::factory()->employerProvided()->create(),
+            Expense::factory()->livingWithParents()->create(),
+        ]);
 
         $this->primaryPerson = $this->application->people->first();
 
@@ -73,30 +81,31 @@ describe(GetApplicationDetailsController::class, function () {
             'application' => $this->application->guid,
         ]))
             ->assertOk()
-            ->tap(fn ($response) => expect($response->json())
-                ->id->toBe($this->application->id)
-                ->and($response->json('applicants.0'))
-                ->personDetails->personalDetails->not->toBeEmpty()
-                ->personDetails->citizenshipInformation->not->toBeEmpty()
-                ->personDetails->idInformation->not->toBeEmpty()
-                ->personDetails->creditInformation->not->toBeEmpty()
-                ->personDetails->addressHistory->not->toBeEmpty()
-                ->currentIncomes->{0}->kind->name->toBe('PAYG Employment')
-                ->currentIncomes->{0}->situation->toBe('Current')
-                ->currentIncomes->{0}->monthlyAmount->not->toBeNull()
-                ->previousIncomes->toBeEmpty()
+            ->tap(
+                fn ($response) => expect($response->json())
+                    ->id->toBe($this->application->id)
+                    ->and($response->json('applicants.0'))
+                    ->personDetails->personalDetails->not->toBeEmpty()
+                    ->personDetails->citizenshipInformation->not->toBeEmpty()
+                    ->personDetails->idInformation->not->toBeEmpty()
+                    ->personDetails->creditInformation->not->toBeEmpty()
+                    ->personDetails->addressHistory->not->toBeEmpty()
+                    ->currentIncomes->{0}->kind->name->toBe('PAYG Employment')
+                    ->currentIncomes->{0}->situation->toBe('Current')
+                    ->currentIncomes->{0}->monthlyAmount->not->toBeNull()
+                    ->previousIncomes->toBeEmpty()
 
-                ->and($response->json('generalExpenses'))
-                ->totalExpenses->value->not->toBe('0.00')
-                ->propertyExpenses->bodyCorporateStrataLandTax->value->toBe('1133.12')
-                ->utilityExpenses->electricity->value->toBe('1546.22')
+                    ->and($response->json('generalExpenses'))
+                    ->totalExpenses->value->not->toBe('0.00')
+                    ->propertyExpenses->bodyCorporateStrataLandTax->value->toBe('1133.12')
+                    ->utilityExpenses->electricity->value->toBe('1546.22')
 
-                ->and($response->json('assetsLiabilities'))
-                ->primary->id->toBe($this->primaryPerson->id)
-                ->primary->name->toBe($this->primaryPerson->display_name)
+                    ->and($response->json('assetsLiabilities'))
+                    ->primary->id->toBe($this->primaryPerson->id)
+                    ->primary->name->toBe($this->primaryPerson->display_name)
 
-                ->and($response->json('references'))
-                ->toHaveCount(1)
+                    ->and($response->json('references'))
+                    ->toHaveCount(1)
             );
     });
 
@@ -112,14 +121,15 @@ describe(GetApplicationDetailsController::class, function () {
         getJson(route('api.v2.applications.enablement.application-details', [
             'application' => $application->guid,
         ]))->assertOk()
-            ->tap(fn ($response) => expect($response->json())
-                ->id->toBe($application->id)
-                ->and($response->json('applicants.0'))
-                ->personDetails->personalDetails->not->toBeEmpty()
-                ->personDetails->citizenshipInformation->not->toBeEmpty()
-                ->personDetails->idInformation->not->toBeEmpty()
-                ->personDetails->creditInformation->not->toBeEmpty()
-                ->personDetails->addressHistory->not->toBeEmpty()
+            ->tap(
+                fn ($response) => expect($response->json())
+                    ->id->toBe($application->id)
+                    ->and($response->json('applicants.0'))
+                    ->personDetails->personalDetails->not->toBeEmpty()
+                    ->personDetails->citizenshipInformation->not->toBeEmpty()
+                    ->personDetails->idInformation->not->toBeEmpty()
+                    ->personDetails->creditInformation->not->toBeEmpty()
+                    ->personDetails->addressHistory->not->toBeEmpty()
             );
     });
 
@@ -135,9 +145,10 @@ describe(GetApplicationDetailsController::class, function () {
         getJson(route('api.v2.applications.enablement.application-details', [
             'application' => $application->guid,
         ]))->assertOk()
-            ->tap(fn ($response) => expect($response->json())
-                ->id->toBe($application->id)
-                ->applicants->toHaveCount(2)
+            ->tap(
+                fn ($response) => expect($response->json())
+                    ->id->toBe($application->id)
+                    ->applicants->toHaveCount(2)
             );
     });
 
@@ -155,9 +166,31 @@ describe(GetApplicationDetailsController::class, function () {
         getJson(route('api.v2.applications.enablement.application-details', [
             'application' => $application->guid,
         ]))->assertOk()
-            ->tap(fn ($response) => expect($response->json())
-                ->id->toBe($application->id)
-                ->applicants->toHaveCount(2)
+            ->tap(
+                fn ($response) => expect($response->json())
+                    ->id->toBe($application->id)
+                    ->applicants->toHaveCount(2)
+            );
+    });
+
+    it('shows monthly values for accommodation expenses', function () {
+        Passport::actingAs($this->actor);
+
+        getJson(route('api.v2.applications.enablement.application-details', [
+            'application' => $this->application->guid,
+        ]))
+            ->assertOk()
+            ->tap(
+                function ($response) {
+                    expect($response->json())
+                        ->id->toBe($this->application->id)
+                        ->and($response->json('generalExpenses'))
+                        ->accommodationExpenses->renterAgent->value->toBe('1733.33')
+                        ->accommodationExpenses->renterPrivate->value->toBe('975.00')
+                        ->accommodationExpenses->boarder->value->toBe('900.00')
+                        ->accommodationExpenses->employerProvided->value->toBe('5347.33')
+                        ->accommodationExpenses->livingWithParents->value->toBe('541.67');
+                }
             );
     });
 });
