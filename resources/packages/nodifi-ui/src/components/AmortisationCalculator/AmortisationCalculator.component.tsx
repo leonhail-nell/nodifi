@@ -755,6 +755,7 @@ export const AmortisationCalculator = ({
       )}
 
       <AmortisationCalculatorRepaymentRoundingDialog
+        type={type}
         regularRepayment={
           type === AmortisationCalculatorType.LeaseNovatedLease
             ? results?.repaymentExGst.value

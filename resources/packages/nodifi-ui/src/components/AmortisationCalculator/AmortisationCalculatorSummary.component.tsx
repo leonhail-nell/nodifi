@@ -6,6 +6,7 @@ import CreateOutlined from '@mui/icons-material/CreateOutlined';
 import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { Control } from 'react-hook-form';
+import {useMemo} from "react";
 
 type AmortisationCalculatorSummaryProps = {
   type: TypeOfAmortisationCalculatorType;
@@ -68,6 +69,15 @@ export const AmortisationCalculatorSummary = ({
   showRegularRepaymentAdjustment = false,
   showError = false,
 }: AmortisationCalculatorSummaryProps) => {
+  const regularRepaymentLabel = useMemo(() => {
+    switch (type) {
+      case AmortisationCalculatorType.RentalOperatingLease:
+        return 'Regular Repayment (Ex GST)';
+      default:
+        return 'Regular Repayment';
+    }
+  }, [type]);
+
   return (
     <Stack spacing={2} width={'100%'}>
       <Box width={'100%'}>
@@ -131,7 +141,7 @@ export const AmortisationCalculatorSummary = ({
             ) && (
               <Grid size={{ xs: 4 }}>
                 <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-                  <KeyValue keyText={'Regular Repayment'} valueText={regularRepayment} />
+                  <KeyValue keyText={regularRepaymentLabel} valueText={regularRepayment} />
 
                   {showRegularRepaymentAdjustment && (
                     <IconButton size={'small'} onClick={onEditRegularRepayment} color="info">
