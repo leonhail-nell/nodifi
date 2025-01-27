@@ -106,7 +106,7 @@ it('builds request from application personal with to be paid out liabilities', f
 
         $data = SubmitApplication::fromModel($person->application, 'test-quote-id')->toArray();
 
-        expect($data['debts'])->toHaveCount(3);
+        expect($data['debts'])->toHaveCount(4);
     });
 });
 
@@ -175,7 +175,7 @@ it('calculates expenses correctly if application is NBS', function (): void {
         ->rentFrequency->toBe(Frequency::monthly());
 });
 
-it('calculates debts if not to be paid out', function (): void {
+it('calculates debts correctly', function (): void {
     $application = Application::factory()->consumerIndividualNbs()->create();
     $person = $application->primaryApplicant();
 
@@ -200,6 +200,17 @@ it('calculates debts if not to be paid out', function (): void {
     $liability->people()->attach($person);
     $liability->save();
 
+    $expense1 = $application->expenses()->save(
+        Expense::factory()->unsecuredPersonalLoan()->create([
+            'payment_frequency' => (string) Frequency::weekly(),
+            'payment_amount' => 150,
+        ])
+    );
+
+    $expense1->people()->attach($person);
+    $expense1->liabilities()->attach($liability);
+    $expense1->save();
+
     $liability2 = $application->liabilities()->save(
         Liability::factory()->unsecuredPersonalLoan()->create([
             'amount_owing' => 200,
@@ -208,6 +219,51 @@ it('calculates debts if not to be paid out', function (): void {
     );
     $liability2->people()->attach($person);
     $liability2->save();
+
+    $expense2 = $application->expenses()->save(
+        Expense::factory()->unsecuredPersonalLoan()->create([
+            'payment_frequency' => (string) Frequency::weekly(),
+            'payment_amount' => 150,
+        ])
+    );
+
+    $expense2->people()->attach($person);
+    $expense2->liabilities()->attach($liability2);
+    $expense2->save();
+
+    expect(($dto = SubmitApplication::fromModel($application, 'test-quote-id'))->debts[0])
+        ->toBeInstanceOf(Debt::class)
+        ->amountOwing->toDecimal()->toBe('22000.00')
+        ->repaymentAmount->toDecimal()->toBe('150.00')
+        ->repaymentFrequency->toBe(DebtRepaymentFrequency::weekly())
+        ->type->toBe(DebtType::personalLoanCarLoan())
+        ->and($dto->debts)->toHaveCount(2);
+});
+
+it('identifies debts consolidating correctly', function (): void {
+    $application = Application::factory()->consumerIndividualNbs()->create();
+    $person = $application->primaryApplicant();
+
+    $income = $application->incomes()->save(
+        Income::factory()->consumerIndividual()->create()
+    );
+    $income->people()->attach($person);
+    $income->save();
+
+    $income1 = $application->incomes()->save(
+        Income::factory()->consumerIndividual()->create()
+    );
+    $income1->people()->attach($application->people->filter->isNonBorrower());
+    $income1->save();
+
+    $liability = $application->liabilities()->save(
+        Liability::factory()->unsecuredPersonalLoan()->create([
+            'amount_owing' => 22000,
+            'to_be_paid_out' => 'No',
+        ])
+    );
+    $liability->people()->attach($person);
+    $liability->save();
 
     $expense1 = $application->expenses()->save(
         Expense::factory()->unsecuredPersonalLoan()->create([
@@ -220,11 +276,28 @@ it('calculates debts if not to be paid out', function (): void {
     $expense1->liabilities()->attach($liability);
     $expense1->save();
 
+    $liability2 = $application->liabilities()->save(
+        Liability::factory()->unsecuredPersonalLoan()->create([
+            'amount_owing' => 200,
+            'to_be_paid_out' => 'Yes',
+        ])
+    );
+    $liability2->people()->attach($person);
+    $liability2->save();
+
+    $expense2 = $application->expenses()->save(
+        Expense::factory()->unsecuredPersonalLoan()->create([
+            'payment_frequency' => (string) Frequency::weekly(),
+            'payment_amount' => 150,
+        ])
+    );
+
+    $expense2->people()->attach($person);
+    $expense2->liabilities()->attach($liability2);
+    $expense2->save();
+
     expect(($dto = SubmitApplication::fromModel($application, 'test-quote-id'))->debts[0])
-        ->toBeInstanceOf(Debt::class)
-        ->amountOwing->toDecimal()->toBe('22000.00')
-        ->repaymentAmount->toDecimal()->toBe('150.00')
-        ->repaymentFrequency->toBe(DebtRepaymentFrequency::weekly())
-        ->type->toBe(DebtType::personalLoanCarLoan())
-        ->and($dto->debts)->toHaveCount(1);
+        ->consolidate->toBeFalse()
+        ->and($dto->debts[1])->consolidate->toBeTrue()
+        ->and($dto->debts)->toHaveCount(2);
 });
