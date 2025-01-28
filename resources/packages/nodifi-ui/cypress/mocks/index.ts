@@ -23,6 +23,7 @@ import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBroke
 import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.mock';
 import { useEnquiry } from './useEnquiry.mock';
 import { useEquifax } from './useEquifax.mock';
+import { useGetFinancialAnalysis } from './useGetFinancialAnalysis.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
@@ -56,6 +57,7 @@ import { useSimpleKYC } from './useSimpleKYC.mock';
 import { useStructure } from './useStructure.mock';
 import { useSuggestedTarget } from './useSuggestedTarget.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
+import { useUpdateFinancialAnalysis } from './useUpdateFinancialAnalysis.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
 import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
 
@@ -74,6 +76,7 @@ export const handlers = [
   ...useSuggestedTarget,
   ...useDownloadBrokerageAndOriginationFeeInvoice,
   ...useIndividualDetails,
+  ...useGetFinancialAnalysis,
   ...useGetLenderFlow,
   ...useGetPrivacyAndCreditGuideRecipients,
   ...useEquifax,
@@ -96,6 +99,7 @@ export const handlers = [
   ...useAccessibleGroups,
   ...useCreateApplication,
   ...useEnquiry,
+  ...useUpdateFinancialAnalysis,
   ...useUpdateEnquiry,
   ...useCommercialLenders,
   ...useCommercialEntities,

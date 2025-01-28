@@ -5,7 +5,7 @@ import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { Box, Stack, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router-dom';
 
 export const IndustryAnalysis = () => {
   const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();
@@ -14,7 +14,6 @@ export const IndustryAnalysis = () => {
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
-  const navigate = useNavigate();
   const calculator = useMemo(
     () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
     [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
@@ -28,7 +27,11 @@ export const IndustryAnalysis = () => {
       updateFinancialAnalysis(
         { application, calculator, data },
         {
-          onSuccess: () => navigate('../observations'),
+          onSuccess: () =>
+            notification.addNotification({
+              title: 'Successfully Saved',
+              severity: 'success',
+            }),
           onError: () =>
             notification.addNotification({
               title: 'Failed to update financial analysis',
@@ -37,7 +40,7 @@ export const IndustryAnalysis = () => {
         }
       )
     )();
-  }, [application, calculator, handleSubmit, navigate, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, notification, updateFinancialAnalysis]);
 
   useEffect(() => {
     setCurrentTab('industry-analysis');

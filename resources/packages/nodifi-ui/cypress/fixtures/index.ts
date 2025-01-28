@@ -19,6 +19,7 @@ import equifax from './equifax.json';
 import expenses from './expenses.json';
 import feasibilityBusinesses from './feasibilityBusinesses.json';
 import feasibilityPeople from './feasibilityPeople.json';
+import financialAnalysis from './financialAnalysis.json';
 import incomes from './incomes.json';
 import individualDetails from './individualDetails.json';
 import lenderFlow from './lenderFlow.json';
@@ -67,6 +68,7 @@ export {
   expenses,
   feasibilityBusinesses,
   feasibilityPeople,
+  financialAnalysis,
   incomes,
   individualDetails,
   lenderFlow,

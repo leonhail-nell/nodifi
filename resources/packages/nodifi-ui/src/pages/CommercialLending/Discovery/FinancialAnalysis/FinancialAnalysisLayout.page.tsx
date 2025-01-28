@@ -111,7 +111,14 @@ export const FinancialAnalysisLayout = () => {
       >
         <Tabs value={currentTab} onChange={(_, value) => handleChangeTab(value)}>
           {tabs.map((tab) => (
-            <Tab key={tab.value} label={tab.label} component={Link} to={tab.to} value={tab.value} />
+            <Tab
+              key={tab.value}
+              label={tab.label}
+              data-testid={`${tab.value}-tab`}
+              component={Link}
+              to={tab.to}
+              value={tab.value}
+            />
           ))}
         </Tabs>
       </Stack>

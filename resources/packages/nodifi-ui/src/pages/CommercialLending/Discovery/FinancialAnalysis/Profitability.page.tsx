@@ -27,7 +27,7 @@ import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router-dom';
 
 export const ProfitabilityTable = ({
   data,
@@ -117,7 +117,6 @@ export const ProfitabilityTable = ({
 };
 
 export const Profitability = () => {
-  const navigate = useNavigate();
   const { application, node: nodeId } = useParams();
   const [openFormulas] = useModal(Modal.FormulaDrawer);
   const roleTree = useRoleTree(application);
@@ -154,7 +153,11 @@ export const Profitability = () => {
           data,
         },
         {
-          onSuccess: () => navigate('../cash-flow'),
+          onSuccess: () =>
+            notification.addNotification({
+              title: 'Successfully Saved',
+              severity: 'success',
+            }),
           onError: () =>
             notification.addNotification({
               title: 'Failed to update financial analysis',
@@ -163,7 +166,7 @@ export const Profitability = () => {
         }
       )
     )();
-  }, [application, calculator, handleSubmit, navigate, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, notification, updateFinancialAnalysis]);
 
   useEffect(() => {
     setCurrentTab('profitability');
@@ -191,36 +194,42 @@ export const Profitability = () => {
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Revenue Growth %'}
+                data-testid={'profitabilityCharts.revenueGrowth'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.revenueGrowth'} />}
               />
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Gross Profit Margin %'}
+                data-testid={'profitabilityCharts.grossProfitMargin'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.grossProfitMargin'} />}
               />
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Net Profit Margin %'}
+                data-testid={'profitabilityCharts.netProfitMargin'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.netProfitMargin'} />}
               />
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'EBITDA'}
+                data-testid={'profitabilityCharts.ebitda'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.ebitda'} />}
               />
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Return on Total Assets %'}
+                data-testid={'profitabilityCharts.returnOnTotalAssets'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.returnOnTotalAssets'} />}
               />
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Return on Total Equity'}
+                data-testid={'profitabilityCharts.returnOnTotalEquity'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.returnOnTotalEquity'} />}
               />
             </Box>

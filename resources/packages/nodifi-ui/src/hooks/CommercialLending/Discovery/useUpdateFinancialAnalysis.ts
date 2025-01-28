@@ -85,8 +85,18 @@ export const useUpdateFinancialAnalysis = () => {
         `applications/${application}/forms/discovery/financial-scorecard/${calculator}/financial-analysis`,
         transformRequest(data)
       ),
-    onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+    onSuccess: (_, { application, calculator }) => {
+      queryClient.invalidateQueries({
+        queryKey: [
+          'applications',
+          application,
+          'forms',
+          'discovery',
+          'financial-scorecard',
+          calculator,
+          'financial-analysis',
+        ],
+      });
     },
   });
 };

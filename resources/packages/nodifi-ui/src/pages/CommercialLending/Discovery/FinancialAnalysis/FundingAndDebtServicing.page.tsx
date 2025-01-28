@@ -34,7 +34,7 @@ import {
 } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router-dom';
 
 export const ExistingServicingRatiosTable = ({
   data,
@@ -123,7 +123,6 @@ export const FundingAndDebtServicing = () => {
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
-  const navigate = useNavigate();
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
@@ -152,7 +151,11 @@ export const FundingAndDebtServicing = () => {
           data,
         },
         {
-          onSuccess: () => navigate('../business-value'),
+          onSuccess: () =>
+            notification.addNotification({
+              title: 'Successfully Saved',
+              severity: 'success',
+            }),
           onError: () =>
             notification.addNotification({
               title: 'Failed to update financial analysis',
@@ -161,7 +164,7 @@ export const FundingAndDebtServicing = () => {
         }
       )
     )();
-  }, [application, calculator, handleSubmit, navigate, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, notification, updateFinancialAnalysis]);
 
   const fundingAndServicingCharts = watch('fundingAndServicingCharts');
 
@@ -185,24 +188,28 @@ export const FundingAndDebtServicing = () => {
             <FormControlLabel
               sx={{ marginRight: 3, marginLeft: 0 }}
               label={'Debt To Assets'}
+              data-testid={'fundingAndServicingCharts.debtToAssets'}
               control={<CheckboxField control={control} name={'fundingAndServicingCharts.debtToAssets'} />}
             />
 
             <FormControlLabel
               sx={{ marginRight: 3, marginLeft: 0 }}
               label={'Debt to Equity'}
+              data-testid={'fundingAndServicingCharts.debtToEquity'}
               control={<CheckboxField control={control} name={'fundingAndServicingCharts.debtToEquity'} />}
             />
 
             <FormControlLabel
               sx={{ marginRight: 3, marginLeft: 0 }}
               label={'Debt to EBITDA'}
+              data-testid={'fundingAndServicingCharts.debtToEbitda'}
               control={<CheckboxField control={control} name={'fundingAndServicingCharts.debtToEbitda'} />}
             />
 
             <FormControlLabel
               sx={{ marginRight: 3, marginLeft: 0 }}
               label={'Interest Cover'}
+              data-testid={'fundingAndServicingCharts.interestCover'}
               control={<CheckboxField control={control} name={'fundingAndServicingCharts.interestCover'} />}
             />
           </Box>

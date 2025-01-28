@@ -26,7 +26,7 @@ import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router-dom';
 
 export const EfficiencyAndCashRatiosTable = ({
   data,
@@ -202,7 +202,6 @@ export const CashFlow = () => {
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
-  const navigate = useNavigate();
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
@@ -231,7 +230,11 @@ export const CashFlow = () => {
           data,
         },
         {
-          onSuccess: () => navigate('../funding-debt-servicing'),
+          onSuccess: () =>
+            notification.addNotification({
+              title: 'Successfully Saved',
+              severity: 'success',
+            }),
           onError: () =>
             notification.addNotification({
               title: 'Failed to update financial analysis',
@@ -240,7 +243,7 @@ export const CashFlow = () => {
         }
       )
     )();
-  }, [application, calculator, handleSubmit, navigate, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, notification, updateFinancialAnalysis]);
 
   const cashFlowCharts = watch('cashFlowCharts');
 
@@ -265,24 +268,28 @@ export const CashFlow = () => {
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Receivable Days'}
+                data-testid={'cashFlowCharts.receivableDays'}
                 control={<CheckboxField control={control} name={'cashFlowCharts.receivableDays'} />}
               />
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Inventory Days'}
+                data-testid={'cashFlowCharts.inventoryDays'}
                 control={<CheckboxField control={control} name={'cashFlowCharts.inventoryDays'} />}
               />
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Payable Days'}
+                data-testid={'cashFlowCharts.payableDays'}
                 control={<CheckboxField control={control} name={'cashFlowCharts.payableDays'} />}
               />
 
               <FormControlLabel
                 sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Working Capital Days'}
+                data-testid={'cashFlowCharts.workingCapitalDays'}
                 control={<CheckboxField control={control} name={'cashFlowCharts.workingCapitalDays'} />}
               />
             </Box>

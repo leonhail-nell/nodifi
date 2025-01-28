@@ -30,7 +30,7 @@ import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typograph
 import debounce from 'lodash/debounce';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
-import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router-dom';
 
 export const BusinessValueTable = ({
   data,
@@ -159,7 +159,6 @@ export const BusinessValue = () => {
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
-  const navigate = useNavigate();
   const { mutate: updateIndicativeValuation, isLoading } = useIndicativeValuation();
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -191,7 +190,11 @@ export const BusinessValue = () => {
           data,
         },
         {
-          onSuccess: () => navigate('../industry-analysis'),
+          onSuccess: () =>
+            notification.addNotification({
+              title: 'Successfully Saved',
+              severity: 'success',
+            }),
           onError: () =>
             notification.addNotification({
               title: 'Failed to update financial analysis',
@@ -200,7 +203,7 @@ export const BusinessValue = () => {
         }
       )
     )();
-  }, [application, calculator, handleSubmit, navigate, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, notification, updateFinancialAnalysis]);
 
   useEffect(() => {
     setCurrentTab('business-value');
