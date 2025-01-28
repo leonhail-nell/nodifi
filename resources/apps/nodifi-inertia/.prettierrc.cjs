@@ -1,11 +1,11 @@
 module.exports = {
-  trailingComma: "es5",
+  trailingComma: 'es5',
   semi: true,
   singleQuote: true,
   printWidth: 120,
-  plugins: [
-    'prettier-plugin-organize-imports',
-    'prettier-plugin-tailwindcss'
-  ],
-  pluginSearchDirs: false
+  singleAttributePerLine: true,
+  vueIndentScriptAndStyle: true,
+  htmlWhitespaceSensitivity: 'strict',
+  plugins: ['prettier-plugin-organize-imports', 'prettier-plugin-tailwindcss'],
+  pluginSearchDirs: false,
 };

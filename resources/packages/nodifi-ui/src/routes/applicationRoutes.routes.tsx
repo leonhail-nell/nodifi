@@ -21,6 +21,7 @@ import {
   Quotes,
   SecuritiesIndex,
   Servicing,
+  SubmitToLender,
   TaxInvoiceRequestIndex,
 } from '@/pages';
 import { NavigationProvider } from '@/providers/NavigationProvider';
@@ -165,6 +166,10 @@ export const applicationRoutes = (): RouteObject[] => [
           },
         ],
       },
+      {
+        path: 'submit-to-lender',
+        element: <SubmitToLender />,
+      }
     ],
   },
   {

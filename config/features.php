@@ -58,4 +58,8 @@ return [
     'commercialEnablement' => [
         'enabled' => env('FEATURE_COMMERCIAL_ENABLEMENT_ENABLED', false),
     ],
+
+    'submitToLender' => [
+        'enabled' => env('FEATURE_SUBMIT_TO_LENDER_ENABLED', false),
+    ],
 ];

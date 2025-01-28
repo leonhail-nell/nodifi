@@ -1,7 +1,7 @@
 import { ApplicationHeaderMenu, ApplicationStatusStage, ApplicationType, PageTitle } from '@/components';
 import { BugFeedbackDialog } from '@/components/common/BugFeedbackDialog/BugFeedbackDialog.component';
 import { Modal } from '@/constants';
-import { useApplication, useGetLenderFlow, useModal, useRoleTree, useSubmitToLender } from '@/hooks';
+import { useApplication, useFeatureAccess, useGetLenderFlow, useModal, useRoleTree, useSubmitToLender } from '@/hooks';
 import { useNotifications } from '@/providers';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import { Stack } from '@mui/material';
@@ -19,6 +19,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
   const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(application);
   const { addNotification } = useNotifications();
+  const { isAccessible } = useFeatureAccess();
   const navigate = useNavigate();
 
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
@@ -40,10 +41,14 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       },
       {
         onSuccess: () => {
-          addNotification({
-            title: 'Details submitted to lender successfully!',
-            severity: 'success',
-          });
+          if (isAccessible('submitToLender')) {
+            navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`);
+          } else {
+            addNotification({
+              title: 'Details submitted to lender successfully.',
+              severity: 'success',
+            });
+          }
         },
         onError: () => {
           addNotification({
@@ -53,7 +58,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         },
       }
     );
-  }, [addNotification, application, submitToLender]);
+  }, [applicationData?.guid, addNotification, isAccessible, application, navigate, submitToLender]);
 
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {
@@ -91,8 +96,8 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       },
     ],
     [
-      handleOpenMenu,
       handleSubmitToLender,
+      handleOpenMenu,
       handleEditApplication,
       isLenderFlowFetching,
       isSubmittingToLender,
