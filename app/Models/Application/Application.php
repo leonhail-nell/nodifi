@@ -1371,12 +1371,12 @@ class Application extends Model
 
     public function requiresBid(): bool
     {
-        return $this->isConsumer() && ((bool) $this->owner?->userSetting?->bid);
+        return $this->isConsumer() && ((bool) $this->loan_writer?->userSetting?->bid);
     }
 
     public function requiresCpdd(): bool
     {
-        return $this->isConsumer() && ! ((bool) $this->owner?->userSetting?->bid);
+        return $this->isConsumer() && ! ((bool) $this->loan_writer?->userSetting?->bid);
     }
 
     public function lixiPayload(): string

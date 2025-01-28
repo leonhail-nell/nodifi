@@ -999,6 +999,44 @@ it('returns true for requiresCpdd when user not bid and consumer app', function 
     expect($application->requiresCpdd())->toBe(true);
 });
 
+it('returns true for requiresBid when loan writer is bid and app owner is not', function () {
+    $actor = $this->resolveActor('user');
+
+    $actor->userSetting()->update([
+        'bid' => 0,
+    ]);
+
+    $application = Application::factory()
+        ->withLoan()
+        ->consumerIndividual()
+        ->owned($actor)
+        ->withCreditOfficer($user = User::factory()->active()->create())
+        ->create();
+
+    $user->userSetting()->update([
+        'bid' => 1,
+    ]);
+
+    expect($actor->userSetting->bid)->toBe(0);
+    expect($user->refresh()->userSetting->bid)->toBe(1);
+    expect($application->refresh()->requiresBid())->toBe(true);
+});
+
+it('returns true for requiresCpdd when loan writer not bid and app owner is', function () {
+    $actor = $this->resolveActor('user');
+
+    $application = Application::factory()
+        ->withLoan()
+        ->consumerIndividual()
+        ->owned($actor)
+        ->withCreditOfficer($user = User::factory()->active()->create())
+        ->create();
+
+    expect($actor->userSetting->bid)->toBe(1);
+    expect($user->userSetting->bid)->toBe(0);
+    expect($application->requiresCpdd())->toBe(true);
+});
+
 it('returns false for requiresCpdd when business app', function () {
     $actor = $this->resolveActor('user');
 

@@ -683,10 +683,10 @@ class ApplicationFactory extends Factory
         });
     }
 
-    public function withCreditOfficer()
+    public function withCreditOfficer(?User $user = null)
     {
         return $this->state(fn () => [
-            'credit_officer_user_id' => User::factory()->active(),
+            'credit_officer_user_id' => $user ?? User::factory()->active(),
         ]);
     }
 
