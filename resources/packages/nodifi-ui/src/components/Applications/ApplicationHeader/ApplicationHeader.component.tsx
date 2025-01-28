@@ -35,29 +35,29 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   }, []);
 
   const handleSubmitToLender = useCallback(async () => {
-    submitToLender(
-      {
-        application,
-      },
-      {
-        onSuccess: () => {
-          if (isAccessible('submitToLender')) {
-            navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`);
-          } else {
+    if (isAccessible('submitToLender')) {
+      navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`);
+    } else {
+      submitToLender(
+        {
+          application,
+        },
+        {
+          onSuccess: () => {
             addNotification({
               title: 'Details submitted to lender successfully.',
               severity: 'success',
             });
-          }
-        },
-        onError: () => {
-          addNotification({
-            title: 'Failed to submit details to lender.',
-            severity: 'error',
-          });
-        },
-      }
-    );
+          },
+          onError: () => {
+            addNotification({
+              title: 'Failed to submit details to lender.',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    }
   }, [applicationData?.guid, addNotification, isAccessible, application, navigate, submitToLender]);
 
   const handleEditApplication = useCallback(
