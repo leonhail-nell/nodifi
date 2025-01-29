@@ -74,4 +74,57 @@ describe(GetOwnedReferralHubAgreementsController::class, function () {
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });
+
+    it('returns a list of agreements for the owned hub filtered by name', function () {
+        $groupAppManager = $this->resolveActor('group_app_manager');
+        $terms = ReferralHubAgreementTerms::factory()->create();
+
+        $hub = ReferralHub::factory()
+            ->for($groupAppManager->defaultGroup)
+            ->create();
+
+        $otherGroup = Group::factory()->create();
+        $otherGroupPrincipal = User::factory()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $otherGroup->id,
+            ]);
+
+        ReferralHubAgreement::create([
+            'referral_hub_id' => $hub->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'group_id' => $otherGroup->id,
+            'created_by_id' => $otherGroupPrincipal->id,
+            'created_at' => Date::now(),
+            'executed_by_id' => $otherGroupPrincipal->id,
+            'executed_at' => Date::now(),
+        ]);
+
+        $missingGroup = Group::factory()->create();
+        $missingGroupPrincipal = User::factory()->create([
+            'default_group_id' => $otherGroup->id,
+        ]);
+
+        ReferralHubAgreement::create([
+            'referral_hub_id' => $hub->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'group_id' => $missingGroup->id,
+            'created_by_id' => $missingGroupPrincipal->id,
+            'created_at' => Date::now(),
+            'executed_by_id' => $missingGroupPrincipal->id,
+            'executed_at' => Date::now(),
+        ]);
+
+        getJson(
+            uri: route('api.v2.referral-hubs.owned.agreements', [
+                'filter' => $otherGroup->name,
+            ]),
+            headers: $this->authenticateAs($groupAppManager),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
+                ->toHaveCount(1)
+                ->and($response->json('data.0'))
+                ->group->id->toBe($otherGroup->id)
+            );
+    });
 });

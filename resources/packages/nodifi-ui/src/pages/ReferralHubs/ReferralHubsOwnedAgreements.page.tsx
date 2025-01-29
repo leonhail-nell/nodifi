@@ -7,7 +7,7 @@ import {
   PageTitle,
   SearchField,
 } from '@/components';
-import { useCurrentUser, useGetOwnedReferralHubAgreements } from '@/hooks';
+import { useCurrentUser, useDebounce, useGetOwnedReferralHubAgreements } from '@/hooks';
 import { EnumsCrm } from '@/types/enums';
 import {
   Stack,
@@ -20,7 +20,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export const ReferralHubsOwnedAgreements = () => {
@@ -28,13 +28,15 @@ export const ReferralHubsOwnedAgreements = () => {
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [searchTerm, setSearchTerm] = useState('');
   const { data: currentUser } = useCurrentUser();
+  const debouncedSearchTermState = useDebounce(searchTerm, 500);
+
   const {
     data: agreements,
     total,
     perPage,
     hasNextPage,
     hasPreviousPage,
-  } = useGetOwnedReferralHubAgreements(page, rowsPerPage, { useErrorBoundary: true });
+  } = useGetOwnedReferralHubAgreements(page, rowsPerPage, debouncedSearchTermState, { useErrorBoundary: true });
 
   const navigate = useNavigate();
 
@@ -44,16 +46,6 @@ export const ReferralHubsOwnedAgreements = () => {
     },
     [setSearchTerm]
   );
-
-  const filteredBySearchTerm = useMemo(
-    () =>
-      agreements?.data.filter((agreement) =>
-        agreement.group.name.toLowerCase().trim().includes(searchTerm.toLowerCase().trim())
-      ),
-    [agreements?.data, searchTerm]
-  );
-
-  const resultsCount = useMemo(() => filteredBySearchTerm?.length, [filteredBySearchTerm]);
 
   return (
     <PageContainer size="lg">
@@ -72,8 +64,8 @@ export const ReferralHubsOwnedAgreements = () => {
           endInputAdornment={
             <Stack direction={'row'} spacing={2} alignItems={'center'} justifyContent={'space-between'}>
               <Typography variant="small" noWrap>
-                {resultsCount ?? '0'}
-                {resultsCount === 1 ? ' Result' : ' Results'}
+                {total ?? '0'}
+                {total === 1 ? ' Result' : ' Results'}
               </Typography>
             </Stack>
           }
@@ -90,8 +82,8 @@ export const ReferralHubsOwnedAgreements = () => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {filteredBySearchTerm?.length ? (
-                filteredBySearchTerm?.map((agreement, index) => (
+              {agreements?.data.length ? (
+                agreements?.data.map((agreement, index) => (
                   <TableRow
                     key={`${agreement.group.name}-${index}`}
                     onClick={() => navigate(`/marketplace/owned/${agreement.id}`)}

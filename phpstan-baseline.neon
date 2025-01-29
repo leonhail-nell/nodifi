@@ -38756,11 +38756,6 @@ parameters:
 			path: app/ReferralHubs/Http/Controllers/GetOwnedGroupReferrersController.php
 
 		-
-			message: "#^Method App\\\\ReferralHubs\\\\Http\\\\Controllers\\\\GetOwnedReferralHubAgreementsController\\:\\:__invoke\\(\\) should return Spatie\\\\LaravelData\\\\PaginatedDataCollection but returns Spatie\\\\LaravelData\\\\CursorPaginatedDataCollection\\<\\(int\\|string\\), App\\\\ReferralHubs\\\\Data\\\\ReferralHubAgreementData\\>\\|Spatie\\\\LaravelData\\\\DataCollection\\<\\(int\\|string\\), App\\\\ReferralHubs\\\\Data\\\\ReferralHubAgreementData\\>\\|Spatie\\\\LaravelData\\\\PaginatedDataCollection\\<\\(int\\|string\\), App\\\\ReferralHubs\\\\Data\\\\ReferralHubAgreementData\\>\\.$#"
-			count: 1
-			path: app/ReferralHubs/Http/Controllers/GetOwnedReferralHubAgreementsController.php
-
-		-
 			message: "#^Parameter \\$user of callable App\\\\ReferralHubs\\\\Actions\\\\GetOwnedReferralHubAgreements expects App\\\\User, App\\\\User\\|null given\\.$#"
 			count: 1
 			path: app/ReferralHubs/Http/Controllers/GetOwnedReferralHubAgreementsController.php

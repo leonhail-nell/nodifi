@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Gate;
 
 class GetOwnedReferralHubAgreements
 {
-    public function __invoke(User $user, int $perPage = 10, int $page = 1): Paginator
+    public function __invoke(User $user, int $perPage = 10, int $page = 1, ?string $filter = null): Paginator
     {
         throw_if(
             is_null($user->defaultGroup),
@@ -35,6 +35,10 @@ class GetOwnedReferralHubAgreements
             ->with('fees')
             ->join('groups', 'groups.id', '=', 'referral_hub_agreements.group_id')
             ->orderBy('groups.name')
+            ->when(
+                filled($filter),
+                fn ($query) => $query->where('groups.name', 'like', "%{$filter}%")
+            )
             ->selectRaw('referral_hub_agreements.*')
             ->paginate(
                 perPage: $perPage,

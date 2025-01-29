@@ -11,4 +11,11 @@ use Illuminate\Foundation\Http\FormRequest;
 class GetOwnedReferralHubAgreementsRequest extends FormRequest implements HasPagination
 {
     use Paginatable;
+
+    public function rules(): array
+    {
+        return [
+            'filter' => ['nullable', 'string'],
+        ];
+    }
 }
