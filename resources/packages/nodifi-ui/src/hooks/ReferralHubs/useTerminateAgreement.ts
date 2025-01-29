@@ -13,7 +13,7 @@ export const useTerminateAgreement = () => {
     mutationKey: ['useTerminateAgreement'],
     mutationFn: (request: TerminateAgreementParams) => client.put(`referral-hubs/owned/agreements/${request.id}`),
     onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['referral-hub', 'owned', 'agreements'] });
+      queryClient.resetQueries({ queryKey: ['referral-hubs', 'owned', 'agreements'] });
     },
   });
 };

@@ -63,6 +63,12 @@ Cypress.Commands.add('navigateTo', (route: string) => {
   });
 });
 
+Cypress.Commands.add('ignoreHttpErrors', () => {
+  Cypress.on('uncaught:exception', () => {
+    return false;
+  });
+});
+
 Cypress.Commands.add('drag', drag);
 Cypress.Commands.add('autocomplete', autocomplete);
 Cypress.Commands.add('radioByName', radioByName);

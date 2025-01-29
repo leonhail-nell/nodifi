@@ -1,6 +1,6 @@
 import { mount } from 'cypress/react18';
 import { HttpHandler } from 'msw';
-import { RouteObject, RouterNavigateOptions, To } from 'react-router-dom';
+import { RouterNavigateOptions, To } from 'react-router-dom';
 import { mountRouterComponentWithContainerType } from './component-support';
 import { DragType } from './drag-support';
 
@@ -18,6 +18,7 @@ declare global {
       mount: typeof mount;
       worker: (mocks?: HttpHandler[]) => Chainable;
       resetWorker: () => void;
+      ignoreHttpErrors: () => void;
       drag: (options: DragType) => Chainable;
       radioByName: (name: string, options: string[]) => Chainable;
       checkboxByName: (name: string, options: string[]) => Chainable;
@@ -28,9 +29,7 @@ declare global {
       clickByName: (name: string) => Chainable;
       clickByData: (name: string) => Chainable;
       clickButton: (name: string) => Chainable;
-      mountRouterComponentWithContainer: ({
-        containerProps,
-      }: mountRouterComponentWithContainerType) => Chainable;
+      mountRouterComponentWithContainer: ({ containerProps }: mountRouterComponentWithContainerType) => Chainable;
       waitForRipple: () => Chainable;
       waitForSelected: () => Chainable;
       letItCook: (timeout?: number) => Chainable;

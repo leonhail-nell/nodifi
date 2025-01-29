@@ -26,6 +26,7 @@ export const BaseDialog = ({
             {tertiaryAction && (
               <Button
                 key={'tertiary-action'}
+                data-testid={'tertiary-action'}
                 variant={'contained'}
                 {...(tertiaryAction.icon && { startIcon: <tertiaryAction.icon /> })}
                 onClick={tertiaryAction.onClick}
@@ -38,6 +39,7 @@ export const BaseDialog = ({
             {secondaryAction && (
               <Button
                 key={'secondary-action'}
+                data-testid={'secondary-action'}
                 variant={'contained'}
                 {...(secondaryAction.icon && { startIcon: <secondaryAction.icon /> })}
                 onClick={secondaryAction.onClick}
@@ -49,6 +51,7 @@ export const BaseDialog = ({
             {primaryAction && (
               <LoadingButton
                 key={'primary-action'}
+                data-testid={'primary-action'}
                 variant={'contained'}
                 {...(primaryAction.icon && { startIcon: <primaryAction.icon /> })}
                 onClick={primaryAction.onClick}

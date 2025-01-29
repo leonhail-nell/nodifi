@@ -38,11 +38,13 @@ export const ReferralHubAgreementDetails = () => {
         id: id,
       },
       {
-        onSuccess: () =>
+        onSuccess: () => {
           addNotification({
-            description: 'Terminated!',
+            description: 'Agreement terminated successfully',
             severity: 'success',
-          }),
+          });
+          navigate('../');
+        },
         onError: () =>
           addNotification({
             title: 'Unable to Terminate',
@@ -50,7 +52,7 @@ export const ReferralHubAgreementDetails = () => {
           }),
       }
     );
-  }, [setClose, terminateAgreement, addNotification, id]);
+  }, [setClose, terminateAgreement, id, navigate, addNotification]);
 
   if (isFetching) {
     return <PageLoader isLoading />;

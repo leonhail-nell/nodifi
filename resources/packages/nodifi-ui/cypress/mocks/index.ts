@@ -29,6 +29,7 @@ import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetai
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
 import { useGetOwnedReferralHub } from './useGetOwnedReferralHub.mock';
+import { useGetOwnedReferralHubAgreement } from './useGetOwnedReferralHubAgreement.mock';
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
 import { useGetQuotes } from './useGetQuotes.mock';
 import { useGetReferralHubAgreement } from './useGetReferralHubAgreement.mock';
@@ -56,6 +57,7 @@ import { useServiceabilityCalculator } from './useServiceabilityCalculator.mock'
 import { useSimpleKYC } from './useSimpleKYC.mock';
 import { useStructure } from './useStructure.mock';
 import { useSuggestedTarget } from './useSuggestedTarget.mock';
+import { useTerminateAgreement } from './useTerminateAgreement.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUpdateFinancialAnalysis } from './useUpdateFinancialAnalysis.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
@@ -124,4 +126,6 @@ export const handlers = [
   ...useGetReferralHubs,
   ...useGetReferralHubAgreement,
   ...useGetReferralHubAgreements,
+  ...useGetOwnedReferralHubAgreement,
+  ...useTerminateAgreement,
 ];
