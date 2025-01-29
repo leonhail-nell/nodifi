@@ -78,13 +78,15 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const applicationActionsMap = useMemo(
     () => [
-      {
-        label: 'Submit To Lender',
-        onClick: handleSubmitToLender,
-        disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
-        loading: isLenderFlowFetching || isSubmittingToLender,
-        tooltip: lenderFlow?.message,
-      },
+      ...(isAccessible('canSelectIntegrations')
+        ? [{
+          label: 'Submit To Lender',
+          onClick: handleSubmitToLender,
+          disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
+          loading: isLenderFlowFetching || isSubmittingToLender,
+          tooltip: lenderFlow?.message,
+        }]
+        : []),
       {
         label: 'Edit Application',
         onClick: handleEditApplication,
@@ -99,6 +101,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       handleSubmitToLender,
       handleOpenMenu,
       handleEditApplication,
+      isAccessible,
       isLenderFlowFetching,
       isSubmittingToLender,
       lenderFlow,

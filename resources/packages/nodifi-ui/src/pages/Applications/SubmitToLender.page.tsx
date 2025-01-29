@@ -14,6 +14,7 @@ export const SubmitToLender = (): ReactElement => {
   const submitToLenderSource = useMemo(() => {
     const query = new URLSearchParams();
     query.set('auth_token', authToken ?? '');
+    query.set('embed', 'nodifi');
 
     const userGroup = currentUser?.user.defaultGroup?.slug ?? 'nodifi';
     const baseUrl = `${currentUser?.tenant.nodifiCloudUrl ?? ''}/${userGroup}/flows/${lenderFlow?.flow}/first/${applicationData?.guid}`;
