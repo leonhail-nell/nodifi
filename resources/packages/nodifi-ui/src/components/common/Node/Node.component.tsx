@@ -9,7 +9,7 @@ import BallotOutlined from '@mui/icons-material/BallotOutlined';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import PrivacyTipOutlined from '@mui/icons-material/PrivacyTipOutlined';
-import { IconButton, Stack, Tooltip, Typography, styled } from '@mui/material';
+import { IconButton, Stack, Typography, styled } from '@mui/material';
 import { ReactNode } from 'react';
 
 type Node = {
@@ -116,12 +116,12 @@ export const NodeCardDetails = ({
       case EnablementEnumsIndividualDetailsStatus.Disabled:
         return 'error';
       default:
-        return 'secondary';
+        return 'warning';
     }
   };
 
   return (
-    <Stack spacing={0.5}>
+    <Stack spacing={0.5} width={'100%'}>
       <Stack>
         {details?.map((detail, idx) => (
           <Typography key={idx} fontSize={10.5} color={'#4C4C4C'}>
@@ -130,16 +130,56 @@ export const NodeCardDetails = ({
         ))}
       </Stack>
       {showPrivacyFactFindStatus && (
-        <Stack direction={'row'} alignItems={'center'} spacing={1}>
+        <Stack spacing={0.5}>
           {privacyStatus && (
-            <Tooltip title={`Privacy - ${factFindStatus}`} placement={'top'}>
-              <PrivacyTipOutlined fontSize={'small'} color={getIconColorByStatus(privacyStatus)} />
-            </Tooltip>
+            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+              <Stack direction={'row'} alignItems={'center'} spacing={1}>
+                <IconButton
+                  disableRipple
+                  component={'div'}
+                  sx={(theme) => ({
+                    padding: '3px',
+                    backgroundColor: theme.palette[getIconColorByStatus(privacyStatus)].lighter,
+                  })}
+                >
+                  <PrivacyTipOutlined
+                    sx={(theme) => ({ width: theme.spacing(1.5), height: theme.spacing(1.5) })}
+                    color={getIconColorByStatus(privacyStatus)}
+                  />
+                </IconButton>
+                <Typography fontSize={10} fontWeight={600} color={'textSecondary'}>
+                  Privacy
+                </Typography>
+              </Stack>
+              <Typography fontSize={10} variant={'small'}>
+                {privacyStatus}
+              </Typography>
+            </Stack>
           )}
           {factFindStatus && (
-            <Tooltip title={`Fact Find - ${factFindStatus}`} placement={'top'}>
-              <BallotOutlined fontSize={'small'} color={getIconColorByStatus(factFindStatus)} />
-            </Tooltip>
+            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+              <Stack direction={'row'} alignItems={'center'} spacing={1}>
+                <IconButton
+                  disableRipple
+                  component={'div'}
+                  sx={(theme) => ({
+                    padding: '3px',
+                    backgroundColor: theme.palette[getIconColorByStatus(factFindStatus)].lighter,
+                  })}
+                >
+                  <BallotOutlined
+                    sx={(theme) => ({ width: theme.spacing(1.5), height: theme.spacing(1.5) })}
+                    color={getIconColorByStatus(factFindStatus)}
+                  />
+                </IconButton>
+                <Typography fontSize={10} fontWeight={600} color={'textSecondary'}>
+                  Fact Find
+                </Typography>
+              </Stack>
+              <Typography fontSize={10} variant={'small'}>
+                {factFindStatus}
+              </Typography>
+            </Stack>
           )}
         </Stack>
       )}
