@@ -104,6 +104,7 @@ class Application extends Model
         'settlement_date',
         'approval_date',
         'closed_date',
+        'closed_reason',
         'approval_condition',
         'settlement_docs_req',
         'source_external_reference',

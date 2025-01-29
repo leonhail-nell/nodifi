@@ -422,9 +422,12 @@ class ApplicationTransformTest extends TenantedTestCase
         $application->refresh();
 
         $this->assertSame('2022-01-01', $application->approval_date->format('Y-m-d'));
+        $this->assertSame('2022-01-01', $application->settlement_date->format('Y-m-d'));
         $this->assertSame('2022-01-01', $application->submitted_to_lender_date->format('Y-m-d'));
+        $this->assertSame('Won', $application->closed_reason);
         $this->assertCount(1, $application->purchases);
         $this->assertSame('test', $application->purchases[0]->description);
+        $this->assertSame(100_000.00, $application->purchases[0]->purchase_price);
     }
 
     /** @test */
