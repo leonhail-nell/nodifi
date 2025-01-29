@@ -8,6 +8,9 @@ use App\ApplicationForms\RoleTree\Data\Responses\BusinessEntityData;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\ApplicationForms\RoleTree\Data\Responses\PersonEntityData;
 use App\Nodifi\Enum\Kinds;
+use App\Values\Abn;
+use App\Values\Acn;
+use App\Values\AustralianPhoneNumber;
 use InvalidArgumentException;
 
 readonly class Content
@@ -42,7 +45,7 @@ readonly class Content
     ): self {
         return new self(
             header: $person->name,
-            text: sprintf('%s<br/>%s', $person->email, $person->phone),
+            text: sprintf('%s<br/>%s', $person->email, AustralianPhoneNumber::make($person->phone ?? '')->formatted()),
             subheading: $kindName,
         );
     }
@@ -51,14 +54,13 @@ readonly class Content
         BusinessEntityData $business,
         string $kindName = '',
     ): self {
-        $text = collect()
-            ->pushWhen($business->abn, "ABN: {$business->abn}")
-            ->pushWhen($business->acn, "ACN: {$business->acn}")
-            ->join('<br/>');
-
         return new self(
             header: $business->name,
-            text: $text,
+            text: sprintf(
+                '%s<br/>%s',
+                $business->abn ? 'ABN: '.Abn::make($business->abn)->formatted : '',
+                $business->acn ? 'ACN: '.Acn::make($business->acn)->formatted : ''
+            ),
             subheading: sprintf('%s - %s', $business->kind->name, $kindName),
         );
     }

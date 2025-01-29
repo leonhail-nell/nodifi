@@ -1,23 +1,21 @@
-@if ($scorecard)
-    <section id="toc-consolidated-group" class="consolidated-group">
-        <div class="section-header">
-            <p>Details</p>
-            <h1 id="toc-3">{{ $name }}</h1>
-        </div>
+<section id="toc-consolidated-group" class="consolidated-group">
+    <div class="section-header">
+        <p>Details</p>
+        <h1 id="toc-3">{{ $name }}</h1>
+    </div>
 
+    @if ($shouldDisplayScorecard)
         <p class="h2">Financial Scorecard</p>
 
-        @if ($shouldDisplayScorecard)
-            <x-credit-papers.financial-scorecard :scorecard="$scorecard" />
-        @endif
+        <x-credit-papers.financial-scorecard :scorecard="$scorecard" />
+    @endif
 
-        {{-- TODO: This data does not yet exist on the Financial Scorecard data model. --}}
-        {{-- @if ($creditPaper->report_data->structure->annualisedDataComments) --}}
-        {{--     @include ('pdf.credit-paper.annualised-data-comments') --}}
-        {{-- @endif --}}
+    {{-- TODO: This data does not yet exist on the Financial Scorecard data model. --}}
+    {{-- @if ($creditPaper->report_data->structure->annualisedDataComments) --}}
+    {{--     @include ('pdf.credit-paper.annualised-data-comments') --}}
+    {{-- @endif --}}
 
-        @if ($shouldDisplayAnalysis && $analysis)
-            <x-credit-papers.financial-analysis :financialAnalysis="$analysis" />
-        @endif
-    </section><!-- /.consolidated-group -->
-@endif
+    @if ($shouldDisplayAnalysis && $analysis)
+        <x-credit-papers.financial-analysis :financialAnalysis="$analysis" />
+    @endif
+</section><!-- /.consolidated-group -->

@@ -38,7 +38,6 @@ trait InteractsWithCreditPaperReports
             && $this->consolidatedGroupScorecard($creditPaper)?->input
             && (
                 $creditPaper->report_data->structure->scorecard
-                || $creditPaper->report_data->structure->annualisedDataComments
                 || $creditPaper->report_data->structure->financialAnalysis
             );
     }
@@ -83,7 +82,8 @@ trait InteractsWithCreditPaperReports
             ->report_data
             ->personDetails
             ->toCollection()
-            ->filter(fn (PersonData $data) => $creditPaper->application->people->find($data->id))
+            ->filter(fn (PersonData $data) => $creditPaper->application->people->find($data->id) &&
+                ($data->personalDetails || $data->idInformation || $data->creditInformation || $data->addressHistory || $data->assetsAndLiabilities || $data->incomes || $data->generalExpenses))
             ->isNotEmpty();
     }
 

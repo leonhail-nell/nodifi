@@ -37,7 +37,7 @@ describe('apextree content tests', function () {
 
         expect($content)
             ->header->toBe('Smiths Scaffolding')
-            ->text->toBe('ABN: 12345678910')
+            ->text->toBe('ABN: 12 345 678 910<br/>')
             ->subheading->toBe('Business - Primary Borrower');
     });
 
@@ -63,7 +63,7 @@ describe('apextree content tests', function () {
 
         expect($content)
             ->header->toBe('John Smith')
-            ->text->toBe('email@example.com<br/>0400000000')
+            ->text->toBe('email@example.com<br/>0400 000 000')
             ->subheading->toBe('Person');
     });
 });

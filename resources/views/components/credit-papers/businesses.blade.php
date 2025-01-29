@@ -21,9 +21,9 @@
             @if ($business->abn_number || $business->acn_number)
                 <p>
                     <span class="text-muted">
-                        @if ($business->abn_number) ABN: {{ $business->abn_number }} @endif
+                        @if ($business->abn_number) ABN: {{ \App\Values\Abn::make($business->abn_number)->formatted }} @endif
                         @if ($business->abn_number || $business->acn_number) &nbsp; @endif
-                        @if ($business->acn_number) ACN: {{ $business->acn_number }}</span> @endif
+                        @if ($business->acn_number) ACN: {{ \App\Values\Acn::make($business->acn_number)->formatted }}</span> @endif
                 </p>
             @endif
 
