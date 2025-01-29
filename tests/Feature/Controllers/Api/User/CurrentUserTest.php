@@ -27,7 +27,6 @@ it('returns_the_user', function () {
                 'equifax' => false,
                 'integrations' => false,
                 'internalUserFeatures' => true,
-                'commercialScenarios2025' => false,
             ],
         ]);
 });

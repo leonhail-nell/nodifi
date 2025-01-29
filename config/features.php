@@ -51,10 +51,6 @@ return [
         'enabled' => env('FEATURE_GOTENBERG_ENABLED', false),
     ],
 
-    'commercial_scenarios_2025' => [
-        'enabled' => env('FEATURE_COMMERCIAL_SCENARIOS_2025_ENABLED'),
-    ],
-
     'commercialEnablement' => [
         'enabled' => env('FEATURE_COMMERCIAL_ENABLEMENT_ENABLED', false),
     ],

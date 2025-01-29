@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\Features\CommercialScenarios2025;
 use App\User;
-use Feature;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -21,7 +19,6 @@ class UserFeatureData
         public bool $equifax,
         public bool $integrations,
         public bool $internalUserFeatures,
-        public bool $commercialScenarios2025,
     ) {}
 
     public static function fromUser(User $user): self
@@ -34,8 +31,7 @@ class UserFeatureData
             applicationForms: (bool) $user->userSetting?->can_use_application_forms,
             equifax: (bool) $user->defaultGroup?->isEquifaxEnabled() === true,
             integrations: (bool) $user->userSetting?->can_select_integrations,
-            internalUserFeatures: (bool) $user->isInternal(),
-            commercialScenarios2025: Feature::for($user)->active(CommercialScenarios2025::class),
+            internalUserFeatures: (bool) $user->isInternal()
         );
     }
 }
