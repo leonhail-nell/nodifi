@@ -25,8 +25,8 @@ class ReferralHubAgreementTermsSeeder extends Seeder
 <div><strong>Introduction</strong></div>
 <ul style="list-style-type: upper-alpha">
     <li>
-        @if (! $isBrokerCreditLicenseHolder)
-            The Broker is an authorised credit representative of {{ $brokerCreditRepNumber }} <strong>{{ $brokerEntityName }}</strong>
+        @if (! $isReferralHubCreditLicenseHolder)
+            The Broker is an authorised credit representative of <strong>{{ $referralHubEntityName }}</strong>
             and conducts a finance broking business.
         @else
             The Broker holds an Australian Credit License and conducts a finance broking business under an agreement with LMG Broker Services.
@@ -60,22 +60,22 @@ class ReferralHubAgreementTermsSeeder extends Seeder
         <tr>
             <td></td>
             <td>Name:</td>
-            <td>{{ $brokerEntityName }}</td>
+            <td>{{ $referralHubEntityName }}</td>
         </tr>
         <tr>
             <td></td>
             <td>ABN:</td>
-            <td>{{ $brokerAbn }}</td>
+            <td>{{ $referralHubAbn }}</td>
         </tr>
         <tr>
             <td></td>
             <td>Address:</td>
-            <td>{{ $brokerAddress }}</td>
+            <td>{{ $referralHubAddress }}</td>
         </tr>
         <tr>
             <td></td>
             <td>Email:</td>
-            <td>{{ $brokerEmailAddress }}</td>
+            <td>{{ $referralHubEmailAddress }}</td>
         </tr>
         <tr>
             <td>Item 2</td>
@@ -652,10 +652,10 @@ class ReferralHubAgreementTermsSeeder extends Seeder
                 of this Agreement.
             </li>
             <li>
-                The law of {{ $brokerState }} governs this Agreement.
+                The law of {{ $referralHubState }} governs this Agreement.
             </li>
             <li>
-                The parties submit to the non-exclusive jurisdiction of the courts of {{ $brokerState }} and of the
+                The parties submit to the non-exclusive jurisdiction of the courts of {{ $referralHubState }} and of the
                 Commonwealth of Australia.
             </li>
             <li>

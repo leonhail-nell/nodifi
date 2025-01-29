@@ -44,6 +44,7 @@ class UsersTableSeeder extends UserSeeder
                 'lmg',
                 'lmg-asset-finance',
                 'agile-finance-co',
+                'test-finance',
             ]);
 
             /*
@@ -178,16 +179,18 @@ class UsersTableSeeder extends UserSeeder
                         'can_select_app_owner_others' => 1,
                         'attach_to_users_on_applications_created' => 0,
                         'attach_to_users_on_applications_updated' => 0,
+                        'can_execute_referral_hub_agreement' => 1,
                     ],
+                    'default_group_id' => $groupIds['lmg-asset-finance'],
                     'groups' => [$groupIds['lmg-asset-finance']],
                 ],
                 [
                     'active' => '1',
-                    'first_name' => 'Daniel',
-                    'last_name' => 'Adams',
+                    'first_name' => 'Hub',
+                    'last_name' => 'Owner',
                     'phone' => $faker->e164PhoneNumber(),
-                    'username' => 'daniel.adams',
-                    'email' => 'daniel.adams@lmg.broker',
+                    'username' => 'hub.owner',
+                    'email' => 'hub.owner@agile.finance',
                     'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
                     'roles' => ['5-1', '4-2'],
                     'user_settings' => [
@@ -200,8 +203,10 @@ class UsersTableSeeder extends UserSeeder
                         'can_select_app_owner_others' => 1,
                         'attach_to_users_on_applications_created' => 0,
                         'attach_to_users_on_applications_updated' => 0,
+                        'can_execute_referral_hub_agreement' => 1,
                     ],
-                    'groups' => [$groupIds['lmg-asset-finance']],
+                    'default_group_id' => $groupIds['agile-finance-co'],
+                    'groups' => [$groupIds['agile-finance-co']],
                 ],
                 [
                     'active' => '1',
@@ -223,29 +228,35 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_created' => 0,
                         'attach_to_users_on_applications_updated' => 0,
                     ],
+                    'default_group_id' => $groupIds['test-finance'],
                     'groups' => [$groupIds['lmg-asset-finance']],
                 ],
                 [
                     'active' => '1',
                     'username' => 'app.user1',
                     'email' => 'app.user1@lmg.broker',
-                    'password' => 'suifea1Eeg3aeZi6ACh4aegh',
-                    'roles' => ['5-1', '2-1'], // tenant-app-manager
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['4-1', '5-1'], // group-app-manager
                     'user_settings' => [
                         'bid' => 1,
                         'b2b' => 1,
+                        'can_execute_referral_hub_agreement' => 1,
                     ],
+                    'default_group_id' => $groupIds['test-finance'],
+                    'groups' => [$groupIds['test-finance']],
                 ],
                 [
                     'active' => '1',
                     'username' => 'app.user2',
                     'email' => 'app.user2@lmg.broker',
-                    'password' => 'quif8aequ2eaCoh8emeiChae',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
                     'roles' => ['5-1'], // registered
                     'user_settings' => [
                         'bid' => 1,
                         'b2b' => 1,
                     ],
+                    'default_group_id' => $groupIds['test-finance'],
+                    'groups' => [$groupIds['test-finance']],
                 ],
                 [
                     'active' => '1',

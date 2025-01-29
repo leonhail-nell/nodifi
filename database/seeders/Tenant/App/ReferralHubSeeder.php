@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Tenant\App;
 
+use App\Enums\AuState;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubFee;
@@ -109,6 +110,19 @@ class ReferralHubSeeder extends Seeder
                         'Business Funding',
                         'Personal Loan',
                     ],
+                    'states' => [
+                        AuState::SA->value,
+                        AuState::NSW->value,
+                        AuState::VIC->value,
+                        AuState::NT->value,
+                        AuState::QLD->value,
+                        AuState::ACT->value,
+                        AuState::TAS->value,
+                        AuState::WA->value,
+                    ],
+                    'supports_co_pilot' => true,
+                    'trigger_assister_submission' => true,
+                    'automatically_create_default_agreement' => true,
                 ]);
 
             ReferralHub::factory()
@@ -144,6 +158,12 @@ class ReferralHubSeeder extends Seeder
                         'Consumer Asset',
                         'Commercial Asset',
                         'Business Funding',
+                    ],
+                    'states' => [
+                        AuState::SA->value,
+                        AuState::NSW->value,
+                        AuState::VIC->value,
+                        AuState::QLD->value,
                     ],
                 ]);
 
@@ -181,6 +201,12 @@ class ReferralHubSeeder extends Seeder
                         'Commercial Asset',
                         'Business Funding',
                     ],
+                    'states' => [
+                        AuState::SA->value,
+                        AuState::NSW->value,
+                        AuState::VIC->value,
+                        AuState::QLD->value,
+                    ],
                 ]);
 
             ReferralHub::factory()
@@ -216,6 +242,12 @@ class ReferralHubSeeder extends Seeder
                         'Consumer Asset',
                         'Commercial Asset',
                         'Business Funding',
+                    ],
+                    'states' => [
+                        AuState::SA->value,
+                        AuState::NSW->value,
+                        AuState::VIC->value,
+                        AuState::QLD->value,
                     ],
                 ]);
         }
