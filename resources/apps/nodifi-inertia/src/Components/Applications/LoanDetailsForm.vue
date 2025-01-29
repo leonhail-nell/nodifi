@@ -169,6 +169,8 @@ const saleTypeOptions = ref([
   { id: NodifiEnumValuesSaleType.SaleBuyback, value: 'Sale Buyback' },
 ]);
 
+const editorField = ref();
+
 async function handleSubmit() {
   if (await v.value.$validate()) {
     useForm(form).submit(
@@ -185,6 +187,11 @@ async function handleSubmit() {
     );
   }
 }
+
+async function editorLoad() {
+  const delta = editorField.value.quill.clipboard.convert({ html: form.notes })
+  editorField.value.quill.setContents(delta, 'silent')
+};
 
 onMounted(async () => {
   const response = await getLenders();
@@ -680,7 +687,7 @@ onMounted(async () => {
 
     <div class="mt-4 flex w-full flex-col">
       <p class="text-xl font-bold">Lender Notes</p>
-      <Editor v-model="form.notes" editor-style="height: 220px" />
+      <Editor ref="editorField" v-model="form.notes" editor-style="height: 220px" @load="editorLoad"/>
     </div>
 
     <template #footer>
