@@ -15,7 +15,7 @@ export const useSaveIntegration = () => {
     mutationFn: (data: SaveIntegrationParameters) =>
       client.patch(`account-settings/integrations/${data.connectorType}`, data.settings),
     onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useGetIntegrations'] });
+      queryClient.invalidateQueries({ queryKey: ['account-settings', 'integrations'] });
     },
   });
 };

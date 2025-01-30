@@ -9,7 +9,7 @@ export const useDeleteIntegration = () => {
     mutationKey: ['useDeleteIntegration'],
     mutationFn: (connectorType: string) => client.delete(`account-settings/integrations/${connectorType}`),
     onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['useGetIntegrations'] });
+      queryClient.invalidateQueries({ queryKey: ['account-settings', 'integrations'] });
     },
   });
 };

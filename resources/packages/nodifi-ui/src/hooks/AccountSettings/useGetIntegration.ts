@@ -5,7 +5,7 @@ export const useGetIntegration = (connectorType?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.AccountSettings.Integrations.Data.Responses.IntegrationData>({
-    queryKey: ['useGetIntegrations', connectorType],
+    queryKey: ['account-settings', 'integrations', connectorType],
     queryFn: () => client.get(`account-settings/integrations/${connectorType}`),
     enabled: !!connectorType,
   });
