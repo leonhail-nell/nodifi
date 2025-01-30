@@ -190,6 +190,12 @@ class Application extends NodifiApplication
         return parent::financialLogs();
     }
 
+    #[LodataRelationship(name: 'Parts')]
+    public function parts(): HasMany
+    {
+        return parent::parts();
+    }
+
     public function amortisationReport(): ?AmortisationReport
     {
         return once(function (): ?AmortisationReport {

@@ -11,6 +11,7 @@ use App\Models\Application\FinancialLog;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Models\Application\Lender;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\User;
 use Flat3\Lodata\Drivers\EloquentEntitySet as BaseEloquentEntitySet;
@@ -92,6 +93,7 @@ class EloquentEntitySet extends BaseEloquentEntitySet
             Lender::class => $this->getModel()->newQuery(),
             Person::class => $this->getModel()->newQuery()->whereHas('application.owner', fn ($q) => $q->accessible($user)),
             FinancialLog::class => $this->getModel()->newQuery()->whereHas('application.owner', fn ($q) => $q->accessible($user)),
+            Part::class => $this->getModel()->newQuery()->whereHas('application.owner', fn ($q) => $q->accessible($user)),
             default => $this->getModel()->newQuery(),
         };
     }

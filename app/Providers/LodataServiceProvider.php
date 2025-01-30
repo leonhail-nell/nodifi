@@ -8,6 +8,7 @@ use App\Lodata\EloquentEntitySet;
 use App\Lodata\Models\Application;
 use App\Lodata\Models\FinancialLog;
 use App\Lodata\Models\Lead;
+use App\Lodata\Models\Part;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
 use App\Models\Application\Kind;
@@ -32,6 +33,7 @@ class LodataServiceProvider extends ServiceProvider
             (new EloquentEntitySet(Group::class))->discover();
             (new EloquentEntitySet(FinancialLog::class))->discover();
             (new EloquentEntitySet(Kind::class))->discover();
+            (new EloquentEntitySet(Part::class))->discover();
         });
     }
 }
