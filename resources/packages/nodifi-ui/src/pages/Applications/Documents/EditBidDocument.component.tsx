@@ -20,8 +20,7 @@ import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
-import LoadingButton from '@mui/lab/LoadingButton';
-import { Alert, Divider, List, ListItem, Stack, Typography } from '@mui/material';
+import { Alert, Button, Divider, List, ListItem, Stack, Typography } from '@mui/material';
 import { startCase } from 'lodash';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -171,16 +170,11 @@ export const EditBidDocument = () => {
                 <Divider />
 
                 <Stack direction={'row'} justifyContent={'flex-end'} spacing={2}>
-                  <LoadingButton
-                    variant={'light'}
-                    onClick={handleSave}
-                    loading={isUpdateBidDetailsLoading}
-                    disabled={bidSent}
-                  >
+                  <Button variant={'light'} onClick={handleSave} loading={isUpdateBidDetailsLoading} disabled={bidSent}>
                     Save Changes
-                  </LoadingButton>
+                  </Button>
 
-                  <LoadingButton
+                  <Button
                     variant={'contained'}
                     startIcon={<DescriptionOutlined fontSize={'small'} />}
                     onClick={handleSend}
@@ -189,7 +183,7 @@ export const EditBidDocument = () => {
                     disabled={bidSent}
                   >
                     BID Document
-                  </LoadingButton>
+                  </Button>
                 </Stack>
 
                 {isSendBidError && (

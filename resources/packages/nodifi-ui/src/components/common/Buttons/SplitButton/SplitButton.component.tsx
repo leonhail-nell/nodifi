@@ -1,5 +1,4 @@
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { LoadingButton } from '@mui/lab';
 import {
   Button,
   ButtonGroup,
@@ -35,12 +34,12 @@ export const SplitButton = ({ buttonText, buttonProps, actions, ...rest }: Split
   return (
     <>
       <ButtonGroup variant="light" ref={anchorRef} {...rest}>
-        <LoadingButton
+        <Button
           {...buttonProps}
           sx={(theme) => ({ borderRight: 1, borderRightColor: alpha(theme.palette.primary.main, 0.3) })}
         >
           {buttonText}
-        </LoadingButton>
+        </Button>
         <Button onClick={handleToggle} sx={{ width: 40 }}>
           <ArrowDropDownIcon />
         </Button>

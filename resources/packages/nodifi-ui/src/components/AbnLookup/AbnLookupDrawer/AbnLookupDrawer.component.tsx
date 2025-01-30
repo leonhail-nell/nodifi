@@ -2,8 +2,7 @@ import { AbnLookupFilters, BaseDrawer, FilterType, SearchField } from '@/compone
 import { AbnDefaultRowPage, DefaultAbnLookupFilter, Modal } from '@/constants';
 import { useAbnNameSearch, useAbnSearch, useModal } from '@/hooks';
 import { abnEntityDetails, isValidABN, parseAbrResults } from '@/utils';
-import { LoadingButton } from '@mui/lab';
-import { Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { AbnLookupDrawerTable } from './AbnLookupDrawerTable.component';
 
@@ -108,9 +107,9 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
           <AbnLookupFilters filters={filters} onChange={handleFiltersChange} />
         </Stack>
       )}
-      <LoadingButton variant="light" onClick={handleSearch} loading={nameResultsIsFetching}>
+      <Button variant="light" onClick={handleSearch} loading={nameResultsIsFetching}>
         Search
-      </LoadingButton>
+      </Button>
     </Stack>
   );
 

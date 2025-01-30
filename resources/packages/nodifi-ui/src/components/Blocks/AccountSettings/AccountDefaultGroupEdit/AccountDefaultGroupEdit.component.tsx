@@ -1,6 +1,5 @@
 import { AccountDefaultGroupEditProps, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
-import { LoadingButton } from '@mui/lab';
-import { Autocomplete, ListItem, ListItemText, Stack, TextField } from '@mui/material';
+import { Autocomplete, Button, ListItem, ListItemText, Stack, TextField } from '@mui/material';
 import { useMemo, useState } from 'react';
 
 export const AccountDefaultGroupEdit = ({
@@ -46,9 +45,9 @@ export const AccountDefaultGroupEdit = ({
       />
       <LayoutGridItem breakPoints={{ xs: 12 }}>
         <Stack direction={'row'} justifyContent={'flex-end'}>
-          <LoadingButton variant={'contained'} loading={saving} onClick={() => onSave(group)}>
+          <Button variant={'contained'} loading={saving} onClick={() => onSave(group)}>
             Save Default Group
-          </LoadingButton>
+          </Button>
         </Stack>
       </LayoutGridItem>
     </LayoutGrid>

@@ -12,7 +12,9 @@ import { EquifaxTabs, LenderResultsLogo, Modal, NodifiIntegrations } from '@/con
 import { useEmbed, useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EquifaxThemeProvider } from '@/themes';
-import { TabContext, TabList, TabPanel } from '@mui/lab';
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
 import { Box, Button, Stack, Tab, Typography } from '@mui/material';
 import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';

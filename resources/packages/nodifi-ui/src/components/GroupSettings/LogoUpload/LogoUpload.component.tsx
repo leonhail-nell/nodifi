@@ -1,8 +1,7 @@
 import { FieldWrapper, FileInputField, LayoutGrid, LayoutGridItem } from '@/components';
 import { GroupLogoAcceptedFileTypes } from '@/constants';
 import { LogoUploadSchemaType } from '@/schemas';
-import { LoadingButton } from '@mui/lab';
-import { Box, Divider, FormLabel, Stack, Typography } from '@mui/material';
+import { Box, Button, Divider, FormLabel, Stack, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { Control, UseFormReset, UseFormSetValue, useFormState } from 'react-hook-form';
 
@@ -101,7 +100,7 @@ export const LogoUpload = ({
                 />
               )}
             />
-            <LoadingButton
+            <Button
               variant={'contained'}
               loading={loading}
               disabled={!file}
@@ -109,13 +108,13 @@ export const LogoUpload = ({
               sx={{ marginTop: 1, textWrap: 'nowrap', paddingBlock: 1 }}
             >
               Upload Logo
-            </LoadingButton>
+            </Button>
           </Stack>
           <Divider />
           <Stack direction={'row'} alignItems={'center'} justifyContent={'right'}>
-            <LoadingButton variant={'light'} onClick={handleDelete} disabled={!group?.logoUrl}>
+            <Button variant={'light'} onClick={handleDelete} disabled={!group?.logoUrl}>
               Remove Logo
-            </LoadingButton>
+            </Button>
           </Stack>
         </Stack>
       </LayoutGridItem>

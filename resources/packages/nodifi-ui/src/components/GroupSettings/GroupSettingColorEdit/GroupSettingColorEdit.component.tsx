@@ -2,8 +2,7 @@ import { ColorInputField, FieldWrapper, GroupSettingColorEditProps, LayoutGrid }
 import { GroupSettingColorEditSchemaType, groupSettingColorEditSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import RotateLeftIcon from '@mui/icons-material/RotateLeft';
-import { LoadingButton } from '@mui/lab';
-import { Stack } from '@mui/material';
+import { Button, Stack } from '@mui/material';
 import { useMemo } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 
@@ -89,17 +88,17 @@ export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }:
         </LayoutGrid>
       </FormProvider>
       <Stack direction={'row'} gap={2} justifyContent={'flex-end'}>
-        <LoadingButton
+        <Button
           variant={'light'}
           loading={saving}
           onClick={onReset}
           startIcon={<RotateLeftIcon fontSize={'small'} color={'primary'} />}
         >
           Reset
-        </LoadingButton>
-        <LoadingButton variant={'contained'} loading={saving} onClick={() => handleSubmit(onSave)()}>
+        </Button>
+        <Button variant={'contained'} loading={saving} onClick={() => handleSubmit(onSave)()}>
           Save Colours
-        </LoadingButton>
+        </Button>
       </Stack>
     </Stack>
   );

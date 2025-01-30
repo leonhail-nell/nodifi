@@ -23,8 +23,7 @@ import { useNotifications } from '@/providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType, EnumsFinancialMethod } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LoadingButton } from '@mui/lab';
-import { Stack } from '@mui/material';
+import { Button, Stack } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -268,13 +267,9 @@ export const AmortisationCalculator = () => {
                 sx={{ alignSelf: 'start' }}
               />
 
-              <LoadingButton
-                onClick={handleUpdateLoanDetails}
-                loading={updateLoanDetailsIsLoading}
-                variant={'contained'}
-              >
+              <Button onClick={handleUpdateLoanDetails} loading={updateLoanDetailsIsLoading} variant={'contained'}>
                 Update Loan Details
-              </LoadingButton>
+              </Button>
             </Stack>
           }
         />

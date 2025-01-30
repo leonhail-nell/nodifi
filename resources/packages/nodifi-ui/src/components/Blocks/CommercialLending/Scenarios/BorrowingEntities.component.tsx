@@ -1,7 +1,7 @@
 import { StyledTableRow } from '@/components';
 import Add from '@mui/icons-material/Add';
-import { LoadingButton } from '@mui/lab';
 import {
+  Button,
   ButtonProps,
   Stack,
   Table,
@@ -31,9 +31,9 @@ export const BorrowingEntities = ({
       <Stack direction={'row'} justifyContent={'space-between'}>
         <Typography variant="h2">Borrowing Entities</Typography>
 
-        <LoadingButton startIcon={<Add />} variant={'light'} {...addBorrowingEntityButtonProps}>
+        <Button startIcon={<Add />} variant={'light'} {...addBorrowingEntityButtonProps}>
           Borrowing Entity
-        </LoadingButton>
+        </Button>
       </Stack>
 
       <Typography>

@@ -16,8 +16,7 @@ import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '@/schemas';
 import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
-import LoadingButton from '@mui/lab/LoadingButton';
-import { Alert, Divider, List, ListItem, Stack, Typography } from '@mui/material';
+import { Alert, Button, Divider, List, ListItem, Stack, Typography } from '@mui/material';
 import { startCase } from 'lodash';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -147,11 +146,11 @@ export const EditCpdDocument = () => {
                 <Divider />
 
                 <Stack direction={'row'} justifyContent={'flex-end'} spacing={2}>
-                  <LoadingButton variant={'light'} loading={cpddUpdating} onClick={handleSaveChanges}>
+                  <Button variant={'light'} loading={cpddUpdating} onClick={handleSaveChanges}>
                     Save Changes
-                  </LoadingButton>
+                  </Button>
 
-                  <LoadingButton
+                  <Button
                     variant={'contained'}
                     loading={downloadPdfIsLoading}
                     onClick={handleGenerate}
@@ -159,7 +158,7 @@ export const EditCpdDocument = () => {
                     startIcon={<DescriptionOutlined fontSize={'small'} />}
                   >
                     Generate CPDD
-                  </LoadingButton>
+                  </Button>
                 </Stack>
 
                 {downloadCpddError && (

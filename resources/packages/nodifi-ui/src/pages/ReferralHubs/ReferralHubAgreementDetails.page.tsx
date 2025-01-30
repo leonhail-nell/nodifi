@@ -16,7 +16,6 @@ import { useGetOwnedReferralHubAgreement, useModal, useTerminateAgreement } from
 import { useNotifications } from '@/providers';
 import { EnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
-import LoadingButton from '@mui/lab/LoadingButton';
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -180,9 +179,9 @@ export const ReferralHubAgreementDetails = () => {
 
         {data?.agreement?.status === EnumsReferralHubsReferralHubAgreementStatus.AgreementActive ? (
           <Stack justifyContent={'center'} alignItems={'end'}>
-            <LoadingButton variant={'contained'} color={'error'} loading={terminating} onClick={setOpen}>
+            <Button variant={'contained'} color={'error'} loading={terminating} onClick={setOpen}>
               Terminate Agreement
-            </LoadingButton>
+            </Button>
           </Stack>
         ) : null}
 

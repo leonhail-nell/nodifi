@@ -10,8 +10,7 @@ import {
 import { MAX_QUOTABLE_VALUE } from '@/constants';
 import { GroupSettingWidgetEditSchemaType, groupSettingWidgetEditSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LoadingButton } from '@mui/lab';
-import { Autocomplete, Box, ListItem, ListItemText, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, Box, Button, ListItem, ListItemText, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
@@ -106,9 +105,9 @@ export const GroupSettingWidgetEdit = ({
           </LayoutGrid>
           <Stack alignItems={'flex-end'} marginTop={1}>
             <Box>
-              <LoadingButton variant={'contained'} color={'primary'} onClick={() => handleSubmit(onSubmit)()}>
+              <Button variant={'contained'} color={'primary'} onClick={() => handleSubmit(onSubmit)()}>
                 Save Widget
-              </LoadingButton>
+              </Button>
             </Box>
           </Stack>
         </Stack>

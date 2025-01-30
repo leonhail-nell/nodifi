@@ -2,7 +2,9 @@ import { KeyValue, LayoutGrid, LayoutGridItem, PdfEmbed } from '@/components';
 import { EQUIFAX_PPSR_SEARCH_CERTIFICATE, EquifaxPPSRDetailsTabs } from '@/constants';
 import { PpsrAttachmentsType } from '@/types';
 import { pascalToSentence } from '@/utils';
-import { TabContext, TabList, TabPanel } from '@mui/lab';
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
 import { Alert, AlertTitle, Stack, Tab, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
 

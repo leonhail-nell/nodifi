@@ -3,8 +3,7 @@ import { DateFormat, ytdPayCalculatorFinancialYear, ytdPayCalculatorFrequency } 
 import { type YTDPayCalculatorFormSchemaType } from '@/schemas';
 import { CalculatorsYearToDateWagesEnumsType } from '@/types/enums';
 import { getFinancialYearEnd, getFinancialYearStart } from '@/utils';
-import { LoadingButton } from '@mui/lab';
-import { Autocomplete, Box, Stack, TextField, ToggleButton } from '@mui/material';
+import { Autocomplete, Box, Button, Stack, TextField, ToggleButton } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -182,9 +181,9 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
             )}
           />
         </Box>
-        <LoadingButton variant="contained" loading={loading} onClick={onCalculate} sx={{ mt: 1 }}>
+        <Button variant="contained" loading={loading} onClick={onCalculate} sx={{ mt: 1 }}>
           Calculate
-        </LoadingButton>
+        </Button>
       </Stack>
     </Stack>
   );

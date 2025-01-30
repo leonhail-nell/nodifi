@@ -1,4 +1,3 @@
-import { LoadingButton } from '@mui/lab';
 import { Box, Button, Drawer, Stack } from '@mui/material';
 import { BaseDrawerProps } from './BaseDrawer.types';
 import { BaseDrawerHeader } from './BaseDrawerHeader.component';
@@ -60,7 +59,7 @@ export const BaseDrawer = ({
               </Button>
             )}
             {primaryAction && (
-              <LoadingButton
+              <Button
                 key={'primary-action'}
                 variant={'contained'}
                 {...(primaryAction.icon && { startIcon: <primaryAction.icon /> })}
@@ -68,7 +67,7 @@ export const BaseDrawer = ({
                 {...primaryAction.buttonProps}
               >
                 {primaryAction?.text}
-              </LoadingButton>
+              </Button>
             )}
           </Stack>
         )}

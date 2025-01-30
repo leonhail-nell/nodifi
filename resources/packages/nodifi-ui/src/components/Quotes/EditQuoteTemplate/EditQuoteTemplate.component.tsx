@@ -21,8 +21,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Business from '@mui/icons-material/Business';
 import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import Person from '@mui/icons-material/Person';
-import LoadingButton from '@mui/lab/LoadingButton';
-import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -134,7 +133,7 @@ export const EditQuoteTemplate = ({
 
   const handleSave = async () => {
     if (isForBusiness) {
-      setValue('type', 'business')
+      setValue('type', 'business');
     } else {
       setValue('type', 'personal');
     }
@@ -241,7 +240,7 @@ export const EditQuoteTemplate = ({
             mb={2}
           >
             {!isNewTemplate && (
-              <LoadingButton
+              <Button
                 loading={deleteQuote.isLoading}
                 color="error"
                 startIcon={<DeleteOutline />}
@@ -250,17 +249,17 @@ export const EditQuoteTemplate = ({
                 sx={{ flowDirection: 'row-reverse' }}
               >
                 Delete Template
-              </LoadingButton>
+              </Button>
             )}
 
-            <LoadingButton
+            <Button
               loading={createQuote.isLoading || editQuote.isLoading}
               variant="contained"
               onClick={handleSave}
               sx={{ flowDirection: 'row-reverse' }}
             >
               Save Template
-            </LoadingButton>
+            </Button>
           </Stack>
         </Stack>
       </FormProvider>

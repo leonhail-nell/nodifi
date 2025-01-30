@@ -1,8 +1,7 @@
 import { FieldWrapper } from '@/components';
 import { TwoFactorSetupQRSchema, TwoFactorSetupQRSchemaType } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LoadingButton } from '@mui/lab';
-import { Box, Card, CardProps, FormLabel, Stack, TextField, Typography, styled } from '@mui/material';
+import { Box, Button, Card, CardProps, FormLabel, Stack, TextField, Typography, styled } from '@mui/material';
 import { FormProvider, useForm } from 'react-hook-form';
 
 export const TwoFactorSetupQR = ({
@@ -64,9 +63,9 @@ export const TwoFactorSetupQR = ({
         />
       </FormProvider>
       <Stack direction={'row'} justifyContent={'flex-end'}>
-        <LoadingButton variant={'contained'} loading={loading} onClick={() => handleSubmit(onChange)()}>
+        <Button variant={'contained'} loading={loading} onClick={() => handleSubmit(onChange)()}>
           Verify Code
-        </LoadingButton>
+        </Button>
       </Stack>
     </Stack>
   );

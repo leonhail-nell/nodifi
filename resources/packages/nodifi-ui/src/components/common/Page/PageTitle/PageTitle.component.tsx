@@ -1,7 +1,7 @@
-import { LoadingButton } from '@mui/lab';
 import {
   Box,
   BoxProps,
+  Button,
   ButtonProps,
   Chip,
   ChipProps,
@@ -21,20 +21,20 @@ export interface PageTitleProps {
   subtitle?: string | ReactNode;
   subtitleProps?: Pick<TypographyProps, 'textTransform'>;
   actions?:
-    | ReactElement
-    | {
-        label: string;
-        icon?: typeof SvgIcon;
-        endIcon?: typeof SvgIcon;
-        variant?: ButtonProps['variant'];
-        onClick?: (e: MouseEvent<HTMLElement>) => void;
-        component?: ButtonProps['component'];
-        disabled?: ButtonProps['disabled'];
-        href?: string;
-        download?: string;
-        loading?: ButtonProps['loading'];
-        tooltip?: string | null;
-      }[];
+  | ReactElement
+  | {
+    label: string;
+    icon?: typeof SvgIcon;
+    endIcon?: typeof SvgIcon;
+    variant?: ButtonProps['variant'];
+    onClick?: (e: MouseEvent<HTMLElement>) => void;
+    component?: ButtonProps['component'];
+    disabled?: ButtonProps['disabled'];
+    href?: string;
+    download?: string;
+    loading?: ButtonProps['loading'];
+    tooltip?: string | null;
+  }[];
   subaction?: ReactNode;
   iconButton?: {
     icon: typeof SvgIcon;
@@ -98,7 +98,7 @@ export const PageTitle = ({
                 actions.map((action) => (
                   <Tooltip title={action?.tooltip} key={action.label} arrow placement={'bottom'}>
                     <Box>
-                      <LoadingButton
+                      <Button
                         href={action?.href}
                         disabled={action.disabled}
                         data-testid={`page-${action.label.toLocaleLowerCase()}-button`}
@@ -112,7 +112,7 @@ export const PageTitle = ({
                         endIcon={action.endIcon && <action.endIcon fontSize="small" />}
                       >
                         <Typography variant="button">{action.label}</Typography>
-                      </LoadingButton>
+                      </Button>
                     </Box>
                   </Tooltip>
                 ))}

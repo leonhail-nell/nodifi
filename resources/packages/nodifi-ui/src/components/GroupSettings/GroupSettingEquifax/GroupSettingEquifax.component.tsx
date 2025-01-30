@@ -1,5 +1,4 @@
-import { LoadingButton } from '@mui/lab';
-import { Box, Chip, Stack, Typography } from '@mui/material';
+import { Box, Button, Chip, Stack, Typography } from '@mui/material';
 
 export const GroupSettingEquifax = ({
   enabled,
@@ -40,11 +39,11 @@ export const GroupSettingEquifax = ({
       </Stack>
       <Stack direction={'row'} justifyContent={'flex-end'}>
         {enabled ? (
-          <LoadingButton variant={'contained'} loading={saving} color={'error'} onClick={onDisable}>
+          <Button variant={'contained'} loading={saving} color={'error'} onClick={onDisable}>
             Disable Equifax Reports
-          </LoadingButton>
+          </Button>
         ) : (
-          <LoadingButton
+          <Button
             variant={'contained'}
             loading={saving}
             color={'success'}
@@ -52,7 +51,7 @@ export const GroupSettingEquifax = ({
             onClick={onEnable}
           >
             Enable Equifax Reports
-          </LoadingButton>
+          </Button>
         )}
       </Stack>
     </Stack>

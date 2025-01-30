@@ -9,8 +9,7 @@ import {
 import { AbnDefaultRowPage, DefaultAbnLookupFilter, Modal } from '@/constants';
 import { useAbnNameSearch, useAbnSearch, useDebounce, useModal } from '@/hooks';
 import { ParseNameSearchResultsInterface, isValidABN, parseAbrResults } from '@/utils';
-import { LoadingButton } from '@mui/lab';
-import { Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { ReactElement, useCallback, useMemo, useState } from 'react';
 
 type AbnLookupProps = {
@@ -122,14 +121,14 @@ export const AbnLookup = ({ onSelect }: AbnLookupProps): ReactElement => {
         </Typography>
         <AbnLookupFilters filters={filters} onChange={handleFiltersChange} />
       </Stack>
-      <LoadingButton
+      <Button
         data-testid={'search-abn-button'}
         variant={'light'}
         onClick={handleSearch}
         loading={nameResultsIsFetching || businessEntityFetching}
       >
         Search
-      </LoadingButton>
+      </Button>
     </Stack>
   );
 

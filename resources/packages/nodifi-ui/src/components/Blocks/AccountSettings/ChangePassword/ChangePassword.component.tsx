@@ -1,8 +1,7 @@
 import { ChangePasswordRequirements, FieldWrapper, LayoutGrid } from '@/components';
 import { ChangePasswordSchemaType, changePasswordSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LoadingButton } from '@mui/lab';
-import { Box, Stack, TextField, Typography } from '@mui/material';
+import { Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { FormProvider, useForm } from 'react-hook-form';
 
 export const ChangePassword = ({
@@ -61,14 +60,14 @@ export const ChangePassword = ({
       </FormProvider>
       <Stack alignItems={'flex-end'}>
         <Box>
-          <LoadingButton
+          <Button
             variant={'contained'}
             color={'primary'}
             loading={loading}
             onClick={() => handleSubmit(onSubmit)()}
           >
             Set New Password
-          </LoadingButton>
+          </Button>
         </Box>
       </Stack>
     </Stack>

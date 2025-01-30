@@ -1,5 +1,4 @@
 import { PageActionsProps } from '@/components';
-import { LoadingButton } from '@mui/lab';
 import { AppBar, Button, Divider, Toolbar } from '@mui/material';
 
 export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ...rest }: PageActionsProps) => {
@@ -33,7 +32,7 @@ export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ..
           </Button>
         )}
         {primaryAction && (
-          <LoadingButton
+          <Button
             key={'stepper-primary-action'}
             variant={'contained'}
             {...(primaryAction.icon && { startIcon: <primaryAction.icon /> })}
@@ -42,7 +41,7 @@ export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ..
             data-testid="primaryAction"
           >
             {primaryAction?.text}
-          </LoadingButton>
+          </Button>
         )}
       </Toolbar>
     </AppBar>

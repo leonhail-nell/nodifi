@@ -1,5 +1,4 @@
 import { BaseDialogHeader, BaseDialogProps } from '@/components';
-import { LoadingButton } from '@mui/lab';
 import { Box, Button, Dialog, Stack } from '@mui/material';
 
 export const BaseDialog = ({
@@ -49,7 +48,7 @@ export const BaseDialog = ({
               </Button>
             )}
             {primaryAction && (
-              <LoadingButton
+              <Button
                 key={'primary-action'}
                 data-testid={'primary-action'}
                 variant={'contained'}
@@ -58,7 +57,7 @@ export const BaseDialog = ({
                 {...primaryAction.buttonProps}
               >
                 {primaryAction?.text}
-              </LoadingButton>
+              </Button>
             )}
           </Stack>
         )}

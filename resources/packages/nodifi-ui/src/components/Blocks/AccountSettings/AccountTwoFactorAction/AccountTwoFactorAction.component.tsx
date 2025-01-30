@@ -1,8 +1,7 @@
 import { DeleteDialog } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { LoadingButton } from '@mui/lab';
-import { Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 
 export const AccountTwoFactorAction = ({
@@ -26,11 +25,11 @@ export const AccountTwoFactorAction = ({
       <Typography variant={'h6'}>Two Factor Authentication</Typography>
 
       {isEnabled ? (
-        <LoadingButton variant={'contained'} color={'error'} loading={loading} onClick={() => open()}>
+        <Button variant={'contained'} color={'error'} loading={loading} onClick={() => open()}>
           Disable 2FA
-        </LoadingButton>
+        </Button>
       ) : (
-        <LoadingButton
+        <Button
           variant={'contained'}
           color={'success'}
           sx={{ color: '#fff' }}
@@ -38,7 +37,7 @@ export const AccountTwoFactorAction = ({
           onClick={() => onEnable(true)}
         >
           Enable 2FA
-        </LoadingButton>
+        </Button>
       )}
 
       <DeleteDialog

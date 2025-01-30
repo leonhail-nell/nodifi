@@ -1,6 +1,5 @@
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { LoadingButton } from '@mui/lab';
-import { Alert, Box, Stack } from '@mui/material';
+import { Alert, Box, Button, Stack } from '@mui/material';
 import { t } from 'i18next';
 import isEmpty from 'lodash/isEmpty';
 import { Control, useFormState } from 'react-hook-form';
@@ -33,9 +32,9 @@ export const AmortisationCalculatorAction = ({
           )}
         </Box>
 
-        <LoadingButton variant={'contained'} loading={isLoading} onClick={onClick}>
+        <Button variant={'contained'} loading={isLoading} onClick={onClick}>
           Calculate
-        </LoadingButton>
+        </Button>
       </Stack>
 
       {(!isEmpty(errors) || showError) && <Alert severity="error">{errorMessage}</Alert>}
