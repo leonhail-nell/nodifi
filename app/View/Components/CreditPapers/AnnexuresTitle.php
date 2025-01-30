@@ -23,6 +23,7 @@ class AnnexuresTitle extends Component
         if (! (
             $this->shouldDisplayCalculators($this->creditPaper)
             || $this->shouldDisplayPeople($this->creditPaper)
+            || $this->shouldDisplayFormulasPage($this->creditPaper)
         )) {
             return '';
         }

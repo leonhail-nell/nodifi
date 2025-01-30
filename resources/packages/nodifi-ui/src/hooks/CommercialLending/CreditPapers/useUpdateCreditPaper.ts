@@ -21,6 +21,7 @@ type UpdateCreditPaperRequest = {
       scorecard: boolean;
       financialAnalysis: boolean;
       treeStructure: boolean;
+      includeFormulas: boolean;
     };
     proposedScenario: {
       includeScenario: boolean;
@@ -80,6 +81,7 @@ const transformRequest = (data: CreditPaperWizardSchemaType): UpdateCreditPaperR
         scorecard: !!data.businessAndFacilityDetails.consolidatedGroup?.scorecard,
         financialAnalysis: !!data.businessAndFacilityDetails.consolidatedGroup?.financialAnalysis,
         treeStructure: data.businessAndFacilityDetails.roleTree,
+        includeFormulas: data.annexures.includeFormulas,
       },
       proposedScenario: {
         includeScenario: data.businessAndFacilityDetails.includeScenario,

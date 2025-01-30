@@ -55,6 +55,7 @@ const transformResponse = (
         incomes: personDetails.incomes,
         generalExpenses: personDetails.generalExpenses,
       })),
+      includeFormulas: data.reportData.structure.includeFormulas,
     },
   };
 };

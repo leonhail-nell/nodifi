@@ -40,7 +40,7 @@ class SyncReportData
         ]);
 
         if (is_null($creditPaper->report_data)) {
-            $creditPaper->report_data = CreditPaperReportData::fromCommercialEnquiry($creditPaper->application?->commercialEnquiry);
+            $creditPaper->report_data = CreditPaperReportData::fromCommercialEnquiry($creditPaper->application->commercialEnquiry);
         }
 
         $creditPaper->update([

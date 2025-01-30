@@ -29,9 +29,12 @@ class TableOfContents extends Component
             'hasEntityStructures' => $this->shouldDisplayEntityStructures($this->creditPaper, $this->partTree),
             'hasBusinesses' => $this->shouldDisplayBusinesses($this->creditPaper),
             'hasProposedFacilities' => $this->shouldDisplayProposedFacilities($this->creditPaper),
-            'hasAnnexures' => $this->shouldDisplayCalculators($this->creditPaper) || $this->shouldDisplayPeople($this->creditPaper),
+            'hasAnnexures' => $this->shouldDisplayCalculators($this->creditPaper)
+                || $this->shouldDisplayPeople($this->creditPaper)
+                || $this->shouldDisplayFormulasPage($this->creditPaper),
             'hasCalculators' => $this->shouldDisplayCalculators($this->creditPaper),
             'hasPeople' => $this->shouldDisplayPeople($this->creditPaper),
+            'hasFormulas' => $this->shouldDisplayFormulasPage($this->creditPaper),
             // data
             'consolidatedGroupName' => $this->creditPaper->application->loan->consolidated_group_name ?: 'Consolidated Group',
             'businessDetails' => $this->creditPaper->report_data->businessDetails,

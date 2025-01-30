@@ -84,6 +84,7 @@ export const CreditPaperWizard = (): ReactElement => {
             generalExpenses: true,
           },
         ],
+        includeFormulas: true,
       },
     },
     ...(creditPaper.isSuccess && { values: creditPaper.data }),

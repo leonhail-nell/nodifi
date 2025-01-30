@@ -9,6 +9,7 @@ use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
+use App\Models\Application\Formula;
 use App\Nodifi\Support\PartTree\PartTree;
 use Str;
 
@@ -65,6 +66,7 @@ class CreditPaperDocument implements CanGeneratePdf, Document
         return [
             'primaryColour' => $this->application->group->settings->theme->primaryColour ?? static::DEFAULT_COLOUR,
             'creditPaper' => $this->creditPaper,
+            'formulas' => Formula::active()->get(),
             'partTree' => $partTree,
         ];
     }

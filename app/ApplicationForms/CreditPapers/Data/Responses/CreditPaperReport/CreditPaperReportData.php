@@ -76,7 +76,8 @@ class CreditPaperReportData extends Data
                 scorecard: $structure->scorecard,
                 annualisedDataComments: $structure->annualisedDataComments,
                 financialAnalysis: $structure->financialAnalysis,
-                treeStructure: $structure->treeStructure
+                treeStructure: $structure->treeStructure,
+                includeFormulas: $structure->includeFormulas,
             ),
             proposedScenario: ProposedScenarioData::from($creditPaper->report_data->proposedScenario),
             businessDetails: BusinessData::collection(

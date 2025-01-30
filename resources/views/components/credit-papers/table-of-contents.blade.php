@@ -50,6 +50,10 @@
                     @if ($hasPeople)
                         <li><a href="#toc-people">People</a></li>
                     @endif
+
+                    @if ($hasFormulas)
+                        <li><a href="#toc-formulas">Formulas</a></li>
+                    @endif
                 </ul>
             </li>
         @endif

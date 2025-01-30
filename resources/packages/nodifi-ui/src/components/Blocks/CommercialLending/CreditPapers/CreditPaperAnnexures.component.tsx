@@ -160,10 +160,20 @@ export const CreditPaperAnnexures = () => {
               control={<CheckboxField control={control} name={`annexures.peopleDetails.${index}.generalExpenses`} />}
             />
           </Stack>
-
-          <Divider />
         </Stack>
       ))}
+
+      <Divider />
+
+      <Typography variant={'h4'}>Other Configuration</Typography>
+
+      <Stack spacing={1}>
+        <FormControlLabel
+            label={<Typography variant={'h6'}>Formulas Page</Typography>}
+            control={<CheckboxField control={control} name={'annexures.includeFormulas'}/>}
+            sx={{ width: 'fit-content' }}
+        />
+      </Stack>
     </Stack>
   );
 };

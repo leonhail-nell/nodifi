@@ -14,6 +14,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
+/**
+ * @property-read \App\Models\Application\Application $application
+ */
 class CreditPaper extends Model
 {
     use HasFactory;

@@ -29,7 +29,6 @@ class ProposedFacilities extends Component
         if (
             (! $this->shouldDisplayProposedFacilities($this->creditPaper))
             || is_null($scenario)
-            || is_null($this->creditPaper->application)
         ) {
             return '';
         }

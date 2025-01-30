@@ -71,6 +71,7 @@ describe(UpdateCreditPaperController::class, function () {
                         'annualisedDataComments' => true,
                         'financialAnalysis' => true,
                         'treeStructure' => true,
+                        'includeFormulas' => true,
                     ],
                     'proposedScenario' => [
                         'includeScenario' => true,
@@ -203,6 +204,7 @@ describe(UpdateCreditPaperController::class, function () {
                             'annualisedDataComments' => true,
                             'financialAnalysis' => true,
                             'treeStructure' => true,
+                            'includeFormulas' => true,
                         ],
                         'proposedScenario' => [
                             'includeScenario' => true,

@@ -84,6 +84,7 @@ export const creditPaperWizardSchema = z.object({
         generalExpenses: z.boolean(),
       })
     ),
+    includeFormulas: z.boolean(),
   }),
 });
 

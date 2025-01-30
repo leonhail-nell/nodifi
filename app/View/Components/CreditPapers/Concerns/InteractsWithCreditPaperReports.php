@@ -34,7 +34,7 @@ trait InteractsWithCreditPaperReports
     public function shouldDisplayConsolidatedGroup(CreditPaper $creditPaper): bool
     {
         return
-            $creditPaper->application->loan->hasConsolidatedGroup()
+            $creditPaper->application->loan?->hasConsolidatedGroup()
             && $this->consolidatedGroupScorecard($creditPaper)?->input
             && (
                 $creditPaper->report_data->structure->scorecard
@@ -66,9 +66,12 @@ trait InteractsWithCreditPaperReports
 
     protected function displayableScenario(CreditPaper $creditPaper): ?CommercialScenario
     {
-        return $creditPaper->application->commercialScenarios->find(
+        /** @var \App\Models\Application\CommercialScenario|null $scenario */
+        $scenario = $creditPaper->application->commercialScenarios->find(
             $creditPaper->report_data->proposedScenario->id
         );
+
+        return $scenario;
     }
 
     protected function shouldDisplayCalculators(CreditPaper $creditPaper): bool
@@ -101,5 +104,10 @@ trait InteractsWithCreditPaperReports
     protected function shouldDisplayProposedFacilities(CreditPaper $creditPaper): bool
     {
         return $creditPaper->report_data->proposedScenario->includeScenario && $this->displayableScenario($creditPaper);
+    }
+
+    protected function shouldDisplayFormulasPage(CreditPaper $creditPaper): bool
+    {
+        return $creditPaper->report_data->structure->includeFormulas;
     }
 }

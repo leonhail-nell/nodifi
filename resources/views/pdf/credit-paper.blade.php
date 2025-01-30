@@ -32,5 +32,7 @@
     <x-credit-papers.calculators :credit-paper="$creditPaper" />
 
     <x-credit-papers.people :credit-paper="$creditPaper" />
+
+    <x-credit-papers.formulas :credit-paper="$creditPaper" :formulas="$formulas"/>
 </body>
 </html>
