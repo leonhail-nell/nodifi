@@ -17,7 +17,6 @@ class FeatureData extends Data
         public bool $loginWithMyCrm,
         public bool $enablementV2,
         public bool $commercialEnablement,
-        public bool $submitToLender,
     ) {}
 
     public static function fromConfig(): self
@@ -29,7 +28,6 @@ class FeatureData extends Data
             config('features.login_with_mycrm.enabled', true),
             config('features.enablementV2.enabled', false),
             config('features.commercialEnablement.enabled', false),
-            config('features.submitToLender.enabled', false),
         );
     }
 }

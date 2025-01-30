@@ -18,8 +18,8 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const { data: roleTreeData } = useRoleTree(application);
   const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
   const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(application);
-  const { addNotification } = useNotifications();
   const { isAccessible } = useFeatureAccess();
+  const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
@@ -35,30 +35,21 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   }, []);
 
   const handleSubmitToLender = useCallback(async () => {
-    if (isAccessible('submitToLender')) {
-      navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`);
-    } else {
-      submitToLender(
-        {
-          application,
+    submitToLender(
+      {
+        application,
+      },
+      {
+        onSuccess: () => navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`),
+        onError: () => {
+          addNotification({
+            title: 'Failed to submit details to lender.',
+            severity: 'error',
+          });
         },
-        {
-          onSuccess: () => {
-            addNotification({
-              title: 'Details submitted to lender successfully.',
-              severity: 'success',
-            });
-          },
-          onError: () => {
-            addNotification({
-              title: 'Failed to submit details to lender.',
-              severity: 'error',
-            });
-          },
-        }
-      );
-    }
-  }, [applicationData?.guid, addNotification, isAccessible, application, navigate, submitToLender]);
+      }
+    );
+  }, [applicationData?.guid, addNotification, application, navigate, submitToLender]);
 
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {
@@ -79,13 +70,15 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const applicationActionsMap = useMemo(
     () => [
       ...(isAccessible('canSelectIntegrations')
-        ? [{
-          label: 'Submit To Lender',
-          onClick: handleSubmitToLender,
-          disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
-          loading: isLenderFlowFetching || isSubmittingToLender,
-          tooltip: lenderFlow?.message,
-        }]
+        ? [
+          {
+            label: 'Submit To Lender',
+            onClick: handleSubmitToLender,
+            disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
+            loading: isLenderFlowFetching || isSubmittingToLender,
+            tooltip: lenderFlow?.message,
+          },
+        ]
         : []),
       {
         label: 'Edit Application',
