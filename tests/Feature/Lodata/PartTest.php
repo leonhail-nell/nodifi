@@ -33,3 +33,41 @@ it('can update', function () {
         'priority' => '1',
     ]))->priority->toBe(1);
 });
+
+it('can create parts as external object using POST method', function () {
+    $this->actingAs($this->resolveActor('admin'));
+
+    $app = Application::factory()->create();
+
+    $this->postJson('/odata/Parts', [
+        'application_id' => $app->id,
+        'parent_partable_id' => '123',
+        'parent_partable_type' => 'loan',
+        'child_partable_id' => '213',
+        'child_partable_type' => 'people',
+        'priority' => '1',
+    ])->assertCreated();
+});
+
+it('can update parts as external object using PATCH method', function () {
+    $this->actingAs($this->resolveActor('admin'));
+
+    $app = Application::factory()->create();
+
+    $this->postJson('/odata/Parts', [
+        'application_id' => $app->id,
+        'parent_partable_id' => '123',
+        'parent_partable_type' => 'loan',
+        'child_partable_id' => '213',
+        'child_partable_type' => 'people',
+        'priority' => '0',
+    ])->assertCreated();
+
+    $this->patchJson("/odata/Parts/{$app->parts->first()->id}", [
+        'priority' => 1,
+    ])->assertOk();
+
+    expect($app->refresh())
+        ->parts->toHaveCount(1)
+        ->parts->first()->priority->toBe(1);
+});

@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Data\PartMetaData;
+use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\ApplicantType;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
-class Part extends Model
+class Part extends Model implements FamResource
 {
     use CastsEnums;
     use HasFactory;
