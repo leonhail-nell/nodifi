@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Enums\Crm;
+use App\Enums\PrivacyDisclosureStatus;
 use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Lodata\Models as LodataModels;
@@ -21,6 +22,7 @@ use App\Models\Application\LenderSubmission;
 use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Models\Application\PrivacyDisclosure;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -1206,6 +1208,64 @@ it('does not return an amortisation report if the term is 0', function () {
     $application = LodataModels\Application::find($application->id);
 
     expect($application->amortisationReport())->toBeNull();
+});
+
+it('will void privacies when application credit officer changed', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withCreditOfficer()
+        ->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        $privacyDisclosure = PrivacyDisclosure::factory()->current()->create()
+    );
+
+    $application->privacyDisclosures()->save($privacyDisclosure);
+
+    $application->update([
+        'credit_officer_user_id' => User::factory()->active()->create()->id,
+    ]);
+
+    expect($privacyDisclosure->refresh()->status)->toBe(PrivacyDisclosureStatus::Void);
+});
+
+it('will void privacies when application owner changed', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withOwner()
+        ->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        $privacyDisclosure = PrivacyDisclosure::factory()->current()->create()
+    );
+
+    $application->privacyDisclosures()->save($privacyDisclosure);
+
+    $application->update([
+        'owner_user_id' => User::factory()->active()->create()->id,
+    ]);
+
+    expect($privacyDisclosure->refresh()->status)->toBe(PrivacyDisclosureStatus::Void);
+});
+
+it('will not be voided privacies when application loan writers does not change', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withCreditOfficer()
+        ->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        $privacyDisclosure = PrivacyDisclosure::factory()->current()->create()
+    );
+
+    $application->privacyDisclosures()->save($privacyDisclosure);
+
+    $application->update([
+        'status' => ApplicationStatus::approved(),
+        'notes' => 'this is a noted test',
+    ]);
+
+    expect($privacyDisclosure->refresh()->status)->toBe(PrivacyDisclosureStatus::Current);
 });
 
 /**

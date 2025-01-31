@@ -33,6 +33,15 @@ class ApplicationObserver
             SyncApplicationToNodifiCrm::dispatch($application)->afterCommit();
             SyncTRODataToNodifiCrm::dispatch($application)->afterCommit();
         }
+
+        if ($application->isDirty(['credit_officer_user_id', 'owner_user_id'])) {
+            $application->load(['people.privacyDisclosures']);
+            $application->people->each(function ($person) {
+                if ($person->privacyDisclosures->filter->isCurrent()->isNotEmpty()) {
+                    $person->privacyDisclosure?->void();
+                }
+            });
+        }
     }
 
     public function updating(Application $application): void
