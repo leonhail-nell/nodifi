@@ -38,12 +38,13 @@ abstract class CreateApplication
     {
         /** @var \App\Models\Application\Business */
         $business = $this->application->businesses()->create([
-            'kind_id' => Kinds\Business::company()->value,
+            'kind_id' => (Kinds\Business::tryFromNull($data['kind'] ?? null) ?: Kinds\Business::company())->value,
             'business_legal_name' => $data['businessLegalName'] ?? null,
             'registered_business_name' => $data['registeredBusinessName'] ?? null,
             'abn_number' => $data['abnNumber'] ?? null,
             'acn_number' => $data['acnNumber'] ?? null,
             'business_phone_number' => $data['businessPhoneNumber'] ?? null,
+            'notes' => $data['notes'] ?? null,
         ]);
 
         $business->addresses()->attach($this->ensureAddressExists($data['registeredAddress'] ?? []));
@@ -84,7 +85,9 @@ abstract class CreateApplication
         $person = $this->application->people()->create([
             'kind_id' => Kinds\Person::individual()->value,
             'first_name' => $data['firstName'] ?? null,
+            'middle_name' => $data['middleName'] ?? null,
             'last_name' => $data['lastName'] ?? null,
+            'date_of_birth' => $data['dateOfBirth'] ?? null,
             'email' => $data['email'] ?? null,
             'mobile_phone' => $data['mobilePhone'] ?? null,
         ]);

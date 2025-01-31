@@ -6,6 +6,7 @@ namespace App\Http\Requests\Api;
 
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Nodifi\Enum\Kinds\Business;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
@@ -84,6 +85,11 @@ class CreateSalesforceApplicationRequest extends FormRequest
                 'string',
                 'min:2',
             ],
+            'people.*.middleName' => [
+                'nullable',
+                'string',
+                'min:2',
+            ],
             'people.*.lastName' => [
                 'required',
                 'string',
@@ -100,6 +106,10 @@ class CreateSalesforceApplicationRequest extends FormRequest
             'people.*.mobilePhone' => [
                 'required_without:email',
                 new MobilePhone(),
+            ],
+            'people.*.dateOfBirth' => [
+                'nullable',
+                'date',
             ],
             'people.*.residentialAddress' => [
                 'array:streetNumber,streetName,streetType,suburb,state,postcode,country',
@@ -128,6 +138,18 @@ class CreateSalesforceApplicationRequest extends FormRequest
             'businesses.*.businessPhoneNumber' => [
                 'required',
                 new AustralianPhone(),
+            ],
+            'businesses.*.kind' => [
+                'nullable',
+                Rule::in([
+                    Business::company()->label,
+                    Business::partnership()->label,
+                    Business::trust()->label,
+                ]),
+            ],
+            'businesses.*.notes' => [
+                'nullable',
+                'string',
             ],
             'businesses.*.registeredAddress' => [
                 'array:streetNumber,streetName,streetType,suburb,state,postcode,country',

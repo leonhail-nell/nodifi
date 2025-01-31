@@ -46,7 +46,9 @@ describe(CreateSalesforceApplicationController::class, function () {
             'people' => [
                 [
                     'firstName' => 'Testy',
+                    'middleName' => 'van der',
                     'lastName' => 'Test',
+                    'dateOfBirth' => '1970-01-01',
                     'email' => 'testy.test@nodifi.test',
                     'mobilePhone' => '0498765432',
                     'isApplicant' => true,
@@ -84,7 +86,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
             ->people->toHaveCount(1)
-            ->people->first()->name->toBe('Testy Test')
+            ->people->first()->name->toBe('Testy van der Test')
+            ->people->first()->date_of_birth->toDateString()->toBe('1970-01-01')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
             ->people->first()->occupancies->toHaveCount(1)
@@ -420,6 +423,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'applicationType' => Values\ApplicationType::commercialCompany()->value,
             'businesses' => [
                 [
+                    'kind' => Kinds\Business::company()->label,
                     'businessLegalName' => 'Testing Widgets Pty Ltd',
                     'registeredBusinessName' => 'Really Testing Widgets',
                     'abnNumber' => '12345678901',
@@ -435,6 +439,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                         'postcode' => '5000',
                         'country' => 'Australia',
                     ],
+                    'notes' => 'This is some long text',
                 ],
             ],
         ]))
@@ -460,10 +465,12 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
+            ->businesses->first()->kind_id->toBe(Kinds\Business::company()->value)
             ->businesses->first()->business_legal_name->toBe('Testing Widgets Pty Ltd')
             ->businesses->first()->registered_business_name->toBe('Really Testing Widgets')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->notes->toBe('This is some long text')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1);
@@ -549,6 +556,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
+            // explicit assertion against default kind when none is specified
+            ->businesses->first()->kind_id->toBe(Kinds\Business::company()->value)
             ->businesses_count->toBe(1)
             ->people_count->toBe(2);
     });
@@ -564,6 +573,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'applicationType' => Values\ApplicationType::commercialPartnership()->value,
             'businesses' => [
                 [
+                    'kind' => Kinds\Business::partnership()->label,
                     'businessLegalName' => 'A Testing Partnership',
                     'registeredBusinessName' => 'The Test Is Real',
                     'abnNumber' => '12345678901',
@@ -604,6 +614,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
+            ->businesses->first()->kind_id->toBe(Kinds\Business::partnership()->value)
             ->businesses->first()->business_legal_name->toBe('A Testing Partnership')
             ->businesses->first()->registered_business_name->toBe('The Test Is Real')
             ->businesses->first()->abn_number->toBe('12345678901')
@@ -624,6 +635,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'applicationType' => Values\ApplicationType::commercialTrustIndividualTrustee()->value,
             'businesses' => [
                 [
+                    'kind' => Kinds\Business::trust()->label,
                     'businessLegalName' => 'Individual Trust, A Trusting Company',
                     'registeredBusinessName' => 'You Can Trust Us',
                     'abnNumber' => '12345678901',
@@ -683,6 +695,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
             ->people->toHaveCount(1)
+            ->businesses->first()->kind_id->toBe(Kinds\Business::trust()->value)
             ->businesses->first()->business_legal_name->toBe('Individual Trust, A Trusting Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
