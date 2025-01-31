@@ -13,7 +13,7 @@ export const EquifaxReportRequestDetailsSchema = z
     otherGivenName: z.string().optional().nullable(),
     familyName: z.string().optional(),
     gender: z.nativeEnum(EquifaxEnumsGender).or(z.undefined()).nullable(),
-    driversLicenceNumber: z.string().optional().nullable(),
+    driversLicenceNumber: z.string().max(9, 'Drivers licence number must contain at most 9 digits').optional().nullable(),
     employerName: z.string().optional().nullable(),
     dateOfBirth: z
       .date()

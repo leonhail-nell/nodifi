@@ -109,7 +109,7 @@ class EquifaxApplyFormRequest extends FormRequest
             'driversLicenceNumber' => [
                 'nullable',
                 'string',
-                'max:50',
+                'max:9',
             ],
             'gender' => [
                 Rule::requiredIf($this->isPersonalDetailsReport()),

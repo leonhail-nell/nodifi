@@ -420,3 +420,18 @@ it('can submit a commercial apply using a file number', function () {
         ->pdf_path->toBe('equifax/apply/240506-B541D-F359A.pdf')
         ->response->not->toBeNull();
 });
+
+it('validates drivers license number', function () {
+    Bus::fake(SubmitEquifaxApply::class);
+
+    $request = new FakeEquifaxApplyRequest([
+        'driversLicenceNumber' => '758811G000',
+    ]);
+
+    $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
+        $this->authenticateAs($this->user)
+    )->assertUnprocessable()
+        ->assertJsonValidationErrors('driversLicenceNumber');
+
+    Bus::assertNotDispatched(SubmitEquifaxApply::class);
+});
