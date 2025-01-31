@@ -132,6 +132,7 @@
             "Credit History - 3 or More Pay Day Loans",
             "Credit History - Bankrupt",
             "Credit History - Unpaid Defaults",
+            "Declined",
             "Deposit Requirements",
             "Does not meet minimum lender requirements",
             "Duplicate Case",
@@ -144,6 +145,7 @@
             "Lost to Dealer",
             "Minimum commercial requirements",
             "No Response from Client",
+            "Not Proceeded With",
             "Poor Bank Statement Conduct",
             "Poor Payment History",
             "Poor References - Employment",
@@ -151,7 +153,7 @@
             "Residency Status",
             "Servicing - Centrelink - NewStart",
             "Support Documents Not Provided",
-            "Under age",
+            "Underage",
             "Undisclosed Debts/Liabilities",
             null
           ]
