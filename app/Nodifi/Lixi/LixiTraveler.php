@@ -10,6 +10,7 @@ use App\Models\Application\Person;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
 use App\User;
@@ -111,7 +112,7 @@ class LixiTraveler
     /**
      * @throws \InvalidArgumentException If unable to find a related entity
      */
-    public function getRelatedEntity(string $uniqueIdentifier): RelatedCompany|RelatedPerson|null
+    public function getRelatedEntity(string $uniqueIdentifier): RelatedCompany|RelatedPerson|PersonApplicant|null
     {
         if ($entity = collect($this->package->application()->relatedPerson)->firstWhere('uniqueID', $uniqueIdentifier)) {
             /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson $entity */
@@ -120,6 +121,11 @@ class LixiTraveler
 
         if ($entity = collect($this->package->application()->relatedCompany)->firstWhere('uniqueID', $uniqueIdentifier)) {
             /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany $entity */
+            return $entity;
+        }
+
+        if ($entity = collect($this->package->application()->personApplicant)->firstWhere('uniqueID', $uniqueIdentifier)) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant $entity */
             return $entity;
         }
 
@@ -134,11 +140,12 @@ class LixiTraveler
         })->with('application.loan')->findOrFail($this->getFamResource($related->uniqueID));
     }
 
-    public function ensureRelatedEntityExists(RelatedCompany|RelatedPerson $related): Business|Person
+    public function ensureRelatedEntityExists(RelatedCompany|RelatedPerson|PersonApplicant $related): Business|Person
     {
         return match (true) {
             $related instanceof RelatedCompany => $this->ensureRelatedCompanyExists($related),
-            $related instanceof RelatedPerson => $this->ensureRelatedPersonExists($related),
+            $related instanceof RelatedPerson,
+            $related instanceof PersonApplicant => $this->ensureRelatedPersonExists($related),
         };
     }
 
@@ -163,7 +170,7 @@ class LixiTraveler
         );
     }
 
-    private function ensureRelatedPersonExists(RelatedPerson $related): Person
+    private function ensureRelatedPersonExists(RelatedPerson|PersonApplicant $related): Person
     {
         throw_if(is_null($related->uniqueID), new InvalidArgumentException('Unable to identify related person.'));
 

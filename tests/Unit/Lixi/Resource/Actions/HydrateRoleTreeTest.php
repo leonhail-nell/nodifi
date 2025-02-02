@@ -165,3 +165,42 @@ it('correctly hydrates company applicant role tree', function () {
     expect($shareholder->refresh())
         ->beneficiaries->toHaveCount(2);
 });
+
+it('correctly hydrates directors who are guarantors', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-17575-commercial-finance')));
+
+    /** @var \App\Models\Application\Business $business */
+    $traveler->setFamResource(
+        'Family_396411',
+        ($business = $application->businesses()->save(Business::factory()->make()))->getKey()
+    );
+
+    // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
+    AddApplicationPart::make($application)->add($business)->toLoan()->asPrimaryApplicant()->save();
+
+    // Family_10600248 Director, Shareholder
+    $traveler->setFamResource(
+        'Family_10600248',
+        $application->people()->save(Person::factory()->make())->getKey()
+    );
+
+    // Family_10600252 Director, Shareholder
+    $traveler->setFamResource(
+        'Family_10600252',
+        $application->people()->save(Person::factory()->make())->getKey()
+    );
+
+    $this->invokeAction(HydrateRoleTree::class, $traveler);
+
+    expect($application->refresh())
+        ->applicants->toHaveCount(1)
+        ->directors->toHaveCount(2)
+        ->beneficiaries->toHaveCount(2);
+
+    expect($business->refresh())
+        ->parentParts->where('kind_id', Kinds\Part::applicant())->toHaveCount(1)
+        ->directors->toHaveCount(2)
+        ->beneficiaries->toHaveCount(2);
+});

@@ -1,0 +1,310 @@
+{
+  "Package": {
+    "@ProductionData": "Yes",
+    "@UniqueID": "Engagement-17575-CommercialFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-17575-CommercialFinance",
+        "Address": [
+          {
+            "@AustralianPostCode": "3000",
+            "@AustralianState": "VIC",
+            "@City": "Melbourne",
+            "@Country": "AU",
+            "@Latitude": -37.8152065,
+            "@Longitude": 144.963937,
+            "@Suburb": "Melbourne",
+            "@UniqueID": "Address_3385910"
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {
+          "@CompanyName": "",
+          "@UniqueID": "Lender114",
+          "Contact": {}
+        },
+        "CompanyApplicant": [
+          {
+            "@ApplicantType": "Borrower",
+            "@BusinessName": "GML pty Ltd",
+            "@BusinessStructure": "Company",
+            "@LicenceNumber": "",
+            "@NumberOfDirectors": 2,
+            "@NumberOfPartners": 0,
+            "@NumberOfShareholders": 2,
+            "@PrimaryApplicant": "No",
+            "@UniqueID": "Family_396411",
+            "Business": {
+              "ConcentrationRisk": {
+                "@CustomerOrSupplierConcentration": "No"
+              },
+              "Diversification": {},
+              "ImportExport": {},
+              "PropertyInvestment": {}
+            },
+            "Contact": {
+              "@PreferredContact": "Office Phone",
+              "OfficePhone": {
+                "@Number": ""
+              }
+            },
+            "DeclaredIncome": {},
+            "Director": [
+              {
+                "@x_Director": "Family_10600248"
+              },
+              {
+                "@x_Director": "Family_10600252"
+              }
+            ],
+            "Shareholder": [
+              {
+                "@PercentOwned": 50,
+                "@x_Shareholder": "Family_10600248"
+              },
+              {
+                "@PercentOwned": 50,
+                "@x_Shareholder": "Family_10600252"
+              }
+            ]
+          }
+        ],
+        "CompanyFinancials": [
+          {
+            "@UniqueID": "Family_396411",
+            "BalanceSheet": {
+              "@NetAssets": 0,
+              "Assets": {
+                "@Cash": 0,
+                "@Intangibles": 0,
+                "@TangibleAssets": 0,
+                "@TotalAssets": 0,
+                "@TotalCurrentAssets": 0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0,
+                "@TotalLiabilities": 0
+              }
+            },
+            "ProfitAndLoss": {
+              "@TotalExpenses": 0
+            }
+          }
+        ],
+        "Household": [
+          {
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "@UniqueID": "Family_8500653",
+            "ExpenseDetails": {}
+          },
+          {
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "@UniqueID": "Family_8500654",
+            "ExpenseDetails": {}
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@LoanType": "Term Loan",
+            "@LVR": 0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [
+                {
+                  "@Frequency": "Monthly"
+                }
+              ]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "17575",
+          "@IsBridgingFinance": "No"
+        },
+        "PersonApplicant": [
+          {
+            "@ApplicantType": "Guarantor",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Male",
+            "@HasPreviousName": "No",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Single",
+            "@PrimaryApplicant": "No",
+            "@ResidencyStatus": "Non Resident",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_10600248",
+            "@x_Household": "Family_8500653",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "EmailAddress": [
+                {
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0498765432"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Arnold",
+              "@KnownAs": "",
+              "@MiddleNames": "",
+              "@NameTitle": "Mr",
+              "@Surname": "Hermiston"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "Yes",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          },
+          {
+            "@ApplicantType": "Guarantor",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Female",
+            "@HasPreviousName": "No",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Single",
+            "@PrimaryApplicant": "No",
+            "@ResidencyStatus": "Non Resident",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_10600252",
+            "@x_Household": "Family_8500654",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "EmailAddress": [
+                {
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0497654321"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Marlene",
+              "@KnownAs": "",
+              "@MiddleNames": "",
+              "@NameTitle": "Mrs",
+              "@Surname": "Hermiston"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "Yes",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "517192",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "customerservice@loanmarket.com.au",
+              "@x_Address": "Address_807535",
+              "OfficePhone": {
+                "@Number": "1800 763 486 (free call)"
+              }
+            }
+          },
+          "Company": {
+            "@ABN": "22222222222",
+            "@CompanyName": "Ultimo Finance Pty Ltd",
+            "@LicenceNumber": "517192"
+          },
+          "LoanWriter": {
+            "@FirstName": "Tony",
+            "@Surname": "Ultimo",
+            "@UniqueID": "Family_8110044",
+            "Contact": {
+              "@Email": "tony@ultimo.finance",
+              "@x_Address": "Address_3385910",
+              "Fax": {
+                "@Number": ""
+              },
+              "Mobile": {
+                "@Number": "0000000000"
+              },
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Publisher": {},
+    "Recipient": [
+      {}
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.79"
+    }
+  }
+}
