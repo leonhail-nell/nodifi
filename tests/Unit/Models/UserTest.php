@@ -191,6 +191,19 @@ it('can be retrieved when inactive', function () {
     expect(User::find($user->id)?->id)->toBe($user->id);
 });
 
+it('can identify if a user can submit a co-pilot', function (
+    User $user,
+    bool $expected,
+) {
+    expect($user->canSubmitCoPilot())->toBe($expected);
+})->with([
+    'Active User with Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => true]])->create(), true],
+    'Inactive User with Group Setting set' => [fn () => User::factory()->inactive()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => true]])->create(), false],
+    'Active User without Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => false]])->create(), false],
+    'Inactive User without Group Setting set' => [fn () => User::factory()->inactive()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => false]])->create(), false],
+    'Active User without Default Group' => [fn () => User::factory()->active()->create(), false],
+]);
+
 dataset('usernameDataProvider', function () {
     yield 'All null' => [null, null, null, 'michael.scott'];
 

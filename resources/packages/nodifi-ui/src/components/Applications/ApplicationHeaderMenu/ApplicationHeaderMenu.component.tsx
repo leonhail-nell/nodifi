@@ -4,6 +4,7 @@ import {
   ConfigurePrintApplicationForBusinessApplicant,
   SendFactFindDialog,
   SendPrivacyPolicyAndCreditGuideDialog,
+  SubmitCoPilotDialog,
 } from '@/components';
 import { Modal } from '@/constants';
 import {
@@ -46,12 +47,19 @@ export const ApplicationHeaderMenu = ({
   const [openFactFind] = useModal(Modal.SendFactFindDialog);
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
   const [openBugFeedbackDialog] = useModal(Modal.BugFeedbackDialog);
+  const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openConfigurePrintApplicationPdfForBusinessApplicantDialog] = useModal(
     Modal.ConfigurePrintApplicationForBusinessApplicantDialog
   );
 
-  const { isAccessible } = useFeatureAccess();
+  const { isAccessible, currentUser } = useFeatureAccess();
   const navigate = useNavigate();
+
+  const handleSubmitCoPilotApplication = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openSubmitCoPilotDialog();
+      handleClose(e);
+  }, [handleClose, openSubmitCoPilotDialog]);
 
   const handleNewPrintApplication = useCallback(
     async (e: MouseEvent<HTMLElement>) => {
@@ -206,7 +214,14 @@ export const ApplicationHeaderMenu = ({
         label: 'Change Application Type',
         onClick: handleChangeApplicationType,
         icon: <SwapHoriz />,
-      },
+      }, 
+      ...(!!applicationData?.applicationUserContext?.isCoPilotReferredBy || !!currentUser?.user?.defaultGroup?.canSubmitCoPilot ? [{
+        label: 'Submit CoPilot Application',
+        onClick: handleSubmitCoPilotApplication,
+        icon: <DescriptionOutlined />,
+        disabled: !applicationData?.loan?.financeForBusiness,
+      }]
+      : []),
       {
         label: 'Bugs and Feedback',
         onClick: handleOpenBugFeedbackDialog,
@@ -221,7 +236,10 @@ export const ApplicationHeaderMenu = ({
   }, [
     applicationData?.complianceDocumentType,
     applicationData?.crm,
-    applicationData?.isCommercial,
+    applicationData?.isCommercial,    
+    applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    applicationData?.loan?.financeForBusiness,
+    currentUser?.user?.defaultGroup?.canSubmitCoPilot,
     handleChangeApplicationType,
     handleGenerateCpdd,
     handleNewPrintApplication,
@@ -230,8 +248,9 @@ export const ApplicationHeaderMenu = ({
     handleSendBid,
     handleSendFactFind,
     handleSendPrivacyAndCreditGuide,
+    handleSubmitCoPilotApplication,
     isAccessible,
-    isCommercial,
+    isCommercial, 
     isGeneratingPdf,
     isPrintingIndividualPdf,
   ]);
@@ -265,6 +284,7 @@ export const ApplicationHeaderMenu = ({
       <ChangeApplicationStatusDialog />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />
+      <SubmitCoPilotDialog application={application} />
       <ConfigurePrintApplicationForBusinessApplicant />
     </>
   );

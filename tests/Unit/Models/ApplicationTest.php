@@ -24,6 +24,7 @@ use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\Models\Application\Purchase;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -1266,6 +1267,100 @@ it('will not be voided privacies when application loan writers does not change',
     ]);
 
     expect($privacyDisclosure->refresh()->status)->toBe(PrivacyDisclosureStatus::Current);
+});
+
+it('identifies when an application is a Co-Pilot application', function (Application $application, bool $expected) {
+    expect($application->isCoPilot())->toBe($expected);
+})->with('applicationCoPilotProvider');
+
+it('identifies is a user is the applications referrer when set on an application', function () {
+    $referrer = User::factory()->withDefaultGroup()->create();
+    $hub = ReferralHub::factory()->create();
+
+    $application = Application::factory()
+        ->withReferral()
+        ->withOwner()
+        ->create([
+            'referred_to_id' => $hub->id,
+            'referred_by_id' => $referrer->id,
+        ]);
+
+    $referrerColleague = User::factory()
+        ->hasAttached($referrer->defaultGroup)
+        ->create([
+            'default_group_id' => $referrer->defaultGroup->id,
+        ]);
+
+    expect($application->isReferredBy($application->owner))->toBeFalse()
+        ->and($application->isReferredBy($referrer))->toBeTrue()
+        ->and($application->isReferredBy($referrerColleague))->toBeTrue();
+});
+
+it('identifies is a user is the applications referrer when set to null', function () {
+    $referrer = User::factory()->withDefaultGroup()->create();
+    $hub = ReferralHub::factory()->create();
+
+    $application = Application::factory()
+        ->withReferral()
+        ->withOwner()
+        ->create([
+            'referred_to_id' => $hub->id,
+        ]);
+
+    $referrerColleague = User::factory()
+        ->hasAttached($referrer->defaultGroup)
+        ->create([
+            'default_group_id' => $referrer->defaultGroup->id,
+        ]);
+
+    expect($application->isReferredBy($application->owner))->toBeFalse()
+        ->and($application->isReferredBy($referrer))->toBeFalse()
+        ->and($application->isReferredBy($referrerColleague))->toBeFalse();
+});
+
+it('can identify when a user is the applications Co-Pilot referrer or within their group', function (Application $application, bool $expected) {
+    $referrerColleague = User::factory()
+        ->hasAttached($group = $application->referredBy?->defaultGroup ?: Group::factory()->create())
+        ->create([
+            'default_group_id' => $group->id,
+        ]);
+
+    expect($application->isCoPilotReferredBy($application->referredBy ?: User::factory()->create()))->toBe($expected)
+        ->and($application->isCoPilotReferredBy($referrerColleague))->toBe($expected)
+        ->and($application->isCoPilotReferredBy(User::factory()->create()))->toBeFalse();
+})->with('applicationCoPilotProvider');
+
+dataset('applicationCoPilotProvider', function () {
+    return [
+        'Co-Pilot' => [
+            'application' => fn () => Application::factory()->coPilotApplication()->create(),
+            'expected' => true,
+        ],
+        'Co-Pilot without a hub set' => [
+            'application' => fn () => Application::factory()->coPilotApplication()->create([
+                'referred_to_id' => null,
+            ]),
+            'expected' => false,
+        ],
+        'Tick n Flick with Referred' => [
+            'application' => fn () => Application::factory()->withReferral()->referred()->create([
+                'referred_to_id' => ReferralHub::factory()->create()->id,
+            ]),
+            'expected' => false,
+        ],
+        'Tick n Flick without Referred' => [
+            'application' => fn () => Application::factory()->withReferral()->create(),
+            'expected' => false,
+        ],
+        'Consumer application not referred' => [
+            'application' => fn () => Application::factory()->consumerNonBorrowingSpouse()->create(),
+            'expected' => false,
+        ],
+        'Commercial application not referred' => [
+            'application' => fn () => Application::factory()->commercialEntity()->create(),
+            'expected' => false,
+        ],
+    ];
 });
 
 /**

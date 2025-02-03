@@ -17,7 +17,10 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const { data: applicationData } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
   const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
-  const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(application);
+  const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(
+    application,
+    !applicationData?.applicationUserContext?.isCoPilotReferredBy
+  );
   const { isAccessible } = useFeatureAccess();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
@@ -69,7 +72,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const applicationActionsMap = useMemo(
     () => [
-      ...(isAccessible('canSelectIntegrations')
+      ...(isAccessible('canSelectIntegrations') && !applicationData?.applicationUserContext?.isCoPilotReferredBy
         ? [
           {
             label: 'Submit To Lender',
@@ -91,6 +94,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       },
     ],
     [
+      applicationData?.applicationUserContext?.isCoPilotReferredBy,
       handleSubmitToLender,
       handleOpenMenu,
       handleEditApplication,
@@ -111,7 +115,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       <Stack {...rest}>
         <PageTitle
           title={title}
-          subtitle={<ApplicationType applicationType={applicationData?.applicationType} />}
+          subtitle={<ApplicationType applicationType={applicationData?.applicationType} isCoPilot={!!applicationData?.applicationUserContext?.isCoPilotReferredBy}/>}
           actions={applicationActionsMap}
           subaction={
             <ApplicationStatusStage

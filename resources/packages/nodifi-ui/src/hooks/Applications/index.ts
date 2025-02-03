@@ -30,6 +30,7 @@ export * from './useReadOnlyRoleTree';
 export * from './useSendBid';
 export * from './useSendFactFind';
 export * from './useSendPrivacyAndCreditGuide';
+export * from './useSubmitCoPilotApplication';
 export * from './useSubmitToLender';
 export * from './useUpdateBidDetails';
 export * from './useUpdateBidSecondaryLender';

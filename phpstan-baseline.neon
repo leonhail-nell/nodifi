@@ -326,11 +326,6 @@ parameters:
 			path: app/Actions/Applications/LoanSpecificDetails.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Actions/Applications/SubmitToAssister.php
-
-		-
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\Flex\\\\Flow\\. Use \\-\\> instead\\.$#"
 			count: 1
 			path: app/Actions/Applications/SubmitToAssister.php
@@ -3254,16 +3249,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Data/Address.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\AssisterSubmission\\:\\:\\$referralNumber\\.$#"
-			count: 1
-			path: app/Data/Applications/ApplicationData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Data/Applications/ApplicationData.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\AssisterSubmission\\:\\:\\$referralNumber\\.$#"
@@ -7051,11 +7036,6 @@ parameters:
 			path: app/Jobs/LenderSubmitApplication.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Jobs/MigrateTenantGroup.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$flow_id\\.$#"
 			count: 1
 			path: app/Jobs/MigrateTenantGroup.php
@@ -7284,11 +7264,6 @@ parameters:
 			message: "#^Cannot access property \\$slug on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
 			count: 1
 			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Jobs/SendEmailToApplicationOwner.php
 
 		-
 			message: "#^Cannot access property \\$email on App\\\\User\\|null\\.$#"
@@ -35621,11 +35596,6 @@ parameters:
 			path: app/Nodifi/Mapping/Salesforce/ApplicationToUnbounceRelatedData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Nodifi/Mapping/Salesforce/FrontendSubmission.php
-
-		-
 			message: "#^Cannot access property \\$external_data on App\\\\Models\\\\Application\\\\AssisterSubmission\\|null\\.$#"
 			count: 2
 			path: app/Nodifi/Mapping/Salesforce/FrontendSubmission.php
@@ -37054,11 +37024,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$feature of method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\Models\\\\Application\\\\ConnectorType\\>\\:\\:supports\\(\\) expects BackedEnum\\|int, App\\\\Enums\\\\ConnectorTypeFeature\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Services/LenderFlowService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$slug\\.$#"
-			count: 1
-			path: app/Nodifi/Services/LenderSubmitService.php
 
 		-
 			message: "#^Cannot access property \\$actualLender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"

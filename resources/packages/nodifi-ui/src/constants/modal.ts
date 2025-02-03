@@ -44,6 +44,7 @@ export const Modal = {
   SearchAbnDrawer: 'search-abn-drawer',
   SendPrivacyPolicyAndCreditGuideDialog: 'send-privacy-policy-and-credit-guide-dialog',
   SendFactFindDialog: 'send-fact-find-dialog',
+  SubmitCoPilotDialog: 'submit-co-pilot-dialog',
   SendBIDOrCPDDocumentDrawer: 'send-bid-or-cpd-document-drawer',
   EditBidSecondaryLenderDrawer: 'edit-bid-secondary-lender-drawer',
   QuoteUpdateLoanDetailsDrawer: 'quote-update-loan-drawer',

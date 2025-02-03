@@ -1361,6 +1361,26 @@ class Application extends Model
         ]);
     }
 
+    public function isCoPilotReferredBy(User $user): bool
+    {
+        return $this->isReferredBy($user)
+            && $this->isCoPilot();
+    }
+
+    public function isCoPilot(): bool
+    {
+        return $this->referral_type === ReferralType::CoPilot
+            && filled($this->referredTo)
+            && filled($this->referredBy);
+    }
+
+    public function isReferredBy(User $user): bool
+    {
+        return filled($referrer = $this->referredBy)
+            && ($referrer->is($user)
+            || $user->groups->contains('id', $referrer->default_group_id));
+    }
+
     public function hasTickFlick(): bool
     {
         return $this->leads()->where(

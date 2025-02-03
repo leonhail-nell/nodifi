@@ -40,4 +40,5 @@ export * from './ServicingMonthlyExpenses';
 export * from './ServicingMonthlyIncome';
 export * from './ServicingOverview';
 export * from './SetPeopleDialog';
+export * from './SubmitCoPilotDialog';
 export * from './VendorDetailsInformation';

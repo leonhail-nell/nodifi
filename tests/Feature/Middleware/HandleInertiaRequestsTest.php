@@ -181,6 +181,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                                 'crm' => null,
                                 'isHubOwner' => null,
                                 'canUseEquifax' => null,
+                                'canSubmitCoPilot' => null,
                                 'accountName' => '',
                                 'bsbNumber' => '',
                                 'accountNumber' => '',

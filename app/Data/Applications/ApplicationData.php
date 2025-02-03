@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Data\Applications;
 
 use App\Data\Data;
-use App\Data\MoneyData;
 use App\Enablement\Enums\ComplianceDocumentType;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Crm;
@@ -18,6 +17,8 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\SumOfExpenses;
+use App\User;
+use Carbon\CarbonInterface;
 use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -50,16 +51,17 @@ class ApplicationData extends Data
         public ?DateTimeImmutable $submittedToAssisterAt,
         public ?DateTimeImmutable $submittedToLenderAt,
         public ?DateTimeImmutable $settledAt,
-        public MoneyData $totalAssetValue,
-        public MoneyData $totalBorrowed,
-        public MoneyData $totalOwing,
-        public MoneyData $totalMonthlyExpenses,
-        public MoneyData $totalMonthlyIncome,
-        public MoneyData $totalMonthlySurplus,
+        public Money $totalAssetValue,
+        public Money $totalBorrowed,
+        public Money $totalOwing,
+        public Money $totalMonthlyExpenses,
+        public Money $totalMonthlyIncome,
+        public Money $totalMonthlySurplus,
         public string $notes,
-        public ?DateTimeImmutable $actualEarlyPayoutDate,
+        public ?CarbonInterface $actualEarlyPayoutDate,
         public ?Crm $crm,
         public ApplicationFormType $applicationFormType,
+        public ?ApplicationUserContext $applicationUserContext = null,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -69,9 +71,9 @@ class ApplicationData extends Data
         $expenses = $application->expenses()->whereNotOrphaned()->get();
         $incomes = $application->incomes()->whereNotOrphaned()->get()->reject->isPrevious();
 
-        return new static(
+        return new self(
             $application->id,
-            $application->guid,
+            $application->guid ?: '',
             $application->owner?->username ?: '',
             $application->owner?->first_name ?: '',
             $application->owner?->last_name ?: '',
@@ -83,7 +85,7 @@ class ApplicationData extends Data
             $application->isCommercial(),
             $application->target,
             $application->getSalesforceReferralTypeAttribute(),
-            $application->getActiveAssisterSubmission()?->referralNumber ?: '',
+            $application->getActiveAssisterSubmission()?->external_reference ?: '',
             $application->getActiveLenderSubmission()?->lender?->slug ?: '',
             (bool) ($application->edited),
             $application->status ?: ApplicationStatus::draft(),
@@ -95,20 +97,65 @@ class ApplicationData extends Data
             $application->submitted_to_assister_date,
             $application->submitted_to_lender_date,
             $application->settlement_date,
-            MoneyData::from($assets->sum('asset_value')),
-            MoneyData::from($liabilities->sum('amount_financed')),
-            MoneyData::from($liabilities->sum('amount_owing')),
-            MoneyData::from(SumOfExpenses::make($expenses)->monthlyTotalExpenses()),
-            MoneyData::from($incomes->sum('net_monthly_amount')),
-            MoneyData::from(
-                Money::make($incomes->sum('net_monthly_amount'))
-                    ->minus(SumOfExpenses::make($expenses)->monthlyTotalExpenses())
-                    ->toFloat()
-            ),
+            Money::make($assets->sum('asset_value')),
+            Money::make($liabilities->sum('amount_financed')),
+            Money::make($liabilities->sum('amount_owing')),
+            Money::make(SumOfExpenses::make($expenses)->monthlyTotalExpenses()),
+            Money::make($incomes->sum('net_monthly_amount')),
+            Money::make($incomes->sum('net_monthly_amount'))
+                ->minus(SumOfExpenses::make($expenses)->monthlyTotalExpenses()),
             $application->notes ?: '',
             $application->actual_early_payout_date ?: null,
             $application->group?->crm,
             $application->application_form_type ?? ApplicationFormType::Individual,
+        );
+    }
+
+    public static function fromApplicationAndUser(Application $application, User $user): self
+    {
+        $assets = $application->assets()->whereNotOrphaned()->get();
+        $liabilities = $application->liabilities()->whereNotOrphaned()->get();
+        $expenses = $application->expenses()->whereNotOrphaned()->get();
+        $incomes = $application->incomes()->whereNotOrphaned()->get()->reject->isPrevious();
+
+        return new self(
+            id: $application->id,
+            guid: $application->guid ?: '',
+            ownerUsername: $application->owner?->username ?: '',
+            ownerFirstName: $application->owner?->first_name ?: '',
+            ownerLastName: $application->owner?->last_name ?: '',
+            ownerName: $application->owner?->name ?: '',
+            name: $application->applicationName() ?: sprintf('Application #%s', $application->id),
+            type: AppLoanType::tryFrom($application->appLoanType()),
+            applicationType: $application->type,
+            applicantType: $application->applicant_type,
+            isCommercial: $application->isCommercial(),
+            target: $application->target,
+            referralType: $application->getSalesforceReferralTypeAttribute(),
+            referralNumber: $application->getActiveAssisterSubmission()?->external_reference ?: '',
+            activeLender: $application->getActiveLenderSubmission()?->lender?->slug ?: '',
+            edited: (bool) ($application->edited),
+            status: $application->status ?: ApplicationStatus::draft(),
+            stage: $application->stage ?: ApplicationStage::active(),
+            complianceDocumentType: ComplianceDocumentType::fromApplication($application),
+            createdAt: $application->created_at,
+            updatedAt: $application->updated_at,
+            archivedAt: $application->archived_at,
+            submittedToAssisterAt: $application->submitted_to_assister_date,
+            submittedToLenderAt: $application->submitted_to_lender_date,
+            settledAt: $application->settlement_date,
+            totalAssetValue: Money::make($assets->sum('asset_value')),
+            totalBorrowed: Money::make($liabilities->sum('amount_financed')),
+            totalOwing: Money::make($liabilities->sum('amount_owing')),
+            totalMonthlyExpenses: Money::make(SumOfExpenses::make($expenses)->monthlyTotalExpenses()),
+            totalMonthlyIncome: Money::make($incomes->sum('net_monthly_amount')),
+            totalMonthlySurplus: Money::make($incomes->sum('net_monthly_amount'))
+                ->minus(SumOfExpenses::make($expenses)->monthlyTotalExpenses()),
+            notes: $application->notes ?: '',
+            actualEarlyPayoutDate: $application->actual_early_payout_date ?: null,
+            crm: $application->group?->crm,
+            applicationFormType: $application->application_form_type ?? ApplicationFormType::Individual,
+            applicationUserContext: ApplicationUserContext::fromApplicationAndUser($application, $user),
         );
     }
 }

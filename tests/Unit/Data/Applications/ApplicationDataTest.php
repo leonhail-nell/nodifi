@@ -71,5 +71,5 @@ it('excludes previous income from the total monthly income', function () {
 
     expect(
         ApplicationData::from($application)->totalMonthlyIncome
-    )->currency->toBe('$2,500.00');
+    )->toDollars()->toBe('$2,500.00');
 });

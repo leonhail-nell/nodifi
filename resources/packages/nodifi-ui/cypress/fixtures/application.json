@@ -52,6 +52,9 @@
     },
     "notes": "",
     "actualEarlyPayoutDate": null,
+    "applicationUserContext": {
+      "isCoPilotReferredBy": false
+    },
     "loan": {
       "id": "242858332650815488",
       "kind": {

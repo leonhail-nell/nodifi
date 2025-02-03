@@ -129,6 +129,14 @@ class Group extends Resource
                     ->hideFromIndex()
                     ->fillUsing($this->storeShouldCreateEngagement()),
 
+                Boolean::make(
+                    name: 'Can Submit a Co-Pilot?',
+                    resolveCallback: function (?string $value, Models\Group $group, string $attribute) {
+                        return $group->settings->canSubmitCoPilot;
+                    }
+                )
+                    ->fillUsing($this->storeCanSubmitCoPilot()),
+
                 ...collect(range(0, 5))
                     ->map(function (int $index) {
                         return Text::make(name: sprintf('Top Lender %d', $index + 1), resolveCallback: $this->getTopLenderByIndex($index))
@@ -209,6 +217,13 @@ class Group extends Resource
     {
         return function (CreateResourceRequest|UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
             $group->settings->shouldCreateEngagement = $request->boolean($attribute);
+        };
+    }
+
+    private function storeCanSubmitCoPilot(): callable
+    {
+        return function (CreateResourceRequest|UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
+            $group->settings->canSubmitCoPilot = $request->boolean($attribute);
         };
     }
 }

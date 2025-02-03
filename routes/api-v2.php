@@ -384,6 +384,7 @@ Route::middleware([
                 Route::post('print-individual-application', Enablement\PrintIndividualApplicationController::class)->name('print-individual-application.store');
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
+                Route::post('submit-copilot', Enablement\SubmitCoPilotController::class)->name('submit-copilot');
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
                 Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
                 Route::get('files', Enablement\ApplicationFilesController::class)->name('files');

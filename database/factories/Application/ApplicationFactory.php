@@ -30,6 +30,7 @@ use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Models\Application\Reference;
+use App\Models\Application\ReferralHub;
 use App\Models\Application\Sub;
 use App\Models\Application\Term;
 use App\Models\Flex\Flow;
@@ -40,6 +41,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Service;
@@ -1781,6 +1783,16 @@ class ApplicationFactory extends Factory
                 ],
             ], false))->run();
         });
+    }
+
+    public function coPilotApplication()
+    {
+        return $this->referred()
+            ->for(ReferralHub::factory()->supportsCoPilots()->create(['trigger_assister_submission' => true]), 'referredTo')
+            ->commercialEntity()
+            ->withCompanyLead([
+                'form' => Form::afxCoPilot()->value,
+            ]);
     }
 
     public function withIndividualLead(array $attributes = [])

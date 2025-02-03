@@ -7,12 +7,17 @@ namespace App\Http\Controllers\Api\Application;
 use App\Data\Applications\ApplicationData;
 use App\Data\Applications\LoanData;
 use App\Models\Application\Application;
+use Illuminate\Http\Request;
 
 class GetApplicationController
 {
-    public function __invoke(Application $application)
-    {
-        return collect(ApplicationData::from($application)->toArray())
+    public function __invoke(
+        Request $request,
+        Application $application,
+    ) {
+        abort_unless(filled($currentUser = $request->user()), 403);
+
+        return collect(ApplicationData::fromApplicationAndUser($application, $currentUser)->toArray())
             ->put('loan', LoanData::tryFrom($application->loan));
     }
 }

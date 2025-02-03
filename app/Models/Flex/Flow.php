@@ -13,6 +13,9 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
+/**
+ * @property string $slug
+ */
 class Flow extends FlexModel
 {
     use HasFactory;

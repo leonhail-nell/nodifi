@@ -69,7 +69,7 @@ class LenderSubmitService extends ApplicationSubmitService
             if ($this->application->target?->equals(ApplicationTarget::assister())) {
                 $flowStatus = $this->application->flowStatuses?->sortByDesc('flow_id')->first();
 
-                if (Str::of($flowStatus->flow?->slug)->startsWith('lender-submission')) {
+                if (Str::of($flowStatus->flow?->slug ?: '')->startsWith('lender-submission')) {
                     $flowStatus->update(['completed' => 0]);
                 }
             }

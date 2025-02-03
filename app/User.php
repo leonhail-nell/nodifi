@@ -479,6 +479,12 @@ class User extends Authenticatable implements LodataReadonly
         $query->whereHas('groups', fn ($q) => $q->where('groups.id', $groupId));
     }
 
+    public function canSubmitCoPilot(): bool
+    {
+        return ($this->defaultGroup?->settings->canSubmitCoPilot ?: false)
+            && ($this->active ?: false);
+    }
+
     public function canExecuteReferralHubAgreement(): bool
     {
         return ($this->userSetting?->can_execute_referral_hub_agreement ?: false)

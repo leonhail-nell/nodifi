@@ -73,6 +73,7 @@ it('returns broker group banking details', function () {
                 ],
                 'crm' => Crm::MyCRM->value,
                 'isHubOwner' => false,
+                'canSubmitCoPilot' => false,
                 'canUseEquifax' => false,
                 'accountName' => 'Testy Trust Account',
                 'bsbNumber' => '123456',

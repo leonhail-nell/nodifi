@@ -248,6 +248,9 @@ export default {
       [EnumsApplicationsApplicationFormType.Commercial]: 'Commercial',
     },
   },
+  enablementCoPilot: {
+    headerDescription: 'Co-Pilot Referral',
+  },
   enablementApplicationType: {
     [NodifiEnumValuesApplicationType.ConsumerIndividual]: {
       type: 'Individual Application',
