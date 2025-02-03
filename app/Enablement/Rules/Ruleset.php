@@ -94,12 +94,11 @@ class Ruleset
             'licenseeAddress' => [
                 'required',
             ],
-
             'partnerName' => [
                 'required',
             ],
             'partnerCrn' => [
-                'required',
+                'required_if_accepted:isOrgCreditRep',
             ],
             'partnerAddressLine1' => [
                 'required',
