@@ -476,6 +476,7 @@ export const AmortisationCalculator = ({
               AmortisationCalculatorType.ChattelMortgageSSA,
               AmortisationCalculatorType.LeaseNovatedLease,
               AmortisationCalculatorType.RentalOperatingLease,
+              AmortisationCalculatorType.InsurancePremiumFunding,
             ],
             type
           ) && (

@@ -106,7 +106,7 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
+              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease, AmortisationCalculatorType.InsurancePremiumFunding],
               type
             ) && (
               <Grid size={{ xs: 4 }}>
@@ -115,7 +115,7 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
+              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease, AmortisationCalculatorType.InsurancePremiumFunding],
               type
             ) && (
               <Grid size={{ xs: 4 }}>
@@ -168,7 +168,7 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease],
+              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease, AmortisationCalculatorType.InsurancePremiumFunding],
               type
             ) && (
               <Grid size={{ xs: 4 }}>
