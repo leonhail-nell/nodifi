@@ -1,8 +1,8 @@
-import { DEFAULT_PALETTE_CONFIG, DEFAULT_STOP } from './constants';
+import { DARK_CONTRAST, DEFAULT_PALETTE_CONFIG, DEFAULT_STOP, LIGHT_CONTRAST, LUMINACE_THRESHOLD } from './constants';
 import { HSLToHex, hexToHSL, lightnessFromHSLum, luminanceFromHex } from './helpers';
 import { createDistributionValues, createHueScale, createSaturationScale } from './scales';
 
-export function createSwatches(hexColor: string) {
+export const createSwatches = (hexColor: string) => {
   const value = hexColor.startsWith(`#`) ? hexColor.slice(1) : hexColor;
   const useLightness = DEFAULT_PALETTE_CONFIG.useLightness;
   const hue = DEFAULT_PALETTE_CONFIG.hue;
@@ -15,6 +15,7 @@ export function createSwatches(hexColor: string) {
   const { h: valueH, s: valueS, l: valueL } = hexToHSL(value);
   const lightnessValue = useLightness ? valueL : luminanceFromHex(value);
   const distributionScale = createDistributionValues(lMin, lMax, lightnessValue, vS);
+  const isLightColor = luminanceFromHex(value) > LUMINACE_THRESHOLD;
 
   if (hueScale.length === 0 || saturationScale.length === 0) {
     throw new Error(`Error the required scales are not present`);
@@ -34,5 +35,5 @@ export function createSwatches(hexColor: string) {
     return stop === vS ? `#${value.toUpperCase()}` : newHex.toUpperCase();
   });
 
-  return swatches;
-}
+  return [isLightColor ? DARK_CONTRAST : LIGHT_CONTRAST, ...swatches];
+};
