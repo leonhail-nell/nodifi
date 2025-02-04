@@ -1,4 +1,4 @@
-import { NodifiBrokerBibleEnumsCategory, NodifiBrokerBibleEnumsIndustry } from '@/types/enums';
+import {EnumsLenderSlug, NodifiBrokerBibleEnumsCategory, NodifiBrokerBibleEnumsIndustry} from '@/types/enums';
 
 export const LENDER_RESOURCES_FOLDER_ID = '219624292607';
 
@@ -241,3 +241,8 @@ export const IndustryEnumMap = {
     NodifiBrokerBibleEnumsIndustry.Commercial,
   ],
 };
+
+export const LendersWithoutFlow = [
+  EnumsLenderSlug.Westpac.valueOf(),
+  EnumsLenderSlug.Capital.valueOf(),
+]

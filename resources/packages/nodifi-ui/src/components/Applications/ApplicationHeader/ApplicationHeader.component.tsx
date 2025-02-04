@@ -7,6 +7,8 @@ import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import { Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { EnumsApplicationsApplicationFormType } from "@/types/enums";
+import { LendersWithoutFlow } from "@/constants/lenders";
 
 export interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
   application?: string;
@@ -37,22 +39,41 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     setAnchorEl(null);
   }, []);
 
+  const showSubmitToLenderButton = useMemo(() => {
+      return isAccessible('canSelectIntegrations')
+          && applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial
+          && !applicationData?.applicationUserContext?.isCoPilotReferredBy
+  }, [applicationData?.applicationFormType, applicationData?.applicationUserContext?.isCoPilotReferredBy, isAccessible]);
+
+  const shouldNotRedirectToLenderFlow = useMemo(() => {
+      return LendersWithoutFlow.includes(applicationData?.loan?.lender?.slug ?? '')
+  }, [applicationData?.loan?.lender?.slug]);
+
   const handleSubmitToLender = useCallback(async () => {
-    submitToLender(
-      {
-        application,
-      },
-      {
-        onSuccess: () => navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`),
-        onError: () => {
-          addNotification({
-            title: 'Failed to submit details to lender.',
-            severity: 'error',
-          });
-        },
-      }
-    );
-  }, [applicationData?.guid, addNotification, application, navigate, submitToLender]);
+    if (shouldNotRedirectToLenderFlow) {
+      submitToLender(
+          {
+            application,
+          },
+          {
+            onSuccess: () => {
+              addNotification({
+                title: 'Details submitted to lender successfully!',
+                severity: 'success'
+              });
+            },
+            onError: () => {
+              addNotification({
+                title: 'Failed to submit details to lender.',
+                severity: 'error',
+              });
+            },
+          }
+      );
+    } else {
+      navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`);
+    }
+  }, [shouldNotRedirectToLenderFlow, submitToLender, application, addNotification, navigate, applicationData?.guid]);
 
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {
@@ -72,7 +93,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const applicationActionsMap = useMemo(
     () => [
-      ...(isAccessible('canSelectIntegrations') && !applicationData?.applicationUserContext?.isCoPilotReferredBy
+      ...(showSubmitToLenderButton
         ? [
           {
             label: 'Submit To Lender',
@@ -93,16 +114,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         onClick: handleOpenMenu,
       },
     ],
-    [
-      applicationData?.applicationUserContext?.isCoPilotReferredBy,
-      handleSubmitToLender,
-      handleOpenMenu,
-      handleEditApplication,
-      isAccessible,
-      isLenderFlowFetching,
-      isSubmittingToLender,
-      lenderFlow,
-    ]
+    [showSubmitToLenderButton, handleSubmitToLender, isLenderFlowFetching, isSubmittingToLender, lenderFlow?.flow, lenderFlow?.message, handleEditApplication, handleOpenMenu]
   );
 
   const title = useMemo(

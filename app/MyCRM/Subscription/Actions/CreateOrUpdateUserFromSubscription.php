@@ -78,7 +78,6 @@ final readonly class CreateOrUpdateUserFromSubscription
             'can_select_app_commercial_asset' => true,
             'can_select_app_commercial_funding' => true,
             'can_select_app_inspector' => false,
-            'can_select_integrations' => true,
             'can_select_credit_papers' => false,
             'can_use_application_forms' => true,
             'can_execute_referral_hub_agreement' => $subscription->user->groupManager,
