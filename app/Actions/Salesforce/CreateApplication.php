@@ -24,10 +24,12 @@ abstract class CreateApplication
 
     abstract public function __invoke(CreateSalesforceApplicationRequest $request): Application;
 
-    protected function createApplication(CreateSalesforceApplicationRequest $request): Application
-    {
+    protected function createApplication(
+        CreateSalesforceApplicationRequest $request,
+        ?Values\ApplicationType $type = null,
+    ): Application {
         return $this->application = Application::forceCreate([
-            'type' => Values\ApplicationType::from($request->input('applicationType')),
+            'type' => $type?->value,
             'source_external_reference' => $request->input('opportunityId'),
             'owner_user_id' => $request->input('userId'),
             'group_id' => $request->input('groupId'),
@@ -52,14 +54,19 @@ abstract class CreateApplication
         return $business;
     }
 
-    protected function createLoan(bool $forBusinessPurposes, Values\LoanType $loanType): Loan
-    {
+    protected function createLoan(
+        bool $forBusinessPurposes,
+        Kinds\Loan $kind,
+        Values\LoanType $type,
+    ): Loan {
         /** @var \App\Models\Application\Loan */
         $loan = $this->application->loan()->forceCreate([
-            'kind_id' => $this->application->type?->toLoanType()->value,
-            'loan_type' => $loanType->value,
+            'kind_id' => $kind->value,
+            'loan_type' => $type->value,
             'finance_for_business_purposes' => YesNo::fromBooleanValue($forBusinessPurposes),
         ]);
+
+        $this->application->setRelation('loan', $loan);
 
         return $loan;
     }

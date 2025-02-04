@@ -6,16 +6,25 @@ namespace App\Actions\Salesforce;
 
 use App\Http\Requests\Api\CreateSalesforceApplicationRequest;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 final class CreateCommercialLendingApplication extends CreateApplication
 {
     public function __invoke(CreateSalesforceApplicationRequest $request): Application
     {
-        $this->createApplication($request);
+        $this->createApplication(
+            request: $request,
+            type: ApplicationType::commercialLending()
+        );
 
-        $this->createLoan(true, LoanType::unknown());
+        $this->createLoan(
+            forBusinessPurposes: true,
+            kind: Kinds\Loan::company(),
+            type: Values\LoanType::unknown()
+        );
 
         [$applicants, $businesses] = $this->getParties($request->collect('businesses'));
 

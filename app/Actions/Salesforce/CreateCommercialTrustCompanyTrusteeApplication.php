@@ -6,8 +6,9 @@ namespace App\Actions\Salesforce;
 
 use App\Http\Requests\Api\CreateSalesforceApplicationRequest;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part;
-use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 final class CreateCommercialTrustCompanyTrusteeApplication extends CreateApplication
@@ -16,7 +17,11 @@ final class CreateCommercialTrustCompanyTrusteeApplication extends CreateApplica
     {
         $this->createApplication($request);
 
-        $this->createLoan(true, LoanType::assetFinance());
+        $this->createLoan(
+            forBusinessPurposes: true,
+            kind: Kinds\Loan::trust(),
+            type: Values\LoanType::assetFinance()
+        );
 
         [$applicants, $businesses] = $this->getParties($request->collect('businesses'));
 

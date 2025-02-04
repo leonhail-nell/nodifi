@@ -2,12 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\ApplicationFormType;
 use App\Http\Controllers\Api\Application\CreateSalesforceApplicationController;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
+use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\AppLoanType;
 use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
@@ -64,14 +68,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testy Test')
-                ->where('type', 'Consumer Asset')
-                ->where('applicationType', 'Consumer - Individual')
+                ->where('type', AppLoanType::consumerAsset()->value)
+                ->where('applicationType', ApplicationType::consumerIndividual()->value)
+                ->where('applicantType', ApplicantType::person()->value)
+                ->where('isCommercial', false)
+                ->where('applicationFormType', ApplicationFormType::Individual->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -147,14 +154,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testy Test and Zesty Test')
-                ->where('type', 'Consumer Asset')
-                ->where('applicationType', 'Consumer - Joint')
+                ->where('type', AppLoanType::consumerAsset()->value)
+                ->where('applicationType', ApplicationType::consumerJoint()->value)
+                ->where('applicantType', ApplicantType::person()->value)
+                ->where('isCommercial', false)
+                ->where('applicationFormType', ApplicationFormType::Individual->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -220,14 +230,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testy Test')
-                ->where('type', 'Consumer Asset')
-                ->where('applicationType', 'Consumer - Joint')
+                ->where('type', AppLoanType::consumerAsset()->value)
+                ->where('applicationType', ApplicationType::consumerJoint()->value)
+                ->where('applicantType', ApplicantType::person()->value)
+                ->where('isCommercial', false)
+                ->where('applicationFormType', ApplicationFormType::Individual->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -299,14 +312,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testy Test and Zesty Test')
-                ->where('type', 'Consumer Asset')
-                ->where('applicationType', 'Consumer - Individual - Non Borrowing Spouse')
+                ->where('type', AppLoanType::consumerAsset()->value)
+                ->where('applicationType', ApplicationType::consumerIndividualNonBorrowingSpouse()->value)
+                ->where('applicantType', ApplicantType::person()->value)
+                ->where('isCommercial', false)
+                ->where('applicationFormType', ApplicationFormType::Individual->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -372,14 +388,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testy Test')
-                ->where('type', 'Consumer Asset')
-                ->where('applicationType', 'Consumer - Individual - Non Borrowing Spouse')
+                ->where('type', AppLoanType::consumerAsset()->value)
+                ->where('applicationType', ApplicationType::consumerIndividualNonBorrowingSpouse()->value)
+                ->where('applicantType', ApplicantType::person()->value)
+                ->where('isCommercial', false)
+                ->where('applicationFormType', ApplicationFormType::Individual->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -443,14 +462,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testing Widgets Pty Ltd')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', 'Commercial - Company')
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialCompany()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Business->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -539,14 +561,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testing Widgets Pty Ltd')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', 'Commercial - Company')
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialCompany()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Business->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -592,14 +617,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'A Testing Partnership')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', 'Commercial - Partnership')
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialPartnership()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Business->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -672,14 +700,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Individual Trust, A Trusting Company')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', Values\ApplicationType::commercialTrustIndividualTrustee()->value)
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialTrustIndividualTrustee()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Business->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -741,14 +772,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Individual Trust, A Trusting Company')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', Values\ApplicationType::commercialTrustIndividualTrustee()->value)
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialTrustIndividualTrustee()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Business->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -826,14 +860,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Company Trust, A Trusted Company')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', Values\ApplicationType::commercialTrustCompanyTrustee()->value)
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialTrustCompanyTrustee()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Business->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -890,14 +927,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Company Trust, A Trusted Company')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', Values\ApplicationType::commercialTrustCompanyTrustee()->value)
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialTrustCompanyTrustee()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Business->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -953,14 +993,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Sole Trader')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', 'Commercial - Sole Trader')
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialSoleTrader()->value)
+                ->where('applicantType', ApplicantType::person()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Individual->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -1014,15 +1057,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
-            ->tap(fn ($r) => dump($r->json()))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Inject The Cash')
                 ->where('type', null)
-                ->where('applicationType', 'Commercial - Lending')
+                ->where('applicationType', ApplicationType::commercialLending()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Commercial->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -1110,14 +1155,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Inject The Cash')
                 ->where('type', null)
-                ->where('applicationType', 'Commercial - Lending')
+                ->where('applicationType', ApplicationType::commercialLending()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Commercial->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -1169,14 +1217,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testing Widgets Pty Ltd')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', 'Commercial - Company')
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialCompany()->value)
+                ->where('applicantType', ApplicantType::business()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Business->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 
@@ -1220,14 +1271,17 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ],
             ],
         ]))
+            ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Chattel Mortgagee')
-                ->where('type', 'Commercial Asset')
-                ->where('applicationType', 'Commercial - Company')
+                ->where('type', AppLoanType::commercialAsset()->value)
+                ->where('applicationType', ApplicationType::commercialPAYGChattelMortgage()->value)
+                ->where('applicantType', ApplicantType::person()->value)
+                ->where('isCommercial', true)
+                ->where('applicationFormType', ApplicationFormType::Individual->value)
                 ->etc()
-            )
-            ->assertCreated();
+            );
 
         assertDatabaseCount(Application::class, 1);
 

@@ -6,8 +6,8 @@ namespace App\Actions\Salesforce;
 
 use App\Http\Requests\Api\CreateSalesforceApplicationRequest;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Kinds\Part;
-use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 final class CreateConsumerJointApplication extends CreateApplication
@@ -16,7 +16,11 @@ final class CreateConsumerJointApplication extends CreateApplication
     {
         $this->createApplication($request);
 
-        $this->createLoan(false, LoanType::assetFinance());
+        $this->createLoan(
+            forBusinessPurposes: false,
+            kind: Kinds\Loan::individual(),
+            type: Values\LoanType::assetFinance()
+        );
 
         [$applicants] = $this->getParties($request->collect('people'));
 
@@ -29,7 +33,7 @@ final class CreateConsumerJointApplication extends CreateApplication
         AddApplicationPart::make($this->application)
             ->add($this->createPerson($applicants[1] ?? []))
             ->toLoan()
-            ->as(Part::applicant())
+            ->as(Kinds\Part::applicant())
             ->withPriority(2)
             ->save();
 

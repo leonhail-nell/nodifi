@@ -6,7 +6,8 @@ namespace App\Actions\Salesforce;
 
 use App\Http\Requests\Api\CreateSalesforceApplicationRequest;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 final class CreateCommercialSoleTraderApplication extends CreateApplication
@@ -15,7 +16,11 @@ final class CreateCommercialSoleTraderApplication extends CreateApplication
     {
         $this->createApplication($request);
 
-        $this->createLoan(true, LoanType::assetFinance());
+        $this->createLoan(
+            forBusinessPurposes: true,
+            kind: Kinds\Loan::soleTrader(),
+            type: Values\LoanType::assetFinance()
+        );
 
         [$applicants, $people] = $this->getParties($request->collect('people'));
 
