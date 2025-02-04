@@ -6,6 +6,7 @@ namespace App\Enablement\Http\Controllers;
 
 use App\Enablement\Data\Responses\PrivacyPolicyRecipientData;
 use App\Models\Application\Application;
+use App\Nodifi\Support\PartTree\PartTree;
 
 final readonly class GetPrivacyPolicyRecipientsController
 {
@@ -13,7 +14,7 @@ final readonly class GetPrivacyPolicyRecipientsController
         Application $application,
     ) {
         return PrivacyPolicyRecipientData::collection(
-            $application->people->map(PrivacyPolicyRecipientData::fromPerson(...))
+            PartTree::make($application)->people()->map(PrivacyPolicyRecipientData::fromPerson(...))
         );
     }
 }
