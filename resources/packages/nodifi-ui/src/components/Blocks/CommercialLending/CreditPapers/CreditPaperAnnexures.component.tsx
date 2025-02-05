@@ -169,9 +169,9 @@ export const CreditPaperAnnexures = () => {
 
       <Stack spacing={1}>
         <FormControlLabel
-            label={<Typography variant={'h6'}>Formulas Page</Typography>}
-            control={<CheckboxField control={control} name={'annexures.includeFormulas'}/>}
-            sx={{ width: 'fit-content' }}
+          label={<Typography variant={'h6'}>Formulas Page</Typography>}
+          control={<CheckboxField control={control} name={'annexures.includeFormulas'} />}
+          sx={{ width: 'fit-content' }}
         />
       </Stack>
     </Stack>

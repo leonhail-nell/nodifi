@@ -6,7 +6,7 @@ import {
   PageTitleWithIcon,
   ReferralHubsMarketplaceList,
 } from '@/components';
-import { AssetFinanceExchangeLogo} from '@/constants';
+import { AssetFinanceExchangeLogo } from '@/constants';
 import { useCurrentUser } from '@/hooks';
 import { EnumsCrm } from '@/types/enums';
 import HubOutlined from '@mui/icons-material/HubOutlined';

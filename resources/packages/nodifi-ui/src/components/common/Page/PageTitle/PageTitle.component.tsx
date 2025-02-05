@@ -21,20 +21,20 @@ export interface PageTitleProps {
   subtitle?: string | ReactNode;
   subtitleProps?: Pick<TypographyProps, 'textTransform'>;
   actions?:
-  | ReactElement
-  | {
-    label: string;
-    icon?: typeof SvgIcon;
-    endIcon?: typeof SvgIcon;
-    variant?: ButtonProps['variant'];
-    onClick?: (e: MouseEvent<HTMLElement>) => void;
-    component?: ButtonProps['component'];
-    disabled?: ButtonProps['disabled'];
-    href?: string;
-    download?: string;
-    loading?: ButtonProps['loading'];
-    tooltip?: string | null;
-  }[];
+    | ReactElement
+    | {
+        label: string;
+        icon?: typeof SvgIcon;
+        endIcon?: typeof SvgIcon;
+        variant?: ButtonProps['variant'];
+        onClick?: (e: MouseEvent<HTMLElement>) => void;
+        component?: ButtonProps['component'];
+        disabled?: ButtonProps['disabled'];
+        href?: string;
+        download?: string;
+        loading?: ButtonProps['loading'];
+        tooltip?: string | null;
+      }[];
   subaction?: ReactNode;
   iconButton?: {
     icon: typeof SvgIcon;

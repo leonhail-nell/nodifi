@@ -61,12 +61,12 @@ export const useBusinessActivityStatementForm = () => {
     },
     ...(isSuccess && data
       ? {
-        values: {
-          type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
-          parties: data?.parties || [],
-          input: data?.input,
-        },
-      }
+          values: {
+            type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
+            parties: data?.parties || [],
+            input: data?.input,
+          },
+        }
       : {}),
     mode: 'onChange',
   });

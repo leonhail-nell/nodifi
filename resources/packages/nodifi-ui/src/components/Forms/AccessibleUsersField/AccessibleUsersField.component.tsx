@@ -2,10 +2,12 @@ import { useAccessibleUsers, useDebounce } from '@/hooks';
 import { Autocomplete, AutocompleteProps, TextField } from '@mui/material';
 import { useState } from 'react';
 
-export const AccessibleUsersInput = (props: Omit<
-  AutocompleteProps<App.Data.UserListData, false, boolean | undefined, false>,
-  'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'renderInput'
->) => {
+export const AccessibleUsersInput = (
+  props: Omit<
+    AutocompleteProps<App.Data.UserListData, false, boolean | undefined, false>,
+    'loading' | 'getOptionLabel' | 'onInputChange' | 'options' | 'filterOptions' | 'renderInput'
+  >
+) => {
   const [inputValue, setInputValue] = useState('');
   const deboundedFilter = useDebounce(inputValue, 400);
 

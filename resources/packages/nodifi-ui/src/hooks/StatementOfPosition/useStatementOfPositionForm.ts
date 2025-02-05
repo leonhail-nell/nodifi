@@ -48,17 +48,17 @@ export const useStatementOfPositionForm = () => {
     },
     ...(isSuccess && data
       ? {
-        values: {
-          type: CalculatorsEnumsCalculatorType.StatementOfPosition,
-          parties: data?.parties || [],
-          input: {
-            ...data.input,
-            name: data.input.name || '',
+          values: {
+            type: CalculatorsEnumsCalculatorType.StatementOfPosition,
             parties: data?.parties || [],
-            description: data.input.description || '',
+            input: {
+              ...data.input,
+              name: data.input.name || '',
+              parties: data?.parties || [],
+              description: data.input.description || '',
+            },
           },
-        },
-      }
+        }
       : {}),
     mode: 'onChange',
   });

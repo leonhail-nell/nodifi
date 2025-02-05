@@ -71,7 +71,7 @@ export const ReferralHubsOwnedAgreements = () => {
           }
         />
 
-        <TableContainer sx={{ flex: 1 }} >
+        <TableContainer sx={{ flex: 1 }}>
           <Table data-testid={'agreements-table'}>
             <TableHead>
               <TableRow>

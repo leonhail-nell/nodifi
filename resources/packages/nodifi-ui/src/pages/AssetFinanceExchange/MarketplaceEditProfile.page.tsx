@@ -24,7 +24,7 @@ export const MarketplaceEditProfile = () => {
   const { addNotification } = useNotifications();
   const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
   const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateOwnedReferralHub();
-    const { data: currentUser } = useCurrentUser();
+  const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
 
   const methods = useForm<MarketplaceEditProfileSchemaType>({

@@ -35,12 +35,12 @@ export const useWeightedAverageLeaseExpiryForm = () => {
     },
     ...(isSuccess && data
       ? {
-        values: {
-          ...data,
-          type: CalculatorsEnumsCalculatorType.WeightedAverageLeaseExpiry,
-          parties: data?.parties || [],
-        },
-      }
+          values: {
+            ...data,
+            type: CalculatorsEnumsCalculatorType.WeightedAverageLeaseExpiry,
+            parties: data?.parties || [],
+          },
+        }
       : {}),
     mode: 'onChange',
   });
@@ -61,9 +61,9 @@ export const useWeightedAverageLeaseExpiryForm = () => {
 
         return calculator
           ? editWeightedAverageLeaseExpiryMutation(
-            { application, calculator, data },
-            { onSuccess: () => navigate('../../../') }
-          )
+              { application, calculator, data },
+              { onSuccess: () => navigate('../../../') }
+            )
           : createWeightedAverageLeaseExpiryMutation({ application, data }, { onSuccess: () => navigate('../../../') });
       })(),
     [

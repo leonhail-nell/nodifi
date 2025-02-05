@@ -1,14 +1,14 @@
 import { ApplicationHeaderMenu, ApplicationStatusStage, ApplicationType, PageTitle } from '@/components';
 import { BugFeedbackDialog } from '@/components/common/BugFeedbackDialog/BugFeedbackDialog.component';
 import { Modal } from '@/constants';
+import { LendersWithoutFlow } from '@/constants/lenders';
 import { useApplication, useFeatureAccess, useGetLenderFlow, useModal, useRoleTree, useSubmitToLender } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { EnumsApplicationsApplicationFormType } from '@/types/enums';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import { Alert, Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { EnumsApplicationsApplicationFormType } from "@/types/enums";
-import { LendersWithoutFlow } from "@/constants/lenders";
 
 export interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
   application?: string;
@@ -40,35 +40,41 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   }, []);
 
   const showSubmitToLenderButton = useMemo(() => {
-      return isAccessible('canSelectIntegrations')
-          && applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial
-          && !applicationData?.applicationUserContext?.isCoPilotReferredBy
-  }, [applicationData?.applicationFormType, applicationData?.applicationUserContext?.isCoPilotReferredBy, isAccessible]);
+    return (
+      isAccessible('canSelectIntegrations') &&
+      applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
+      !applicationData?.applicationUserContext?.isCoPilotReferredBy
+    );
+  }, [
+    applicationData?.applicationFormType,
+    applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    isAccessible,
+  ]);
 
   const shouldNotRedirectToLenderFlow = useMemo(() => {
-      return LendersWithoutFlow.includes(applicationData?.loan?.lender?.slug ?? '')
+    return LendersWithoutFlow.includes(applicationData?.loan?.lender?.slug ?? '');
   }, [applicationData?.loan?.lender?.slug]);
 
   const handleSubmitToLender = useCallback(async () => {
     if (shouldNotRedirectToLenderFlow) {
       submitToLender(
-          {
-            application,
+        {
+          application,
+        },
+        {
+          onSuccess: () => {
+            addNotification({
+              title: 'Details submitted to lender successfully!',
+              severity: 'success',
+            });
           },
-          {
-            onSuccess: () => {
-              addNotification({
-                title: 'Details submitted to lender successfully!',
-                severity: 'success'
-              });
-            },
-            onError: () => {
-              addNotification({
-                title: 'Failed to submit details to lender.',
-                severity: 'error',
-              });
-            },
-          }
+          onError: () => {
+            addNotification({
+              title: 'Failed to submit details to lender.',
+              severity: 'error',
+            });
+          },
+        }
       );
     } else {
       navigate(`/v2/applications/${applicationData?.guid}/submit-to-lender`);
@@ -76,20 +82,26 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   }, [shouldNotRedirectToLenderFlow, submitToLender, application, addNotification, navigate, applicationData?.guid]);
 
   const handleEditApplication = useCallback(
-  (e: MouseEvent<HTMLElement>) => {
-      if(!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
+    (e: MouseEvent<HTMLElement>) => {
+      if (!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
         return;
       }
 
       navigate(`/v2/applications/${application}/${applicationData?.applicationFormType}`);
       handleClose(e);
     },
-    [applicationData?.applicationUserContext?.isEditApplicationDisabled, applicationData?.applicationFormType, navigate, application, handleClose]
+    [
+      applicationData?.applicationUserContext?.isEditApplicationDisabled,
+      applicationData?.applicationFormType,
+      navigate,
+      application,
+      handleClose,
+    ]
   );
 
   const handleEditStatus = useCallback(
     (e: MouseEvent<HTMLElement>) => {
-      if(!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
+      if (!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
         return;
       }
 
@@ -103,14 +115,14 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     () => [
       ...(showSubmitToLenderButton
         ? [
-          {
-            label: 'Submit To Lender',
-            onClick: handleSubmitToLender,
-            disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
-            loading: isLenderFlowFetching || isSubmittingToLender,
-            tooltip: lenderFlow?.message,
-          },
-        ]
+            {
+              label: 'Submit To Lender',
+              onClick: handleSubmitToLender,
+              disabled: isLenderFlowFetching || isSubmittingToLender || !lenderFlow?.flow,
+              loading: isLenderFlowFetching || isSubmittingToLender,
+              tooltip: lenderFlow?.message,
+            },
+          ]
         : []),
       {
         label: 'Edit Application',
@@ -123,7 +135,17 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         onClick: handleOpenMenu,
       },
     ],
-    [applicationData?.applicationUserContext?.isEditApplicationDisabled, handleSubmitToLender, handleOpenMenu, handleEditApplication, showSubmitToLenderButton, isLenderFlowFetching, isSubmittingToLender, lenderFlow?.flow, lenderFlow?.message]
+    [
+      applicationData?.applicationUserContext?.isEditApplicationDisabled,
+      handleSubmitToLender,
+      handleOpenMenu,
+      handleEditApplication,
+      showSubmitToLenderButton,
+      isLenderFlowFetching,
+      isSubmittingToLender,
+      lenderFlow?.flow,
+      lenderFlow?.message,
+    ]
   );
 
   const title = useMemo(
@@ -136,24 +158,24 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       <Stack {...rest}>
         <PageTitle
           title={title}
-          subtitle={<ApplicationType applicationType={applicationData?.applicationType} isCoPilot={!!applicationData?.isCoPilot}/>}
+          subtitle={
+            <ApplicationType
+              applicationType={applicationData?.applicationType}
+              isCoPilot={!!applicationData?.isCoPilot}
+            />
+          }
           actions={applicationActionsMap}
           subaction={
-            applicationData && <ApplicationStatusStage
-              application={applicationData}
-              onClick={handleEditStatus}
-            />
+            applicationData && <ApplicationStatusStage application={applicationData} onClick={handleEditStatus} />
           }
         />
         <ApplicationHeaderMenu anchor={anchorEl} handleClose={handleClose} />
       </Stack>
-      {
-          !!applicationData?.applicationUserContext?.isEditApplicationDisabled && (
-            <Alert severity={'info'} sx={{ mt: 2 }}>
-              This application is locked and can not been edited at this time.
-            </Alert>
-          )
-        }
+      {!!applicationData?.applicationUserContext?.isEditApplicationDisabled && (
+        <Alert severity={'info'} sx={{ mt: 2 }}>
+          This application is locked and can not been edited at this time.
+        </Alert>
+      )}
 
       <BugFeedbackDialog />
     </Stack>

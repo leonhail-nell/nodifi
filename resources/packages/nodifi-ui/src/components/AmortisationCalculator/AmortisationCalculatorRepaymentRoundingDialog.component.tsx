@@ -1,8 +1,8 @@
 import { BaseDialog, BaseDialogProps, CurrencyField, FieldWrapper } from '@/components';
+import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
 import { Stack, Typography } from '@mui/material';
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import {AmortisationCalculatorType, TypeOfAmortisationCalculatorType} from "@/constants";
-import {useMemo} from "react";
 
 export interface AmortisationCalculatorRepaymentRoundingDialogProps extends BaseDialogProps {
   type: TypeOfAmortisationCalculatorType;
@@ -20,12 +20,12 @@ export const AmortisationCalculatorRepaymentRoundingDialog = ({
   ...rest
 }: AmortisationCalculatorRepaymentRoundingDialogProps) => {
   const regularRepaymentLabel = useMemo(() => {
-      switch (type) {
-        case AmortisationCalculatorType.RentalOperatingLease:
-          return 'Regular Repayment (Ex GST)';
-        default:
-          return 'Regular Repayment';
-      }
+    switch (type) {
+      case AmortisationCalculatorType.RentalOperatingLease:
+        return 'Regular Repayment (Ex GST)';
+      default:
+        return 'Regular Repayment';
+    }
   }, [type]);
 
   const { control, handleSubmit } = useForm<{ regularRepayment: string }>({

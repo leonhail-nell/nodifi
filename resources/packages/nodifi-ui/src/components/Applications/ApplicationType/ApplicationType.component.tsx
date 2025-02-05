@@ -3,7 +3,7 @@ import { Stack, Typography } from '@mui/material';
 import { t } from 'i18next';
 
 export interface ApplicationTypeProps {
-  applicationType?: TypeOfNodifiEnumValuesApplicationType | null; 
+  applicationType?: TypeOfNodifiEnumValuesApplicationType | null;
   isCoPilot?: boolean;
 }
 
@@ -27,10 +27,9 @@ export const ApplicationType = ({ applicationType, isCoPilot = false }: Applicat
         {t(`${applicationType}.type`, { ns: 'enablementApplicationType' })}
       </Typography>
       <Typography variant="h4" fontWeight={400} sx={{ color: (theme) => theme.palette.text.secondary }}>
-      {isCoPilot  
-        ? t('headerDescription', { ns: 'enablementCoPilot' }) 
-        : t(`${applicationType}.description`, { ns: 'enablementApplicationType' })
-      }
+        {isCoPilot
+          ? t('headerDescription', { ns: 'enablementCoPilot' })
+          : t(`${applicationType}.description`, { ns: 'enablementApplicationType' })}
       </Typography>
     </Stack>
   );

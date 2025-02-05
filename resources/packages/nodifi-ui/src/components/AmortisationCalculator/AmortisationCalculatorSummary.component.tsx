@@ -5,8 +5,8 @@ import { itemExists } from '@/utils';
 import CreateOutlined from '@mui/icons-material/CreateOutlined';
 import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
+import { useMemo } from 'react';
 import { Control } from 'react-hook-form';
-import {useMemo} from "react";
 
 type AmortisationCalculatorSummaryProps = {
   type: TypeOfAmortisationCalculatorType;
@@ -106,7 +106,11 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease, AmortisationCalculatorType.InsurancePremiumFunding],
+              [
+                AmortisationCalculatorType.ChattelMortgageSSA,
+                AmortisationCalculatorType.RentalOperatingLease,
+                AmortisationCalculatorType.InsurancePremiumFunding,
+              ],
               type
             ) && (
               <Grid size={{ xs: 4 }}>
@@ -115,7 +119,11 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease, AmortisationCalculatorType.InsurancePremiumFunding],
+              [
+                AmortisationCalculatorType.ChattelMortgageSSA,
+                AmortisationCalculatorType.RentalOperatingLease,
+                AmortisationCalculatorType.InsurancePremiumFunding,
+              ],
               type
             ) && (
               <Grid size={{ xs: 4 }}>
@@ -168,7 +176,11 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [AmortisationCalculatorType.ChattelMortgageSSA, AmortisationCalculatorType.RentalOperatingLease, AmortisationCalculatorType.InsurancePremiumFunding],
+              [
+                AmortisationCalculatorType.ChattelMortgageSSA,
+                AmortisationCalculatorType.RentalOperatingLease,
+                AmortisationCalculatorType.InsurancePremiumFunding,
+              ],
               type
             ) && (
               <Grid size={{ xs: 4 }}>

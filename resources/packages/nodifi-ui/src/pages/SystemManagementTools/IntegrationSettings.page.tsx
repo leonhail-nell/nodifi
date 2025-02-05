@@ -12,7 +12,11 @@ export const IntegrationSettingsPage = () => {
       <PageHeader>
         <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} />
         <PageTitle
-          title={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM ? 'Lender Integration Settings' : 'Integration Settings'}
+          title={
+            currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM
+              ? 'Lender Integration Settings'
+              : 'Integration Settings'
+          }
         />
       </PageHeader>
       <PageContent>

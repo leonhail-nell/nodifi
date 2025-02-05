@@ -21,7 +21,13 @@ export const LoanDetails = () => {
   return (
     <Stack paddingY={2} spacing={2}>
       <Stack spacing={2} direction={'row'}>
-        <Button variant={'light'} color={'info'} startIcon={<Edit />} onClick={open} disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}>
+        <Button
+          variant={'light'}
+          color={'info'}
+          startIcon={<Edit />}
+          onClick={open}
+          disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
+        >
           Loan Details
         </Button>
 

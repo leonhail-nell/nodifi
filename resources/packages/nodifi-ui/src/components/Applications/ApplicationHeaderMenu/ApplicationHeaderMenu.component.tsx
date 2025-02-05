@@ -59,7 +59,9 @@ export const ApplicationHeaderMenu = ({
     (e: MouseEvent<HTMLElement>) => {
       openSubmitCoPilotDialog();
       handleClose(e);
-  }, [handleClose, openSubmitCoPilotDialog]);
+    },
+    [handleClose, openSubmitCoPilotDialog]
+  );
 
   const handleNewPrintApplication = useCallback(
     async (e: MouseEvent<HTMLElement>) => {
@@ -219,14 +221,20 @@ export const ApplicationHeaderMenu = ({
         onClick: handleChangeApplicationType,
         icon: <SwapHoriz />,
         disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
-      }, 
-      ...(!!applicationData?.applicationUserContext?.isCoPilotReferredBy || !!currentUser?.user?.defaultGroup?.canSubmitCoPilot ? [{
-        label: 'Submit CoPilot Application',
-        onClick: handleSubmitCoPilotApplication,
-        icon: <DescriptionOutlined />,
-        disabled: !applicationData?.loan?.financeForBusiness || applicationData?.applicationUserContext?.isEditApplicationDisabled,
-      }]
-      : []),
+      },
+      ...(!!applicationData?.applicationUserContext?.isCoPilotReferredBy ||
+      !!currentUser?.user?.defaultGroup?.canSubmitCoPilot
+        ? [
+            {
+              label: 'Submit CoPilot Application',
+              onClick: handleSubmitCoPilotApplication,
+              icon: <DescriptionOutlined />,
+              disabled:
+                !applicationData?.loan?.financeForBusiness ||
+                applicationData?.applicationUserContext?.isEditApplicationDisabled,
+            },
+          ]
+        : []),
       {
         label: 'Bugs and Feedback',
         onClick: handleOpenBugFeedbackDialog,
@@ -241,7 +249,7 @@ export const ApplicationHeaderMenu = ({
   }, [
     applicationData?.complianceDocumentType,
     applicationData?.crm,
-    applicationData?.isCommercial,    
+    applicationData?.isCommercial,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
     applicationData?.applicationUserContext?.isEditApplicationDisabled,
     applicationData?.loan?.financeForBusiness,
@@ -256,7 +264,7 @@ export const ApplicationHeaderMenu = ({
     handleSendPrivacyAndCreditGuide,
     handleSubmitCoPilotApplication,
     isAccessible,
-    isCommercial, 
+    isCommercial,
     isGeneratingPdf,
     isPrintingIndividualPdf,
   ]);

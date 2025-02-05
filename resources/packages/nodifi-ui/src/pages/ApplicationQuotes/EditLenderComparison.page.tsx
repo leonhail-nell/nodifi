@@ -288,13 +288,12 @@ export const EditLenderComparison = () => {
 
   const handleClickRowResult = useCallback(
     (row: QuoteResultsTableData) => {
-      if(!!application?.applicationUserContext?.isEditApplicationDisabled) {
+      if (!!application?.applicationUserContext?.isEditApplicationDisabled) {
         addNotification({
           severity: 'warning',
           description: 'Unable to set the lender while application disabled.',
         });
         return;
-
       }
 
       if (!isLender(row.lender)) {
@@ -316,7 +315,13 @@ export const EditLenderComparison = () => {
 
       openPreferencesModal();
     },
-    [addNotification, application?.applicationUserContext?.isEditApplicationDisabled, application?.isCommercial, openPreferencesModal, openUpdateLoanDetailsDrawer]
+    [
+      addNotification,
+      application?.applicationUserContext?.isEditApplicationDisabled,
+      application?.isCommercial,
+      openPreferencesModal,
+      openUpdateLoanDetailsDrawer,
+    ]
   );
 
   if (!isSuccess || !isApplicationQuoteSuccess) {

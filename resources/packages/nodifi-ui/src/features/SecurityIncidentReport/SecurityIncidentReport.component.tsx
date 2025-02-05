@@ -10,7 +10,11 @@ export const SecurityIncidentReport = () => {
   return (
     <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM} />
+        <NavigationBack
+          label={'Back'}
+          buttonProps={{ onClick: () => navigate(-1) }}
+          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+        />
       </PageHeader>
       <PageContent alignItems={'center'}>
         <iframe

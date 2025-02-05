@@ -122,15 +122,15 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
     },
     ...(isSuccess && data
       ? {
-        values: {
-          type: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
-          parties: data?.parties || [],
-          input: {
-            ...data?.input,
-            selectedBusiness: data?.parties.at(0) || undefined,
+          values: {
+            type: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
+            parties: data?.parties || [],
+            input: {
+              ...data?.input,
+              selectedBusiness: data?.parties.at(0) || undefined,
+            },
           },
-        },
-      }
+        }
       : {}),
     mode: 'onChange',
   });
@@ -151,13 +151,13 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
 
         return calculator
           ? editPropertyDevelopmentFundingWorksheetMutation(
-            { application, calculator, data },
-            { onSuccess: () => navigate('../../../') }
-          )
+              { application, calculator, data },
+              { onSuccess: () => navigate('../../../') }
+            )
           : createPropertyDevelopmentFundingWorksheetMutation(
-            { application, data },
-            { onSuccess: () => navigate('../../../') }
-          );
+              { application, data },
+              { onSuccess: () => navigate('../../../') }
+            );
       })(),
     [
       application,

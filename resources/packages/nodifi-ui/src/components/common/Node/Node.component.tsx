@@ -197,7 +197,14 @@ export const NodeCardFooter = ({ children }: { children: string }) => {
       paddingY={0.5}
       paddingX={0.5}
     >
-      <Typography fontSize={10.5} fontWeight={700} noWrap width={'100%'} textAlign={'center'} sx={(theme) => ({ color: theme.palette.primary.contrastText })}>
+      <Typography
+        fontSize={10.5}
+        fontWeight={700}
+        noWrap
+        width={'100%'}
+        textAlign={'center'}
+        sx={(theme) => ({ color: theme.palette.primary.contrastText })}
+      >
         {children}
       </Typography>
     </Stack>

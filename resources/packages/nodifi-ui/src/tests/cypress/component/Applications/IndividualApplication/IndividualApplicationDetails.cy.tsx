@@ -5,7 +5,7 @@ import {
   NodifiEnumValuesLoanType,
 } from '@/types/enums';
 import { application, applicationType } from '@cy/fixtures';
-import { http, HttpResponse } from 'msw';
+import { HttpResponse, http } from 'msw';
 
 describe('Individual application details', () => {
   beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`));

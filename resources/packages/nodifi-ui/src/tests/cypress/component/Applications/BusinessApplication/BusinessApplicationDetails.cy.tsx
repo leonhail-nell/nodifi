@@ -1,4 +1,10 @@
-import { EnablementEnumsCoPilotStatus, NodifiEnumApplicantType, NodifiEnumValuesApplicationStatus, NodifiEnumValuesApplicationType, NodifiEnumValuesLoanType } from '@/types/enums';
+import {
+  EnablementEnumsCoPilotStatus,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationStatus,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { application, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
@@ -85,12 +91,9 @@ describe('Business application details', () => {
     cy.contains('h6', NodifiEnumValuesApplicationStatus.Draft).should('exist');
     cy.contains('button', 'Submit To Lender').should('not.exist');
 
-    cy.clickButton('More')
-      .letItCook();
+    cy.clickButton('More').letItCook();
 
-    cy.contains('Submit CoPilot Application')
-      .should('exist')
-      .click();
+    cy.contains('Submit CoPilot Application').should('exist').click();
 
     cy.contains('h6', 'Submit Co-Pilot').should('exist');
     cy.clickButton('Submit Co-Pilot');
@@ -150,12 +153,9 @@ describe('Business application details', () => {
 
     cy.contains('This application is locked and can not been edited at this time.').should('exist');
 
-    cy.clickButton('More')
-      .letItCook();
+    cy.clickButton('More').letItCook();
 
-    cy.contains('Bugs and Feedback')
-      .should('exist')
-      .click();
+    cy.contains('Bugs and Feedback').should('exist').click();
 
     cy.contains('h6', 'Bugs and Feedback').should('exist');
     cy.clickButton('Cancel');
@@ -178,7 +178,7 @@ describe('Business application details', () => {
 
     cy.contains('Loan Calculator').should('exist').click();
     cy.contains('button', 'Set Primary Preference').should('be.disabled');
-  });    
+  });
 
   it('show the locked business application for a submitted co-pilot when the viewing user is the owner', () => {
     cy.worker([
@@ -263,5 +263,5 @@ describe('Business application details', () => {
 
     cy.contains('Loan Calculator').should('exist').click();
     cy.contains('button', 'Set Primary Preference').should('exist');
-  });    
+  });
 });

@@ -169,7 +169,7 @@ export const applicationRoutes = (): RouteObject[] => [
       {
         path: 'submit-to-lender',
         element: <SubmitToLender />,
-      }
+      },
     ],
   },
   {

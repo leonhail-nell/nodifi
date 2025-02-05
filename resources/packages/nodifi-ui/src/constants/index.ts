@@ -1,3 +1,4 @@
+export * from './YTDPayCalculator';
 export * from './abn';
 export * from './accountSettings';
 export * from './amortisation';
@@ -35,4 +36,3 @@ export * from './staff';
 export * from './statementOfPosition';
 export * from './textEditorField';
 export * from './tools';
-export * from './YTDPayCalculator';

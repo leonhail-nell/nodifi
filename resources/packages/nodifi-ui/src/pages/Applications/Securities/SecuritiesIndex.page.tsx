@@ -24,8 +24,11 @@ import {
 import { MouseEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-const SecuritiesRow = (props: { row: App.Enablement.Data.Responses.SecurityIndexData, navigationDisabled: boolean }) => {
-  const navigate = useNavigate();  
+const SecuritiesRow = (props: {
+  row: App.Enablement.Data.Responses.SecurityIndexData;
+  navigationDisabled: boolean;
+}) => {
+  const navigate = useNavigate();
   const { row, navigationDisabled } = props;
   const [open, setOpen] = useState(false);
 
@@ -35,7 +38,7 @@ const SecuritiesRow = (props: { row: App.Enablement.Data.Responses.SecurityIndex
   };
 
   const handleTableRowClick = () => {
-    if(navigationDisabled) {
+    if (navigationDisabled) {
       return;
     }
 
@@ -85,7 +88,13 @@ export const SecuritiesIndex = () => {
     <PageContainer sx={{ my: 2 }}>
       <PageContent>
         <Box display="flex" justifyContent="end" bgcolor={(theme) => theme.palette.grey[50]} padding={2} mb={2}>
-          <Button variant="contained" color="primary" startIcon={<Add />} onClick={() => navigate('create')} disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}>
+          <Button
+            variant="contained"
+            color="primary"
+            startIcon={<Add />}
+            onClick={() => navigate('create')}
+            disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
+          >
             Security
           </Button>
         </Box>
@@ -124,7 +133,13 @@ export const SecuritiesIndex = () => {
 
               {isSecuritiesSuccess &&
                 securities?.length > 0 &&
-                securities?.map((security) => <SecuritiesRow key={security.id} row={security}  navigationDisabled={!!applicationData?.applicationUserContext?.isEditApplicationDisabled} />)}
+                securities?.map((security) => (
+                  <SecuritiesRow
+                    key={security.id}
+                    row={security}
+                    navigationDisabled={!!applicationData?.applicationUserContext?.isEditApplicationDisabled}
+                  />
+                ))}
             </TableBody>
           </Table>
         </TableContainer>
