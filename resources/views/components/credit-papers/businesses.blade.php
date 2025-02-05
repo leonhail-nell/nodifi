@@ -67,7 +67,7 @@
                     <div class="col-12 mb-3">
                         <dt>Business Notes</dt>
                         <dd>
-                            {!! $business->notes !!}
+                            {{ Str::of($business->notes)->toHtmlString() }}
                         </dd>
                     </div>
                 @endif

@@ -1,4 +1,4 @@
-import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField } from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField, TextEditorField } from '@/components';
 import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
 import { CommercialEntitySchemaType } from '@/schemas';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
@@ -233,7 +233,23 @@ export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntit
         error={!!errors.businessNotes}
         errorMessage={errors.businessNotes?.message}
         renderField={(error) => (
-          <TextField multiline id={'businessNotes'} {...register('businessNotes')} error={error} rows={4} />
+          <Controller
+            control={control}
+            name={'businessNotes'}
+            render={({ field: { onChange, onBlur, ref, ...field } }) => (
+              <TextEditorField
+                {...field}
+                ref={ref}
+                error={error}
+                editable={true}
+                onChange={onChange}
+                onBlur={onBlur}
+                sx={(theme) => ({
+                  minHeight: theme.spacing(25),
+                })}
+              />
+            )}
+          />
         )}
       />
     </LayoutGrid>
