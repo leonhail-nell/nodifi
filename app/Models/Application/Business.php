@@ -57,6 +57,7 @@ use Illuminate\Support\Str;
     LodataString(name: 'registered_business_name', source: 'registered_business_name'),
     LodataString(name: 'abn_number', source: 'abn_number'),
     LodataString(name: 'acn_number', source: 'acn_number'),
+    LodataString(name: 'notes', source: 'notes'),
     LodataString(name: 'business_phone_number', source: 'business_phone_number'),
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
