@@ -14,12 +14,16 @@ class ApplicationUserContext extends Data
 {
     public function __construct(
         public bool $isCoPilotReferredBy,
+        public bool $isEditApplicationDisabled,
     ) {}
 
     public static function fromApplicationAndUser(Application $application, User $user): self
     {
+        $isCoPilotReferredBy = $application->isCoPilotReferredBy($user);
+
         return new self(
-            isCoPilotReferredBy: $application->isCoPilotReferredBy($user),
+            isCoPilotReferredBy: $isCoPilotReferredBy,
+            isEditApplicationDisabled: $application->isLocked() && $isCoPilotReferredBy,
         );
     }
 }

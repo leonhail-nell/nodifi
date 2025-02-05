@@ -1461,11 +1461,6 @@ parameters:
 			path: app/ApplicationForms/Incomes/Data/Responses/IncomeData.php
 
 		-
-			message: "#^Cannot call method can\\(\\) on App\\\\User\\|null\\.$#"
-			count: 2
-			path: app/ApplicationForms/Middleware/AuthorizeApplicationForms.php
-
-		-
 			message: "#^Parameter \\#2 \\$application of method App\\\\ApplicationForms\\\\Middleware\\\\AuthorizeApplicationForms\\:\\:isAuthorised\\(\\) expects App\\\\Models\\\\Application\\\\Application, object\\|string given\\.$#"
 			count: 1
 			path: app/ApplicationForms/Middleware/AuthorizeApplicationForms.php

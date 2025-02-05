@@ -7,6 +7,8 @@ namespace App\Enablement\Actions;
 use App\Enums\ReferralType;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Services\AssisterSubmitService;
 use App\Nodifi\Services\InitDataService;
@@ -26,6 +28,16 @@ final readonly class SubmitCoPilot
         );
 
         $this->updateReferralDetails($application, $referrer);
+
+        if ($application->assisterSubmissions()->where('active', true)->exists()) {
+            $application->update([
+                'status' => ApplicationStatus::review(),
+                'stage' => ApplicationStage::applicationReview(),
+                'locked' => true,
+            ]);
+
+            return $application->refresh();
+        }
 
         InitDataService::$routeName = 'init-data';
         (new InitDataService([

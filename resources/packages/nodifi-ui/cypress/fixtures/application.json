@@ -12,13 +12,16 @@
     "applicantType": "people",
     "applicationFormType": "individual",
     "isCommercial": false,
+    "isCoPilot": true,
     "target": null,
     "referralType": "Co-Pilot",
     "referralNumber": "",
     "activeLender": "",
+    "locked": false,
     "edited": false,
     "status": "Draft",
     "stage": "Active",
+    "coPilotStatus": null,
     "complianceDocumentType": "CPDD",
     "createdAt": "2024-11-01",
     "updatedAt": "2024-11-01",
@@ -53,7 +56,8 @@
     "notes": "",
     "actualEarlyPayoutDate": null,
     "applicationUserContext": {
-      "isCoPilotReferredBy": false
+      "isCoPilotReferredBy": false,
+      "isEditApplicationDisabled": false
     },
     "loan": {
       "id": "242858332650815488",

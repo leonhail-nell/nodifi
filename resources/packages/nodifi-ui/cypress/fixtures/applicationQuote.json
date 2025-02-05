@@ -1,0 +1,37 @@
+{
+    "get": {
+        "loanCalculator": {
+            "id": "242858332625649664",
+            "lenderComparison": null,
+            "loanCalculator": {
+                "id": "242858332625649664"
+            }
+        },
+        "lenderComparison" : {
+            "id": "242858332625649664",
+            "lenderComparison": {
+                "id": "242858332625649664",
+                "preferencesAndPriorities": {
+                    "preferences": {
+                        "additionalPayments": null,
+                        "lenderReason": "",
+                        "personalLoanReason": null,
+                        "preferredBalloon": null,
+                        "preferredTerm": null,
+                        "preferredFrequency": null,
+                        "preferredPayment": null,
+                        "preferredLoanAmount": null,
+                        "preferredSettlement": null,
+                        "preferredLender": ""
+                    },
+                    "priorities": {
+                        "customerPriorities": [],
+                        "otherCustomerPriorities": ""
+                    }
+                },
+                "showPreferencesAndPriorities": false
+            },
+            "loanCalculator": null
+        }        
+    }
+}

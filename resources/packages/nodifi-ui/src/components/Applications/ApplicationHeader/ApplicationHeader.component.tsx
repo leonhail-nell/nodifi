@@ -4,7 +4,7 @@ import { Modal } from '@/constants';
 import { useApplication, useFeatureAccess, useGetLenderFlow, useModal, useRoleTree, useSubmitToLender } from '@/hooks';
 import { useNotifications } from '@/providers';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
-import { Stack } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { EnumsApplicationsApplicationFormType } from "@/types/enums";
@@ -76,19 +76,27 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   }, [shouldNotRedirectToLenderFlow, submitToLender, application, addNotification, navigate, applicationData?.guid]);
 
   const handleEditApplication = useCallback(
-    (e: MouseEvent<HTMLElement>) => {
+  (e: MouseEvent<HTMLElement>) => {
+      if(!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
+        return;
+      }
+
       navigate(`/v2/applications/${application}/${applicationData?.applicationFormType}`);
       handleClose(e);
     },
-    [navigate, application, applicationData?.applicationFormType, handleClose]
+    [applicationData?.applicationUserContext?.isEditApplicationDisabled, applicationData?.applicationFormType, navigate, application, handleClose]
   );
 
   const handleEditStatus = useCallback(
     (e: MouseEvent<HTMLElement>) => {
+      if(!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
+        return;
+      }
+
       openChangeApplicationStatus();
       handleClose(e);
     },
-    [handleClose, openChangeApplicationStatus]
+    [applicationData?.applicationUserContext?.isEditApplicationDisabled, handleClose, openChangeApplicationStatus]
   );
 
   const applicationActionsMap = useMemo(
@@ -106,6 +114,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         : []),
       {
         label: 'Edit Application',
+        disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
         onClick: handleEditApplication,
       },
       {
@@ -114,7 +123,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         onClick: handleOpenMenu,
       },
     ],
-    [showSubmitToLenderButton, handleSubmitToLender, isLenderFlowFetching, isSubmittingToLender, lenderFlow?.flow, lenderFlow?.message, handleEditApplication, handleOpenMenu]
+    [applicationData?.applicationUserContext?.isEditApplicationDisabled, handleSubmitToLender, handleOpenMenu, handleEditApplication, showSubmitToLenderButton, isLenderFlowFetching, isSubmittingToLender, lenderFlow?.flow, lenderFlow?.message]
   );
 
   const title = useMemo(
@@ -127,18 +136,24 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       <Stack {...rest}>
         <PageTitle
           title={title}
-          subtitle={<ApplicationType applicationType={applicationData?.applicationType} isCoPilot={!!applicationData?.applicationUserContext?.isCoPilotReferredBy}/>}
+          subtitle={<ApplicationType applicationType={applicationData?.applicationType} isCoPilot={!!applicationData?.isCoPilot}/>}
           actions={applicationActionsMap}
           subaction={
-            <ApplicationStatusStage
-              status={applicationData?.status}
-              stage={applicationData?.stage}
+            applicationData && <ApplicationStatusStage
+              application={applicationData}
               onClick={handleEditStatus}
             />
           }
         />
         <ApplicationHeaderMenu anchor={anchorEl} handleClose={handleClose} />
       </Stack>
+      {
+          !!applicationData?.applicationUserContext?.isEditApplicationDisabled && (
+            <Alert severity={'info'} sx={{ mt: 2 }}>
+              This application is locked and can not been edited at this time.
+            </Alert>
+          )
+        }
 
       <BugFeedbackDialog />
     </Stack>

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\ReferralType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
@@ -58,11 +59,13 @@ it('returns correct co-pilot referral flag when actor is not the referrer', func
             'applicationType' => (string) ApplicationType::commercialCompany(),
             'applicantType' => (string) ApplicantType::business(),
             'isCommercial' => true,
+            'isCoPilot' => true,
             'referralType' => ReferralType::CoPilot->value,
             'status' => (string) ApplicationStatus::draft(),
             'stage' => (string) ApplicationStage::active(),
             'applicationUserContext' => [
                 'isCoPilotReferredBy' => false,
+                'isEditApplicationDisabled' => false,
             ],
         ]);
 });
@@ -86,11 +89,45 @@ it('returns correct co-pilot referral flag when actor is the referrer for the ap
             'applicationType' => (string) ApplicationType::commercialCompany(),
             'applicantType' => (string) ApplicantType::business(),
             'isCommercial' => true,
+            'locked' => false,
             'referralType' => ReferralType::CoPilot->value,
             'status' => (string) ApplicationStatus::draft(),
             'stage' => (string) ApplicationStage::active(),
+            'coPilotStatus' => CoPilotStatus::NotSubmitted->value,
             'applicationUserContext' => [
                 'isCoPilotReferredBy' => true,
+                'isEditApplicationDisabled' => false,
+            ],
+        ]);
+});
+
+it('returns correct flags set when actor is the referrer for a locked application', function () {
+    $application = Application::factory()->coPilotApplication()->review()->create([
+        'owner_user_id' => $this->resolveActor('user'),
+        'locked' => true,
+    ]);
+    $actor = $application->referredBy;
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'ownerUsername' => 'testing.user',
+            'ownerName' => 'testing.user',
+            'type' => (string) AppLoanType::commercialAsset(),
+            'applicationType' => (string) ApplicationType::commercialCompany(),
+            'applicantType' => (string) ApplicantType::business(),
+            'isCommercial' => true,
+            'locked' => true,
+            'referralType' => ReferralType::CoPilot->value,
+            'status' => ApplicationStatus::review()->value,
+            'coPilotStatus' => CoPilotStatus::Submitted->value,
+            'applicationUserContext' => [
+                'isCoPilotReferredBy' => true,
+                'isEditApplicationDisabled' => true,
             ],
         ]);
 });

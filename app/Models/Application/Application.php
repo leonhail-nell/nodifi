@@ -1381,6 +1381,11 @@ class Application extends Model
             || $user->groups->contains('id', $referrer->default_group_id));
     }
 
+    public function isLocked(): bool
+    {
+        return (bool) $this->locked;
+    }
+
     public function hasTickFlick(): bool
     {
         return $this->leads()->where(
@@ -1475,6 +1480,15 @@ class Application extends Model
                 };
             }
         );
+    }
+
+    public function toggleLocked(): self
+    {
+        $this->update([
+            'locked' => ! $this->isLocked(),
+        ]);
+
+        return $this;
     }
 
     protected function associatedReferralHubAgreement(): Attribute

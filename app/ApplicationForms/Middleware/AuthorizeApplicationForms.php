@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Middleware;
 
 use App\Models\Application\Application;
+use App\User;
 use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
@@ -12,14 +13,15 @@ use RuntimeException;
 
 class AuthorizeApplicationForms
 {
+    const LOCKED_ROUTES_WHITELIST = [
+        'api.v2.applications.enablement.quotes.store',
+        'api.v2.applications.enablement.quotes.destroy',
+        'api.v2.applications.enablement.invite-applicant',
+        'api.v2.calculators.structured-payments.calculator.create-or-update',
+    ];
+
     public function __invoke(Request $request, Closure $next)
     {
-        if ($request->routeIs('api.v2.applications.store', 'api.v2.applications.index')) {
-            // Creating an application and viewing all applications is an
-            // exception to the standard application authorization.
-            return $next($request);
-        }
-
         throw_if(
             empty($application = $request->route('application')),
             new RuntimeException('No application in context!')
@@ -33,11 +35,20 @@ class AuthorizeApplicationForms
         return $next($request);
     }
 
-    public function isAuthorised(Request $request, Application $application): bool
+    private function isAuthorised(Request $request, Application $application): bool
     {
-        return match ($request->method()) {
-            Request::METHOD_GET => $request->user()->can('view', $application),
+        return match (true) {
+            is_null($request->user()) => false,
+            $request->getMethod() === Request::METHOD_GET => $request->user()->can('view', $application),
+            $this->isLockedRoute($request, $application, $request->user()) => false,
             default => $request->user()->can('update', $application)
         };
+    }
+
+    private function isLockedRoute(Request $request, Application $application, User $user): bool
+    {
+        return $application->isLocked()
+            && $application->isReferredBy($user)
+            && ! $request->routeIs(self::LOCKED_ROUTES_WHITELIST);
     }
 }

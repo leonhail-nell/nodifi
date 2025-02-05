@@ -6,7 +6,7 @@ import {
   SecurityTableRowCollapse,
   TableRowCollapse,
 } from '@/components';
-import { useGetSecurities } from '@/hooks';
+import { useApplication, useGetSecurities } from '@/hooks';
 import Add from '@mui/icons-material/Add';
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
 import {
@@ -24,9 +24,9 @@ import {
 import { MouseEvent, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-const SecuritiesRow = (props: { row: App.Enablement.Data.Responses.SecurityIndexData }) => {
-  const navigate = useNavigate();
-  const { row } = props;
+const SecuritiesRow = (props: { row: App.Enablement.Data.Responses.SecurityIndexData, navigationDisabled: boolean }) => {
+  const navigate = useNavigate();  
+  const { row, navigationDisabled } = props;
   const [open, setOpen] = useState(false);
 
   const handleClickOpen = (e: MouseEvent) => {
@@ -34,9 +34,17 @@ const SecuritiesRow = (props: { row: App.Enablement.Data.Responses.SecurityIndex
     setOpen(!open);
   };
 
+  const handleTableRowClick = () => {
+    if(navigationDisabled) {
+      return;
+    }
+
+    navigate(`${row.id}`);
+  };
+
   return (
     <>
-      <TableRow id={`security-${row.id}`} onClick={() => navigate(`${row.id}`)}>
+      <TableRow id={`security-${row.id}`} onClick={handleTableRowClick}>
         <TableCell scope="row">
           <Typography variant="body1">{row.displayName}</Typography>
         </TableCell>
@@ -69,6 +77,7 @@ export const SecuritiesIndex = () => {
     isSuccess: isSecuritiesSuccess,
     isError: isSecuritiesError,
   } = useGetSecurities(application);
+  const { data: applicationData } = useApplication(application);
 
   const navigate = useNavigate();
 
@@ -76,7 +85,7 @@ export const SecuritiesIndex = () => {
     <PageContainer sx={{ my: 2 }}>
       <PageContent>
         <Box display="flex" justifyContent="end" bgcolor={(theme) => theme.palette.grey[50]} padding={2} mb={2}>
-          <Button variant="contained" color="primary" startIcon={<Add />} onClick={() => navigate('create')}>
+          <Button variant="contained" color="primary" startIcon={<Add />} onClick={() => navigate('create')} disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}>
             Security
           </Button>
         </Box>
@@ -115,7 +124,7 @@ export const SecuritiesIndex = () => {
 
               {isSecuritiesSuccess &&
                 securities?.length > 0 &&
-                securities?.map((security) => <SecuritiesRow key={security.id} row={security} />)}
+                securities?.map((security) => <SecuritiesRow key={security.id} row={security}  navigationDisabled={!!applicationData?.applicationUserContext?.isEditApplicationDisabled} />)}
             </TableBody>
           </Table>
         </TableContainer>

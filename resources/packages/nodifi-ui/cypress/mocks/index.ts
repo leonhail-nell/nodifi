@@ -16,6 +16,7 @@ import { useCommercialLenders } from './useCommercialLenders.mock';
 import { useCopyableAddressHistories } from './useCopyableAddressHistories.mock';
 import { useCopyableAddresses } from './useCopyableAddresses.mock';
 import { useCreateApplication } from './useCreateApplication.mock';
+import { useCreateApplicationQuote } from './useCreateApplicationQuote.mock';
 import { useCreditPapers } from './useCreditPapers.mock';
 import { useCurrentUser } from './useCurrentUser.mock';
 import { useCustomer } from './useCustomer.mock';
@@ -23,6 +24,8 @@ import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBroke
 import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.mock';
 import { useEnquiry } from './useEnquiry.mock';
 import { useEquifax } from './useEquifax.mock';
+import { useGetAmortisationCalculator } from './useGetAmortisationCalculator.mock';
+import { useGetApplicationQuote } from './useGetApplicationQuote.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
 import { useGetFinancialAnalysis } from './useGetFinancialAnalysis.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
@@ -59,6 +62,7 @@ import { useStructure } from './useStructure.mock';
 import { useSubmitCoPilotApplication } from './useSubmitCoPilotApplication.mock';
 import { useSuggestedTarget } from './useSuggestedTarget.mock';
 import { useTerminateAgreement } from './useTerminateAgreement.mock';
+import { useToggleApplicationLocked } from './useToggleApplicationLocked.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUpdateFinancialAnalysis } from './useUpdateFinancialAnalysis.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
@@ -130,4 +134,8 @@ export const handlers = [
   ...useGetOwnedReferralHubAgreement,
   ...useTerminateAgreement,
   ...useSubmitCoPilotApplication,
+  ...useCreateApplicationQuote,
+  ...useGetAmortisationCalculator,
+  ...useGetApplicationQuote,
+  ...useToggleApplicationLocked,
 ];

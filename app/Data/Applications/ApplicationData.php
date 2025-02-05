@@ -6,6 +6,7 @@ namespace App\Data\Applications;
 
 use App\Data\Data;
 use App\Enablement\Enums\ComplianceDocumentType;
+use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Crm;
 use App\Models\Application\Application;
@@ -37,13 +38,16 @@ class ApplicationData extends Data
         public ?ApplicationType $applicationType,
         public ?ApplicantType $applicantType,
         public bool $isCommercial,
+        public bool $isCoPilot,
         public ?ApplicationTarget $target,
         public string $referralType,
         public string $referralNumber,
         public string $activeLender,
         public bool $edited,
+        public bool $locked,
         public ApplicationStatus $status,
         public ApplicationStage $stage,
+        public ?CoPilotStatus $coPilotStatus,
         public ?ComplianceDocumentType $complianceDocumentType,
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
@@ -83,13 +87,16 @@ class ApplicationData extends Data
             $application->type,
             $application->applicant_type,
             $application->isCommercial(),
+            $application->isCoPilot(),
             $application->target,
             $application->getSalesforceReferralTypeAttribute(),
             $application->getActiveAssisterSubmission()?->external_reference ?: '',
             $application->getActiveLenderSubmission()?->lender?->slug ?: '',
             (bool) ($application->edited),
+            $application->isLocked(),
             $application->status ?: ApplicationStatus::draft(),
             $application->stage ?: ApplicationStage::active(),
+            CoPilotStatus::fromApplicationStatus($application->status ?: ApplicationStatus::draft()),
             ComplianceDocumentType::fromApplication($application),
             $application->created_at,
             $application->updated_at,
@@ -130,13 +137,16 @@ class ApplicationData extends Data
             applicationType: $application->type,
             applicantType: $application->applicant_type,
             isCommercial: $application->isCommercial(),
+            isCoPilot: $application->isCoPilot(),
             target: $application->target,
             referralType: $application->getSalesforceReferralTypeAttribute(),
             referralNumber: $application->getActiveAssisterSubmission()?->external_reference ?: '',
             activeLender: $application->getActiveLenderSubmission()?->lender?->slug ?: '',
             edited: (bool) ($application->edited),
+            locked: $application->isLocked(),
             status: $application->status ?: ApplicationStatus::draft(),
             stage: $application->stage ?: ApplicationStage::active(),
+            coPilotStatus: CoPilotStatus::fromApplicationStatus($application->status ?: ApplicationStatus::draft()),
             complianceDocumentType: ComplianceDocumentType::fromApplication($application),
             createdAt: $application->created_at,
             updatedAt: $application->updated_at,

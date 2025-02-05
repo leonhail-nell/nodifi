@@ -149,6 +149,7 @@ export const ApplicationHeaderMenu = ({
               {
                 label: 'Change Application Type',
                 onClick: handleChangeApplicationType,
+                disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
                 icon: <SwapHoriz />,
               },
             ]
@@ -174,6 +175,7 @@ export const ApplicationHeaderMenu = ({
       },
       {
         label: applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q',
+        disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
         onClick: handleSendPrivacyAndCreditGuide,
         icon: <DescriptionOutlined />,
       },
@@ -182,6 +184,7 @@ export const ApplicationHeaderMenu = ({
         ? [
             {
               label: 'Generate CPD Document',
+              disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
               onClick: handleGenerateCpdd,
               icon: <DescriptionOutlined />,
             },
@@ -192,6 +195,7 @@ export const ApplicationHeaderMenu = ({
         ? [
             {
               label: 'Send BID Document',
+              disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
               onClick: handleSendBid,
               icon: <DescriptionOutlined />,
             },
@@ -201,25 +205,26 @@ export const ApplicationHeaderMenu = ({
         label: 'Print Application',
         onClick: handlePrintApplication,
         icon: isGeneratingPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />,
-        disabled: isGeneratingPdf,
+        disabled: isGeneratingPdf || applicationData?.applicationUserContext?.isEditApplicationDisabled,
       },
       {
         label: 'Print Application - New',
         onClick: handleNewPrintApplication,
         icon: isPrintingIndividualPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />,
-        disabled: isPrintingIndividualPdf,
+        disabled: isPrintingIndividualPdf || applicationData?.applicationUserContext?.isEditApplicationDisabled,
         divider: true,
       },
       {
         label: 'Change Application Type',
         onClick: handleChangeApplicationType,
         icon: <SwapHoriz />,
+        disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
       }, 
       ...(!!applicationData?.applicationUserContext?.isCoPilotReferredBy || !!currentUser?.user?.defaultGroup?.canSubmitCoPilot ? [{
         label: 'Submit CoPilot Application',
         onClick: handleSubmitCoPilotApplication,
         icon: <DescriptionOutlined />,
-        disabled: !applicationData?.loan?.financeForBusiness,
+        disabled: !applicationData?.loan?.financeForBusiness || applicationData?.applicationUserContext?.isEditApplicationDisabled,
       }]
       : []),
       {
@@ -238,6 +243,7 @@ export const ApplicationHeaderMenu = ({
     applicationData?.crm,
     applicationData?.isCommercial,    
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    applicationData?.applicationUserContext?.isEditApplicationDisabled,
     applicationData?.loan?.financeForBusiness,
     currentUser?.user?.defaultGroup?.canSubmitCoPilot,
     handleChangeApplicationType,

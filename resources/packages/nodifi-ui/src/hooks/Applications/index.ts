@@ -32,6 +32,7 @@ export * from './useSendFactFind';
 export * from './useSendPrivacyAndCreditGuide';
 export * from './useSubmitCoPilotApplication';
 export * from './useSubmitToLender';
+export * from './useToggleApplicationLocked';
 export * from './useUpdateBidDetails';
 export * from './useUpdateBidSecondaryLender';
 export * from './useUpdateCpddDetails';

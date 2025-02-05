@@ -158,274 +158,278 @@ Route::middleware([
             Route::post('/applications', CreateSalesforceApplicationController::class)->name('applications.store');
         });
 
-        Route::prefix('applications')->middleware(AuthorizeApplicationForms::class)->name('applications.')->group(function () {
+        Route::prefix('applications')->name('applications.')->group(function () {
             Route::get('/', GetApplicationsController::class)->name('index');
-            Route::get('{application:guid}', GetApplicationController::class)->name('show');
             Route::post('/', CreateApplicationController::class)->name('store');
-            Route::patch('{application:guid}/archive', ArchiveApplicationController::class)->name('archive');
-            Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
 
-            Route::prefix('{application:guid}/sms')->name('sms.')->group(function () {
-                Route::get('/', GetSmsMessagesController::class)->name('index');
-                Route::get('/available-recipients', GetAvailableRecipientsController::class)->name('available-recipients');
-                Route::get('/templates', GetTemplatesController::class)->name('templates');
-                Route::post('/send', SendSmsMessageController::class)->name('send');
-            });
+            Route::middleware(AuthorizeApplicationForms::class)->group(function () {
+                Route::get('{application:guid}', GetApplicationController::class)->name('show');
+                Route::patch('{application:guid}/archive', ArchiveApplicationController::class)->name('archive');
+                Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
 
-            Route::post('{application:guid}/structured-payments/populate-loan', UpdateLoanFromLoanCalculatorController::class)
-                ->name('structured-payments.populate-loan');
+                Route::prefix('{application:guid}/sms')->name('sms.')->group(function () {
+                    Route::get('/', GetSmsMessagesController::class)->name('index');
+                    Route::get('/available-recipients', GetAvailableRecipientsController::class)->name('available-recipients');
+                    Route::get('/templates', GetTemplatesController::class)->name('templates');
+                    Route::post('/send', SendSmsMessageController::class)->name('send');
+                });
 
-            Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
-                Route::prefix('commercial-asset')->name('commercial-asset.')->group(function () {
-                    Route::prefix('primary-borrower')->name('primary-borrower.')->group(function () {
-                        Route::get('/', CommercialAssetPrimaryBorrower\GetPrimaryBorrowerController::class)->name('index');
-                        Route::post('/', CommercialAssetPrimaryBorrower\CreatePrimaryBorrowerController::class)->name('store');
+                Route::post('{application:guid}/structured-payments/populate-loan', UpdateLoanFromLoanCalculatorController::class)
+                    ->name('structured-payments.populate-loan');
+
+                Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
+                    Route::prefix('commercial-asset')->name('commercial-asset.')->group(function () {
+                        Route::prefix('primary-borrower')->name('primary-borrower.')->group(function () {
+                            Route::get('/', CommercialAssetPrimaryBorrower\GetPrimaryBorrowerController::class)->name('index');
+                            Route::post('/', CommercialAssetPrimaryBorrower\CreatePrimaryBorrowerController::class)->name('store');
+                        });
+
+                        Route::prefix('entity-structure')->name('entity-structure.')->group(function () {
+                            Route::get('/', CommercialAssetEntityStructure\GetRoleTreeController::class)->name('index');
+                        });
                     });
 
-                    Route::prefix('entity-structure')->name('entity-structure.')->group(function () {
-                        Route::get('/', CommercialAssetEntityStructure\GetRoleTreeController::class)->name('index');
+                    Route::prefix('assets-liabilities')->name('assets-liabilities.')->group(function () {
+                        Route::get('/', AssetsAndLiabilities\GetAssetsAndLiabilitiesController::class)->name('index');
+                        Route::get('/businesses/{business:id}', AssetsAndLiabilities\GetBusinessAssetsAndLiabilitiesController::class)->name('business.show');
+                        Route::get('/people/{person:id}', AssetsAndLiabilities\GetPersonAssetsAndLiabilitiesController::class)->name('people.show');
+
+                        Route::post('/liabilities', AssetsAndLiabilities\CreateLiabilityController::class)->name('liabilities.store');
+                        Route::get('/liabilities/{liability:id}', AssetsAndLiabilities\GetLiabilityController::class)->name('liabilities.show');
+                        Route::patch('/liabilities/{liability:id}', AssetsAndLiabilities\UpdateLiabilityController::class)->name('liabilities.update');
+                        Route::delete('/liabilities/{liability:id}', AssetsAndLiabilities\DeleteLiabilityController::class)->name('liabilities.destroy');
+
+                        Route::post('/assets', AssetsAndLiabilities\CreateAssetController::class)->name('assets.store');
+                        Route::get('/assets/{asset:id}', AssetsAndLiabilities\GetAssetController::class)->name('assets.show');
+                        Route::patch('/assets/{asset:id}', AssetsAndLiabilities\UpdateAssetController::class)->name('assets.update');
+                        Route::delete('/assets/{asset:id}', AssetsAndLiabilities\DeleteAssetController::class)->name('assets.destroy');
+
+                        Route::middleware(OwnerOccupiedPropertyAsset::class)->prefix('owner-occupied-properties')->name('owner-occupied-properties.')->group(function () {
+                            Route::post('/', AssetsAndLiabilities\CreateOwnerOccupiedPropertyController::class)->name('store');
+                            Route::get('{asset:id}', AssetsAndLiabilities\GetOwnerOccupiedPropertyController::class)->name('show');
+                            Route::patch('{asset:id}', AssetsAndLiabilities\UpdateOwnerOccupiedPropertyController::class)->name('update');
+                        });
+
+                        Route::middleware(InvestmentPropertyAsset::class)->prefix('investment-properties')->name('investment-properties.')->group(function () {
+                            Route::post('/', AssetsAndLiabilities\CreateInvestmentPropertyController::class)->name('store');
+                            Route::get('{asset:id}', AssetsAndLiabilities\GetInvestmentPropertyController::class)->name('show');
+                            Route::patch('{asset:id}', AssetsAndLiabilities\UpdateInvestmentPropertyController::class)->name('update');
+                        });
+                    });
+
+                    Route::prefix('businesses')->name('businesses.')->group(function () {
+                        Route::get('{business:id}', Businesses\GetBusinessController::class)->name('show');
+                        Route::patch('{business:id}', Businesses\UpdateBusinessController::class)->name('update');
+                    });
+
+                    Route::prefix('commercial-scenarios')->name('commercial-scenarios.')->group(function () {
+                        Route::get('/', CommercialScenarios\GetScenariosController::class)->name('index');
+                        Route::post('/', CommercialScenarios\CreateScenarioController::class)->name('store');
+                        Route::get('{commercialScenario:id}', CommercialScenarios\GetScenarioController::class)->name('show');
+                        Route::patch('{commercialScenario:id}', CommercialScenarios\UpdateScenarioController::class)->name('update');
+                        Route::delete('/{commercialScenario:id}', CommercialScenarios\DeleteScenarioController::class)->name('destroy');
+                        Route::post('/{commercialScenario:id}/duplicate', CommercialScenarios\DuplicateScenarioController::class)->name('duplicate');
+                        Route::get('{commercialScenario:id}/available-scorecards', CommercialScenarios\GetAvailableScorecardsController::class)->name('available-scorecards');
+                        Route::get('{commercialScenario:id}/available-businesses', CommercialScenarios\GetAvailableBusinessesForScenarioEntity::class)->name('available-businesses');
+                        Route::post('{commercialScenario:id}/calculate-debt-servicing', CommercialScenarios\CalculateDebtServicingRatiosController::class)->name('calculate-debt-servicing');
+
+                        Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
+                            Route::post('/', CommercialScenarios\CreateScenarioEntityController::class)->name('store');
+                            Route::get('{commercialScenarioEntity:id}', CommercialScenarios\GetScenarioEntityController::class)->name('show');
+                            Route::patch('{commercialScenarioEntity:id}', CommercialScenarios\UpdateScenarioEntityController::class)->name('update');
+                            Route::delete('{commercialScenarioEntity:id}', CommercialScenarios\DeleteScenarioEntityController::class)->name('destroy');
+                        });
+                    });
+
+                    Route::prefix('credit-papers')->name('credit-papers.')->group(function () {
+                        Route::get('/', CreditPapers\GetCreditPapersController::class)->name('index');
+                        Route::post('/', CreditPapers\CreateCreditPaperController::class)->name('store');
+                        Route::get('{creditPaper:id}', CreditPapers\GetCreditPaperController::class)->name('show');
+                        Route::patch('{creditPaper:id}', CreditPapers\UpdateCreditPaperController::class)->name('update');
+                        Route::delete('{creditPaper:id}', CreditPapers\DeleteCreditPaperController::class)->name('destroy');
+                        Route::put('{creditPaper:id}', CreditPapers\CompleteCreditPaperController::class)->name('complete');
+                    });
+
+                    Route::prefix('calculators')->name('calculators.')->group(function () {
+                        Route::get('/', [CalculatorController::class, 'index'])->name('index');
+                        Route::post('/', [CalculatorController::class, 'store'])->name('store');
+                        Route::get('{calculator:id}', [CalculatorController::class, 'show'])->name('show');
+                        Route::patch('{calculator:id}', [CalculatorController::class, 'update'])->name('update');
+                        Route::delete('{calculator:id}', [CalculatorController::class, 'destroy'])->name('destroy');
+                    });
+
+                    Route::prefix('discovery')->name('discovery.')->group(function () {
+                        Route::get('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'show'])
+                            ->name('financial-analysis.show');
+                        Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'update'])
+                            ->name('financial-analysis.update');
+                        Route::post('financial-scorecard/{calculator:id}/financial-analysis/indicative-valuation', CalculateIndicativeValuation::class)
+                            ->name('calculate-indicative-valuation');
+                    });
+
+                    Route::prefix('enquiry')->name('enquiry.')->group(function () {
+                        Route::get('/', Enquiry\GetEnquiryController::class)->name('index');
+                        Route::patch('/', Enquiry\UpdateEnquiryController::class)->name('update');
+                        Route::get('/commercial-entities', Enquiry\GetCommercialEntitiesController::class)->name('commercial-entities');
+                        Route::get('/people', Enquiry\GetPeopleController::class)->name('people');
+
+                        Route::prefix('key-contacts')->name('key-contacts.')->group(function () {
+                            Route::post('/', Enquiry\KeyContacts\CreateKeyContactController::class)->name('store');
+                            Route::get('{person:id}', Enquiry\KeyContacts\GetKeyContactController::class)->name('show');
+                            Route::patch('{person:id}', Enquiry\KeyContacts\UpdateKeyContactController::class)->name('update');
+                            Route::delete('{person:id}', Enquiry\KeyContacts\DeleteKeyContactController::class)->name('destroy');
+                        });
+
+                        Route::prefix('business')->name('business.')->group(function () {
+                            Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryBorrowerController::class)->name('store');
+                            Route::get('{business:id}', Enquiry\PrimaryBorrower\GetPrimaryBorrowerController::class)->name('show');
+                            Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryBorrowerController::class)->name('update');
+                            Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\ChangePrimaryBorrowerController::class)->name('make-primary');
+                        });
+                    });
+
+                    Route::prefix('expenses')->name('expenses.')->group(function () {
+                        Route::get('/accommodation', Expenses\GetAccommodationExpensesController::class)->name('accommodation');
+                        Route::patch('/accommodation/{expense:id}', Expenses\UpdateAccommodationExpenseController::class)->name('accommodation.update');
+                        Route::get('/living', Expenses\GetLivingExpensesController::class)->name('living');
+                        Route::patch('/living', Expenses\UpdateLivingExpenseController::class)->name('living.update');
+                    });
+
+                    Route::prefix('feasibility')->name('feasibility.')->group(function () {
+                        Route::get('/', GetFeasibilityController::class)->name('index');
+                        Route::get('businesses', GetBusinessCalculatorController::class)->name('businesses');
+                        Route::get('people', GetPeopleCalculatorController::class)->name('people');
+                    });
+
+                    Route::prefix('incomes')->name('incomes.')->group(function () {
+                        Route::get('/business/{business:id}', Incomes\GetBusinessIncomeController::class)->name('business.show');
+                        Route::get('/people/{person:id}', Incomes\GetIncomeOverviewController::class)->name('people.show');
+                        Route::post('/business/{business:id}/income', Incomes\CreateOrUpdateBusinessIncomeController::class)->name('business.income.store');
+                        Route::post('/people/{person:id}/incomes', Incomes\CreateIncomeController::class)->name('people.incomes.store');
+                        Route::patch('/people/{person:id}/incomes/{income:id}', Incomes\UpdateIncomeController::class)->name('people.incomes.update');
+                        Route::get('/people/{person:id}/incomes/{income:id}', Incomes\GetIncomeController::class)->name('people.incomes.show');
+                        Route::delete('/people/{person:id}/incomes/{income:id}', Incomes\DeleteIncomeController::class)->name('people.incomes.destroy');
+                    });
+
+                    Route::prefix('people')->name('people.')->group(function () {
+                        Route::get('/', People\GetPeopleController::class)->name('index');
+                        Route::post('/', People\CreatePersonController::class)->name('store');
+                        Route::get('/applicants', People\GetApplicantsController::class)->name('applicants');
+                        Route::get('/orphaned-people', People\GetOrphanedPeopleController::class)->name('orphaned-people');
+                        Route::get('/addresses/{occupancy:id}', People\GetAddressController::class)->name('address');
+
+                        Route::get('{person:id}', People\GetPersonController::class)->name('show');
+                        Route::patch('{person:id}', People\UpdatePersonController::class)->name('update');
+                        Route::patch('{person:id}/remove', People\RemovePersonController::class)->name('remove');
+                        Route::patch('{person:id}/change-role', People\ChangeRoleController::class)->name('change-role');
+                        Route::get('{person:id}/copyable-addresses', People\GetCopyableAddressesController::class)->name('copyable-addresses');
+                        Route::post('{person:id}/copy-address', People\CopyAddressController::class)->name('copy-address');
+                        Route::get('{person:id}/copyable-address-histories', People\GetCopyableAddressHistoriesController::class)->name('copyable-address-histories');
+                        Route::post('{person:id}/copy-address-history', People\CopyAddressHistoryController::class)->name('copy-address-history');
+                        Route::get('{person:id}/addresses', People\GetAddressesForPersonController::class)->name('addresses.index');
+                        Route::post('{person:id}/addresses', People\CreateAddressController::class)->name('addresses.store');
+                        Route::patch('{person:id}/addresses/{occupancy:id}', People\UpdateAddressController::class)->name('addresses.update');
+                        Route::delete('{person:id}/addresses/{occupancy:id}', People\DeleteAddressController::class)->name('addresses.destroy');
+                        Route::get('{person:id}/expenses/accommodation', Expenses\GetAccommodationExpensesForPersonController::class)->name('expenses.accommodation');
+                        Route::get('{person:id}/expenses/living', Expenses\GetLivingExpensesForPersonController::class)->name('expenses.living');
+                        Route::patch('{person:id}/expenses/living', Expenses\UpdateLivingExpenseForPersonController::class)->name('expenses.living.update');
+                    });
+
+                    Route::prefix('preferences-and-priorities')->name('preferences-and-priorities.')->group(function () {
+                        Route::get('/', PreferencesAndPriorities\GetPreferencesAndPrioritiesController::class)->name('index');
+                        Route::patch('/', PreferencesAndPriorities\UpdatePreferencesAndPrioritiesController::class)->name('update');
+                    });
+
+                    Route::prefix('references')->name('references.')->group(function () {
+                        Route::get('/', References\GetReferencesController::class)->name('index');
+                        Route::post('/', References\CreateReferenceController::class)->name('store');
+                        Route::get('{reference:id}', References\GetReferenceController::class)->name('show');
+                        Route::patch('{reference:id}', References\UpdateReferenceController::class)->name('update');
+                        Route::delete('{reference:id}', References\DeleteReferenceController::class)->name('destroy');
+                    });
+
+                    Route::prefix('role-tree')->name('role-tree.')->group(function () {
+                        Route::get('/', RoleTree\GetRoleTreeController::class)->name('index');
+                        Route::patch('/', RoleTree\UpdateRoleTreeController::class)->name('update');
+
+                        Route::get('/businesses', RoleTree\GetBusinessesController::class)->name('businesses');
+                        Route::get('/businesses/attached', RoleTree\GetAttachedBusinessesController::class)->name('businesses.attached');
+                        Route::get('/people', RoleTree\GetPeopleController::class)->name('people');
+                        Route::get('/people/attached', RoleTree\GetAttachedPeopleController::class)->name('people.attached');
+
+                        Route::post('/spv', RoleTree\AddSpvToRoleTreeController::class)->name('spvs.store');
+                        Route::patch('/spv/{part:id}', RoleTree\UpdateSpvController::class)->name('spvs.update');
+                        Route::post('/individual-spv', RoleTree\AddIndividualEntityToRoleTreeController::class)->name('individual-spv.store');
+
+                        Route::get('{part:id}', RoleTree\GetNodeController::class)->name('show');
+                        Route::post('{part:id}/add-person', RoleTree\AddPersonToRoleTreeController::class)->name('nodes.store-person');
+                        Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');
+                        Route::delete('{part:id}', RoleTree\RemoveNodeFromRoleTreeController::class)->name('nodes.destroy');
                     });
                 });
 
-                Route::prefix('assets-liabilities')->name('assets-liabilities.')->group(function () {
-                    Route::get('/', AssetsAndLiabilities\GetAssetsAndLiabilitiesController::class)->name('index');
-                    Route::get('/businesses/{business:id}', AssetsAndLiabilities\GetBusinessAssetsAndLiabilitiesController::class)->name('business.show');
-                    Route::get('/people/{person:id}', AssetsAndLiabilities\GetPersonAssetsAndLiabilitiesController::class)->name('people.show');
+                Route::prefix('{application:guid}/enablement')->name('enablement.')->group(function () {
+                    Route::get('application-details', Enablement\GetApplicationDetailsController::class)->name('application-details');
+                    Route::get('application-type', Enablement\GetApplicationTypeController::class)->name('application-type');
+                    Route::get('privacy-recipients', Enablement\GetPrivacyPolicyRecipientsController::class)->name('privacy-recipients');
+                    Route::get('privacy-credit-guide/{person:id}/validate', Enablement\ValidatePrivacyAndCreditGuideController::class)->name('privacy-credit-guide.validate');
 
-                    Route::post('/liabilities', AssetsAndLiabilities\CreateLiabilityController::class)->name('liabilities.store');
-                    Route::get('/liabilities/{liability:id}', AssetsAndLiabilities\GetLiabilityController::class)->name('liabilities.show');
-                    Route::patch('/liabilities/{liability:id}', AssetsAndLiabilities\UpdateLiabilityController::class)->name('liabilities.update');
-                    Route::delete('/liabilities/{liability:id}', AssetsAndLiabilities\DeleteLiabilityController::class)->name('liabilities.destroy');
+                    Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
+                    Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');
+                    Route::patch('toggle-application-locked', Enablement\ToggleApplicationLockedController::class)->name('toggle-application-locked');
+                    Route::get('individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
+                    Route::post('invite-applicant', Enablement\InviteApplicantController::class)->name('invite-applicant');
+                    Route::get('loan-details', Enablement\GetLoanDetailsController::class)->name('loan-details');
+                    Route::patch('loan-details', Enablement\UpdateLoanDetailsController::class)->name('loan-details.update');
+                    Route::get('servicing-details', Enablement\GetServicingDetailsController::class)->name('servicing-details');
+                    Route::get('print-business-application', Enablement\GetPrintBusinessApplicationController::class)->name('print-business-application.show');
+                    Route::post('print-business-application', Enablement\PrintBusinessApplicationController::class)->name('print-business-application.store');
+                    Route::post('print-individual-application', Enablement\PrintIndividualApplicationController::class)->name('print-individual-application.store');
+                    Route::post('print', Enablement\PrintApplicationController::class)->name('print');
+                    Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
+                    Route::post('submit-copilot', Enablement\SubmitCoPilotController::class)->name('submit-copilot');
+                    Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
+                    Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
+                    Route::get('files', Enablement\ApplicationFilesController::class)->name('files');
 
-                    Route::post('/assets', AssetsAndLiabilities\CreateAssetController::class)->name('assets.store');
-                    Route::get('/assets/{asset:id}', AssetsAndLiabilities\GetAssetController::class)->name('assets.show');
-                    Route::patch('/assets/{asset:id}', AssetsAndLiabilities\UpdateAssetController::class)->name('assets.update');
-                    Route::delete('/assets/{asset:id}', AssetsAndLiabilities\DeleteAssetController::class)->name('assets.destroy');
-
-                    Route::middleware(OwnerOccupiedPropertyAsset::class)->prefix('owner-occupied-properties')->name('owner-occupied-properties.')->group(function () {
-                        Route::post('/', AssetsAndLiabilities\CreateOwnerOccupiedPropertyController::class)->name('store');
-                        Route::get('{asset:id}', AssetsAndLiabilities\GetOwnerOccupiedPropertyController::class)->name('show');
-                        Route::patch('{asset:id}', AssetsAndLiabilities\UpdateOwnerOccupiedPropertyController::class)->name('update');
+                    Route::prefix('cpdd')->name('cpdd.')->group(function () {
+                        Route::get('/', Enablement\Cpdd\GetCpddDetailsController::class)->name('index');
+                        Route::patch('/', Enablement\Cpdd\UpdateCpddDetailsController::class)->name('update');
+                        Route::post('/generate-pdf', Enablement\Cpdd\GenerateCpddController::class)->name('generate-pdf');
                     });
 
-                    Route::middleware(InvestmentPropertyAsset::class)->prefix('investment-properties')->name('investment-properties.')->group(function () {
-                        Route::post('/', AssetsAndLiabilities\CreateInvestmentPropertyController::class)->name('store');
-                        Route::get('{asset:id}', AssetsAndLiabilities\GetInvestmentPropertyController::class)->name('show');
-                        Route::patch('{asset:id}', AssetsAndLiabilities\UpdateInvestmentPropertyController::class)->name('update');
-                    });
-                });
-
-                Route::prefix('businesses')->name('businesses.')->group(function () {
-                    Route::get('{business:id}', Businesses\GetBusinessController::class)->name('show');
-                    Route::patch('{business:id}', Businesses\UpdateBusinessController::class)->name('update');
-                });
-
-                Route::prefix('commercial-scenarios')->name('commercial-scenarios.')->group(function () {
-                    Route::get('/', CommercialScenarios\GetScenariosController::class)->name('index');
-                    Route::post('/', CommercialScenarios\CreateScenarioController::class)->name('store');
-                    Route::get('{commercialScenario:id}', CommercialScenarios\GetScenarioController::class)->name('show');
-                    Route::patch('{commercialScenario:id}', CommercialScenarios\UpdateScenarioController::class)->name('update');
-                    Route::delete('/{commercialScenario:id}', CommercialScenarios\DeleteScenarioController::class)->name('destroy');
-                    Route::post('/{commercialScenario:id}/duplicate', CommercialScenarios\DuplicateScenarioController::class)->name('duplicate');
-                    Route::get('{commercialScenario:id}/available-scorecards', CommercialScenarios\GetAvailableScorecardsController::class)->name('available-scorecards');
-                    Route::get('{commercialScenario:id}/available-businesses', CommercialScenarios\GetAvailableBusinessesForScenarioEntity::class)->name('available-businesses');
-                    Route::post('{commercialScenario:id}/calculate-debt-servicing', CommercialScenarios\CalculateDebtServicingRatiosController::class)->name('calculate-debt-servicing');
-
-                    Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
-                        Route::post('/', CommercialScenarios\CreateScenarioEntityController::class)->name('store');
-                        Route::get('{commercialScenarioEntity:id}', CommercialScenarios\GetScenarioEntityController::class)->name('show');
-                        Route::patch('{commercialScenarioEntity:id}', CommercialScenarios\UpdateScenarioEntityController::class)->name('update');
-                        Route::delete('{commercialScenarioEntity:id}', CommercialScenarios\DeleteScenarioEntityController::class)->name('destroy');
-                    });
-                });
-
-                Route::prefix('credit-papers')->name('credit-papers.')->group(function () {
-                    Route::get('/', CreditPapers\GetCreditPapersController::class)->name('index');
-                    Route::post('/', CreditPapers\CreateCreditPaperController::class)->name('store');
-                    Route::get('{creditPaper:id}', CreditPapers\GetCreditPaperController::class)->name('show');
-                    Route::patch('{creditPaper:id}', CreditPapers\UpdateCreditPaperController::class)->name('update');
-                    Route::delete('{creditPaper:id}', CreditPapers\DeleteCreditPaperController::class)->name('destroy');
-                    Route::put('{creditPaper:id}', CreditPapers\CompleteCreditPaperController::class)->name('complete');
-                });
-
-                Route::prefix('calculators')->name('calculators.')->group(function () {
-                    Route::get('/', [CalculatorController::class, 'index'])->name('index');
-                    Route::post('/', [CalculatorController::class, 'store'])->name('store');
-                    Route::get('{calculator:id}', [CalculatorController::class, 'show'])->name('show');
-                    Route::patch('{calculator:id}', [CalculatorController::class, 'update'])->name('update');
-                    Route::delete('{calculator:id}', [CalculatorController::class, 'destroy'])->name('destroy');
-                });
-
-                Route::prefix('discovery')->name('discovery.')->group(function () {
-                    Route::get('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'show'])
-                        ->name('financial-analysis.show');
-                    Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'update'])
-                        ->name('financial-analysis.update');
-                    Route::post('financial-scorecard/{calculator:id}/financial-analysis/indicative-valuation', CalculateIndicativeValuation::class)
-                        ->name('calculate-indicative-valuation');
-                });
-
-                Route::prefix('enquiry')->name('enquiry.')->group(function () {
-                    Route::get('/', Enquiry\GetEnquiryController::class)->name('index');
-                    Route::patch('/', Enquiry\UpdateEnquiryController::class)->name('update');
-                    Route::get('/commercial-entities', Enquiry\GetCommercialEntitiesController::class)->name('commercial-entities');
-                    Route::get('/people', Enquiry\GetPeopleController::class)->name('people');
-
-                    Route::prefix('key-contacts')->name('key-contacts.')->group(function () {
-                        Route::post('/', Enquiry\KeyContacts\CreateKeyContactController::class)->name('store');
-                        Route::get('{person:id}', Enquiry\KeyContacts\GetKeyContactController::class)->name('show');
-                        Route::patch('{person:id}', Enquiry\KeyContacts\UpdateKeyContactController::class)->name('update');
-                        Route::delete('{person:id}', Enquiry\KeyContacts\DeleteKeyContactController::class)->name('destroy');
+                    Route::prefix('bid')->name('bid.')->group(function () {
+                        Route::get('/', Enablement\Bid\GetBidDetailsController::class)->name('index');
+                        Route::patch('/', Enablement\Bid\UpdateBidDetailsController::class)->name('update');
+                        Route::get('/secondary-lender', Enablement\Bid\GetSecondaryLenderController::class)->name('secondary-lender.index');
+                        Route::patch('/secondary-lender', Enablement\Bid\UpdateSecondaryLenderController::class)->name('secondary-lender.update');
+                        Route::post('/send', Enablement\Bid\SendBidController::class)->name('send');
                     });
 
-                    Route::prefix('business')->name('business.')->group(function () {
-                        Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryBorrowerController::class)->name('store');
-                        Route::get('{business:id}', Enquiry\PrimaryBorrower\GetPrimaryBorrowerController::class)->name('show');
-                        Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryBorrowerController::class)->name('update');
-                        Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\ChangePrimaryBorrowerController::class)->name('make-primary');
+                    Route::prefix('business-entities')->name('business-entities.')->group(function () {
+                        Route::get('/', Enablement\BusinessEntities\GetRoleTreeController::class)->name('index');
+                        Route::get('/person/{person:id}', Enablement\BusinessEntities\GetIndividualPersonController::class)->name('person');
+                        Route::get('/business/{business:id}', Enablement\BusinessEntities\GetIndividualBusinessController::class)->name('business');
                     });
-                });
 
-                Route::prefix('expenses')->name('expenses.')->group(function () {
-                    Route::get('/accommodation', Expenses\GetAccommodationExpensesController::class)->name('accommodation');
-                    Route::patch('/accommodation/{expense:id}', Expenses\UpdateAccommodationExpenseController::class)->name('accommodation.update');
-                    Route::get('/living', Expenses\GetLivingExpensesController::class)->name('living');
-                    Route::patch('/living', Expenses\UpdateLivingExpenseController::class)->name('living.update');
-                });
+                    Route::prefix('securities')->name('securities.')->group(function () {
+                        Route::get('/', Enablement\GetSecuritiesController::class)->name('index');
+                        Route::post('/', Enablement\CreateSecurityController::class)->name('store');
+                        Route::get('{purchase:id}', Enablement\GetSecurityController::class)->name('show');
+                        Route::patch('{purchase:id}', Enablement\UpdateSecurityController::class)->name('update');
+                        Route::delete('{purchase:id}', Enablement\DeleteSecurityController::class)->name('destroy');
+                    });
 
-                Route::prefix('feasibility')->name('feasibility.')->group(function () {
-                    Route::get('/', GetFeasibilityController::class)->name('index');
-                    Route::get('businesses', GetBusinessCalculatorController::class)->name('businesses');
-                    Route::get('people', GetPeopleCalculatorController::class)->name('people');
-                });
-
-                Route::prefix('incomes')->name('incomes.')->group(function () {
-                    Route::get('/business/{business:id}', Incomes\GetBusinessIncomeController::class)->name('business.show');
-                    Route::get('/people/{person:id}', Incomes\GetIncomeOverviewController::class)->name('people.show');
-                    Route::post('/business/{business:id}/income', Incomes\CreateOrUpdateBusinessIncomeController::class)->name('business.income.store');
-                    Route::post('/people/{person:id}/incomes', Incomes\CreateIncomeController::class)->name('people.incomes.store');
-                    Route::patch('/people/{person:id}/incomes/{income:id}', Incomes\UpdateIncomeController::class)->name('people.incomes.update');
-                    Route::get('/people/{person:id}/incomes/{income:id}', Incomes\GetIncomeController::class)->name('people.incomes.show');
-                    Route::delete('/people/{person:id}/incomes/{income:id}', Incomes\DeleteIncomeController::class)->name('people.incomes.destroy');
-                });
-
-                Route::prefix('people')->name('people.')->group(function () {
-                    Route::get('/', People\GetPeopleController::class)->name('index');
-                    Route::post('/', People\CreatePersonController::class)->name('store');
-                    Route::get('/applicants', People\GetApplicantsController::class)->name('applicants');
-                    Route::get('/orphaned-people', People\GetOrphanedPeopleController::class)->name('orphaned-people');
-                    Route::get('/addresses/{occupancy:id}', People\GetAddressController::class)->name('address');
-
-                    Route::get('{person:id}', People\GetPersonController::class)->name('show');
-                    Route::patch('{person:id}', People\UpdatePersonController::class)->name('update');
-                    Route::patch('{person:id}/remove', People\RemovePersonController::class)->name('remove');
-                    Route::patch('{person:id}/change-role', People\ChangeRoleController::class)->name('change-role');
-                    Route::get('{person:id}/copyable-addresses', People\GetCopyableAddressesController::class)->name('copyable-addresses');
-                    Route::post('{person:id}/copy-address', People\CopyAddressController::class)->name('copy-address');
-                    Route::get('{person:id}/copyable-address-histories', People\GetCopyableAddressHistoriesController::class)->name('copyable-address-histories');
-                    Route::post('{person:id}/copy-address-history', People\CopyAddressHistoryController::class)->name('copy-address-history');
-                    Route::get('{person:id}/addresses', People\GetAddressesForPersonController::class)->name('addresses.index');
-                    Route::post('{person:id}/addresses', People\CreateAddressController::class)->name('addresses.store');
-                    Route::patch('{person:id}/addresses/{occupancy:id}', People\UpdateAddressController::class)->name('addresses.update');
-                    Route::delete('{person:id}/addresses/{occupancy:id}', People\DeleteAddressController::class)->name('addresses.destroy');
-                    Route::get('{person:id}/expenses/accommodation', Expenses\GetAccommodationExpensesForPersonController::class)->name('expenses.accommodation');
-                    Route::get('{person:id}/expenses/living', Expenses\GetLivingExpensesForPersonController::class)->name('expenses.living');
-                    Route::patch('{person:id}/expenses/living', Expenses\UpdateLivingExpenseForPersonController::class)->name('expenses.living.update');
-                });
-
-                Route::prefix('preferences-and-priorities')->name('preferences-and-priorities.')->group(function () {
-                    Route::get('/', PreferencesAndPriorities\GetPreferencesAndPrioritiesController::class)->name('index');
-                    Route::patch('/', PreferencesAndPriorities\UpdatePreferencesAndPrioritiesController::class)->name('update');
-                });
-
-                Route::prefix('references')->name('references.')->group(function () {
-                    Route::get('/', References\GetReferencesController::class)->name('index');
-                    Route::post('/', References\CreateReferenceController::class)->name('store');
-                    Route::get('{reference:id}', References\GetReferenceController::class)->name('show');
-                    Route::patch('{reference:id}', References\UpdateReferenceController::class)->name('update');
-                    Route::delete('{reference:id}', References\DeleteReferenceController::class)->name('destroy');
-                });
-
-                Route::prefix('role-tree')->name('role-tree.')->group(function () {
-                    Route::get('/', RoleTree\GetRoleTreeController::class)->name('index');
-                    Route::patch('/', RoleTree\UpdateRoleTreeController::class)->name('update');
-
-                    Route::get('/businesses', RoleTree\GetBusinessesController::class)->name('businesses');
-                    Route::get('/businesses/attached', RoleTree\GetAttachedBusinessesController::class)->name('businesses.attached');
-                    Route::get('/people', RoleTree\GetPeopleController::class)->name('people');
-                    Route::get('/people/attached', RoleTree\GetAttachedPeopleController::class)->name('people.attached');
-
-                    Route::post('/spv', RoleTree\AddSpvToRoleTreeController::class)->name('spvs.store');
-                    Route::patch('/spv/{part:id}', RoleTree\UpdateSpvController::class)->name('spvs.update');
-                    Route::post('/individual-spv', RoleTree\AddIndividualEntityToRoleTreeController::class)->name('individual-spv.store');
-
-                    Route::get('{part:id}', RoleTree\GetNodeController::class)->name('show');
-                    Route::post('{part:id}/add-person', RoleTree\AddPersonToRoleTreeController::class)->name('nodes.store-person');
-                    Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');
-                    Route::delete('{part:id}', RoleTree\RemoveNodeFromRoleTreeController::class)->name('nodes.destroy');
-                });
-            });
-
-            Route::prefix('{application:guid}/enablement')->name('enablement.')->group(function () {
-                Route::get('application-details', Enablement\GetApplicationDetailsController::class)->name('application-details');
-                Route::get('application-type', Enablement\GetApplicationTypeController::class)->name('application-type');
-                Route::get('privacy-recipients', Enablement\GetPrivacyPolicyRecipientsController::class)->name('privacy-recipients');
-                Route::get('privacy-credit-guide/{person:id}/validate', Enablement\ValidatePrivacyAndCreditGuideController::class)->name('privacy-credit-guide.validate');
-
-                Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
-                Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');
-                Route::get('individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
-                Route::post('invite-applicant', Enablement\InviteApplicantController::class)->name('invite-applicant');
-                Route::get('loan-details', Enablement\GetLoanDetailsController::class)->name('loan-details');
-                Route::patch('loan-details', Enablement\UpdateLoanDetailsController::class)->name('loan-details.update');
-                Route::get('servicing-details', Enablement\GetServicingDetailsController::class)->name('servicing-details');
-                Route::get('print-business-application', Enablement\GetPrintBusinessApplicationController::class)->name('print-business-application.show');
-                Route::post('print-business-application', Enablement\PrintBusinessApplicationController::class)->name('print-business-application.store');
-                Route::post('print-individual-application', Enablement\PrintIndividualApplicationController::class)->name('print-individual-application.store');
-                Route::post('print', Enablement\PrintApplicationController::class)->name('print');
-                Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
-                Route::post('submit-copilot', Enablement\SubmitCoPilotController::class)->name('submit-copilot');
-                Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
-                Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
-                Route::get('files', Enablement\ApplicationFilesController::class)->name('files');
-
-                Route::prefix('cpdd')->name('cpdd.')->group(function () {
-                    Route::get('/', Enablement\Cpdd\GetCpddDetailsController::class)->name('index');
-                    Route::patch('/', Enablement\Cpdd\UpdateCpddDetailsController::class)->name('update');
-                    Route::post('/generate-pdf', Enablement\Cpdd\GenerateCpddController::class)->name('generate-pdf');
-                });
-
-                Route::prefix('bid')->name('bid.')->group(function () {
-                    Route::get('/', Enablement\Bid\GetBidDetailsController::class)->name('index');
-                    Route::patch('/', Enablement\Bid\UpdateBidDetailsController::class)->name('update');
-                    Route::get('/secondary-lender', Enablement\Bid\GetSecondaryLenderController::class)->name('secondary-lender.index');
-                    Route::patch('/secondary-lender', Enablement\Bid\UpdateSecondaryLenderController::class)->name('secondary-lender.update');
-                    Route::post('/send', Enablement\Bid\SendBidController::class)->name('send');
-                });
-
-                Route::prefix('business-entities')->name('business-entities.')->group(function () {
-                    Route::get('/', Enablement\BusinessEntities\GetRoleTreeController::class)->name('index');
-                    Route::get('/person/{person:id}', Enablement\BusinessEntities\GetIndividualPersonController::class)->name('person');
-                    Route::get('/business/{business:id}', Enablement\BusinessEntities\GetIndividualBusinessController::class)->name('business');
-                });
-
-                Route::prefix('securities')->name('securities.')->group(function () {
-                    Route::get('/', Enablement\GetSecuritiesController::class)->name('index');
-                    Route::post('/', Enablement\CreateSecurityController::class)->name('store');
-                    Route::get('{purchase:id}', Enablement\GetSecurityController::class)->name('show');
-                    Route::patch('{purchase:id}', Enablement\UpdateSecurityController::class)->name('update');
-                    Route::delete('{purchase:id}', Enablement\DeleteSecurityController::class)->name('destroy');
-                });
-
-                Route::prefix('quotes')->name('quotes.')->group(function () {
-                    Route::get('/', EnablementQuotes\GetApplicationQuotesController::class)->name('index');
-                    Route::post('/', EnablementQuotes\CreateApplicationQuoteController::class)->name('store');
-                    Route::get('{applicationQuote:id}', EnablementQuotes\GetApplicationQuoteController::class)->name('show');
-                    Route::delete('{applicationQuote:id}', EnablementQuotes\DeleteApplicationQuoteController::class)->name('destroy');
-                    Route::post('{applicationQuote:id}/loan-details', EnablementQuotes\SaveLoanDetailsController::class)->name('loan-details.store');
-                    Route::post('{applicationQuote:id}/bid-preference', EnablementQuotes\SaveBidPreferenceController::class)->name('bid-preference.store');
-                    Route::post('{applicationQuote:id}/bid-secondary-preference', EnablementQuotes\SaveBidSecondaryPreferenceController::class)->name('bid-secondary-preference.store');
-                    Route::post('{applicationQuote:id}/cpdd-preference', EnablementQuotes\SaveCpddPreferenceController::class)->name('cpdd-preference.store');
+                    Route::prefix('quotes')->name('quotes.')->group(function () {
+                        Route::get('/', EnablementQuotes\GetApplicationQuotesController::class)->name('index');
+                        Route::post('/', EnablementQuotes\CreateApplicationQuoteController::class)->name('store');
+                        Route::get('{applicationQuote:id}', EnablementQuotes\GetApplicationQuoteController::class)->name('show');
+                        Route::delete('{applicationQuote:id}', EnablementQuotes\DeleteApplicationQuoteController::class)->name('destroy');
+                        Route::post('{applicationQuote:id}/loan-details', EnablementQuotes\SaveLoanDetailsController::class)->name('loan-details.store');
+                        Route::post('{applicationQuote:id}/bid-preference', EnablementQuotes\SaveBidPreferenceController::class)->name('bid-preference.store');
+                        Route::post('{applicationQuote:id}/bid-secondary-preference', EnablementQuotes\SaveBidSecondaryPreferenceController::class)->name('bid-secondary-preference.store');
+                        Route::post('{applicationQuote:id}/cpdd-preference', EnablementQuotes\SaveCpddPreferenceController::class)->name('cpdd-preference.store');
+                    });
                 });
             });
         });

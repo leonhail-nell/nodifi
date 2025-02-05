@@ -161,6 +161,7 @@ describe(SubmitCoPilotController::class, function () {
             'application' => $application->guid,
         ]))->assertCreated();
 
+        Event::assertDispatched(TriggeredService::class);
         expect($application->assisterSubmissions()->active()->count())->toEqual(1);
 
         tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
@@ -178,5 +179,35 @@ describe(SubmitCoPilotController::class, function () {
             EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
             EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
         });
+    });
+
+    it('will just update the application status and locked flag if resubmitting a co-pilot referral', function () {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Event::fake(TriggeredService::class);
+
+        $application = Application::factory()
+            ->coPilotApplication()
+            ->withActiveAssisterSubmissions()
+            ->create([
+                'owner_user_id' => ($user = $this->resolveActor('user'))->id,
+            ]);
+
+        $user->defaultGroup->settings->canSubmitCoPilot = true;
+        $user->defaultGroup->save();
+        Passport::actingAs($user->refresh());
+
+        postJson(route('api.v2.applications.enablement.submit-copilot', [
+            'application' => $application->guid,
+        ]))->assertCreated();
+
+        expect($application->refresh())
+            ->assisterSubmissions()->active()->count()->toEqual(1)
+            ->status->toEqual(ApplicationStatus::review())
+            ->stage->toEqual(ApplicationStage::applicationReview())
+            ->locked->toEqual(1);
+
+        Event::assertNotDispatched(TriggeredService::class);
     });
 });

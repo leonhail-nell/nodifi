@@ -4,11 +4,13 @@ import accessibleUsers from './accessibleUsers.json';
 import addresses from './addresses.json';
 import applicants from './applicants.json';
 import application from './application.json';
+import applicationQuote from './applicationQuote.json';
 import applicationType from './applicationType.json';
 import assetsAndLiabilities from './assetsAndLiabilities.json';
 import basCalculator from './basCalculator.json';
 import brokerHub from './brokerHub.json';
 import business from './business.json';
+import calculator from './calculator.json';
 import connectors from './connectors.json';
 import creditPapers from './creditPapers.json';
 import currentUser from './currentUser.json';
@@ -53,11 +55,13 @@ export {
   addresses,
   applicants,
   application,
+  applicationQuote,
   applicationType,
   assetsAndLiabilities,
   basCalculator,
   brokerHub,
   business,
+  calculator,
   connectors,
   creditPapers,
   currentUser,

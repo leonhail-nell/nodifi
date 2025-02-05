@@ -328,7 +328,7 @@ export const EditLoanCalculator = () => {
                   actions={exportSubActions}
                   sx={{ alignSelf: 'start' }}
                 />
-                <ButtonGroup variant="contained" color="primary">
+                <ButtonGroup variant="contained" color="primary" disabled={!!application?.applicationUserContext?.isEditApplicationDisabled}>
                   <Button onClick={handleSetPrimaryPreference}>Set Primary Preference</Button>
                   {application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid && (
                     <Button size="small" onClick={handleOpenMenu}>

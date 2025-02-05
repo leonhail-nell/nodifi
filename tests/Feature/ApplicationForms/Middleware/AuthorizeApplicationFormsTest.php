@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
+use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
+use App\Models\Application\ApplicationQuote;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Tests\TenantedTestCase;
@@ -94,6 +96,145 @@ describe(AuthorizeApplicationForms::class, function () {
             'ownedBy' => 'group_app_manager',
             'actor' => 'user',
             'status' => 403,
+        ],
+    ]);
+
+    it('authorises an endpoint for the referrer of a closed co-pilot application not whitelisted', function (string $method, string $ownedBy, string $referredBy, int $status) {
+        $application = Application::factory()->coPilotApplication()->create([
+            'owner_user_id' => $this->resolveActor($ownedBy)->id,
+            'referred_by_id' => $this->resolveActor($referredBy)->id,
+            'locked' => 1,
+        ]);
+
+        Route::{$method}('/test/{application:guid}', fn (Application $application) => 'hello, world!')->middleware([
+            'api',
+            'auth:mycrm,api',
+            AuthorizeApplicationForms::class,
+        ]);
+
+        json(
+            method: $method,
+            uri: '/test/'.$application->guid,
+            headers: $this->authenticateAs($this->resolveActor($referredBy))
+        )
+            ->assertStatus($status);
+    })->with([
+        'GET owned by referrer' => [
+            'method' => Request::METHOD_GET,
+            'ownedBy' => 'group_app_manager',
+            'referredBy' => 'user',
+            'status' => 200,
+        ],
+        'GET owned by hub' => [
+            'method' => Request::METHOD_GET,
+            'ownedBy' => 'group_app_manager',
+            'referredBy' => 'user',
+            'status' => 200,
+        ],
+        'POST owned' => [
+            'method' => Request::METHOD_POST,
+            'ownedBy' => 'user',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+        'POST not owned' => [
+            'method' => Request::METHOD_POST,
+            'ownedBy' => 'group_app_manager',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+        'PATCH owned' => [
+            'method' => Request::METHOD_PATCH,
+            'ownedBy' => 'user',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+        'PATCH not owned' => [
+            'method' => Request::METHOD_PATCH,
+            'ownedBy' => 'admin',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+        'DELETE owned' => [
+            'method' => Request::METHOD_DELETE,
+            'ownedBy' => 'user',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+        'DELETE not owned' => [
+            'method' => Request::METHOD_DELETE,
+            'ownedBy' => 'group_app_manager',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+    ]);
+
+    it('authorises an endpoint for the referrer of a closed co-pilot application when whitelisted', function (string $method, string $route, array $payload, string $referredBy, int $status) {
+        $application = Application::factory()->coPilotApplication()->create([
+            'owner_user_id' => $this->resolveActor($referredBy)->id,
+            'referred_by_id' => $this->resolveActor($referredBy)->id,
+            'locked' => 1,
+            'guid' => 'test-guid',
+        ]);
+
+        $quote = ApplicationQuote::factory()
+            ->for($application)
+            ->loanCalculator()
+            ->create([
+                'id' => 1,
+            ]);
+
+        $quote->loanCalculator->forceFill([
+            'id' => 1,
+        ])->save();
+
+        json(
+            method: $method,
+            uri: $route,
+            data: $payload,
+            headers: $this->authenticateAs($this->resolveActor($referredBy))
+        )
+            ->assertStatus($status);
+    })->with([
+        'GET application' => [
+            'method' => Request::METHOD_GET,
+            'route' => '/api/v2/applications/test-guid',
+            'payload' => [],
+            'referredBy' => 'user',
+            'status' => 200,
+        ],
+        'POST create quote' => [
+            'method' => Request::METHOD_POST,
+            'route' => '/api/v2/applications/test-guid/enablement/quotes',
+            'payload' => [],
+            'referredBy' => 'user',
+            'status' => 201,
+        ],
+        'Delete quote' => [
+            'method' => Request::METHOD_DELETE,
+            'route' => '/api/v2/applications/test-guid/enablement/quotes/1',
+            'payload' => [],
+            'referredBy' => 'user',
+            'status' => 204,
+        ],
+        'Post invite applicant' => [
+            'method' => Request::METHOD_POST,
+            'route' => '/api/v2/applications/test-guid/enablement/invite-applicant',
+            'payload' => [
+                'email' => 'test@a.com',
+            ],
+            'referredBy' => 'user',
+            'status' => 204,
+        ],
+        'Put create or update structured payments' => [
+            'method' => Request::METHOD_PUT,
+            'route' => '/api/v2/calculators/test-guid/structured-payments/1',
+            'payload' => [
+                'type' => CalculatorType::AmortisationCalculator->value,
+                'input' => null,
+            ],
+            'referredBy' => 'user',
+            'status' => 200,
         ],
     ]);
 });
