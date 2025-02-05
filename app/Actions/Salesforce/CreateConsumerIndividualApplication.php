@@ -23,7 +23,7 @@ final class CreateConsumerIndividualApplication extends CreateApplication
         );
 
         AddApplicationPart::make($this->application)
-            ->add($this->createPerson($this->primaryApplicant($request->collect('people')) ?: []))
+            ->add($this->createPerson($this->primaryApplicant($request)))
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();

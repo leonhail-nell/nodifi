@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Actions\Salesforce;
 
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Http\Requests\Api\CreateSalesforceApplicationRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
-use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
@@ -23,26 +23,13 @@ final class CreateCommercialTrustCompanyTrusteeApplication extends CreateApplica
             type: Values\LoanType::assetFinance()
         );
 
-        [$applicants, $businesses] = $this->getParties($request->collect('businesses'));
-
-        $trustee = $businesses->shift();
-
-        AddApplicationPart::make($this->application)
-            ->add($trust = $this->createBusiness($applicants->first() ?: []))
+        $part = AddApplicationPart::make($this->application)
+            ->add($this->createBusiness($this->primaryApplicant($request)))
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();
 
-        AddApplicationPart::make($this->application)
-            ->add($this->createBusiness($trustee ?? []))
-            ->to($trust)
-            ->as(Part::trustee())
-            ->withPriority(1)
-            ->save();
-
-        $businesses->each(fn (array $business) => $this->createBusiness($business));
-
-        $request->collect('people')->each(fn (array $person) => $this->createPerson($person));
+        BusinessAddedToRoleTree::dispatch($this->application, $part);
 
         return $this->application;
     }

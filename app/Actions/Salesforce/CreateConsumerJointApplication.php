@@ -22,19 +22,10 @@ final class CreateConsumerJointApplication extends CreateApplication
             type: Values\LoanType::assetFinance()
         );
 
-        [$applicants] = $this->getParties($request->collect('people'));
-
         AddApplicationPart::make($this->application)
-            ->add($this->createPerson($applicants[0]))
+            ->add($this->createPerson($this->primaryApplicant($request)))
             ->toLoan()
             ->asPrimaryApplicant()
-            ->save();
-
-        AddApplicationPart::make($this->application)
-            ->add($this->createPerson($applicants[1] ?? []))
-            ->toLoan()
-            ->as(Kinds\Part::applicant())
-            ->withPriority(2)
             ->save();
 
         return $this->application;

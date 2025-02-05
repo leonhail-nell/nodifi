@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Salesforce;
 
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Http\Requests\Api\CreateSalesforceApplicationRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
@@ -22,17 +23,13 @@ final class CreateCommercialCompanyApplication extends CreateApplication
             type: Values\LoanType::assetFinance(),
         );
 
-        [$applicants, $businesses] = $this->getParties($request->collect('businesses'));
-
-        AddApplicationPart::make($this->application)
-            ->add($this->createBusiness($applicants->first() ?: []))
+        $part = AddApplicationPart::make($this->application)
+            ->add($this->createBusiness($this->primaryApplicant($request)))
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();
 
-        $businesses->each(fn (array $business) => $this->createBusiness($business));
-
-        $request->collect('people')->each(fn (array $person) => $this->createPerson($person));
+        BusinessAddedToRoleTree::dispatch($this->application, $part);
 
         return $this->application;
     }

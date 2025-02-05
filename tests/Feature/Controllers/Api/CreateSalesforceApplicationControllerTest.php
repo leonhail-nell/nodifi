@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Enums\Applications\ApplicationFormType;
 use App\Http\Controllers\Api\Application\CreateSalesforceApplicationController;
 use App\Models\Application\Application;
@@ -13,6 +14,7 @@ use App\Nodifi\Enum\Values;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
 use App\User;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -37,6 +39,58 @@ describe(CreateSalesforceApplicationController::class, function () {
             'groupId' => $user->groups->first()->id,
         ]))->assertForbidden();
     });
+
+    it('requires a primary applicant for each business application type', function (ApplicationType $type) {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        postJson(route('api.v2.salesforce.applications.store', [
+            'userId' => $user->id,
+            'groupId' => $user->groups->first()->id,
+            'financeForBusinessPurposes' => true,
+            'opportunityId' => 'abc123def456',
+            'applicationType' => $type->value,
+            'businesses' => [
+                [
+                    'isApplicant' => false,
+                    'businessLegalName' => 'A non-applicant business',
+                    'businessPhoneNumber' => '1800123456',
+                ],
+            ],
+        ]))->assertJsonValidationErrors('applicant');
+    })->with([
+        'Commercial' => [fn () => ApplicationType::commercialLending()],
+        'Company' => [fn () => ApplicationType::commercialCompany()],
+        'Partnership' => [fn () => ApplicationType::commercialPartnership()],
+        'Trust - Company Trustee' => [fn () => ApplicationType::commercialTrustCompanyTrustee()],
+        'Trust - Individual Trustee' => [fn () => ApplicationType::commercialTrustIndividualTrustee()],
+    ]);
+
+    it('requires a primary applicant for each individual application type', function (ApplicationType $type) {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        postJson(route('api.v2.salesforce.applications.store', [
+            'userId' => $user->id,
+            'groupId' => $user->groups->first()->id,
+            'financeForBusinessPurposes' => true,
+            'opportunityId' => 'abc123def456',
+            'applicationType' => $type->value,
+            'people' => [
+                [
+                    'isApplicant' => false,
+                    'firstName' => 'Testy',
+                    'lastName' => 'Test',
+                    'email' => 'testy.test@nodifi.test',
+                    'mobilePhone' => '0400000000',
+                ],
+            ],
+        ]))->assertJsonValidationErrors('applicant');
+    })->with([
+        'Individual' => [fn () => ApplicationType::consumerIndividual()],
+        'Joint' => [fn () => ApplicationType::consumerJoint()],
+        'Non-borrowing spouse' => [fn () => ApplicationType::consumerIndividualNonBorrowingSpouse()],
+        'PAYG chattel mortgage' => [fn () => ApplicationType::commercialPAYGChattelMortgage()],
+        'Sole trader' => [fn () => ApplicationType::commercialSoleTrader()],
+    ]);
 
     it('can create an individual application', function () {
         Passport::actingAs($user = test()->resolveActor('user'));
@@ -157,9 +211,9 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
-                ->where('name', 'Testy Test and Zesty Test')
+                ->where('name', 'Testy Test')
                 ->where('type', AppLoanType::consumerAsset()->value)
-                ->where('applicationType', ApplicationType::consumerJoint()->value)
+                ->where('applicationType', ApplicationType::consumerIndividual()->value)
                 ->where('applicantType', ApplicantType::person()->value)
                 ->where('isCommercial', false)
                 ->where('applicationFormType', ApplicationFormType::Individual->value)
@@ -170,15 +224,15 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerJoint())
+            ->type->toBe(Values\ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
             ->source_external_reference->toBe('abc123def456')
             ->loan->finance_for_business_purposes->toBe('No')
             ->addresses->toHaveCount(1)
-            ->occupancies->toHaveCount(2)
-            ->people->toHaveCount(2)
+            ->occupancies->toHaveCount(1)
+            ->people->toHaveCount(1)
             ->people->first()->name->toBe('Testy Test')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
@@ -187,19 +241,9 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->people->first()->occupancies->first()->address->state->toBe('SA')
             ->people->first()->occupancies->first()->address->postcode->toBe('5000')
             ->people->first()->occupancies->first()->address->country->toBe('Australia')
-            ->people->last()->name->toBe('Zesty Test')
-            ->people->last()->email->toBe('zesty.test@nodifi.test')
-            ->people->last()->mobile_phone->toBe('0487654321')
-            ->people->last()->occupancies->first()->address->address_line_1->toBe('1 Testing Street')
-            ->people->last()->occupancies->first()->address->suburb->toBe('Testingtohn')
-            ->people->last()->occupancies->first()->address->state->toBe('SA')
-            ->people->last()->occupancies->first()->address->postcode->toBe('5000')
-            ->people->last()->occupancies->first()->address->country->toBe('Australia')
-            ->parts->toHaveCount(2)
+            ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->first()->priority->toBe(1)
-            ->parts->last()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->last()->priority->toBe(2);
+            ->parts->first()->priority->toBe(1);
     });
 
     it('handles consumer joint application with no second applicant', function () {
@@ -235,7 +279,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testy Test')
                 ->where('type', AppLoanType::consumerAsset()->value)
-                ->where('applicationType', ApplicationType::consumerJoint()->value)
+                ->where('applicationType', ApplicationType::consumerIndividual()->value)
                 ->where('applicantType', ApplicantType::person()->value)
                 ->where('isCommercial', false)
                 ->where('applicationFormType', ApplicationFormType::Individual->value)
@@ -246,7 +290,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerJoint())
+            ->type->toBe(Values\ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -254,18 +298,13 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('No')
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
-            ->people->toHaveCount(2)
+            ->people->toHaveCount(1)
             ->people->first()->name->toBe('Testy Test')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
-            ->people->last()->name->toBeNull()
-            ->people->last()->email->toBeNull()
-            ->people->last()->mobile_phone->toBeNull()
-            ->parts->toHaveCount(2)
+            ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->first()->priority->toBe(1)
-            ->parts->last()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->last()->priority->toBe(2);
+            ->parts->first()->priority->toBe(1);
     });
 
     it('can create a non-borrowing spouse application', function () {
@@ -315,9 +354,9 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->where('ownerUsername', 'testing.user')
-                ->where('name', 'Testy Test and Zesty Test')
+                ->where('name', 'Testy Test')
                 ->where('type', AppLoanType::consumerAsset()->value)
-                ->where('applicationType', ApplicationType::consumerIndividualNonBorrowingSpouse()->value)
+                ->where('applicationType', ApplicationType::consumerIndividual()->value)
                 ->where('applicantType', ApplicantType::person()->value)
                 ->where('isCommercial', false)
                 ->where('applicationFormType', ApplicationFormType::Individual->value)
@@ -328,15 +367,15 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerIndividualNonBorrowingSpouse())
+            ->type->toBe(Values\ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
             ->source_external_reference->toBe('abc123def456')
             ->loan->finance_for_business_purposes->toBe('No')
             ->addresses->toHaveCount(1)
-            ->occupancies->toHaveCount(2)
-            ->people->toHaveCount(2)
+            ->occupancies->toHaveCount(1)
+            ->people->toHaveCount(1)
             ->people->first()->name->toBe('Testy Test')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
@@ -345,19 +384,9 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->people->first()->occupancies->first()->address->state->toBe('SA')
             ->people->first()->occupancies->first()->address->postcode->toBe('5000')
             ->people->first()->occupancies->first()->address->country->toBe('Australia')
-            ->people->last()->name->toBe('Zesty Test')
-            ->people->last()->email->toBe('zesty.test@nodifi.test')
-            ->people->last()->mobile_phone->toBe('0487654321')
-            ->people->last()->occupancies->first()->address->address_line_1->toBe('1 Testing Street')
-            ->people->last()->occupancies->first()->address->suburb->toBe('Testingtohn')
-            ->people->last()->occupancies->first()->address->state->toBe('SA')
-            ->people->last()->occupancies->first()->address->postcode->toBe('5000')
-            ->people->last()->occupancies->first()->address->country->toBe('Australia')
-            ->parts->toHaveCount(2)
+            ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->first()->priority->toBe(1)
-            ->parts->last()->kind_id->toBe(Kinds\Part::nonBorrowingSpouse()->value)
-            ->parts->last()->priority->toBeNull();
+            ->parts->first()->priority->toBe(1);
     });
 
     it('can create a non-borrowing spouse without passing a second person', function () {
@@ -393,7 +422,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Testy Test')
                 ->where('type', AppLoanType::consumerAsset()->value)
-                ->where('applicationType', ApplicationType::consumerIndividualNonBorrowingSpouse()->value)
+                ->where('applicationType', ApplicationType::consumerIndividual()->value)
                 ->where('applicantType', ApplicantType::person()->value)
                 ->where('isCommercial', false)
                 ->where('applicationFormType', ApplicationFormType::Individual->value)
@@ -404,7 +433,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect(Application::with('loan', 'addresses', 'occupancies', 'people.occupancies.address', 'parts')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::consumerIndividualNonBorrowingSpouse())
+            ->type->toBe(Values\ApplicationType::consumerIndividual())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -412,7 +441,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('No')
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
-            ->people->toHaveCount(2)
+            ->people->toHaveCount(1)
             ->people->first()->name->toBe('Testy Test')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
@@ -421,14 +450,9 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->people->first()->occupancies->first()->address->state->toBe('SA')
             ->people->first()->occupancies->first()->address->postcode->toBe('5000')
             ->people->first()->occupancies->first()->address->country->toBe('Australia')
-            ->people->last()->name->toBeNull()
-            ->people->last()->email->toBeNull()
-            ->people->last()->mobile_phone->toBeNull()
-            ->parts->toHaveCount(2)
+            ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->first()->priority->toBe(1)
-            ->parts->last()->kind_id->toBe(Kinds\Part::nonBorrowingSpouse()->value)
-            ->parts->last()->priority->toBeNull();
+            ->parts->first()->priority->toBe(1);
     });
 
     it('can create a company application', function () {
@@ -476,7 +500,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
+        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
             ->type->toBe(Values\ApplicationType::commercialCompany())
             ->owner->is($user)->toBeTrue()
@@ -495,10 +519,13 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->notes->toBe('This is some long text')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->first()->priority->toBe(1);
+            ->parts->first()->priority->toBe(1)
+            ->people_count->toBe(0);
     });
 
     it('can create a company application with multiple people', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -575,7 +602,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan')->withCount('businesses', 'people')->first())
+        expect($application = Application::with('loan')->withCount('businesses', 'people', 'parts')->first())
             ->not->toBeNull()
             ->type->toBe(Values\ApplicationType::commercialCompany())
             ->owner->is($user)->toBeTrue()
@@ -584,10 +611,15 @@ describe(CreateSalesforceApplicationController::class, function () {
             // explicit assertion against default kind when none is specified
             ->businesses->first()->kind_id->toBe(Kinds\Business::company()->value)
             ->businesses_count->toBe(1)
-            ->people_count->toBe(2);
+            ->people_count->toBe(0)
+            ->parts_count->toBe(1);
+
+        Event::assertDispatched(fn (BusinessAddedToRoleTree $event) => $event->application->is($application));
     });
 
     it('can create a partnership application', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -631,7 +663,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
+        expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
             ->type->toBe(Values\ApplicationType::commercialPartnership())
             ->owner->is($user)->toBeTrue()
@@ -649,10 +681,15 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->acn_number->toBe('345678901')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->first()->priority->toBe(1);
+            ->parts->first()->priority->toBe(1)
+            ->people_count->toBe(0);
+
+        Event::assertDispatched(fn (BusinessAddedToRoleTree $event) => $event->application->is($application));
     });
 
     it('can create a trust with individual trustee application', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -705,7 +742,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Individual Trust, A Trusting Company')
                 ->where('type', AppLoanType::commercialAsset()->value)
-                ->where('applicationType', ApplicationType::commercialTrustIndividualTrustee()->value)
+                ->where('applicationType', null)
                 ->where('applicantType', ApplicantType::business()->value)
                 ->where('isCommercial', true)
                 ->where('applicationFormType', ApplicationFormType::Business->value)
@@ -714,9 +751,9 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
+        expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialTrustIndividualTrustee())
+            ->type->toBeNull()
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -725,25 +762,22 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
-            ->people->toHaveCount(1)
             ->businesses->first()->kind_id->toBe(Kinds\Business::trust()->value)
             ->businesses->first()->business_legal_name->toBe('Individual Trust, A Trusting Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
-            ->parts->toHaveCount(2)
-            ->people->first()->first_name->toBe('Trusty')
-            ->people->first()->last_name->toBe('Individual')
+            ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
-            ->parts->last()->kind_id->toBe(Kinds\Part::trustee()->value)
-            ->parts->last()->priority->toBe(1)
-            ->parts->last()->child->toBeInstanceOf(Person::class)
-            ->parts->last()->child->first_name->toBe('Trusty')
-            ->parts->last()->child->last_name->toBe('Individual');
+            ->people_count->toBe(0);
+
+        Event::assertDispatched(fn (BusinessAddedToRoleTree $event) => $event->application->is($application));
     });
 
     it('handles trust with individual trust without trustee', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -777,7 +811,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Individual Trust, A Trusting Company')
                 ->where('type', AppLoanType::commercialAsset()->value)
-                ->where('applicationType', ApplicationType::commercialTrustIndividualTrustee()->value)
+                ->where('applicationType', null)
                 ->where('applicantType', ApplicantType::business()->value)
                 ->where('isCommercial', true)
                 ->where('applicationFormType', ApplicationFormType::Business->value)
@@ -786,9 +820,9 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
+        expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialTrustIndividualTrustee())
+            ->type->toBeNull()
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -797,24 +831,21 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
-            ->people->toHaveCount(1)
             ->businesses->first()->business_legal_name->toBe('Individual Trust, A Trusting Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
-            ->parts->toHaveCount(2)
-            ->people->first()->first_name->toBeNull()
-            ->people->first()->last_name->toBeNull()
+            ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
-            ->parts->last()->kind_id->toBe(Kinds\Part::trustee()->value)
-            ->parts->last()->priority->toBe(1)
-            ->parts->last()->child->toBeInstanceOf(Person::class)
-            ->parts->last()->child->first_name->toBeNull()
-            ->parts->last()->child->last_name->toBeNull();
+            ->people_count->toBe(0);
+
+        Event::assertDispatched(fn (BusinessAddedToRoleTree $event) => $event->application->is($application));
     });
 
     it('can create a trust with company trustee application', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -865,7 +896,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Company Trust, A Trusted Company')
                 ->where('type', AppLoanType::commercialAsset()->value)
-                ->where('applicationType', ApplicationType::commercialTrustCompanyTrustee()->value)
+                ->where('applicationType', null)
                 ->where('applicantType', ApplicantType::business()->value)
                 ->where('isCommercial', true)
                 ->where('applicationFormType', ApplicationFormType::Business->value)
@@ -874,9 +905,9 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
+        expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialTrustCompanyTrustee())
+            ->type->toBeNull()
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -884,21 +915,23 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->kind_id->toBe(Kinds\Loan::trust()->value)
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
-            ->businesses->toHaveCount(2)
+            ->businesses->toHaveCount(1)
             ->businesses->first()->business_legal_name->toBe('Company Trust, A Trusted Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
-            ->businesses->last()->business_legal_name->toBe('Company Trustee, A Trusty Company')
-            ->businesses->last()->registered_business_name->toBe('We Trust You')
-            ->parts->toHaveCount(2)
-            ->parts->last()->kind_id->toBe(Kinds\Part::trustee()->value)
-            ->parts->last()->priority->toBe(1)
-            ->parts->last()->child->toBeInstanceOf(Business::class)
-            ->parts->last()->child->business_legal_name->toBe('Company Trustee, A Trusty Company');
+            ->parts->toHaveCount(1)
+            ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
+            ->parts->first()->priority->toBe(1)
+            ->parts->first()->child->toBeInstanceOf(Business::class)
+            ->people_count->toBe(0);
+
+        Event::assertDispatched(fn (BusinessAddedToRoleTree $event) => $event->application->is($application));
     });
 
     it('handles trust with company trust without trustee', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -932,7 +965,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Company Trust, A Trusted Company')
                 ->where('type', AppLoanType::commercialAsset()->value)
-                ->where('applicationType', ApplicationType::commercialTrustCompanyTrustee()->value)
+                ->where('applicationType', null)
                 ->where('applicantType', ApplicantType::business()->value)
                 ->where('isCommercial', true)
                 ->where('applicationFormType', ApplicationFormType::Business->value)
@@ -941,9 +974,9 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
+        expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBe(Values\ApplicationType::commercialTrustCompanyTrustee())
+            ->type->toBeNull()
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -951,18 +984,17 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->kind_id->toBe(Kinds\Loan::trust()->value)
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
-            ->businesses->toHaveCount(2)
+            ->businesses->toHaveCount(1)
             ->businesses->first()->business_legal_name->toBe('Company Trust, A Trusted Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
-            ->businesses->last()->business_legal_name->toBeNull()
-            ->businesses->last()->registered_business_name->toBeNull()
-            ->parts->toHaveCount(2)
-            ->parts->last()->kind_id->toBe(Kinds\Part::trustee()->value)
-            ->parts->last()->priority->toBe(1)
-            ->parts->last()->child->toBeInstanceOf(Business::class)
-            ->parts->last()->child->business_legal_name->toBeNull();
+            ->parts->toHaveCount(1)
+            ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
+            ->parts->first()->priority->toBe(1)
+            ->people_count->toBe(0);
+
+        Event::assertDispatched(fn (BusinessAddedToRoleTree $event) => $event->application->is($application));
     });
 
     it('can create a sole trader application', function () {
@@ -1007,7 +1039,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
+        expect(Application::with('loan', 'addresses', 'parts')->withCount('businesses')->first())
             ->not->toBeNull()
             ->type->toBe(Values\ApplicationType::commercialSoleTrader())
             ->owner->is($user)->toBeTrue()
@@ -1025,10 +1057,13 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
-            ->parts->first()->child->toBeInstanceOf(Person::class);
+            ->parts->first()->child->toBeInstanceOf(Person::class)
+            ->businesses_count->toBe(0);
     });
 
     it('can create a commercial lending application', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -1071,7 +1106,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
+        expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
             ->type->toBe(Values\ApplicationType::commercialLending())
             ->owner->is($user)->toBeTrue()
@@ -1089,10 +1124,15 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->acn_number->toBe('345678901')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->first()->priority->toBe(1);
+            ->parts->first()->priority->toBe(1)
+            ->people_count->toBe(0);
+
+        Event::assertDispatched(fn (BusinessAddedToRoleTree $event) => $event->application->is($application));
     });
 
     it('can create a commercial lending application with multiple people', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -1169,14 +1209,16 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan')->withCount('businesses', 'people')->first())
+        expect($application = Application::with('loan')->withCount('businesses', 'people')->first())
             ->not->toBeNull()
             ->type->toBe(Values\ApplicationType::commercialLending())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
             ->businesses_count->toBe(1)
-            ->people_count->toBe(2);
+            ->people_count->toBe(0);
+
+        Event::assertDispatched(fn (BusinessAddedToRoleTree $event) => $event->application->is($application));
     });
 
     it('can handle multiple businesses', function () {
@@ -1232,11 +1274,11 @@ describe(CreateSalesforceApplicationController::class, function () {
         assertDatabaseCount(Application::class, 1);
 
         expect(Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->first())
-            ->businesses->toHaveCount(2)
-            ->businesses->last()->business_legal_name->toBe('Really Testing, Inc.')
-            ->businesses->last()->registered_business_name->toBe("We're serious about testing")
-            ->businesses->last()->abn_number->toBe('23456789012')
-            ->businesses->last()->acn_number->toBe('456789012')
+            ->businesses->toHaveCount(1)
+            ->businesses->first()->business_legal_name->toBe('Testing Widgets Pty Ltd')
+            ->businesses->first()->registered_business_name->toBe('Really Testing Widgets')
+            ->businesses->first()->abn_number->toBe('12345678901')
+            ->businesses->first()->acn_number->toBe('345678901')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
@@ -1285,7 +1327,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         assertDatabaseCount(Application::class, 1);
 
-        expect(Application::with('loan', 'addresses', 'people.occupancies.address', 'parts')->first())
+        expect(Application::with('loan', 'addresses', 'people.occupancies.address', 'parts')->withCount('businesses')->first())
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
@@ -1303,6 +1345,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->people->first()->occupancies->first()->address->country->toBe('Australia')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
-            ->parts->first()->priority->toBe(1);
+            ->parts->first()->priority->toBe(1)
+            ->businesses_count->toBe(0);
     });
 });

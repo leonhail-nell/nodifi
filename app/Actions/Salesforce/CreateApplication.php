@@ -13,7 +13,7 @@ use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
-use Illuminate\Support\Collection;
+use App\Nodifi\Enum\Values\ApplicationType;
 use RuntimeException;
 
 abstract class CreateApplication
@@ -36,8 +36,10 @@ abstract class CreateApplication
         ]);
     }
 
-    protected function createBusiness(array $data): Business
+    protected function createBusiness(?array $data = []): Business
     {
+        $data ??= [];
+
         /** @var \App\Models\Application\Business */
         $business = $this->application->businesses()->create([
             'kind_id' => (Kinds\Business::tryFromNull($data['kind'] ?? null) ?: Kinds\Business::company())->value,
@@ -87,8 +89,10 @@ abstract class CreateApplication
         $occupancy->save();
     }
 
-    protected function createPerson(array $data): Person
+    protected function createPerson(?array $data = []): Person
     {
+        $data ??= [];
+
         $person = $this->application->people()->create([
             'kind_id' => Kinds\Person::individual()->value,
             'first_name' => $data['firstName'] ?? null,
@@ -140,15 +144,24 @@ abstract class CreateApplication
         return hash('sha256', $json);
     }
 
-    protected function getParties(Collection $parties): Collection
+    protected function primaryApplicant(CreateSalesforceApplicationRequest $request): ?array
     {
-        return $parties->partition(
-            fn (array $party) => (bool) ($party['isApplicant'] ?? false) === true
-        );
-    }
+        return once(function () use ($request) {
+            $applicationType = ApplicationType::from($request->input('applicationType'));
+            $forBusiness = $request->boolean('financeForBusinessPurposes');
+            $isSoleTrader = ApplicationType::commercialSoleTrader()->equals($applicationType);
+            $isChattelMortgage = ApplicationType::commercialPAYGChattelMortgage()->equals($applicationType);
 
-    protected function primaryApplicant(Collection $parties): ?array
-    {
-        return $parties->first(fn (array $party) => (bool) ($party['isApplicant'] ?? false) === true);
+            $parties = match (true) {
+                $forBusiness && $isSoleTrader,
+                $forBusiness && $isChattelMortgage,
+                $forBusiness === false => 'people',
+                default => 'businesses',
+            };
+
+            return $request->collect($parties)->firstWhere(
+                fn (array $party) => (bool) $party['isApplicant'] === true
+            );
+        });
     }
 }

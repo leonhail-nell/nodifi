@@ -22,21 +22,10 @@ final class CreateConsumerIndividualNonBorrowingSpouseApplication extends Create
             type: Values\LoanType::assetFinance()
         );
 
-        $applicant = $this->primaryApplicant($request->collect('people'));
-        $spouse = $request->collect('people')->first(
-            fn (array $person) => (bool) ($person['isApplicant'] ?? false) === false
-        );
-
         AddApplicationPart::make($this->application)
-            ->add($this->createPerson($applicant ?: []))
+            ->add($this->createPerson($this->primaryApplicant($request)))
             ->toLoan()
             ->asPrimaryApplicant()
-            ->save();
-
-        AddApplicationPart::make($this->application)
-            ->add($this->createPerson($spouse ?? []))
-            ->toLoan()
-            ->as(Kinds\Part::nonBorrowingSpouse())
             ->save();
 
         return $this->application;

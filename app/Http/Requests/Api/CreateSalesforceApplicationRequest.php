@@ -14,6 +14,7 @@ use App\User;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class CreateSalesforceApplicationRequest extends FormRequest
 {
@@ -154,6 +155,31 @@ class CreateSalesforceApplicationRequest extends FormRequest
             'businesses.*.registeredAddress' => [
                 'array:streetNumber,streetName,streetType,suburb,state,postcode,country',
             ],
+        ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                $type = ApplicationType::from($this->input('applicationType'));
+
+                $applicant = match (true) {
+                    $type->isConsumerIndividual(),
+                    $type->isConsumerJoint(),
+                    $type->isConsumerIndividualNonBorrowingSpouse(),
+                    $type->isCommercialPAYGChattelMortgage(),
+                    $type->isCommercialSoleTrader() => 'people',
+                    default => 'businesses',
+                };
+
+                if ($this->collect($applicant)->where('isApplicant', true)->isEmpty()) {
+                    $validator->errors()->add(
+                        key: 'applicant',
+                        message: "Applicant missing for application type `{$type->value}`."
+                    );
+                }
+            },
         ];
     }
 }

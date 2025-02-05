@@ -22,10 +22,8 @@ final class CreateCommercialSoleTraderApplication extends CreateApplication
             type: Values\LoanType::assetFinance()
         );
 
-        [$applicants, $people] = $this->getParties($request->collect('people'));
-
         AddApplicationPart::make($this->application)
-            ->add($this->createPerson($applicants->first() ?: []))
+            ->add($this->createPerson($this->primaryApplicant($request)))
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();
