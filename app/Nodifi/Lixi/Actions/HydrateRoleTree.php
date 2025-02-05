@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Models\Application\Trust;
 use App\Nodifi\Contracts\ReferencesEntity;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
@@ -77,12 +79,16 @@ class HydrateRoleTree extends LixiAction
 
         $child = $this->ensureRelatedEntityExists($related);
 
-        AddApplicationPart::make($this->getApplication())
+        $part = AddApplicationPart::make($this->getApplication())
             ->add($child)
             ->as($part)
             ->withPriority(null)
             ->to($parent)
             ->save();
+
+        if ($related instanceof RelatedCompany) {
+            BusinessAddedToRoleTree::dispatch($this->getApplication(), $part);
+        }
 
         collect($related->director ?? [])->each(
             fn (ReferencesEntity $director) => $this->addRelatedPart($director, $child, Part::director())

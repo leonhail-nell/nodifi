@@ -204,3 +204,29 @@ it('correctly hydrates directors who are guarantors', function () {
         ->directors->toHaveCount(2)
         ->beneficiaries->toHaveCount(2);
 });
+
+it('creates financial scorecards for related companies', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-16247-commercial-finance')));
+
+    /** @var \App\Models\Application\Business $primaryApplication */
+    $traveler->setFamResource(
+        'Family_394526',
+        ($primaryApplication = $application->businesses()->save(Business::factory()->make()))->getKey()
+    );
+
+    // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
+    AddApplicationPart::make($application)->add($primaryApplication)->toLoan()->asPrimaryApplicant()->save();
+
+    /** @var \App\Models\Application\Business $relatedCompany */
+    // Family_Family_383247 Shareholder
+    $traveler->setFamResource(
+        'Family_394527',
+        ($relatedCompany = $application->businesses()->save(Business::factory()->make()))->getKey()
+    );
+
+    $this->invokeAction(HydrateRoleTree::class, $traveler);
+
+    expect($relatedCompany->financialScorecard())->not->toBeNull();
+});
