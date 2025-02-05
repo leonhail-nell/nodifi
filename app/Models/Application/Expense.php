@@ -11,7 +11,9 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use App\Observers\Application\ExpenseObserver;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -24,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
  * @property \App\DataTransferObjects\Lender\Expense $lender
  * @property-read \App\Nodifi\Money\Money $monthly_amount
  */
+#[ObservedBy(ExpenseObserver::class)]
 class Expense extends Model
 {
     use CastsEnums;
@@ -333,6 +336,22 @@ class Expense extends Model
     public function doesntHaveLiability(): bool
     {
         return $this->liabilities->isEmpty();
+    }
+
+    public function livingExpenseFields(): array
+    {
+        return [
+            'living_food_and_clothing',
+            'living_transport',
+            'living_utilities_and_rates',
+            'living_lifestyle',
+            'living_tv_and_communications',
+            'living_child_care_fees',
+            'living_family_maintenance',
+            'living_insurance',
+            'living_education',
+            'living_other_living_expenses',
+        ];
     }
 
     protected function lender(): Attribute

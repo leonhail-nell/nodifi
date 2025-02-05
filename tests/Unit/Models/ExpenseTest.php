@@ -197,6 +197,48 @@ it('can filter living expenses', function () {
         ->toBe($livingExpense->id);
 });
 
+it('will create a living expense record when expense is created', function () {
+    config(['features.create_living_expense.enabled' => true]);
+    $expense = Expense::factory()->livingExpenses()->create();
+
+    expect($expense->livingExpenses)->toHaveCount(10);
+});
+
+it('will create a living expense record when expense is updated', function () {
+    config(['features.create_living_expense.enabled' => true]);
+    $expense = Expense::factory()->livingExpenses()->create();
+
+    $expense->update([
+        'living_food_and_clothing' => 15.00,
+        'living_transport' => 20.00,
+        'living_utilities_and_rates' => 30.00,
+        'living_lifestyle' => 100.00,
+        'living_tv_and_communications' => 10.00,
+        'living_child_care_fees' => 0,
+        'living_family_maintenance' => 11.00,
+        'living_insurance' => 200.00,
+        'living_education' => 10.00,
+        'living_other_living_expenses' => 300.00,
+    ]);
+
+    expect($expense->fresh()->livingExpenses)->toHaveCount(10);
+});
+
+it('will not create a living expense record if kind is not living expense', function () {
+    config(['features.create_living_expense.enabled' => true]);
+    $expense = Expense::factory()->withApplication()->mortgageInvestment()->create();
+
+    expect($expense->livingExpenses)->toHaveCount(0);
+});
+
+it('will not create a living expense record if feature is disabled', function () {
+    config(['features.create_living_expense.enabled' => false]);
+
+    $expense = Expense::factory()->livingExpenses()->create();
+
+    expect($expense->livingExpenses)->toHaveCount(0);
+});
+
 dataset('livingExpensesProvider', function () {
     return [
         'Living Expenses' => [fn () => KindsExpense::livingExpenses(), true],

@@ -25,4 +25,13 @@ class LivingExpense
             type: $livingExpense->type
         );
     }
+
+    public static function fromExpense(Models\Expense $expense, string $fieldName): self
+    {
+        return new self(
+            frequency: Frequency::monthly(),
+            amount: Money::make($expense->$fieldName),
+            type: LivingExpenseType::fromExpense($fieldName)
+        );
+    }
 }

@@ -85,4 +85,20 @@ enum LivingExpenseType: string
         return collect(self::cases())
             ->firstOrFail(fn ($case) => strtolower($case->name) === strtolower($name));
     }
+
+    public static function fromExpense(string $field): self
+    {
+        return match ($field) {
+            'living_food_and_clothing' => self::GroceriesFoodAndAlcohol,
+            'living_transport' => self::MotorVehicleMaintenance,
+            'living_utilities_and_rates' => self::Electricity,
+            'living_lifestyle' => self::RecreationAndEntertainment,
+            'living_tv_and_communications' => self::PhoneAndInternet,
+            'living_child_care_fees' => self::EarlyChildhoodEducation,
+            'living_family_maintenance' => self::FamilyMaintenance,
+            'living_insurance' => self::HomeAndContentsInsurance,
+            'living_education' => self::PublicSchooling,
+            default => self::OtherGeneralLiving,
+        };
+    }
 }
