@@ -842,8 +842,7 @@ class Application extends Model
             Kinds\Loan::soleTrader() => (string) ApplicationType::commercialSoleTrader(),
             Kinds\Loan::trust() => match ($this->primaryBusiness()?->childParts->first()?->child?->kind_id) {
                 (string) Kinds\Person::individual() => (string) ApplicationType::commercialTrustIndividualTrustee(),
-                (string) Kinds\Business::company() => (string) ApplicationType::commercialTrustCompanyTrustee(),
-                default => null,
+                default => (string) ApplicationType::commercialTrustCompanyTrustee(),
             },
             default => null,
         };

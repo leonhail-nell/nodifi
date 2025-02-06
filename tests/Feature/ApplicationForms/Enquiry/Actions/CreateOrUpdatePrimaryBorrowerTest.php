@@ -223,7 +223,7 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
     it('sets the loan kind when creating the primary borrower', function (
         Kinds\Business $businessKind,
         Kinds\Loan $expectedLoanKind,
-        ?string $expectedApplicationType,
+        ApplicationType $expectedApplicationType,
     ) {
         $application = Application::factory()->withLoan([
             'kind_id' => (string) Kinds\Loan::individual(),
@@ -239,24 +239,24 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
 
         expect($application->refresh()->primaryBusiness()->kind_id)->toBe((string) $businessKind);
         expect($application->loan->kind_id)->toBe((string) $expectedLoanKind);
-        expect($application->type?->value)->toBe($expectedApplicationType);
+        expect($application->type->value)->toEqual($expectedApplicationType);
     })->with([
         'Company' => [
             fn () => Kinds\Business::company(),
             fn () => Kinds\Loan::company(),
-            fn () => (string) ApplicationType::commercialCompany(),
+            fn () => ApplicationType::commercialCompany(),
         ],
         'Trust' => [
             fn () => Kinds\Business::trust(),
             fn () => Kinds\Loan::trust(),
             // A trust application type cannot be resolved from the primary
-            // business alone.
-            fn () => null,
+            // business alone, but we default to a company trustee.
+            fn () => ApplicationType::commercialTrustCompanyTrustee(),
         ],
         'Partnership' => [
             fn () => Kinds\Business::partnership(),
             fn () => Kinds\Loan::partnership(),
-            fn () => (string) ApplicationType::commercialPartnership(),
+            fn () => ApplicationType::commercialPartnership(),
         ],
     ]);
 });

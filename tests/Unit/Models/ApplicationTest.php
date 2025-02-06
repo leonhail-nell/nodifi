@@ -491,6 +491,21 @@ it('identifies consumer application when loan is missing', function () {
     $this->assertFalse($application->isCommercial());
 });
 
+it('defaults to company trustee application type when there is no trustee', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+    $application->loan()->save(Loan::factory()->commercial()->trust()->make());
+    $trust = $application->businesses()->save(Business::factory()->trust()->make());
+
+    AddApplicationPart::make($application)
+        ->add($trust)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    expect($application->refresh()->type)->toEqual(ApplicationType::commercialTrustCompanyTrustee());
+});
+
 it('uses correct security type', function (string $kindId, string $securityType) {
     $purchase = Purchase::factory(['kind_id' => $kindId])->withApplication()->create();
 

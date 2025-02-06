@@ -147,6 +147,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
             ->people->toHaveCount(1)
+            ->people->first()->kind_id->toEqual(Kinds\Person::individual())
             ->people->first()->name->toBe('Testy van der Test')
             ->people->first()->date_of_birth->toDateString()->toBe('1970-01-01')
             ->people->first()->email->toBe('testy.test@nodifi.test')
@@ -233,6 +234,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
             ->people->toHaveCount(1)
+            ->people->first()->kind_id->toEqual(Kinds\Person::individual())
             ->people->first()->name->toBe('Testy Test')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
@@ -299,6 +301,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
             ->people->toHaveCount(1)
+            ->people->first()->kind_id->toEqual(Kinds\Person::individual())
             ->people->first()->name->toBe('Testy Test')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
@@ -376,6 +379,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
             ->people->toHaveCount(1)
+            ->people->first()->kind_id->toEqual(Kinds\Person::individual())
             ->people->first()->name->toBe('Testy Test')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
@@ -442,6 +446,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->addresses->toHaveCount(1)
             ->occupancies->toHaveCount(1)
             ->people->toHaveCount(1)
+            ->people->first()->kind_id->toEqual(Kinds\Person::individual())
             ->people->first()->name->toBe('Testy Test')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
@@ -511,7 +516,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
-            ->businesses->first()->kind_id->toBe(Kinds\Business::company()->value)
+            ->businesses->first()->kind_id->toEqual(Kinds\Business::company())
             ->businesses->first()->business_legal_name->toBe('Testing Widgets Pty Ltd')
             ->businesses->first()->registered_business_name->toBe('Really Testing Widgets')
             ->businesses->first()->abn_number->toBe('12345678901')
@@ -609,7 +614,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
             // explicit assertion against default kind when none is specified
-            ->businesses->first()->kind_id->toBe(Kinds\Business::company()->value)
+            ->businesses->first()->kind_id->toEqual(Kinds\Business::company())
             ->businesses_count->toBe(1)
             ->people_count->toBe(0)
             ->parts_count->toBe(1);
@@ -670,7 +675,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
             ->source_external_reference->toBe('abc123def456')
-            ->loan->kind_id->toBe(Kinds\Loan::partnership()->value)
+            ->loan->kind_id->toEqual(Kinds\Loan::partnership())
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
@@ -742,7 +747,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Individual Trust, A Trusting Company')
                 ->where('type', AppLoanType::commercialAsset()->value)
-                ->where('applicationType', null)
+                ->where('applicationType', ApplicationType::commercialTrustCompanyTrustee()->value)
                 ->where('applicantType', ApplicantType::business()->value)
                 ->where('isCommercial', true)
                 ->where('applicationFormType', ApplicationFormType::Business->value)
@@ -753,16 +758,16 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBeNull()
+            ->type->toBe(ApplicationType::commercialTrustCompanyTrustee())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
             ->source_external_reference->toBe('abc123def456')
-            ->loan->kind_id->toBe(Kinds\Loan::trust()->value)
+            ->loan->kind_id->toEqual(Kinds\Loan::trust())
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
-            ->businesses->first()->kind_id->toBe(Kinds\Business::trust()->value)
+            ->businesses->first()->kind_id->toEqual(Kinds\Business::trust())
             ->businesses->first()->business_legal_name->toBe('Individual Trust, A Trusting Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
@@ -788,6 +793,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'applicationType' => Values\ApplicationType::commercialTrustIndividualTrustee()->value,
             'businesses' => [
                 [
+                    'kind' => Kinds\Business::trust()->label,
                     'businessLegalName' => 'Individual Trust, A Trusting Company',
                     'registeredBusinessName' => 'You Can Trust Us',
                     'abnNumber' => '12345678901',
@@ -811,7 +817,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Individual Trust, A Trusting Company')
                 ->where('type', AppLoanType::commercialAsset()->value)
-                ->where('applicationType', null)
+                ->where('applicationType', ApplicationType::commercialTrustCompanyTrustee()->value)
                 ->where('applicantType', ApplicantType::business()->value)
                 ->where('isCommercial', true)
                 ->where('applicationFormType', ApplicationFormType::Business->value)
@@ -822,7 +828,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBeNull()
+            ->type->toBe(ApplicationType::commercialTrustCompanyTrustee())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -831,6 +837,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
+            ->businesses->first()->kind_id->toEqual(Kinds\Business::trust())
             ->businesses->first()->business_legal_name->toBe('Individual Trust, A Trusting Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
@@ -856,6 +863,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'applicationType' => Values\ApplicationType::commercialTrustCompanyTrustee()->value,
             'businesses' => [
                 [
+                    'kind' => Kinds\Business::trust()->label,
                     'businessLegalName' => 'Company Trust, A Trusted Company',
                     'registeredBusinessName' => 'You Can Trust Us',
                     'abnNumber' => '12345678901',
@@ -873,6 +881,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                     ],
                 ],
                 [
+                    'kind' => Kinds\Business::trust()->label,
                     'businessLegalName' => 'Company Trustee, A Trusty Company',
                     'registeredBusinessName' => 'We Trust You',
                     'abnNumber' => '12345678901',
@@ -896,7 +905,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Company Trust, A Trusted Company')
                 ->where('type', AppLoanType::commercialAsset()->value)
-                ->where('applicationType', null)
+                ->where('applicationType', ApplicationType::commercialTrustCompanyTrustee()->value)
                 ->where('applicantType', ApplicantType::business()->value)
                 ->where('isCommercial', true)
                 ->where('applicationFormType', ApplicationFormType::Business->value)
@@ -907,7 +916,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBeNull()
+            ->type->toBe(ApplicationType::commercialTrustCompanyTrustee())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -916,6 +925,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
+            ->businesses->first()->kind_id->toEqual(Kinds\Business::trust())
             ->businesses->first()->business_legal_name->toBe('Company Trust, A Trusted Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
@@ -942,6 +952,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             'applicationType' => Values\ApplicationType::commercialTrustCompanyTrustee()->value,
             'businesses' => [
                 [
+                    'kind' => Kinds\Business::trust()->label,
                     'businessLegalName' => 'Company Trust, A Trusted Company',
                     'registeredBusinessName' => 'You Can Trust Us',
                     'abnNumber' => '12345678901',
@@ -965,7 +976,7 @@ describe(CreateSalesforceApplicationController::class, function () {
                 ->where('ownerUsername', 'testing.user')
                 ->where('name', 'Company Trust, A Trusted Company')
                 ->where('type', AppLoanType::commercialAsset()->value)
-                ->where('applicationType', null)
+                ->where('applicationType', ApplicationType::commercialTrustCompanyTrustee()->value)
                 ->where('applicantType', ApplicantType::business()->value)
                 ->where('isCommercial', true)
                 ->where('applicationFormType', ApplicationFormType::Business->value)
@@ -976,7 +987,7 @@ describe(CreateSalesforceApplicationController::class, function () {
 
         expect($application = Application::with('loan', 'addresses', 'businesses.addresses', 'parts')->withCount('people')->first())
             ->not->toBeNull()
-            ->type->toBeNull()
+            ->type->toBe(ApplicationType::commercialTrustCompanyTrustee())
             ->owner->is($user)->toBeTrue()
             ->group->is($user->groups->first())->toBeTrue()
             ->loan->not->toBeNull()
@@ -985,6 +996,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
+            ->businesses->first()->kind_id->toEqual(Kinds\Business::trust())
             ->businesses->first()->business_legal_name->toBe('Company Trust, A Trusted Company')
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
@@ -1118,6 +1130,7 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->loan->finance_for_business_purposes->toBe('Yes')
             ->addresses->toHaveCount(1)
             ->businesses->toHaveCount(1)
+            ->businesses->first()->kind_id->toEqual(Kinds\Business::company())
             ->businesses->first()->business_legal_name->toBe('Inject The Cash')
             ->businesses->first()->registered_business_name->toBe('Seriously, We Need Cash')
             ->businesses->first()->abn_number->toBe('12345678901')
