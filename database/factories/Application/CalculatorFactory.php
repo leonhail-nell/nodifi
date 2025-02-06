@@ -5,6 +5,7 @@ namespace Database\Factories\Application;
 use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\BusinessActivityStatements\Data\FiscalQuarter;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\Enums\DataSource;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
@@ -56,6 +57,7 @@ class CalculatorFactory extends Factory
                     ),
                 ])
             ),
+            'data_source' => DataSource::All,
         ];
     }
 
@@ -223,6 +225,7 @@ class CalculatorFactory extends Factory
                     ],
                 ],
             ]),
+            'data_source' => DataSource::All->value,
         ]);
     }
 
@@ -293,6 +296,7 @@ class CalculatorFactory extends Factory
                     gst: $fixedCost,
                     capitalisedInterest: $fixedCost,
                 )),
+            'data_source' => null,
         ]);
     }
 
@@ -333,6 +337,7 @@ class CalculatorFactory extends Factory
                 notes: '',
                 regularRepaymentAdjustment: '0.00',
             ),
+            'data_source' => null,
         ]);
     }
 
@@ -388,6 +393,7 @@ class CalculatorFactory extends Factory
                 regularRepaymentAdjustment: '0.00',
                 notes: 'These are some notes',
             ),
+            'data_source' => null,
         ]);
     }
 }

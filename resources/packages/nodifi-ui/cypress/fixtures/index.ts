@@ -11,6 +11,8 @@ import basCalculator from './basCalculator.json';
 import brokerHub from './brokerHub.json';
 import business from './business.json';
 import calculator from './calculator.json';
+import businesses from './businesses.json'
+import financialScorecardCalculator from './financialScorecardCalculator.json'
 import connectors from './connectors.json';
 import creditPapers from './creditPapers.json';
 import currentUser from './currentUser.json';
@@ -62,6 +64,8 @@ export {
   brokerHub,
   business,
   calculator,
+  businesses,
+  financialScorecardCalculator,
   connectors,
   creditPapers,
   currentUser,

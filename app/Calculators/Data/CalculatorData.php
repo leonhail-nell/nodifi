@@ -6,6 +6,7 @@ namespace App\Calculators\Data;
 
 use App\Calculators\Enums\AggregationMethod;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\Enums\DataSource;
 use App\Data\Data;
 use App\Models as Models;
 use Carbon\CarbonInterface;
@@ -22,6 +23,7 @@ class CalculatorData extends Data
         public CalculatorType $type,
         public CarbonInterface $createdAt,
         public ?AggregationMethod $aggregationMethod,
+        public ?DataSource $dataSource,
         public bool $isAggregable,
         public ?CalculatorInput $input,
         public ?CalculatorOutput $output,
@@ -48,6 +50,7 @@ class CalculatorData extends Data
                 $calculator->businesses->merge($calculator->people),
             ),
             aggregationMethod: static::aggregationMethod($calculator),
+            dataSource: $calculator->data_source,
             isAggregable: $calculator->shouldAggregate(),
             isForConsolidatedGroup: $calculator->isForApplication(),
             aggregateChildren: $calculator->aggregate_children ?: [],

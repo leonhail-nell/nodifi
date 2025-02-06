@@ -9,6 +9,7 @@ use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Actions\UpdateCalculatorAction;
 use App\Calculators\Data\CalculatorData;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\Enums\DataSource;
 use App\Calculators\Requests\DeleteCalculatorRequest;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Calculators\Requests\UpdateCalculatorRequest;
@@ -47,6 +48,7 @@ class CalculatorController
             $action->__invoke(
                 type: $request->enum('type', CalculatorType::class),
                 input: $request->input('input'),
+                dataSource: $request->enum('dataSource', DataSource::class),
                 aggregateChildren: $request->collect('aggregateChildren'),
                 parties: $request->collect('parties'),
                 application: $application
@@ -64,6 +66,7 @@ class CalculatorController
             $action->__invoke(
                 calculator: $calculator,
                 input: $request->input('input'),
+                dataSource: $request->enum('dataSource', DataSource::class),
                 aggregateChildren: $request->collect('aggregateChildren'),
                 parties: $request->collect('parties'),
             ),

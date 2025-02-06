@@ -32,6 +32,10 @@ class StoreCalculatorRequest extends FormRequest
                 'sometimes',
                 'array',
             ],
+            'dataSource' => [
+                'string',
+                'nullable',
+            ],
             'aggregateChildren' => [
                 'nullable',
                 'sometimes',

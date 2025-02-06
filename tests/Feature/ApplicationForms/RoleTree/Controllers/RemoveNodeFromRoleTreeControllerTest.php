@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\RoleTree\Controllers\RemoveNodeFromRoleTreeController;
-use App\ApplicationForms\RoleTree\Events\SpvRemovedFromRoleTree;
+use App\ApplicationForms\RoleTree\Events\BusinessRemovedFromRoleTree;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Calculator;
@@ -85,7 +85,7 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
     });
 
     it('deletes an spv from the role tree and triggers a removal event', function () {
-        Event::fake(SpvRemovedFromRoleTree::class);
+        Event::fake(BusinessRemovedFromRoleTree::class);
 
         $part = AddApplicationPart::make($this->application)
             ->add($spv = Business::factory()->trust()->create())
@@ -102,7 +102,7 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
         )
             ->assertNoContent();
 
-        Event::assertDispatched(SpvRemovedFromRoleTree::class);
+        Event::assertDispatched(BusinessRemovedFromRoleTree::class);
 
         expect(Part::find($part->id))->toBeNull()
             ->and($this->application->refresh()->loan)->not->toBeNull()
@@ -110,7 +110,7 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
     });
 
     it('deletes an individual entity from the role tree and do not trigger removal event', function () {
-        Event::fake(SpvRemovedFromRoleTree::class);
+        Event::fake(BusinessRemovedFromRoleTree::class);
 
         $part = AddApplicationPart::make($this->application)
             ->add($spv = Person::factory()->create())
@@ -127,7 +127,7 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
         )
             ->assertNoContent();
 
-        Event::assertNotDispatched(SpvRemovedFromRoleTree::class);
+        Event::assertNotDispatched(BusinessRemovedFromRoleTree::class);
 
         expect(Part::find($part->id))->toBeNull()
             ->and($this->application->refresh()->loan)->not->toBeNull()

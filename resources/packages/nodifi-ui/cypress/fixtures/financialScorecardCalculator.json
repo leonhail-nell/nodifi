@@ -1,0 +1,874 @@
+{
+  "get": {
+    "id": "271792137483694080",
+    "type": "Financial Scorecard",
+    "createdAt": "2025-01-29",
+    "aggregationMethod": "automatic",
+    "dataSource": "all",
+    "isAggregable": true,
+    "input": {
+      "businessName": "",
+      "businessId": "",
+      "numberOfPeriods": "1",
+      "periodType": "Financial Year",
+      "description": "",
+      "toYear": "2025",
+      "periods": [
+        {
+          "grossMargin": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "netProfitAfterTax": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "ebitda": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "numberOfDays": 365,
+          "operatingExpenses": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "cashRatio": {
+            "workingCapitalDays": 0,
+            "receivableDays": 0,
+            "inventoryDays": 0,
+            "payablesDays": 0
+          },
+          "year": "2025",
+          "dataType": "Draft",
+          "numberOfMonths": "12",
+          "operatingRevenue": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "costOfGoodsSold": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "taxPaid": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "netProfitBeforeTax": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "interestPaid": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "depreciationAmount": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "totalIncomeExpenseAdjustments": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "ownersSalaryAdjustments": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "dividends": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "balanceSheet": {
+            "netPosition": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "numberOfMonths": "12",
+            "cash": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "accountsReceivable": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "inventory": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "fixedAssets": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "totalAssets": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "totalCurrentAssets": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "accountsPayable": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "totalLiabilities": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "totalCurrentLiabilities": {
+              "value": "0.00",
+              "currency": "$0.00"
+            }
+          },
+          "lending": null,
+          "annualisationCommentary": null
+        }
+      ],
+      "collectedPeriods": []
+    },
+    "output": null,
+    "isForConsolidatedGroup": true,
+    "aggregateChildren": ["275389327827951616", "275389383461421056", "275389383461421057"],
+    "analysis": {
+      "id": "275391128830586880",
+      "profitability": {
+        "charts": [],
+        "comments": "",
+        "data": [
+          {
+            "year": "2025",
+            "grossProfitMarginPercentage": 100,
+            "netProfitMarginPercentage": 100,
+            "revenueGrowth": null,
+            "returnOnAssets": null,
+            "returnOnEquity": null,
+            "ebitda": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "period1": null,
+            "period2": {
+              "grossMargin": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "netProfitAfterTax": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "ebitda": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "numberOfDays": 365,
+              "operatingExpenses": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "cashRatio": {
+                "workingCapitalDays": 0,
+                "receivableDays": 0,
+                "inventoryDays": 0,
+                "payablesDays": 0
+              },
+              "year": "2025",
+              "dataType": "Draft",
+              "numberOfMonths": "12",
+              "operatingRevenue": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "costOfGoodsSold": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "taxPaid": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "netProfitBeforeTax": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "interestPaid": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "depreciationAmount": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "totalIncomeExpenseAdjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "ownersSalaryAdjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "dividends": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "balanceSheet": {
+                "netPosition": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "numberOfMonths": "12",
+                "cash": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "accountsReceivable": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "inventory": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "fixedAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalCurrentAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "accountsPayable": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalLiabilities": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalCurrentLiabilities": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                }
+              },
+              "lending": null,
+              "annualisationCommentary": null
+            }
+          }
+        ]
+      },
+      "cashFlow": {
+        "charts": [],
+        "comments": "",
+        "cashFlowData": [
+          {
+            "year": "2025",
+            "cashReceivedFromCustomers": null,
+            "cashPaidToSuppliers": null,
+            "grossCashMargin": null,
+            "netCashProfit": null,
+            "differenceBetweenEbitdaAndProfit": null,
+            "period1": null,
+            "period2": {
+              "grossMargin": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "netProfitAfterTax": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "ebitda": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "numberOfDays": 365,
+              "operatingExpenses": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "cashRatio": {
+                "workingCapitalDays": 0,
+                "receivableDays": 0,
+                "inventoryDays": 0,
+                "payablesDays": 0
+              },
+              "year": "2025",
+              "dataType": "Draft",
+              "numberOfMonths": "12",
+              "operatingRevenue": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "costOfGoodsSold": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "taxPaid": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "netProfitBeforeTax": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "interestPaid": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "depreciationAmount": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "totalIncomeExpenseAdjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "ownersSalaryAdjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "dividends": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "balanceSheet": {
+                "netPosition": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "numberOfMonths": "12",
+                "cash": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "accountsReceivable": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "inventory": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "fixedAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalCurrentAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "accountsPayable": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalLiabilities": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalCurrentLiabilities": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                }
+              },
+              "lending": null,
+              "annualisationCommentary": null
+            }
+          }
+        ],
+        "cashRatioData": [
+          {
+            "workingCapitalDays": 0,
+            "year": "2025",
+            "receivableDays": 0,
+            "inventoryDays": 0,
+            "payablesDays": 0,
+            "isAnnualised": false
+          }
+        ]
+      },
+      "fundingAndServicing": {
+        "charts": [],
+        "comments": "",
+        "data": [
+          {
+            "year": "2025",
+            "debtToAssets": 0,
+            "debtToEquity": 0,
+            "debtToEbitda": 0,
+            "interestCover": 0,
+            "isAnnualised": false
+          }
+        ]
+      },
+      "businessValue": {
+        "indicativeValuationAveEbitda": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "comments": "",
+        "data": [
+          {
+            "ebitda": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "indicativeValuation": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "isAnnualised": false,
+            "year": "2025",
+            "ebitdaMultiplier": 1
+          }
+        ]
+      },
+      "industryAnalysis": "",
+      "observations": ""
+    },
+    "parties": [],
+    "description": ""
+  },
+  "patch": {
+    "id": "271792137483694080",
+    "type": "Financial Scorecard",
+    "createdAt": "2025-01-29",
+    "aggregationMethod": "automatic",
+    "dataSource": "all",
+    "isAggregable": true,
+    "input": {
+      "businessName": "",
+      "businessId": "",
+      "numberOfPeriods": "1",
+      "periodType": "Financial Year",
+      "description": "",
+      "toYear": "2025",
+      "periods": [
+        {
+          "grossMargin": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "netProfitAfterTax": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "ebitda": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "numberOfDays": 365,
+          "operatingExpenses": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "cashRatio": {
+            "workingCapitalDays": 0,
+            "receivableDays": 0,
+            "inventoryDays": 0,
+            "payablesDays": 0
+          },
+          "year": "2025",
+          "dataType": "Draft",
+          "numberOfMonths": "12",
+          "operatingRevenue": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "costOfGoodsSold": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "taxPaid": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "netProfitBeforeTax": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "interestPaid": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "depreciationAmount": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "totalIncomeExpenseAdjustments": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "ownersSalaryAdjustments": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "dividends": {
+            "value": "0.00",
+            "currency": "$0.00"
+          },
+          "balanceSheet": {
+            "netPosition": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "numberOfMonths": "12",
+            "cash": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "accountsReceivable": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "inventory": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "fixedAssets": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "totalAssets": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "totalCurrentAssets": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "accountsPayable": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "totalLiabilities": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "totalCurrentLiabilities": {
+              "value": "0.00",
+              "currency": "$0.00"
+            }
+          },
+          "lending": null,
+          "annualisationCommentary": null
+        }
+      ],
+      "collectedPeriods": []
+    },
+    "output": null,
+    "isForConsolidatedGroup": true,
+    "aggregateChildren": ["275389327827951616", "275389383461421056", "275389383461421057"],
+    "analysis": {
+      "id": "275391128830586880",
+      "profitability": {
+        "charts": [],
+        "comments": "",
+        "data": [
+          {
+            "year": "2025",
+            "grossProfitMarginPercentage": 100,
+            "netProfitMarginPercentage": 100,
+            "revenueGrowth": null,
+            "returnOnAssets": null,
+            "returnOnEquity": null,
+            "ebitda": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "period1": null,
+            "period2": {
+              "grossMargin": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "netProfitAfterTax": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "ebitda": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "numberOfDays": 365,
+              "operatingExpenses": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "cashRatio": {
+                "workingCapitalDays": 0,
+                "receivableDays": 0,
+                "inventoryDays": 0,
+                "payablesDays": 0
+              },
+              "year": "2025",
+              "dataType": "Draft",
+              "numberOfMonths": "12",
+              "operatingRevenue": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "costOfGoodsSold": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "taxPaid": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "netProfitBeforeTax": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "interestPaid": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "depreciationAmount": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "totalIncomeExpenseAdjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "ownersSalaryAdjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "dividends": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "balanceSheet": {
+                "netPosition": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "numberOfMonths": "12",
+                "cash": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "accountsReceivable": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "inventory": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "fixedAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalCurrentAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "accountsPayable": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalLiabilities": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalCurrentLiabilities": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                }
+              },
+              "lending": null,
+              "annualisationCommentary": null
+            }
+          }
+        ]
+      },
+      "cashFlow": {
+        "charts": [],
+        "comments": "",
+        "cashFlowData": [
+          {
+            "year": "2025",
+            "cashReceivedFromCustomers": null,
+            "cashPaidToSuppliers": null,
+            "grossCashMargin": null,
+            "netCashProfit": null,
+            "differenceBetweenEbitdaAndProfit": null,
+            "period1": null,
+            "period2": {
+              "grossMargin": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "netProfitAfterTax": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "ebitda": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "numberOfDays": 365,
+              "operatingExpenses": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "cashRatio": {
+                "workingCapitalDays": 0,
+                "receivableDays": 0,
+                "inventoryDays": 0,
+                "payablesDays": 0
+              },
+              "year": "2025",
+              "dataType": "Draft",
+              "numberOfMonths": "12",
+              "operatingRevenue": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "costOfGoodsSold": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "taxPaid": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "netProfitBeforeTax": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "interestPaid": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "depreciationAmount": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "totalIncomeExpenseAdjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "ownersSalaryAdjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "dividends": {
+                "value": "0.00",
+                "currency": "$0.00"
+              },
+              "balanceSheet": {
+                "netPosition": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "numberOfMonths": "12",
+                "cash": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "accountsReceivable": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "inventory": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "fixedAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalCurrentAssets": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "accountsPayable": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalLiabilities": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "totalCurrentLiabilities": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                }
+              },
+              "lending": null,
+              "annualisationCommentary": null
+            }
+          }
+        ],
+        "cashRatioData": [
+          {
+            "workingCapitalDays": 0,
+            "year": "2025",
+            "receivableDays": 0,
+            "inventoryDays": 0,
+            "payablesDays": 0,
+            "isAnnualised": false
+          }
+        ]
+      },
+      "fundingAndServicing": {
+        "charts": [],
+        "comments": "",
+        "data": [
+          {
+            "year": "2025",
+            "debtToAssets": 0,
+            "debtToEquity": 0,
+            "debtToEbitda": 0,
+            "interestCover": 0,
+            "isAnnualised": false
+          }
+        ]
+      },
+      "businessValue": {
+        "indicativeValuationAveEbitda": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "comments": "",
+        "data": [
+          {
+            "ebitda": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "indicativeValuation": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "isAnnualised": false,
+            "year": "2025",
+            "ebitdaMultiplier": 1
+          }
+        ]
+      },
+      "industryAnalysis": "",
+      "observations": ""
+    },
+    "parties": [],
+    "description": ""
+  }
+}

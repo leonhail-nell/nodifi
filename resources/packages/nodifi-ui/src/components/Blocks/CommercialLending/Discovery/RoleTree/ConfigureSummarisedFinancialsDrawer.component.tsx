@@ -1,9 +1,9 @@
-import { BaseDrawer, FieldWrapper } from '@/components';
+import { BaseDrawer, FieldWrapper, ToggleButtonField } from '@/components';
 import { Modal } from '@/constants';
 import { useBusinesses, useModal, useSummarisedFinancialsForm } from '@/hooks';
-import { CalculatorsEnumsAggregationMethod } from '@/types/enums';
-import { Checkbox, FormControlLabel, Radio, RadioGroup, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { CalculatorsEnumsAggregationMethod, CalculatorsEnumsDataSource } from '@/types/enums';
+import { Checkbox, FormControlLabel, Radio, RadioGroup, Stack, ToggleButton, Typography } from '@mui/material';
+import { useCallback, useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -11,12 +11,40 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
   const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.ConfigureSummarisedFinancials);
   const { data: businesses } = useBusinesses(application);
-  const { methods, store } = useSummarisedFinancialsForm();
+  const { methods, store, loading } = useSummarisedFinancialsForm();
 
-  const { setValue, watch, register } = methods;
+  const {
+    setValue,
+    watch,
+    register,
+    control,
+    formState: { errors },
+  } = methods;
 
   const selectedMethod = watch('method');
   const selectedBusinesses = watch('businesses');
+  const dataSource = watch('dataSource');
+
+  const filteredBusinesses = useMemo(
+    () =>
+      businesses
+        ?.filter((business) => business?.financialScorecardId)
+        ?.map((business) => business.financialScorecardId) ?? [],
+    [businesses]
+  );
+
+  const handleChangeMethod = useCallback(
+    (value: string) => {
+      if (value === CalculatorsEnumsAggregationMethod.Automatic) {
+        setValue('dataSource', CalculatorsEnumsDataSource.All);
+        setValue('businesses', filteredBusinesses);
+      } else {
+        setValue('dataSource', null);
+        setValue('businesses', []);
+      }
+    },
+    [filteredBusinesses, setValue]
+  );
 
   const handleBusinessChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -32,6 +60,23 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
     [selectedBusinesses, setValue]
   );
 
+  const handleDataSourceChange = useCallback(
+    (_: React.MouseEvent<HTMLElement>, value: string) => {
+      if (value === CalculatorsEnumsDataSource.Manual) {
+        return setValue('businesses', []);
+      }
+
+      return setValue('businesses', filteredBusinesses);
+    },
+    [setValue, filteredBusinesses]
+  );
+
+  const handleSave = useCallback(() => {
+    if (dataSource === CalculatorsEnumsDataSource.All && selectedBusinesses.length === 0) {
+      setValue('businesses', filteredBusinesses);
+    }
+  }, [dataSource, selectedBusinesses, setValue, filteredBusinesses]);
+
   return (
     <BaseDrawer
       title={'Configure Summarised Financials'}
@@ -39,7 +84,14 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
       onClose={close}
       primaryAction={{
         text: 'Save',
-        onClick: store,
+        onClick: () => {
+          handleSave();
+          store();
+        },
+        buttonProps: {
+          name: 'save-summarised-financials',
+          loading: loading,
+        },
       }}
       secondaryAction={{
         text: 'Cancel',
@@ -57,6 +109,7 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
               aria-labelledby="method-radio-buttons-label"
               defaultValue="auto-populate"
               name="method-radio-buttons-group"
+              onChange={(_, value) => handleChangeMethod(value)}
             >
               <Stack spacing={2}>
                 <FieldWrapper
@@ -86,7 +139,6 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
 
                 <FieldWrapper
                   fieldId="manual"
-                  onChange={() => setValue('businesses', [])}
                   renderField={() => (
                     <FormControlLabel
                       control={
@@ -113,36 +165,64 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
           </Stack>
           {selectedMethod === CalculatorsEnumsAggregationMethod.Automatic && (
             <Stack spacing={2}>
-              <Typography variant="h6">Select Businesses</Typography>
+              <Typography variant="h6">Financial Data</Typography>
 
               <Stack spacing={1}>
-                {businesses?.map((business, index) => (
-                  <FormControlLabel
-                    key={`${business.businessName}-${index}`}
-                    control={
-                      <Checkbox
-                        value={business.financialScorecardId}
-                        checked={selectedBusinesses.includes(business.financialScorecardId)}
-                        onChange={handleBusinessChange}
-                      />
-                    }
-                    label={
-                      <Stack>
-                        <Typography variant="body2">{business.name}</Typography>
-
-                        <Typography>
-                          {business.entityType?.name}{' '}
-                          {!business.financialScorecardId && (
-                            <Typography component="span" sx={(theme) => ({ color: theme.palette.error.main })}>
-                              (No Data)
-                            </Typography>
-                          )}
-                        </Typography>
-                      </Stack>
-                    }
-                  />
-                ))}
+                <FieldWrapper
+                  fieldId={'dataSource'}
+                  label={'Data source'}
+                  renderField={(_, id) => (
+                    <ToggleButtonField
+                      name={'dataSource'}
+                      id={id}
+                      control={control}
+                      onChange={handleDataSourceChange}
+                      exclusive
+                    >
+                      <ToggleButton value={CalculatorsEnumsDataSource.All}>Use All</ToggleButton>
+                      <ToggleButton value={CalculatorsEnumsDataSource.Manual}>Manual Select</ToggleButton>
+                    </ToggleButtonField>
+                  )}
+                />
               </Stack>
+
+              {dataSource === CalculatorsEnumsDataSource.Manual && (
+                <Stack spacing={1} data-testid="data-source-manual-options">
+                  {errors.businesses?.message && (
+                    <Stack spacing={1}>
+                      <Typography sx={(theme) => ({ color: theme.palette.error.main })}>
+                        {errors.businesses.message}
+                      </Typography>
+                    </Stack>
+                  )}
+                  {businesses?.map((business, index) => (
+                    <FormControlLabel
+                      key={`${business.businessName}-${index}`}
+                      control={
+                        <Checkbox
+                          value={business.financialScorecardId}
+                          checked={selectedBusinesses.includes(business.financialScorecardId)}
+                          onChange={handleBusinessChange}
+                        />
+                      }
+                      label={
+                        <Stack>
+                          <Typography variant="body2">{business.name}</Typography>
+
+                          <Typography>
+                            {business.entityType?.name}{' '}
+                            {!business.financialScorecardId && (
+                              <Typography component="span" sx={(theme) => ({ color: theme.palette.error.main })}>
+                                (No Data)
+                              </Typography>
+                            )}
+                          </Typography>
+                        </Stack>
+                      }
+                    />
+                  ))}
+                </Stack>
+              )}
             </Stack>
           )}
         </FormProvider>

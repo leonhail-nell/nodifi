@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\Enums\DataSource;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use Illuminate\Support\Facades\Date;
@@ -21,11 +22,13 @@ describe(StoreCalculatorAction::class, function () {
 
         $calculator = (new StoreCalculatorAction())->__invoke(
             type: CalculatorType::FinancialScorecard,
+            dataSource: DataSource::All,
             application: $application,
         );
 
         expect($calculator->analysis)->not->toBeNull();
         expect($calculator->input)->not->toBeNull();
+        expect($calculator->data_source)->not->toBeNull();
     });
 
     it('creates a consolidated group financial scorecard', function () {
@@ -39,12 +42,14 @@ describe(StoreCalculatorAction::class, function () {
         $calculator = (new StoreCalculatorAction())->__invoke(
             type: CalculatorType::FinancialScorecard,
             aggregateChildren: collect([$scorecard1->id, $scorecard2->id]),
+            dataSource: DataSource::All,
             application: $application
         );
 
         expect($calculator)
             ->isAggregateRoot()->toBe(true)
             ->aggregate_children->toHaveCount(2)
+            ->data_source->toBe(DataSource::All)
             ->and($calculator->input->periods->first())
             ->operatingRevenue->toEqual($scorecard1->input->periods->first()->operatingRevenue->add($scorecard2->input->periods->first()->operatingRevenue));
     });

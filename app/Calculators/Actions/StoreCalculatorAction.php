@@ -6,6 +6,7 @@ namespace App\Calculators\Actions;
 
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\Enums\DataSource;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Enums\Kind;
@@ -19,12 +20,14 @@ class StoreCalculatorAction
         CalculatorType $type,
         Application $application,
         ?array $input = null,
+        ?DataSource $dataSource = null,
         Collection $aggregateChildren = new Collection(),
         Collection $parties = new Collection(),
     ): Calculator {
         $calculator = $application->calculators()->make([
             'type' => $type,
             'input' => CalculatorInput::fromCalculatorInputRequest($input, $type),
+            'data_source' => $dataSource,
             'aggregate_children' => $aggregateChildren->toArray(),
         ]);
         $calculator->save();

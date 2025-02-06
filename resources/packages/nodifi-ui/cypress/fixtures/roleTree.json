@@ -1,6 +1,6 @@
 {
   "get": {
-    "hasConsolidatedGroup": false,
+    "hasConsolidatedGroup": true,
     "consolidatedGroupName": "",
     "financialScorecardId": "271792137483694080",
     "structures": [
@@ -280,6 +280,60 @@
         ],
         "meta": {
           "purpose": "",
+          "consolidatedGroupName": "",
+          "applicationType": "Commercial - Lending"
+        }
+      },
+      {
+        "id": "275126546394263552",
+        "kind": {
+          "id": "3-15",
+          "name": "Special Purpose Vehicle"
+        },
+        "entity": {
+          "id": "275126546226491392",
+          "kind": {
+            "id": "5-2",
+            "name": "Company"
+          },
+          "parentKind": {
+            "id": "5-3",
+            "name": "Partnership"
+          },
+          "name": "Business 275126546226491392",
+          "abn": "",
+          "acn": ""
+        },
+        "children": [],
+        "meta": {
+          "purpose": "Sample Purpose 275126546394263552",
+          "consolidatedGroupName": "",
+          "applicationType": "Commercial - Lending"
+        }
+      },
+      {
+        "id": "275126546394263553",
+        "kind": {
+          "id": "3-15",
+          "name": "Special Purpose Vehicle"
+        },
+        "entity": {
+          "id": "275126546226491393",
+          "kind": {
+            "id": "5-2",
+            "name": "Company"
+          },
+          "parentKind": {
+            "id": "5-3",
+            "name": "Partnership"
+          },
+          "name": "Business 275126546226491393",
+          "abn": "",
+          "acn": ""
+        },
+        "children": [],
+        "meta": {
+          "purpose": "Sample Purpose 275126546394263553",
           "consolidatedGroupName": "",
           "applicationType": "Commercial - Lending"
         }

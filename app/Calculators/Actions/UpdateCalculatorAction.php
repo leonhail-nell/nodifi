@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\Actions;
 
 use App\Calculators\Data\CalculatorInput;
+use App\Calculators\Enums\DataSource;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enums\Kind;
 use App\Models\Application\Calculator;
@@ -15,11 +16,13 @@ class UpdateCalculatorAction
     public function __invoke(
         Calculator $calculator,
         ?array $input = null,
+        ?DataSource $dataSource = null,
         ?Collection $aggregateChildren = new Collection(),
         Collection $parties = new Collection(),
     ): Calculator {
         $calculator->fill([
             'input' => CalculatorInput::fromCalculatorInputRequest($input, $calculator->type) ?: $calculator->input,
+            'data_source' => $dataSource,
             'aggregate_children' => $aggregateChildren?->toArray(),
         ]);
 

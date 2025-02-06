@@ -6,6 +6,7 @@ use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\Data\CalculatorData;
 use App\Calculators\Enums\AggregationMethod;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\Enums\DataSource;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Events\FinancialScorecardWasAggregated;
@@ -147,6 +148,7 @@ describe('Create application calculators', function () {
         postJson(route('api.v2.applications.forms.calculators.store', $application), [
             'type' => CalculatorType::BusinessActivityStatement->value,
             'input' => null,
+            'dataSource' => DataSource::All->value,
         ])
             ->assertCreated()
             ->tap(
@@ -155,6 +157,7 @@ describe('Create application calculators', function () {
                     ->and($response->json())
                     ->type->toBe(CalculatorType::BusinessActivityStatement->value)
                     ->input->toBeNull()
+                    ->dataSource->toBe(DataSource::All->value)
                     ->isForConsolidatedGroup->toBeTrue()
                     ->aggregateChildren->toBeEmpty()
             );
@@ -463,6 +466,7 @@ describe('Create application calculators', function () {
                     ->toHaveDataStructure(CalculatorData::class)
                     ->and($response->json())
                     ->type->toBe($type->value)
+                    ->dataSource->toBeNull()
                     ->input->toMatchArray(call_user_func([$inputType, $method], $input)->toArray())
                     ->isForConsolidatedGroup->toBeTrue()
                     ->aggregateChildren->toBeEmpty()
@@ -852,6 +856,7 @@ describe('Update application calculators', function () {
                     ->toHaveDataStructure(CalculatorData::class)
                     ->and($response->json())
                     ->type->toBe(CalculatorType::FinancialScorecard->value)
+                    ->dataSource->toBeNull()
                     ->isForConsolidatedGroup->toBeFalse()
                     ->input->toMatchArray($calculator->input->toArray())
                     ->parties->{0}->id->toBe($person->id)
@@ -932,6 +937,7 @@ describe('Update application calculators', function () {
                     ->and($response->json())
                     ->type->toBe(CalculatorType::FinancialScorecard->value)
                     ->input->toMatchArray($calculator->input->toArray())
+                    ->dataSource->toBeNull()
                     ->isForConsolidatedGroup->toBeFalse()
                     ->people->toBeEmpty()
                     ->parties->{0}->id->toBe($business->id)
@@ -1176,6 +1182,7 @@ describe('Update application calculators', function () {
                     ],
                 ],
             ],
+            'dataSource' => DataSource::Manual->value,
         ])
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response)
@@ -1183,6 +1190,7 @@ describe('Update application calculators', function () {
                 ->and($response->json())
                 ->aggregationMethod->toBe(AggregationMethod::Manual->value)
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
+                ->dataSource->toBe(DataSource::Manual->value)
                 ->isForConsolidatedGroup->toBeTrue()
                 ->aggregateChildren->toBeEmpty()
                 ->input->numberOfPeriods->toBe('1')
@@ -1280,6 +1288,7 @@ describe('Update application calculators', function () {
     it('can update an existing application calculator', function (
         array $input,
         CalculatorType $type,
+        ?string $dataSource,
         string $inputType,
     ) {
         test()->travelTo('2024-04-10 15:10:00');
@@ -1298,6 +1307,7 @@ describe('Update application calculators', function () {
         ]), [
             'type' => $type->value,
             'input' => $input,
+            'dataSource' => $dataSource,
         ])
             ->assertOk()
             ->tap(
@@ -1305,6 +1315,7 @@ describe('Update application calculators', function () {
                     ->toHaveDataStructure(CalculatorData::class)
                     ->and($response->json())
                     ->type->toBe($type->value)
+                    ->dataSource->toBe($dataSource)
                     ->input->toMatchArray($inputType::from($input)->toArray())
             );
     })->with([
@@ -1334,6 +1345,7 @@ describe('Update application calculators', function () {
                 ],
             ],
             CalculatorType::FinancialScorecard,
+            DataSource::All->value,
             Scorecard::class,
         ],
         'Financial Scorecard with Collected Periods' => [
@@ -1378,6 +1390,7 @@ describe('Update application calculators', function () {
                 ],
             ],
             CalculatorType::FinancialScorecard,
+            DataSource::Manual->value,
             Scorecard::class,
         ],
         'BAS Calculator' => [
@@ -1395,6 +1408,7 @@ describe('Update application calculators', function () {
                 ],
             ],
             CalculatorType::BusinessActivityStatement,
+            null,
             BasCalculatorInput::class,
         ],
         'BAS Calculator With no Description' => [
@@ -1414,6 +1428,7 @@ describe('Update application calculators', function () {
                 ],
             ],
             CalculatorType::BusinessActivityStatement,
+            null,
             BasCalculatorInput::class,
         ],
         'Statement of Position' => [
@@ -1434,6 +1449,7 @@ describe('Update application calculators', function () {
                 'other' => [],
             ],
             CalculatorType::StatementOfPosition,
+            null,
             Input::class,
         ],
         'Statement of Position With no Description' => [
@@ -1454,6 +1470,7 @@ describe('Update application calculators', function () {
                 'other' => [],
             ],
             CalculatorType::StatementOfPosition,
+            null,
             Input::class,
         ],
         'Weighted Average Lease Expiry' => [
@@ -1470,6 +1487,7 @@ describe('Update application calculators', function () {
                 ],
             ],
             CalculatorType::WeightedAverageLeaseExpiry,
+            null,
             WaleInput::class,
         ],
         'Weighted Average Lease Expiry no Description or Leases' => [
@@ -1479,6 +1497,7 @@ describe('Update application calculators', function () {
                 'leases' => [],
             ],
             CalculatorType::WeightedAverageLeaseExpiry,
+            null,
             WaleInput::class,
         ],
         'Weighted Average Lease Expiry with null Leases' => [
@@ -1495,6 +1514,7 @@ describe('Update application calculators', function () {
                 ],
             ],
             CalculatorType::WeightedAverageLeaseExpiry,
+            null,
             WaleInput::class,
         ],
     ]);

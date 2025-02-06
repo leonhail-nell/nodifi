@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Calculators\Actions\UpdateCalculatorAction;
+use App\Calculators\Enums\DataSource;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
@@ -12,6 +13,23 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 describe(UpdateCalculatorAction::class, function () {
+    it('updates financial scorecards data source', function () {
+        Date::setTestNow('2024-06-01 00:00:00');
+
+        $calculator = Calculator::factory()
+            ->financialScorecard()
+            ->withAggregateChildren()
+            ->for(Application::factory())
+            ->create();
+
+        (new UpdateCalculatorAction())->__invoke(
+            dataSource: DataSource::All,
+            calculator: $calculator
+        );
+
+        expect($calculator->data_source)->toBe(DataSource::All);
+    });
+
     it('triggers the consolidated group scorecard to update when the child does', function () {
         Date::setTestNow('2024-06-01 00:00:00');
 

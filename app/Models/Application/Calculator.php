@@ -6,6 +6,7 @@ namespace App\Models\Application;
 
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\Enums\DataSource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -34,6 +35,7 @@ class Calculator extends Model
         'type' => CalculatorType::class,
         'aggregate_children' => 'array',
         'input' => CalculatorInput::class,
+        'data_source' => DataSource::class,
     ];
 
     protected $guarded = [];

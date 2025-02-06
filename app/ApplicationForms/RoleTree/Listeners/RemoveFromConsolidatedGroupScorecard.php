@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Listeners;
 
-use App\ApplicationForms\RoleTree\Events\SpvRemovedFromRoleTree;
+use App\ApplicationForms\RoleTree\Events\BusinessRemovedFromRoleTree;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 
 class RemoveFromConsolidatedGroupScorecard
 {
-    public function handle(SpvRemovedFromRoleTree $event): void
+    public function handle(BusinessRemovedFromRoleTree $event): void
     {
         if (! $parent = $event->calculator?->parent()) {
             return;

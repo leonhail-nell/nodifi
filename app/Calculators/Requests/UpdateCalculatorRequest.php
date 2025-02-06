@@ -29,6 +29,10 @@ class UpdateCalculatorRequest extends FormRequest
                     'array',
                 ]),
             ],
+            'dataSource' => [
+                'string',
+                'nullable',
+            ],
             'aggregateChildren' => [
                 'sometimes',
                 'nullable',

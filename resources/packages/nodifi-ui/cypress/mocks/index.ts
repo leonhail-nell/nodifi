@@ -4,12 +4,16 @@ import { useAccessibleUsers } from './useAccessibleUsers.mock';
 import { useAccommodationExpenses } from './useAccommodationExpenses.mock';
 import { useAddPrimaryBorrower } from './useAddPrimaryBorrower.mock';
 import { useAddressAutocomplete } from './useAddressAutocomplete.mock';
+import { useAddSpv } from './useAddSpv.mock';
 import { useApplicants } from './useApplicants.mock';
 import { useApplication } from './useApplication.mock';
 import { useApplicationQuotes } from './useApplicationQuotes.mock';
 import { useAssetsAndLiabilities } from './useAssetsAndLiabilities.mock';
 import { useBASCalculator } from './useBASCalculator.mock';
 import { useBrokerHub } from './useBrokerHub.mock';
+import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator.mock';
+import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecardCalculator.mock';
+import { useGetBusinessesAttached } from './useGetBusinessesAttached.mock';
 import { useChangeApplicationType } from './useChangeApplicationType.mock';
 import { useCommercialEntities } from './useCommercialEntities.mock';
 import { useCommercialLenders } from './useCommercialLenders.mock';
@@ -36,6 +40,7 @@ import { useGetOwnedReferralHubAgreement } from './useGetOwnedReferralHubAgreeme
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
 import { useGetQuotes } from './useGetQuotes.mock';
 import { useGetReferralHubAgreement } from './useGetReferralHubAgreement.mock';
+import {useGetRoleTreeBusinesses} from './useGetRoleTreeBusinesses.mock'
 import { useGetReferralHubAgreements } from './useGetReferralHubAgreements.mock';
 import { useGetReferralHubs } from './useGetReferralHubs.mock';
 import { useGetSecurities } from './useGetSecurities.mock';
@@ -75,10 +80,14 @@ export const handlers = [
   ...useApplicants,
   ...usePerson,
   ...usePersonAddresses,
+  ...useAddSpv,
   ...useCopyableAddresses,
   ...useCopyableAddressHistories,
   ...useIncomes,
   ...useBrokerHub,
+  ...useGetFinancialScorecardCalculator,
+  ...useEditFinancialScorecardCalculator,
+  ...useGetBusinessesAttached,
   ...useLenders,
   ...useSuggestedTarget,
   ...useDownloadBrokerageAndOriginationFeeInvoice,
@@ -129,6 +138,7 @@ export const handlers = [
   ...useChangeApplicationType,
   ...useGetOwnedReferralHub,
   ...useGetReferralHubs,
+  ...useGetRoleTreeBusinesses,
   ...useGetReferralHubAgreement,
   ...useGetReferralHubAgreements,
   ...useGetOwnedReferralHubAgreement,

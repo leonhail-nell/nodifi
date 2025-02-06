@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Controllers;
 
-use App\ApplicationForms\RoleTree\Events\SpvRemovedFromRoleTree;
+use App\ApplicationForms\RoleTree\Events\BusinessRemovedFromRoleTree;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -25,7 +25,7 @@ class RemoveNodeFromRoleTreeController extends Controller
             ])
         );
 
-        SpvRemovedFromRoleTree::dispatchIf($part->isSpecialPurposeVehicle() && $part->child instanceof Business, $application, $part->child);
+        BusinessRemovedFromRoleTree::dispatchIf($part->child instanceof Business, $application, $part->child);
 
         PartTree::make($application)->remove($part);
 
