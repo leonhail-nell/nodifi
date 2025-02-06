@@ -99,6 +99,77 @@ describe(AuthorizeApplicationForms::class, function () {
         ],
     ]);
 
+    it('authorises an endpoint for the referrer of a locked application when they are also the credit officer', function (string $method, string $ownedBy, string $referredBy, int $status) {
+        $application = Application::factory()->commercialEntity()->create([
+            'owner_user_id' => $this->resolveActor($ownedBy)->id,
+            'referred_by_id' => $this->resolveActor($referredBy)->id,
+            'credit_officer_user_id' => $this->resolveActor($referredBy)->id,
+            'locked' => 1,
+        ]);
+
+        Route::{$method}('/test/{application:guid}', fn (Application $application) => 'hello, world!')->middleware([
+            'api',
+            'auth:mycrm,api',
+            AuthorizeApplicationForms::class,
+        ]);
+
+        json(
+            method: $method,
+            uri: '/test/'.$application->guid,
+            headers: $this->authenticateAs($this->resolveActor($referredBy))
+        )
+            ->assertStatus($status);
+    })->with([
+        'GET owned by referrer' => [
+            'method' => Request::METHOD_GET,
+            'ownedBy' => 'group_app_manager',
+            'referredBy' => 'user',
+            'status' => 200,
+        ],
+        'GET owned by hub' => [
+            'method' => Request::METHOD_GET,
+            'ownedBy' => 'group_app_manager',
+            'referredBy' => 'user',
+            'status' => 200,
+        ],
+        'POST owned' => [
+            'method' => Request::METHOD_POST,
+            'ownedBy' => 'user',
+            'referredBy' => 'user',
+            'status' => 200,
+        ],
+        'POST not owned' => [
+            'method' => Request::METHOD_POST,
+            'ownedBy' => 'group_app_manager',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+        'PATCH owned' => [
+            'method' => Request::METHOD_PATCH,
+            'ownedBy' => 'user',
+            'referredBy' => 'user',
+            'status' => 200,
+        ],
+        'PATCH not owned' => [
+            'method' => Request::METHOD_PATCH,
+            'ownedBy' => 'admin',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+        'DELETE owned' => [
+            'method' => Request::METHOD_DELETE,
+            'ownedBy' => 'user',
+            'referredBy' => 'user',
+            'status' => 200,
+        ],
+        'DELETE not owned' => [
+            'method' => Request::METHOD_DELETE,
+            'ownedBy' => 'group_app_manager',
+            'referredBy' => 'user',
+            'status' => 403,
+        ],
+    ]);
+
     it('authorises an endpoint for the referrer of a closed co-pilot application not whitelisted', function (string $method, string $ownedBy, string $referredBy, int $status) {
         $application = Application::factory()->coPilotApplication()->create([
             'owner_user_id' => $this->resolveActor($ownedBy)->id,

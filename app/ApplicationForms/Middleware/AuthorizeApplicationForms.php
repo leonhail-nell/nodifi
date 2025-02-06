@@ -49,6 +49,7 @@ class AuthorizeApplicationForms
     {
         return $application->isLocked()
             && $application->isReferredBy($user)
+            && ! $application->hasCreditOfficer($user)
             && ! $request->routeIs(self::LOCKED_ROUTES_WHITELIST);
     }
 }

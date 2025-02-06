@@ -1381,6 +1381,12 @@ class Application extends Model
             || $user->groups->contains('id', $referrer->default_group_id));
     }
 
+    public function hasCreditOfficer(User $user): bool
+    {
+        return filled($creditOfficer = $this->creditOfficer)
+            && $creditOfficer->is($user);
+    }
+
     public function isLocked(): bool
     {
         return (bool) $this->locked;

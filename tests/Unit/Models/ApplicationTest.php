@@ -1318,6 +1318,19 @@ it('identifies is a user is the applications referrer when set to null', functio
         ->and($application->isReferredBy($referrerColleague))->toBeFalse();
 });
 
+it('identifies is a user is the applications credit officer ', function () {
+    $user = User::factory()->withDefaultGroup()->create();
+
+    $application = Application::factory()
+        ->withOwner()
+        ->create([
+            'credit_officer_user_id' => $user->id,
+        ]);
+
+    expect($application->hasCreditOfficer($application->owner))->toBeFalse()
+        ->and($application->hasCreditOfficer($user))->toBeTrue();
+});
+
 it('can identify when a user is the applications Co-Pilot referrer or within their group', function (Application $application, bool $expected) {
     $referrerColleague = User::factory()
         ->hasAttached($group = $application->referredBy?->defaultGroup ?: Group::factory()->create())
