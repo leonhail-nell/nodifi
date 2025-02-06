@@ -28,7 +28,7 @@ export const individualIncomeOverviewFormSchema = z.object({
         });
       }
 
-      if (startDate && differenceInMonths(new Date(), startDate) <= 6 && !onProbation) {
+      if (startDate && differenceInMonths(new Date(), startDate) <= 6 && onProbation === null) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: 'On probation is required',

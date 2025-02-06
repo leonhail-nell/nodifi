@@ -323,7 +323,15 @@ describe('Individual application', () => {
       .type(format(sub(new Date(), { months: 5 }), 'dd/MM/yyyy'));
 
     cy.getByName('individualIncome.onProbation').should('exist');
-    cy.radioByName('individualIncome.onProbation', ['No', 'Yes']);
+
+    cy.clickByData('primaryAction');
+    cy.contains('On probation is required').should('exist');
+
+    cy.radioByName('individualIncome.onProbation', ['No']);
+    cy.contains('On probation is required').should('not.exist');
+
+    cy.radioByName('individualIncome.onProbation', ['Yes']);
+    cy.contains('On probation is required').should('not.exist');
 
     cy.getByName('individualIncome.startDate')
       .clear()
