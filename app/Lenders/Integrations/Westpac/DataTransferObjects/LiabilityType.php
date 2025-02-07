@@ -65,11 +65,21 @@ final class LiabilityType extends DataTransferObject
             'value' => Money::make(
                 $liability->isCreditCard() ? $liability->credit_limit : $liability->amount_financed,
             ),
-            'expense' => $liability->expenses->map(
-                fn (Expense $expense) => ExpenseType::fromExpense($expense),
-            )->values()->all(),
+            'expense' => $liability
+                ->expenses
+                ->reject(self::isExpenseEmpty(...))
+                ->map(fn (Expense $expense) => ExpenseType::fromExpense($expense))
+                ->values()
+                ->all(),
             'ownership' => OwnershipType::fromLiability($liability),
         ]);
+    }
+
+    private static function isExpenseEmpty(Expense $expense): bool
+    {
+        return is_null($expense->expense_kind)
+            || is_null($expense->payment_frequency)
+            || is_null($expense->payment_amount);
     }
 
     public function toArray(): array

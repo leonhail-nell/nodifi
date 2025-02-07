@@ -6,10 +6,12 @@ use App\Enums\LenderSlug;
 use App\Enums\YesNo;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\LiabilityType;
 use App\Lenders\Integrations\Westpac\Enum;
+use App\Models\Application as Model;
 use App\Models\Application\Liability;
-use App\Nodifi\Enum\Kinds\Expense;
+use App\Nodifi\Enum\Kinds as Enums;
 use App\Nodifi\ModelStore;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Database\Seeders\Scenarios\IndividualTrusteeWithYellowGoods;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\ValidatesUlids;
@@ -40,5 +42,27 @@ it('correctly maps a liability', function () {
     expect($dto->expense)->toHaveCount(1);
     expect($dto->expense[0]->value)->toEqual(Money::make(545));
     expect($dto->expense[0]->periodUnit)->toEqual(Enum\PaymentPeriod\PeriodUnit::Monthly);
-    EnumAssertions::assertSameEnumLabel(Expense::carLoan(), $dto->expense[0]->expenseType);
+    EnumAssertions::assertSameEnumLabel(Enums\Expense::carLoan(), $dto->expense[0]->expenseType);
+});
+
+it('filters empty expenses', function () {
+    $application = $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
+
+    /** @var \App\Models\Application\Person $trustee */
+    $trustee = $application->trustees->first()->child;
+
+    $ownedHouse = $trustee->liabilities->filter(
+        fn (Liability $liability) => $liability->kind_id === (string) Enums\Liability::mortgageOwnerOccupied()
+    )->first();
+
+    // Add an empty Expense to the Liability
+    FinancialObject::from($ownedHouse)
+        ->attachApplication($application)
+        ->addExpense(Model\Expense::create(), $ownedHouse)
+        ->attachParty($trustee);
+
+    $dto = LiabilityType::fromLiability($ownedHouse->refresh());
+
+    expect($ownedHouse->expenses)->toHaveCount(2)
+        ->and($dto->expense)->toHaveCount(1);
 });
