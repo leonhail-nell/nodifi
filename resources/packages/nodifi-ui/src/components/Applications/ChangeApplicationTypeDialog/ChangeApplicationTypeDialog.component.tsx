@@ -17,10 +17,15 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 type ChangeApplicationTypeProps = {
   isMyCRMContext?: boolean;
+  isCoPilot?: boolean;
   open: boolean;
 };
 
-export const ChangeApplicationTypeDialog = ({ isMyCRMContext, open = false }: ChangeApplicationTypeProps) => {
+export const ChangeApplicationTypeDialog = ({
+  isMyCRMContext,
+  isCoPilot,
+  open = false,
+}: ChangeApplicationTypeProps) => {
   const { application } = useParams();
   const navigate = useNavigate();
   const { data, isSuccess } = useGetApplicationType(application, open);
@@ -73,7 +78,7 @@ export const ChangeApplicationTypeDialog = ({ isMyCRMContext, open = false }: Ch
 
   const handleApplicationTypeChange = useCallback(
     (value: string | null) => {
-      if (value === EnumsApplicationsApplicationFormType.Business) {
+      if (value === EnumsApplicationsApplicationFormType.Business || isCoPilot) {
         setValue('isForBusinessUse', true, {
           shouldValidate: true,
         });
@@ -86,7 +91,7 @@ export const ChangeApplicationTypeDialog = ({ isMyCRMContext, open = false }: Ch
         setValue('loanType', NodifiEnumValuesLoanType.AssetFinance);
       }
     },
-    [setValue]
+    [isCoPilot, setValue]
   );
 
   const showWarning = useMemo(() => {
@@ -141,11 +146,12 @@ export const ChangeApplicationTypeDialog = ({ isMyCRMContext, open = false }: Ch
     }
   }, [typeValue, handleSubmitApplicationType, openSetPeopleDialog]);
 
-  const applicationTypeOptions = isMyCRMContext
-    ? Object.values(EnumsApplicationsApplicationFormType).filter(
-        (type) => type !== EnumsApplicationsApplicationFormType.Commercial
-      )
-    : Object.values(EnumsApplicationsApplicationFormType);
+  const applicationTypeOptions =
+    isMyCRMContext || isCoPilot
+      ? Object.values(EnumsApplicationsApplicationFormType).filter(
+          (type) => type !== EnumsApplicationsApplicationFormType.Commercial
+        )
+      : Object.values(EnumsApplicationsApplicationFormType);
 
   return (
     <BaseDialog
@@ -184,6 +190,7 @@ export const ChangeApplicationTypeDialog = ({ isMyCRMContext, open = false }: Ch
             render={({ field: { ref, onChange, ...field } }) => (
               <Select
                 inputRef={ref}
+                data-testid="applicationType"
                 error={error}
                 {...field}
                 onChange={(e) => {
@@ -208,7 +215,13 @@ export const ChangeApplicationTypeDialog = ({ isMyCRMContext, open = false }: Ch
           error={!!errors.isForBusinessUse}
           errorMessage={errors.isForBusinessUse?.message}
           renderField={() => (
-            <ToggleButtonField id={'isForBusinessUse'} name={'isForBusinessUse'} control={control} exclusive>
+            <ToggleButtonField
+              id={'isForBusinessUse'}
+              name={'isForBusinessUse'}
+              control={control}
+              disabled={isCoPilot}
+              exclusive
+            >
               <ToggleButton value={true}>Yes</ToggleButton>
               <ToggleButton value={false}>No</ToggleButton>
             </ToggleButtonField>

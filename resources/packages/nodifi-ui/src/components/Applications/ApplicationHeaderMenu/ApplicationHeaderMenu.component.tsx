@@ -292,7 +292,8 @@ export const ApplicationHeaderMenu = ({
       </Menu>
 
       <ChangeApplicationTypeDialog
-        isMyCRMContext={applicationData?.crm == EnumsCrm.MyCRM}
+        isMyCRMContext={applicationData?.crm === EnumsCrm.MyCRM}
+        isCoPilot={!!applicationData?.isCoPilot}
         open={isChangeApplicationTypeOpen}
       />
       <ChangeApplicationStatusDialog />

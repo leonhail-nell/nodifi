@@ -396,3 +396,67 @@ it('can change application from individual to commercial application', function 
 
     assertEquals($application->refresh()->applicationType(), ApplicationType::commercialLending()->value);
 });
+
+it('requires to be an accepted business for individual co-pilot applications', function () {
+    $application = Application::factory()->coPilotApplication()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => ApplicationFormType::Individual,
+            'isForBusinessUse' => false,
+            'loanType' => LoanType::unsecured(),
+        ],
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('isForBusinessUse');
+});
+
+it('prevents setting type to commercial for a co-pilot application', function () {
+    $application = Application::factory()->coPilotApplication()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => ApplicationFormType::Commercial,
+            'isForBusinessUse' => true,
+            'loanType' => LoanType::unsecured(),
+        ],
+    )
+        ->assertUnprocessable()
+        ->assertValidationFields('type');
+});
+
+it('successfully updates to secured business for a co-pilot application', function () {
+    $application = Application::factory()->coPilotApplication()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-application-type', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'type' => ApplicationFormType::Business,
+            'isForBusinessUse' => true,
+            'loanType' => LoanType::assetFinance(),
+        ],
+    )->assertNoContent();
+
+    expect($application->refresh())
+        ->applicationType()->toBe(ApplicationType::commercialCompany()->value);
+});

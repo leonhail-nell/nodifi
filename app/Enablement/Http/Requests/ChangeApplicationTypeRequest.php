@@ -15,10 +15,18 @@ class ChangeApplicationTypeRequest extends FormRequest
 {
     public function rules()
     {
+        $isCoPilot = $this->application->isCoPilot();
+
         return [
             'type' => [
                 'required',
                 Rule::enum(ApplicationFormType::class),
+                Rule::when($isCoPilot, [
+                    Rule::in([
+                        ApplicationFormType::Individual->value,
+                        ApplicationFormType::Business->value,
+                    ]),
+                ]),
             ],
             'loanType' => [
                 'required',
@@ -31,6 +39,9 @@ class ChangeApplicationTypeRequest extends FormRequest
                 'required_if:type,'.ApplicationFormType::Individual->value,
                 'nullable',
                 'boolean',
+                Rule::when($isCoPilot, [
+                    'accepted',
+                ]),
             ],
             'primaryPerson' => [
                 'nullable',
