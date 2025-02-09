@@ -125,6 +125,7 @@ class RelatedCompany extends LixiDataTransferObject
             'kind_id' => ! empty($this->trustee)
                 ? Kinds\Business::trust()->value
                 : Kinds\Business::company()->value,
+            'external_reference' => trim($this->CRMReferenceNumber ?: '') ?: null,
             'abn_number' => $this->ABN,
             'acn_number' => $this->ACN,
             'business_legal_name' => $this->companyName,

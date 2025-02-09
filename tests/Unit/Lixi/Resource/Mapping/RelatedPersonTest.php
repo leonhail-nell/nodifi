@@ -9,38 +9,65 @@ use Tests\TestCase;
 uses(TestCase::class)
     ->group('Lixi', 'Lixi-Mapping');
 
-it('can get the related person name', function () {
-    $person = new RelatedPerson([
-        'PersonName' => [
-            '@FirstName' => 'Michael',
-            '@Surname' => 'Dyrynda',
-        ],
-    ]);
-
-    expect($person->name())->toBe('Michael Dyrynda');
-});
-
-it('can map a related person to nodifi', function () {
-    $person = new RelatedPerson([
-        'Contact' => [
-            '@Email' => 'related.person@nodifi.test',
-            'Mobile' => [
-                '@Number' => '61498765432',
+describe(RelatedPerson::class, function () {
+    it('can get the related person name', function () {
+        $person = new RelatedPerson([
+            'PersonName' => [
+                '@FirstName' => 'Michael',
+                '@Surname' => 'Dyrynda',
             ],
-        ],
-        'PersonName' => [
-            '@FirstName' => 'Related',
-            '@Surname' => 'Person',
-        ],
-    ]);
+        ]);
 
-    expect($person->toNodifi())->toEqualCanonicalizing([
-        'kind_id' => Person::individual()->value,
-        'first_name' => 'Related',
-        'middle_name' => null,
-        'last_name' => 'Person',
-        'mobile_phone' => '0498765432',
-        'other_phone' => null,
-        'email' => 'related.person@nodifi.test',
+        expect($person->name())->toBe('Michael Dyrynda');
+    });
+
+    it('can map a related person to nodifi', function () {
+        $person = new RelatedPerson([
+            'Contact' => [
+                '@Email' => 'related.person@nodifi.test',
+                'Mobile' => [
+                    '@Number' => '61498765432',
+                ],
+            ],
+            'PersonName' => [
+                '@FirstName' => 'Related',
+                '@Surname' => 'Person',
+            ],
+        ]);
+
+        expect($person->toNodifi())->toEqualCanonicalizing([
+            'kind_id' => Person::individual()->value,
+            'external_reference' => null,
+            'first_name' => 'Related',
+            'middle_name' => null,
+            'last_name' => 'Person',
+            'mobile_phone' => '0498765432',
+            'other_phone' => null,
+            'email' => 'related.person@nodifi.test',
+        ]);
+    });
+
+    it('correctly maps crm reference if present', function () {
+        $person = new RelatedPerson([
+            '@CRMReferenceNumber' => '1234567',
+        ]);
+
+        expect($person->toNodifi())->toMatchArray([
+            'external_reference' => '1234567',
+        ]);
+    });
+
+    it('correctly maps crm reference if not present', function (?string $reference) {
+        $person = new RelatedPerson([
+            '@CRMReferenceNumber' => $reference,
+        ]);
+
+        expect($person->toNodifi())->toMatchArray([
+            'external_reference' => null,
+        ]);
+    })->with([
+        'Empty' => [''],
+        'Empty-ish' => ['   '],
+        'Null' => [null],
     ]);
 });

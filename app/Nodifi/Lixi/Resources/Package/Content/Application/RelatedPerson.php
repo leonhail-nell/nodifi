@@ -57,6 +57,7 @@ class RelatedPerson extends LixiDataTransferObject
     {
         return [
             'kind_id' => Person::individual()->value,
+            'external_reference' => trim($this->CRMReferenceNumber ?: '') ?: null,
             'first_name' => $this->personName?->firstName,
             'middle_name' => $this->personName?->middleNames,
             'last_name' => $this->personName?->surname,

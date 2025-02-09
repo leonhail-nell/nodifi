@@ -384,6 +384,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
     {
         return [
             'kind_id' => PersonKind::individual()->value,
+            'external_reference' => trim($this->CRMReferenceNumber ?: '') ?: null,
             'first_name' => data_get($this, 'personName.firstName') ?: null,
             'middle_name' => data_get($this, 'personName.middleNames') ?: null,
             'last_name' => data_get($this, 'personName.surname') ?: null,

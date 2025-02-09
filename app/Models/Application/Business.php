@@ -45,6 +45,7 @@ use Illuminate\Support\Str;
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $directors
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $partners
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\Part> $trustees
+ * @property-read string|null $external_link
  */
 #[
     LodataIdentifier('Business'),
@@ -83,6 +84,7 @@ class Business extends Model implements FamResource
 
     protected $fillable = [
         'kind_id',
+        'external_reference',
         'business_legal_name',
         'abn_number',
         'previous_abn',
@@ -109,6 +111,9 @@ class Business extends Model implements FamResource
      * @var array
      */
     protected $casts = [
+        'id' => 'string',
+        'kind_id' => 'string',
+        'external_reference' => 'string',
         'abn_number' => 'string',
         'previous_abn' => 'string',
         'acn_number' => 'string',
@@ -121,8 +126,6 @@ class Business extends Model implements FamResource
         'date_registered_gst' => 'datetime:Y-m-d',
         'deposit_available' => 'string',
         'gst_registered' => 'string',
-        'id' => 'string',
-        'kind_id' => 'string',
         'last_tax_return_available' => 'string',
         'nature_of_business' => 'string',
         'registered_business_name' => 'string',
@@ -456,5 +459,21 @@ class Business extends Model implements FamResource
         return Attribute::make(
             get: fn () => trim($this->name ?: "Business {$this->id}")
         );
+    }
+
+    protected function externalLink(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            blank($this->external_reference) => null,
+            $this->application?->group?->usesMyCrm() => vsprintf('%s/%s', [
+                rtrim(config('services.mycrm.nodifi.url'), '/'),
+                str_replace('{entityId}', $this->external_reference, ltrim(config('services.mycrm.links.contact_entity'), '/')),
+            ]),
+            $this->application?->group?->usesNodifiCrm() => vsprintf('%s/%s', [
+                rtrim(config('services.salesforce_nodificrm.base_url'), '/'),
+                str_replace('{accountId}', $this->external_reference, ltrim(config('services.salesforce_nodificrm.links.contact_account'), '/')),
+            ]),
+            default => null,
+        });
     }
 }

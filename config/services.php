@@ -45,6 +45,7 @@ return [
     ],
 
     'mycrm' => [
+        'base_url' => env('MYCRM_BASE_URL') ?: 'https://mycrm.test',
         'auth' => [
             'url' => env('MYCRM_AUTH_URL') ?: 'https://auth.mycrm.test',
         ],
@@ -55,6 +56,10 @@ return [
         ],
         'marketplace' => [
             'url' => env('MYCRM_MARKETPLACE_URL') ?: 'https://mycrm.finance/nodifi/asset-finance-exchange',
+        ],
+        'links' => [
+            'contact_person' => '/nodifi/contact-person-redirect/{personId}',
+            'contact_entity' => '/nodifi/contact-entity-redirect/{entityId}',
         ],
     ],
 
@@ -265,6 +270,8 @@ return [
     ],
 
     'salesforce_nodificrm' => [
+        'base_url' => env('SALESFORCE_NODIFICRM_BASE_URL') ?: 'https://nodificrm.test',
+
         'canvas_secret' => env('SALESFORCE_NODIFICRM_CANVAS_SECRET'),
 
         'record_types' => [
@@ -274,6 +281,11 @@ return [
                 'organisation' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_ACCOUNT_ORGANISATION', '01292000000HGhuAAG'),
             ],
             'contact' => env('SALESFORCE_NODIFICRM_RECORD_TYPE_CONTACT', '01292000000HGhvAAG'),
+        ],
+
+        'links' => [
+            'contact_person' => '/lightning/r/Contact/{contactId}/view',
+            'contact_account' => '/lightning/r/Account/{accountId}/view',
         ],
     ],
 

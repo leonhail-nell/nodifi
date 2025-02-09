@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Calculator;
+use App\Models\Application\Group;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -252,6 +254,70 @@ it('gets the financial scorecard for a business', function () {
         ->calculators->count()->toBe(2)
         ->financialScorecard()->id->toBe($business->calculators->first->isFinancialScorecard()->id);
 });
+
+it('handles external link when no external reference is set', function () {
+    $application = Application::factory()->make();
+    $application->setRelation('group', Group::factory()->make()->forceFill([
+        'crm' => Crm::MyCRM,
+    ]));
+
+    $business = Business::factory()->make([
+        'external_reference' => null,
+    ]);
+    $business->setRelation('application', $application);
+
+    expect($business->external_link)->toBeNull();
+});
+
+it('handles external link when no crm is set', function () {
+    $application = Application::factory()->make();
+    $application->setRelation('group', Group::factory()->make()->forceFill([
+        'crm' => null,
+    ]));
+
+    $business = Business::factory()->make([
+        'external_reference' => '1234567',
+    ]);
+    $business->setRelation('application', $application);
+
+    expect($business->external_link)->toBeNull();
+});
+
+it('identifies correct external link for a business', function (?Crm $crm, array $config, ?string $expected) {
+    config($config);
+
+    $application = Application::factory()->make();
+    $application->setRelation('group', Group::factory()->make()->forceFill([
+        'crm' => $crm,
+    ]));
+
+    $business = Business::factory()->make([
+        'external_reference' => '91827364',
+    ]);
+    $business->setRelation('application', $application);
+
+    expect($business->external_link)->toBe($expected);
+})->with([
+    'MyCRM' => [
+        'crm' => Crm::MyCRM,
+        'config' => [
+            'services.mycrm.nodifi.url' => 'https://mycrm.test',
+            'services.mycrm.links.contact_entity' => '/nodifi/entity/{entityId}',
+        ],
+        'expected' => 'https://mycrm.test/nodifi/entity/91827364'],
+    'Nodifi CRM' => [
+        'crm' => Crm::NodifiCRM,
+        'config' => [
+            'services.salesforce_nodificrm.base_url' => 'https://nodificrm.test',
+            'services.salesforce_nodificrm.links.contact_account' => '/r/Account/{accountId}',
+        ],
+        'expected' => 'https://nodificrm.test/r/Account/91827364'],
+    'None set' => [
+        'crm' => null,
+        'config' => [],
+        'expected' => null,
+    ],
+]);
 
 it('resolves a display name', function (array $attributes, string $displayName) {
     expect(Business::factory()->make($attributes)->display_name)->toBe($displayName);

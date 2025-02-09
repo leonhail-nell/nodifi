@@ -308,6 +308,7 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
     {
         return [
             'kind_id' => BusinessKind::company()->value,
+            'external_reference' => trim($this->CRMReferenceNumber ?: '') ?: null,
             'abn_number' => $this->ABN,
             'acn_number' => $this->ACN,
             'business_legal_name' => $this->companyName ?: $this->businessName,

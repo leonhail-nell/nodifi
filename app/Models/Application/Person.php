@@ -57,6 +57,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $credit_guide_and_quote_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $fact_find_status
+ * @property-read string|null $external_link
  */
 #[
     LodataIdentifier('People'),
@@ -96,6 +97,7 @@ class Person extends Model implements FamResource, Nameable
 
     protected $fillable = [
         'kind_id',
+        'external_reference',
         'first_name',
         'middle_name',
         'last_name',
@@ -177,6 +179,7 @@ class Person extends Model implements FamResource, Nameable
         'id' => 'string',
         'application_id' => 'string',
         'kind_id' => 'string',
+        'external_reference' => 'string',
         'first_name' => 'string',
         'middle_name' => 'string',
         'last_name' => 'string',
@@ -889,5 +892,21 @@ class Person extends Model implements FamResource, Nameable
                 return $this->application->users->pluck('email')->contains($this->email) ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
             }
         );
+    }
+
+    protected function externalLink(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            blank($this->external_reference) => null,
+            $this->application?->group?->usesMyCrm() => vsprintf('%s/%s', [
+                rtrim(config('services.mycrm.nodifi.url'), '/'),
+                str_replace('{personId}', $this->external_reference, ltrim(config('services.mycrm.links.contact_person'), '/')),
+            ]),
+            $this->application?->group?->usesNodifiCrm() => vsprintf('%s/%s', [
+                rtrim(config('services.salesforce_nodificrm.base_url'), '/'),
+                str_replace('{personId}', $this->external_reference, ltrim(config('services.salesforce_nodificrm.links.contact_person'), '/')),
+            ]),
+            default => null,
+        });
     }
 }

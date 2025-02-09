@@ -159,6 +159,7 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
     {
         return [
             'kind_id' => BusinessKind::trust()->value,
+            'external_reference' => trim($this->CRMReferenceNumber ?: '') ?: null,
             'abn_number' => $this->ABN,
             'business_legal_name' => $this->trustName ?: $this->businessName,
             'registered_business_name' => $this->businessName,

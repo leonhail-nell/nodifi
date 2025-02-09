@@ -19,6 +19,14 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
+                "external-reference": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "maxLength": 255,
+                    "example": "91827364"
+                },
                 "business-legal-name": {
                     "type": [
                         "string",

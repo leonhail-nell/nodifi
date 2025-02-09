@@ -5,12 +5,14 @@ declare(strict_types=1);
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\AuState;
+use App\Enums\Crm;
 use App\Enums\Person\Title;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Employment;
+use App\Models\Application\Group;
 use App\Models\Application\Income;
 use App\Models\Application\Kind;
 use App\Models\Application\Liability;
@@ -876,6 +878,70 @@ it('checks if the person is married', function () {
     expect($personSingle->isMarried())->toBeFalse();
     expect($personWidowed->isMarried())->toBeFalse();
 });
+
+it('handles external link when no external reference is set', function () {
+    $application = Application::factory()->make();
+    $application->setRelation('group', Group::factory()->make()->forceFill([
+        'crm' => Crm::MyCRM,
+    ]));
+
+    $person = Person::factory()->make([
+        'external_reference' => null,
+    ]);
+    $person->setRelation('application', $application);
+
+    expect($person->external_link)->toBeNull();
+});
+
+it('handles external link when no crm is set', function () {
+    $application = Application::factory()->make();
+    $application->setRelation('group', Group::factory()->make()->forceFill([
+        'crm' => null,
+    ]));
+
+    $person = Person::factory()->make([
+        'external_reference' => '1234567',
+    ]);
+    $person->setRelation('application', $application);
+
+    expect($person->external_link)->toBeNull();
+});
+
+it('identifies correct external link for a person', function (?Crm $crm, array $config, ?string $expected) {
+    config($config);
+
+    $application = Application::factory()->make();
+    $application->setRelation('group', Group::factory()->make()->forceFill([
+        'crm' => $crm,
+    ]));
+
+    $person = Person::factory()->make([
+        'external_reference' => '1234567',
+    ]);
+    $person->setRelation('application', $application);
+
+    expect($person->external_link)->toBe($expected);
+})->with([
+    'MyCRM' => [
+        'crm' => Crm::MyCRM,
+        'config' => [
+            'services.mycrm.nodifi.url' => 'https://mycrm.test',
+            'services.mycrm.links.contact_person' => '/nodifi/person/{personId}',
+        ],
+        'expected' => 'https://mycrm.test/nodifi/person/1234567'],
+    'Nodifi CRM' => [
+        'crm' => Crm::NodifiCRM,
+        'config' => [
+            'services.salesforce_nodificrm.base_url' => 'https://nodificrm.test',
+            'services.salesforce_nodificrm.links.contact_person' => '/r/Person/{personId}',
+        ],
+        'expected' => 'https://nodificrm.test/r/Person/1234567'],
+    'None set' => [
+        'crm' => null,
+        'config' => [],
+        'expected' => null,
+    ],
+]);
 
 dataset('personTitleProvider', function () {
     yield 'Male - Unmarried' => [
