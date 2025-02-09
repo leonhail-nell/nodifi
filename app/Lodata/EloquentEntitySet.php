@@ -19,13 +19,81 @@ use Flat3\Lodata\Entity;
 use Flat3\Lodata\Exception\Protocol\ForbiddenException;
 use Flat3\Lodata\Helper\PropertyValue;
 use Flat3\Lodata\Helper\PropertyValues;
+use Flat3\Lodata\Property;
 use Generator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 
 class EloquentEntitySet extends BaseEloquentEntitySet
 {
+    public function query(): Generator
+    {
+        $builder = $this->getBuilder();
+
+        $properties = $this->getSelectedProperties();
+
+        $key = $this->getType()->getKey();
+
+        if ($key && ! $properties[$key]) {
+            $properties[] = $key;
+        }
+
+        $builder->select('*');
+
+        if ($this->navigationSource) {
+            /** @var Entity $sourceEntity */
+            $sourceEntity = $this->navigationSource->getParent();
+            $expansionPropertyName = $sourceEntity->getEntitySet()->getPropertySourceName($this->navigationSource->getProperty());
+
+            /** @var Model $source */
+            $source = $sourceEntity->getSource();
+            $expansionBuilder = $source->$expansionPropertyName();
+
+            if ($source->relationLoaded($expansionPropertyName)) {
+                foreach (Collection::wrap($source->getRelation($expansionPropertyName)) as $model) {
+                    yield $this->modelToEntity($model);
+                }
+
+                return;
+            }
+
+            $builder = $expansionBuilder;
+
+            if ($builder instanceof HasManyThrough) {
+                $builder->select($builder->getRelated()->getTable().'.*');
+            }
+        }
+
+        $this->configureBuilder($builder);
+
+        $builder->with($this->getRelationships());
+
+        $page = 1;
+        $skipValue = $this->getSkip()->getValue();
+
+        $chunkSize = self::$chunkSize;
+
+        if ($this->getTop()->hasValue() && $this->getTop()->getValue() > 0) {
+            $chunkSize = $this->getTop()->getValue();
+        }
+
+        while (true) {
+            $offset = (($page++ - 1) * $chunkSize) + $skipValue;
+            $results = $builder->offset($offset)->limit($chunkSize)->get();
+
+            foreach ($results as $result) {
+                yield $this->modelToEntity($result);
+            }
+
+            if ($results->count() <= $chunkSize) {
+                break;
+            }
+        }
+    }
+
     public function read(PropertyValue $key): Entity
     {
         Gate::authorize('view', $this->getModelByKey($key));
@@ -68,11 +136,6 @@ class EloquentEntitySet extends BaseEloquentEntitySet
         Gate::authorize('delete', $this->getModelByKey($key));
 
         parent::delete($key);
-    }
-
-    public function query(): Generator
-    {
-        return parent::query();
     }
 
     public function getBuilder(): Builder

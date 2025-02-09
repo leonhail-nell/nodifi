@@ -249,6 +249,8 @@ it('pushes a co-pilot application into NodifiCRM', function () {
                 'BillingState' => null,
                 'IsIntroducer__c' => true,
                 'NodifiID__c' => '420',
+                'LMG_ServicePlanName__c' => null,
+                'LMG_ServicePlanCode__c' => null,
             ],
         ])->andReturn([
             'success' => true,

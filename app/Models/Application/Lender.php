@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[
     LodataIdentifier('Lenders'),
     LodataTypeIdentifier('Lender'),
-    LodataInt64(name: 'id', key: true, computed: true),
+    LodataInt64(name: 'id', key: true),
     LodataString(name: 'name', source: 'name'),
     LodataString(name: 'slug', source: 'slug'),
 ]

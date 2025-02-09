@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     LodataIdentifier('Leads'),
     LodataTypeIdentifier('Lead'),
     LodataInt64(name: 'id', key: true, computed: true),
-    LodataInt64(name: 'application_id', source: 'application_id', computed: true),
+    LodataInt64(name: 'application_id', source: 'application_id'),
     LodataString(name: 'name', source: 'leadName', computed: true),
     LodataString(name: 'loan_type', source: 'loan_type'),
     LodataString(name: 'lead_type', source: 'lead_type'),

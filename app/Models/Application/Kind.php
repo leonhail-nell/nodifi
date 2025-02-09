@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[
     LodataIdentifier('Kinds'),
     LodataTypeIdentifier('Kind'),
-    LodataString(name: 'id', key: true, computed: true),
+    LodataString(name: 'id', key: true),
     LodataString(name: 'name', source: 'name'),
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),

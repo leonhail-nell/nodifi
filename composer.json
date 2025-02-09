@@ -40,7 +40,7 @@
     "cloudcreativity/laravel-json-api": "dev-1.x-php81",
     "doctrine/dbal": "^3.8.6",
     "dompdf/dompdf": "^2.0.8",
-    "flat3/lodata": "5.32.3",
+    "flat3/lodata": "^5.33.0",
     "glhd/bits": "^0.1.1",
     "google/apiclient": "^2.17.0",
     "gotenberg/gotenberg-php": "^2.10",

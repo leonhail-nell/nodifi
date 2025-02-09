@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     LodataIdentifier('Parts'),
     LodataTypeIdentifier('Part'),
     LodataInt64(name: 'id', key: true, computed: true),
-    LodataString(name: 'application_id', source: 'application_id', computed: true),
+    LodataString(name: 'application_id', source: 'application_id'),
     LodataString(name: 'kind_id', source: 'kind_id', computed: true),
     LodataString(name: 'parent_partable_id', source: 'parent_partable_id'),
     LodataString(name: 'parent_partable_type', source: 'parent_partable_type'),

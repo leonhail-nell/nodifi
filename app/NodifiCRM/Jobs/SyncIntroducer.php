@@ -44,6 +44,8 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
             'Phone' => $this->introducer->defaultGroup->referralAgreementExecutors()->first()?->phone,
             'BusinessName__c' => $this->introducer->defaultGroup->name,
             'BillingState' => $this->introducer->defaultGroup->state,
+            'LMG_ServicePlanName__c' => $this->introducer->defaultGroup?->service_plan_name,
+            'LMG_ServicePlanCode__c' => $this->introducer->defaultGroup?->service_plan_code,
             'IsIntroducer__c' => true,
             'NodifiID__c' => $this->introducer->defaultGroup->id,
         ];

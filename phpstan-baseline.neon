@@ -16586,6 +16586,16 @@ parameters:
 			path: app/Lodata/EloquentEntitySet.php
 
 		-
+			message: "#^Cannot call method getPropertySourceName\\(\\) on Flat3\\\\Lodata\\\\EntitySet\\|null\\.$#"
+			count: 1
+			path: app/Lodata/EloquentEntitySet.php
+
+		-
+			message: "#^If condition is always true\\.$#"
+			count: 1
+			path: app/Lodata/EloquentEntitySet.php
+
+		-
 			message: "#^Method App\\\\Lodata\\\\EloquentEntitySet\\:\\:getApplicationFromFamResource\\(\\) should return App\\\\Models\\\\Application\\\\Application but returns App\\\\Models\\\\Application\\\\Application\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Application\\>\\.$#"
 			count: 1
 			path: app/Lodata/EloquentEntitySet.php

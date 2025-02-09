@@ -3023,16 +3023,16 @@
         },
         {
             "name": "flat3/lodata",
-            "version": "v5.32.3",
+            "version": "v5.33.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/flat3/lodata.git",
-                "reference": "79e9fff8e5c0dc1ea3bc0c6b9572d18879de2783"
+                "reference": "f3e7c8df10d457da9dfffc2e9b66d223b0ca434d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/flat3/lodata/zipball/79e9fff8e5c0dc1ea3bc0c6b9572d18879de2783",
-                "reference": "79e9fff8e5c0dc1ea3bc0c6b9572d18879de2783",
+                "url": "https://api.github.com/repos/flat3/lodata/zipball/f3e7c8df10d457da9dfffc2e9b66d223b0ca434d",
+                "reference": "f3e7c8df10d457da9dfffc2e9b66d223b0ca434d",
                 "shasum": ""
             },
             "require": {
@@ -3042,12 +3042,12 @@
                 "ext-pdo": "*",
                 "ext-simplexml": "*",
                 "guzzlehttp/guzzle": "^6.5.5|^7.0.1",
-                "illuminate/bus": "^8.0|^9.0|^10.0",
-                "illuminate/database": "^8.40.0|^9.0|^10.0",
-                "illuminate/events": "^8.0|^9.0|^10.0",
-                "illuminate/http": "^8.0|^9.0|^10.0",
-                "illuminate/queue": "^8.0|^9.0|^10.0",
-                "illuminate/routing": "^8.0|^9.0|^10.0",
+                "illuminate/bus": "^8.0|^9.0|^10.0|^11.0",
+                "illuminate/database": "^8.40.0|^9.0|^10.0|^11.0",
+                "illuminate/events": "^8.0|^9.0|^10.0|^11.0",
+                "illuminate/http": "^8.0|^9.0|^10.0|^11.0",
+                "illuminate/queue": "^8.0|^9.0|^10.0|^11.0",
+                "illuminate/routing": "^8.0|^9.0|^10.0|^11.0",
                 "league/flysystem": "^1.0|^3.0",
                 "php": "^7.3|^8.0",
                 "zbateson/stream-decorators": "^1.0"
@@ -3055,16 +3055,25 @@
             "require-dev": {
                 "brianium/paratest": "^6.2|^7.0",
                 "eclipxe/xmlschemavalidator": "^3.0",
+                "ext-mongodb": "*",
+                "ext-odbc": "*",
+                "ext-pdo_mysql": "*",
+                "ext-pdo_odbc": "*",
+                "ext-pdo_pgsql": "*",
+                "ext-pdo_sqlite": "*",
+                "ext-pdo_sqlsrv": "*",
+                "ext-redis": "*",
                 "league/csv": "^9.7",
                 "m6web/redis-mock": "^5.5",
                 "mongodb/mongodb": "^1.11",
-                "nunomaduro/collision": "^5.3|^6.0|^7.0",
-                "orchestra/testbench": "^5.0|^6.0|^7.0|^8.0",
+                "nunomaduro/collision": "^5.3|^6.0|^7.0|^8.0",
+                "orchestra/testbench": "^5.0|^6.0|^7.0|^8.0|^9.0",
                 "phpstan/phpstan": "^1.0.0",
                 "phpunit/phpunit": "^8.4|^9.0|^10.0",
                 "predis/predis": "^2.1.2",
                 "sebastian/diff": "^4.0|^5.0",
-                "spatie/phpunit-snapshot-assertions": "^4.2|main-dev"
+                "spatie/phpunit-snapshot-assertions": "^4.2|main-dev",
+                "staudenmeir/eloquent-json-relations": "^1.0"
             },
             "suggest": {
                 "league/csv": "To use the CSV entity set",
@@ -3073,12 +3082,12 @@
             "type": "library",
             "extra": {
                 "laravel": {
-                    "providers": [
-                        "Flat3\\Lodata\\ServiceProvider"
-                    ],
                     "aliases": {
                         "Lodata": "Flat3\\Lodata\\Facades\\Lodata"
-                    }
+                    },
+                    "providers": [
+                        "Flat3\\Lodata\\ServiceProvider"
+                    ]
                 }
             },
             "autoload": {
@@ -3106,9 +3115,9 @@
             ],
             "support": {
                 "issues": "https://github.com/flat3/lodata/issues",
-                "source": "https://github.com/flat3/lodata/tree/v5.32.3"
+                "source": "https://github.com/flat3/lodata/tree/v5.33.7"
             },
-            "time": "2023-10-21T14:42:12+00:00"
+            "time": "2024-12-02T11:34:32+00:00"
         },
         {
             "name": "fruitcake/php-cors",

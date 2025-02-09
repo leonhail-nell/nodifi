@@ -38,8 +38,11 @@ use Illuminate\Support\Str;
 #[
     LodataIdentifier('Groups'),
     LodataTypeIdentifier('Group'),
-    LodataInt64(name: 'id', key: true, computed: true),
+    LodataInt64(name: 'id', key: true),
     LodataString(name: 'name', source: 'name'),
+    LodataString(name: 'state', source: 'state', immutable: true),
+    LodataString(name: 'service_plan_name', source: 'service_plan_name', immutable: true),
+    LodataString(name: 'service_plan_code', source: 'service_plan_code', immutable: true),
     LodataString(name: 'group_type', source: 'group_type'),
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
