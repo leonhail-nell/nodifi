@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Lodata;
 
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Kinds;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -70,3 +71,33 @@ it('autheticates creating a fam model for basic user', function () {
         'form' => 'Tick n Flick',
     ])->assertCreated();
 });
+
+it('can create records without an id', function (string $identifier, ?callable $fields = null) {
+    $fields ??= fn () => [];
+    $user = $this->resolveActor('user');
+    $application = Application::factory()->create([
+        'owner_user_id' => $user->id,
+    ]);
+
+    $this
+        ->actingAs($user)
+        ->postJson("/odata/{$identifier}", $fields($application))
+        ->assertCreated();
+})->with([
+    'Financial Logs' => ['FinancialLogs', fn (Application $application) => [
+        'application_id' => $application->id,
+        'kind_id' => Kinds\FinancialLog::originationFee()->value,
+    ]],
+    'Leads' => ['Leads', fn (Application $application) => [
+        'application_id' => $application->id,
+    ]],
+    'Parts' => ['Parts', fn (Application $application) => [
+        'application_id' => $application->id,
+    ]],
+    'Businesses' => ['Business', fn (Application $application) => [
+        'application_id' => $application->id,
+    ]],
+    'People' => ['People', fn (Application $application) => [
+        'application_id' => $application->id,
+    ]],
+]);

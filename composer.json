@@ -53,7 +53,7 @@
     "laravel/framework": "^10.48.17",
     "laravel/horizon": "^5.26.0",
     "laravel/nova": "^4.34.3",
-    "laravel/nova-pennant": "1.x-dev",
+    "laravel/nova-pennant": "^1.0",
     "laravel/passport": "^11.10.6",
     "laravel/pennant": "^1.10",
     "laravel/sanctum": "^3.3.3",

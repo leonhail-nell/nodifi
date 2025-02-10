@@ -62,7 +62,7 @@ use Illuminate\Support\Str;
 #[
     LodataIdentifier('People'),
     LodataTypeIdentifier('People'),
-    LodataInt64(name: 'id', key: true),
+    LodataInt64(name: 'id', key: true, computed: true),
     LodataString(name: 'kind_id', source: 'kind_id'),
     LodataInt64(name: 'application_id', source: 'application_id'),
     LodataString(name: 'name', source: 'name'),

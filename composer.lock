@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ba2a252ee7229a4c1a287c1a90795f32",
+    "content-hash": "38b1664e6c1b1db5c1bccc136d2826f1",
     "packages": [
         {
             "name": "amphp/amp",
@@ -5187,16 +5187,16 @@
         },
         {
             "name": "laravel/nova-pennant",
-            "version": "1.x-dev",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/nova-pennant.git",
-                "reference": "990344a516ad1f2cfe4064b37b4fbe93e6262dc6"
+                "reference": "51d666cacba02a6e77f9b58bdfad71576adc8925"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/nova-pennant/zipball/990344a516ad1f2cfe4064b37b4fbe93e6262dc6",
-                "reference": "990344a516ad1f2cfe4064b37b4fbe93e6262dc6",
+                "url": "https://api.github.com/repos/laravel/nova-pennant/zipball/51d666cacba02a6e77f9b58bdfad71576adc8925",
+                "reference": "51d666cacba02a6e77f9b58bdfad71576adc8925",
                 "shasum": ""
             },
             "require": {
@@ -5215,7 +5215,6 @@
                 "phpstan/phpstan": "^1.11",
                 "spatie/laravel-ray": "^1.39"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -5251,9 +5250,9 @@
             ],
             "support": {
                 "issues": "https://github.com/laravel/nova-pennant/issues",
-                "source": "https://github.com/laravel/nova-pennant/tree/1.x"
+                "source": "https://github.com/laravel/nova-pennant/tree/v1.0.1"
             },
-            "time": "2024-12-16T02:43:53+00:00"
+            "time": "2025-01-08T10:52:33+00:00"
         },
         {
             "name": "laravel/passport",
@@ -6419,12 +6418,12 @@
             "version": "4.3.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/thephpleague/iso3166.git",
+                "url": "https://github.com/alcohol/iso3166.git",
                 "reference": "11703e0313f34920add11c0228f0dd43ebd10f9a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/iso3166/zipball/11703e0313f34920add11c0228f0dd43ebd10f9a",
+                "url": "https://api.github.com/repos/alcohol/iso3166/zipball/11703e0313f34920add11c0228f0dd43ebd10f9a",
                 "reference": "11703e0313f34920add11c0228f0dd43ebd10f9a",
                 "shasum": ""
             },
@@ -7636,12 +7635,12 @@
             "version": "2.72.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/briannesbitt/Carbon.git",
+                "url": "https://github.com/CarbonPHP/carbon.git",
                 "reference": "afd46589c216118ecd48ff2b95d77596af1e57ed"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/afd46589c216118ecd48ff2b95d77596af1e57ed",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/afd46589c216118ecd48ff2b95d77596af1e57ed",
                 "reference": "afd46589c216118ecd48ff2b95d77596af1e57ed",
                 "shasum": ""
             },
@@ -21240,8 +21239,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "cloudcreativity/json-api-testing": 20,
-        "cloudcreativity/laravel-json-api": 20,
-        "laravel/nova-pennant": 20
+        "cloudcreativity/laravel-json-api": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

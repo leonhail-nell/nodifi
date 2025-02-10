@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Storage;
 #[
     LodataIdentifier('LenderSubmissions'),
     LodataTypeIdentifier('LenderSubmission'),
-    LodataInt64(name: 'id', key: 'id'),
+    LodataInt64(name: 'id', key: true, computed: true),
     LodataBoolean(name: 'active', source: 'active'),
     LodataString(name: 'status', source: 'status'),
     LodataString(name: 'external_reference', source: 'external_reference')
