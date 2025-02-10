@@ -102,3 +102,19 @@ it('changes the persons role on a loan and keeps living expense attached', funct
     expect($person->refresh()->expenses->first->isLivingExpense()?->exists)
         ->toBeTrue();
 });
+
+it('changes the persons role to non borrowing spouse and updates remaining applicant priority', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $person = $application->primaryApplicant();
+    $secondaryPersonParentPart = $application->people->filter->isSecondaryPerson()->first()->parentParts()->first();
+
+    (new ReattachPersonToLoan())->__invoke($person, Part::nonBorrowingSpouse());
+
+    expect($secondaryPersonParentPart->refresh()->priority)
+        ->toBe(1);
+
+    expect($person->refresh()->parentParts)
+        ->toHaveCount(1)
+        ->first()->kind_type->toBe(Part::nonBorrowingSpouse());
+});

@@ -56,6 +56,13 @@ class ReattachPersonToLoan
                 ->save();
         }
 
+        if ($newRole?->isNonBorrowingSpouse()) {
+            PartTree::make($person->application->refresh())
+                ->parts()->where('kind_id', Part::applicant())->first()?->update([
+                    'priority' => 1,
+                ]);
+        }
+
         return $person->refresh();
     }
 }
