@@ -41,7 +41,7 @@ export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 }
 
   return (
     <Grid container columnSpacing={3} rowSpacing={1} data-testid="manual-address-form">
-      <Grid {...breakPoints}>
+      <Grid size={{ ...breakPoints }}>
         <FieldWrapper
           fieldId={'streetNumber'}
           label={'Street Number'}
@@ -51,7 +51,7 @@ export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 }
         />
       </Grid>
 
-      <Grid {...breakPoints}>
+      <Grid size={{ ...breakPoints }}>
         <FieldWrapper
           fieldId={'streetName'}
           label={'Street Name'}
@@ -61,7 +61,7 @@ export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 }
         />
       </Grid>
 
-      <Grid {...breakPoints}>
+      <Grid size={{ ...breakPoints }}>
         <FieldWrapper
           fieldId={'streetType'}
           label={'Street Type'}
@@ -71,7 +71,7 @@ export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 }
         />
       </Grid>
 
-      <Grid {...breakPoints}>
+      <Grid size={{ ...breakPoints }}>
         <FieldWrapper
           fieldId={'suburb'}
           label={'Suburb'}
@@ -81,7 +81,7 @@ export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 }
         />
       </Grid>
 
-      <Grid {...breakPoints}>
+      <Grid size={{ ...breakPoints }}>
         <FieldWrapper
           fieldId={'state'}
           label={'State'}
@@ -100,6 +100,7 @@ export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 }
                   value={stateOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
                   options={stateOptions}
+                  fullWidth
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}
@@ -108,7 +109,7 @@ export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 }
         />
       </Grid>
 
-      <Grid {...breakPoints}>
+      <Grid size={{ ...breakPoints }}>
         <FieldWrapper
           fieldId={'postcode'}
           label={'Postcode'}
