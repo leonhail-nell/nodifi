@@ -17,14 +17,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     LodataTypeIdentifier('Part'),
     LodataInt64(name: 'id', key: true, computed: true),
     LodataString(name: 'application_id', source: 'application_id'),
-    LodataString(name: 'kind_id', source: 'kind_id', computed: true),
+    LodataString(name: 'kind_id', source: 'kind_id'),
     LodataString(name: 'parent_partable_id', source: 'parent_partable_id'),
     LodataString(name: 'parent_partable_type', source: 'parent_partable_type'),
     LodataString(name: 'child_partable_id', source: 'child_partable_id'),
     LodataString(name: 'child_partable_type', source: 'child_partable_type'),
     LodataString(name: 'priority', source: 'priority'),
 ]
-
 class Part extends NodifiPart
 {
     public $writeable = [
